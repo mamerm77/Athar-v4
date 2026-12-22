@@ -1023,7 +1023,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'2.95.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'2.96.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -3797,7 +3797,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='2.95.0';
+  const APP_VER=window.ATHAR_VER='2.96.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5375,7 +5375,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'2.95.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'2.96.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6241,3 +6241,23 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
+
+/* ═════════ v2.96 — QUL study layer 2: lemmas, stems, mutashabihat phrases, colour-coded word meanings (data on qul-data/study) ═════════ */
+const _wbw2=SCREENS.wbw; SCREENS.wbw=async(el,p={})=>{ await _wbw2(el,p); const s=+p.s||1, v=+p.v||1, grid=$('.wbwgrid',el); if(!grid) return; const D=QD();
+  const bar=$('[data-wtaj]',el)&&$('[data-wtaj]',el).parentNode; if(bar){ const b=document.createElement('button'); b.className='chip'+(S.wbwCol?' on':''); b.textContent=L('ألوان قواعد المعنى','Grammar colours'); b.onclick=()=>{ S.wbwCol=!S.wbwCol; save(); go('wbw',{s,v}); }; bar.appendChild(b); }
+  try{ const [ST,PH]=await Promise.all([qget(`study/${s}.json`),qget('study/phrases.json')]); const W=(ST.w||{})[v]||[], cards=[...grid.querySelectorAll('.wbw')];
+    W.forEach(([lm,sm,col],i)=>{ const c=cards[i]; if(!c) return; if(S.wbwCol&&col){ const en=c.children[2]; if(en) en.innerHTML=qSafe(col.replace(/class='/g,'class="wc-').replace(/'>/g,'">')); }
+      const row=document.createElement('div'); row.className='row'; row.style.cssText='gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px';
+      row.innerHTML=(lm?`<button class="chip" data-lx="lemmas|${esc(lm)}">${L('الأصل','Lemma')}: ${esc(lm)}</button>`:'')+(sm?`<button class="chip" data-lx="stems|${esc(sm)}">${L('الجذع','Stem')}: ${esc(sm)}</button>`:''); c.appendChild(row); });
+    grid.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{ const [k,t]=b.dataset.lx.split('|'); go('qlex',{k,t}); });
+    const ids=(ST.mt||{})[v]||[]; if(ids.length){ const sec=document.createElement('div'); sec.innerHTML=`<div class="eyebrow" style="margin:14px 4px 6px">${L('المتشابهات اللفظية','Repeated phrases (mutashabihat)')}</div>`+ids.map(id=>{ const ph=PH[id]; if(!ph) return ''; const mine=(ph.ayah||{})[s+':'+v]||[], others=Object.keys(ph.ayah||{}).filter(k=>k!==s+':'+v);
+        const words=W.length?mine.map(([a,b])=>[...grid.querySelectorAll('.wbw .ar')].slice(a-1,b).map(x=>x.textContent).join(' ')).join(' … '):'';
+        return `<div class="card"><p class="ar" style="font-size:22px;text-align:center">${esc(words)}</p><p class="note" style="text-align:center">${L(`تتكرر في ${num(others.length)} موضع آخر`,`Repeated in ${others.length} other places`)}</p>${others.slice(0,12).map(k=>{ const [a,b]=k.split(':'); return `<button class="chip" data-goto="wbw" data-p='{"s":${a},"v":${b}}'>${esc((D[a-1]||[])[1]||'')} ${num(a)}:${num(b)}</button>`; }).join(' ')}</div>`; }).join('');
+      const tgt=[...el.querySelectorAll('.eyebrow')].find(e=>/متشابهة|Similar/.test(e.textContent)); (tgt||grid).parentNode.insertBefore(sec,tgt||grid.nextSibling);
+      ids.forEach(id=>{ ((PH[id]||{}).ayah||{})[s+':'+v]&&PH[id].ayah[s+':'+v].forEach(([a,b])=>cards.slice(a-1,b).forEach(c=>c.classList.add('wmt'))); }); }
+  }catch(e){} };
+SCREENS.qlex=async(el,p={})=>{ const k=p.k==='stems'?'stems':'lemmas', t=p.t||'', D=QD();
+  el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title((k==='stems'?L('الجذع','Stem'):L('الأصل','Lemma'))+' '+esc(t),L('مواضعه في القرآن','Where it appears in the Qur’an'))}<div data-lb><p class="note">${L('جارٍ التحميل…','Loading…')}</p></div></div>`;
+  try{ const X=await qget(`study/${k}.json`), list=X[t]||[], box=$('[data-lb]',el); let shown=40;
+    const draw=()=>{ box.innerHTML=`<p class="note" style="margin:0 4px 10px">${L(`${num(list.length)} آية`,`${list.length} ayahs`)}</p>`+list.slice(0,shown).map(kk=>{ const [a,b]=kk.split(':'); return `<button class="card" style="width:100%;text-align:start" data-goto="wbw" data-p='{"s":${a},"v":${b}}'><span class="tag">${esc((D[a-1]||[])[1]||'')} ${num(a)}:${num(b)}</span><p class="ar" style="font-size:19px;line-height:1.9;margin-top:4px">${esc(ayT(kk))}</p></button>`; }).join('')+(list.length>shown?`<button class="btn s2" data-more style="width:100%">${L('المزيد','More')}</button>`:'')+QULNOTE(); const m=$('[data-more]',box); m&&(m.onclick=()=>{ shown+=40; draw(); }); }; draw(); }
+  catch(e){ $('[data-lb]',el).innerHTML=`<div class="card note">${esc(e.message)}</div>`; } };
