@@ -55,3 +55,15 @@ All in `web/muslim-tools.js`, loaded on demand and listed under More. Nothing ne
 | `#dayinsp` | Today's stories: an ayah, a du'a and a Name of Allah each day; save, share, open |
 
 Guidance text in the Umrah & Hajj guide and the wind-down list is marked as a draft pending scholar review.
+
+### 3.7.0 candidate, part two
+
+| Route | Tool |
+|---|---|
+| `#askq` | Ask ATHAR: sourced passages by default; AI-written answers (marked "not a fatwa") only after the owner switches them on, see `docs/ASK-VIDEOS-CLASSES-SETUP.md` |
+| `#watch` | Video library from `web/data/videos.json` plus the user's own YouTube links; plays only on tap |
+| `#courses` | Six free courses built from ATHAR's lessons, with a certificate; live classes from `web/data/classes.json` |
+| `#hajj` (Plan tab) | Umrah trip planner: dates, budget per person, documents checklist, link to Nusuk |
+| `#quests` | Good-deed pledges: turn 100 stars into a deed you promise yourself; nothing is paid |
+| `#fasting` | Notes and a reason for each fasting day |
+| `#journal` | Photo of the day, kept in the browser's own storage, never uploaded |
