@@ -39,3 +39,31 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - Native-speaker review of Urdu and Indonesian; scholar review of religious content.
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
+
+## 3.7.0 candidate: tools added after the Muslim Pro comparison
+
+All in `web/muslim-tools.js`, loaded on demand and listed under More. Nothing needs a server.
+
+| Route | Tool |
+|---|---|
+| `#hajj` | Umrah & Hajj guide: steps, du'as from Hisn al-Muslim, tawaf and sa'i round counter, packing list |
+| `#halal` | Halal food and mosques nearby from OpenStreetMap (sent only when you press Search) |
+| `#learnq` | Qur'an knowledge reviews in four levels, timed, with a PNG certificate at 80% (questions built from Tanzil data) |
+| `#quests` | Daily quests and stars, worked out from what you already record; monthly summary; nothing to buy |
+| `#nightly` | Wind-down reminder after Isha, wake for the last third, a before-sleep checklist, a calm night screen |
+| `#fastcd` | Countdown mode: iftar, suhoor or the next prayer, full screen, keeps the screen on |
+| `#dayinsp` | Today's stories: an ayah, a du'a and a Name of Allah each day; save, share, open |
+
+Guidance text in the Umrah & Hajj guide and the wind-down list is marked as a draft pending scholar review.
+
+### 3.7.0 candidate, part two
+
+| Route | Tool |
+|---|---|
+| `#askq` | Ask ATHAR: sourced passages by default; AI-written answers (marked "not a fatwa") only after the owner switches them on, see `docs/ASK-VIDEOS-CLASSES-SETUP.md` |
+| `#watch` | Video library from `web/data/videos.json` plus the user's own YouTube links; plays only on tap |
+| `#courses` | Six free courses built from ATHAR's lessons, with a certificate; live classes from `web/data/classes.json` |
+| `#hajj` (Plan tab) | Umrah trip planner: dates, budget per person, documents checklist, link to Nusuk |
+| `#quests` | Good-deed pledges: turn 100 stars into a deed you promise yourself; nothing is paid |
+| `#fasting` | Notes and a reason for each fasting day |
+| `#journal` | Photo of the day, kept in the browser's own storage, never uploaded |

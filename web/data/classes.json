@@ -1,0 +1,4 @@
+{
+  "_about": "Free live classes shown under Courses > Live classes. Each entry: id, t = {ar, en} title, by = teacher, start = ISO time with offset (for example 2027-01-08T19:00:00+04:00), mins = length, lang, link = https join link (Zoom, Meet, YouTube Live).",
+  "classes": []
+}
