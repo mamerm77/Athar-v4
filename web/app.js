@@ -6924,7 +6924,7 @@ Object.assign(window.__athar2,{mshPicker,ryPosts}); if(['riyad','dhikr','tasbih'
   h.parentNode.insertAdjacentHTML('beforeend','<div class="tminis">'+mini(mu?mu.dataset.goto:'quran','quran',T('mushaf'),mu&&mu.dataset.p)+mini('qibla','qibla',L('القبلة','Qibla'))+'</div>'); const g=rest[0]&&rest[0].parentNode; q.forEach(b=>b.remove()); if(g) rest.forEach(b=>g.append(b)); m.querySelectorAll('div').forEach(d=>{ if(!d.children.length&&!d.textContent.trim()&&/grid/.test(d.getAttribute('style')||d.className)) d.remove(); }); }; if(cur.r==='today') render(); }
 /* ── 3.2.2: the community and sign-in live in riyad-social.js. Until the server has its keys, nothing changes and nothing is sent. ── */
 /* ── 3.7: the ten qira'at, mutoon and library live in qiraat.js, loaded on demand ── */
-import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src|conv|sim|bm|search))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>console.warn('qiraat',e));
+import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src|conv|sim|bm|search|timed))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>console.warn('qiraat',e));
 import('./riyad-social.js').then(m=>{ window.__athar2.RY=m.mount({L,esc,ic,num,$,sheet,toast,hapt,go,render,S,save,SCREENS,title,LOC,shareCard,cur:()=>cur,posts:ryPosts}); if(/^(riyad|account|ry)/.test(cur.r)) render(); }).catch(e=>console.warn('riyad-social',e));
 
 /* the reciter's name opens the list wherever it is shown */
