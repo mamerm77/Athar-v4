@@ -1149,3 +1149,9 @@ body.envt:not(.envday) .tstrip>button.done{background:linear-gradient(168deg,rgb
 .tmini{position:relative;width:30px;height:36px;display:grid;place-items:center;padding:0;flex:none}.tmini::before{content:'';position:absolute;inset:-4px -3px}.tmini img{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .fs-hero-top{position:relative}.tminis{position:absolute;top:calc(100% + 8px);inset-inline-end:2px;display:flex;gap:12px;z-index:3}
 .ryform textarea.field{border-radius:18px}.rysend textarea.field{border-radius:20px}.rynew textarea.field{border-radius:18px}
+
+/* tap the reciter's name to change the reciter */
+#athar-mp .amp-info{gap:0}#athar-mp .amp-refb,#athar-mp .amp-nameb{display:block;width:100%;min-width:0;text-align:start;background:none;border:0;padding:0 4px;color:inherit;overflow:hidden}#athar-mp .amp-refb{min-height:24px}#athar-mp .amp-nameb{min-height:26px;position:relative}#athar-mp .amp-nameb .amp-sub{font-weight:700;color:var(--accent);opacity:1;font-size:13px}
+.rnmb{display:block;width:100%;min-height:30px;text-align:start;color:inherit;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#athar-mp .amp-row{flex-wrap:wrap}#athar-mp .amp-row .amp-info{order:-1;flex:1 0 100%;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-height:36px}#athar-mp .amp-refb{width:auto;flex:0 1 auto;min-height:36px}#athar-mp .amp-nameb{width:auto;flex:0 1 auto;min-height:36px;padding:0 12px;border-radius:18px;background:color-mix(in srgb,var(--accent) 13%,transparent)}#athar-mp .amp-refb{flex-shrink:0;max-width:46%}#athar-mp .amp-row .amp-btn.pri{margin-inline-end:auto}
+body.mp-mini.has-mp #app .scr{padding-bottom:calc(250px + env(safe-area-inset-bottom))!important}
