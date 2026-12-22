@@ -1167,3 +1167,10 @@ body.mp-mini.has-mp #app .scr{padding-bottom:calc(250px + env(safe-area-inset-bo
 .ay-tabs button{font-size:12.5px;padding-inline:6px}
 .ay-sim{display:block;width:100%;text-align:start;padding:10px 12px;margin-bottom:8px}
 mark{background:rgba(218,175,68,.38);color:inherit;border-radius:4px;padding:0 1px}
+
+/* 3.2.2: narrow phones — long chips and button rows wrap instead of pushing the page sideways */
+#app .card .chip{max-width:100%;white-space:normal;text-align:center}
+#app .bdrow{flex-wrap:wrap}
+@media (max-width:340px){ #app .btn{min-width:0;white-space:normal} }
+.swhint{opacity:1}
+body.envt.envday .fs-today .hero.living .in{text-shadow:0 0 10px rgba(255,255,255,.75),0 0 2px rgba(255,255,255,.6)}
