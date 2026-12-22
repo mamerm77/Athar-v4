@@ -40,6 +40,16 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
 
+## 3.9.0: audio for every riwayah
+
+In `web/qiraat.js` (section 3.9). Ayah timings come live from mp3quran.net's `ayat_timing` service; the audio streams from its CDN and is never copied.
+
+| Route or place | What it does |
+|---|---|
+| Compare (`#qcmp`) | "Hear this ayah in every riwayah": plays the ayah alone in each of the seven printed riwayat, one after another, mapped to each riwayah's own ayah count |
+| Read in a riwayah (`#qread`) | Headphones chip: plays the surah with the recited ayah marked; at each ayah's end carry on, stop, or repeat it; save the surah for offline listening |
+| `#qtimed` | Which rawis have timed recordings, choose the reciter per rawi, and manage saved surahs |
+
 ## 3.8.0: tools added after the Muslim Pro comparison
 
 All in `web/muslim-tools.js`, loaded on demand and listed under More. Nothing needs a server.
