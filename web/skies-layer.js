@@ -211,7 +211,8 @@
   let lastFrame = 0;
   function loop(ts = 0) {
     if (!isReduced()) requestAnimationFrame(loop);
-    if (document.hidden || window.ATHAR_SKIES?.paused) return;
+    if (document.hidden || window.ATHAR_SKIES?.paused || document.querySelector('[data-env]')) { if (w && !window.__skClr) { bgCtx.clearRect(0, 0, w, h); fgCtx.clearRect(0, 0, w, h); window.__skClr = 1; } return; }
+    window.__skClr = 0;
     if (ts - lastFrame < 32) return; // ~30fps battery-friendly cap
     lastFrame = ts;
 

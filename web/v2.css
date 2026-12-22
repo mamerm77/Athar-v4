@@ -984,3 +984,65 @@ body:has(#app [data-root].chrome-off) #athar-mp{transform:translateY(calc(100% +
 @media (max-width:365px){#athar-mp .amp-row{flex-wrap:wrap}#athar-mp .amp-row .amp-info{order:-1;flex:1 0 100%}#athar-mp .amp-row .amp-btn.pri{flex:1}}
 @media (max-width:365px){#athar-mp .amp-ctrl [data-amp-timer]{display:none}}
 body:has(.gq [data-mp]) #athar-mp{display:none}
+
+/* ───────── 3.0.0: living environment. One palette, worked out from the sun, colours every surface of the Skies style ───────── */
+.scene.env{background:var(--sky-hor)}
+.scene.env::after{display:none!important}
+.scene.env canvas[data-env]{position:absolute;inset:0;width:100%;height:100%;display:block}
+body.envt{background:linear-gradient(180deg,var(--e-p0),var(--e-p1) 50%,var(--e-p2)) fixed;color:var(--ink)}
+body.envt #bg{background:linear-gradient(180deg,var(--e-p0),var(--e-p1) 50%,var(--e-p2))!important}
+body.envt #bg>*{display:none!important}
+body.envt #bgscene::after{display:none!important}
+body.envt .card,body.envt .btn,body.envt .chip,body.envt .ib,body.envt .dock,body.envt .li,body.envt .tile{transition:background-color .9s ease,border-color .9s ease,color .5s ease,box-shadow .3s}
+body.envt.scenebg .card,body.envt.scenebg .li,body.envt.scenebg .tile,body.envt.scenebg .set-tabs{background:color-mix(in srgb,var(--e-card) 84%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 13%,transparent)}
+body.envt.scenebg .scr>.title,body.envt.scenebg .scr h1,body.envt.scenebg .scr .eyebrow{text-shadow:none}
+body.envt .card .card,body.envt .card .li,body.envt .card .tile{background:color-mix(in srgb,var(--ink) 6%,transparent)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* bottom bar */
+body.envt .dock{background:color-mix(in srgb,var(--e-nav) 84%,transparent);border-color:rgba(255,255,255,.2)}
+body.envt .dock button{color:rgba(255,255,255,.93)}
+body.envt .dock button.on{color:#fff;background:color-mix(in srgb,var(--e-navon) 88%,transparent)}
+/* Today */
+body.envt .scr.fs-today{color:var(--ink)!important;background:linear-gradient(180deg,var(--sky-top) 0,var(--sky-mid) 34dvh,var(--sky-hor) 58dvh,var(--sky-gnd) 82dvh,var(--e-gnd2) 130dvh)!important}
+body.envt .fs-today .hero.living .in,body.envt .fs-today .hero.living.lit .in,body.envt .fs-today .hero.living.dim .in{color:var(--ink)!important}
+body.envt .fs-today .hero.living.full .in>div:not(.heroDock),body.envt .fs-today .hero.living.full .count{text-shadow:none!important}
+body.envt .fs-today .hero.living.full .count{font-size:clamp(46px,15.4vw,62px)!important;font-weight:400;letter-spacing:-.025em}
+body.envt .fs-today .hero .ib,body.envt .fs-today .hero.living.lit .in .ib{background:color-mix(in srgb,var(--e-btn) 82%,transparent)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.envt .fs-today .hero [data-envtxt]{flex-direction:row!important;flex-wrap:wrap;gap:6px!important;align-items:center!important}
+body.envt .fs-today .hero.living.full .in .pill,body.envt .fs-today .hero.living.full .in .wxmini,body.envt .fs-today .hero.living.lit .in .pill{position:relative;min-height:30px!important;padding:4px 11px!important;font-size:12px!important;border-radius:999px;color:var(--ink)!important;background:color-mix(in srgb,var(--e-card) 80%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 13%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.envt .fs-today .hero.living.full .in .pill::before,body.envt .fs-today .hero.living.full .in .wxmini::before{content:'';position:absolute;inset:-7px 0}
+body.envt .fs-today .hero.living.full .in [data-envtxt] .pill[data-goto=mosques]{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:2px!important;font-size:13.5px!important;font-weight:700;flex-basis:100%;justify-content:flex-start;text-align:start}
+body.envt .scr.fs-today .hero.living.full .tdock .card,body.envt .scr.fs-today .card.skycard{background:color-mix(in srgb,var(--e-card) 80%,transparent)!important;color:var(--ink)!important;border-color:color-mix(in srgb,var(--ink) 15%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.25)!important;backdrop-filter:blur(16px) saturate(1.25)!important}
+body.envt .scr.fs-today .card:not(.skycard){background:color-mix(in srgb,var(--e-card) 88%,transparent)!important;color:var(--ink)!important;border-color:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+body.envt .scr.fs-today .card .note,body.envt .scr.fs-today .card .mut,body.envt .scr.fs-today .card .eyebrow,body.envt .scr.fs-today .hero.living.full .tdock .card .note,body.envt .scr.fs-today .hero.living.full .tdock .card .mut{color:var(--ink2)!important}
+body.envt .fs-ptbl .pt-cur{background:color-mix(in srgb,var(--ink) 13%,transparent)!important;color:var(--ink)!important}
+body.envt .fs-ptbl .pt-next{color:var(--ink)!important}
+body.envt .fs-ptbl .pt-tick{color:var(--ink)!important}
+body.envt .scr.fs-today .hero.living.full .tdock .btn.s2{background:color-mix(in srgb,var(--e-nav) 80%,transparent)!important;color:#fff!important;border-color:rgba(255,255,255,.2)!important}
+body.envt .dtl-tag{background:color-mix(in srgb,var(--ink) 10%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 16%,transparent)!important}
+body.envt .iqamah-pill{color:var(--ink)}
+/* day: fields and chips keep a clear edge on pale cards */
+body.envday input:not([type=range]):not([type=checkbox]):not([type=radio]),body.envday select,body.envday textarea{background:color-mix(in srgb,#fff 55%,var(--e-card));color:var(--ink);border-color:color-mix(in srgb,var(--ink) 24%,transparent)}
+body.envday ::placeholder{color:var(--ink2);opacity:1}
+/* day simulator */
+#simbar{position:fixed;z-index:18;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom) * .5);max-width:560px;margin-inline:auto;padding:8px 12px 10px;border-radius:22px;background:color-mix(in srgb,var(--e-card) 93%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 14px 36px -14px rgba(0,0,0,.5)}
+#simbar .between{gap:8px}#simbar .ib{width:44px;height:44px;flex:none}#simbar .grow{flex:1;font-variant-numeric:tabular-nums;font-size:14px}
+#simbar input[type=range]{width:100%;height:30px;margin:0;accent-color:#d9a43c}
+.simtk{display:flex;justify-content:space-between;gap:2px}.simtk button{flex:1;font-size:11.5px;font-weight:600;min-height:36px;color:var(--ink)}
+.simch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:4px}.simch::-webkit-scrollbar{display:none}.simch .chip{flex:none;min-height:40px}
+body.nomotion.envt *{transition:none!important}
+body.envt ::placeholder{color:var(--ink2);opacity:1}
+body.envt .card a:not([class]),body.envt .note a:not([class]),body.envt p a:not([class]){color:var(--accent)}
+body.envt.envday .msh-bdg.sel,body.envt.envday .msh-bdg.ok{background:rgba(21,128,61,.16);color:#0f4a28}
+body.envt .gq .note,body.envt .gapp .note{color:#5d4a2c}
+body.envt .fs-hc:disabled{opacity:.6}
+body.envday [style*="color:#2e9e6b"]{color:#11613b!important}body.envday [style*="color:#d9484e"],body.envday [style*="color:#c0444a"]{color:#a3242b!important}
+body.envt:not(.envday) [style*="color:#2e9e6b"]{color:#8fe3b6!important}body.envt:not(.envday) [style*="color:#d9484e"],body.envt:not(.envday) [style*="color:#c0444a"]{color:#ffc2c4!important}
+body.envt .cartouche{color:var(--ink)}
+body.envt .btn.s2{background:color-mix(in srgb,var(--e-card) 78%,var(--ink) 9%);color:var(--ink)}
+body.envt .dtl-dot,body.envt .tag,body.envt .msh-bdg.prem{color:color-mix(in srgb,var(--accent) 55%,var(--ink))}
+body.envt [style*="background:var(--accent);color:#fff"],body.envt [style*="background:var(--accent);color:#fff"] *{color:var(--accentInk)!important}
+body.envt .art-tile .cap{background-image:linear-gradient(transparent,rgba(0,0,0,.82));text-shadow:0 1px 3px rgba(0,0,0,.8)}
+body.envt #pv .pvbar .chip,body.envt #pv .pvbar .btn.s2{background:rgba(255,255,255,.14)!important;color:#fff!important}
+body.envt #pv .pvtop>div{color:var(--ink);text-shadow:none}
+body.envt #skiesBgCanvas,body.envt #skiesFgCanvas{display:none!important}
+body.envt .scr[style*="background:#0b1527"] .title h1,body.envt .scr[style*="background:#0b1527"] .title p{color:#f3e6c4!important}
