@@ -1192,3 +1192,6 @@ body.envt:not(.envday) .card .between .tag{color:#fff3d6}
 .spread-pg img{height:100%;width:auto;max-width:100%;min-height:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body:has(#athar-mp:not([hidden])) .spread{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 .spread-bar .chip,.spread-bar .ib{color:#fff}
+
+/* 3.7.0 Qur’an knowledge reviews: a wrong pick */
+.qz-wrong{border-color:#c0392b!important;color:#c0392b!important}

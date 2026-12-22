@@ -6942,3 +6942,6 @@ Object.assign(window.__athar2,{mpTest:(a,b)=>ensureQuran().then(()=>mpStartFrom(
   let t=0; const run=()=>{ if(!t) t=setTimeout(()=>{ t=0; try{ fix(); }catch(e){} },120); };
   new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); run();
 })();
+
+/* ── 3.7.0: Umrah & Hajj guide, halal food nearby, Qur'an knowledge reviews, daily quests, wind-down, countdown mode and today's stories live in muslim-tools.js ── */
+import('./muslim-tools.js').then(m=>{ window.__athar2.MT=m.mount({L,esc,ic,num,$,sheet,toast,hapt,go,render,S,save,SCREENS,title,LOC,shareCard,dayKey,ptimes,pstate,hm,T,ensureQuran,ensureHisn,scheduleAlerts,rtl,ramSt,cityName,ASMA,P280,cur:()=>cur}); if(/^(hajj|halal|learnq|quests|nightly|fastcd|dayinsp)$/.test(cur.r)) render(); }).catch(e=>console.warn('muslim-tools',e));
