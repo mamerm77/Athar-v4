@@ -5647,6 +5647,8 @@ const FIND_ALIASES=[
   {k:'tajweed تجويد مصحف التجويد',t:()=>L('مصحف التجويد','Tajweed Mushaf'),qver:'tajweed',cat:'ed'},
   {k:'shubah شعبة مصحف شعبة عاصم',t:()=>L('مصحف شعبة','Shubah Mushaf'),qver:'shubah',cat:'ed'},
   {k:'qiraat qiraah القراءات العشر الجامع للقراءات روايات رواية قالون البزي قنبل الدوري السوسي هشام ابن ذكوان حمزة الكسائي خلف ابو جعفر يعقوب ten readings',t:()=>L('الجامع للقراءات العشر','The Ten Qiraʾat'),r:'qiraat',cat:'ed'},
+  {k:'mutashabihat look-alike similar ayahs متشابهات متشابه الآيات المتشابهة',t:()=>L('المتشابهات','Mutashabihat'),r:'qsim',cat:'ed'},
+  {k:'ayah count number kufan madani basri makki عد الآي عدد الآيات العد الكوفي المدني',t:()=>L('مطابقة عدّ الآي','Match ayah numbers'),r:'qconv',cat:'ed'},
   {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد','Mutoon of qiraʾat and tajweed'),r:'qmutoon',cat:'ed'},
   {k:'library qiraat books طلب العلم كتب القراءات النشر التيسير ابراز المعاني غاية النهاية seeking knowledge',t:()=>L('مكتبة القراءات وطلب العلم','Qiraʾat library and study path'),r:'qlib',cat:'ed'},
   {k:'majeed مجيد القرآن المجيد',t:()=>L('القرآن المجيد','Quran Majeed'),r:'majeed',cat:'ed'},
@@ -6921,7 +6923,7 @@ Object.assign(window.__athar2,{mshPicker,ryPosts}); if(['riyad','dhikr','tasbih'
   h.parentNode.insertAdjacentHTML('beforeend','<div class="tminis">'+mini(mu?mu.dataset.goto:'quran','quran',T('mushaf'),mu&&mu.dataset.p)+mini('qibla','qibla',L('القبلة','Qibla'))+'</div>'); const g=rest[0]&&rest[0].parentNode; q.forEach(b=>b.remove()); if(g) rest.forEach(b=>g.append(b)); m.querySelectorAll('div').forEach(d=>{ if(!d.children.length&&!d.textContent.trim()&&/grid/.test(d.getAttribute('style')||d.className)) d.remove(); }); }; if(cur.r==='today') render(); }
 /* ── 3.2.2: the community and sign-in live in riyad-social.js. Until the server has its keys, nothing changes and nothing is sent. ── */
 /* ── 3.7: the ten qira'at, mutoon and library live in qiraat.js, loaded on demand ── */
-import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>console.warn('qiraat',e));
+import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src|conv|sim|bm|search))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>console.warn('qiraat',e));
 import('./riyad-social.js').then(m=>{ window.__athar2.RY=m.mount({L,esc,ic,num,$,sheet,toast,hapt,go,render,S,save,SCREENS,title,LOC,shareCard,cur:()=>cur,posts:ryPosts}); if(/^(riyad|account|ry)/.test(cur.r)) render(); }).catch(e=>console.warn('riyad-social',e));
 
 /* the reciter's name opens the list wherever it is shown */
