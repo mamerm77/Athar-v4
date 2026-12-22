@@ -1,0 +1,13 @@
+# Sources and licences for ATHAR's ten-qira'at data
+
+| Files | Source | Licence |
+|---|---|---|
+| `w/*.json`, `diff-index.json` | Built by `tools/qiraat/build.py` from [quran-ws/quran-text](https://github.com/quran-ws/quran-text) (data generated 2026-09-08) | Derived data CC BY 4.0 (Quran.ws, attribution waived inside a product). The Qur'anic text is the King Fahd Glorious Qur'an Printing Complex's 2026 releases, under the Complex's own terms (reproduced in `LICENSE-quran-text.txt`), unmodified |
+| `fonts/*.ttf` | KFGQPC fonts, copied unmodified from the same repository | KFGQPC terms |
+| the `d` field in `w/*.json` | Word differences computed by ATHAR (`tools/qiraat/diffkey.py`) | Draft awaiting review by a qualified scholar |
+| `mutoon/shatibiyya.json` | [me7me7/shatibiya](https://github.com/me7me7/shatibiya) `shatbi.db` | The poem is public domain; the repository states no licence for its transcription |
+| `mutoon/*.json` (others), `books/*.json.gz` | [OpenITI](https://github.com/OpenITI) corpus, one file per book (URI in each file's `src`, SHA-256 of the source in `sha256`) | CC BY-NC-SA 4.0 (OpenITI release, Zenodo 10.5281/zenodo.3082463). The original works are public domain; modern editors' notes were removed by OpenITI's clean-up |
+| `catalog.json` | ATHAR's list of every book: copied, or listed with where it lives | — |
+
+Recitations are not stored here: they stream from mp3quran.net and EveryAyah.
+Biographies of the readers and the study path in `qiraat.js` are drafts by the ATHAR team awaiting scholar review.

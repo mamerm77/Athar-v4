@@ -3661,7 +3661,7 @@ function ayahSheet(s,v,opts={}){
         </div>
         <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">
           <button type="button" class="chip" data-aqt="${curS}:${curV}" style="min-height:44px">${ic('book',15)} ${L('تفاسير وترجمات QUL','QUL tafsirs & translations')}</button><button type="button" class="chip" data-anote="${curS}:${curV}" style="min-height:44px">${ic('pen',15)} ${L('ملاحظة','Note')}</button>
-          <button type="button" class="chip" data-ahw="${curS}:${curV}" style="min-height:44px">${ic('headphones',15)} ${L('حفص وورش','Hafs and Warsh')}</button>
+          <button type="button" class="chip" data-ahw="${curS}:${curV}" style="min-height:44px">${ic('headphones',15)} ${L('حفص وورش','Hafs and Warsh')}</button><button type="button" class="chip" data-aqr="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('القراءات','Qiraʾat')}</button>
           <button type="button" class="chip" data-apin="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('قارِن الآية','Compare ayah')}</button>
           <button type="button" class="chip" data-awbw="${curS}:${curV}" style="min-height:44px">${ic('book',15)} ${L('كلمة بكلمة','Word by word')}</button>
           <button type="button" class="chip" data-rc style="min-height:44px">${ic('mic',15)} ${T('rc_title')}</button>
@@ -5646,6 +5646,9 @@ const FIND_ALIASES=[
   {k:'warsh ورش مصحف ورش نافع qiraah edition',t:()=>L('مصحف ورش عن نافع','Warsh Mushaf'),qver:'warsh',cat:'ed'},
   {k:'tajweed تجويد مصحف التجويد',t:()=>L('مصحف التجويد','Tajweed Mushaf'),qver:'tajweed',cat:'ed'},
   {k:'shubah شعبة مصحف شعبة عاصم',t:()=>L('مصحف شعبة','Shubah Mushaf'),qver:'shubah',cat:'ed'},
+  {k:'qiraat qiraah القراءات العشر الجامع للقراءات روايات رواية قالون البزي قنبل الدوري السوسي هشام ابن ذكوان حمزة الكسائي خلف ابو جعفر يعقوب ten readings',t:()=>L('الجامع للقراءات العشر','The Ten Qiraʾat'),r:'qiraat',cat:'ed'},
+  {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد','Mutoon of qiraʾat and tajweed'),r:'qmutoon',cat:'ed'},
+  {k:'library qiraat books طلب العلم كتب القراءات النشر التيسير ابراز المعاني غاية النهاية seeking knowledge',t:()=>L('مكتبة القراءات وطلب العلم','Qiraʾat library and study path'),r:'qlib',cat:'ed'},
   {k:'majeed مجيد القرآن المجيد',t:()=>L('القرآن المجيد','Quran Majeed'),r:'majeed',cat:'ed'},
   {k:'tayiba طيبة قرآن طيبة',t:()=>L('قرآن طيبة','Quran Tayiba'),r:'tayiba',cat:'ed'},
   {k:'golden ذهبي القرآن الذهبي',t:()=>L('القرآن الذهبي','Golden Quran'),r:'golden',cat:'ed'},
@@ -6918,6 +6921,8 @@ Object.assign(window.__athar2,{mshPicker,ryPosts}); if(['riyad','dhikr','tasbih'
 { const a=SCREENS.today; SCREENS.today=(el,p)=>{ a(el,p); if(!todayLite()) return; const h=$('.fs-hero-acts',el), m=$('.tmore',el); if(!h||!m) return; const o=$$('.fs-pill,.btn',m), q=o.filter(b=>b.dataset.goto==='qibla'||/^(printed|quran|goldenr|majeed|tayiba|reader)$/.test(b.dataset.goto||'')), mu=q.find(b=>b.dataset.goto!=='qibla'), rest=o.filter(b=>!q.includes(b)); const mini=(r,i,l,d)=>`<button class="tmini" data-goto="${r}" ${d?`data-p='${esc(d)}'`:''} aria-label="${esc(l)}"><img src="art/env/i-${i}.webp" alt="" width="26" height="26"></button>`;
   h.parentNode.insertAdjacentHTML('beforeend','<div class="tminis">'+mini(mu?mu.dataset.goto:'quran','quran',T('mushaf'),mu&&mu.dataset.p)+mini('qibla','qibla',L('القبلة','Qibla'))+'</div>'); const g=rest[0]&&rest[0].parentNode; q.forEach(b=>b.remove()); if(g) rest.forEach(b=>g.append(b)); m.querySelectorAll('div').forEach(d=>{ if(!d.children.length&&!d.textContent.trim()&&/grid/.test(d.getAttribute('style')||d.className)) d.remove(); }); }; if(cur.r==='today') render(); }
 /* ── 3.2.2: the community and sign-in live in riyad-social.js. Until the server has its keys, nothing changes and nothing is sent. ── */
+/* ── 3.7: the ten qira'at, mutoon and library live in qiraat.js, loaded on demand ── */
+import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>console.warn('qiraat',e));
 import('./riyad-social.js').then(m=>{ window.__athar2.RY=m.mount({L,esc,ic,num,$,sheet,toast,hapt,go,render,S,save,SCREENS,title,LOC,shareCard,cur:()=>cur,posts:ryPosts}); if(/^(riyad|account|ry)/.test(cur.r)) render(); }).catch(e=>console.warn('riyad-social',e));
 
 /* the reciter's name opens the list wherever it is shown */
