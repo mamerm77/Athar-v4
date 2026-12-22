@@ -445,7 +445,7 @@ SCREENS.qsim = (el, p) => {
   const s = Math.min(114, Math.max(1, +(p.s || Q.s || 1))), a = Math.max(1, +(p.a || 1));
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتشابهات', 'Mutashabihat'), L('الآيات المتشابهة في ألفاظها', 'Ayahs with similar wording'))}
    <div class="seg" style="margin-bottom:10px"><button type="button" class="${mode === 'phrase' ? 'on' : ''}" data-qm="phrase">${L('ابحث بعبارة', 'Search a phrase')}</button><button type="button" class="${mode === 'ayah' ? 'on' : ''}" data-qm="ayah">${L('آية وأشباهها', 'An ayah and its look-alikes')}</button></div>
-   <div data-qctl></div><div data-qbody></div><p class="note" style="margin-top:10px">${L('الآيات المتشابهة من بيانات مكتبة QUL (مجمع الملك فهد ومؤسسة Tarteel)؛ والبحث بالعبارة في نص حفص.', 'Look-alike ayahs come from the QUL similar-ayah data; phrase search runs over the Hafs text.')}</p>${DRAFT()}</div>`;
+   <div data-qctl></div><div data-qbody></div><p class="note" style="margin-top:10px">${L('الآيات المتشابهة من بيانات مكتبة QUL؛ والبحث بالعبارة في نص حفص.', 'Look-alike ayahs come from the QUL similar-ayah data; phrase search runs over the Hafs text.')}</p>${DRAFT()}</div>`;
   el.querySelectorAll('[data-qm]').forEach(b => b.onclick = () => go('qsim', { m: b.dataset.qm, s, a, j: jz }, false));
   const ctl = $('[data-qctl]', el), B = $('[data-qbody]', el);
   const mark = (txt, other) => { const ow = new Set(String(other).split(/\s+/).map(sfold)); return String(txt).split(/\s+/).map(w => ow.has(sfold(w)) ? esc(w) : `<span style="border-bottom:2px solid var(--accent);color:var(--accent)">${esc(w)}</span>`).join(' '); };
