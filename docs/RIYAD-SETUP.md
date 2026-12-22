@@ -32,5 +32,13 @@ Then redeploy.
 - **Passkeys** are tied to the web address. If you move to your own domain, set RIYAD_ORIGINS to it; people add their passkey again there.
 
 ## How it is built
-`web/riyad-social.js` screens · `web/api/riyad.js` server entry and passkeys · `web/api/_core.js` every rule · `web/api/_fire.js` Firestore.
-Tests: `node --test tools/riyad/core.test.mjs`. Local site with an in-memory database: `node tools/riyad/serve.mjs` beside the Firebase Auth emulator.
+`web/riyad-social.js` screens · `web/riyad-media.css` reels, cards and pages · `web/api/riyad.js` server entry and passkeys · `web/riyad-core.js` every rule (re-exported by `web/api/_core.js`; the browser demo runs the same file) · `web/riyad-demo.js` the demo on one device · `web/api/_fire.js` Firestore.
+Tests: `node --test tools/riyad/*.test.mjs`. Local site with an in-memory database: `node tools/riyad/serve.mjs` beside the Firebase Auth emulator.
+
+## Reels, videos, cards, pages and sharing (3.7)
+- **Posts** can be text, a photo, a card (ayah, dhikr, hadith, du‘a or plain, five colours), a video (up to 5 minutes) or a reel (up to 60 seconds). Videos are at most 15 MB.
+- **Videos** are sent in 512 KB pieces and kept in Firestore beside the other data, so nothing extra has to be set up. Playback asks for byte ranges, which iPhone Safari needs. Each view reads about two pieces per second of seeking, so for many viewers move videos to Firebase Storage or Vercel Blob later; only `vup` and `video()` in `riyad-core.js` would change.
+- **Pages**: a trusted member creates one; a moderator approves it in Review. Anyone can follow it. The owner posts as the page. An **open** page takes posts from every member, under their own name.
+- **Sharing**: Share opens a menu: to my profile, onto a page, outside ATHAR (a picture card for text and cards, the system share sheet or a copied link for photos and videos), or copy link. A link looks like `…/#ryt/<post id>`.
+- **Moderation** is the same as for other posts: a new member's first 3 posts wait; three reports hide a post, its photo and its video until a moderator decides; pages can be reported.
+- **Demo**: while the server says the community is off, the Riyad tab offers "Try the community". It runs `riyad-core.js` inside the app with a small database in IndexedDB, sample people, pages and posts, and you as moderator. Nothing is sent. Once the Vercel values above are set, the real service starts and the demo is switched off by itself.
