@@ -1174,3 +1174,10 @@ mark{background:rgba(218,175,68,.38);color:inherit;border-radius:4px;padding:0 1
 @media (max-width:340px){ #app .btn{min-width:0;white-space:normal} }
 .swhint{opacity:1}
 body.envt.envday .fs-today .hero.living .in{text-shadow:0 0 10px rgba(255,255,255,.75),0 0 2px rgba(255,255,255,.6)}
+/* 3.3.0: a soft light veil behind the day header, so the dark text stays readable while the top of the sky is still blue at Asr and sunset */
+body.envt.envday .fs-today .hero.living .in{position:relative;isolation:isolate}
+body.envt.envday .fs-today .hero.living .in::before{content:'';position:absolute;z-index:-1;left:-24px;right:-24px;top:-90px;height:460px;pointer-events:none;background:radial-gradient(90% 50% at 25% 50%,rgba(255,255,255,.46),rgba(255,255,255,.34) 55%,rgba(255,255,255,0) 100%)}
+body.envt.envday .msh-bdg.ok{color:#08321a}
+body.envt.envday .msh-bdg.prem{color:#221a0c}
+body.envt.envday .msh-cont{color:#4e3004}
+body.envt:not(.envday) .card .between .tag{color:#fff3d6}
