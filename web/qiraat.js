@@ -94,7 +94,7 @@ function startItem() {
     if (AU.dataset.u === it.u && AU.readyState >= 1) go2(); else { AU.dataset.u = it.u; AU.src = src; AU.addEventListener('loadedmetadata', go2, { once: true }); AU.load(); } };
   offlineURL(it.u).then(set, () => set(it.u)); paintNow();
 }
-function nextItem() { if (AUi + 1 < AUq.length) { AUi++; startItem(); } else { try { AU.pause(); } catch (e) {} paintNow(true); hl(null); } }
+function nextItem() { if (AUi + 1 < AUq.length) { AUi++; startItem(); } else { const f = FOL.onEnd; FOL.onEnd = null; try { AU.pause(); } catch (e) {} AUq = []; paintNow(true); hl(null); if (f) f(); } }
 AU.onended = () => nextItem();
 AU.ontimeupdate = () => {
   const it = AUq[AUi]; if (!it) return; const ms = AU.currentTime * 1000;
@@ -109,10 +109,10 @@ AU.ontimeupdate = () => {
   if (n && n.ayah !== FOL.ca) { FOL.ca = n.ayah; hl({ r: it.r, s: it.s, a: n.ayah }); paintNow(); }
 };
 AU.onerror = () => { if (!AU.getAttribute('src')) return; toast(L('تعذّر تشغيل التلاوة. قد يكون الخادم غير متاح أو يلزم اتصال بالإنترنت.', 'The recitation could not play. The server may be unavailable, or you may be offline.')); paintNow(true); };
-function playList(list, label) { AUq = list; AUi = 0; AUlabel = label || ''; startItem(); }
+function playList(list, label) { FOL.onEnd = null; AUq = list; AUi = 0; AUlabel = label || ''; startItem(); }
 /* highlight the ayah being recited in the reader (Hafs numbering from the timings) */
-function hl(x) { document.querySelectorAll('[data-qhl]').forEach(e => { e.removeAttribute('data-qhl'); e.style.boxShadow = ''; }); if (!x) return; const B = document.querySelector(`[data-qreadbody="${x.r}:${x.s}"]`); if (!B) return; const t = [...B.querySelectorAll('[data-qa]')].find(e => +e.dataset.qa === x.a); if (!t) return; t.setAttribute('data-qhl', ''); t.style.boxShadow = 'inset 0 -3px 0 var(--accent)'; const R = t.getBoundingClientRect(); if (R.top < 80 || R.bottom > innerHeight - 120) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-function stopAudio() { try { AU.pause(); } catch (e) {} AUq = []; paintNow(true); hl(null); }
+function hl(x) { document.querySelectorAll('[data-qhl]').forEach(e => { e.removeAttribute('data-qhl'); e.style.boxShadow = ''; }); if (!x) return; const T = []; document.querySelectorAll(`[data-qreadbody="${x.r}:${x.s}"]`).forEach(B => B.querySelectorAll('[data-qa]').forEach(e => { if (+e.dataset.qa === x.a) T.push(e); })); if (!T.length) return; T.forEach(t => { t.setAttribute('data-qhl', ''); t.style.boxShadow = 'inset 0 -3px 0 var(--accent)'; }); const R = T[0].getBoundingClientRect(); if (R.top < 80 || R.bottom > innerHeight - 120) T[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function stopAudio() { FOL.onEnd = null; try { AU.pause(); } catch (e) {} AUq = []; paintNow(true); hl(null); }
 function paintNow(end) { document.querySelectorAll('[data-qnow]').forEach(e => { const on = !(end || !AUq.length); e.textContent = on ? `${AU.paused ? L('متوقف', 'Paused') : L('يُتلى الآن', 'Now playing')}: ${AUq[AUi].t || AUlabel}${FOL.ca ? ' · ' + L('الآية ', 'ayah ') + num(FOL.ca) : ''}` : ''; const b = e.closest('[data-qnb]'); if (b) b.style.display = on ? '' : 'none'; }); }
 const nowBar = () => `<div class="between card" data-qnb style="padding:10px 14px;display:none"><span data-qnow class="note" aria-live="polite"></span><span class="row" style="gap:6px"><button type="button" class="chip" data-qpp aria-label="${L('إيقاف مؤقت أو متابعة', 'Pause or resume')}">${ic('play', 14)}</button><button type="button" class="chip" data-qstop>${ic('pause', 14)} ${L('إيقاف', 'Stop')}</button></span></div>`;
 const pad3 = n => String(n).padStart(3, '0');
@@ -141,6 +141,8 @@ SCREENS.qiraat = el => {
   ${tile('qconv', { r: Q.r }, 'grid', L('مطابقة عدّ الآي', 'Match ayah numbers'), L('رقم الآية في عدّ الكوفي والمدني والمكي والبصري', 'An ayah’s number in the Kufan, Madinan, Makkan and Basran counts'))}
   ${tile('qbm', {}, 'bookmark', L('علاماتي في الروايات', 'My riwayah bookmarks'), L('علامات ملوّنة وملاحظات لكل رواية، مع التصدير', 'Coloured bookmarks and notes for each riwayah, with export'))}
   ${tile('qsci', { s: Q.s || 1, a: 1 }, 'library', L('علوم الآية', 'Sciences of the ayah'), L('أسباب النزول والغريب وتوجيه القراءات لكل آية', 'Reasons for revelation, word meanings and reasons for each reading'))}
+  ${tile('qpages', { r: Q.r || 'hafs' }, 'book', L('صفحات مصاحف الروايات', 'Mushaf pages by riwayah'), L('الصفحة والسطر كما في مصحف المجمع للروايات السبع، مع التلاوة', 'Page and line as in the Complex’s mushaf for the seven riwayat, with recitation'))}
+  ${tile('qmushafs', {}, 'library', L('مصاحف الروايات العشرين', 'Mushafs of the twenty riwayat'), L('سبع داخل التطبيق وثلاث عشرة مطبوعة (PDF)', 'Seven in the app and thirteen printed (PDF)'))}
   ${tile('qtimed', {}, 'play', L('التلاوات الموقوتة', 'Timed recitations'), L('الآية وحدها بكل رواية، والمتابعة، والحفظ دون اتصال', 'One ayah in every riwayah, follow-along and offline saving'))}
   ${tile('qlisten', {}, 'headphones', L('استمع بالروايات والقراءات', 'Listen by riwayah'), L('قرّاء متقنون لكل رواية متاحة', 'Expert reciters for every riwayah available'))}
   ${tile('qmutoon', {}, 'library', L('متون القراءات والتجويد', 'Mutoon of qiraʾat and tajweed'), L('الشاطبية، الدرة، الطيبة، الجزرية، التحفة · مع وضع الحفظ', 'ash-Shatibiyyah, ad-Durrah, at-Tayyibah, al-Jazariyyah, at-Tuhfah · with a memorising mode'))}
@@ -169,7 +171,7 @@ SCREENS.qread = (el, p) => {
   const r = R7.includes(p.r) ? p.r : (Q.r || 'warsh'), s = +(p.s || Q.s || 1); Q.r = r; Q.s = s; save();
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('رواية ', 'Riwayah: ') + RNAME(r), L('نص مجمع الملك فهد · تُعدّ الآيات بعدّ الرواية', 'King Fahd Complex text · ayahs numbered in the riwayah’s own count'))}
    ${riwPicker(r, 'data-qrr')}${ensureSel(s)}
-   <div class="between" style="margin-bottom:8px"><span class="note">${L('حجم الخط', 'Text size')}</span><span class="row" style="gap:6px"><button type="button" class="chip" data-qsz="-2" aria-label="${L('تصغير', 'Smaller')}">A−</button><button type="button" class="chip" data-qsz="2" aria-label="${L('تكبير', 'Larger')}">A+</button><button type="button" class="chip" data-qfol aria-label="${L('تلاوة السورة مع المتابعة', 'Play the surah and follow along')}">${ic('headphones', 14)}</button><button type="button" class="chip" data-qopt aria-label="${L('خيارات القراءة', 'Reading options')}">${ic('settings', 14)}</button></span></div>
+   <div class="between" style="margin-bottom:8px"><span class="note">${L('حجم الخط', 'Text size')}</span><span class="row" style="gap:6px"><button type="button" class="chip" data-qsz="-2" aria-label="${L('تصغير', 'Smaller')}">A−</button><button type="button" class="chip" data-qsz="2" aria-label="${L('تكبير', 'Larger')}">A+</button><button type="button" class="chip" data-goto="qpages" data-p='{"r":"${r}","s":${s}}' aria-label="${L('عرض الصفحات', 'Page view')}">${ic('book', 14)}</button><button type="button" class="chip" data-qfol aria-label="${L('تلاوة السورة مع المتابعة', 'Play the surah and follow along')}">${ic('headphones', 14)}</button><button type="button" class="chip" data-qopt aria-label="${L('خيارات القراءة', 'Reading options')}">${ic('settings', 14)}</button></span></div>
    <div data-qbody>${loading()}</div>${nowBar()}<p class="note">${L('المس آية لتقارنها بالروايات الأخرى أو تستمع إليها.', 'Tap an ayah to compare it with the other riwayat or to listen.')}</p></div>`;
   function ensureSel(s) { return `<div data-qsel>${surahSelect(s, 'data-qs')}</div>`; }
   ensureQ().then(() => { const w = $('[data-qsel]', el); if (w) w.innerHTML = surahSelect(s, 'data-qs'); wire(); }).catch(() => wire());
@@ -689,6 +691,130 @@ SCREENS.qsci = (el, p) => {
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 
+/* ── 3.11 printed pages: the seven riwayat page by page, line by line; the other thirteen as printed PDFs ── */
+const PGD = new Map();
+function pageData(r) {
+  if (!PGD.has(r)) PGD.set(r, J('pages/' + r + '.json').then(d => { const ls = []; let n = 0; d.ld.forEach(x => { n += x; ls.push(n); }); d.ls = ls; return d; }).catch(e => { PGD.delete(r); throw e; }));
+  return PGD.get(r);
+}
+const surahOfNum = (d, n) => { let lo = 0, hi = d.n0.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (d.n0[m] <= n) lo = m; else hi = m - 1; } return lo + 1; };
+const pageOfNum = (d, n) => { let li = 0, lo = 0, hi = d.ls.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (d.ls[m] <= n) lo = m; else hi = m - 1; } li = lo; let p = 0; while (p + 1 < d.pg.length && d.pg[p + 1] <= li) p++; return p + 1; };
+const RWC = new Map();
+async function riwIndex(r, s) {
+  const k = r + ':' + s; if (RWC.has(k)) return RWC.get(k);
+  const C = await chunk(s), W = riwWords(C, r), m = new Map();
+  W.forEach((w, i) => { w.end = w.a > 0 && (i === W.length - 1 || W[i + 1].a !== w.a); w.last = i === W.length - 1; w.ha = C.h[w.o] || w.a; m.set(w.o, w); });
+  const v = { C, m }; RWC.set(k, v); return v;
+}
+const BSM = new Map();
+function basmalaOf(r) { if (!BSM.has(r)) BSM.set(r, chunk(1).then(C => { const W = riwWords(C, r), z = W.filter(w => w.a === 0); return (z.length ? z : W.filter(w => w.a === 1)).map(w => w.t).join(' '); }).catch(() => '')); return BSM.get(r); }
+async function pageLines(r, pg) {
+  const d = await pageData(r), L0 = d.pg[pg - 1], L1 = pg < d.pg.length ? d.pg[pg] : d.ls.length, out = [], need = new Set();
+  for (let li = L0; li < L1; li++) { const a = d.ls[li], b = li + 1 < d.ls.length ? d.ls[li + 1] : d.end; need.add(surahOfNum(d, a)); need.add(surahOfNum(d, b - 1)); out.push([a, b]); }
+  const IX = {}; for (const s of need) IX[s] = await riwIndex(r, s);
+  const lines = out.map(([a, b]) => { const W = []; for (let n = a; n < b; n++) { const s = surahOfNum(d, n), w = IX[s].m.get(n - d.n0[s - 1]); if (w) W.push(Object.assign({ s }, w)); } return W; }).filter(W => W.length);
+  return { d, lines, surahs: [...need].sort((x, y) => x - y) };
+}
+SCREENS.qpages = (el, p) => {
+  const r = R7.includes(p.r) ? p.r : (Q.r || 'hafs'); Q.r = r; Q.pg = Q.pg || {};
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('صفحات المصحف: ', 'Mushaf pages: ') + RSHORT(r), L('بترتيب سطور مصحف مجمع الملك فهد لهذه الرواية', 'Following the lines of the King Fahd Complex mushaf for this riwayah'))}
+   ${riwPicker(r, 'data-qpr')}
+   <div class="between" style="margin:6px 0 10px"><button type="button" class="chip" data-qpn="-1"><span class="flip">${ic('back', 14)}</span> ${L('السابقة', 'Previous')}</button><button type="button" class="tag" data-qpgo style="border:0;cursor:pointer" aria-label="${L('اذهب إلى صفحة', 'Go to a page')}">…</button><button type="button" class="chip" data-qpn="1">${L('التالية', 'Next')} <span class="flip">${ic('chev', 14)}</span></button></div>
+   <div data-qpb>${loading()}</div>${nowBar()}
+   <div class="grid2" style="margin-top:10px"><button type="button" class="btn s2" data-qpplay>${ic('headphones', 16)} ${L('تلاوة الصفحة مع المتابعة', 'Play this page')}</button><button type="button" class="btn s2" data-goto="qmushafs">${ic('book', 16)} ${L('مصاحف الروايات كلها', 'Mushafs of every riwayah')}</button></div>
+   <p class="note" style="margin-top:8px">${L('اسحب يمينًا أو يسارًا لتقليب الصفحات. المس آية لتقارنها أو تستمع إليها. السطور مستخرجة من ملفات المجمع ومطابقة لها، وليست صور الطبعة الورقية.', 'Swipe to turn pages. Tap an ayah to compare it or listen. The lines are rebuilt from the Complex’s data and checked against it; they are not pictures of the printed edition.')}</p>${DRAFT()}</div>`;
+  let pg = 1;
+  el.querySelectorAll('[data-qpr]').forEach(b => b.onclick = () => go('qpages', { r: b.dataset.qpr }, false));
+  pageData(r).then(d => {
+    pg = +p.pg || 0;
+    if (!pg && p.s) pg = pageOfNum(d, d.n0[Math.min(114, Math.max(1, +p.s)) - 1]);
+    if (!pg) pg = Q.pg[r] || 1;
+    pg = Math.min(d.pg.length, Math.max(1, pg)); draw();
+    el.querySelectorAll('[data-qpn]').forEach(b => b.onclick = () => turn(+b.dataset.qpn));
+    $('[data-qpgo]', el).onclick = () => gotoSheet(d);
+    $('[data-qpplay]', el).onclick = () => playPage();
+    const B = $('[data-qpb]', el); let x0 = null, y0 = 0;
+    B.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    B.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx > 0 ? 1 : -1); }, { passive: true });
+    function turn(k) { const n = Math.min(d.pg.length, Math.max(1, pg + k)); if (n === pg) return; pg = n; stopAudioIfPage(); draw(); }
+  }).catch(e => { const B = $('[data-qpb]', el); if (B) B.innerHTML = fail(e); });
+  function stopAudioIfPage() { if (AUq.length && AUq[0] && AUq[0].pg) { FOL.onEnd = null; stopAudio(); } }
+  function draw() {
+    Q.pg[r] = pg; save();
+    const T = $('[data-qpgo]', el); if (T) T.textContent = L('صفحة ', 'Page ') + num(pg);
+    const B = $('[data-qpb]', el); if (!B) return;
+    Promise.all([pageLines(r, pg), basmalaOf(r), ensureQ().catch(() => {})]).then(([{ d, lines, surahs }, bsm]) => {
+      if (+(Q.pg[r]) !== pg) return;
+      const RO = Q.ro || {}, paper = RO.paper === 'sepia' ? 'background:#f6ecd3;color:#3b2f1e;--accent:#8a6510' : RO.paper === 'night' ? 'background:#0c1118;color:#e8e2d0' : '';
+      let h = '', lastS = 0;
+      lines.forEach(W => {
+        const s = W[0].s;
+        if (W[0].o === 0 && s !== lastS) { h += `<div style="text-align:center;margin:10px 0 6px;padding:6px 0;border:1px solid var(--accent);border-radius:12px;font-family:'Amiri',serif;font-size:.8em;color:var(--accent)">${L('سورة ', 'Surah ')}${esc(SNM(s))}</div>`; if (s !== 1 && s !== 9 && bsm && W[0].a !== 0) h += `<div class="qpl" style="display:flex;justify-content:center;line-height:2.05;white-space:nowrap">${esc(bsm)}</div>`; }
+        lastS = W[W.length - 1].s;
+        const basm = W.every(w => w.a === 0), short = W.length <= 3 && !basm;
+        const ws = W.map(w => `<span data-qa="${w.a}" data-h="${w.ha}" data-s="${w.s}" role="button" tabindex="0" style="cursor:pointer;border-radius:5px;white-space:nowrap">${esc(w.t)}${w.mk ? ' ' + esc(w.mk) : ''}${w.end ? ' ' + AYEND(w.a) : ''}</span>`).join(basm || short ? ' ' : '');
+        h += `<div class="qpl" ${W[W.length - 1].last ? 'data-qlast' : ''} data-qreadbody="${r}:${s}" style="display:flex;gap:.18em;white-space:nowrap;justify-content:${basm || short ? 'center' : 'space-between'};line-height:2.05">${ws}</div>`;
+      });
+      const juz = '';
+      B.innerHTML = `<div class="card" style="padding:12px 10px;${paper}"><div class="qpage" dir="rtl" lang="ar" style="${qfont(r)};font-size:24px">${h}</div><div class="between" style="margin-top:8px"><span class="note">${surahs.map(s => esc(SNM(s))).join(L('، ', ', '))}</span><span class="note">${num(pg)} / ${num(d.pg.length)}${juz}</span></div></div>`;
+      fit(B);
+      B.onclick = e => { const a = e.target.closest('[data-qa]'); if (!a || +a.dataset.qa === 0) return; ayahSheet(+a.dataset.s, +a.dataset.h, r, +a.dataset.qa); };
+      B.onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-qa]'); if (a) a.click(); } };
+      if (p.a && p.s) { const t = B.querySelector(`[data-s="${+p.s}"][data-qa="${+p.a}"]`); if (t) { t.scrollIntoView({ block: 'center' }); } }
+      paintNow();
+    }).catch(e => { B.innerHTML = fail(e); });
+  }
+  function fit(B) {
+    const P = $('.qpage', B); if (!P) return; const w = P.clientWidth || 340; let f = Math.max(14, Math.min(34, w / 15)); P.style.fontSize = f + 'px';
+    for (let i = 0; i < 6; i++) { let worst = 1; P.querySelectorAll('.qpl').forEach(l => { const k = l.scrollWidth / Math.max(1, l.clientWidth); if (k > worst) worst = k; }); if (worst <= 1.01) break; f = Math.max(12, f / worst * 0.99); P.style.fontSize = f + 'px'; }
+    P.querySelectorAll('.qpl[data-qlast]').forEach(l => { let t = 0; [...l.children].forEach(c => t += c.getBoundingClientRect().width); if (t < l.clientWidth * 0.8) { l.style.justifyContent = 'center'; l.style.gap = '.35em'; } });
+  }
+  function gotoSheet(d) {
+    const w = sheet(L('اذهب إلى', 'Go to'), `<b>${L('الصفحة', 'Page')}</b><div class="row" style="gap:8px;margin:6px 0 12px"><input class="field" type="number" inputmode="numeric" min="1" max="${d.pg.length}" value="${pg}" data-qpi style="flex:1"><button type="button" class="btn" data-qpok>${L('اذهب', 'Go')}</button></div><b>${L('بداية سورة', 'Start of a surah')}</b>${surahSelect(Q.s || 1, 'data-qps')}`);
+    w.addEventListener('click', e => { if (e.target.closest('[data-qpok]')) { const v = +$('[data-qpi]', w).value; if (v >= 1 && v <= d.pg.length) { pg = v; w.close(); draw(); } } });
+    const sel = $('[data-qps]', w); if (sel) sel.onchange = () => { pg = pageOfNum(d, d.n0[+sel.value - 1]); w.close(); draw(); };
+  }
+  async function pageList(rd, at) {
+    const { lines } = await pageLines(r, at), per = new Map();
+    lines.forEach(W => W.forEach(w => { if (w.a > 0) { const x = per.get(w.s) || [Infinity, 0]; x[0] = Math.min(x[0], w.a); x[1] = Math.max(x[1], w.a); per.set(w.s, x); } }));
+    const list = [];
+    for (const [s, [a, b]] of [...per.entries()].sort((x, y) => x[0] - y[0])) {
+      let tm = []; try { tm = await timing(rd.id, s); } catch (e) {}
+      const x = tm.find(t => +t.ayah === a), y = tm.find(t => +t.ayah === b); if (!x || !y) continue;
+      list.push({ u: surahFile(rd, s), st: x.start_time, en: y.end_time, tm, r, s, pg: at, t: `${RSHORT(r)} · ${L('صفحة ', 'page ')}${num(at)} · ${rd.name}` });
+    }
+    return list;
+  }
+  async function playPage() {
+    let by; try { by = await treads(); } catch (e) { return toast(L('تعذّر الوصول إلى mp3quran.net. تحقق من الاتصال.', 'Could not reach mp3quran.net. Check your connection.')); }
+    const rd = pickRead(by, r); if (!rd) return toast(L('لا يوجد تسجيل موقوت لهذه الرواية بعد.', 'This riwayah has no timed recording yet.'));
+    const list = await pageList(rd, pg);
+    if (!list.length) return toast(L('هذه الصفحة غير موقوتة لهذا القارئ. اختر قارئًا آخر من «التلاوات الموقوتة».', 'This page is not timed for this reciter. Pick another one in Timed recitations.'));
+    const w = sheet(L('تلاوة الصفحة', 'Play this page'), `<b>${L('عند نهاية الصفحة', 'At the end of the page')}</b><div class="seg" style="margin:6px 0 12px"><button type="button" class="${Q.pgTurn ? '' : 'on'}" data-qpt="0">${L('توقف', 'Stop')}</button><button type="button" class="${Q.pgTurn ? 'on' : ''}" data-qpt="1">${L('اقلب الصفحة وتابع', 'Turn the page and carry on')}</button></div>
+      <b>${L('عند نهاية كل آية', 'At the end of each ayah')}</b><div class="seg" style="margin:6px 0 12px">${[['none', L('تابع', 'Carry on')], ['stop', L('توقف', 'Stop')], ['rep', L('كرّر الآية', 'Repeat it')]].map(([x, t]) => `<button type="button" class="${FOL.mode === x ? 'on' : ''}" data-qpm="${x}">${t}</button>`).join('')}</div>
+      <button type="button" class="btn" data-qpgo2 style="width:100%">${ic('play', 16)} ${L('ابدأ', 'Play')} · ${esc(rd.name)}</button><p class="note" style="margin-top:8px">${L('لتغيير القارئ افتح «التلاوات الموقوتة».', 'To change the reciter, open Timed recitations.')}</p>`);
+    const onEnd = () => { FOL.onEnd = null; if (!Q.pgTurn || !el.isConnected) return; pageData(r).then(async d => { if (pg >= d.pg.length) return; pg++; draw(); const l2 = await pageList(rd, pg); if (l2.length && el.isConnected) { FOL.onEnd = onEnd; playList(l2); } }); };
+    w.addEventListener('click', e => {
+      const t = e.target.closest('[data-qpt]'); if (t) { Q.pgTurn = t.dataset.qpt === '1'; save(); w.querySelectorAll('[data-qpt]').forEach(x => x.classList.toggle('on', x === t)); }
+      const m = e.target.closest('[data-qpm]'); if (m) { FOL.mode = m.dataset.qpm; w.querySelectorAll('[data-qpm]').forEach(x => x.classList.toggle('on', x === m)); }
+      if (e.target.closest('[data-qpgo2]')) { w.close(); playList(list); FOL.onEnd = onEnd; }
+    });
+  }
+};
+/* printed PDFs of the thirteen riwayat that have no digital text: islamweb's printed mushafs, opened on demand, never copied */
+const IWF = { qunbul: 'qunbol', hisham: 'hesham' };
+const IWPAGE = 'https://www.islamweb.net/ar/rewayat/%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1';
+SCREENS.qmushafs = el => {
+  const row = (k) => {
+    if (R7.includes(k)) return `<button type="button" class="li" data-goto="qpages" data-p='{"r":"${k}"}'><div class="grow"><b>${RNAME(k)}</b><div class="note">${L('صفحات وسطور مصحف المجمع داخل التطبيق، مع التلاوة والمتابعة', 'Pages and lines of the Complex’s mushaf in the app, with recitation and follow-along')}</div></div><span class="flip">${ic('chev', 16)}</span></button>`;
+    const f = IWF[k];
+    return `<div class="li" style="flex-wrap:wrap"><div class="grow"><b>${RNAME(k)}</b><div class="note">${L('مصحف مطبوع (PDF) يُفتح من إسلام ويب عند الطلب', 'A printed mushaf (PDF), opened from islamweb when you ask')}</div></div><span class="row" style="gap:6px;flex-wrap:wrap">${f ? `<a class="chip" style="text-decoration:none;color:inherit" href="https://dl2.islamweb.net/Audio_Path/quran_list/${f}/quran.pdf" target="_blank" rel="noopener">${ic('book', 13)} ${L('المصحف', 'Mushaf')}</a><a class="chip" style="text-decoration:none;color:inherit" href="https://dl2.islamweb.net/Audio_Path/quran_list/${f}/osol.pdf" target="_blank" rel="noopener">${L('أصول الرواية', 'Usul')}</a>` : `<a class="chip" style="text-decoration:none;color:inherit" href="${IWPAGE}" target="_blank" rel="noopener">${ic('book', 13)} ${L('اختر الرواية في إسلام ويب', 'Choose it on islamweb')}</a>`}</span></div>`;
+  };
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مصاحف الروايات العشرين', 'Mushafs of the twenty riwayat'), L('سبع داخل التطبيق، وثلاث عشرة مطبوعة', 'Seven in the app, thirteen printed'))}
+   ${IMAMS.map(im => `<div class="card" style="padding:6px 8px;margin-bottom:10px"><p class="note" style="margin:6px 6px 2px"><b>${L(im.ar, im.en)}</b></p>${im.rawis.map(x => row(x.k)).join('')}</div>`).join('')}
+   <button type="button" class="btn s2" data-goto="gw2q" data-p='{"f":"qiraat"}' style="width:100%">${ic('download', 16)} ${L('مصاحف أخرى من Way2Quran', 'More mushafs from Way2Quran')}</button>
+   <p class="note" style="margin-top:10px">${L('لا يحتفظ التطبيق بنسخ من هذه الملفات؛ تُفتح من مواقعها. لم تُراجع شروط استخدامها بعد. صور صفحات الطبعات الورقية لا تُضاف إلا بإذن ناشرها.', 'ATHAR keeps no copies of these files; they open from their own sites. Their terms of use have not been checked yet. Pictures of printed pages are added only with the publisher’s permission.')}</p>${DRAFT()}</div>`;
+};
 /* ── hooks into the rest of ATHAR ── */
 const _q = SCREENS.quran;
 if (_q && !_q.__qiraat) {
