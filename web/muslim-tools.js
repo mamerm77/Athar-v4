@@ -84,7 +84,7 @@ function counterHTML() {
   </div><p class="note">${L('يبقى العدّ محفوظًا إن أغلقت التطبيق. يهتز الهاتف مع كل شوط.', 'The count is kept if you close the app. The phone vibrates with each round.')}</p>`;
 }
 SCREENS.hajj = (el, p = {}) => {
-  const t = el._t || p.t || 'umrah', Lc = S.hjl = S.hjl || {};
+  const t = el._hjt || p.t || 'umrah', Lc = S.hjl = S.hjl || {};
   if (!HD().length) ensureHisn().catch(() => {});
   let body = '';
   if (t === 'umrah') body = `<p class="note" style="margin:0 0 10px">${L('خطوات العمرة بالترتيب. اضغط على الدعاء لفتحه من حصن المسلم.', 'The steps of Umrah in order. Tap a du‘a to open it from Hisn al-Muslim.')}</p>${UMRAH.map(stepCard).join('')}${DRAFT()}`;
@@ -94,9 +94,9 @@ SCREENS.hajj = (el, p = {}) => {
   else { const n = PACK.filter((_, i) => Lc[i]).length; body = `<div class="card"><div class="between"><b>${L('قائمة التجهيز', 'Packing list')}</b><span class="pill">${num(n)} / ${num(PACK.length)}</span></div><div class="prog" style="margin:10px 0 4px"><i style="width:${Math.round(n / PACK.length * 100)}%"></i></div>${PACK.map((x, i) => `<label class="li" style="cursor:pointer"><input type="checkbox" data-pk="${i}" ${Lc[i] ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"><span class="grow">${esc(L(...x))}</span></label>`).join('')}</div><button class="btn s2" data-pkreset style="width:100%">${L('امسح العلامات', 'Clear the ticks')}</button>`; }
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('دليل العمرة والحج', 'Umrah & Hajj guide'), L('الخطوات والأدعية وعدّاد الأشواط', 'Steps, du‘as and a round counter'))}${seg('t', t, [['umrah', L('العمرة', 'Umrah')], ['hajj', L('الحج', 'Hajj')], ['count', L('العدّاد', 'Counter')], ['list', L('التجهيز', 'Packing')], ['plan', L('الخطة', 'Plan')]])}${body}</div>`;
   el.onclick = e => {
-    const tb = e.target.closest('[data-t]'); if (tb) { el._t = tb.dataset.t; return SCREENS.hajj(el, p); }
+    const tb = e.target.closest('[data-t]'); if (tb) { el._hjt = tb.dataset.t; return SCREENS.hajj(el, p); }
     const h = e.target.closest('[data-hisn]'); if (h) return openHisn(h.dataset.hisn);
-    const c = e.target.closest('[data-count]'); if (c) { const C = S.hjc = S.hjc || { k: 'tawaf', n: 0 }; if (C.k !== c.dataset.count) { C.k = c.dataset.count; C.n = 0; } save(); el._t = 'count'; return SCREENS.hajj(el, p); }
+    const c = e.target.closest('[data-count]'); if (c) { const C = S.hjc = S.hjc || { k: 'tawaf', n: 0 }; if (C.k !== c.dataset.count) { C.k = c.dataset.count; C.n = 0; } save(); el._hjt = 'count'; return SCREENS.hajj(el, p); }
     const ck = e.target.closest('[data-ck]'); if (ck) { const C = S.hjc; if (C.k !== ck.dataset.ck) { C.k = ck.dataset.ck; C.n = 0; save(); } return SCREENS.hajj(el, p); }
     if (e.target.closest('[data-cplus]')) { const C = S.hjc; C.n = Math.min(7, (C.n | 0) + 1); save(); hapt(C.n === 7 ? [30, 60, 30] : 25); return SCREENS.hajj(el, p); }
     if (e.target.closest('[data-cundo]')) { const C = S.hjc; C.n = Math.max(0, (C.n | 0) - 1); save(); hapt(8); return SCREENS.hajj(el, p); }
