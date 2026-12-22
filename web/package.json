@@ -1,0 +1,7 @@
+{
+  "name": "athar-v4-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": { "@simplewebauthn/server": "^13.0.0", "firebase-admin": "^13.0.0" }
+}
