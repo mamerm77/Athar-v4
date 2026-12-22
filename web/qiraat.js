@@ -85,15 +85,40 @@ const KIND = c => c === 'f' ? L('فرش (اختلاف في الكلمة)', 'Fars
 
 /* ── audio: one shared element ── */
 const AU = new Audio(); AU.preload = 'none'; let AUq = [], AUi = 0, AUlabel = '';
-AU.onended = () => { if (AUi + 1 < AUq.length) { AUi++; AU.src = AUq[AUi].u; AU.play().catch(() => {}); paintNow(); } else paintNow(true); };
-AU.onerror = () => { toast(L('تعذّر تشغيل التلاوة. قد يكون الخادم غير متاح أو يلزم اتصال بالإنترنت.', 'The recitation could not play. The server may be unavailable, or you may be offline.')); paintNow(true); };
-function playList(list, label) { AUq = list; AUi = 0; AUlabel = label || ''; AU.src = list[0].u; AU.play().catch(() => toast(L('اضغط مرة أخرى للتشغيل', 'Tap again to play'))); paintNow(); }
-function stopAudio() { try { AU.pause(); } catch (e) {} AUq = []; paintNow(true); }
-function paintNow(end) { document.querySelectorAll('[data-qnow]').forEach(e => { const on = !(end || !AUq.length); e.textContent = on ? `${L('يُتلى الآن', 'Now playing')}: ${AUq[AUi].t || AUlabel}` : ''; const b = e.closest('[data-qbar]'); if (b) b.style.display = on ? '' : 'none'; }); }
-const nowBar = () => `<div class="between card" data-qbar style="padding:10px 14px;display:none"><span data-qnow class="note" aria-live="polite"></span><button type="button" class="chip" data-qstop>${ic('pause', 14)} ${L('إيقاف', 'Stop')}</button></div>`;
+/* an item is { u, t } for a whole file, { u, t, st, en } for one ayah inside a surah file (ms),
+   or { u, t, tm, r, s } for a whole surah that follows along with mp3quran ayah timings */
+const FOL = { mode: 'none', ca: null };
+function startItem() {
+  const it = AUq[AUi]; if (!it) return; FOL.ca = null;
+  const set = src => { const go2 = () => { if (it.st != null) { try { AU.currentTime = it.st / 1000; } catch (e) {} } AU.play().catch(() => toast(L('اضغط مرة أخرى للتشغيل', 'Tap again to play'))); };
+    if (AU.dataset.u === it.u && AU.readyState >= 1) go2(); else { AU.dataset.u = it.u; AU.src = src; AU.addEventListener('loadedmetadata', go2, { once: true }); AU.load(); } };
+  offlineURL(it.u).then(set, () => set(it.u)); paintNow();
+}
+function nextItem() { if (AUi + 1 < AUq.length) { AUi++; startItem(); } else { try { AU.pause(); } catch (e) {} paintNow(true); hl(null); } }
+AU.onended = () => nextItem();
+AU.ontimeupdate = () => {
+  const it = AUq[AUi]; if (!it) return; const ms = AU.currentTime * 1000;
+  if (it.en != null && ms >= it.en) return nextItem();
+  if (!it.tm) return;
+  const c = FOL.ca != null ? it.tm.find(x => x.ayah === FOL.ca) : null;
+  if (c && ms >= c.end_time && ms < c.end_time + 1500) {
+    if (FOL.mode === 'rep') { AU.currentTime = c.start_time / 1000; return; }
+    if (FOL.mode === 'stop') { AU.pause(); FOL.ca = null; paintNow(); return; }
+  }
+  const n = it.tm.find(x => ms >= x.start_time && ms < x.end_time) || (c && ms < c.end_time + 1500 ? c : null);
+  if (n && n.ayah !== FOL.ca) { FOL.ca = n.ayah; hl({ r: it.r, s: it.s, a: n.ayah }); paintNow(); }
+};
+AU.onerror = () => { if (!AU.getAttribute('src')) return; toast(L('تعذّر تشغيل التلاوة. قد يكون الخادم غير متاح أو يلزم اتصال بالإنترنت.', 'The recitation could not play. The server may be unavailable, or you may be offline.')); paintNow(true); };
+function playList(list, label) { AUq = list; AUi = 0; AUlabel = label || ''; startItem(); }
+/* highlight the ayah being recited in the reader (Hafs numbering from the timings) */
+function hl(x) { document.querySelectorAll('[data-qhl]').forEach(e => { e.removeAttribute('data-qhl'); e.style.boxShadow = ''; }); if (!x) return; const B = document.querySelector(`[data-qreadbody="${x.r}:${x.s}"]`); if (!B) return; const t = [...B.querySelectorAll('[data-qa]')].find(e => +e.dataset.qa === x.a); if (!t) return; t.setAttribute('data-qhl', ''); t.style.boxShadow = 'inset 0 -3px 0 var(--accent)'; const R = t.getBoundingClientRect(); if (R.top < 80 || R.bottom > innerHeight - 120) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function stopAudio() { try { AU.pause(); } catch (e) {} AUq = []; paintNow(true); hl(null); }
+function paintNow(end) { document.querySelectorAll('[data-qnow]').forEach(e => { const on = !(end || !AUq.length); e.textContent = on ? `${AU.paused ? L('متوقف', 'Paused') : L('يُتلى الآن', 'Now playing')}: ${AUq[AUi].t || AUlabel}${FOL.ca ? ' · ' + L('الآية ', 'ayah ') + num(FOL.ca) : ''}` : ''; const b = e.closest('[data-qnb]'); if (b) b.style.display = on ? '' : 'none'; }); }
+const nowBar = () => `<div class="between card" data-qnb style="padding:10px 14px;display:none"><span data-qnow class="note" aria-live="polite"></span><span class="row" style="gap:6px"><button type="button" class="chip" data-qpp aria-label="${L('إيقاف مؤقت أو متابعة', 'Pause or resume')}">${ic('play', 14)}</button><button type="button" class="chip" data-qstop>${ic('pause', 14)} ${L('إيقاف', 'Stop')}</button></span></div>`;
 const pad3 = n => String(n).padStart(3, '0');
 const eaURL = (rec, s, v) => `https://everyayah.com/data/${rec}/${pad3(s)}${pad3(v)}.mp3`;
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-qstop]')) stopAudio(); });
+document.addEventListener('click', e => { if (!e.target.closest) return; if (e.target.closest('[data-qstop]')) stopAudio(); if (e.target.closest('[data-qpp]') && AUq.length) { if (AU.paused) AU.play().catch(() => {}); else AU.pause(); setTimeout(paintNow, 50); } });
+AU.onpause = AU.onplay = () => paintNow();
 
 /* mp3quran: reciters for a riwayah (live list, cached for the session) */
 const MPQ = new Map();
@@ -115,6 +140,7 @@ SCREENS.qiraat = el => {
   ${tile('qsim', {}, 'copy', L('المتشابهات', 'Mutashabihat'), L('كل مواضع العبارة، والآيات المتشابهة مع تسطير المختلف', 'Every place a phrase occurs, and look-alike ayahs with the differing words underlined'))}
   ${tile('qconv', { r: Q.r }, 'grid', L('مطابقة عدّ الآي', 'Match ayah numbers'), L('رقم الآية في عدّ الكوفي والمدني والمكي والبصري', 'An ayah’s number in the Kufan, Madinan, Makkan and Basran counts'))}
   ${tile('qbm', {}, 'bookmark', L('علاماتي في الروايات', 'My riwayah bookmarks'), L('علامات ملوّنة وملاحظات لكل رواية، مع التصدير', 'Coloured bookmarks and notes for each riwayah, with export'))}
+  ${tile('qtimed', {}, 'play', L('التلاوات الموقوتة', 'Timed recitations'), L('الآية وحدها بكل رواية، والمتابعة، والحفظ دون اتصال', 'One ayah in every riwayah, follow-along and offline saving'))}
   ${tile('qlisten', {}, 'headphones', L('استمع بالروايات والقراءات', 'Listen by riwayah'), L('قرّاء متقنون لكل رواية متاحة', 'Expert reciters for every riwayah available'))}
   ${tile('qmutoon', {}, 'library', L('متون القراءات والتجويد', 'Mutoon of qiraʾat and tajweed'), L('الشاطبية، الدرة، الطيبة، الجزرية، التحفة · مع وضع الحفظ', 'ash-Shatibiyyah, ad-Durrah, at-Tayyibah, al-Jazariyyah, at-Tuhfah · with a memorising mode'))}
   ${tile('qpath', {}, 'sparkle', L('طلب العلم: منهج القراءات', 'Seeking knowledge: a qiraʾat path'), L('من التجويد إلى العشر الكبرى، خطوة خطوة', 'From tajweed to the major ten, step by step'))}
@@ -142,7 +168,7 @@ SCREENS.qread = (el, p) => {
   const r = R7.includes(p.r) ? p.r : (Q.r || 'warsh'), s = +(p.s || Q.s || 1); Q.r = r; Q.s = s; save();
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('رواية ', 'Riwayah: ') + RNAME(r), L('نص مجمع الملك فهد · تُعدّ الآيات بعدّ الرواية', 'King Fahd Complex text · ayahs numbered in the riwayah’s own count'))}
    ${riwPicker(r, 'data-qrr')}${ensureSel(s)}
-   <div class="between" style="margin-bottom:8px"><span class="note">${L('حجم الخط', 'Text size')}</span><span class="row" style="gap:6px"><button type="button" class="chip" data-qsz="-2" aria-label="${L('تصغير', 'Smaller')}">A−</button><button type="button" class="chip" data-qsz="2" aria-label="${L('تكبير', 'Larger')}">A+</button><button type="button" class="chip" data-qopt aria-label="${L('خيارات القراءة', 'Reading options')}">${ic('settings', 14)}</button></span></div>
+   <div class="between" style="margin-bottom:8px"><span class="note">${L('حجم الخط', 'Text size')}</span><span class="row" style="gap:6px"><button type="button" class="chip" data-qsz="-2" aria-label="${L('تصغير', 'Smaller')}">A−</button><button type="button" class="chip" data-qsz="2" aria-label="${L('تكبير', 'Larger')}">A+</button><button type="button" class="chip" data-qfol aria-label="${L('تلاوة السورة مع المتابعة', 'Play the surah and follow along')}">${ic('headphones', 14)}</button><button type="button" class="chip" data-qopt aria-label="${L('خيارات القراءة', 'Reading options')}">${ic('settings', 14)}</button></span></div>
    <div data-qbody>${loading()}</div>${nowBar()}<p class="note">${L('المس آية لتقارنها بالروايات الأخرى أو تستمع إليها.', 'Tap an ayah to compare it with the other riwayat or to listen.')}</p></div>`;
   function ensureSel(s) { return `<div data-qsel>${surahSelect(s, 'data-qs')}</div>`; }
   ensureQ().then(() => { const w = $('[data-qsel]', el); if (w) w.innerHTML = surahSelect(s, 'data-qs'); wire(); }).catch(() => wire());
@@ -150,13 +176,14 @@ SCREENS.qread = (el, p) => {
   el.querySelectorAll('[data-qrr]').forEach(b => b.onclick = () => go('qread', { r: b.dataset.qrr, s }, false));
   el.querySelectorAll('[data-qsz]').forEach(b => b.onclick = () => { Q.size = Math.max(18, Math.min(44, (Q.size || 26) + +b.dataset.qsz)); save(); const bd = $('[data-qbody] .qtext', el); if (bd) bd.style.fontSize = Q.size + 'px'; });
   $('[data-qopt]', el).onclick = () => readOpts(() => go('qread', { r, s }, false));
+  $('[data-qfol]', el).onclick = () => folSheet(r, s);
   chunk(s).then(C => {
     const A = riwAyahs(C, r); let h = '';
     if (A.has(0)) h += `<p style="text-align:center;margin:4px 0 14px;opacity:.9">${A.get(0).map(w => esc(w.t + w.mk)).join(' ')}</p>`;
-    h += [...A.entries()].filter(([a]) => a > 0).map(([a, W]) => `<span data-qa="${a}" data-o="${W[0].o}" role="button" tabindex="0" style="cursor:pointer;border-radius:6px;${Q.bm[bmKey(r, s, a)] ? 'background:' + bmBg(Q.bm[bmKey(r, s, a)].c) : ''}">${W.map(w => esc(w.t) + (w.mk ? ' ' + esc(w.mk) : '')).join(' ')} ${AYEND(a)}</span>`).join(' ');
+    h += [...A.entries()].filter(([a]) => a > 0).map(([a, W]) => `<span data-qa="${a}" data-o="${W[0].o}" data-h="${C.h[W[0].o] || a}" role="button" tabindex="0" style="cursor:pointer;border-radius:6px;${Q.bm[bmKey(r, s, a)] ? 'background:' + bmBg(Q.bm[bmKey(r, s, a)].c) : ''}">${W.map(w => esc(w.t) + (w.mk ? ' ' + esc(w.mk) : '')).join(' ')} ${AYEND(a)}</span>`).join(' ');
     const B = $('[data-qbody]', el); if (!B) return;
     const RO = Q.ro || {}, two = RO.cols && innerWidth >= 700, paper = RO.paper === 'sepia' ? 'background:#f6ecd3;color:#3b2f1e;--accent:#8a6510;padding:14px 16px;border-radius:14px' : RO.paper === 'night' ? 'background:#0c1118;color:#e8e2d0;padding:14px 16px;border-radius:14px' : '';
-    B.innerHTML = `<div class="card"><div class="qtext" dir="rtl" lang="ar" style="${paper};${qfont(r)};font-size:${Q.size || 26}px;line-height:${RO.lh || 2.15};text-align:justify;${two ? 'column-count:2;column-gap:32px;column-rule:1px solid rgba(127,127,127,.25)' : ''}">${h}</div></div><p class="note">${L('عدد آيات السورة في هذه الرواية: ', 'Ayahs in this surah in this riwayah: ')}${num([...A.keys()].filter(a => a > 0).length)}</p>`;
+    B.innerHTML = `<div class="card"><div class="qtext" data-qreadbody="${r}:${s}" dir="rtl" lang="ar" style="${paper};${qfont(r)};font-size:${Q.size || 26}px;line-height:${RO.lh || 2.15};text-align:justify;${two ? 'column-count:2;column-gap:32px;column-rule:1px solid rgba(127,127,127,.25)' : ''}">${h}</div></div><p class="note">${L('عدد آيات السورة في هذه الرواية: ', 'Ayahs in this surah in this riwayah: ')}${num([...A.keys()].filter(a => a > 0).length)}</p>`;
     B.onclick = e => { const a = e.target.closest('[data-qa]'); if (!a) return; const o = +a.dataset.o, ha = C.h[o] || 1; ayahSheet(s, ha, r, +a.dataset.qa); };
     B.onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-qa]'); if (a) a.click(); } };
     if (p.a) { const t = B.querySelector(`[data-qa="${+p.a}"]`); if (t) { t.scrollIntoView({ block: 'center' }); t.style.outline = '2px solid var(--accent)'; setTimeout(() => { t.style.outline = ''; }, 2400); } }
@@ -173,7 +200,7 @@ function readOpts(done) {
   w.addEventListener('click', e => { const b = e.target.closest('[data-qro]'); if (!b) return; RO[b.dataset.qro] = JSON.parse(b.dataset.v); save(); w.querySelectorAll(`[data-qro="${b.dataset.qro}"]`).forEach(x => x.classList.toggle('on', x === b)); done && done(); });
 }
 function ayahSheet(s, ha, r, ra) {
-  const w = sheet(`${esc(SNM(s))} · ${RSHORT(r)} ${num(ra)} · ${L('حفص', 'Hafs')} ${num(ha)}`, `<div class="grid2"><button type="button" class="btn s2" data-x2 data-goto="qcmp" data-p='{"s":${s},"a":${ha}}'>${ic('layers', 16)} ${L('قارن', 'Compare')}</button><button type="button" class="btn s2" data-qplay>${ic('play', 16)} ${L('استمع', 'Listen')}</button><button type="button" class="btn s2" data-qbmk>${ic('bookmark', 16)} ${Q.bm[bmKey(r, s, ra)] ? L('عدّل العلامة', 'Edit bookmark') : L('علامة وملاحظة', 'Bookmark or note')}</button><button type="button" class="btn s2" data-x2 data-goto="qsim" data-p='{"m":"ayah","s":${s},"a":${ha}}'>${ic('copy', 16)} ${L('المتشابهات', 'Look-alikes')}</button></div><p class="note" style="margin-top:8px">${L('التلاوة بالآية متاحة لحفص وورش؛ وللروايات الأخرى تلاوة السورة كاملة.', 'Ayah-by-ayah recitation exists for Hafs and Warsh; for the other riwayat you can hear the whole surah.')}</p>`);
+  const w = sheet(`${esc(SNM(s))} · ${RSHORT(r)} ${num(ra)} · ${L('حفص', 'Hafs')} ${num(ha)}`, `<div class="grid2"><button type="button" class="btn s2" data-x2 data-goto="qcmp" data-p='{"s":${s},"a":${ha}}'>${ic('layers', 16)} ${L('قارن', 'Compare')}</button><button type="button" class="btn s2" data-qplay>${ic('play', 16)} ${L('استمع', 'Listen')}</button><button type="button" class="btn s2" data-qbmk>${ic('bookmark', 16)} ${Q.bm[bmKey(r, s, ra)] ? L('عدّل العلامة', 'Edit bookmark') : L('علامة وملاحظة', 'Bookmark or note')}</button><button type="button" class="btn s2" data-x2 data-goto="qsim" data-p='{"m":"ayah","s":${s},"a":${ha}}'>${ic('copy', 16)} ${L('المتشابهات', 'Look-alikes')}</button></div><p class="note" style="margin-top:8px">${L('تُسمع الآية وحدها لكل رواية لها تسجيل موقوت في mp3quran.net؛ وإلا فتُفتح تلاوة السورة كاملة.', 'You hear the ayah alone in every riwayah that has a timed recording on mp3quran.net; otherwise the whole surah opens.')}</p>`);
   w.addEventListener('click', e => {
     if (e.target.closest('[data-x2]')) w.close();
     if (e.target.closest('[data-qplay]')) { w.close(); listenAyah(s, ha, r); }
@@ -183,8 +210,7 @@ function ayahSheet(s, ha, r, ra) {
 function listenAyah(s, ha, r) {
   if (r === 'hafs') return playList([{ u: eaURL(S.reciter && !/^warsh\//.test(S.reciter) ? S.reciter : 'Alafasy_128kbps', s, ha), t: RNAME('hafs') }]);
   if (r === 'warsh') return playList([{ u: eaURL(EA_WARSH[0][0], s, ha), t: RNAME('warsh') + ' · ' + EA_WARSH[0][1] }]);
-  const ids = (RAWI[r] && RAWI[r].mp3) || []; if (!ids.length) return toast(L('لا توجد تلاوة متاحة لهذه الرواية بعد.', 'No recitation for this riwayah yet.'));
-  go('qlisten', { rw: ids[0], s });
+  ayahSeg(r, s, ha).then(it => { if (it) return playList([it]); const ids = (RAWI[r] && RAWI[r].mp3) || []; if (!ids.length) return toast(L('لا توجد تلاوة متاحة لهذه الرواية بعد.', 'No recitation for this riwayah yet.')); go('qlisten', { rw: ids[0], s }); });
 }
 
 /* ── compare ── */
@@ -192,6 +218,7 @@ SCREENS.qcmp = (el, p) => {
   const s = Math.min(114, Math.max(1, +(p.s || 1))); let a = Math.max(1, +(p.a || 1));
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مقارنة الروايات', 'Compare the riwayat'), L('الآية بعدّ حفص؛ وتُذكر أرقامها في كل رواية', 'Ayah numbered as in Hafs; each riwayah’s own number is shown'))}
    <div data-qsel>${surahSelect(s, 'data-qs')}</div><div class="between" style="margin-bottom:10px"><button type="button" class="chip" data-qnav="-1"><span class="flip">${ic('back', 14)}</span> ${L('السابقة', 'Previous')}</button><span class="tag" data-qan></span><button type="button" class="chip" data-qnav="1">${L('التالية', 'Next')} <span class="flip">${ic('chev', 14)}</span></button></div>
+   <button type="button" class="btn s2" data-qhearall style="width:100%;margin-bottom:10px">${ic('headphones', 16)} ${L('استمع إلى الآية بكل رواية', 'Hear this ayah in every riwayah')}</button>
    <div data-qbody>${loading()}</div>${nowBar()}
    <div class="card"><b>${L('دليل الألوان', 'Colour key')}</b><p class="note" style="margin-top:6px"><span style="background:rgba(217,72,78,.22);border-radius:6px;padding:0 6px">${L('فرش', 'Farsh')}</span> ${L('اختلاف في الكلمة نفسها', 'a difference in the word itself')} · <span style="background:rgba(201,162,39,.28);border-radius:6px;padding:0 6px">${L('همز', 'Hamzah')}</span> ${L('همز أو تسهيل أو إبدال', 'hamzah, easing or substitution')}</p><p class="note">${L('تُستخرج الفروق آليًّا من نصوص مجمع الملك فهد، ولا تشمل كل الأصول (كالمدود والإمالة والإدغام)، وتلك تظهر في نص كل رواية.', 'The differences are found automatically from the King Fahd Complex texts. They leave out most usul (madd, imalah, idgham), which show in each riwayah’s own text.')}</p>${DRAFT()}</div></div>`;
   ensureQ().then(() => { $('[data-qsel]', el).innerHTML = surahSelect(s, 'data-qs'); $('[data-qs]', el).onchange = e => go('qcmp', { s: +e.target.value, a: 1 }, false); }).catch(() => {});
@@ -212,6 +239,7 @@ SCREENS.qcmp = (el, p) => {
       $('[data-qbody]', el).innerHTML = `<p class="note" style="margin-bottom:8px">${nd ? L(`${num(nd)} كلمة تختلف في هذه الآية. المس الكلمة المظللة لتعرف من قرأ بكل وجه.`, `${nd} ${nd === 1 ? 'word differs' : 'words differ'} in this ayah. Tap a highlighted word to see who reads each form.`) : L('لا اختلاف مكتوبًا في كلمات هذه الآية بين الروايات السبع، سوى ما يظهر من الأصول في الرسم.', 'No written word differences between the seven riwayat here, apart from the usul visible in each text.')}</p>${cards}`;
     };
     draw();
+    $('[data-qhearall]', el).onclick = () => hearAll(s, a);
     el.querySelectorAll('[data-qnav]').forEach(b => b.onclick = () => { const n = a + +b.dataset.qnav; if (n < 1) return s > 1 ? go('qcmp', { s: s - 1, a: 999 }, false) : 0; if (n > maxA) return s < 114 ? go('qcmp', { s: s + 1, a: 1 }, false) : 0; a = n; draw(); });
     $('[data-qbody]', el).addEventListener('click', e => {
       const w = e.target.closest('[data-qw]'); if (w) return wordSheet(C, +w.dataset.qw);
@@ -558,6 +586,75 @@ async function matnLinks(s, kinds) {
   }
   return out;
 }
+
+/* ── 3.9 audio for every riwayah: mp3quran.net ayah timings (streamed, never copied) ── */
+const RWRX = [['hafs', /^حفص/], ['shubah', /شعبة/], ['warsh', /^ورش/], ['qalun', /^قالون/], ['bazzi', /البزي/], ['qunbul', /قنبل/], ['duri', /الدوري عن أبي عمرو/], ['susi', /السوسي/], ['hisham', /هشام/], ['ibndhakwan', /ذكوان/], ['khalaf', /خلف عن حمزة/], ['khallad', /خلاد/], ['abualharith', /الحارث/], ['durikisai', /الدوري عن الكسائي/], ['ibnwardan', /وردان/], ['ibnjammaz', /جماز/], ['ruways', /رويس/], ['rawh', /روح/], ['ishaq', /إسحاق/], ['idris', /إدريس/]];
+const MPAPI = 'https://www.mp3quran.net/api/v3/';
+let TRP = null; const TTP = new Map();
+function treads() { if (!TRP) TRP = fetch(MPAPI + 'ayat_timing/reads').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => { const by = {}; (list || []).forEach(x => { const rw = String(x.rewaya || ''); RWRX.forEach(([k, rx]) => { if (rx.test(rw)) (by[k] = by[k] || []).push({ id: x.id, name: x.name, rw, folder: String(x.folder_url || '').replace(/^http:/, 'https:'), n: +x.soar_count || 0 }); }); }); return by; }).catch(e => { TRP = null; throw e; }); return TRP; }
+function timing(read, s) { const k = read + ':' + s; if (!TTP.has(k)) TTP.set(k, fetch(`${MPAPI}ayat_timing?surah=${s}&read=${read}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => Array.isArray(a) ? a.filter(x => x && x.end_time > x.start_time) : []).catch(e => { TTP.delete(k); throw e; })); return TTP.get(k); }
+const surahFile = (rd, s) => rd.folder + pad3(s) + '.mp3';
+/* the reciter chosen for a rawi, else the first one with all 114 surahs timed */
+function pickRead(by, k) { const L2 = by[k] || []; Q.tr = Q.tr || {}; return L2.find(x => x.id === Q.tr[k]) || L2.find(x => x.n >= 114) || L2[0] || null; }
+/* mp3quran numbers each recording in its own riwayah's count, so a Hafs ayah maps to one or more ayahs of that riwayah */
+async function rawiNums(k, s, ha) { if (k === 'hafs' || !R7.includes(k)) return [ha]; const C = await chunk(s); return [...new Set(riwWords(C, k).filter(w => C.h[w.o] === ha).map(w => w.a))].filter(Boolean).sort((x, y) => x - y); }
+async function ayahSeg(k, s, ha) {
+  try { const by = await treads(), rd = pickRead(by, k); if (!rd) return null; const nums = await rawiNums(k, s, ha); if (!nums.length) return null;
+    const tm = await timing(rd.id, s), x = tm.find(t => +t.ayah === nums[0]), y = tm.find(t => +t.ayah === nums[nums.length - 1]); if (!x || !y) return null;
+    return { u: surahFile(rd, s), st: x.start_time, en: y.end_time, t: `${RSHORT(k)} ${nums.map(num).join('–')} · ${rd.name}` }; } catch (e) { return null; }
+}
+async function hearAll(s, ha) {
+  toast(L('جارٍ تجهيز التلاوات…', 'Getting the recitations ready…'));
+  let by; try { by = await treads(); } catch (e) { return toast(L('تعذّر الوصول إلى mp3quran.net. تحقق من الاتصال.', 'Could not reach mp3quran.net. Check your connection.')); }
+  const order = R7, list = [], miss = [];
+  for (const k of order) { if (!by[k]) { miss.push(k); continue; } const it = await ayahSeg(k, s, ha); if (it) list.push(it); else miss.push(k); }
+  if (!list.length) return toast(L('لا توجد تسجيلات موقوتة لهذه الآية.', 'No timed recordings for this ayah.'));
+  playList(list, L('الآية بكل رواية', 'This ayah in every riwayah'));
+  const w = sheet(L('الآية بكل رواية', 'This ayah in every riwayah'), `<p class="note">${L('تُتلى الآية بالترتيب بكل رواية لها تسجيل موقوت:', 'The ayah plays in turn in each riwayah that has a timed recording:')}</p><ol style="margin:6px 0 10px;padding-inline-start:20px">${list.map(x => `<li>${esc(x.t)}</li>`).join('')}</ol>${miss.length ? `<p class="note">${L('بلا تسجيل موقوت لهذه الآية: ', 'No timed recording for this ayah: ')}${miss.map(RSHORT).join(L('، ', ', '))}</p>` : ''}<p class="note">${L('الروايات الثلاث عشرة الأخرى ليس لها نص رقمي بعد، فلا تُطابق آياتها.', 'The other 13 riwayat have no digital text yet, so their ayahs cannot be matched.')}</p><p class="note">${L('التوقيت من mp3quran.net، ويُبث الصوت مباشرة ولا يُنسخ.', 'Timings come from mp3quran.net; the audio streams and is not copied.')}</p>${nowBar()}`);
+  paintNow();
+}
+/* follow-along: the whole surah with the playing ayah marked; stop or repeat at the end of each ayah */
+async function folSheet(k, s) {
+  const w = sheet(L('تلاوة السورة مع المتابعة', 'Play the surah and follow along'), `<div data-qfb>${loading()}</div>`), B = $('[data-qfb]', w);
+  let by; try { by = await treads(); } catch (e) { B.innerHTML = `<p class="note">${L('تعذّر الوصول إلى mp3quran.net. تحقق من الاتصال.', 'Could not reach mp3quran.net. Check your connection.')}</p>`; return; }
+  const L2 = (by[k] || []).filter(x => x.n > 0);
+  if (!L2.length) { const ids = (RAWI[k] && RAWI[k].mp3) || []; B.innerHTML = `<p class="note">${L('لا يوجد بعدُ تسجيل موقوت لهذه الرواية، فلا تمكن متابعة الآيات. يمكنك سماع السورة كاملة.', 'This riwayah has no timed recording yet, so the ayahs cannot be followed. You can hear the whole surah.')}</p>${ids.length ? `<button type="button" class="btn s2" data-x2 data-goto="qlisten" data-p='{"rw":${ids[0]},"s":${s}}' style="width:100%">${ic('headphones', 16)} ${L('السورة كاملة', 'Whole surah')}</button>` : ''}`; w.addEventListener('click', e => { if (e.target.closest('[data-x2]')) w.close(); }); return; }
+  const cur = pickRead(by, k);
+  const seg = (k2, opts, v) => `<div class="seg" style="margin:6px 0 12px">${opts.map(([x, t]) => `<button type="button" class="${v === x ? 'on' : ''}" data-qfm2="${k2}" data-v="${x}">${t}</button>`).join('')}</div>`;
+  B.innerHTML = `<b>${L('القارئ', 'Reciter')}</b><select class="field" data-qfr style="margin:6px 0 12px">${L2.map(x => `<option value="${x.id}" ${x.id === cur.id ? 'selected' : ''}>${esc(x.name)}${x.n < 114 ? ` (${num(x.n)} ${L('سورة', 'surahs')})` : ''}</option>`).join('')}</select>
+    <b>${L('عند نهاية كل آية', 'At the end of each ayah')}</b>${seg('mode', [['none', L('تابع', 'Carry on')], ['stop', L('توقف', 'Stop')], ['rep', L('كرّر الآية', 'Repeat it')]], FOL.mode)}
+    <div class="grid2"><button type="button" class="btn" data-qfgo>${ic('play', 16)} ${L('ابدأ', 'Play')}</button><button type="button" class="btn s2" data-qfdl>${ic('download', 16)} ${L('احفظ للاستماع دون اتصال', 'Save for offline')}</button></div>
+    <p class="note" style="margin-top:8px" data-qfnote>${L('تُعلَّم الآية المتلوّة في النص. يتبع التوقيت عدّ الرواية نفسها.', 'The ayah being recited is marked in the text. Timings follow the riwayah’s own ayah count.')}</p>${DRAFT()}`;
+  const sel = $('[data-qfr]', w); sel.onchange = () => { Q.tr = Q.tr || {}; Q.tr[k] = +sel.value; save(); };
+  w.addEventListener('click', async e => {
+    const m = e.target.closest('[data-qfm2]'); if (m) { FOL.mode = m.dataset.v; w.querySelectorAll('[data-qfm2]').forEach(x => x.classList.toggle('on', x === m)); if (AUq[AUi] && AUq[AUi].tm && AU.paused && FOL.mode !== 'stop') AU.play().catch(() => {}); }
+    const rd = L2.find(x => x.id === +sel.value) || cur;
+    if (e.target.closest('[data-qfgo]')) { let tm = []; try { tm = await timing(rd.id, s); } catch (er) {} if (!tm.length) return toast(L('هذه السورة غير موقوتة لهذا القارئ. اختر قارئًا آخر.', 'This surah is not timed for this reciter. Pick another reciter.')); w.close(); playList([{ u: surahFile(rd, s), t: `${RSHORT(k)} · ${rd.name}`, tm, r: k, s }]); }
+    if (e.target.closest('[data-qfdl]')) { const n = $('[data-qfnote]', w); n.textContent = L('جارٍ الحفظ…', 'Saving…'); saveOffline(surahFile(rd, s)).then(mb => { n.textContent = L(`حُفظت السورة (${num(mb.toFixed(1))} م.ب). تُشغَّل من الجهاز بعد الآن.`, `Saved (${mb.toFixed(1)} MB). It now plays from this device.`); }, er => { n.textContent = L('تعذّر الحفظ: لا يسمح الخادم بحفظ الملف أو لا توجد مساحة كافية.', 'Could not save: the server does not allow it, or there is not enough space.'); }); }
+  });
+}
+/* offline: whole surah files in the shared audio cache the service worker keeps */
+const QAC = 'athar-audio-qiraat-v1';
+async function offlineURL(u) { if (!self.caches) return u; const c = await caches.open(QAC), r = await c.match(u); return r ? URL.createObjectURL(await r.blob()) : u; }
+async function saveOffline(u) { const c = await caches.open(QAC); let r = await c.match(u); if (!r) { const f = await fetch(u, { mode: 'cors' }); if (!f.ok) throw new Error(f.status); await c.put(u, f.clone()); r = f; } const b = await r.clone().blob(); Q.off = Q.off || {}; Q.off[u] = b.size; save(); return b.size / 1048576; }
+async function dropOffline(u) { const c = await caches.open(QAC); await c.delete(u); if (Q.off) delete Q.off[u]; save(); }
+/* coverage: which rawis have timed recordings, and saved surahs */
+SCREENS.qtimed = el => {
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('التلاوات الموقوتة', 'Timed recitations'), L('تسجيلات بتوقيت كل آية من mp3quran.net', 'Recordings with each ayah timed, from mp3quran.net'))}<div data-qbody>${loading()}</div>${nowBar()}</div>`;
+  const B = $('[data-qbody]', el);
+  const draw = async () => {
+    let by; try { by = await treads(); } catch (e) { B.innerHTML = fail(e); return; }
+    const off = Object.entries(Q.off || {});
+    B.innerHTML = IMAMS.map(im => `<div class="eyebrow" style="margin:12px 0 6px">${L(im.ar, im.en)}</div>` + im.rawis.map(r => { const L2 = by[r.k] || [], cur = pickRead(by, r.k); return `<div class="li"><div class="grow"><b>${RSHORT(r.k)}</b><div class="note">${L2.length ? L(`${num(L2.length)} تسجيل موقوت · المختار: `, `${L2.length} timed ${L2.length === 1 ? 'recording' : 'recordings'} · chosen: `) + esc(cur.name) : L('لا يوجد تسجيل موقوت بعد', 'No timed recording yet')}</div></div>${L2.length ? `<button type="button" class="chip" data-qtpick="${r.k}">${L('اختر', 'Choose')}</button>` : ''}</div>`; }).join('')).join('')
+      + `<div class="eyebrow" style="margin:16px 0 6px">${L('محفوظ على الجهاز', 'Saved on this device')} · ${num(off.length)}</div>` + (off.length ? off.map(([u, b]) => `<div class="li"><div class="grow note" dir="ltr">${esc(u.split('/audio/')[1] || u)} · ${(b / 1048576).toFixed(1)} MB</div><button type="button" class="chip" data-qtdel="${esc(u)}">${L('احذف', 'Delete')}</button></div>`).join('') : `<p class="note">${L('لا شيء بعد. احفظ سورة من «تلاوة السورة مع المتابعة» في القارئ.', 'Nothing yet. Save a surah from “Play the surah and follow along” in the reader.')}</p>`)
+      + `<p class="note" style="margin-top:12px">${L('يتبع التوقيت عدّ كل رواية. تُبث التلاوات من mp3quran.net ولا تُنسخ، ولا ينشر الموقع شروط استخدام لخدمته.', 'Timings follow each riwayah’s own ayah count. Recordings stream from mp3quran.net and are not copied; the site publishes no terms for its service.')}</p>`;
+  };
+  B.addEventListener('click', async e => {
+    const pk = e.target.closest('[data-qtpick]'); if (pk) { const k = pk.dataset.qtpick, by = await treads(), L2 = by[k] || []; const w = sheet(RSHORT(k), L2.map(x => `<button type="button" class="li" data-qtset="${x.id}"><div class="grow"><b>${esc(x.name)}</b><div class="note">${esc(x.rw)} · ${num(x.n)} ${L('سورة', 'surahs')}</div></div></button>`).join('')); w.addEventListener('click', ev => { const b = ev.target.closest('[data-qtset]'); if (!b) return; Q.tr = Q.tr || {}; Q.tr[k] = +b.dataset.qtset; save(); w.close(); draw(); }); }
+    const dl = e.target.closest('[data-qtdel]'); if (dl) { await dropOffline(dl.dataset.qtdel); draw(); }
+  });
+  draw();
+};
 
 /* ── hooks into the rest of ATHAR ── */
 const _q = SCREENS.quran;
