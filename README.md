@@ -40,6 +40,12 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
 
+## 3.12.0: ready for all twenty riwayat
+
+- Compare can now show the other thirteen riwayat as soon as their word differences exist: optional files in `web/qiraat/x/` (none ship yet; `x/index.json` lists which surahs have one).
+- `tools/qiraat/overlay.py` turns a checked CSV (`tools/qiraat/differences-template.csv`) into those files and refuses any row that does not match the Hafs text.
+- `docs/QIRAAT-TWENTY.md` lists what each riwayah has today and what is still needed: word data for 13 rawis, recordings for 5, and permissions for printed pages.
+
 ## 3.11.0: mushaf pages for each riwayah
 
 - **Mushaf pages by riwayah** (`#qpages`): Hafs, Shuʿbah, Warsh, Qalun, al-Bazzi, ad-Duri and as-Susi page by page and line by line, as in the King Fahd Complex mushaf of each riwayah (604 pages each), with surah headings and the basmalah. Swipe or use Previous and Next; go to any page or surah start. Tap an ayah to compare it or listen.
