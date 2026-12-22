@@ -340,6 +340,7 @@ const Q_EDITIONS=new Set(['new','green','hafs','printed','hafs-printed','warsh',
 function qCheckPage(n){ const pg=Number(n); return /^\d+$/.test(String(n))&&pg>=1&&pg<=604?pg:0; }
 function qCheckRef(sRaw,vRaw){ const s=Number(sRaw); if(!/^\d+$/.test(String(sRaw))||s<1||s>114) return null; if(vRaw===undefined||vRaw==='') return {s}; const v=Number(vRaw), max=(D&&D[s-1]&&D[s-1][4])?D[s-1][4].length:286; if(!/^\d+$/.test(String(vRaw))||v<1||v>max) return null; return {s,v}; }
 function parseHash(raw){ try{ const h=decodeURIComponent((raw!=null?raw:location.hash).replace(/^#\/?/,'')).trim(); if(!h) return null; const parts=h.split('/').filter(Boolean); const head=parts[0].toLowerCase();
+  if(head==='riwayat'){ const ok=qCheckRef(parts[1]||1,parts[2]||1); return ok?{r:'riwayat',p:{s:ok.s,v:ok.v||1}}:{r:'notfound',p:{ref:'#'+h,kind:'ayah'}}; }
   if(head==='reader'){ if(parts.length<2) return {r:'reader',p:{}}; const ok=qCheckRef(parts[1],parts[2]); if(!ok) return {r:'notfound',p:{ref:'#'+h,kind:'ayah'}}; const vw=(parts[3]||'').toLowerCase(); if(vw==='tr'||vw==='translation') ok.view='translation'; else if(vw==='text') ok.view='text'; return {r:'reader',p:ok}; }
   if(head==='q'){ const ed=(parts[1]||'').toLowerCase(); if(!ed||!Q_EDITIONS.has(ed)) return {r:'notfound',p:{ref:'#'+h,kind:'edition'}};
     if(ed==='text'||ed==='reader'||ed==='translation'||ed==='tr'){ const vw=(ed==='translation'||ed==='tr')?'translation':'text'; if(parts.length>=3){ const ok=qCheckRef(parts[2],parts[3]); return ok?{r:'reader',p:Object.assign(ok,{view:vw})}:{r:'notfound',p:{ref:'#'+h,kind:'ayah'}}; } return {r:'reader',p:{s:S.pos&&S.pos.s||1,v:S.pos&&S.pos.v||1,view:vw}}; }
@@ -376,7 +377,7 @@ function parseHash(raw){ try{ const h=decodeURIComponent((raw!=null?raw:location
   if(head==='tajweed'||head==='shubah'){ if(parts.length===1) return {r:'__qver',p:{ed:head}}; if(parts.length===2){ const pg=qCheckPage(parts[1]); return pg?{r:'__qver',p:{ed:head,page:pg}}:{r:'notfound',p:{ref:'#'+h,kind:'page'}}; } return {r:'notfound',p:{ref:'#'+h,kind:'page'}}; }
   if(head==='getm') return {r:'gw2q',p:{}};
   return {r:parts[0]||h,p:{}}; }catch(e){ return null; } }
-function formatHash(r,p){ if(r==='spread') r='printed'; if(r==='reader'&&p&&p.s){ const vw=p.view||(S.mode==='text'?'translation':'text'); return '#reader/'+p.s+(p.v?'/'+p.v:'/1')+(vw==='translation'?'/tr':''); } if(r==='printed'){ const cp=(p&&p.copy)||(p&&p.pack==='hafs-printed'?'new':(p&&p.riw==='W'?'warsh':(S.printedDef||'new'))); return '#printed/'+cp+(p&&p.page?'/'+p.page:''); } if(r==='notfound'&&p&&p.ref) return p.ref; return '#'+encodeURIComponent(r); }
+function formatHash(r,p){ if(r==='riwayat') return '#riwayat/'+(p&&p.s||1)+'/'+(p&&p.v||1); if(r==='spread') r='printed'; if(r==='reader'&&p&&p.s){ const vw=p.view||(S.mode==='text'?'translation':'text'); return '#reader/'+p.s+(p.v?'/'+p.v:'/1')+(vw==='translation'?'/tr':''); } if(r==='printed'){ const cp=(p&&p.copy)||(p&&p.pack==='hafs-printed'?'new':(p&&p.riw==='W'?'warsh':(S.printedDef||'new'))); return '#printed/'+cp+(p&&p.page?'/'+p.page:''); } if(r==='notfound'&&p&&p.ref) return p.ref; return '#'+encodeURIComponent(r); }
 function openDeepQVer(p){
   if(p.ed==='printed-def'){ const defCopy=S.printedDef||'new'; return openDeepQVer(Object.assign({},p,{ed:defCopy==='new'?'hafs-printed':defCopy==='warsh'?'warsh':'printed',copy:defCopy,riw:defCopy==='warsh'?'W':'H',pack:defCopy==='new'?'hafs-printed':undefined})); }
   if(p.ed==='hafs-printed'||p.copy==='new'){ S.riw='H'; S.readView='printed'; save();
@@ -413,7 +414,7 @@ function contrastFix(){ try{ const R=document.documentElement, cs=getComputedSty
   const cta=v('--cta'); if(cta&&!/gradient/.test(cta)){ const C=rgb(cta,baseBg), I=rgb(v('--ctaInk')||'#fff',baseBg); if(C&&I&&cr(I,C)<4.5){ const W=[255,255,255],K=[22,18,30]; let best=cr(W,C)>=cr(K,C)?W:K; let c2=C; for(let t=0;cr(best,c2)<4.5&&t<1;t+=.05) c2=mix(C,best===W?[0,0,0]:[255,255,255],t); R.style.setProperty('--ctaInk',hex(best)); if(c2!==C) R.style.setProperty('--cta',hex(c2)); } }
   const bg=v('--cardSolid')||v('--bg'); if(bg&&!/gradient/.test(bg)){ const B=rgb(bg,baseBg); const I=rgb(v('--ink')||'#000',B); if(B&&I){ for(const n of ['--ink2','--mut']){ const s=v(n); if(!s) continue; const S0=rgb(s,B); if(!S0) continue; let c=S0; let t=0; while(cr(c,B)<4.5&&t<1){ t+=.1; c=mix(S0,I,t); } if(t) R.style.setProperty(n,hex(c)); } } }
  }catch(e){} }
-function render(){ applyTheme(); contrastFix(); document.body.classList.toggle('lighttheme',themeLight()); $('#nav').style.opacity=''; document.body.classList.remove('chrome-off'); [['tayiba','qtsheet','ATHAR_QT'],['majeed','qmjsheet','ATHAR_QMJ']].forEach(([r,id,g])=>{ if(cur.r!==r){ const x=document.getElementById(id); if(x){ try{ const c=window[g]&&window[g].current; c&&c.close&&c.close(); }catch(e){} x.isConnected&&x.remove(); } } }); if(S.kids&&cur.r!=='stories'){ cur={r:'stories',p:{}}; hist.length=0; } document.body.classList.toggle('kidsmode',!!S.kids); const scr=SCREENS[cur.r]||SCREENS.today; const app=$('#app'); app.className=''; app.style.background='';
+function render(){ if(cur.r!=='riwayat') rwStop(); applyTheme(); contrastFix(); document.body.classList.toggle('lighttheme',themeLight()); $('#nav').style.opacity=''; document.body.classList.remove('chrome-off'); [['tayiba','qtsheet','ATHAR_QT'],['majeed','qmjsheet','ATHAR_QMJ']].forEach(([r,id,g])=>{ if(cur.r!==r){ const x=document.getElementById(id); if(x){ try{ const c=window[g]&&window[g].current; c&&c.close&&c.close(); }catch(e){} x.isConnected&&x.remove(); } } }); if(S.kids&&cur.r!=='stories'){ cur={r:'stories',p:{}}; hist.length=0; } document.body.classList.toggle('kidsmode',!!S.kids); const scr=SCREENS[cur.r]||SCREENS.today; const app=$('#app'); app.className=''; app.style.background='';
   if(AU&&!AU.paused) AU.pause(); if(window.__wbwA&&cur.r!=='wbw'){ window.__wbwA.pause(); window.__wbwA=null; }
   if(!['dhikr','adhkar'].includes(cur.r)&&typeof DL!=='undefined'&&DL.mode) dlStop(); try{ subSave(); }catch(e){}
   if(_Q_ROUTES.has(cur.r)&&!(D&&D.length)&&!(cur.r==='printed'&&(cur.p&&(cur.p.pack==='hafs-printed'||cur.p.copy==='new')||(!cur.p?.copy&&(S.printedDef||'new')==='new')))){
@@ -3070,6 +3071,54 @@ SCREENS.spread=(el,p)=>{
   window.onresize=()=>{ if(cur.r!=='spread') return; if(!spreadFits()) single(right()); else { MQ.sig=''; draw(); } };
   Promise.all([meta(),ensureQuran().catch(()=>{})]).then(()=>{ if(cur.r==='spread'&&el.isConnected) show(pg); });
 };
+/* ── Riwayat and study (preview only until certified): one ayah in five riwayat, with its reason of revelation and i'rab ── */
+const RW=[['warsh','ورش عن نافع','Warsh from Nafi‘',2],['qalun','قالون عن نافع','Qalun from Nafi‘',5],['duri','الدوري عن أبي عمرو','al-Duri from Abu ‘Amr',13],['shubah','شعبة عن عاصم','Shu‘bah from ‘Asim',15]];
+const RWC={}, TFSRC='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@311a038bf532fa84566ca1bb2cdbeb210da3d5ed/tafsir/';
+const rwData=k=>RWC[k]||(RWC[k]=fetch('riwayat/'+k+'.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete RWC[k]; throw e; }));
+let RWA=null;
+const rwStop=()=>{ if(RWA){ RWA.pause(); } };
+SCREENS.riwayat=(el,p={})=>{
+  if(!(D&&D.length)){ el.innerHTML=`<div class="scr"><p class="note">${T('loading')}</p></div>`; ensureQuran().then(()=>{ if(cur.r==='riwayat') render(); }).catch(()=>_dataFail(el,'quran')); return; }
+  const sn=Math.max(1,Math.min(114,+p.s||1)), n=D[sn-1][4].length, v=Math.max(1,Math.min(n,+p.v||1));
+  const move=(ns,nv)=>{ rwStop(); cur.p={s:ns,v:nv}; try{ history.replaceState({r:'riwayat',p:cur.p,n:hist.length},'',formatHash('riwayat',cur.p)); }catch(e){} render(); };
+  const hafs=D[sn-1][4][v-1], hafsText=typeof hafs==='string'?hafs:(hafs&&hafs[0])||'';
+  el.innerHTML=`<style>${RW.map(r=>`@font-face{font-family:rw-${r[0]};src:url(riwayat/${r[0]}.woff2) format('woff2');font-display:block}`).join('')}.rw-t{font-size:26px;line-height:2.1;margin:8px 0 0}</style>
+  <div class="scr" style="padding-bottom:140px">${title(L('الروايات والدراسة','Riwayat and study'),`${esc(SNM(D[sn-1]))} · ${L('آية','Ayah')} ${num(v)}`)}
+    <div class="card noshx" role="note" style="border:2px solid #b91c1c"><b>${L('بانتظار الإجازة — للمعاينة فقط','Awaiting certification — preview only')}</b><p class="note">${L('لم يراجع هذه الصفحة أهل العلم بعد. مطابقة أرقام الآيات بين الروايات آلية.','No scholar has reviewed this page yet. Ayah numbers are matched between riwayat by computer.')}</p></div>
+    <div class="row" style="gap:8px"><select class="field grow" style="min-width:0" data-s aria-label="${L('السورة','Surah')}">${D.map((x,i)=>`<option value="${i+1}" ${i+1===sn?'selected':''}>${i+1}. ${esc(SNM(x))}</option>`).join('')}</select><select class="field" style="width:96px;flex:none" data-v aria-label="${L('آية','Ayah')}">${D[sn-1][4].map((_,i)=>`<option ${i+1===v?'selected':''}>${i+1}</option>`).join('')}</select></div>
+    <div class="card"><div class="between"><b>${L('حفص عن عاصم','Hafs from ‘Asim')} · ${num(v)}</b><button class="btn s2 sm" data-hp>${ic('play',16)} ${L('استماع للآية','Play ayah')}</button></div><div class="rw-t quran" dir="rtl" lang="ar">${esc(hafsText)}</div></div>
+    ${RW.map(([k,ar,en])=>`<div class="card" data-rw="${k}"><b>${L(ar,en)}</b> <span class="note" data-no></span><div class="rw-t" dir="rtl" lang="ar" style="font-family:rw-${k}" data-tx data-keepdig>${T('loading')}</div><div data-au style="margin-top:8px"><button class="btn s2 sm" data-rc="${k}">${ic('headphones',16)} ${L('تلاوات السورة','Surah recitations')}</button></div></div>`).join('')}
+    <p class="note">${L('نصوص الروايات من مجمع الملك فهد لطباعة المصحف الشريف. التلاوات من mp3quran.net.','Riwayat texts: King Fahd Glorious Qur’an Printing Complex. Recitations: mp3quran.net.')}</p>
+    <div class="card"><b>${L('أسباب النزول — الواحدي (بالإنجليزية)','Reasons of revelation — al-Wahidi (English)')}</b><div data-bk="en-asbab-al-nuzul-by-al-wahidi" style="margin-top:8px"><button class="btn s2 sm" data-load>${L('عرض','Show')}</button></div></div>
+    <div class="card"><b>${L('إعراب القرآن وبيانه — الدرويش','I‘rab — al-Darwish (Arabic)')}</b><div data-bk="i-rab-al-quran-li-al-darwish" style="margin-top:8px"><button class="btn s2 sm" data-load>${L('عرض','Show')}</button></div></div>
+  </div>`;
+  RW.forEach(([k])=>rwData(k).then(d=>{ const card=$(`[data-rw="${k}"]`,el); if(!card) return; const m=d.map[sn-1][v-1], tx=$('[data-tx]',card);
+    if(!m){ tx.style.fontFamily='inherit'; tx.textContent=L('لا تُعدّ آية مستقلة في هذه الرواية.','Not counted as a separate ayah in this riwayah.'); return; }
+    tx.textContent=d.text[sn-1].slice(m[0]-1,m[1]).join(' '); $('[data-no]',card).textContent=m[0]===m[1]?`· ${num(m[0])}`:`· ${num(m[0])}–${num(m[1])}`; }).catch(()=>{ const t=$(`[data-rw="${k}"] [data-tx]`,el); if(t) t.textContent=T('err'); }));
+  $('[data-s]',el).onchange=e=>move(+e.target.value,1);
+  $('[data-v]',el).onchange=e=>move(sn,+e.target.value);
+  $('[data-hp]',el).onclick=()=>{ rwStop(); mpStartFrom(sn,v); };
+  el.onclick=async e=>{
+    const rc=e.target.closest('[data-rc]');
+    if(rc){ const k=rc.dataset.rc, box=rc.parentNode, id=RW.find(r=>r[0]===k)[3]; rc.disabled=true;
+      try{ const j=await (await fetch(`https://mp3quran.net/api/v3/reciters?language=${S.lang==='ar'?'ar':'eng'}&rewaya=${id}`)).json();
+        const list=[]; (j.reciters||[]).forEach(r=>(r.moshaf||[]).forEach(m=>{ if(m.rewaya_id===id&&String(m.surah_list).split(',').includes(String(sn))&&/^https:\/\//.test(m.server)) list.push([r.name,m.server]); }));
+        if(!list.length) throw new Error('none');
+        box.innerHTML=`<select class="field" data-src aria-label="${L('القارئ','Reciter')}">${list.map(([nm,sv])=>`<option value="${esc(sv)}">${esc(nm)}</option>`).join('')}</select><button class="btn s2 sm" data-sp style="margin-top:8px">${ic('play',16)} ${L('تشغيل السورة','Play surah')}</button>`; }
+      catch(x){ rc.disabled=false; toast(L('تعذّر جلب التلاوات. تحقّق من الاتصال.','Could not load the recitations. Check your connection.')); }
+      return; }
+    const sp=e.target.closest('[data-sp]');
+    if(sp){ const url=$('[data-src]',sp.parentNode).value+String(sn).padStart(3,'0')+'.mp3';
+      if(RWA&&RWA.src===url&&!RWA.paused){ RWA.pause(); return; }
+      rwStop(); RWA=RWA||new Audio(); RWA.onplay=RWA.onpause=()=>$$('[data-sp]',el).forEach(b=>{ const on=!RWA.paused&&RWA.src===$('[data-src]',b.parentNode).value+String(sn).padStart(3,'0')+'.mp3'; b.innerHTML=`${ic(on?'pause':'play',16)} ${on?L('إيقاف مؤقت','Pause'):L('تشغيل السورة','Play surah')}`; });
+      RWA.src=url; window.__audioClaim(RWA); RWA.play().catch(()=>toast(L('تعذّر التشغيل','Could not play'))); return; }
+    const ld=e.target.closest('[data-load]');
+    if(ld){ const box=ld.parentNode, slug=box.dataset.bk; ld.disabled=true;
+      try{ const r=await fetch(`${TFSRC}${slug}/${sn}/${v}.json`); if(r.status===404){ box.innerHTML=`<p class="note">${L('لا يوجد في هذا الكتاب نص لهذه الآية.','This book has no entry for this ayah.')}</p>`; return; } if(!r.ok) throw new Error(r.status);
+        const j=await r.json(); box.innerHTML=`<p dir="auto" style="white-space:pre-line;line-height:1.9">${esc(j.text||'')}</p><p class="note">${L('المصدر','Source')}: github.com/spa5k/tafsir_api</p>`; }
+      catch(x){ ld.disabled=false; toast(L('تعذّر التحميل. تحقّق من الاتصال.','Could not load. Check your connection.')); } }
+  };
+};
 function openViewSheet(ctx={}){
   const curView=['printed','text','translation'].includes(ctx.view)?ctx.view:(cur.r==='printed'?'printed':(S.mode==='text'?'translation':'text'));
   const copyId=currentCopyForView(ctx.copyId?{copy:ctx.copyId}:cur.p);
@@ -3657,6 +3706,7 @@ function ayahSheet(s,v,opts={}){
           <button type="button" class="li ay-act-row" data-ay-tr>${ic('type',18)}<span class="grow"><b>${T('tr')}</b></span><span class="flip">${ic('chev',16)}</span></button>
           <button type="button" class="li ay-act-row ${isBm?'on':''}" data-ay-bm aria-pressed="${isBm}">${ic('bookmark',18)}<span class="grow"><b>${isBm?L('إزالة العلامة','Remove bookmark'):T('bm')}</b></span></button>
           <button type="button" class="li ay-act-row" data-ay-copy>${ic('copy',18)}<span class="grow"><b>${L('نسخ المرجع','Copy reference')}</b></span></button>
+          <button type="button" class="li ay-act-row" data-ay-rw>${ic('layers',18)}<span class="grow"><b>${L('الروايات والدراسة (معاينة)','Riwayat and study (preview)')}</b></span></button>
           <button type="button" class="li ay-act-row" data-ay-share>${ic('share',18)}<span class="grow"><b>${T('share')}</b></span></button>
         </div>
         <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">
@@ -3674,6 +3724,7 @@ function ayahSheet(s,v,opts={}){
     w.addEventListener('click',e=>{
       const suNow=D[curS-1], pgNow=fromPrinted?pg:posPageFor(curS,curV);
       const tb=e.target.closest('[data-ay-tab]'); if(tb){ tab=tb.dataset.ayTab; $$('[data-ay-tab]',body).forEach(x=>{ x.classList.toggle('on',x===tb); x.setAttribute('aria-selected',x===tb); }); ayPane($('[data-ay-pane]',body),tab,curS,curV); return; }
+      if(e.target.closest('[data-ay-rw]')){ w.close(true); go('riwayat',{s:curS,v:curV}); return; }
       const sm=e.target.closest('[data-ay-go]'); if(sm){ const [a,b]=sm.dataset.ayGo.split(':').map(Number); w.close(true); if(opts.press&&cur.r==='printed') go('printed',{...cur.p,page:mqPage(opts.press.kind,a,b)||posPageFor(a,b),s:a,v:b}); else go('reader',{s:a,v:b,view:'text'}); return; }
       if(e.target.closest('[data-ay-play]')){ w.close(); mpStartFrom(curS,curV); return; }
       if(e.target.closest('[data-ay-tafsir]')){ w.close(true); openTafsirSheet(curS,curV,{opener:w._opener,pg:pgNow}); return; }
