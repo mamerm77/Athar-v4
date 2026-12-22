@@ -3029,8 +3029,7 @@ SCREENS.spread=(el,p)=>{
     <div class="spread-bar">
       <button type="button" class="ib" data-back aria-label="${T('back')}"><span class="flip">${ic('back',20)}</span></button>
       <b class="grow" data-h style="color:inherit"></b>
-      <button type="button" class="chip" data-nx>${L('التالي','Next')}</button>
-      <button type="button" class="chip" data-pv>${L('السابق','Previous')}</button>
+      <span dir="ltr" style="display:inline-flex;gap:8px"><button type="button" class="chip" data-nx>${L('التالي','Next')}</button><button type="button" class="chip" data-pv>${L('السابق','Previous')}</button></span>
       <button type="button" class="chip" data-play>${ic('play',16)} ${L('استماع','Play')}</button>
       <button type="button" class="chip" data-one>${L('صفحة واحدة','One page')}</button>
     </div>
