@@ -56,7 +56,7 @@ def asbab():
     NUM = re.compile(r'\{\s*([\d][\d،,\s\-]*)\}')
     def flush():
         if s and cur and buf:
-            ps = [clean(x) for x in buf if clean(x)]
+            ps = [re.sub(r'^\s*-\s*', '', re.sub(r'\{\s*[\d٠-٩][\d٠-٩،,\s\-]*\}\s*\.?', '', clean(x))).strip() for x in buf]; ps = [x for x in ps if x]
             if ps:
                 for n in cur[:1]: ensure(D, s, n).extend(ps if len(cur) == 1 else ps + [f'(في الآيات {cur[0]}–{cur[-1]})'])
     for kind, t in raw:

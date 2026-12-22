@@ -405,7 +405,8 @@ SCREENS.qbook = (el, p) => {
     const read = () => {
       const [a, z] = rangeOf(hi), from = a + page * PER, to = Math.min(z, from + PER);
       Q.lib[id] = { h: hi, pg: page, at: Date.now() }; save();
-      $('[data-qbody]', el).innerHTML = `<button type="button" class="chip" data-qtocb>${ic('list', 14)} ${L('الفهرس', 'Contents')}</button><h2 class="ar" dir="rtl" style="margin:12px 0 8px">${esc(H[hi][1])}</h2>${D.p.slice(from, to).map(t => `<p dir="rtl" lang="ar" class="ar" style="font-size:${Math.max(17, (Q.size || 26) - 8)}px;line-height:2;margin-bottom:10px">${esc(t)}</p>`).join('')}
+      if (pi >= 0 && !read.done) { read.done = 1; setTimeout(() => { const t = el.querySelector(`[data-pi="${pi}"]`); if (t) { t.scrollIntoView({ block: 'start' }); t.style.background = 'rgba(201,162,39,.16)'; t.style.borderRadius = '8px'; } }, 80); }
+      $('[data-qbody]', el).innerHTML = `<button type="button" class="chip" data-qtocb>${ic('list', 14)} ${L('الفهرس', 'Contents')}</button><h2 class="ar" dir="rtl" style="margin:12px 0 8px">${esc(H[hi][1])}</h2>${D.p.slice(from, to).map((t, k) => `<p data-pi="${from + k}" dir="rtl" lang="ar" class="ar" style="font-size:${Math.max(17, (Q.size || 26) - 8)}px;line-height:2;margin-bottom:10px">${esc(t)}</p>`).join('')}
         <div class="grid2" style="margin-top:10px"><button type="button" class="btn s2" data-qpv>${L('السابق', 'Previous')}</button><button type="button" class="btn s2" data-qnx>${L('التالي', 'Next')}</button></div><p class="note" style="margin-top:8px">${L(`الفقرات ${num(from + 1)}–${num(to)} من ${num(D.p.length)}`, `Paragraphs ${from + 1}–${to} of ${D.p.length}`)}</p>`;
       top();
     };
@@ -671,7 +672,7 @@ SCREENS.qsci = (el, p) => {
   Promise.all([J('sci/' + pad3(s) + '.json'), ensureQ().catch(() => {}), J('books/hujjaz.json.gz').catch(() => null)]).then(([X, , HZ]) => {
     const D = window.QURAN_DATA || [], n = D[s - 1] ? D[s - 1][4].length : 286; a = Math.min(a, n);
     const sec = (t, src, body) => `<div class="card"><div class="eyebrow" style="margin-bottom:6px">${t}</div>${body}<p class="note" style="margin-top:6px">${src}</p></div>`;
-    const P = t => `<p dir="rtl" lang="ar" class="ar" style="line-height:2;margin-bottom:8px">${esc(t)}</p>`;
+    const orn = t => String(t).replace(/\{/g, '\uFD3F').replace(/\}/g, '\uFD3E'), P = t => `<p dir="rtl" lang="ar" class="ar" style="line-height:2;margin-bottom:8px">${esc(orn(t))}</p>`;
     const draw = () => {
       $('[data-qan]', el).textContent = `${SNM(s)} ${num(s)}:${num(a)}`; Q.s = s; save();
       const R = X[String(a)] || {}, ayah = D[s - 1] ? D[s - 1][4][a - 1][0] : '';
@@ -679,7 +680,7 @@ SCREENS.qsci = (el, p) => {
       $('[data-qbody]', el).innerHTML = `<div class="card"><div dir="rtl" lang="ar" style="font-family:'Amiri',serif;font-size:${Math.max(20, (Q.size || 26) - 4)}px;line-height:2.1">${esc(ayah)}</div><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="chip" data-goto="qcmp" data-p='{"s":${s},"a":${a}}'>${ic('layers', 13)} ${L('قارن الروايات', 'Compare riwayat')}</button><button type="button" class="chip" data-qsa>${ic('headphones', 13)} ${L('استمع بكل رواية', 'Hear in every riwayah')}</button></div></div>
         ${sec(L('أسباب النزول', 'Reasons for revelation'), L('الواحدي (ت ٤٦٨ هـ)، «أسباب نزول القرآن»، من مدونة OpenITI. الأسانيد كما في الكتاب ولم تُحقَّق درجتها هنا.', 'al-Wahidi (d. 468 AH), Asbab Nuzul al-Qurʾan, from the OpenITI corpus. Chains are as in the book; their grading is not checked here.'), R.w ? R.w.map(P).join('') : near('w'))}
         ${sec(L('غريب الألفاظ', 'Word meanings'), L('ابن قتيبة (ت ٢٧٦ هـ)، «غريب القرآن»، من مدونة OpenITI.', 'Ibn Qutaybah (d. 276 AH), Gharib al-Qurʾan, from the OpenITI corpus.'), R.g ? R.g.map(P).join('') : near('g'))}
-        ${sec(L('توجيه القراءات', 'Reasons for each reading'), L('ابن زنجلة (ت ٤٠٣ هـ)، «حجة القراءات»، من مدونة OpenITI. رُبطت الفقرات بالآية آليًّا.', 'Ibn Zanjalah (d. 403 AH), Hujjat al-Qiraʾat, from the OpenITI corpus. Sections are matched to the ayah automatically.'), R.t ? R.t.map(i => { if (!HZ) return ''; const h = HZ.h[i], z = i + 1 < HZ.h.length ? HZ.h[i + 1][2] : HZ.p.length; return `<div style="margin-bottom:10px"><b class="ar" dir="rtl" style="display:block">${esc(h[1])}</b>${HZ.p.slice(h[2], Math.min(z, h[2] + 4)).map(P).join('')}<button type="button" class="chip" data-goto="qbook" data-p='{"id":"hujjaz","h":${i}}'>${L('اقرأ الباب في الكتاب', 'Read this section in the book')}</button></div>`; }).join('') : near('t'))}
+        ${sec(L('توجيه القراءات', 'Reasons for each reading'), L('ابن زنجلة (ت ٤٠٣ هـ)، «حجة القراءات»، من مدونة OpenITI. رُبطت الفقرات بالآية آليًّا.', 'Ibn Zanjalah (d. 403 AH), Hujjat al-Qiraʾat, from the OpenITI corpus. Sections are matched to the ayah automatically.'), R.t ? R.t.map(i => { if (!HZ) return ''; const h = HZ.h[i], z = i + 1 < HZ.h.length ? HZ.h[i + 1][2] : HZ.p.length; return `<div style="margin-bottom:10px"><b class="ar" dir="rtl" style="display:block">${esc(orn(h[1]))}</b>${HZ.p.slice(h[2], Math.min(z, h[2] + 4)).map(P).join('')}<button type="button" class="chip" data-goto="qbook" data-p='{"id":"hujjaz","h":${i}}'>${L('اقرأ الباب في الكتاب', 'Read this section in the book')}</button></div>`; }).join('') : near('t'))}
         ${DRAFT()}`;
     };
     draw();
