@@ -2833,6 +2833,20 @@ SCREENS.printed=(el,p)=>{
     const vs=pageMarks(pg); if(!vs||!vs.length) return;
     const idx=vs.findIndex(a=>a.s===MP.s&&a.v===MP.v); if(idx<0) return;
     const m=vs[idx], prev=idx>0?vs[idx-1]:null;
+    if(HP){ const Gm=window.__mpGeom; if(!Gm){ if(!window.__mpGeomP) window.__mpGeomP=fetch(HAFS_PACK_URL+'geom.json').then(r=>r.json()).then(j=>{ window.__mpGeom=j; }).catch(()=>{ window.__mpGeom={}; }); window.__mpGeomP.then(()=>{ if(MP.active&&cur.r==='printed') printedReciteDraw(); }); return; }
+      const g=Gm[pg]; if(g&&g.m&&g.m.length===vs.length&&g.l&&g.l.length){ hzl.querySelectorAll('[data-amp-hl]').forEach(n=>n.remove());
+        /* map image-fraction coords to screen: layout box -> object-fit content box -> CSS transforms (zoom, mode 2 stretch) */
+        const ow=img.offsetWidth||1, oh=img.offsetHeight||1, nw=img.naturalWidth, nh=img.naturalHeight, fit=getComputedStyle(img).objectFit;
+        let cw=ow, ch=oh; if(fit==='contain'||fit==='scale-down'){ const k=Math.min(ow/nw,oh/nh); cw=nw*k; ch=nh*k; } else if(fit==='cover'){ const k=Math.max(ow/nw,oh/nh); cw=nw*k; ch=nh*k; }
+        const ox=(ow-cw)/2, oy=(oh-ch)/2, R=img.getBoundingClientRect(), sx=R.width/ow, sy=R.height/oh;
+        const X=f=>R.left+(ox+f*cw)*sx, Y=f=>R.top+(oy+f*ch)*sy;
+        const box2=(x0,x1,ln)=>{ if(x1-x0<.004) return; const y0=ln[0]-ln[4]/2, y1=ln[0]+ln[4]/2, d=document.createElement('div'); d.setAttribute('data-amp-hl','1'); d.style.cssText=`position:fixed;z-index:12;pointer-events:none;left:${X(x0)}px;top:${Y(y0)}px;width:${X(x1)-X(x0)}px;height:${Y(y1)-Y(y0)}px;border-radius:7px;background:rgba(218,175,68,.26);box-shadow:inset 0 0 0 1px rgba(218,175,68,.55);mix-blend-mode:multiply`; hzl.appendChild(d); };
+        const lineOf=y=>{ let b=0; g.l.forEach((ln,i)=>{ if(Math.abs(ln[0]-y)<Math.abs(g.l[b][0]-y)) b=i; }); return b; };
+        const MW=.022, e=g.m[idx], le=lineOf(e[1]); let ls, sx0;
+        if(idx>0){ const p=g.m[idx-1]; ls=lineOf(p[1]); sx0=p[0]-MW; if(sx0<=g.l[ls][1]+.01){ ls++; while(ls<le&&g.l[ls][3]!=='t') ls++; sx0=g.l[ls][2]; } }
+        else { ls=le; while(ls>0&&g.l[ls-1][3]==='t') ls--; sx0=g.l[ls][2]; }
+        for(let i=ls;i<=le;i++){ const ln=g.l[i]; if(ln[3]==='h'||ln[3]==='b'||ln[3]==='e') continue; const right=i===ls?Math.min(sx0,ln[2]):ln[2], left=i===le?e[0]-MW:ln[1]; box2(Math.max(left,ln[1]),right,ln); }
+        return; } }
     const r=img.getBoundingClientRect();
     const isFill=root.classList.contains('mp-full-frame');
     let cx=r.left, cy=r.top, cw=r.width, ch=r.height;
@@ -3158,6 +3172,7 @@ function audioFallback(au,rec,s,v){ au.onerror=()=>{ au.onerror=null; const u2=a
 const ayahURL=(s,v,rec)=>`https://everyayah.com/data/${validReciter(rec||S.reciter)}/${String(s).padStart(3,'0')}${String(v).padStart(3,'0')}.mp3`;
 /* Brief 019: Unified mini-player state & controller */
 const MP={active:false,playing:false,loading:false,error:null,s:1,v:1,list:[],idx:0,repeat:'off',userScrolled:false,progScroll:0,blobUrl:null};
+window.__MP=MP;
 function mpSetBtnState(btn,playing){ if(!btn||!btn.isConnected) return; btn.innerHTML=`${ic(playing?'pause':'play',16)} ${playing?L('إيقاف مؤقت','Pause'):T('listen')}`; btn.setAttribute('aria-pressed',String(!!playing)); }
 function mpClearHL(){ $$('.mp-playing').forEach(x=>{ x.classList.remove('mp-playing'); if(x.dataset.mpSel){ x.classList.remove('sel'); delete x.dataset.mpSel; } }); }
 function mpHighlight(scrollIfAllowed){ mpClearHL(); if(cur.r==='printed'&&typeof window.__printedReciteDraw==='function'){ try{ window.__printedReciteDraw(); }catch(_){} return; } if(!MP.active||cur.r!=='reader'||(cur.p&&cur.p.s||1)!==MP.s) return; const a=document.getElementById('a'+MP.v); if(!a) return; a.classList.add('mp-playing'); if(!a.classList.contains('sel')){ a.classList.add('sel'); a.dataset.mpSel='1'; }
