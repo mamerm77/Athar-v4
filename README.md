@@ -40,6 +40,16 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
 
+## 3.10.0: sciences of each ayah
+
+In `web/qiraat.js` (section 3.10), with data in `web/qiraat/sci/` built by `tools/qiraat/sciences.py` from OpenITI texts (CC BY-NC-SA 4.0). All matching is automatic and marked as a draft awaiting scholar review.
+
+| Route or place | What it does |
+|---|---|
+| `#qsci` | For any ayah: al-Wahidi's reasons for revelation (404 ayahs), Ibn Qutaybah's word meanings (2,281 ayahs) and Ibn Zanjalah's reasons for each reading (525 ayahs), with links to read on in the book |
+| Ayah sheet and Compare | "This ayah: revelation, word meanings, reasons" opens `#qsci` |
+| ash-Shatibiyyah (`#qmatn`) | Each line links to its explanation in Ibraz al-Ma'ani (1,156 lines) and Siraj al-Qari' (1,051 lines) |
+
 ## 3.9.0: audio for every riwayah
 
 In `web/qiraat.js` (section 3.9). Ayah timings come live from mp3quran.net's `ayat_timing` service; the audio streams from its CDN and is never copied.
