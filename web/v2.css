@@ -983,3 +983,4 @@ body:has(#app [data-root].chrome-off) #athar-mp{transform:translateY(calc(100% +
 #athar-mp .amp-rcb{flex:1 1 130px}
 @media (max-width:365px){#athar-mp .amp-row{flex-wrap:wrap}#athar-mp .amp-row .amp-info{order:-1;flex:1 0 100%}#athar-mp .amp-row .amp-btn.pri{flex:1}}
 @media (max-width:365px){#athar-mp .amp-ctrl [data-amp-timer]{display:none}}
+body:has(.gq [data-mp]) #athar-mp{display:none}
