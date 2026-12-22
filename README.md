@@ -40,6 +40,14 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
 
+## 3.11.0: mushaf pages for each riwayah
+
+- **Mushaf pages by riwayah** (`#qpages`): Hafs, Shuʿbah, Warsh, Qalun, al-Bazzi, ad-Duri and as-Susi page by page and line by line, as in the King Fahd Complex mushaf of each riwayah (604 pages each), with surah headings and the basmalah. Swipe or use Previous and Next; go to any page or surah start. Tap an ayah to compare it or listen.
+- **Play this page**: the timed recitation plays from the page's first ayah to its last and marks each ayah. At the end of the page it stops, or turns the page and carries on.
+- **Mushafs of the twenty riwayat** (`#qmushafs`): the seven above open in the app; the other thirteen open islamweb's printed PDFs when asked (direct links for Qunbul and Hisham), plus Way2Quran. Nothing is copied.
+- A page-view button in "Read in a riwayah".
+- Built by `tools/qiraat/pages.py` into `web/qiraat/pages/<riwayah>.json` (24 KB each); words come from the existing `w/` files.
+
 ## 3.10.0: sciences of each ayah
 
 In `web/qiraat.js` (section 3.10), with data in `web/qiraat/sci/` built by `tools/qiraat/sciences.py` from OpenITI texts (CC BY-NC-SA 4.0). All matching is automatic and marked as a draft awaiting scholar review.
