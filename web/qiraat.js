@@ -240,7 +240,8 @@ SCREENS.qcmp = (el, p) => {
         return `<div class="card"><div class="between"><b>${RNAME(r)}</b><span class="row" style="gap:6px"><span class="tag">${ras.length ? L('الآية ', 'Ayah ') + ras.map(num).join('، ') : L('البسملة', 'Basmalah')}</span>${play}</span></div><div dir="rtl" lang="ar" style="${qfont(r)};font-size:${Math.max(22, (Q.size || 26) - 2)}px;line-height:2.1;margin-top:8px">${body}</div></div>`;
       }).join('');
       const nd = offs.filter(o => C.d[o]).length;
-      $('[data-qbody]', el).innerHTML = `<p class="note" style="margin-bottom:8px">${nd ? L(`${num(nd)} كلمة تختلف في هذه الآية. المس الكلمة المظللة لتعرف من قرأ بكل وجه.`, `${nd} ${nd === 1 ? 'word differs' : 'words differ'} in this ayah. Tap a highlighted word to see who reads each form.`) : L('لا اختلاف مكتوبًا في كلمات هذه الآية بين الروايات السبع، سوى ما يظهر من الأصول في الرسم.', 'No written word differences between the seven riwayat here, apart from the usul visible in each text.')}</p>${cards}`;
+      $('[data-qbody]', el).innerHTML = `<p class="note" style="margin-bottom:8px">${nd ? L(`${num(nd)} كلمة تختلف في هذه الآية. المس الكلمة المظللة لتعرف من قرأ بكل وجه.`, `${nd} ${nd === 1 ? 'word differs' : 'words differ'} in this ayah. Tap a highlighted word to see who reads each form.`) : L('لا اختلاف مكتوبًا في كلمات هذه الآية بين الروايات السبع، سوى ما يظهر من الأصول في الرسم.', 'No written word differences between the seven riwayat here, apart from the usul visible in each text.')}</p>${cards}<div data-qx></div>`;
+      xCards(s, offs, C).then(h => { const X = $('[data-qx]', el); if (X && h) X.innerHTML = h; });
     };
     draw();
     $('[data-qhearall]', el).onclick = () => hearAll(s, a);
@@ -815,6 +816,23 @@ SCREENS.qmushafs = el => {
    <button type="button" class="btn s2" data-goto="gw2q" data-p='{"f":"qiraat"}' style="width:100%">${ic('download', 16)} ${L('مصاحف أخرى من Way2Quran', 'More mushafs from Way2Quran')}</button>
    <p class="note" style="margin-top:10px">${L('لا يحتفظ التطبيق بنسخ من هذه الملفات؛ تُفتح من مواقعها. لم تُراجع شروط استخدامها بعد. صور صفحات الطبعات الورقية لا تُضاف إلا بإذن ناشرها.', 'ATHAR keeps no copies of these files; they open from their own sites. Their terms of use have not been checked yet. Pictures of printed pages are added only with the publisher’s permission.')}</p>${DRAFT()}</div>`;
 };
+/* ── 3.12 the other thirteen riwayat in Compare, from optional word files (qiraat/x/NNN.json) ──
+   Each file lists, per rawi, only the words that differ from Hafs: { "src": {...}, "r": { "qunbul": { "<offset>": "<form>" } } }.
+   An empty form means the word is not read. Files are built from a checked CSV by tools/qiraat/overlay.py; none ship yet. */
+const XC = new Map();
+let XI = null;
+function xFile(s) { if (!XI) XI = J('x/index.json').catch(() => ({ surahs: [] })); return XI.then(ix => (ix.surahs || []).includes(s) ? (XC.has(s) || XC.set(s, J('x/' + pad3(s) + '.json').catch(() => null)), XC.get(s)) : null); }
+async function xCards(s, offs, C) {
+  const X = await xFile(s); if (!X || !X.r) return '';
+  const hafs = riwWords(C, 'hafs'), by = new Map(hafs.map(w => [w.o, w])), src = X.src || {};
+  const out = Object.keys(X.r).filter(k => RAWI[k] && !R7.includes(k)).map(k => {
+    const ov = X.r[k] || {}, W = offs.map(o => by.get(o)).filter(Boolean); if (!W.length) return '';
+    const body = W.map(w => { const f = Object.prototype.hasOwnProperty.call(ov, String(w.o)) ? ov[String(w.o)] : null; return f == null ? esc(w.t) : f === '' ? `<span style="text-decoration:line-through;opacity:.5">${esc(w.t)}</span>` : `<span style="background:rgba(217,72,78,.22);border-radius:6px;padding:0 3px">${esc(f)}</span>`; }).join(' ');
+    const n = W.filter(w => Object.prototype.hasOwnProperty.call(ov, String(w.o))).length;
+    return `<div class="card"><div class="between"><b>${RNAME(k)}</b><span class="tag">${n ? L(`${num(n)} اختلاف عن حفص`, `${n} ${n === 1 ? 'difference' : 'differences'} from Hafs`) : L('كحفص في الكلمات', 'Words as in Hafs')}</span></div><div dir="rtl" lang="ar" style="font-family:'Amiri',serif;font-size:${Math.max(22, (Q.size || 26) - 2)}px;line-height:2.1;margin-top:8px">${body}</div><p class="note">${L('في رسم حفص، مع تظليل ما يقرؤه هذا الراوي بخلافه. المصدر: ', 'In Hafs spelling, with this rawi’s different words highlighted. Source: ')}${esc(src.name || '')}${src.licence ? ' · ' + esc(src.licence) : ''}</p>${DRAFT()}</div>`;
+  }).join('');
+  return out ? `<p class="note" style="margin:6px 0">${L('روايات أخرى (بيانات كلمة بكلمة مضافة):', 'Other riwayat (word-by-word data added):')}</p>${out}` : '';
+}
 /* ── hooks into the rest of ATHAR ── */
 const _q = SCREENS.quran;
 if (_q && !_q.__qiraat) {
