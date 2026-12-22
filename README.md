@@ -40,7 +40,7 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
 
-## 3.7.0 candidate: tools added after the Muslim Pro comparison
+## 3.8.0: tools added after the Muslim Pro comparison
 
 All in `web/muslim-tools.js`, loaded on demand and listed under More. Nothing needs a server.
 
@@ -56,7 +56,7 @@ All in `web/muslim-tools.js`, loaded on demand and listed under More. Nothing ne
 
 Guidance text in the Umrah & Hajj guide and the wind-down list is marked as a draft pending scholar review.
 
-### 3.7.0 candidate, part two
+### 3.8.0, part two
 
 | Route | Tool |
 |---|---|
