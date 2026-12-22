@@ -1002,7 +1002,7 @@ body.envt .dock{background:color-mix(in srgb,var(--e-nav) 84%,transparent);borde
 body.envt .dock button{color:rgba(255,255,255,.93)}
 body.envt .dock button.on{color:#fff;background:color-mix(in srgb,var(--e-navon) 88%,transparent)}
 /* Today */
-body.envt .scr.fs-today{color:var(--ink)!important;background:linear-gradient(180deg,var(--sky-top) 0,var(--sky-mid) 34dvh,var(--sky-hor) 58dvh,var(--sky-gnd) 82dvh,var(--e-gnd2) 130dvh)!important}
+body.envt .scr.fs-today{color:var(--ink)!important;background:linear-gradient(180deg,var(--sky-top) 0,var(--sky-mid) 34dvh,var(--sky-hor) 58dvh,var(--sky-gnd) 82dvh,var(--e-gnd2) 99dvh)!important}
 body.envt .fs-today .hero.living .in,body.envt .fs-today .hero.living.lit .in,body.envt .fs-today .hero.living.dim .in{color:var(--ink)!important}
 body.envt .fs-today .hero.living.full .in>div:not(.heroDock),body.envt .fs-today .hero.living.full .count{text-shadow:none!important}
 body.envt .fs-today .hero.living.full .count{font-size:clamp(46px,15.4vw,62px)!important;font-weight:400;letter-spacing:-.025em}
@@ -1070,5 +1070,14 @@ body.envt .fs-today .hero .fs-hero-acts .ib svg{width:17px;height:17px}
 .tkeys.row span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .fs-today .tmore{padding-top:14px}
 .hero:has(.tkeys.side) [data-envtxt]{max-width:calc(100% - 58px)}
-.fs-today .tmore{margin-top:-34px}
+.fs-today .tmore{margin-top:0}
 .fs-today .tmore{margin-bottom:12px}
+
+.tkeys.rise{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;margin:-58px 0 6px;padding:4px 0 2px;position:relative;z-index:3;pointer-events:none}
+.tkeys.rise button{opacity:0;transform:translateY(34px) scale(.8);transition:opacity .42s ease,transform .55s cubic-bezier(.2,1.35,.4,1);min-height:104px;gap:5px}
+.tkeys.rise.in{pointer-events:auto}.tkeys.rise.in button{opacity:1;transform:none}
+.tkeys.rise button:nth-child(2){transition-delay:.05s}.tkeys.rise button:nth-child(3){transition-delay:.1s}.tkeys.rise button:nth-child(4){transition-delay:.12s}.tkeys.rise button:nth-child(5){transition-delay:.17s}.tkeys.rise button:nth-child(6){transition-delay:.22s}
+.tkeys.rise img{width:74px;height:74px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.34))}
+.tkeys.rise span{font-size:12.5px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.tkeys.rise button{transition:opacity .2s;transform:none}}
+.tkeys.rise:focus-within{pointer-events:auto}.tkeys.rise:focus-within button{opacity:1;transform:none}
