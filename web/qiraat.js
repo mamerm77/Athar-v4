@@ -155,8 +155,8 @@ SCREENS.qread = (el, p) => {
     if (A.has(0)) h += `<p style="text-align:center;margin:4px 0 14px;opacity:.9">${A.get(0).map(w => esc(w.t + w.mk)).join(' ')}</p>`;
     h += [...A.entries()].filter(([a]) => a > 0).map(([a, W]) => `<span data-qa="${a}" data-o="${W[0].o}" role="button" tabindex="0" style="cursor:pointer;border-radius:6px;${Q.bm[bmKey(r, s, a)] ? 'background:' + bmBg(Q.bm[bmKey(r, s, a)].c) : ''}">${W.map(w => esc(w.t) + (w.mk ? ' ' + esc(w.mk) : '')).join(' ')} ${AYEND(a)}</span>`).join(' ');
     const B = $('[data-qbody]', el); if (!B) return;
-    const RO = Q.ro || {}, two = RO.cols && innerWidth >= 700, paper = RO.paper === 'sepia' ? 'background:#f6ecd3;color:#3b2f1e' : RO.paper === 'night' ? 'background:#0c1118;color:#e8e2d0' : '';
-    B.innerHTML = `<div class="card" style="${paper}"><div class="qtext" dir="rtl" lang="ar" style="${qfont(r)};font-size:${Q.size || 26}px;line-height:${RO.lh || 2.15};text-align:justify;${two ? 'column-count:2;column-gap:32px;column-rule:1px solid rgba(127,127,127,.25)' : ''}">${h}</div></div><p class="note">${L('عدد آيات السورة في هذه الرواية: ', 'Ayahs in this surah in this riwayah: ')}${num([...A.keys()].filter(a => a > 0).length)}</p>`;
+    const RO = Q.ro || {}, two = RO.cols && innerWidth >= 700, paper = RO.paper === 'sepia' ? 'background:#f6ecd3;color:#3b2f1e;padding:14px 16px;border-radius:14px' : RO.paper === 'night' ? 'background:#0c1118;color:#e8e2d0;padding:14px 16px;border-radius:14px' : '';
+    B.innerHTML = `<div class="card"><div class="qtext" dir="rtl" lang="ar" style="${paper};${qfont(r)};font-size:${Q.size || 26}px;line-height:${RO.lh || 2.15};text-align:justify;${two ? 'column-count:2;column-gap:32px;column-rule:1px solid rgba(127,127,127,.25)' : ''}">${h}</div></div><p class="note">${L('عدد آيات السورة في هذه الرواية: ', 'Ayahs in this surah in this riwayah: ')}${num([...A.keys()].filter(a => a > 0).length)}</p>`;
     B.onclick = e => { const a = e.target.closest('[data-qa]'); if (!a) return; const o = +a.dataset.o, ha = C.h[o] || 1; ayahSheet(s, ha, r, +a.dataset.qa); };
     B.onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-qa]'); if (a) a.click(); } };
     if (p.a) { const t = B.querySelector(`[data-qa="${+p.a}"]`); if (t) { t.scrollIntoView({ block: 'center' }); t.style.outline = '2px solid var(--accent)'; setTimeout(() => { t.style.outline = ''; }, 2400); } }
@@ -445,7 +445,7 @@ SCREENS.qsim = (el, p) => {
   const s = Math.min(114, Math.max(1, +(p.s || Q.s || 1))), a = Math.max(1, +(p.a || 1));
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتشابهات', 'Mutashabihat'), L('الآيات المتشابهة في ألفاظها', 'Ayahs with similar wording'))}
    <div class="seg" style="margin-bottom:10px"><button type="button" class="${mode === 'phrase' ? 'on' : ''}" data-qm="phrase">${L('ابحث بعبارة', 'Search a phrase')}</button><button type="button" class="${mode === 'ayah' ? 'on' : ''}" data-qm="ayah">${L('آية وأشباهها', 'An ayah and its look-alikes')}</button></div>
-   <div data-qctl></div><div data-qbody></div><p class="note" style="margin-top:10px">${L('الآيات المتشابهة من مجموعة similar.json في مكتبة QUL؛ والبحث بالعبارة في نص حفص.', 'Look-alike ayahs come from the QUL similar.json set; phrase search runs over the Hafs text.')}</p>${DRAFT()}</div>`;
+   <div data-qctl></div><div data-qbody></div><p class="note" style="margin-top:10px">${L('الآيات المتشابهة من بيانات مكتبة QUL (مجمع الملك فهد ومؤسسة Tarteel)؛ والبحث بالعبارة في نص حفص.', 'Look-alike ayahs come from the QUL similar-ayah data; phrase search runs over the Hafs text.')}</p>${DRAFT()}</div>`;
   el.querySelectorAll('[data-qm]').forEach(b => b.onclick = () => go('qsim', { m: b.dataset.qm, s, a, j: jz }, false));
   const ctl = $('[data-qctl]', el), B = $('[data-qbody]', el);
   const mark = (txt, other) => { const ow = new Set(String(other).split(/\s+/).map(sfold)); return String(txt).split(/\s+/).map(w => ow.has(sfold(w)) ? esc(w) : `<span style="border-bottom:2px solid var(--accent);color:var(--accent)">${esc(w)}</span>`).join(' '); };
@@ -483,8 +483,8 @@ const bmBg = c => (BMC.find(x => x[0] === c) || BMC[0])[1];
 function bmSheet(r, s, ra, ha, after) {
   const k = bmKey(r, s, ra), b = Q.bm[k] || {};
   const w = sheet(`${L('علامة وملاحظة', 'Bookmark and note')} · ${RSHORT(r)} ${num(s)}:${num(ra)}`, `<p class="note">${L('العلامات هنا خاصة بكل رواية.', 'These bookmarks are kept per riwayah.')}</p>
-    <div class="chips" style="flex-wrap:wrap;margin:8px 0">${BMC.map(([c, bg, n]) => `<button type="button" class="chip ${b.c === c ? 'on' : ''}" data-qbc="${c}" aria-pressed="${b.c === c}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${bg.replace(/[\d.]+\)$/, '1)')}"></span> ${n}</button>`).join('')}</div>
-    <textarea class="field" data-qnt rows="3" placeholder="${L('ملاحظة (اختيارية)', 'Note (optional)')}" aria-label="${L('ملاحظة', 'Note')}">${esc(b.t || '')}</textarea>
+    <div class="chips" style="flex-wrap:wrap;margin:8px 0">${BMC.map(([c, bg, n]) => `<button type="button" class="chip ${(b.c || 'gold') === c ? 'on' : ''}" data-qbc="${c}" aria-pressed="${(b.c || 'gold') === c}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${bg.replace(/[\d.]+\)$/, '1)')}"></span> ${n}</button>`).join('')}</div>
+    <textarea class="field" data-qnt rows="3" style="font-family:inherit" placeholder="${L('ملاحظة (اختيارية)', 'Note (optional)')}" aria-label="${L('ملاحظة', 'Note')}">${esc(b.t || '')}</textarea>
     <div class="grid2"><button type="button" class="btn" data-qbs>${L('احفظ', 'Save')}</button>${Q.bm[k] ? `<button type="button" class="btn s2" data-qbd>${L('احذف العلامة', 'Remove bookmark')}</button>` : ''}</div>`);
   let col = b.c || 'gold';
   w.addEventListener('click', e => {
@@ -543,7 +543,7 @@ SCREENS.qsearch = (el, p) => {
       box.innerHTML = sec(L('رسم الروايات السبع', 'Spelling of the seven riwayat'), hits.length) + (hits.map(([r, s, a, , t, ha]) => `<button type="button" class="li" data-goto="qcmp" data-p='{"s":${s},"a":${ha}}'><div class="grow"><b>${RSHORT(r)} · ${esc(SNM(s))} ${num(s)}:${num(a)}</b><div dir="rtl" lang="ar" style="${qfont(r)};font-size:19px;line-height:1.9">${esc(t)}</div></div><span class="flip">${ic('chev', 16)}</span></button>`).join('') || `<p class="note">${L('لا نتائج', 'No results')}</p>`);
     }
   };
-  qq.onchange = run; all.onchange = run; run();
+  let tm; qq.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 450); }; qq.onchange = run; all.onchange = run; run();
 };
 
 /* ── where a difference is taught: farsh and hamz chapters of the mutoon ── */
