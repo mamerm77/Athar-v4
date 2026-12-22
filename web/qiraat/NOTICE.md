@@ -7,7 +7,8 @@
 | the `d` field in `w/*.json` | Word differences computed by ATHAR (`tools/qiraat/diffkey.py`) | Draft awaiting review by a qualified scholar |
 | `mutoon/shatibiyya.json` | [me7me7/shatibiya](https://github.com/me7me7/shatibiya) `shatbi.db` | The poem is public domain; the repository states no licence for its transcription |
 | `mutoon/*.json` (others), `books/*.json.gz` | [OpenITI](https://github.com/OpenITI) corpus, one file per book (URI in each file's `src`, SHA-256 of the source in `sha256`) | CC BY-NC-SA 4.0 (OpenITI release, Zenodo 10.5281/zenodo.3082463). The original works are public domain; modern editors' notes were removed by OpenITI's clean-up |
+| `sci/*.json` | Built by `tools/qiraat/sciences.py` from three OpenITI files: al-Wahidi, *Asbab Nuzul al-Qur'an* (`0468IbnAhmadWahidiNaysaburi.AsbabNuzul.Shamela0011314-ara1`), Ibn Qutaybah, *Gharib al-Qur'an* (`0276IbnQutaybaDinawari.GharibQuran.Shamela0003259-ara1`), and the section index of Ibn Zanjalah's *Hujjat al-Qira'at* (already in `books/`). `sci/shatibiyya-links.json` links each Shatibiyyah line to *Ibraz al-Ma'ani* and *Siraj al-Qari'* | CC BY-NC-SA 4.0. Matching to ayahs is automatic: a draft awaiting scholar review |
 | `catalog.json` | ATHAR's list of every book: copied, or listed with where it lives | — |
 
-Recitations are not stored here: they stream from mp3quran.net and EveryAyah.
+Recitations are not stored here: they stream from mp3quran.net and EveryAyah. Ayah timings come live from mp3quran.net's `ayat_timing` service, which publishes no terms.
 Biographies of the readers and the study path in `qiraat.js` are drafts by the ATHAR team awaiting scholar review.
