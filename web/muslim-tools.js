@@ -26,7 +26,7 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const tlist = (d = new Date()) => { try { return ptimes(d) || null; } catch (e) { return null; } };
 const tOf = (list, k) => ((list || []).find(x => x[0] === k) || [])[1] || null;
-const fmtLeft = ms => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return [h, m, x].map(v => String(v).padStart(2, '0')).map(num).join(':'); };
+const fmtLeft = ms => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return [h, m, x].map((v, i) => (i && v < 10 ? num(0) : '') + num(v)).join(':'); };
 const hasLoc = () => !!(S.loc && S.loc.lat != null && S.loc.lng != null);
 const noLocCard = () => `<div class="card"><b>${L('حدّد موقعك أولًا', 'Set your location first')}</b><p class="note" style="margin:6px 0 10px">${L('تُحسب المواقيت والأماكن القريبة من موقعك.', 'Times and nearby places are worked out from your location.')}</p><button class="btn" data-goto="place">${ic('compass', 16)} ${L('اختر موقعك', 'Choose your location')}</button></div>`;
 
@@ -224,7 +224,7 @@ SCREENS.learnq = async (el, p = {}) => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(esc(L(...LEVELS.find(x => x[0] === R.lv)[1])), L(`السؤال ${num(R.i + 1)} من ${num(QN)}`, `Question ${num(R.i + 1)} of ${num(QN)}`))}
    <div class="prog" role="progressbar" aria-label="${L('الوقت المتبقي', 'Time left')}" aria-valuemin="0" aria-valuemax="${QSEC}" aria-valuenow="${left}" style="margin-bottom:12px"><i data-tbar style="width:${answered ? 0 : left / QSEC * 100}%;transition:width 1s linear"></i></div>
    <div class="card"><b style="display:block;font-size:17px;line-height:1.6">${esc(q.q)}</b>${q.ayah ? `<p class="ayah" dir="rtl" lang="ar" style="font-family:'Amiri Quran',Amiri,serif;font-size:24px;line-height:2;margin:10px 0 0;text-align:center">${esc(q.ayah)}</p>` : ''}<span class="note" data-tleft aria-live="off" style="display:block;margin-top:8px">${answered ? '' : `${num(left)} ${L('ثانية', 's')}`}</span></div>
-   <div style="display:grid;gap:8px">${q.o.map(([v, t]) => `<button class="${cls(v)}" data-ans="${esc(v)}" ${answered ? 'disabled' : ''} style="justify-content:flex-start;text-align:start;min-height:52px;${q.ar ? "font-family:'Amiri Quran',Amiri,serif;font-size:22px" : ''}">${answered && String(v) === String(q.a) ? ic('check', 18) + ' ' : ''}${esc(t)}</button>`).join('')}</div>
+   <div style="display:grid;gap:8px">${q.o.map(([v, t]) => `<button class="${cls(v)}" data-ans="${esc(v)}" ${q.ar ? 'dir="rtl" lang="ar"' : ''} ${answered ? 'disabled' : ''} style="justify-content:flex-start;text-align:start;min-height:52px;${q.ar ? "font-family:'Amiri Quran',Amiri,serif;font-size:22px" : ''}">${answered && String(v) === String(q.a) ? ic('check', 18) + ' ' : ''}${esc(t)}</button>`).join('')}</div>
    ${answered ? `<div class="card" aria-live="polite" style="margin-top:10px"><b>${String(R.pick) === String(q.a) ? L('صحيح', 'Correct') : R.pick === '__t' ? L('انتهى الوقت', 'Time is up') : L('ليست الإجابة', 'Not quite')}</b>${q.note ? `<p class="note" style="margin:6px 0 0">${esc(q.note)}</p>` : ''}<div class="chips" style="margin-top:8px">${q.ref ? `<button class="chip" data-goto="reader" data-p='${JSON.stringify({ s: q.ref[0], v: q.ref[1] })}'>${ic('book', 14)} ${L('افتح الآية', 'Open the ayah')} ${num(q.ref[0])}:${num(q.ref[1])}</button>` : ''}</div><button class="btn" data-next style="width:100%;margin-top:10px">${R.i + 1 >= QN ? L('النتيجة', 'See the result') : L('التالي', 'Next')}</button></div>` : `<button class="btn s2 sm" data-quit style="margin-top:12px">${L('إنهاء المراجعة', 'End the review')}</button>`}</div>`;
   const answer = v => { if (R.pick !== null) return; R.pick = v; if (String(v) === String(q.a)) { R.ok++; hapt(20); } else hapt([10, 40, 10]); SCREENS.learnq(el, p); };
   el.onclick = e => { const a = e.target.closest('[data-ans]'); if (a) return answer(a.dataset.ans); if (e.target.closest('[data-next]')) { R.i++; R.pick = null; R.q = R.i < QN ? genQ(R.lv) : null; R.t0 = Date.now(); return SCREENS.learnq(el, p); } if (e.target.closest('[data-quit]')) { el._run = null; SCREENS.learnq(el, p); } };
@@ -234,7 +234,7 @@ SCREENS.learnq = async (el, p = {}) => {
 /* ───────── 4. Daily quests and stars: worked out from what you already record ───────── */
 const QUESTS = [
   ['checkin', 'sparkle', ['سجّل حضورك اليوم', 'Check in today'], 1, null],
-  ['prayers', 'check', ['علّم صلواتك الخمس', 'Mark your five prayers'], 5, 'tracker'],
+  ['prayers', 'mosque', ['علّم صلواتك الخمس', 'Mark your five prayers'], 5, 'tracker'],
   ['read', 'book', ['اقرأ صفحة من المصحف على الأقل', 'Read at least one page of the mushaf'], 2, 'printed'],
   ['adhkar', 'heart', ['قل عشرة أذكار', 'Say ten adhkar'], 2, 'adhkar'],
   ['ist', 'drop', ['استغفر مئة مرة', 'Say istighfar 100 times'], 2, 'athar'],
@@ -262,7 +262,7 @@ SCREENS.quests = el => {
   const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return [dayKey(d), d]; });
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مهام اليوم والنجوم', 'Daily quests & stars'), L('سجلّ خاص على جهازك', 'A private record on your device'))}
    <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px"><div><div style="font-size:28px;font-weight:700">${num(stars)}</div><span class="note">${L('نجوم اليوم', 'Today')}</span></div><div><div style="font-size:28px;font-weight:700">${num(monthStars)}</div><span class="note">${L('هذا الشهر', 'This month')}</span></div><div><div style="font-size:28px;font-weight:700">${num(streak)}</div><span class="note">${L('أيام متتالية', 'Day streak')}</span></div></div>
-   ${QUESTS.map(([id, i, n, st, to]) => { const [v, mx] = r[id], done = v >= mx; return `<div class="card"><div class="between"><span style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">${ic(done ? 'check' : i, 20)}</span><b>${esc(L(...n))}</b></span><span class="pill">${ic('sparkle', 12)} ${num(id === 'prayers' ? `${v}/${st}` : st)}</span></div>${mx > 1 ? `<div class="prog" style="margin:10px 0 2px"><i style="width:${Math.round(v / mx * 100)}%"></i></div><span class="note">${num(v)} / ${num(mx)}</span>` : ''}${done ? '' : id === 'checkin' ? `<button class="btn" data-ck style="width:100%;margin-top:10px">${L('سجّل حضوري', 'Check in')}</button>` : `<button class="btn s2 sm" data-goto="${to}" style="margin-top:10px">${L('اذهب', 'Go')} ${ic('chev', 14)}</button>`}</div>`; }).join('')}
+   ${QUESTS.map(([id, i, n, st, to]) => { const [v, mx] = r[id], done = v >= mx; return `<div class="card"><div class="between"><span style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">${ic(done ? 'check' : i, 20)}</span><b>${esc(L(...n))}</b></span><span class="pill">${ic('sparkle', 12)} ${num(id === 'prayers' ? `${v}/${st}` : st)}</span></div>${mx > 1 ? `<div class="prog" style="margin:10px 0 2px"><i style="width:${Math.round(v / mx * 100)}%"></i></div><span class="note" style="display:block">${num(v)} / ${num(mx)}</span>` : ''}${done ? '' : id === 'checkin' ? `<button class="btn" data-ck style="width:100%;margin-top:10px">${L('سجّل حضوري', 'Check in')}</button>` : `<button class="btn s2 sm" data-goto="${to}" style="margin-top:10px;display:inline-flex">${L('اذهب', 'Go')} ${ic('chev', 14)}</button>`}</div>`; }).join('')}
    <div class="card"><div class="between"><b>${L('مجموع النجوم', 'All stars')}</b><b>${num(total)}</b></div>${nextM ? `<div class="prog" style="margin:10px 0 2px"><i style="width:${Math.round(total / nextM * 100)}%"></i></div><span class="note">${L(`المحطة التالية عند ${num(nextM)}`, `Next milestone at ${num(nextM)}`)}</span>` : ''}</div>
    <div class="eyebrow" style="margin:16px 4px 8px">${L('آخر ١٤ يومًا', 'The last 14 days')}</div>
    <div class="card" style="display:flex;gap:4px;align-items:flex-end;height:110px;padding:12px" aria-label="${L('النجوم لكل يوم', 'Stars per day')}">${days.slice().reverse().map(([d, dt]) => { const v = Q.log[d] || 0; return `<div title="${esc(dt.toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }))}: ${v}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><span style="width:100%;border-radius:4px;background:var(--accent);opacity:${v ? 1 : .18};height:${Math.max(4, Math.min(100, v / 15 * 100))}%"></span><span class="note" style="font-size:10px">${num(dt.getDate())}</span></div>`; }).join('')}</div>
@@ -321,40 +321,42 @@ function calmNight() {
 /* ───────── 6. Countdown mode: iftar, suhoor or the next prayer ───────── */
 function cdTarget() {
   const now = new Date(), a = tlist(now); if (!a) return null; const tm = new Date(now); tm.setDate(tm.getDate() + 1); const b = tlist(tm);
-  const fasting = (() => { try { return !!(ramSt(now).active || (S.fast || {})[dayKey(now)]); } catch (e) { return !!(S.fast || {})[dayKey(now)]; } })();
-  const fj = tOf(a, 'fajr'), mg = tOf(a, 'maghrib'), fjT = tOf(b, 'fajr');
+  const fastOn = d => { try { return !!(ramSt(d).active || (S.fast || {})[dayKey(d)]); } catch (e) { return !!(S.fast || {})[dayKey(d)]; } };
+  const fj = tOf(a, 'fajr'), mg = tOf(a, 'maghrib'), fjT = tOf(b, 'fajr'), fasting = fastOn(now);
   if (fasting && fj && mg && now >= fj && now < mg) return { k: 'iftar', at: mg, t: L('الإفطار بعد', 'Iftar in'), fasting };
   if (fasting && fj && now < fj) return { k: 'suhoor', at: fj, t: L('ينتهي السحور بعد', 'Suhoor ends in'), fasting };
+  if (mg && now >= mg && fjT && fastOn(tm)) return { k: 'suhoor', at: fjT, t: L('ينتهي السحور بعد', 'Suhoor ends in'), fasting: true };
   const st = pstate(); if (st && st.next) return { k: st.next[0], at: st.next[1], t: L(`${X.T(st.next[0])} بعد`, `${X.T(st.next[0])} in`), fasting, tomorrowFast: fjT };
   return null;
 }
 SCREENS.fastcd = el => {
   clearInterval(el._iv);
-  document.body.classList.add('chrome-off');
-  const dk = dayKey(), ifI = hisn('إفطار الصائم');
+  el.classList.add('chrome-off');
+  const ifI = hisn('إفطار الصائم');
   if (!HD().length) ensureHisn().catch(() => {});
   const draw = () => {
     if (!el.isConnected || cur().r !== 'fastcd') { clearInterval(el._iv); try { el._lock && el._lock.release(); } catch (e) {} return; }
-    const c = hasLoc() ? cdTarget() : null, now = new Date(), fast = !!(S.fast || {})[dk];
+    const now = new Date(), c = hasLoc() ? cdTarget() : null, mg = tOf(tlist(now), 'maghrib'), late = !!(mg && now >= mg), fd = new Date(now); if (late) fd.setDate(fd.getDate() + 1); const dk = dayKey(fd), fast = !!(S.fast || {})[dk]; el._fdk = dk;
     let du = ''; if (c && c.k === 'iftar' && c.at - now < 15 * 60e3 && ifI >= 0) { const it = (HD()[ifI].i || [])[0]; if (it) du = `<p dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:22px;line-height:1.9;margin:16px 0 4px">${esc(it[0])}</p><button class="chip" data-goto="adhkar" data-p='${JSON.stringify({ c: ifI })}'>${L('دعاء الإفطار كاملًا', 'The du‘a for breaking the fast')}</button>`; }
     el.innerHTML = `<div class="scr" style="min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:24px 18px 40px">
      <div class="between" style="position:absolute;top:calc(env(safe-area-inset-top) + 10px);inset-inline:14px"><button class="ib" data-back aria-label="${T('back')}"><span class="flip">${ic('back', 20)}</span></button><span class="note">${hasLoc() ? esc(X.cityName()) : ''}</span></div>
      ${c ? `<div class="eyebrow" style="font-size:15px">${esc(c.t)}</div><div aria-live="off" style="font-size:clamp(52px,17vw,96px);font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.05">${fmtLeft(c.at - now)}</div><div class="note" style="font-size:15px">${L('عند', 'at')} ${hm(c.at)}</div>${du}` : hasLoc() ? `<div class="note">${T('loading')}</div>` : noLocCard()}
-     <label class="chip" style="margin-top:22px;cursor:pointer"><input type="checkbox" data-fast ${fast ? 'checked' : ''} style="accent-color:var(--accent)"> ${L('أنا صائم اليوم', 'I am fasting today')}</label>
+     <label class="chip" style="margin-top:22px;cursor:pointer"><input type="checkbox" data-fast ${fast ? 'checked' : ''} style="accent-color:var(--accent)"> ${late ? L('سأصوم غدًا', 'I will fast tomorrow') : L('أنا صائم اليوم', 'I am fasting today')}</label>
      <div class="chips" style="margin-top:10px;justify-content:center;flex-wrap:wrap"><button class="chip" data-goto="audio">${ic('headphones', 14)} ${L('استمع إلى القرآن', 'Listen to the Qur’an')}</button><button class="chip" data-goto="ramadan">${ic('moon', 14)} ${L('رمضان', 'Ramadan')}</button></div>
-     <p class="note" style="margin-top:14px;max-width:360px">${L('تبقى الشاشة مضاءة في هذا الوضع إن سمح الجهاز. «أنا صائم» يعلّم اليوم في متتبّع الصيام أيضًا.', 'The screen stays on in this mode where the device allows it. “I am fasting” also marks today in the fasting tracker.')}</p></div>`;
+     <p class="note" style="margin-top:14px;max-width:360px">${L('تبقى الشاشة مضاءة في هذا الوضع إن سمح الجهاز. تعليم خانة الصيام يعلّم ذلك اليوم في متتبّع الصيام أيضًا.', 'The screen stays on in this mode where the device allows it. Ticking the fasting box also marks that day in the fasting tracker.')}</p></div>`;
   };
   draw(); el._iv = setInterval(() => { const n = el.querySelector('[aria-live="off"]'); if (!n) return draw(); const c = cdTarget(); if (!c || !el.isConnected || cur().r !== 'fastcd') return draw(); if (c.at - Date.now() < 15 * 60e3 && c.k === 'iftar' && !el.querySelector('[lang="ar"]')) return draw(); n.textContent = fmtLeft(c.at - new Date()); }, 1000);
   try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => { el._lock = l; }).catch(() => {}); } catch (e) {}
-  el.onchange = e => { if ('fast' in e.target.dataset) { S.fast = S.fast || {}; if (e.target.checked) S.fast[dk] = true; else delete S.fast[dk]; save(); hapt(10); draw(); } };
+  el.onchange = e => { if ('fast' in e.target.dataset) { const dk = el._fdk || dayKey(); S.fast = S.fast || {}; if (e.target.checked) S.fast[dk] = true; else delete S.fast[dk]; save(); hapt(10); draw(); } };
 };
 
 /* ───────── 7. Today's stories: an ayah, a du'a and a Name of Allah, the same for everyone on a given day ───────── */
 let AYPOOL = null;
+const DUA_OK = /(الصباح والمساء|أذكار النوم|الهم والحزن|دعاء الكرب|قضاء الدين|استصعب|أذنب|ما لا يرضاه|أصيب بمصيبة|دعاء الغضب|كفارة|الخوف من الشرك|الاستغفار|فضل التسبيح|من رأى مبتلى|الوسوسة في الإيمان|من أتاه أمر يسره)/;
 function storiesFor(dk) {
   const sd = seedOf('athar:' + dk), out = [];
   if (D()) { if (!AYPOOL) { AYPOOL = []; const C = ayahCounts(); D().forEach((s, i) => s[4].forEach((a, j) => { const n = a[0].length; if (n >= 45 && n <= 230 && C.get(a[0]) === 1 && !/^[\u0600-\u06FF]{1,6}$/.test(a[0])) AYPOOL.push([i + 1, j + 1]); })); } const [s, v] = AYPOOL[sd % AYPOOL.length]; const a = D()[s - 1][4][v - 1]; out.push({ k: 'ayah', id: `${s}:${v}`, h: L('آية اليوم', 'Ayah of the day'), ar: a[0], en: a[1], ref: `${D()[s - 1][rtl() ? 0 : 1]} ${num(s)}:${num(v)}`, go: ['reader', { s, v }] }); }
-  const Hd = HD(); if (Hd.length) { const cats = Hd.map((c, i) => [c, i]).filter(([c]) => c && c.i && c.i.length && !/(الركوع|السجود|التشهد|الاستفتاح|الجلسة|القنوت)/.test(c.ar)); const [c, ci] = cats[(sd >>> 3) % cats.length], it = c.i[(sd >>> 7) % c.i.length]; out.push({ k: 'dua', id: `${ci}:${(sd >>> 7) % c.i.length}`, h: L('دعاء اليوم', 'Du‘a of the day'), ar: String(it[0]).replace(/[()]/g, ''), en: '', ref: L(c.ar, c.en || c.ar), go: ['adhkar', { c: ci }] }); }
+  const Hd = HD(); if (Hd.length) { const cats = Hd.map((c, i) => [c, i]).filter(([c]) => c && c.i && c.i.length && DUA_OK.test(c.ar)); const [c, ci] = cats[(sd >>> 3) % cats.length], it = c.i[(sd >>> 7) % c.i.length]; out.push({ k: 'dua', id: `${ci}:${(sd >>> 7) % c.i.length}`, h: L('دعاء اليوم', 'Du‘a of the day'), ar: String(it[0]).replace(/[()]/g, ''), en: '', ref: L(c.ar, c.en || c.ar), go: ['adhkar', { c: ci }] }); }
   if (ASMA && ASMA.length) { const n = ASMA[(sd >>> 11) % ASMA.length]; out.push({ k: 'name', id: n[0], h: L('اسم من أسماء الله الحسنى', 'A Name of Allah'), ar: n[0], en: `${n[1]}: ${n[2]}`, sub: L(n[3], n[2]), ref: n[6] ? `${L('القرآن', 'Qur’an')} ${num(n[6])}` : '', go: ['names', {}] }); }
   return out;
 }
