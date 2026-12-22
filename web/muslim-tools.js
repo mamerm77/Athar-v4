@@ -10,7 +10,7 @@
    Quiz questions are built from the Qur'an text and surah data already in ATHAR (Tanzil), so every answer comes from that data.
    Du'as are opened from ATHAR's Hisn al-Muslim data. Guidance text is marked as a draft pending scholar review. */
 export function mount(X) {
-const { L, esc, ic, num, $, sheet, toast, hapt, go, render, S, save, SCREENS, title, LOC, shareCard, dayKey, ptimes, pstate, hm, ensureQuran, ensureHisn, scheduleAlerts, rtl, ramSt, ASMA, P280 } = X;
+const { L, T, esc, ic, num, $, sheet, toast, hapt, go, render, S, save, SCREENS, title, LOC, shareCard, dayKey, ptimes, pstate, hm, ensureQuran, ensureHisn, scheduleAlerts, rtl, ramSt, ASMA, P280 } = X;
 const cur = () => X.cur();
 const ROUTES = ['hajj', 'halal', 'learnq', 'quests', 'nightly', 'fastcd', 'dayinsp'];
 const DRAFT = () => `<p class="note" style="margin-top:10px">${ic('flag', 14)} ${L('مسودة بانتظار مراجعة عالم مؤهل.', 'Draft pending review by a qualified scholar.')}</p>`;
