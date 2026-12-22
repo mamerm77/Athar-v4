@@ -172,18 +172,20 @@ function certificate(lv, score, name) {
   g.strokeStyle = ink; g.lineWidth = 10; g.strokeRect(40, 40, 1520, 1050); g.strokeStyle = gold; g.lineWidth = 3; g.strokeRect(66, 66, 1468, 998);
   [[110, 110], [1490, 110], [110, 1020], [1490, 1020]].forEach(([x, y]) => { g.save(); g.translate(x, y); g.strokeStyle = gold; g.lineWidth = 3; for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.strokeRect(-22, -22, 44, 44); } g.restore(); });
   g.textAlign = 'center'; g.fillStyle = ink;
-  g.font = '700 74px Amiri, serif'; g.fillText('شهادة إتمام', 800, 230);
+  const ar = (t, y, f) => { g.save(); g.direction = 'rtl'; g.font = f; g.fillText(t, 800, y); g.restore(); };
+  ar('شهادة إتمام', 230, '700 74px Amiri, serif');
   g.font = '600 44px "Cormorant Garamond", Georgia, serif'; g.fillText('Certificate of completion', 800, 300);
   g.fillStyle = gold; g.fillRect(620, 330, 360, 3); g.fillStyle = ink;
   const lvT = LEVELS.find(x => x[0] === lv)[1];
-  g.font = '400 40px Amiri, serif'; g.fillText(`مراجعة معرفة القرآن · المستوى ${lvT[0]}`, 800, 420);
+  ar(`مراجعة معرفة القرآن · المستوى ${lvT[0]}`, 420, '400 40px Amiri, serif');
   g.font = '400 34px "Cormorant Garamond", Georgia, serif'; g.fillText(`Qur’an knowledge review · ${lvT[1]} level`, 800, 470);
-  g.font = '700 78px Amiri, "Cormorant Garamond", serif'; g.fillText(name, 800, 610);
-  g.font = '400 36px Amiri, serif'; g.fillText(`أتمّ المراجعة بنتيجة ${score}٪`, 800, 700);
+  g.save(); g.direction = /[\u0600-\u06FF]/.test(name) ? 'rtl' : 'ltr'; g.font = '700 78px Amiri, "Cormorant Garamond", serif'; g.fillText(name, 800, 610); g.restore();
+  ar(`أتمّ المراجعة بنتيجة ${score}٪`, 700, '400 36px Amiri, serif');
   g.font = '400 32px "Cormorant Garamond", Georgia, serif'; g.fillText(`completed the review with a score of ${score}%`, 800, 748);
   const now = new Date(); let hij = ''; try { hij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(now); } catch (e) {}
-  g.font = '400 30px Amiri, serif'; g.fillText(`${hij}  ·  ${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`, 800, 850);
-  g.fillStyle = gold; g.font = '700 52px Amiri, serif'; g.fillText('أثر', 800, 960); g.fillStyle = ink; g.font = '600 22px "Cormorant Garamond", Georgia, serif'; g.fillText('ATHAR', 800, 995);
+  if (hij) ar(hij, 835, '400 30px Amiri, serif');
+  g.font = '400 28px "Cormorant Garamond", Georgia, serif'; g.fillText(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 800, 878);
+  g.fillStyle = gold; ar('أثر', 960, '700 52px Amiri, serif'); g.fillStyle = ink; g.font = '600 22px "Cormorant Garamond", Georgia, serif'; g.fillText('ATHAR', 800, 995);
   g.font = '400 20px "Cormorant Garamond", Georgia, serif'; g.globalAlpha = .7; g.fillText('Questions built from the Qur’an text in ATHAR (Tanzil). A record of personal study, not an ijazah.', 800, 1050); g.globalAlpha = 1;
   return c;
 }
