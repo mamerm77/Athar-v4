@@ -15,38 +15,38 @@ const AYN = s => { const D = window.QURAN_DATA; return D && D[s - 1] ? D[s - 1][
 
 /* ── the ten imams and their twenty rawis (draft, awaiting scholar review) ── */
 const IMAMS = [
- { id: 'nafi', ar: 'نافع المدني', en: 'Nafiʿ al-Madani', full: L('نافع بن عبد الرحمن بن أبي نعيم', 'Nafiʿ ibn ʿAbd ar-Rahman ibn Abi Nuʿaym'), city: L('المدينة', 'Madinah'), d: 169, set: 7, count: L('المدني الأخير', 'Last Madinan count'),
+ { id: 'nafi', sa: 'نافع', se: 'Nafiʿ', ar: 'نافع المدني', en: 'Nafiʿ al-Madani', full: L('نافع بن عبد الرحمن بن أبي نعيم', 'Nafiʿ ibn ʿAbd ar-Rahman ibn Abi Nuʿaym'), city: L('المدينة', 'Madinah'), d: 169, set: 7, count: L('المدني الأخير', 'Last Madinan count'),
    rawis: [{ k: 'qalun', ar: 'قالون', en: 'Qalun', full: L('عيسى بن مينا', 'ʿIsa ibn Mina'), d: 220, mp3: [5, 8], tariq: L('من طريق أبي نشيط في الشاطبية', 'via Abu Nashit in ash-Shatibiyyah') },
            { k: 'warsh', ar: 'ورش', en: 'Warsh', full: L('عثمان بن سعيد المصري', 'ʿUthman ibn Saʿid al-Misri'), d: 197, mp3: [2, 18, 10], tariq: L('من طريق الأزرق في الشاطبية، والأصبهاني في الطيبة', 'via al-Azraq in ash-Shatibiyyah; al-Asbahani in at-Tayyibah') }] },
- { id: 'ibnkathir', ar: 'ابن كثير المكي', en: 'Ibn Kathir al-Makki', full: L('عبد الله بن كثير الداري', 'ʿAbd Allah ibn Kathir ad-Dari'), city: L('مكة', 'Makkah'), d: 120, set: 7, count: L('المكي', 'Makkan count'),
+ { id: 'ibnkathir', sa: 'ابن كثير', se: 'Ibn Kathir', ar: 'ابن كثير المكي', en: 'Ibn Kathir al-Makki', full: L('عبد الله بن كثير الداري', 'ʿAbd Allah ibn Kathir ad-Dari'), city: L('مكة', 'Makkah'), d: 120, set: 7, count: L('المكي', 'Makkan count'),
    rawis: [{ k: 'bazzi', ar: 'البزي', en: 'al-Bazzi', full: L('أحمد بن محمد بن أبي بزة', 'Ahmad ibn Muhammad ibn Abi Bazzah'), d: 250, mp3: [4, 11] },
            { k: 'qunbul', ar: 'قنبل', en: 'Qunbul', full: L('محمد بن عبد الرحمن المخزومي', 'Muhammad ibn ʿAbd ar-Rahman al-Makhzumi'), d: 291, mp3: [6, 11] }] },
- { id: 'abuamr', ar: 'أبو عمرو البصري', en: 'Abu ʿAmr al-Basri', full: L('زبّان بن العلاء', 'Zabban ibn al-ʿAlaʾ'), city: L('البصرة', 'Basra'), d: 154, set: 7, count: L('البصري', 'Basran count'),
+ { id: 'abuamr', sa: 'أبي عمرو', se: 'Abu ʿAmr', ar: 'أبو عمرو البصري', en: 'Abu ʿAmr al-Basri', full: L('زبّان بن العلاء', 'Zabban ibn al-ʿAlaʾ'), city: L('البصرة', 'Basra'), d: 154, set: 7, count: L('البصري', 'Basran count'),
    rawis: [{ k: 'duri', ar: 'الدوري', en: 'ad-Duri', full: L('حفص بن عمر الدوري، عن يحيى اليزيدي', 'Hafs ibn ʿUmar ad-Duri, through Yahya al-Yazidi'), d: 246, mp3: [13] },
            { k: 'susi', ar: 'السوسي', en: 'as-Susi', full: L('صالح بن زياد، عن يحيى اليزيدي', 'Salih ibn Ziyad, through Yahya al-Yazidi'), d: 261, mp3: [7] }] },
- { id: 'ibnamir', ar: 'ابن عامر الشامي', en: 'Ibn ʿAmir ash-Shami', full: L('عبد الله بن عامر اليحصبي', 'ʿAbd Allah ibn ʿAmir al-Yahsubi'), city: L('دمشق', 'Damascus'), d: 118, set: 7, count: L('الدمشقي', 'Damascene count'),
+ { id: 'ibnamir', sa: 'ابن عامر', se: 'Ibn ʿAmir', ar: 'ابن عامر الشامي', en: 'Ibn ʿAmir ash-Shami', full: L('عبد الله بن عامر اليحصبي', 'ʿAbd Allah ibn ʿAmir al-Yahsubi'), city: L('دمشق', 'Damascus'), d: 118, set: 7, count: L('الدمشقي', 'Damascene count'),
    rawis: [{ k: 'hisham', ar: 'هشام', en: 'Hisham', full: L('هشام بن عمار', 'Hisham ibn ʿAmmar'), d: 245, mp3: [19] },
            { k: 'ibndhakwan', ar: 'ابن ذكوان', en: 'Ibn Dhakwan', full: L('عبد الله بن أحمد بن ذكوان', 'ʿAbd Allah ibn Ahmad ibn Dhakwan'), d: 242, mp3: [16] }] },
- { id: 'asim', ar: 'عاصم الكوفي', en: 'ʿAsim al-Kufi', full: L('عاصم بن أبي النجود', 'ʿAsim ibn Abi an-Najud'), city: L('الكوفة', 'Kufa'), d: 127, set: 7, count: L('الكوفي', 'Kufan count'),
+ { id: 'asim', sa: 'عاصم', se: 'ʿAsim', ar: 'عاصم الكوفي', en: 'ʿAsim al-Kufi', full: L('عاصم بن أبي النجود', 'ʿAsim ibn Abi an-Najud'), city: L('الكوفة', 'Kufa'), d: 127, set: 7, count: L('الكوفي', 'Kufan count'),
    rawis: [{ k: 'shubah', ar: 'شعبة', en: 'Shuʿbah', full: L('أبو بكر شعبة بن عياش', 'Abu Bakr Shuʿbah ibn ʿAyyash'), d: 193, mp3: [15] },
            { k: 'hafs', ar: 'حفص', en: 'Hafs', full: L('حفص بن سليمان', 'Hafs ibn Sulayman'), d: 180, mp3: [1] }] },
- { id: 'hamza', ar: 'حمزة الكوفي', en: 'Hamzah al-Kufi', full: L('حمزة بن حبيب الزيات', 'Hamzah ibn Habib az-Zayyat'), city: L('الكوفة', 'Kufa'), d: 156, set: 7, count: L('الكوفي', 'Kufan count'),
+ { id: 'hamza', sa: 'حمزة', se: 'Hamzah', ar: 'حمزة الكوفي', en: 'Hamzah al-Kufi', full: L('حمزة بن حبيب الزيات', 'Hamzah ibn Habib az-Zayyat'), city: L('الكوفة', 'Kufa'), d: 156, set: 7, count: L('الكوفي', 'Kufan count'),
    rawis: [{ k: 'khalaf', ar: 'خلف', en: 'Khalaf', full: L('خلف بن هشام، عن سُليم', 'Khalaf ibn Hisham, through Sulaym'), d: 229, mp3: [3] },
            { k: 'khallad', ar: 'خلاد', en: 'Khallad', full: L('خلاد بن خالد، عن سُليم', 'Khallad ibn Khalid, through Sulaym'), d: 220, mp3: [] }] },
- { id: 'kisai', ar: 'الكسائي الكوفي', en: 'al-Kisaʾi al-Kufi', full: L('علي بن حمزة الكسائي', 'ʿAli ibn Hamzah al-Kisaʾi'), city: L('الكوفة', 'Kufa'), d: 189, set: 7, count: L('الكوفي', 'Kufan count'),
+ { id: 'kisai', sa: 'الكسائي', se: 'al-Kisaʾi', ar: 'الكسائي الكوفي', en: 'al-Kisaʾi al-Kufi', full: L('علي بن حمزة الكسائي', 'ʿAli ibn Hamzah al-Kisaʾi'), city: L('الكوفة', 'Kufa'), d: 189, set: 7, count: L('الكوفي', 'Kufan count'),
    rawis: [{ k: 'abualharith', ar: 'أبو الحارث', en: 'Abu al-Harith', full: L('الليث بن خالد', 'al-Layth ibn Khalid'), d: 240, mp3: [] },
            { k: 'durikisai', ar: 'الدوري عن الكسائي', en: 'ad-Duri (al-Kisaʾi)', full: L('حفص بن عمر الدوري', 'Hafs ibn ʿUmar ad-Duri'), d: 246, mp3: [12] }] },
- { id: 'abujafar', ar: 'أبو جعفر المدني', en: 'Abu Jaʿfar al-Madani', full: L('يزيد بن القعقاع', 'Yazid ibn al-Qaʿqaʿ'), city: L('المدينة', 'Madinah'), d: 130, set: 3, count: L('المدني الأول', 'First Madinan count'),
+ { id: 'abujafar', sa: 'أبي جعفر', se: 'Abu Jaʿfar', ar: 'أبو جعفر المدني', en: 'Abu Jaʿfar al-Madani', full: L('يزيد بن القعقاع', 'Yazid ibn al-Qaʿqaʿ'), city: L('المدينة', 'Madinah'), d: 130, set: 3, count: L('المدني الأول', 'First Madinan count'),
    rawis: [{ k: 'ibnwardan', ar: 'ابن وردان', en: 'Ibn Wardan', full: L('عيسى بن وردان', 'ʿIsa ibn Wardan'), d: 160, mp3: [] },
            { k: 'ibnjammaz', ar: 'ابن جماز', en: 'Ibn Jammaz', full: L('سليمان بن مسلم بن جماز', 'Sulayman ibn Muslim ibn Jammaz'), d: 170, mp3: [20] }] },
- { id: 'yaqub', ar: 'يعقوب الحضرمي', en: 'Yaʿqub al-Hadrami', full: L('يعقوب بن إسحاق الحضرمي', 'Yaʿqub ibn Ishaq al-Hadrami'), city: L('البصرة', 'Basra'), d: 205, set: 3, count: L('البصري', 'Basran count'),
+ { id: 'yaqub', sa: 'يعقوب', se: 'Yaʿqub', ar: 'يعقوب الحضرمي', en: 'Yaʿqub al-Hadrami', full: L('يعقوب بن إسحاق الحضرمي', 'Yaʿqub ibn Ishaq al-Hadrami'), city: L('البصرة', 'Basra'), d: 205, set: 3, count: L('البصري', 'Basran count'),
    rawis: [{ k: 'ruways', ar: 'رويس', en: 'Ruways', full: L('محمد بن المتوكل', 'Muhammad ibn al-Mutawakkil'), d: 238, mp3: [9] },
            { k: 'rawh', ar: 'روح', en: 'Rawh', full: L('روح بن عبد المؤمن', 'Rawh ibn ʿAbd al-Muʾmin'), d: 234, mp3: [9] }] },
- { id: 'khalafashir', ar: 'خلف العاشر', en: 'Khalaf al-ʿAshir', full: L('خلف بن هشام البزار', 'Khalaf ibn Hisham al-Bazzar'), city: L('بغداد', 'Baghdad'), d: 229, set: 3, count: L('الكوفي', 'Kufan count'),
+ { id: 'khalafashir', sa: 'خلف', se: 'Khalaf', ar: 'خلف العاشر', en: 'Khalaf al-ʿAshir', full: L('خلف بن هشام البزار', 'Khalaf ibn Hisham al-Bazzar'), city: L('بغداد', 'Baghdad'), d: 229, set: 3, count: L('الكوفي', 'Kufan count'),
    rawis: [{ k: 'ishaq', ar: 'إسحاق', en: 'Ishaq', full: L('إسحاق بن إبراهيم الوراق', 'Ishaq ibn Ibrahim al-Warraq'), d: 286, mp3: [] },
            { k: 'idris', ar: 'إدريس', en: 'Idris', full: L('إدريس بن عبد الكريم الحداد', 'Idris ibn ʿAbd al-Karim al-Haddad'), d: 292, mp3: [] }] }];
 const RAWI = {}; IMAMS.forEach(im => im.rawis.forEach(r => RAWI[r.k] = Object.assign({ imam: im }, r)));
-const RNAME = k => { const r = RAWI[k]; return r ? L(r.ar + ' عن ' + r.imam.ar.split(' ')[0], r.en + ' from ' + r.imam.en.split(' ')[0]) : k; };
+const RNAME = k => { const r = RAWI[k]; return r ? L(r.ar + ' عن ' + r.imam.sa, r.en + ' from ' + r.imam.se) : k; };
 const RSHORT = k => { const r = RAWI[k]; return r ? L(r.ar, r.en) : k; };
 const MP3RW = { 1: L('حفص عن عاصم', 'Hafs from ʿAsim'), 2: L('ورش عن نافع', 'Warsh from Nafiʿ'), 3: L('خلف عن حمزة', 'Khalaf from Hamzah'), 4: L('البزي عن ابن كثير', 'al-Bazzi from Ibn Kathir'), 5: L('قالون عن نافع', 'Qalun from Nafiʿ'), 6: L('قنبل عن ابن كثير', 'Qunbul from Ibn Kathir'), 7: L('السوسي عن أبي عمرو', 'as-Susi from Abu ʿAmr'), 8: L('قالون من طريق أبي نشيط', 'Qalun via Abu Nashit'), 9: L('يعقوب الحضرمي: رويس وروح', 'Yaʿqub: Ruways and Rawh'), 10: L('ورش من طريق الأصبهاني', 'Warsh via al-Asbahani'), 11: L('البزي وقنبل عن ابن كثير', 'al-Bazzi and Qunbul'), 12: L('الدوري عن الكسائي', 'ad-Duri from al-Kisaʾi'), 13: L('الدوري عن أبي عمرو', 'ad-Duri from Abu ʿAmr'), 15: L('شعبة عن عاصم', 'Shuʿbah from ʿAsim'), 16: L('ابن ذكوان عن ابن عامر', 'Ibn Dhakwan from Ibn ʿAmir'), 18: L('ورش من طريق الأزرق', 'Warsh via al-Azraq'), 19: L('هشام عن ابن عامر', 'Hisham from Ibn ʿAmir'), 20: L('ابن جماز عن أبي جعفر', 'Ibn Jammaz from Abu Jaʿfar') };
 const EA_WARSH = [['warsh/warsh_ibrahim_aldosary_128kbps', L('إبراهيم الدوسري', 'Ibrahim Al-Dosary')], ['warsh/warsh_yassin_al_jazaery_64kbps', L('ياسين الجزائري', 'Yassin Al-Jazaery')], ['warsh/warsh_Abdul_Basit_128kbps', L('عبد الباسط عبد الصمد', 'Abdul Basit')]];
@@ -62,7 +62,7 @@ function useFont(r) { if (fontsOn.has(r) || !FONTS[r]) return; fontsOn.add(r); c
 const qfont = r => { useFont(r); return `font-family:'Q${r}','Amiri',serif`; };
 const ensureQ = () => (window.QURAN_DATA && window.QURAN_DATA.length) ? Promise.resolve() : X.ensureQuran ? X.ensureQuran() : Promise.resolve();
 const arN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const AYEND = n => `<span class="qyn" style="font-family:'Amiri',serif;color:var(--accent);white-space:nowrap">\u06DD${arN(n)}</span>`;
+const AYEND = n => `<span class="qyn" style="font-family:'Amiri',serif;color:var(--accent);white-space:nowrap;font-size:.8em">\uFD3F${num(n)}\uFD3E</span>`;
 const fold = s => String(s || '').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED\u08F0-\u08FF]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 const loading = () => `<p class="note" style="padding:18px 0">${L('جارٍ التحميل…', 'Loading…')}</p>`;
 const fail = e => `<div class="card"><p>${L('تعذّر تحميل البيانات. تحقّق من الاتصال ثم أعد المحاولة.', 'The data could not be loaded. Check your connection, then try again.')}</p><p class="note">${esc(String(e && e.message || e))}</p></div>`;
@@ -87,15 +87,15 @@ AU.onended = () => { if (AUi + 1 < AUq.length) { AUi++; AU.src = AUq[AUi].u; AU.
 AU.onerror = () => { toast(L('تعذّر تشغيل التلاوة. قد يكون الخادم غير متاح أو يلزم اتصال بالإنترنت.', 'The recitation could not play. The server may be unavailable, or you may be offline.')); paintNow(true); };
 function playList(list, label) { AUq = list; AUi = 0; AUlabel = label || ''; AU.src = list[0].u; AU.play().catch(() => toast(L('اضغط مرة أخرى للتشغيل', 'Tap again to play'))); paintNow(); }
 function stopAudio() { try { AU.pause(); } catch (e) {} AUq = []; paintNow(true); }
-function paintNow(end) { document.querySelectorAll('[data-qnow]').forEach(e => { e.textContent = end || !AUq.length ? '' : `${L('يُتلى الآن', 'Now playing')}: ${AUq[AUi].t || AUlabel}`; }); }
-const nowBar = () => `<div class="between card" style="padding:10px 14px"><span data-qnow class="note" aria-live="polite"></span><button type="button" class="chip" data-qstop>${ic('pause', 14)} ${L('إيقاف', 'Stop')}</button></div>`;
+function paintNow(end) { document.querySelectorAll('[data-qnow]').forEach(e => { const on = !(end || !AUq.length); e.textContent = on ? `${L('يُتلى الآن', 'Now playing')}: ${AUq[AUi].t || AUlabel}` : ''; const b = e.closest('[data-qbar]'); if (b) b.style.display = on ? '' : 'none'; }); }
+const nowBar = () => `<div class="between card" data-qbar style="padding:10px 14px;display:none"><span data-qnow class="note" aria-live="polite"></span><button type="button" class="chip" data-qstop>${ic('pause', 14)} ${L('إيقاف', 'Stop')}</button></div>`;
 const pad3 = n => String(n).padStart(3, '0');
 const eaURL = (rec, s, v) => `https://everyayah.com/data/${rec}/${pad3(s)}${pad3(v)}.mp3`;
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-qstop]')) stopAudio(); });
 
 /* mp3quran: reciters for a riwayah (live list, cached for the session) */
 const MPQ = new Map();
-function mp3q(rw) { if (!MPQ.has(rw)) MPQ.set(rw, fetch(`https://mp3quran.net/api/v3/reciters?language=${S.lang === 'ar' ? 'ar' : 'eng'}&rewaya=${rw}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (j.reciters || []).map(x => ({ id: x.id, name: x.name, ms: (x.moshaf || []).filter(m => m.rewaya_id == null || +m.rewaya_id === +rw).map(m => ({ name: m.name, server: m.server, list: String(m.surah_list || '').split(',').map(Number).filter(Boolean) })) })).filter(x => x.ms.length)).catch(e => { MPQ.delete(rw); throw e; })); return MPQ.get(rw); }
+function mp3q(rw) { if (!MPQ.has(rw)) MPQ.set(rw, fetch(`https://www.mp3quran.net/api/v3/reciters?language=${S.lang === 'ar' ? 'ar' : 'eng'}&rewaya=${rw}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (j.reciters || []).map(x => ({ id: x.id, name: x.name, ms: (x.moshaf || []).filter(m => m.rewaya_id == null || +m.rewaya_id === +rw).map(m => ({ name: m.name, server: m.server, list: String(m.surah_list || '').split(',').map(Number).filter(Boolean) })) })).filter(x => x.ms.length)).catch(e => { MPQ.delete(rw); throw e; })); return MPQ.get(rw); }
 
 /* ── state ── */
 S.qr = S.qr || { r: 'warsh', s: 1, size: 26, bk: {}, mt: {}, path: {}, lib: {} }; const Q = S.qr; ['bk', 'mt', 'path', 'lib'].forEach(k => Q[k] = Q[k] || {});
@@ -172,7 +172,7 @@ function listenAyah(s, ha, r) {
 SCREENS.qcmp = (el, p) => {
   const s = Math.min(114, Math.max(1, +(p.s || 1))); let a = Math.max(1, +(p.a || 1));
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مقارنة الروايات', 'Compare the riwayat'), L('الآية بعدّ حفص؛ وتُذكر أرقامها في كل رواية', 'Ayah numbered as in Hafs; each riwayah’s own number is shown'))}
-   <div data-qsel>${surahSelect(s, 'data-qs')}</div><div class="between" style="margin-bottom:10px"><button type="button" class="chip" data-qnav="-1">${ic('prev', 14)} ${L('السابقة', 'Previous')}</button><span class="tag" data-qan></span><button type="button" class="chip" data-qnav="1">${L('التالية', 'Next')} ${ic('next', 14)}</button></div>
+   <div data-qsel>${surahSelect(s, 'data-qs')}</div><div class="between" style="margin-bottom:10px"><button type="button" class="chip" data-qnav="-1"><span class="flip">${ic('back', 14)}</span> ${L('السابقة', 'Previous')}</button><span class="tag" data-qan></span><button type="button" class="chip" data-qnav="1">${L('التالية', 'Next')} <span class="flip">${ic('chev', 14)}</span></button></div>
    <div data-qbody>${loading()}</div>${nowBar()}
    <div class="card"><b>${L('دليل الألوان', 'Colour key')}</b><p class="note" style="margin-top:6px"><span style="background:rgba(217,72,78,.22);border-radius:6px;padding:0 6px">${L('فرش', 'Farsh')}</span> ${L('اختلاف في الكلمة نفسها', 'a difference in the word itself')} · <span style="background:rgba(201,162,39,.28);border-radius:6px;padding:0 6px">${L('همز', 'Hamzah')}</span> ${L('همز أو تسهيل أو إبدال', 'hamzah, easing or substitution')}</p><p class="note">${L('تُستخرج الفروق آليًّا من نصوص مجمع الملك فهد، ولا تشمل كل الأصول (كالمدود والإمالة والإدغام)، وتلك تظهر في نص كل رواية.', 'The differences are found automatically from the King Fahd Complex texts. They leave out most usul (madd, imalah, idgham), which show in each riwayah’s own text.')}</p>${DRAFT()}</div></div>`;
   ensureQ().then(() => { $('[data-qsel]', el).innerHTML = surahSelect(s, 'data-qs'); $('[data-qs]', el).onchange = e => go('qcmp', { s: +e.target.value, a: 1 }, false); }).catch(() => {});
@@ -210,11 +210,12 @@ function warshSheet(s, a) {
 }
 function wordSheet(C, o) {
   const f = C.f[o], code = C.d[o] || '', groups = new Map();
-  R7.forEach((r, k) => { const c = f[1][k]; const t = c === '-' ? null : f[0][+c]; const key = t == null ? '∅' : t; if (!groups.has(key)) groups.set(key, { t, rs: [], kinds: new Set() }); const g = groups.get(key); g.rs.push(r); if (code[k] && code[k] !== '.') g.kinds.add(code[k]); });
+  R7.forEach((r, k) => { const c = f[1][k]; const t = c === '-' ? null : f[0][+c]; const key = t == null ? '∅' : skey(t); if (!groups.has(key)) groups.set(key, { t, rs: [], kinds: new Set() }); const g = groups.get(key); g.rs.push(r); if (code[k] && code[k] !== '.') g.kinds.add(code[k]); });
   const kinds = [...new Set(code.replace(/\./g, ''))];
   sheet(L('أوجه الكلمة', 'Forms of the word'), [...groups.values()].map(g => `<div class="card"><div dir="rtl" lang="ar" style="${qfont(g.rs[0])};font-size:30px;text-align:center">${g.t == null ? `<span class="note">${L('لا تُقرأ هذه الكلمة هنا', 'This word is not read here')}</span>` : esc(g.t)}</div><p class="note" style="text-align:center">${g.rs.map(RNAME).join(L('، ', ', '))}</p></div>`).join('') + `<p class="note">${kinds.map(KIND).join(' · ')}</p><p class="note">${L('للتوجيه والتفصيل راجع «النشر» و«إبراز المعاني» و«حجة القراءات» في مكتبة القراءات.', 'For the reasons and details, see an-Nashr, Ibraz al-Maʿani and Hujjat al-Qiraʾat in the qiraʾat library.')}</p>${DRAFT()}`);
 }
 
+function skey(t) { return String(t).replace(/[\u0870-\u0882\u0671]/g, 'ا').replace(/[\u0651\u0652\u06E1\u064B-\u064D\u08F0-\u08F2\u0653\u06EC\u06DF-\u06ED\u065C\u0656\u0657]/g, '').replace(/[\u06D2\u0649]/g, 'ي').replace(/ا+/g, 'ا'); }
 /* ── differences index ── */
 SCREENS.qdiff = (el, p) => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مواضع الاختلاف', 'Where the riwayat differ'), L('بين الروايات السبع المطبوعة، بعدّ حفص', 'Between the seven printed riwayat, in the Hafs count'))}<div data-qbody>${loading()}</div></div>`;
