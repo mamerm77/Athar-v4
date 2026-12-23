@@ -9,12 +9,12 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (`antigravity/119-athar-flow` — Brief 119 ATHAR Flow + Continue your journey hierarchy, `3.29.0` / cache `v95` / routes `147`, `PENDING MUSE VERIFY`)
+- **Status**: `FREE` (released after Brief 119 merge to `main` — `3.29.0` / cache `v95` / routes `147`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/119-athar-flow` (base `main` `d619547`)
-- **Brief**: `brief119` (ATHAR Flow `#flow` + Today primary Continue your journey card — PENDING MUSE VERIFY)
+- **Branch**: `antigravity/119-athar-flow` (merged to `main`)
+- **Brief**: `brief119` (ATHAR Flow `#flow` + Today primary Continue your journey card — PASS/MERGED)
 - **Base commit**: `d619547`
-- **Since**: `2026-12-23T22:19:03+04:00`
+- **Since**: `2026-12-23T22:36:27+04:00`
 
 ## Last Merged PR
 - **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
