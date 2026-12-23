@@ -4078,7 +4078,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['dawah','
   const grp=r=>{ for(const g of MG) if(g[2].test(r)) return g[0]; for(const g of G) if(g[2].test(r)) return g[0]; return 'tools'; };
   G[0][1]=L('أدوات القرآن','Qur’an tools'); G[1][1]=L('أدوات الصلاة','Prayer tools'); G[2][1]=L('أدوات الذكر','Dhikr tools'); G[3][1]=L('تعلّم','Learn');
   const simple=S.uiMode==='simple'&&!el._all;
-  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','dawah','kids','qaida','zakat','gsadaqa','journal','settings','account'];
+  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
@@ -7932,8 +7932,9 @@ SCREENS.dawah=(el,q)=>{
     el.innerHTML=`<div class="scr dw-scr" style="padding-bottom:120px">
       ${title(L('الدعوة والتعريف بالإسلام','Dawah & Learning'),L('محتوى منتقى وآمن، بلا فتاوى آلية','Curated safe foundation, no AI fatwa'))}
       <div class="card note" style="padding:10px 14px;margin:0 0 10px">${L('يعمل دون إنترنت · خصوصية كاملة: كل التفضيلات والملاحظات محفوظة محلياً فقط على جهازك.','Works offline · Privacy-first: all ticks, filters, and notes stay local on your device.')}</div>
-      <div class="row" style="gap:8px;margin-bottom:8px">
+      <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <input class="field grow" type="search" data-dw-q value="${esc(cfg.query||'')}" aria-label="${L('ابحث في الدعوة','Search inside Dawah')}" placeholder="${L('ابحث بالعربية أو الإنجليزية...','Search in Arabic or English...')}" style="min-height:44px">
+        <button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات','Studio')}</button>
         <button type="button" class="btn s2 sm" data-goto="riyad" style="min-height:44px">${L('رياض','Riyad')}</button>
       </div>
       <div class="dw-tabs" role="tablist" aria-label="${L('أقسام الدعوة','Dawah sections')}">
@@ -8080,7 +8081,7 @@ SCREENS.studio=(el,q)=>{
     if(cfg.types.evening) items.push(base('evening','خاطرة المساء','Evening khatira','أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ','We have reached the evening and at this very time all sovereignty belongs to Allah.','Evening Adhkar',true,'','adhkar',null));
     if(cfg.types.prayer){
       const ps=(typeof pstate==='function')?pstate():null;
-      const np=ps&&ps.next?ps.next[0]:'Salah';
+      const np=ps&&ps.next?(typeof T==='function'?T(ps.next[0]):ps.next[0]):L('الصلاة','Salah');
       items.push(base('prayer','تذكير بالصلاة','Prayer reminder','إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا',`Indeed, prayer has been decreed upon the believers a decree of specified times. Next: ${np}.`,'Qur’an 4:103',false,'','salah',null));
     }
     if(cfg.types.charity) items.push(base('charity','صدقة وإحسان','Charity & kindness','وَقُولُوا لِلنَّاسِ حُسْنًا','A gentle word, a small charity, or a quiet act of service brings light to the day.','Qur’an 2:83',true,'','riyad',null));
@@ -8178,7 +8179,7 @@ SCREENS.studio=(el,q)=>{
   const renderQuietBanner=()=>{
     if(!cfg.quietPrayer) return '';
     const ps=(typeof pstate==='function')?pstate():null;
-    const nxt=ps&&ps.next?`${ps.next[0]}`:L('غير متوفر','Unavailable');
+    const nxt=ps&&ps.next?(typeof T==='function'?T(ps.next[0]):ps.next[0]):L('غير متوفر','Unavailable');
     return `<div class="note" style="padding:8px 12px;border-radius:10px;background:rgba(200,160,60,.12);margin-bottom:8px">🕌 ${L('هدوء أوقات الصلاة مفعّل محلياً. الصلاة القادمة:','Prayer-aware quiet times ON locally. Next prayer:')} <b>${esc(nxt)}</b></div>`;
   };
 
