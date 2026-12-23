@@ -2,17 +2,17 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `1abd7d1d71400c826f2a961cf600ee514a65687e`
+- **Canonical `main` commit**: `315949e3d94c58f66efddfab7674b3d5189ca31e`
 - **Canonical `main` version**: `3.21.0` (Brief 108 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v86` / `athar-v4-runtime-v86`
 - **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 108 merge)
+- **Status**: `FREE` (released after Brief 109 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/108-khatmah-journal-riyad`
-- **Brief**: `brief108` (Inline Share-to-Riyad on khatmah & journal: 3.21.0 / v86)
+- **Branch**: `antigravity/109-pack-gaps` (merged to `main`)
+- **Brief**: `brief109` (Pack-vs-3.21.0 audit, verify-only)
 - **Base commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
