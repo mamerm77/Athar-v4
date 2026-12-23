@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.28.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.29.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -376,6 +376,7 @@ function parseHash(raw){ try{ const h=decodeURIComponent((raw!=null?raw:location
     return {r:'notfound',p:{ref:'#'+h,kind:'page'}}; }
   if(head==='tajweed'||head==='shubah'){ if(parts.length===1) return {r:'__qver',p:{ed:head}}; if(parts.length===2){ const pg=qCheckPage(parts[1]); return pg?{r:'__qver',p:{ed:head,page:pg}}:{r:'notfound',p:{ref:'#'+h,kind:'page'}}; } return {r:'notfound',p:{ref:'#'+h,kind:'page'}}; }
   if(head==='stories'){ return parts[1]?{r:'stories',p:{id:parts[1]}}:{r:'stories',p:{}}; }
+  if(head==='flow'){ const dm=Number(parts[1]); return [2,5,10,20].includes(dm)?{r:'flow',p:{m:dm}}:{r:'flow',p:{}}; }
   if(head==='gbook'){ return parts[1]?{r:'gbook',p:{id:parts[1]}}:{r:'gbook',p:{}}; }
   if(head==='gcat'){ return parts[1]?{r:'gcat',p:{c:parts[1]}}:{r:'gcat',p:{}}; }
   if(head==='library'){ return parts.length>=2?{r:'library',p:{col:parts[1],sid:parts[2]||undefined,id:parts[3]||undefined}}:{r:'library',p:{}}; }
@@ -383,7 +384,7 @@ function parseHash(raw){ try{ const h=decodeURIComponent((raw!=null?raw:location
   if(head==='read'&&parts.length>=2){ const ok=qCheckRef(parts[1],parts[2]); return ok?{r:'reader',p:Object.assign(ok,{view:parts[3]==='tr'?'translation':'text'})}:{r:'notfound',p:{ref:'#'+h,kind:'ayah'}}; }
   const cand=parts[0]||h; if(typeof SCREENS!=='undefined'&&Object.keys(SCREENS).length&&!SCREENS[cand]&&cand!=='__qver') return {r:'notfound',p:{ref:'#'+h,kind:'link'}};
   return {r:cand,p:{}}; }catch(e){ return null; } }
-function formatHash(r,p){ if(r==='spread') r='printed'; if(r==='stories'&&p&&p.id) return '#stories/'+encodeURIComponent(p.id); if(r==='gbook'&&p&&p.id) return '#gbook/'+encodeURIComponent(p.id); if(r==='gcat'&&p&&p.c) return '#gcat/'+encodeURIComponent(p.c); if(r==='library'&&p&&p.col) return '#library/'+encodeURIComponent(p.col)+(p.sid?'/'+encodeURIComponent(p.sid):'')+(p.id?'/'+encodeURIComponent(p.id):''); if(r==='reader'&&p&&p.s){ const vw=p.view||(S.mode==='text'?'translation':'text'); return '#reader/'+p.s+(p.v?'/'+p.v:'/1')+(vw==='translation'?'/tr':''); } if(r==='printed'){ const cp=(p&&p.copy)||(p&&p.pack==='hafs-printed'?'new':(p&&p.riw==='W'?'warsh':(S.printedDef||'new'))); return '#printed/'+cp+(p&&p.page?'/'+p.page:''); } if(r==='notfound'&&p&&p.ref) return p.ref; return '#'+encodeURIComponent(r); }
+function formatHash(r,p){ if(r==='spread') r='printed'; if(r==='flow'&&p&&[2,5,10,20].includes(+p.m)) return '#flow/'+(+p.m); if(r==='stories'&&p&&p.id) return '#stories/'+encodeURIComponent(p.id); if(r==='gbook'&&p&&p.id) return '#gbook/'+encodeURIComponent(p.id); if(r==='gcat'&&p&&p.c) return '#gcat/'+encodeURIComponent(p.c); if(r==='library'&&p&&p.col) return '#library/'+encodeURIComponent(p.col)+(p.sid?'/'+encodeURIComponent(p.sid):'')+(p.id?'/'+encodeURIComponent(p.id):''); if(r==='reader'&&p&&p.s){ const vw=p.view||(S.mode==='text'?'translation':'text'); return '#reader/'+p.s+(p.v?'/'+p.v:'/1')+(vw==='translation'?'/tr':''); } if(r==='printed'){ const cp=(p&&p.copy)||(p&&p.pack==='hafs-printed'?'new':(p&&p.riw==='W'?'warsh':(S.printedDef||'new'))); return '#printed/'+cp+(p&&p.page?'/'+p.page:''); } if(r==='notfound'&&p&&p.ref) return p.ref; return '#'+encodeURIComponent(r); }
 function openDeepQVer(p){
   if(p.ed==='printed-def'){ const defCopy=S.printedDef||'new'; return openDeepQVer(Object.assign({},p,{ed:defCopy==='new'?'hafs-printed':defCopy==='warsh'?'warsh':'printed',copy:defCopy,riw:defCopy==='warsh'?'W':'H',pack:defCopy==='new'?'hafs-printed':undefined})); }
   if(p.ed==='hafs-printed'||p.copy==='new'){ S.riw='H'; S.readView='printed'; save();
@@ -1078,7 +1079,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.28.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.29.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -1665,8 +1666,8 @@ function todayLiving(el){ if(pageArt('today')) S.art=pageArt('today'); if(S.scen
      ${S.locSet?'':`<button class="pill" data-goto="place" style="margin-top:8px;align-self:flex-start;background:var(--accent);color:#111;border-color:transparent;font-weight:700">${ic('compass',14)} ${L('حدّد مدينتك لأوقات الصلاة الدقيقة','Set your city for accurate prayer times')}</button>`}
      <div class="row" style="gap:10px;margin-top:10px;align-items:center">${S.scene==='still'?moonSVG(40):''}<div data-envtxt style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">${skyPvPill()}${iqamahPill()}${todayWx()}${!_noScene&&nm&&S.scene!=='live'?`<button class="pill" data-goto="mosques" style="color:#fff">${ic('mosque',14)} ${nm}</button>`:''}</div></div>
      <div style="flex:1"></div>${FULLT?(todayLite()?todayDock(st,_cCls,_curCol,_nextCol):'<div class="heroDock tdock">'+dockC+'</div>'):''}</div>${FULLT&&todayLite()&&todayLite()==='side'?todayKeys('side'):''}</div>${FULLT?(todayLite()?`${todayLite()==='scroll'?todayKeys('rise'):''}<div class="tmore">${dockC}</div>`:''):dockH}
-   ${ramadanTodayCard()}${jumuahCard()}${dayTimelineCard(st)}<div class="card"><div class="eyebrow" style="margin-bottom:4px">${L('ماذا الآن','What to do now')}</div>${nowList(st).map(([i,t,sub,r,p])=>`<button class="set-row" data-goto="${r}" data-p='${esc(JSON.stringify(p))}'><span style="color:var(--accent)">${ic(i,20)}</span><span class="grow"><b>${esc(t)}</b><span class="note">${esc(sub)}</span></span><span class="flip">${ic('chev',18)}</span></button>`).join('')}</div>
-   ${nudges()}${contCard()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}</div>`;
+   ${journeyCard()}${ramadanTodayCard()}${jumuahCard()}${dayTimelineCard(st)}<div class="card"><div class="eyebrow" style="margin-bottom:4px">${L('ماذا الآن','What to do now')}</div>${nowList(st).map(([i,t,sub,r,p])=>`<button class="set-row" data-goto="${r}" data-p='${esc(JSON.stringify(p))}'><span style="color:var(--accent)">${ic(i,20)}</span><span class="grow"><b>${esc(t)}</b><span class="note">${esc(sub)}</span></span><span class="flip">${ic('chev',18)}</span></button>`).join('')}</div>
+   ${nudges()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}</div>`;
   el.onclick=e=>{ const b=e.target.closest('[data-trk]'); if(b){ const k=dayKey(); S.trk[k]=S.trk[k]||{}; const _on=!S.trk[k][b.dataset.trk]; S.trk[k][b.dataset.trk]=_on; hapt(12); save(); const _pn=T(b.dataset.trk); toast(_on?({ar:`${_pn}: مُحدَّدة كمصلّاة`,en:`${_pn} marked prayed`,ur:`${_pn}: پڑھی گئی`,id:`${_pn} ditandai sudah salat`}[S.lang]||`${_pn} marked prayed`):({ar:`${_pn}: أُلغي تحديدها`,en:`${_pn} unmarked`,ur:`${_pn}: نشان ہٹا دیا گیا`,id:`${_pn} dibatalkan`}[S.lang]||`${_pn} unmarked`)); render(); } }; }
 /* Mosque carousel: swipe the world's mosques and choose the one on Today */
 function posterStatus(){ const e=skyNow().e, lg=S.lang||'en';
@@ -2229,7 +2230,7 @@ const extraTiles=()=>`<div class="grid2" style="margin-bottom:12px">${[['planner
 /* ───────── NOOR HOME LAYOUTS: timeline · grid · bento · dial · editorial · stories ───────── */
 function todayAlt(el,lay){ const st=pstate(), a=artOf(S.art), hj=hijri(), nextN=st?T(st.next[0]):'', cdv=st?cd(st.next[1]):'--:--:--', now=new Date();
   const head=`<div class="between" style="padding:14px 4px 10px"><div><div class="mut" style="font-size:12.5px">${esc(cityName())} · <span data-hijri>${hj}</span></div><div class="disp" style="font-size:28px;color:var(--title)">${now.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</div></div><div class="row" style="gap:8px"><button class="ib" data-goto="search" aria-label="${T('sx_title')}">${ic('search',20)}</button><button class="ib" data-goto="settings" aria-label="${T('settings')}">${ic('settings',20)}</button></div></div>`;
-  const tail=`${nudges()}${contCard()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}`;
+  const tail=`${journeyCard()}${nudges()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}`;
   const TILES=[['printed','mushaf','book'],['prayers','prayers','check'],['qibla','qibla','compass'],['athar','ist','drop'],['tasbih','tasbih','beads'],['adhkar','adhkar','heart'],['library','library','library'],['planner','pl_title','calendar'],['bless','bl_t','sun']];
   let body='';
   if(lay==='timeline'){ body=head+`<div class="card"><div class="eyebrow" style="margin-bottom:6px">${T('in',{p:nextN})} <b data-cd>${cdv}</b></div>${st?st.L.map(([k,t],i)=>{ const past=t<=now, isN=st.next[0]===k; return `<div class="row" style="gap:12px;min-height:50px;position:relative"><div style="width:14px;display:flex;flex-direction:column;align-items:center;align-self:stretch"><i style="flex:1;width:2px;background:${i?'var(--line)':'transparent'}"></i><i style="width:${isN?14:10}px;height:${isN?14:10}px;border-radius:50%;background:${isN?'var(--accent)':past?'var(--ink2)':'var(--line)'};box-shadow:${isN?'0 0 0 5px var(--soft)':'none'}"></i><i style="flex:1;width:2px;background:${i<5?'var(--line)':'transparent'}"></i></div><div class="grow" style="${isN?'color:var(--accent);font-weight:700':past?'opacity:.6':''}">${T(k)}</div><div style="font-variant-numeric:tabular-nums;${isN?'color:var(--accent);font-weight:700':''}">${hm(t)}</div></div>`; }).join('')+`<div class="note" data-prayer-note style="margin-top:6px;text-align:center">${esc(prayerNote())}</div>`:T('loading')}</div>`+tail; }
@@ -2246,7 +2247,7 @@ function todayAlt(el,lay){ const st=pstate(), a=artOf(S.art), hj=hijri(), nextN=
   else if(lay==='editorial'){ const ay=ayahOfDay();
     body=`<div style="padding:18px 4px 0;border-bottom:3px double var(--ink);margin-bottom:14px"><div class="between note"><span>${now.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span><span data-hijri>${hj}</span></div><div class="disp" style="font-size:44px;text-align:center;letter-spacing:.06em;color:var(--title);margin:6px 0">ATHAR · أثر</div></div>
       <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px"><div style="border-right:1px solid var(--line);padding-right:12px"><div class="eyebrow">${T('ayahday')}</div><p class="ayah" style="font-size:22px;margin:8px 0">${esc(ay.ar)}</p><p class="mut" style="font-size:13px;line-height:1.55;font-style:italic" ${trAttr()}>${esc(trT(ay.s,ay.v))}</p><p class="note">— ${esc(SNM(D[ay.s-1]))} ${ay.s}:${ay.v}</p></div>
-      <div><div class="eyebrow" style="margin-bottom:6px">${T('prayers')}</div>${st?st.L.map(([k,t])=>`<div class="between" style="border-bottom:1px solid var(--line);padding:5px 0;${st.next[0]===k?'font-weight:700;color:var(--accent)':''}"><span>${T(k)}</span><span>${hm(t)}</span></div>`).join('')+`<div class="note" data-prayer-note style="margin-top:6px">${esc(prayerNote())}</div>`:''}</div></div>`+`${nudges()}${contCard()}${readCard()}${extraTiles()}${atharMini()}`; }
+      <div><div class="eyebrow" style="margin-bottom:6px">${T('prayers')}</div>${st?st.L.map(([k,t])=>`<div class="between" style="border-bottom:1px solid var(--line);padding:5px 0;${st.next[0]===k?'font-weight:700;color:var(--accent)':''}"><span>${T(k)}</span><span>${hm(t)}</span></div>`).join('')+`<div class="note" data-prayer-note style="margin-top:6px">${esc(prayerNote())}</div>`:''}</div></div>`+`${journeyCard()}${nudges()}${readCard()}${extraTiles()}${atharMini()}`; }
 
   else if(lay==='orb'){ const t=th(), o=t.orb||[ '#fff',t.glow||t.accent,t.accent,t.silhouette||t.accent ];
     body=head+`<div style="text-align:center;padding:10px 0 4px"><div class="eyebrow">${T('in',{p:nextN})}</div><button data-goto="athar" aria-label="${T('ist')}" class="orb" style="width:230px;height:230px;margin:18px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%, ${o[0]} 0%, transparent 45%),radial-gradient(circle at 60% 70%, ${o[1]} 0%, ${o[2]} 60%, ${o[3]} 100%);box-shadow:0 30px 60px -20px ${o[3]}aa, 0 0 0 18px ${o[1]}22, 0 0 0 40px ${o[1]}11"><span class="count" style="font-size:44px;color:${t.dark?'#1e2238':'#2b261e'};font-style:italic" data-cd>${cdv}</span></button>
@@ -2267,7 +2268,76 @@ function todayAlt(el,lay){ const st=pstate(), a=artOf(S.art), hj=hijri(), nextN=
 const AYAHS=[[2,286],[94,5],[13,28],[65,3],[2,152],[39,53],[3,139],[2,186],[20,114],[29,69],[40,60],[16,97],[8,46],[3,173]];
 function ayahOfDay(){ const d=new Date(); const k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%AYAHS.length; const [s,v]=AYAHS[k]; return {s,v,ar:D[s-1][4][v-1][0],en:D[s-1][4][v-1][1]}; }
 function prayerRow(st){ if(!st) return `<p class="note">${T('loading')}</p>`; return `<div class="prow">${st.L.map(([k,t])=>`<div class="${st.next[0]===k?'cur':''}">${T(k)}<b>${hm(t)}</b></div>`).join('')}</div><div class="note" data-prayer-note style="text-align:center;margin-top:6px">${esc(prayerNote())}</div>`; }
-function contCard(){ const raw=S.last&&typeof S.last==='object'?S.last:null; const hasD=!!(D&&D.length); const l=raw&&(hasD?D[raw.s-1]:(raw.s>=1&&raw.s<=114))?raw:null; const s=l?l.s:1; const v=l&&(hasD&&D[s-1][4]?l.v>=1&&l.v<=D[s-1][4].length:(l.v>=1&&l.v<=286))?l.v:1; const pg=l&&Number.isInteger(l.page)&&l.page>=1&&l.page<=604?l.page:0; const sName=hasD&&D[s-1]?esc(SNM(D[s-1])):(L('سورة ','Surah ')+num(s)); const arName=hasD&&D[s-1]?D[s-1][0]:''; const cp=(l&&l.copy&&['new','green','warsh'].includes(l.copy))?l.copy:(S.printedDef||'new'); const vw=(l&&['printed','text','translation'].includes(l.view))?l.view:(S.readView||'printed'); const goText=(vw==='text'||vw==='translation')&&l; const prP={page:pg||1,copy:cp,s,v}; if(cp==='new') prP.pack='hafs-printed'; const rdP={s,v,view:vw,copy:cp}; const vwLbl=vw==='translation'?L('الترجمة','Translation'):vw==='text'?L('النص','Text'):''; return `<div class="card tap" data-goto="${goText?'reader':(pg?'printed':'reader')}" data-p='${esc(JSON.stringify(goText?rdP:(pg?prP:{s,v,copy:cp})))}'><div class="row"><div class="badge"><i></i><i></i><b>${num(s)}</b></div><div class="grow"><div class="eyebrow">${T('cont')}${vwLbl?' · '+esc(vwLbl):''}</div><div style="font-weight:700;margin-top:3px">${sName} · ${goText?`${num(s)}:${num(v)}`:(pg?T('page',{n:num(pg)}):(l?`${s}:${v}`:'1:1'))}</div></div>${arName?`<div class="ar" style="font-size:22px;color:var(--accent);font-weight:700">${arName}</div>`:''}</div></div>`; }
+function contTarget(){
+  const raw=S.last&&typeof S.last==='object'?S.last:null;
+  const hasD=!!(D&&D.length);
+  const l=raw&&(hasD?D[raw.s-1]:(raw.s>=1&&raw.s<=114))?raw:null;
+  const s=l?l.s:1;
+  const v=l&&(hasD&&D[s-1][4]?l.v>=1&&l.v<=D[s-1][4].length:(l.v>=1&&l.v<=286))?l.v:1;
+  const pg=l&&Number.isInteger(l.page)&&l.page>=1&&l.page<=604?l.page:0;
+  const sName=hasD&&D[s-1]?esc(SNM(D[s-1])):(L('سورة ','Surah ')+num(s));
+  const sNameRaw=hasD&&D[s-1]?SNM(D[s-1]):(L('سورة ','Surah ')+num(s));
+  const arName=hasD&&D[s-1]?D[s-1][0]:'';
+  const cp=(l&&l.copy&&['new','green','warsh'].includes(l.copy))?l.copy:(S.printedDef||'new');
+  const vw=(l&&['printed','text','translation'].includes(l.view))?l.view:(S.readView||'printed');
+  const goText=(vw==='text'||vw==='translation')&&l;
+  const prP={page:pg||1,copy:cp,s,v}; if(cp==='new') prP.pack='hafs-printed';
+  const rdP={s,v,view:vw,copy:cp};
+  const vwLbl=vw==='translation'?L('الترجمة','Translation'):vw==='text'?L('النص','Text'):'';
+  const route=goText?'reader':(pg?'printed':'reader');
+  const params=goText?rdP:(pg?prP:{s,v,copy:cp});
+  const posLabel=goText?`${num(s)}:${num(v)}`:(pg?T('page',{n:num(pg)}):(l?`${num(s)}:${num(v)}`:'1:1'));
+  return {s,v,pg,sName,sNameRaw,arName,cp,vw,vwLbl,route,params,posLabel};
+}
+const FLOW_KEY='athar.flow.v1';
+function flowRead(){
+  try{
+    const r=JSON.parse(localStorage.getItem(FLOW_KEY)||'null');
+    if(!r||typeof r!=='object') return {lastDur:5,session:null};
+    const ld=[2,5,10,20].includes(+r.lastDur)?+r.lastDur:5;
+    const ss=(r.session&&typeof r.session==='object'&&[2,5,10,20].includes(+r.session.dur)&&Array.isArray(r.session.steps))?r.session:null;
+    return {lastDur:ld,session:ss};
+  }catch(_){ return {lastDur:5,session:null}; }
+}
+function flowWrite(cfg){ try{ localStorage.setItem(FLOW_KEY,JSON.stringify(cfg)); }catch(_){} }
+function flowTimeSuggest(){
+  const st=typeof pstate==='function'?pstate():null;
+  const curP=st&&st.cur?st.cur[0]:'';
+  const h=new Date().getHours();
+  if(curP==='fajr'||curP==='sunrise'||curP==='duha'||(h>=4&&h<12)) return {key:'morning',label:T('morning')};
+  if(curP==='asr'||curP==='maghrib'||(h>=15&&h<20)) return {key:'evening',label:T('evening')};
+  if(curP==='isha'||h>=20||h<4) return {key:'night',label:T('mh_t')};
+  return {key:'midday',label:T('ist')};
+}
+function journeyCard(){
+  const ct=contTarget(), fl=flowRead(), sg=flowTimeSuggest();
+  const act=fl.session&&!fl.session.finished?fl.session:null;
+  const doneN=act?act.steps.filter(x=>x.status==='done').length:0;
+  return `<div class="card" data-journey-card style="border:1px solid var(--accent)">
+    <div class="between" style="gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="row grow" style="gap:10px;min-width:0">
+        <div class="badge"><i></i><i></i><b>${num(ct.s)}</b></div>
+        <div class="grow" style="min-width:0">
+          <div class="eyebrow">${L('واصل رحلتك','Continue your journey')}${ct.vwLbl?' · '+esc(ct.vwLbl):''}</div>
+          <div style="font-weight:700;margin-top:3px">${ct.sName} · ${esc(ct.posLabel)}</div>
+        </div>
+        ${ct.arName?`<div class="ar" style="font-size:22px;color:var(--accent);font-weight:700">${ct.arName}</div>`:''}
+      </div>
+      <button type="button" class="btn sm" data-journey-resume data-goto="${ct.route}" data-p='${esc(JSON.stringify(ct.params))}' style="min-height:44px">${L('استئناف','Resume')}</button>
+    </div>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line,rgba(128,128,128,.2))">
+      <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="eyebrow">${L('أثر فلو · جلسة هادئة','ATHAR Flow · Calm session')}</span>
+        <span class="note" style="font-size:11.5px">${L('مقترح الوقت','Time suggestion')}: ${esc(sg.label)}</span>
+      </div>
+      <div class="chips" role="group" aria-label="${L('مدة أثر فلو','ATHAR Flow duration')}" style="gap:6px;flex-wrap:wrap">
+        ${[2,5,10,20].map(m=>`<button type="button" class="chip ${fl.lastDur===m?'on':''}" data-flow-dur="${m}" data-goto="flow" data-p='{"m":${m}}' style="min-height:44px;flex:1 1 auto;justify-content:center" aria-label="${L('أثر فلو','ATHAR Flow')} ${num(m)} ${L('دقائق','minutes')}">${num(m)} ${L('د','min')}</button>`).join('')}
+      </div>
+      ${act?`<div class="between" style="gap:8px;margin-top:8px;flex-wrap:wrap"><span class="note">${L('جلسة جارية','Session in progress')}: ${num(act.dur)} ${L('د','min')} (${num(doneN)}/${num(act.steps.length)})</span><button type="button" class="btn s2 sm" data-flow-resume data-goto="flow" style="min-height:44px">${L('متابعة الجلسة','Resume Flow')}</button></div>`:''}
+    </div>
+  </div>`;
+}
+function contCard(){ return journeyCard(); }
 function atharMini(){ const td=S.ist.day[dayKey()]||0, g=Math.max(1,Math.round(S.ist.goal*pauseMul())); return `<div class="card tap" data-goto="athar"><div class="between"><div><div class="eyebrow">${T('ist')}</div><div class="disp" style="font-size:26px;margin-top:4px">${num(td)} <span class="mut" style="font-size:14px">/ ${num(g)}</span></div></div><div class="ar" style="font-size:22px;color:var(--accent)">أَسْتَغْفِرُ اللَّهَ</div></div><div class="prog" style="margin-top:12px"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="note" style="margin-top:6px">${T('lifetime')}: ${num(S.ist.total)}</div></div>`; }
 function ayahCard(){ if(!(D&&D.length)) return `<div class="card tap" data-goto="quran"><div class="eyebrow">${T('ayahday')}</div><p class="note" style="margin-top:6px">${L('افتح القرآن لقراءة آية اليوم','Open the Qur’an to read today’s ayah')}</p></div>`; const a=ayahOfDay(); return `<div class="card tap" data-goto="reader" data-p='{"s":${a.s},"v":${a.v}}'><div class="eyebrow">${T('ayahday')}</div><p class="ayah" style="font-size:22px;margin:8px 0">${esc(a.ar)} <span class="mark">${arN(a.v)}</span></p><p class="mut" style="font-size:13.5px;line-height:1.55" ${trAttr()}>${esc(trT(a.s,a.v))}</p><p class="note" style="margin-top:6px">${esc(SNM(D[a.s-1]))} ${a.s}:${a.v}</p></div>`; }
 if(!S.masjidMain) S.masjidMain='on'; if(!S.cardStyle) S.cardStyle='glass'; if(MM()&&!S.cardChosen&&!S.mmInit){ S.cardStyle='clear'; S.cardOp=45; S.mmInit=1; } if(!S.motion) S.motion='auto';
@@ -2283,18 +2353,18 @@ SCREENS.today=(el)=>{ if(S.home==='living'||MM()) return todayLiving(el); if(['t
       ${a?`<div style="margin-top:auto;margin-bottom:96px"><span class="pill">${ic('mosque',14)} ${esc(artName(a.name))}</span></div>`:''}</div></div>
       <div class="card g" style="margin-top:-70px">${st?`<div class="ptable"><div class="h">${T('prayers')}</div>${st.L.map(([k])=>`<div class="${st.next[0]===k?'cur':''}" style="padding:4px 0">${T(k)}</div>`).join('')}<div class="h">${L('الوقت','Time')}</div>${st.L.map(([k,v])=>`<div style="font-variant-numeric:tabular-nums">${hm(v)}</div>`).join('')}<div class="h">✓</div>${st.L.map(([k])=>k==='sunrise'?'<div class="mut">—</div>':`<div><button data-trk="${k}" aria-label="${T(k)}" style="min-width:32px;min-height:32px">${(S.trk[dayKey()]||{})[k]?'●':'○'}</button></div>`).join('')}</div><div class="note" data-prayer-note style="text-align:center;margin-top:6px">${esc(prayerNote())}</div>`:T('loading')}</div>
       <div class="grid2" style="margin-bottom:12px"><button class="btn" data-goto="qibla">${ic('compass',18)} ${T('qibla')}</button><button class="btn s2" data-goto="printed">${ic('book',18)} ${T('openm')}</button></div>
-      ${ramadanTodayCard()}${nudges()}${contCard()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}</div>`;
+      ${journeyCard()}${ramadanTodayCard()}${nudges()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}</div>`;
   } else if(S.home==='dashboard'){
     el.innerHTML=`<div class="scr"><div style="padding:18px 4px 12px"><div class="ar" style="font-size:26px;color:var(--accent)">السَّلَامُ عَلَيْكُمْ</div><div class="disp" style="font-size:30px;color:var(--title)">${L('أهلًا بك','Assalamu alaikum')}</div><div class="mut" style="font-size:13px;margin-top:4px">${new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})} · <span data-hijri>${hj}</span></div></div>
       <div class="card"><div class="eyebrow">${T('in',{p:''}).trim()}</div><div class="disp" style="font-size:40px;margin:4px 0 10px">${nextN} <span style="color:var(--accent)">${st?hm(st.next[1]):''}</span></div><div class="mut" style="font-size:13px;margin-bottom:10px" data-cd>${cdv}</div>${prayerRow(st)}</div>
-      ${ramadanTodayCard()}${nudges()}${contCard()}${readCard()}${extraTiles()}${quick}${atharMini()}${ayahCard()}</div>`;
+      ${journeyCard()}${ramadanTodayCard()}${nudges()}${readCard()}${extraTiles()}${quick}${atharMini()}${ayahCard()}</div>`;
   } else {
     el.innerHTML=`<div class="scr"><div class="hero" style="height:420px">${heroImg()}<div class="veil"></div><div class="in">
       <div class="between"><div><div style="font-size:13px;opacity:.85">${city} · <span data-hijri>${hj}</span></div></div><div class="row" style="gap:8px"><button class="ib" style="color:#fff;background:rgba(255,255,255,.14)" data-goto="search" aria-label="${T('sx_title')}">${ic('search',20)}</button><button class="ib" style="color:#fff;background:rgba(255,255,255,.14)" data-goto="gallery" aria-label="${T('gallery')}">${ic('mosque',20)}</button></div></div>
       <div style="margin-top:auto;margin-bottom:70px"><div style="font-size:15px;font-weight:600">${T('in',{p:nextN})}</div><div class="count" style="font-size:58px;font-family:var(--body)" data-cd>${cdv}</div><div style="font-size:13px;opacity:.85">${st?T('begins',{t:hm(st.next[1])}):''}${a?' · '+esc(artName(a.name)):''}</div></div></div></div>
       <div class="card g" style="margin-top:-46px">${prayerRow(st)}</div>
       <div class="grid2" style="margin-bottom:12px"><button class="btn s2" data-goto="qibla">${ic('compass',18)} ${T('qibla')}</button><button class="btn" data-goto="printed">${ic('book',18)} ${T('openm')}</button></div>
-      ${ramadanTodayCard()}${nudges()}${contCard()}${readCard()}${extraTiles()}${quick}${atharMini()}${ayahCard()}</div>`; }
+      ${journeyCard()}${ramadanTodayCard()}${nudges()}${readCard()}${extraTiles()}${quick}${atharMini()}${ayahCard()}</div>`; }
   el.onclick=e=>{ const b=e.target.closest('[data-trk]'); if(b){ const k=dayKey(); S.trk[k]=S.trk[k]||{}; const _on=!S.trk[k][b.dataset.trk]; S.trk[k][b.dataset.trk]=_on; hapt(12); save(); const _pn=T(b.dataset.trk); toast(_on?({ar:`${_pn}: مُحدَّدة كمصلّاة`,en:`${_pn} marked prayed`,ur:`${_pn}: پڑھی گئی`,id:`${_pn} ditandai sudah salat`}[S.lang]||`${_pn} marked prayed`):({ar:`${_pn}: أُلغي تحديدها`,en:`${_pn} unmarked`,ur:`${_pn}: نشان ہٹا دیا گیا`,id:`${_pn} dibatalkan`}[S.lang]||`${_pn} unmarked`)); render(); } }; };
 
 /* ───────── QURAN INDEX ───────── */
@@ -2871,7 +2941,7 @@ SCREENS.printed=(el,p)=>{
       <button type="button" class="mp-db" data-aa aria-label="${esc(L('العرض','View'))}">${ic('sun',18)}<span>${L('العرض','View')}</span></button>
       <button type="button" class="mp-db" data-more aria-label="${esc(T('more'))}">${ic('more',18)}<span>${T('more')}</span></button>
     </div></div>`;
-  const root=$('[data-root]',el), img=$('[data-img]',el), box=$('[data-pg]',el), hzl=$('[data-hzl]',el), hzb=$('[data-hzb]',el);
+  const root=$('[data-root]',el), img=$('[data-img]',el), box=$('[data-pg]',el), hzl=$('[data-hzl]',el), hzb=$('[data-hzb]',el), st=$('[data-stage]',el);
   if(!window.__immHintShown){ window.__immHintShown=1; S.hintImm=1; save(); const hb=document.createElement('div'); hb.setAttribute('data-immhint',''); hb.setAttribute('role','note'); hb.style.cssText='position:fixed;z-index:15;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);background:color-mix(in srgb,var(--cardSolid,var(--bg)) 92%,transparent);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:auto'; hb.textContent=L('المس منتصف الصفحة لإخفاء أو إظهار الأزرار، أو اضغط Esc','Tap the centre to hide/show controls, or press Esc'); hb.onclick=()=>hb.remove(); root.appendChild(hb); setTimeout(()=>{ if(hb.isConnected) hb.remove(); },6000); }
   img.style.filter=dark?'invert(1) sepia(.25) brightness(.95)':S.pageColor==='sepia'?'sepia(.6) contrast(1.05)':'none';
   const chrome=on=>{ if(HZ.on) on=true; root.classList.toggle('chrome-off',!on); document.body.classList.toggle('chrome-off',!on); $('#nav').style.opacity=on?'':'0'; if(!on&&!S.hintImm){ S.hintImm=1; save(); toast(L('المس منتصف الصفحة لإظهار الأزرار، أو اضغط Esc.','Tap the middle of the page to show the controls again, or press Esc.')); } };
@@ -2946,7 +3016,7 @@ SCREENS.printed=(el,p)=>{
     if(HP) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) hafsPackURL(x).catch(()=>{}); }); else if(!W) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) mpChunk(Math.floor((x-1)/20)).catch(()=>{}); }); else [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) wChunk(Math.floor((x-1)/20)).catch(()=>{}); }); };
   meta().then(()=>{ if(cur.r==='printed'&&el.isConnected){ const pa=resolvePageAyah(pg,curAyah); curAyah=pa; posSet(pa.s,pa.v,mMeta.riw,pg); S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save(); updateAyahBtn(); bmSyncDOM(pa.s,pa.v,pg,mMeta.riw); hzDraw(); } }); show(pg,0,curAyah);
   /* gestures: swipe = turn page (RTL), tap = toggle bars, pinch / double-tap = zoom, drag = pan when zoomed */
-  const st=$('[data-stage]',el), Z={s:1,x:0,y:0}, pts=new Map(); let g=null, lastTap=0;
+  const Z={s:1,x:0,y:0}, pts=new Map(); let g=null, lastTap=0;
   const applyZ=(anim)=>{ const r=st.getBoundingClientRect(), mx=Math.max(0,(Z.s-1)*r.width/2), my=Math.max(0,(Z.s-1)*r.height/2); Z.x=Math.max(-mx,Math.min(mx,Z.x)); Z.y=Math.max(-my,Math.min(my,Z.y));
     box.style.transition=anim?'transform .2s':'none'; box.style.transform=Z.s!==1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:''; if(Z.s<=1){ Z.x=0; Z.y=0; }
     let zc=document.getElementById('mp-zpct'); if(!zc){ zc=document.createElement('div'); zc.id='mp-zpct'; zc.setAttribute('aria-live','polite'); zc.style.cssText='position:fixed;z-index:19;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:rgba(15,35,28,.88);color:#f3e6c4;font:700 12px system-ui;pointer-events:none;transition:opacity .25s'; document.body.appendChild(zc); } zc.textContent=Math.round(Z.s*100)+'%'; zc.style.opacity='1'; clearTimeout(window.__zpctT); window.__zpctT=setTimeout(()=>{ if(zc.isConnected) zc.style.opacity='0'; },1100); };
@@ -4060,7 +4130,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
@@ -4078,7 +4148,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['profile'
   const grp=r=>{ for(const g of MG) if(g[2].test(r)) return g[0]; for(const g of G) if(g[2].test(r)) return g[0]; return 'tools'; };
   G[0][1]=L('أدوات القرآن','Qur’an tools'); G[1][1]=L('أدوات الصلاة','Prayer tools'); G[2][1]=L('أدوات الذكر','Dhikr tools'); G[3][1]=L('تعلّم','Learn');
   const simple=S.uiMode==='simple'&&!el._all;
-  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
+  const SIMPLE_ORDER=['flow','quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','profile','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
@@ -4101,7 +4171,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.28.0';
+  const APP_VER=window.ATHAR_VER='3.29.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5684,7 +5754,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.28.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.29.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -8830,6 +8900,257 @@ SCREENS.profile=(el)=>{
         a.href=u; a.download='athar-local-profile-card.txt'; a.click();
         setTimeout(()=>URL.revokeObjectURL(u),3000);
         toast(L('تم تنزيل البطاقة النصية','Text card downloaded')); return;
+      }
+    };
+  };
+  draw();
+};
+
+/* ---------- Brief 119: ATHAR Flow (#flow) ---------- */
+SCREENS.flow=(el,q={})=>{
+  if(window.__flowIv){ clearInterval(window.__flowIv); window.__flowIv=0; }
+  const buildSteps=dur=>{
+    const ct=contTarget(), sg=flowTimeSuggest();
+    const isEve=sg.key==='evening', isMorn=sg.key==='morning', isNight=sg.key==='night';
+    const adhTitle=isEve?T('evening'):isMorn?T('morning'):T('adhkar');
+    const adhParams=(isEve||isMorn)?{c:0,tod:isEve?'e':'m'}:{};
+    const qStep=min=>({
+      id:'quran',
+      min,
+      title:`${T('cont')} · ${ct.sNameRaw}`,
+      sub:ct.posLabel+(ct.vwLbl?' · '+ct.vwLbl:''),
+      route:ct.route,
+      params:ct.params,
+      status:'pending'
+    });
+    if(dur===2) return [
+      qStep(1),
+      {id:'dhikr',min:1,title:(isMorn||isEve)?adhTitle:T('ist'),sub:L('ذكر هادئ يناسب وقتك الآن','Calm remembrance for this moment'),route:(isMorn||isEve)?'adhkar':'athar',params:(isMorn||isEve)?adhParams:{},status:'pending'}
+    ];
+    if(dur===5) return [
+      qStep(3),
+      {id:'adhkar',min:1,title:adhTitle,sub:L('من حصن المسلم','From Hisn al-Muslim'),route:'adhkar',params:adhParams,status:'pending'},
+      {id:'tasbih',min:1,title:`${T('tasbih')} / ${T('ist')}`,sub:L('تسبيح واستغفار بهدوء','Gentle tasbih and istighfar'),route:'tasbih',params:{},status:'pending'}
+    ];
+    if(dur===10) return [
+      qStep(5),
+      {id:'adhkar',min:2,title:adhTitle,sub:L('من حصن المسلم','From Hisn al-Muslim'),route:'adhkar',params:adhParams,status:'pending'},
+      {id:'tasbih',min:2,title:T('tasbih'),sub:L('ورد التسبيح','Tasbih routine'),route:'tasbih',params:{},status:'pending'},
+      {id:'reflect',min:1,title:isNight?T('mh_t'):T('jr_title'),sub:L('اختياري — خاطرة أو دعاء خاص','Optional — private note or reflection'),route:isNight?'reflect':'journal',params:{},optional:true,status:'pending'}
+    ];
+    const dueN=(typeof hzDue==='function')?hzDue().length:0;
+    return [
+      qStep(10),
+      {id:'review',min:3,title:dueN?T('review'):T('quran'),sub:dueN?T('rv_due',{n:num(dueN)}):L('تصفّح السور أو العلامات','Browse surahs or bookmarks'),route:dueN?'review':'quran',params:{},status:'pending'},
+      {id:'adhkar',min:3,title:adhTitle,sub:L('من حصن المسلم','From Hisn al-Muslim'),route:'adhkar',params:adhParams,status:'pending'},
+      {id:'tasbih',min:2,title:`${T('tasbih')} · ${T('ist')}`,sub:L('ذكر هادئ بلا استعجال','Unhurried remembrance'),route:'tasbih',params:{},status:'pending'},
+      {id:'journal',min:2,title:isNight?T('mh_t'):T('jr_title'),sub:L('اختياري — على جهازك فقط','Optional — private on this device'),route:isNight?'reflect':'journal',params:{},optional:true,status:'pending'}
+    ];
+  };
+
+  const cfg=flowRead();
+  const reqDur=[2,5,10,20].includes(+(q&&q.m))?+(q.m):0;
+  const startSession=dur=>{
+    cfg.lastDur=dur;
+    cfg.session={dur,startedAt:Date.now(),elapsedSec:0,running:false,finished:false,steps:buildSteps(dur)};
+    flowWrite(cfg);
+  };
+  if(reqDur){
+    if(!cfg.session||cfg.session.dur!==reqDur||cfg.session.finished){
+      startSession(reqDur);
+    }else{
+      cfg.lastDur=reqDur;
+      flowWrite(cfg);
+    }
+  }else if(!cfg.session){
+    startSession(cfg.lastDur||5);
+  }
+
+  const refreshStepsMeta=()=>{
+    if(!cfg.session) return;
+    const fresh=buildSteps(cfg.session.dur);
+    cfg.session.steps=fresh.map((f,i)=>{
+      const old=cfg.session.steps.find(x=>x.id===f.id)||cfg.session.steps[i];
+      return Object.assign({},f,{status:(old&&['pending','done','skipped'].includes(old.status))?old.status:'pending'});
+    });
+  };
+  if(!(D&&D.length)){
+    ensureQuran().then(()=>{ if(cur.r==='flow'&&el.isConnected){ refreshStepsMeta(); flowWrite(cfg); draw(); } }).catch(()=>{});
+  }else{
+    refreshStepsMeta();
+  }
+
+  const fmtSec=sec=>{
+    const s=Math.max(0,sec|0), m=Math.floor(s/60), r=s%60;
+    return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+  };
+
+  const syncTimer=()=>{
+    if(window.__flowIv){ clearInterval(window.__flowIv); window.__flowIv=0; }
+    if(cfg.session&&cfg.session.running&&!cfg.session.finished){
+      window.__flowIv=setInterval(()=>{
+        if(!el.isConnected||cur.r!=='flow'||!cfg.session||!cfg.session.running){
+          clearInterval(window.__flowIv); window.__flowIv=0; return;
+        }
+        cfg.session.elapsedSec=(cfg.session.elapsedSec||0)+1;
+        flowWrite(cfg);
+        const tmEl=$('[data-fl-clock]',el);
+        if(tmEl) tmEl.textContent=fmtSec(cfg.session.elapsedSec);
+      },1000);
+    }
+  };
+
+  const checkAllHandled=()=>{
+    if(!cfg.session) return;
+    if(cfg.session.steps.length&&cfg.session.steps.every(s=>s.status==='done'||s.status==='skipped')){
+      cfg.session.finished=true;
+      cfg.session.running=false;
+    }
+  };
+
+  const draw=()=>{
+    refreshStepsMeta();
+    const ss=cfg.session;
+    const dur=ss?ss.dur:(cfg.lastDur||5);
+    const sg=flowTimeSuggest(), ct=contTarget();
+    const nextIdx=ss&&!ss.finished?ss.steps.findIndex(s=>s.status==='pending'):-1;
+
+    el.innerHTML=`<div class="scr" style="padding-bottom:120px">
+      ${title(L('أثر فلو','ATHAR Flow'),L('خطوات هادئة على قدر وقتك — بلا نقاط ولا سلاسل ولا ضغط','Gentle steps sized to your time — no scores, no streaks, no pressure'))}
+      <div class="card note" style="padding:10px 14px;margin:0 0 10px">
+        ${L('مقترح محلي من موضع تلاوتك والوقت الحالي','Local suggestion from your reading place & current time')}: <b>${esc(ct.sNameRaw)} (${esc(ct.posLabel)})</b> · <b>${esc(sg.label)}</b>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">${L('اختر المدة','Choose duration')}</div>
+        <div class="chips" role="radiogroup" aria-label="${L('اختر مدة الجلسة','Choose session duration')}" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+          ${[2,5,10,20].map(m=>`<button type="button" role="radio" aria-checked="${dur===m}" class="chip ${dur===m?'on':''}" data-fl-dur="${m}" style="min-height:44px;flex:1 1 auto;justify-content:center">${num(m)} ${L('دقائق','min')}</button>`).join('')}
+        </div>
+      </div>
+
+      ${ss?`
+        <div class="card" aria-live="polite">
+          <div class="between" style="gap:10px;flex-wrap:wrap">
+            <div>
+              <div class="eyebrow">${L('مؤقت استرشادي (للعرض فقط)','Gentle timer (display only)')}</div>
+              <div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px" data-fl-clock>${fmtSec(ss.elapsedSec||0)}</div>
+              <div class="note" style="font-size:11.5px">${L('لا يقفل الخطوات أبداً ولا يحتسب تلقائياً.','Never locks steps or auto-counts.')}</div>
+            </div>
+            <div class="row" style="gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn s2 sm" data-fl-tplay style="min-height:44px">${ss.running?L('إيقاف مؤقت','Pause'):T('start')}</button>
+              <button type="button" class="btn s2 sm" data-fl-treset style="min-height:44px">${T('reset')}</button>
+            </div>
+          </div>
+        </div>
+
+        ${ss.finished?`
+          <div class="card" data-fl-finished style="border:1px solid var(--accent);text-align:center;padding:22px 16px">
+            <div class="eyebrow">${L('اكتملت الجلسة بهدوء','Session complete')}</div>
+            <p style="font-size:16px;font-weight:700;margin:8px 0">${L('تقبّل الله وبارك في وقتك.','May Allah accept and bring calm to your time.')}</p>
+            <p class="note" style="margin-bottom:14px">${L('بلا نقاط ولا تقييم — ارجع متى تيسّر لك.','No score and no streak — return whenever you wish.')}</p>
+            <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap">
+              <button type="button" class="btn sm" data-fl-restart style="min-height:44px">${L('بدء جلسة جديدة','Restart session')}</button>
+              <button type="button" class="btn s2 sm" data-goto="today" style="min-height:44px">${T('today')}</button>
+            </div>
+          </div>
+        `:''}
+
+        <div data-fl-steps>
+          ${ss.steps.map((st,idx)=>{
+            const isNext=idx===nextIdx;
+            const stBadge=st.status==='done'?L('✓ مكتمل','✓ Done'):st.status==='skipped'?L('متخطّى','Skipped'):isNext?L('الخطوة التالية','Next step'):'';
+            return `<div class="card" data-fl-step="${esc(st.id)}" data-status="${st.status}" style="${isNext?'border:1px solid var(--accent);':''}${st.status!=='pending'?'opacity:.78;':''}">
+              <div class="between" style="gap:8px;align-items:flex-start;flex-wrap:wrap">
+                <div class="grow">
+                  <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">
+                    <b>${num(idx+1)}. ${esc(st.title)}</b>
+                    <span class="chip" style="min-height:26px;padding:2px 8px;font-size:11.5px">${num(st.min)} ${L('د','min')}</span>
+                    ${stBadge?`<span class="note" style="font-weight:700;color:var(--accent)">${esc(stBadge)}</span>`:''}
+                  </div>
+                  <div class="note" style="margin-top:4px">${esc(st.sub||'')}</div>
+                </div>
+              </div>
+              <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button type="button" class="btn ${isNext?'':'s2'} sm" data-fl-open="${idx}" style="min-height:44px">${L('افتح','Open')}</button>
+                <button type="button" class="btn s2 sm" data-fl-done="${idx}" aria-pressed="${st.status==='done'}" style="min-height:44px">${st.status==='done'?L('تراجع','Undo'):L('تم','Mark done')}</button>
+                <button type="button" class="btn s2 sm" data-fl-skip="${idx}" aria-pressed="${st.status==='skipped'}" style="min-height:44px">${T('qs_skip')}</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+          ${!ss.finished?`<button type="button" class="btn s2 sm" data-fl-finish style="min-height:44px">${L('إنهاء بهدوء','Finish calmly')}</button>`:''}
+          <button type="button" class="btn s2 sm" data-fl-restart style="min-height:44px">${L('إعادة البدء','Restart')}</button>
+          <button type="button" class="btn s2 sm" data-fl-abandon style="min-height:44px">${L('مغادرة الجلسة (بلا تبعات)','Leave session (no penalty)')}</button>
+        </div>
+      `:''}
+    </div>`;
+
+    syncTimer();
+
+    el.onclick=e=>{
+      const hit=sel=>e.target.closest(sel);
+      let b;
+      if(b=hit('[data-fl-dur]')){
+        const d=+b.dataset.flDur;
+        if([2,5,10,20].includes(d)){
+          startSession(d);
+          try{ history.replaceState({r:'flow',p:{m:d},n:hist.length},'','#flow/'+d); cur.p={m:d}; }catch(_){}
+          draw();
+        }
+        return;
+      }
+      if(hit('[data-fl-tplay]')){
+        if(!cfg.session) return;
+        cfg.session.running=!cfg.session.running;
+        flowWrite(cfg); draw(); return;
+      }
+      if(hit('[data-fl-treset]')){
+        if(!cfg.session) return;
+        cfg.session.elapsedSec=0; cfg.session.running=false;
+        flowWrite(cfg); draw(); return;
+      }
+      if(b=hit('[data-fl-open]')){
+        const st=cfg.session&&cfg.session.steps[+b.dataset.flOpen];
+        if(!st) return;
+        if(cfg.session.running){ cfg.session.running=false; }
+        flowWrite(cfg);
+        go(st.route,st.params||{});
+        return;
+      }
+      if(b=hit('[data-fl-done]')){
+        const st=cfg.session&&cfg.session.steps[+b.dataset.flDone];
+        if(!st) return;
+        st.status=st.status==='done'?'pending':'done';
+        if(st.status==='pending') cfg.session.finished=false;
+        checkAllHandled();
+        flowWrite(cfg); draw(); return;
+      }
+      if(b=hit('[data-fl-skip]')){
+        const st=cfg.session&&cfg.session.steps[+b.dataset.flSkip];
+        if(!st) return;
+        st.status=st.status==='skipped'?'pending':'skipped';
+        if(st.status==='pending') cfg.session.finished=false;
+        checkAllHandled();
+        flowWrite(cfg); draw(); return;
+      }
+      if(hit('[data-fl-finish]')){
+        if(!cfg.session) return;
+        cfg.session.finished=true; cfg.session.running=false;
+        flowWrite(cfg); draw(); return;
+      }
+      if(hit('[data-fl-restart]')){
+        const d=(cfg.session&&cfg.session.dur)||cfg.lastDur||5;
+        startSession(d); draw();
+        toast(L('بدأت جلسة جديدة بهدوء','Session restarted calmly')); return;
+      }
+      if(hit('[data-fl-abandon]')){
+        if(window.__flowIv){ clearInterval(window.__flowIv); window.__flowIv=0; }
+        cfg.session=null;
+        flowWrite(cfg);
+        toast(L('غادرت الجلسة بهدوء — بلا أي تبعات','Left session calmly — no penalty'));
+        go('today',{}); return;
       }
     };
   };
