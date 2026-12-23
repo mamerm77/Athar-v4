@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `da74e7c0efc4ef9e1cf3e4e6a55914f49ddb1111`
+- **Canonical `main` commit**: `92104d26c0b871a587c2122eb10546bfd9431249`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 075 Hifz Test, Mistakes, SRS
+- **Branch target**: Brief 076 Tiny Adaptive Goal
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/075-hifz-test-srs` (verify-only / direct merge to `main`)
-- **Brief**: `brief075` (Brief 075 Hifz Test, Mistakes, SRS)
-- **Base commit**: `da74e7c0efc4ef9e1cf3e4e6a55914f49ddb1111`
+- **Branch**: `antigravity/076-tiny-adaptive-goal` (verify-only / direct merge to `main`)
+- **Brief**: `brief076` (Brief 076 Tiny Adaptive Goal)
+- **Base commit**: `92104d26c0b871a587c2122eb10546bfd9431249`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -183,3 +183,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 073**: Verified khHeard()/khPos() (web/app.js:3357-3358) track listening khatmah from >=80% real ayah playback with gentle completion toast. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 074**: Verified ayahSheet() (web/app.js:3632) and ayPane() (web/app.js:3391) with tafsir, translation, similar, wbw, and [data-ahw] Hafs/Warsh. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 075**: Verified SCREENS.review (web/app.js:2486) and SCREENS.hifzstudio (web/app.js:7009) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 076**: DEFERRED/GATE: REMAINING feature PR needed for standalone adaptive tiny-goal state; no code churn in verify batch. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
