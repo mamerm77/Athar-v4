@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `7e945df7029a620d3ca34de7155d5935cea0280c`
+- **Canonical `main` commit**: `a2c7158f513dcbeb40e49e28331ff6c0b8a15e73`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v70` / `athar-v4-runtime-v70`
-- **Branch target**: Brief 090 Colour Tajweed and Legend
+- **Branch target**: Brief 091 Night Wind-Down and Daily Portion
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/090-colour-tajweed-legend` (verify-only / direct merge to `main`)
-- **Brief**: `brief090` (Brief 090 Colour Tajweed and Legend)
-- **Base commit**: `7e945df7029a620d3ca34de7155d5935cea0280c`
+- **Branch**: `antigravity/091-night-wind-down-portion` (verify-only / direct merge to `main`)
+- **Brief**: `brief091` (Brief 091 Night Wind-Down and Daily Portion)
+- **Base commit**: `a2c7158f513dcbeb40e49e28331ff6c0b8a15e73`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -200,3 +200,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 088**: Verify-only: mic-based hifz studio (web/hifz-studio.js) intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 089**: GATED: no AI scoring claimed; existing speech listener labelled honestly; model/licence/privacy/minors gates recorded. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 090**: Verify-only: tajweed colour layer (tjHTML/tjCSS/TAJWEED_DATA) intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
+- **Brief 091**: Verify-only: nightly wind-down in muslim-tools.js, MP sleep timer, and gentle tiny goal (076b) intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
