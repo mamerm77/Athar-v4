@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
-- **Canonical `main` version**: `3.18.0` (pending Brief 105 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v82` / `athar-v4-runtime-v82` (branch `antigravity/105-riyad-sharing` bumps to `v83`)
+- **Canonical `main` commit**: `615ee1bf196461714fa56c16095fc2f80dd7a48c`
+- **Canonical `main` version**: `3.18.0` (Brief 105 Riyad sharing merged)
+- **Canonical `main` SW cache**: `athar-v4-shell-v83` / `athar-v4-runtime-v83`
 - **Branch target**: Brief 105 Riyad sharing (safe client-side composer + local My Posts)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 105; do NOT merge yet)
+- **Status**: `FREE` (released after Brief 105 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/105-riyad-sharing` (pushed to `origin`, awaiting Muse verify)
 - **Brief**: `brief105` (Riyad sharing client-side composer: 3.18.0 / v83)
@@ -225,3 +225,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 103** (PENDING MUSE VERIFY): Added local-only Amin toggle ([data-ryam], S.riyad.am), fallback source chip on every ryPost, calm end-of-feed card ([data-ry-end]). Bumped 3.16.0->3.17.0 (OLD_316_HITS=0), SW cache v81->v82. SCREENS=139, PLACEHOLDER_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Lock: HELD.
 - **Brief 103** (PASS / MERGED — Phase 3 final): Local --no-ff merge ca8971773db17b59e5b0c6e32f698ab8b4afe4e8 to main (Riyad Amin/source/end-of-feed, typed khatmah/recall verified, 3.17.0 / v82). Compare: https://github.com/mamerm77/Athar-v4/compare/c7a25a0...ca8971773db17b59e5b0c6e32f698ab8b4afe4e8. Phase 1–3 (093-103) COMPLETE. Lock: FREE.
 - **Brief 105** (PENDING MUSE VERIFY): Added safe client-side Riyad composer (text/card 3 templates + source-required/picture EXIF-stripped <=5MB + allowlisted video URL) + local moderation states (published-local/pending-review/hidden/reported) + consent checkbox + blocked-words check + privacy banner. Bumped 3.17.0->3.18.0, SW cache v82->v83. UNIQUE_ROUTES=138, PLACEHOLDER_HITS=0, OLD_317_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Lock: HELD.
+- **Brief 105** (PASS / MERGED): Local --no-ff merge 615ee1bf196461714fa56c16095fc2f80dd7a48c to main (Riyad client-side composer, 4 types, draft/edit, report reason sheet, card PNG download, video preview, blocked-words pending-review, 3.18.0 / v83). Compare: https://github.com/mamerm77/Athar-v4/compare/9b179b1...615ee1bf196461714fa56c16095fc2f80dd7a48c. Lock: FREE.
