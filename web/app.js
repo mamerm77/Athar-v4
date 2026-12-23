@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.25.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.26.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1078,7 +1078,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.25.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.26.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -4060,7 +4060,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
@@ -4068,7 +4068,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['widgets'
   const G=[['read',L('اقرأ','Read'),/^(quran|printed|reader|majeed|tayiba|golden|khatmah|review|mistakes|hifz|playlist|gw2q|mushaf|gmedia|tajweed|word|roots|gx|verse|heart|ayah|plan(?!ner)|search|rhythm|coach|audio)/],
     ['pray',L('صلِّ','Pray'),/^(prayers|qibla|hcal|galerts|alerts|masjid|blessed|bless|forbidden|fajr|jumu|ramadan|fast|eid|takbir|sun|tracker|salah|sacred|reminders|place|letter)/],
     ['remember',L('اذكر','Remember'),/^(athar|ist|tasbih|adhkar|dhikr|rabbana|ruqyah|calm|walk|car|race|badges|gbadges|levels|gstats|names|dua|hisn|nightly|muhasaba|prayfor|gift|planner|legacy|grove|reflect|journal|pause)/],
-    ['learn',L('تعلّم','Learn'),/^(library|glib|gcat|gbook|qaida|gkids|stories|kids|seerah|hadith|tafsir|learn|lesson|madhab|fitr)/]];
+    ['learn',L('تعلّم','Learn'),/^(library|glib|gcat|gbook|qaida|gkids|stories|kids|seerah|hadith|tafsir|learn|lesson|madhab|fitr|dawah)/]];
   const MG=[['m_prog',L('تقدّمي والأوسمة','Progress and badges'),/^(gstats|stats|nafl|goals|qadasalah|fasting|rakah|history|badges|gbadges|levels|race|grove|reports|gdash)$/],
     ['m_fam',L('العائلة والأطفال','Family and kids'),/^(kids|gkids|family|qaida)$/],
     ['m_give',L('العطاء والحاسبات','Giving and calculators'),/^(zakat|gsadaqa|sadaqa|calc)$/],
@@ -4078,7 +4078,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['widgets'
   const grp=r=>{ for(const g of MG) if(g[2].test(r)) return g[0]; for(const g of G) if(g[2].test(r)) return g[0]; return 'tools'; };
   G[0][1]=L('أدوات القرآن','Qur’an tools'); G[1][1]=L('أدوات الصلاة','Prayer tools'); G[2][1]=L('أدوات الذكر','Dhikr tools'); G[3][1]=L('تعلّم','Learn');
   const simple=S.uiMode==='simple'&&!el._all;
-  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','kids','qaida','zakat','gsadaqa','journal','settings','account'];
+  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','dawah','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
@@ -4101,7 +4101,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.25.0';
+  const APP_VER=window.ATHAR_VER='3.26.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5684,7 +5684,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.25.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.26.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6991,7 +6991,7 @@ SCREENS.riyad=(el,q)=>{ const R=ryS(), f=q.f||'all', P=ryPosts(), K=RY_K(), mine
   const L1=f==='mine'?mine:f==='saved'?Object.values(R.sv):P; const story=(g,i,l,pp)=>`<button data-goto="${g}" ${pp?`data-p='${pp}'`:''}><i><img src="art/env/i-${i}.webp" alt=""></i><span>${l}</span></button>`;
   el.innerHTML=`<div class="scr riyad" style="padding-bottom:120px">${title(L('رياض المسلم','Riyad al-Muslim'),L('خير كل يوم، تقرؤه وتشاركه','Something good each day, to read and pass on'))}
    <div class="card note" data-ry-priv style="padding:10px 14px;margin:0 0 10px">${L('على هذا الجهاز حتى تتوفر الحسابات والإشراف.','On this device until accounts + moderation live.')}</div>
-   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
+   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
    <div class="rystory">${story('moods','dua',L('دعاء','Du‘a'))}${story('gcat','hadith',L('حديث','Hadith'),'{"c":"hadith"}')}${story('sunnahs','sunnah',L('سنة','Sunnah'))}${story('prayfor','prayer',L('ادعُ لغيرك','Pray for others'))}${story('race','tasbih',L('تحديات','Challenges'))}${story('greet','calendar',L('بطاقات','Cards'))}${story('gift','zakat',L('إهداء','Gift'))}</div>
    <div class="card rynew noshx">
      <div class="chips" style="margin-bottom:8px">${[['text',L('نص','Text')],['card',L('بطاقة','Card')],['picture',L('صورة','Picture')],['video',L('فيديو','Video')]].map(([t,l])=>`<button type="button" class="chip ${(R.ct||'text')===t?'on':''}" data-ryct="${t}" style="min-height:44px">${l}</button>`).join('')}</div>
@@ -7612,6 +7612,382 @@ SCREENS.widgets=(el)=>{
     if(!cfg.stackPaused&&!reduced&&stackItems.length>1){
       stackTimer=setInterval(()=>{ if(!document.body.contains(el)||!el.querySelector('.wg-scr')){ clearInterval(stackTimer); return; } if(stackInteracting) return; cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); updateStackDom(); },8000);
     }
+  };
+  draw();
+};
+
+/* ───────── BRIEF 116: RIYAD DAWAH + CURATED CHANNELS FOUNDATION ───────── */
+SCREENS.dawah=(el,q)=>{
+  const STORE='athar.dawah.v1';
+  const load=()=>{ try{ return JSON.parse(localStorage.getItem(STORE)||'{}')||{}; }catch(_){ return {}; } };
+  const persist=d=>{ try{ localStorage.setItem(STORE,JSON.stringify(d)); }catch(_){} };
+  const cfg=Object.assign({
+    tab:(q&&q.tab)||'what',
+    query:'',
+    modesty:'strict',
+    hideMusic:true,
+    hideMixed:true,
+    steps:{},
+    askNote:'',
+    hiddenChannels:[],
+    reportNotes:{},
+    catFilter:'all'
+  },load());
+  if(!cfg.steps||typeof cfg.steps!=='object') cfg.steps={};
+  if(!Array.isArray(cfg.hiddenChannels)) cfg.hiddenChannels=[];
+  if(!cfg.reportNotes||typeof cfg.reportNotes!=='object') cfg.reportNotes={};
+
+  const TABS=[
+    ['what',L('ما هو الإسلام','What is Islam')],
+    ['pillars',L('الأركان','Pillars & Faith')],
+    ['newmuslim',L('مسلم جديد','New Muslim')],
+    ['faq',L('أسئلة شائعة','FAQ')],
+    ['stories',L('قصص الهداية','Stories')],
+    ['materials',L('مواد حسب اللغة','Materials')],
+    ['cards',L('بطاقات للمشاركة','Share Cards')],
+    ['media',L('صوت ومرئيات','Audio & Video')],
+    ['ask',L('اسأل عالماً','Ask Q&A')],
+    ['orgs',L('جهات موثوقة','Trusted Orgs')],
+    ['adab',L('أدب الدعوة','Adab')],
+    ['channels',L('القنوات المنتقاة','Channels')]
+  ];
+
+  const PILLARS=[
+    {t:L('الشهادتان','Shahada (Testimony of Faith)'),d:L('الإقرار بأن لا إله إلا الله وأن محمداً رسول الله.','Testifying that there is no deity worthy of worship except Allah and Muhammad ﷺ is His messenger.'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)'),g:'quran'},
+    {t:L('إقام الصلاة','Salah (Five Daily Prayers)'),d:L('الصلة اليومية بين العبد وربه في أوقات محددة.','Daily connection with Allah at five prescribed times.'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)'),g:'salah'},
+    {t:L('إيتاء الزكاة','Zakah (Obligatory Charity)'),d:L('تطهير المال ومواساة المحتاجين وفق النصاب الشرعي.','Purifying wealth and supporting those in need.'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)'),g:'riyad'},
+    {t:L('صوم رمضان','Sawm (Fasting Ramadan)'),d:L('الإمساك عن المفطرات من الفجر إلى الغروب طاعةً لله وتزكيةً للنفس.','Fasting from dawn to sunset in devotion and self-restraint.'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)'),g:'adhkar'},
+    {t:L('حج البيت','Hajj (Pilgrimage)'),d:L('قصد بيت الله الحرام لمن استطاع إليه سبيلاً.','Pilgrimage to the Kaaba in Makkah for those able.'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)'),g:'quran'}
+  ];
+
+  const ARTICLES=[
+    {t:L('الإيمان بالله','Belief in Allah'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)')},
+    {t:L('الإيمان بالملائكة','Belief in the Angels'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)')},
+    {t:L('الإيمان بالكتب السماوية','Belief in the Revealed Books'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)')},
+    {t:L('الإيمان بالرسل','Belief in the Messengers'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)')},
+    {t:L('الإيمان باليوم الآخر','Belief in the Last Day'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)')},
+    {t:L('الإيمان بالقدر خيره وشره','Belief in Divine Decree (Qadar)'),s:L('حديث جبريل (مسلم)','Hadith of Jibril (Muslim)')}
+  ];
+
+  const NEW_STEPS=[
+    {id:'shahada',t:L('فهم معنى الشهادتين بهدوء','Reflect on the meaning of the Shahada'),d:L('لا إله إلا الله: توحيد الله في العبادة. محمد رسول الله ﷺ: اتباع هديه برحمة ووسطية.','Affirming Allah alone is worthy of worship and following the gentle guidance of Prophet Muhammad ﷺ.'),go:'quran',gl:L('افتح القرآن','Open Qur’an')},
+    {id:'wudu',t:L('تعلّم الوضوء خطوة بخطوة','Learn wudu step by step'),d:L('ابدأ بالطهارة البسيطة دون تعقيد أو حرج.','Start with simple purification calmly — no shame in taking it step by step.'),go:'widgets',gl:L('خطوات الوضوء','Wudu checklist')},
+    {id:'salah',t:L('أساسيات الصلاة اليومية','Learn prayer basics'),d:L('ابدأ بالصلوات الخمس وتعلّم الفاتحة بالتدريج.','Begin building your daily prayer rhythm at a sustainable pace.'),go:'salah',gl:L('مواقيت الصلاة','Prayer times')},
+    {id:'quran',t:L('ابدأ بالقرآن الكريم','Start reading the Qur’an'),d:L('اقرأ سورة الفاتحة وسوراً قصيرة من جزء عمّ مع المعاني.','Read Al-Fatiha and short surahs with clear translation and reflection.'),go:'reader',p:{s:1,v:1},gl:L('سورة الفاتحة 1:1','Al-Fatiha 1:1')},
+    {id:'community',t:L('تواصل مع مسجد محلي أو صحبة صالحة','Connect with a local masjid or trusted community'),d:L('المسجد المحلي يقدّم دعماً إنسانياً وتعليماً مباشراً موثوقاً.','A local masjid provides human guidance, welcome, and reliable learning.'),go:'adhkar',gl:L('الأذكار اليومية','Daily Adhkar')},
+    {id:'pace',t:L('تدرّج بلا استعجال ولا لوم','Keep a gentle, no-shame learning pace'),d:L('الإيمان رحلة؛ كل خطوة صادقة محبوبة عند الله.','Faith is a lifelong journey; every sincere step counts.')}
+  ];
+
+  const FAQS=[
+    {id:'allah',q:L('من هو الله في الإسلام؟','Who is Allah in Islam?'),a:L('الله هو الإله الواحد الأحد الذي لا شريك له، الخالق الرحيم الذي لم يلد ولم يولد ولم يكن له كفواً أحد.','Allah is the One, unique Creator, merciful and transcendent — with no partners, equals, or children.'),s:L('سورة الإخلاص 112:1-4','Qur’an 112:1-4'),go:'reader',p:{s:112,v:1}},
+    {id:'prophet',q:L('من هو محمد ﷺ؟','Who is Prophet Muhammad ﷺ?'),a:L('هو آخر الأنبياء والمرسلين، أُرسل رحمةً للعالمين. لا نُصوّر الأنبياء في أثر احتراماً لهم.','He is the final prophet sent as a mercy to all worlds. Athar never depicts prophets.'),s:L('سورة الأنبياء 21:107','Qur’an 21:107'),go:'reader',p:{s:21,v:107}},
+    {id:'whypray',q:L('لماذا يصلي المسلم خمس مرات يومياً؟','Why do Muslims pray five times a day?'),a:L('لتجديد الصلة بالله، وطمأنينة القلب، وتنظيم اليوم حول الذكر والشكر.','To renew connection with Allah, steady the heart, and anchor the day in remembrance and gratitude.'),s:L('سورة طه 20:14','Qur’an 20:14'),go:'salah'},
+    {id:'quran',q:L('ما هو القرآن الكريم؟','What is the Qur’an?'),a:L('كلام الله المنزل على نبيه محمد ﷺ هدايةً للناس، محفوظ نصاً وتلاوةً عبر الأجيال.','The revealed word of God to Prophet Muhammad ﷺ, preserved and recited across generations.'),s:L('سورة البقرة 2:2','Qur’an 2:2'),go:'quran'},
+    {id:'women',q:L('ما مكانة المرأة في الإسلام؟','What is the status of women in Islam?'),a:L('كرّم الإسلام المرأة إنساناً متساويةً في الكرامة والأجر والمسؤولية، وحفظ حقوقها في العلم والمال والأسرة.','Islam honors women with equal spiritual worth, dignity, and accountability, alongside protected rights.'),s:L('سورة النحل 16:97','Qur’an 16:97'),go:'reader',p:{s:16,v:97}},
+    {id:'jesus',q:L('كيف يرى المسلمون عيسى عليه السلام؟','How do Muslims view Jesus (peace be upon him)?'),a:L('نؤمن بأن عيسى نبي ورسول كريم من أولي العزم، وُلد بمعجزة، وهو بشر كريم وليس إلهاً ولا ابناً لله.','Muslims honor Jesus as a noble prophet and messenger, born miraculously, revered as a servant of God.'),s:L('سورة آل عمران 3:45','Qur’an 3:45'),go:'reader',p:{s:3,v:45}}
+  ];
+
+  const MATERIALS=[
+    {lang:'ar',label:L('العربية (Arabic)','Arabic (العربية)'),items:[
+      {t:L('القرآن الكريم والتلاوة','Qur’an & Recitation'),go:'quran',st:L('متوفر داخل التطبيق','Available in-app')},
+      {t:L('الأذكار اليومية','Daily Adhkar'),go:'adhkar',st:L('متوفر داخل التطبيق','Available in-app')},
+      {t:L('القاعدة النورانية','Qaida Nooraniyah'),go:'qaida',st:L('متوفر داخل التطبيق','Available in-app')}
+    ]},
+    {lang:'en',label:L('الإنجليزية (English)','English'),items:[
+      {t:L('القرآن مع المعاني','Qur’an with translation'),go:'quran',st:L('متوفر داخل التطبيق','Available in-app')},
+      {t:L('أدعية ربنا','Rabbana Duas'),go:'rabbana',st:L('متوفر داخل التطبيق','Available in-app')},
+      {t:L('دليل المسلم الجديد','New Muslim guide'),go:'dawah',st:L('مسودة بانتظار مراجعة عالم','Pending scholar review')}
+    ]},
+    {lang:'ur',label:L('الأردية (Urdu)','Urdu (اردو)'),items:[
+      {t:L('مواد تعريفية موثّقة','Verified introductory materials'),st:L('قيد المراجعة — لا روابط خارجية مضافة بعد','Pending review — no external URLs added yet')}
+    ]},
+    {lang:'id',label:L('الإندونيسية (Bahasa Indonesia)','Indonesian (Bahasa Indonesia)'),items:[
+      {t:L('مواد تعريفية موثّقة','Verified introductory materials'),st:L('قيد المراجعة — لا روابط خارجية مضافة بعد','Pending review — no external URLs added yet')}
+    ]}
+  ];
+
+  const CARDS=[
+    {id:'c1',tpl:'teal',ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'Indeed, with hardship comes ease.',src:'Qur’an 94:6'},
+    {id:'c2',tpl:'gold',ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Unquestionably, by the remembrance of Allah hearts are assured.',src:'Qur’an 13:28'},
+    {id:'c3',tpl:'night',ar:'وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ',en:'And We have not sent you, [O Muhammad], except as a mercy to the worlds.',src:'Qur’an 21:107'}
+  ];
+
+  const CHANNELS=[]; // Intentionally empty — honest under-review allowlist (no invented channels/URLs/counts)
+  const CHANNEL_CATS=[
+    ['all',L('الكل','All')],
+    ['quran',L('قرآن','Qur’an')],
+    ['advice',L('تزكية ونصائح','Advice')],
+    ['charity',L('خير وصدقة','Charity')],
+    ['human-development',L('تطوير ذات','Human dev')],
+    ['dawah',L('دعوة','Dawah')],
+    ['family',L('أسرة','Family')],
+    ['kids',L('أطفال','Kids')]
+  ];
+
+  const matchesQ=txt=>{
+    const needle=(cfg.query||'').trim().toLowerCase();
+    if(!needle) return true;
+    return String(txt||'').toLowerCase().includes(needle);
+  };
+
+  const pendingBadge=()=>`<span class="dw-badge pending">${L('بانتظار مراجعة عالم','Scholar review pending')}</span>`;
+
+  const applyModestyPreset=preset=>{
+    cfg.modesty=preset;
+    if(preset==='strict'){ cfg.hideMusic=true; cfg.hideMixed=true; }
+    else if(preset==='family'){ cfg.hideMusic=true; cfg.hideMixed=false; }
+    else { cfg.hideMusic=false; cfg.hideMixed=false; }
+    persist(cfg);
+  };
+
+  const filteredChannels=()=>CHANNELS.filter(ch=>{
+    if(cfg.hiddenChannels.includes(ch.id)) return false;
+    if(cfg.catFilter!=='all'&&ch.category!==cfg.catFilter) return false;
+    if(cfg.hideMusic&&ch.modesty&&ch.modesty.music) return false;
+    if(cfg.hideMixed&&ch.modesty&&ch.modesty.mixed) return false;
+    return matchesQ(`${ch.name} ${ch.category} ${ch.language} ${ch.source||''}`);
+  });
+
+  const renderSection=()=>{
+    const needle=(cfg.query||'').trim();
+    if(needle){
+      const idx=[
+        {tab:'what',t:L('ما هو الإسلام','What is Islam'),d:L('التعريف بالإسلام وسورة الإخلاص 112:1-2','Introduction to Islam, Allah, submission, peace, Qur’an 112:1-2')},
+        ...PILLARS.map(x=>({tab:'pillars',t:x.t,d:x.d+' '+x.s+' pillars five أركان الإسلام'})),
+        ...ARTICLES.map(x=>({tab:'pillars',t:x.t,d:x.s+' articles six faith إيمان أركان'})),
+        ...NEW_STEPS.map(x=>({tab:'newmuslim',t:x.t,d:x.d+' new muslim checklist مسلم جديد'})),
+        ...FAQS.map(x=>({tab:'faq',t:x.q,d:x.a+' '+x.s+' faq أسئلة شائعة'})),
+        {tab:'stories',t:L('قصص الهداية','Convert Stories'),d:L('مؤجّل بانتظار الموافقة والإشراف','Gated consent moderation empty')},
+        ...MATERIALS.flatMap(m=>m.items.map(it=>({tab:'materials',t:`${m.label}: ${it.t}`,d:it.st+' materials languages مواد لغة'}))),
+        ...CARDS.map(c=>({tab:'cards',t:c.ar,d:c.en+' '+c.src+' share card بطاقة مشاركة'})),
+        {tab:'media',t:L('الصوت والمرئيات القصيرة','Short Audio & Video'),d:L('بث التلاوة والمرئيات المقفولة','stream recitation audio video gated embeds')},
+        {tab:'ask',t:L('اسأل عالماً (ملاحظة خاصة)','Ask Q&A (Private Note)'),d:L('لا فتوى ذكاء اصطناعي ملاحظة محلية','no ai fatwa scholar private note local')},
+        {tab:'orgs',t:L('جهات موثوقة وإرشاد بشري','Trusted Orgs & Mentor Handoff'),d:L('مسجد محلي إرشاد بشري','local masjid mentor criteria')},
+        {tab:'adab',t:L('أدب الدعوة','Inviting with Adab'),d:L('حكمة ورفق لا ضغط ولا إزعاج 16:125','kindness wisdom no pressure consent privacy')},
+        {tab:'channels',t:L('القنوات المنتقاة','Curated Channels (Allowlist)'),d:L('احتشام موسيقى مختلط معايير','modesty music mixed allowlist filter')}
+      ].filter(x=>matchesQ(x.t+' '+x.d));
+      const tabLabel=k=>{ const f=TABS.find(z=>z[0]===k); return f?f[1]:k; };
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('نتائج البحث عبر كل الأقسام','Search results across all sections')}</h3><span class="dw-badge">${num(idx.length)}</span></div>
+        <div style="display:grid;gap:8px;margin-top:8px">${idx.length?idx.map(x=>`<div class="dw-card" style="padding:12px">
+          <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(x.t)}</b><span class="dw-badge">${esc(tabLabel(x.tab))}</span></div>
+          <p class="note" style="margin:0">${esc(x.d)}</p>
+          <div class="row" style="justify-content:flex-end"><button type="button" class="chip" data-dw-tab="${x.tab}" style="min-height:44px">${L('فتح القسم','Open section')}</button></div>
+        </div>`).join(''):`<p class="note">${L('لا توجد نتائج مطابقة في أي قسم.','No matching items in any section.')}</p>`}</div>
+      </div>`;
+    }
+    const t=cfg.tab;
+    if(t==='what'){
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('ما هو الإسلام؟','What is Islam?')}</h3>${pendingBadge()}</div>
+        <p>${L('الإسلام هو الاستسلام لله الواحد الأحد بالمحبة والطاعة، واتباع هدي الأنبياء الذين ختمهم الله بنبيه محمد ﷺ.','Islam means sincere devotion and peace in submitting to the One God, Allah, following the guidance carried by all prophets and sealed by Prophet Muhammad ﷺ.')}</p>
+        <div class="dw-card teal" style="margin:10px 0">
+          <div class="dw-ayah" dir="rtl">قُلْ هُوَ اللَّهُ أَحَدٌ · اللَّهُ الصَّمَدُ</div>
+          <p style="margin:0;text-align:center">${L('«قل هو الله أحد، الله الصمد»','Say, “He is Allah, [who is] One, Allah, the Eternal Refuge.”')}</p>
+          <div style="text-align:center"><span class="dw-src">${L('سورة الإخلاص 112:1-2','Qur’an 112:1-2')}</span></div>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn sm" data-goto="reader" data-p='{"s":112,"v":1}' style="min-height:44px">${L('اقرأ سورة الإخلاص','Read Al-Ikhlas')}</button>
+          <button type="button" class="btn s2 sm" data-goto="quran" style="min-height:44px">${L('تصفّح القرآن','Browse Qur’an')}</button>
+        </div>
+      </div>`;
+    }
+    if(t==='pillars'){
+      const pItems=PILLARS.filter(x=>matchesQ(x.t+' '+x.d+' '+x.s));
+      const aItems=ARTICLES.filter(x=>matchesQ(x.t+' '+x.s));
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('أركان الإسلام الخمسة','Five Pillars of Islam')}</h3>${pendingBadge()}</div>
+        <div class="dw-grid" style="margin-top:8px">${pItems.map(x=>`<div class="dw-card"><b>${esc(x.t)}</b><p class="note" style="margin:0">${esc(x.d)}</p><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="dw-src">${esc(x.s)}</span><button type="button" class="chip" data-goto="${x.g}" style="min-height:44px">${L('افتح','Open')}</button></div></div>`).join('')||`<p class="note">${L('لا نتائج مطابقة.','No matching items.')}</p>`}</div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">${L('أركان الإيمان الستة','Six Articles of Faith')}</h3>
+        <div class="dw-grid">${aItems.map(x=>`<div class="dw-card"><b>${esc(x.t)}</b><span class="dw-src">${esc(x.s)}</span></div>`).join('')||`<p class="note">${L('لا نتائج مطابقة.','No matching items.')}</p>`}</div>
+        <p class="note" style="margin-top:8px">${L('لا نُدرج أرقام أحاديث غير مؤكدة؛ نكتفي بذكر «حديث جبريل (مسلم)».','Unverified hadith numbers are never invented; generic “Hadith of Jibril (Muslim)” is used.')}</p>
+      </div>`;
+    }
+    if(t==='newmuslim'){
+      const items=NEW_STEPS.filter(x=>matchesQ(x.t+' '+x.d));
+      const doneCnt=NEW_STEPS.filter(x=>cfg.steps[x.id]).length;
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('خطواتك الأولى كمسلم جديد','New Muslim First Steps')}</h3><span class="dw-badge">${num(doneCnt)}/${num(NEW_STEPS.length)}</span></div>
+        <p class="note">${L('قائمة هادئة بلا أي لوم أو استعجال؛ تقدّمك محفوظ محلياً على جهازك فقط.','A gentle, no-shame checklist. Your progress is saved locally on this device only.')}</p>
+        <div style="display:grid;gap:8px;margin-top:8px">${items.map(x=>{
+          const on=!!cfg.steps[x.id];
+          return `<div class="dw-card" style="padding:10px">
+            <button type="button" class="dw-check-item ${on?'done':''}" data-dw-step="${x.id}" aria-pressed="${on}">
+              <span aria-hidden="true">${on?'✓':'○'}</span>
+              <span><b>${esc(x.t)}</b><br><span class="note">${esc(x.d)}</span></span>
+            </button>
+            ${x.go?`<div class="row" style="justify-content:flex-end"><button type="button" class="chip" data-goto="${x.go}" ${x.p?`data-p='${esc(JSON.stringify(x.p))}'`:''} style="min-height:44px">${esc(x.gl||L('افتح','Open'))}</button></div>`:''}
+          </div>`;
+        }).join('')||`<p class="note">${L('لا نتائج مطابقة.','No matching items.')}</p>`}</div>
+      </div>`;
+    }
+    if(t==='faq'){
+      const items=FAQS.filter(x=>matchesQ(x.q+' '+x.a+' '+x.s));
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('أسئلة شائعة','Frequently Asked Questions')}</h3>${pendingBadge()}</div>
+        <div style="display:grid;gap:10px;margin-top:8px">${items.map(x=>`<div class="dw-card"><b>${esc(x.q)}</b><p style="margin:0">${esc(x.a)}</p><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="dw-src">${esc(x.s)}</span>${x.go?`<button type="button" class="chip" data-goto="${x.go}" ${x.p?`data-p='${esc(JSON.stringify(x.p))}'`:''} style="min-height:44px">${L('اقرأ المصدر','Open source')}</button>`:''}</div></div>`).join('')||`<p class="note">${L('لا نتائج مطابقة.','No matching items.')}</p>`}</div>
+        <div class="dw-card" style="margin-top:10px">
+          <b>${L('سؤال فقهي أو حكم خاص؟','Personal ruling or fatwa question?')}</b>
+          <p class="note" style="margin:0">${L('لا يقدّم أثر أي فتاوى أو إجابات ذكاء اصطناعي. تواصل مع عالم مؤهل أو إمام مسجدك المحلي.','Athar does NOT provide AI fatwas or personal rulings. Please consult a qualified scholar or local imam.')}</p>
+        </div>
+      </div>`;
+    }
+    if(t==='stories'){
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('قصص الهداية','Convert Stories')}</h3><span class="dw-badge pending">${L('مؤجّل · بانتظار الموافقة والإشراف','Gated · Consent & moderation required')}</span></div>
+        <p>${L('هذه المساحة فارغة عمداً. لا نعرض أي أسماء أو قصص أو أعداد غير موثّقة. لن تُنشر أي قصة إلا بموافقة خطية قابلة للسحب وإشراف كامل يحفظ الخصوصية.','This section is intentionally empty. No fake names, counts, or placeholder stories are shown. Stories require verified revocable consent and full moderation.')}</p>
+      </div>`;
+    }
+    if(t==='materials'){
+      return `<div class="card">
+        <h3 style="margin:0 0 8px">${L('مواد حسب اللغة','Materials by Language')}</h3>
+        <div class="dw-grid">${MATERIALS.map(m=>`<div class="dw-card"><b>${esc(m.label)}</b>${m.items.map(it=>`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span>${esc(it.t)} <span class="note">(${esc(it.st)})</span></span>${it.go?`<button type="button" class="chip" data-goto="${it.go}" style="min-height:44px">${L('افتح','Open')}</button>`:''}</div>`).join('')}</div>`).join('')}</div>
+      </div>`;
+    }
+    if(t==='cards'){
+      const items=CARDS.filter(x=>matchesQ(x.ar+' '+x.en+' '+x.src));
+      return `<div class="card">
+        <h3 style="margin:0 0 6px">${L('بطاقات دعوية للمشاركة','Shareable Dawah Cards')}</h3>
+        <p class="note">${L('تصميم أصلي خالٍ من صور الأشخاص أو الأنبياء، مع إظهار المصدر دائماً.','Original CSS cards with zero people or prophet depictions and always-visible source chips.')}</p>
+        <div class="dw-grid" style="margin-top:8px">${items.map(c=>`<div class="dw-card ${c.tpl}">
+          <div class="dw-ayah" dir="rtl">${esc(c.ar)}</div>
+          <p style="margin:0;text-align:center">${esc(c.en)}</p>
+          <div class="row" style="justify-content:center"><span class="dw-src">${esc(c.src)}</span></div>
+          <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button type="button" class="chip" data-dw-copy="${c.id}" style="min-height:44px">${L('نسخ النص','Copy text')}</button>
+            <button type="button" class="chip" data-dw-dl="${c.id}" style="min-height:44px">${L('حفظ صورة','Save PNG')}</button>
+          </div>
+        </div>`).join('')}</div>
+      </div>`;
+    }
+    if(t==='media'){
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('الصوت والمرئيات القصيرة','Short Audio & Video')}</h3><span class="dw-badge pending">${L('تضمين خارجي مقفول','External embeds gated')}</span></div>
+        <p>${L('لا نضمّن أي مقاطع فيديو خارجية غير مراجعة. يمكنك الاستماع الآن إلى بث التلاوة الموثّق داخل التطبيق.','No unreviewed external video embeds are loaded. Listen to the existing in-app recitation stream below.')}</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn sm" data-goto="stream" style="min-height:44px">${L('فتح بث التلاوة','Open Recitation Stream')}</button>
+          <button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button>
+        </div>
+      </div>`;
+    }
+    if(t==='ask'){
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('اسأل عالماً (ملاحظة خاصة)','Ask Q&A (Private Note)')}</h3><span class="dw-badge pending">${L('لا يُرسل · لا فتوى ذكاء اصطناعي','Not sent · No AI fatwa')}</span></div>
+        <p class="note">${L('الإرسال العام معطّل حتى توفر إشراف علماء مؤهلين. يمكنك كتابة سؤالك هنا كملاحظة خاصة محلية لتأخذها إلى عالم أو إمام مسجدك.','Public submission is disabled until qualified scholar moderation is live. Save a local-only note below to ask a trusted scholar or local imam.')}</p>
+        <textarea class="field" data-dw-ask rows="4" dir="auto" aria-label="${L('ملاحظة سؤال خاصة','Private question note')}" placeholder="${L('اكتب سؤالك كملاحظة محلية فقط (لن يُرسل)...','Write your question as a local-only note (not sent)...')}">${esc(cfg.askNote||'')}</textarea>
+        <div class="row" style="justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <span class="note">${L('محلي فقط — لا يغادر هذا الجهاز.','Local-only — never leaves this device.')}</span>
+          <button type="button" class="btn s2 sm" data-dw-ask-save style="min-height:44px">${L('حفظ الملاحظة محلياً','Save local note')}</button>
+        </div>
+      </div>`;
+    }
+    if(t==='orgs'){
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('جهات موثوقة وإرشاد بشري','Trusted Orgs & Mentor Handoff')}</h3><span class="dw-badge pending">${L('قيد التحقق','Gated criteria')}</span></div>
+        <p>${L('لا نُدرج أسماء جهات أو روابط لم يتم التحقق منها داخل التطبيق بعد. الإرشاد البشري يكون عبر مسجدك المحلي أو جهة موثوقة — لا توجد دردشة أو مطابقة داخل التطبيق.','No unverified organizations or external URLs are seeded yet. Human mentorship happens through your local masjid or a trusted organization — no in-app matching or chat.')}</p>
+        <ul class="note" style="margin:8px 0;padding-inline-start:20px">
+          <li>${L('معايير الاعتماد: ترخيص رسمي، شفافية مالية، مراجعة شرعية، سياسة خصوصية وأمان.','Criteria: registered entity, transparency, scholar oversight, privacy & safeguarding policy.')}</li>
+        </ul>
+      </div>`;
+    }
+    if(t==='adab'){
+      return `<div class="card">
+        <h3 style="margin:0 0 8px">${L('أدب الدعوة','Inviting with Adab')}</h3>
+        <ul style="margin:0;padding-inline-start:20px;display:grid;gap:6px">
+          <li>${L('الحكمة والموعظة الحسنة والرفق في الكلام.','Wisdom, gentle counsel, and kindness.')}</li>
+          <li>${L('لا إكراه، لا ضغط، لا إزعاج أو رسائل متكررة.','No pressure, no coercion, and no spam.')}</li>
+          <li>${L('احترام الموافقة والخصوصية دائماً.','Always respect consent and privacy.')}</li>
+        </ul>
+        <p class="note" style="margin-top:8px"><span class="dw-src">${L('سورة النحل 16:125','Qur’an 16:125')}</span></p>
+      </div>`;
+    }
+    // channels
+    const list=filteredChannels();
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('القنوات المنتقاة (قائمة سماح، وليست خلاصة)','Curated Channels (Allowlist, NOT a feed)')}</h3><span class="dw-badge pending">${L('قائمة فارغة قيد المراجعة','Empty · Under review')}</span></div>
+      <p class="note">${L('لا توصيات خوارزمية، لا إعلانات، لا تضمين تلقائي. كل قناة تُراجع وفق ضوابط الاحتشام والمصدر والموسيقى (إعداد مستخدم).','No algorithmic recommendations, no ads, no auto-embeds. Every channel requires modesty, source verification, and music-label review.')}</p>
+      <div class="dw-card" style="margin:8px 0">
+        <b>${L('معيار الاحتشام والفلترة (محلي)','Modesty & Filter Standard (local)')}</b>
+        <div class="chips" style="margin:6px 0">
+          ${[['strict',L('صارم','Strict')],['family',L('عائلي','Family')],['seeker',L('باحث','Seeker')]].map(([k,l])=>`<button type="button" class="chip ${cfg.modesty===k?'on':''}" data-dw-mod="${k}" aria-pressed="${cfg.modesty===k}" style="min-height:44px">${l}</button>`).join('')}
+        </div>
+        <div class="row" style="gap:12px;flex-wrap:wrap">
+          <label class="row note" style="gap:6px;min-height:44px"><input type="checkbox" data-dw-hm ${cfg.hideMusic?'checked':''}> ${L('إخفاء المصنّف بموسيقى','Hide music-labelled')}</label>
+          <label class="row note" style="gap:6px;min-height:44px"><input type="checkbox" data-dw-hx ${cfg.hideMixed?'checked':''}> ${L('إخفاء المختلط','Hide mixed-gender')}</label>
+        </div>
+      </div>
+      <div class="chips" style="margin:8px 0">${CHANNEL_CATS.map(([k,l])=>`<button type="button" class="chip ${cfg.catFilter===k?'on':''}" data-dw-cat="${k}" aria-pressed="${cfg.catFilter===k}" style="min-height:44px">${l}</button>`).join('')}</div>
+      ${list.length?`<div class="dw-grid">${list.map(ch=>`<div class="dw-card"><b>${esc(ch.name)}</b><span class="note">${esc(ch.category)} · ${esc(ch.language)}</span><span class="dw-src">${esc(ch.source||'')}</span><div class="row" style="gap:6px"><button type="button" class="chip" data-dw-chhide="${esc(ch.id)}" style="min-height:44px">${L('إخفاء','Hide')}</button></div></div>`).join('')}</div>`:
+      `<div class="dw-card" style="text-align:center;padding:20px">
+        <b>${L('لا توجد قنوات معتمدة بعد','No approved channels yet')}</b>
+        <p class="note" style="margin:4px 0 0">${L('نرفض إضافة روابط أو حسابات غير موثّقة. راجع docs/DAWAH-GOVERNANCE-GATED.md لمعايير المراجعة وحقول كل قناة (الاسم، الفئة، اللغة، المصدر/العالم، آخر مراجعة، وسوم الموسيقى والاختلاط).','We do not invent handles, URLs, or counts. See docs/DAWAH-GOVERNANCE-GATED.md for review criteria and required fields (name, category, language, scholar/source, last reviewed, modesty labels).')}</p>
+      </div>`}
+      <p class="note" style="margin-top:8px">${L('ملاحظة للأهل: يُنصح بمتابعة الأطفال عند استكشاف أي محتوى خارجي مستقبلاً.','Parental note: supervise children when accessing any future approved external link-outs.')}</p>
+    </div>`;
+  };
+
+  const draw=()=>{
+    el.innerHTML=`<div class="scr dw-scr" style="padding-bottom:120px">
+      ${title(L('الدعوة والتعريف بالإسلام','Dawah & Learning'),L('محتوى منتقى وآمن، بلا فتاوى آلية','Curated safe foundation, no AI fatwa'))}
+      <div class="card note" style="padding:10px 14px;margin:0 0 10px">${L('يعمل دون إنترنت · خصوصية كاملة: كل التفضيلات والملاحظات محفوظة محلياً فقط على جهازك.','Works offline · Privacy-first: all ticks, filters, and notes stay local on your device.')}</div>
+      <div class="row" style="gap:8px;margin-bottom:8px">
+        <input class="field grow" type="search" data-dw-q value="${esc(cfg.query||'')}" aria-label="${L('ابحث في الدعوة','Search inside Dawah')}" placeholder="${L('ابحث بالعربية أو الإنجليزية...','Search in Arabic or English...')}" style="min-height:44px">
+        <button type="button" class="btn s2 sm" data-goto="riyad" style="min-height:44px">${L('رياض','Riyad')}</button>
+      </div>
+      <div class="dw-tabs" role="tablist" aria-label="${L('أقسام الدعوة','Dawah sections')}">
+        ${TABS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${cfg.tab===k}" class="chip ${cfg.tab===k?'on':''}" data-dw-tab="${k}">${l}</button>`).join('')}
+      </div>
+      <div data-dw-body>${renderSection()}</div>
+    </div>`;
+
+    const qIn=$('[data-dw-q]',el);
+    if(qIn) qIn.oninput=()=>{ cfg.query=qIn.value; persist(cfg); const b=$('[data-dw-body]',el); if(b) b.innerHTML=renderSection(); };
+
+    el.onchange=ev=>{
+      if(ev.target.matches('[data-dw-hm]')){ cfg.hideMusic=ev.target.checked; persist(cfg); const b=$('[data-dw-body]',el); if(b) b.innerHTML=renderSection(); }
+      if(ev.target.matches('[data-dw-hx]')){ cfg.hideMixed=ev.target.checked; persist(cfg); const b=$('[data-dw-body]',el); if(b) b.innerHTML=renderSection(); }
+    };
+
+    el.onclick=ev=>{
+      const hit=sel=>ev.target.closest(sel);
+      let b;
+      if(b=hit('[data-dw-tab]')){ cfg.tab=b.dataset.dwTab; persist(cfg); draw(); return; }
+      if(b=hit('[data-dw-step]')){ const id=b.dataset.dwStep; cfg.steps[id]=!cfg.steps[id]; persist(cfg); const body=$('[data-dw-body]',el); if(body) body.innerHTML=renderSection(); return; }
+      if(b=hit('[data-dw-mod]')){ applyModestyPreset(b.dataset.dwMod); const body=$('[data-dw-body]',el); if(body) body.innerHTML=renderSection(); return; }
+      if(b=hit('[data-dw-cat]')){ cfg.catFilter=b.dataset.dwCat; persist(cfg); const body=$('[data-dw-body]',el); if(body) body.innerHTML=renderSection(); return; }
+      if(b=hit('[data-dw-chhide]')){ const id=b.dataset.dwChhide; if(!cfg.hiddenChannels.includes(id)) cfg.hiddenChannels.push(id); persist(cfg); const body=$('[data-dw-body]',el); if(body) body.innerHTML=renderSection(); return; }
+      if(hit('[data-dw-ask-save]')){ const ta=$('[data-dw-ask]',el); cfg.askNote=ta?ta.value:''; persist(cfg); toast(L('حُفظت الملاحظة محلياً (لم تُرسل)','Note saved locally (not sent)')); return; }
+      if(b=hit('[data-dw-copy]')){
+        const c=CARDS.find(x=>x.id===b.dataset.dwCopy);
+        if(c){
+          const txt=`${c.ar}\n${c.en}\n— ${c.src}`;
+          if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>toast(L('تم النسخ','Copied'))).catch(()=>toast(L('تعذّر النسخ','Could not copy')));
+          else toast(txt.slice(0,80));
+        }
+        return;
+      }
+      if(b=hit('[data-dw-dl]')){
+        const c=CARDS.find(x=>x.id===b.dataset.dwDl);
+        if(c){
+          try{
+            const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
+            const g=cv.getContext('2d');
+            g.fillStyle=c.tpl==='gold'?'#f0dfb0':c.tpl==='night'?'#13243f':'#124c48';
+            g.fillRect(0,0,1080,1080);
+            g.fillStyle=c.tpl==='gold'?'#1f241f':'#f7f3e8';
+            g.textAlign='center';
+            g.font='bold 52px sans-serif'; g.fillText(c.ar,540,420);
+            g.font='34px sans-serif'; g.fillText(c.en.slice(0,60),540,560);
+            g.font='28px sans-serif'; g.fillText(c.src,540,860);
+            const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=`athar-dawah-${c.id}.png`; a.click();
+            toast(L('تم حفظ البطاقة','Card saved'));
+          }catch(_){ toast(L('تعذّر حفظ البطاقة','Could not save card')); }
+        }
+        return;
+      }
+    };
   };
   draw();
 };

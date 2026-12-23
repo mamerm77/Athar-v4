@@ -9,12 +9,12 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 115 merge to `main` at `314f9dc` — `3.25.0` / cache `v91` / routes `143`)
+- **Status**: `HELD` (PENDING MUSE VERIFY — Brief 116 branch pushed, NOT merged)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/115-widgets` (merged to `main` at `314f9dc`)
-- **Brief**: `brief115` (Widgets: Web/PWA fallback + native gated foundation — PASS/MERGED)
-- **Base commit**: `df82dec`
-- **Since**: `2026-12-23T21:35:00+04:00`
+- **Branch**: `antigravity/116-riyad-dawah`
+- **Brief**: `brief116` (Riyad `#dawah` curated safe foundation + channels allowlist — `3.26.0` / cache `v92` / unique routes `144`)
+- **Base commit**: `c70e526`
+- **Since**: `2026-12-23T21:42:00+04:00`
 
 ## Last Merged PR
 - **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
