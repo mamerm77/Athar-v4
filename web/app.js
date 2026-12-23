@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.27.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.28.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1078,7 +1078,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.27.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.28.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -4060,7 +4060,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
@@ -4101,7 +4101,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.27.0';
+  const APP_VER=window.ATHAR_VER='3.28.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5684,7 +5684,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.27.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.28.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6991,7 +6991,7 @@ SCREENS.riyad=(el,q)=>{ const R=ryS(), f=q.f||'all', P=ryPosts(), K=RY_K(), mine
   const L1=f==='mine'?mine:f==='saved'?Object.values(R.sv):P; const story=(g,i,l,pp)=>`<button data-goto="${g}" ${pp?`data-p='${pp}'`:''}><i><img src="art/env/i-${i}.webp" alt=""></i><span>${l}</span></button>`;
   el.innerHTML=`<div class="scr riyad" style="padding-bottom:120px">${title(L('رياض المسلم','Riyad al-Muslim'),L('خير كل يوم، تقرؤه وتشاركه','Something good each day, to read and pass on'))}
    <div class="card note" data-ry-priv style="padding:10px 14px;margin:0 0 10px">${L('على هذا الجهاز حتى تتوفر الحسابات والإشراف.','On this device until accounts + moderation live.')}</div>
-   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات والفيديو','Cards & Video Studio')}</button><button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
+   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="profile" style="min-height:44px">${L('الملف الشخصي','Profile')}</button><button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات والفيديو','Cards & Video Studio')}</button><button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
    <div class="rystory">${story('moods','dua',L('دعاء','Du‘a'))}${story('gcat','hadith',L('حديث','Hadith'),'{"c":"hadith"}')}${story('sunnahs','sunnah',L('سنة','Sunnah'))}${story('prayfor','prayer',L('ادعُ لغيرك','Pray for others'))}${story('race','tasbih',L('تحديات','Challenges'))}${story('greet','calendar',L('بطاقات','Cards'))}${story('gift','zakat',L('إهداء','Gift'))}</div>
    <div class="card rynew noshx">
      <div class="chips" style="margin-bottom:8px">${[['text',L('نص','Text')],['card',L('بطاقة','Card')],['picture',L('صورة','Picture')],['video',L('فيديو','Video')]].map(([t,l])=>`<button type="button" class="chip ${(R.ct||'text')===t?'on':''}" data-ryct="${t}" style="min-height:44px">${l}</button>`).join('')}</div>
@@ -8482,6 +8482,355 @@ SCREENS.studio=(el,q)=>{
       }
       if(hit('[data-st-regen]')){ cfg.queue=genToday(); cfg.queueDate=dayKey(); logAudit('regen',cfg.queueDate); persist(cfg); draw(); toast(L('تم التوليد محلياً','Regenerated locally')); return; }
       if(hit('[data-st-revoke]')){ cfg.autoGen=false; cfg.queue=[]; cfg.queueDate=''; logAudit('revoke-clear'); persist(cfg); draw(); toast(L('تم الإيقاف ومسح القائمة','Disabled and cleared queue')); return; }
+    };
+  };
+  draw();
+};
+
+/* ---------- Brief 118: Riyad Profiles & Follow Local Foundation (#profile) ---------- */
+SCREENS.profile=(el)=>{
+  const KEY='athar.profile.v1';
+  const AV_SHAPES=['circle','octagram','arch','diamond'];
+  const AV_COLS=['#124c48','#2a6f68','#8b6914','#3d4f7c','#6c3a4a','#2f4858'];
+  const COVERS=[
+    {id:'teal-dawn',ar:'فجر فيروزي',en:'Teal Dawn',bg:'linear-gradient(135deg,#0f3d3e 0%,#1f6e6a 55%,#d4b475 100%)'},
+    {id:'sand-arch',ar:'قوس الرمل',en:'Sand Arch',bg:'linear-gradient(135deg,#3e3528 0%,#7b6342 60%,#e6d5b8 100%)'},
+    {id:'night-stars',ar:'ليل ساكن',en:'Quiet Night',bg:'linear-gradient(135deg,#0f1c2e 0%,#1e3a5f 60%,#486581 100%)'},
+    {id:'sage-grid',ar:'زيتوني هادئ',en:'Calm Sage',bg:'linear-gradient(135deg,#25392f 0%,#3e6150 60%,#a8c3b0 100%)'}
+  ];
+  const TAG_POOL=[
+    ['quran','القرآن','Quran'],['hadith','الحديث','Hadith'],['dhikr','الأذكار','Dhikr'],
+    ['fiqh','الفقه','Fiqh'],['history','السيرة والتاريخ','Seerah & History'],['arabic','العربية','Arabic'],
+    ['family','الأسرة','Family'],['reflection','خواطر','Reflections']
+  ];
+  const DEF={
+    pseudonym:'',
+    avInitial:'',
+    avShape:'octagram',
+    avColor:'#124c48',
+    cover:'teal-dawn',
+    bio:'',
+    interests:['quran','dhikr'],
+    lang:S.lang||'ar',
+    hideCounts:true,
+    privacy:{
+      defaultAud:'private',
+      hideProfile:false,
+      womenLockdown:false,
+      noStrangerContact:true,
+      pseudonymOnly:true,
+      circleOnly:false,
+      childSafe:true,
+      dmEnabled:false,
+      sections:{bio:'private',interests:'private',content:'private',circles:'private'}
+    },
+    previewAud:'private',
+    circles:[],
+    follows:{scholars:[],creators:[],orgs:[]},
+    joins:[],
+    safety:{blocked:[],muted:[],reports:[]}
+  };
+  const load=()=>{
+    try{
+      const r=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(!r||typeof r!=='object') return JSON.parse(JSON.stringify(DEF));
+      const p=Object.assign({},DEF.privacy,r.privacy||{});
+      p.sections=Object.assign({},DEF.privacy.sections,(r.privacy&&r.privacy.sections)||{});
+      return Object.assign({},DEF,r,{
+        privacy:p,
+        interests:Array.isArray(r.interests)?r.interests.slice(0,12):DEF.interests.slice(),
+        circles:Array.isArray(r.circles)?r.circles:[],
+        follows:Object.assign({scholars:[],creators:[],orgs:[]},r.follows||{}),
+        joins:Array.isArray(r.joins)?r.joins:[],
+        safety:Object.assign({blocked:[],muted:[],reports:[]},r.safety||{})
+      });
+    }catch(_){ return JSON.parse(JSON.stringify(DEF)); }
+  };
+  const persist=c=>{ try{ localStorage.setItem(KEY,JSON.stringify(c)); }catch(_){} };
+  const audLabel=a=>({
+    private:L('خاص (أنت فقط)','Private (only you)'),
+    circle:L('الدائرة','Circle'),
+    followers:L('المتابعون','Followers'),
+    public:L('عام (مغلق)','Public (gated)')
+  })[a]||a;
+  const avRadius=sh=>sh==='circle'?'50%':sh==='diamond'?'12px':sh==='arch'?'50% 50% 10px 10px':'16px';
+  const avTransform=sh=>sh==='diamond'?'rotate(45deg)':'none';
+  const avInnerTransform=sh=>sh==='diamond'?'rotate(-45deg)':'none';
+  const cfg=load();
+  let tab='profile';
+
+  const cardText=()=>{
+    const name=cfg.pseudonym.trim()||L('مستخدم أثر (محلي)','ATHAR User (Local)');
+    const tags=cfg.interests.map(k=>{ const f=TAG_POOL.find(x=>x[0]===k); return f?L(f[1],f[2]):k; }).join(', ');
+    return [
+      `ATHAR · ${L('بطاقة ملف محلي (غير منشورة)','Local Profile Card (Unpublished)')}`,
+      `${L('الاسم المستعار','Pseudonym')}: ${name}`,
+      `${L('الخصوصية','Privacy')}: ${cfg.privacy.hideProfile?L('مخفي','Hidden'):audLabel(cfg.privacy.defaultAud)}`,
+      cfg.bio.trim()?`${L('نبذة','Bio')}: ${cfg.bio.trim()}`:'',
+      tags?`${L('الاهتمامات','Interests')}: ${tags}`:'',
+      `${L('ملاحظة: لا يوجد رابط عام أو ملف سحابي بعد — تصدير نصي محلي فقط.','Note: No public link or cloud profile yet — local text export only.')}`
+    ].filter(Boolean).join('\n');
+  };
+
+  const renderPreview=()=>{
+    const pa=cfg.previewAud||'private';
+    const showBio=pa==='private'||(!cfg.privacy.hideProfile&&cfg.privacy.sections.bio===pa)||(pa==='circle'&&cfg.privacy.sections.bio==='circle');
+    const showInt=pa==='private'||(!cfg.privacy.hideProfile&&cfg.privacy.sections.interests===pa)||(pa==='circle'&&cfg.privacy.sections.interests==='circle');
+    const showCirc=pa==='private'||(pa==='circle'&&cfg.privacy.sections.circles==='circle');
+    const cov=COVERS.find(c=>c.id===cfg.cover)||COVERS[0];
+    const ini=(cfg.avInitial||cfg.pseudonym.trim().charAt(0)||'أ').slice(0,2);
+    const hiddenToOthers=pa!=='private'&&cfg.privacy.hideProfile;
+    return `<div class="card" style="padding:0;overflow:hidden;border:1px solid var(--line,rgba(128,128,128,.25))">
+      <div style="height:68px;background:${cov.bg};position:relative" aria-hidden="true"></div>
+      <div style="padding:12px 14px">
+        <div class="row" style="gap:10px;align-items:center;margin-top:-32px;margin-bottom:8px">
+          <div style="width:52px;height:52px;background:${esc(cfg.avColor)};border:3px solid var(--bg,#fff);border-radius:${avRadius(cfg.avShape)};transform:${avTransform(cfg.avShape)};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px" aria-hidden="true"><span style="transform:${avInnerTransform(cfg.avShape)}">${esc(ini)}</span></div>
+          <div class="grow" style="padding-top:18px">
+            <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">
+              <b>${hiddenToOthers?L('ملف مخفي','Hidden profile'):esc(cfg.pseudonym.trim()||L('بدون اسم مستعار','No pseudonym yet'))}</b>
+              <span class="chip" style="font-size:11px;min-height:24px;padding:2px 8px;opacity:.75" title="${L('مغلق حتى التحقق','Gated until verified')}">${L('شارة موثّق: مغلقة','Verified badge: gated')}</span>
+            </div>
+            <div class="note" style="font-size:11.5px">${L('معاينة كـ','Preview as')}: <b>${audLabel(pa)}</b> · ${L('معاينة محلية فقط — لا يُنشر شيء','Local preview only — nothing published')}</div>
+          </div>
+        </div>
+        ${hiddenToOthers?`<p class="note">${L('هذا الملف مخفي عن هذا الجمهور.','This profile is hidden from this audience.')}</p>`:`
+          ${showBio?`<p style="margin:6px 0;font-size:14px">${esc(cfg.bio.trim()||L('لا توجد نبذة بعد.','No bio yet.'))}</p>`:`<p class="note">${L('النبذة مخفية عن هذا الجمهور.','Bio hidden from this audience.')}</p>`}
+          ${showInt&&cfg.interests.length?`<div class="chips" style="gap:6px;margin-top:6px">${cfg.interests.map(k=>{const f=TAG_POOL.find(x=>x[0]===k);return `<span class="chip" style="min-height:28px;font-size:12px">${esc(f?L(f[1],f[2]):k)}</span>`;}).join('')}</div>`:''}
+          ${cfg.hideCounts?`<p class="note" style="margin-top:8px;font-size:12px">${L('الأعداد مخفية (إعداد الخصوصية)','Counts hidden (privacy setting)')}</p>`:`<div class="row note" style="gap:12px;margin-top:8px;font-size:12px"><span>${L('الدوائر','Circles')}: <b>${cfg.circles.length}</b></span><span>${L('المتابَعة','Following')}: <b>0</b></span><span>${L('المجتمعات','Communities')}: <b>0</b></span></div>`}
+          ${showCirc?`<p class="note" style="margin-top:4px;font-size:11.5px">${L('الدوائر المحلية','Local circles')}: ${cfg.circles.length}</p>`:''}
+        `}
+      </div>
+    </div>`;
+  };
+
+  const draw=()=>{
+    el.innerHTML=`<div class="scr" style="padding-bottom:120px">
+      ${title(L('الملف الشخصي والدوائر','Profile & Circles'),L('أساس محلي وخاص — بدون حسابات أو نشر عام بعد','Private local foundation — no accounts or public posting yet'))}
+      <div class="card note" style="padding:10px 14px;margin:0 0 10px">${L('هذا الملف محفوظ محلياً على جهازك فقط (افتراضي: خاص). لا يوجد أشخاص وهميون ولا أعداد وهمية ولا تواصل مع غرباء.','Stored locally on this device only (default: PRIVATE). No fake people, no fake counts, no stranger contact.')}</div>
+      <div class="seg" role="tablist" aria-label="${L('أقسام الملف','Profile sections')}" style="margin-bottom:10px">
+        ${[['profile',L('الملف','Profile')],['relations',L('الدوائر والمتابعة','Circles & Follow')],['privacy',L('الخصوصية والأمان','Privacy & Safety')],['share',L('المحتوى والتصدير','Content & Export')]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-pf-tab="${k}" style="min-height:44px">${l}</button>`).join('')}
+      </div>
+
+      ${tab==='profile'?`
+        <div class="card">
+          <div class="eyebrow">${L('الهوية المحلية (اسم مستعار)','Local Identity (Pseudonym)')}</div>
+          <label class="note" style="display:block;margin-top:8px">${L('الاسم المستعار / اسم العرض (لا يُطلب الاسم الحقيقي)','Pseudonym / display name (no real name required)')}</label>
+          <input class="field" data-pf-name maxlength="32" value="${esc(cfg.pseudonym)}" placeholder="${L('مثال: طالب علم','e.g. Seeker')}" style="min-height:44px;margin-top:4px">
+          <div class="note" style="font-size:11.5px;margin-top:4px" data-pf-name-err>${cfg.pseudonym.length}/32 · ${L('محلي فقط، غير مسجل عالمياً','Local only, not globally registered')}</div>
+
+          <div class="eyebrow" style="margin-top:14px">${L('الصورة الرمزية الأصلية (حرف وهندسة ولون)','Original Avatar (Initial, Geometry, Colour)')}</div>
+          <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center">
+            <input class="field" data-pf-ini maxlength="2" value="${esc(cfg.avInitial)}" placeholder="${L('حرف','Init')}" aria-label="${L('حرف الصورة الرمزية','Avatar initial')}" style="width:76px;min-height:44px;text-align:center">
+            ${AV_SHAPES.map(sh=>`<button type="button" class="chip ${cfg.avShape===sh?'on':''}" data-pf-shape="${sh}" style="min-height:44px" aria-pressed="${cfg.avShape===sh}">${sh}</button>`).join('')}
+          </div>
+          <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+            ${AV_COLS.map(col=>`<button type="button" data-pf-col="${col}" aria-label="${L('لون','Color')} ${col}" style="width:44px;height:44px;border-radius:50%;background:${col};border:${cfg.avColor===col?'3px solid var(--fg,#111)':'2px solid transparent'}"></button>`).join('')}
+          </div>
+
+          <div class="eyebrow" style="margin-top:14px">${L('الغلاف الأصلي (تدرّج هادئ)','Original Cover (Calm Gradient)')}</div>
+          <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">
+            ${COVERS.map(cv=>`<button type="button" class="chip ${cfg.cover===cv.id?'on':''}" data-pf-cov="${cv.id}" style="min-height:44px" aria-pressed="${cfg.cover===cv.id}">${L(cv.ar,cv.en)}</button>`).join('')}
+          </div>
+
+          <div class="eyebrow" style="margin-top:14px">${L('النبذة (تذكير بقواعد المحتوى)','Bio (Content-rules reminder)')}</div>
+          <textarea class="field" data-pf-bio rows="3" maxlength="240" dir="auto" placeholder="${L('اكتب نبذة هادئة بدون معلومات شخصية حساسة…','Write a calm bio without sensitive personal info…')}" style="margin-top:6px">${esc(cfg.bio)}</textarea>
+          <div class="between note" style="font-size:11.5px;margin-top:4px"><span data-pf-bio-len>${cfg.bio.length}/240</span><span>${L('تذكير: تجنّب مشاركة الهاتف أو العنوان أو الاسم الحقيقي','Reminder: avoid phone, address, or real name')}</span></div>
+
+          <div class="eyebrow" style="margin-top:14px">${L('الاهتمامات والوسوم','Interests & Tags')}</div>
+          <div class="chips" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+            ${TAG_POOL.map(([k,ar,en])=>`<button type="button" class="chip ${cfg.interests.includes(k)?'on':''}" data-pf-tag="${k}" aria-pressed="${cfg.interests.includes(k)}" style="min-height:44px">${L(ar,en)}</button>`).join('')}
+          </div>
+
+          <div class="eyebrow" style="margin-top:14px">${L('اللغة المفضّلة','Preferred Language')}</div>
+          <div class="row" style="gap:8px;margin-top:6px">
+            <button type="button" class="chip ${cfg.lang==='ar'?'on':''}" data-pf-lang="ar" style="min-height:44px">العربية</button>
+            <button type="button" class="chip ${cfg.lang==='en'?'on':''}" data-pf-lang="en" style="min-height:44px">English</button>
+          </div>
+          <p class="note" style="margin-top:10px;font-size:12px">${L('شارة العالم/الصانع الموثّق: مغلقة (غير موثّق — لا شارات وهمية).','Verified scholar/creator badge: Gated (not verified — never fake).')}</p>
+        </div>
+
+        <div class="eyebrow" style="margin:12px 4px 6px">${L('معاينة الملف كما يراه الجمهور','Preview As Others Would See')}</div>
+        <div class="chips" role="radiogroup" aria-label="${L('جمهور المعاينة','Preview audience')}" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">
+          ${['private','circle','followers','public'].map(a=>`<button type="button" class="chip ${cfg.previewAud===a?'on':''}" data-pf-paud="${a}" aria-checked="${cfg.previewAud===a}" style="min-height:44px">${audLabel(a)}</button>`).join('')}
+        </div>
+        ${renderPreview()}
+      `:''}
+
+      ${tab==='relations'?`
+        <div class="card">
+          <div class="eyebrow">${L('الدوائر الخاصة (محلي)','Private Circles (Local)')}</div>
+          <div class="row" style="gap:8px;margin-top:8px">
+            <input class="field grow" data-pf-cname maxlength="40" placeholder="${L('اسم دائرة جديدة (مثال: الأسرة)','New circle name (e.g. Family)')}" style="min-height:44px">
+            <button type="button" class="btn sm" data-pf-cadd style="min-height:44px">${L('إنشاء','Create')}</button>
+          </div>
+          ${cfg.circles.length?cfg.circles.map(c=>`<div class="between" style="gap:8px;padding:10px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.15));flex-wrap:wrap">
+            <div class="grow"><b>${esc(c.name)}</b><div class="note" style="font-size:11.5px">${L('0 أعضاء — إضافة الأعضاء مغلقة حتى تتوفر الحسابات','0 members — member invites gated until accounts live')}</div></div>
+            <button type="button" class="btn s2 sm" data-pf-cren="${esc(c.id)}" style="min-height:44px">${L('إعادة تسمية','Rename')}</button>
+            <button type="button" class="btn s2 sm" data-pf-cdel="${esc(c.id)}" style="min-height:44px">${L('حذف','Delete')}</button>
+          </div>`).join(''):`<p class="note" style="margin-top:10px">${L('لا توجد دوائر بعد. أنشئ دائرة محلية لتنظيم خصوصيتك.','No circles yet. Create a local circle to organize privacy.')}</p>`}
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('المتابعة (فارغة — بدون أشخاص وهميين)','Follow (Empty — No Fake People)')}</div>
+          <p class="note" style="margin-top:6px">${L('العلماء: 0 · صنّاع المحتوى: 0 · المؤسسات: 0. لن نعرض قوائم وهمية قبل التحقق والحسابات.','Scholars: 0 · Creators: 0 · Orgs: 0. No seeded fake people or orgs before verification and accounts.')}</p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('الانضمام إلى مسجد / مجتمع (مغلق)','Join Masjid / Community (Gated)')}</div>
+          <p class="note" style="margin-top:6px">${L('فارغ ومغلق حتى يتوفر التحقق والإشراف المحلي.','Empty and gated until verification and moderation live.')}</p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('الأعداد والاقتراحات','Counts & Suggestions')}</div>
+          <label class="row" style="gap:8px;margin-top:8px;min-height:44px"><input type="checkbox" data-pf-hcnt ${cfg.hideCounts?'checked':''}> <span>${L('إخفاء الأعداد دائماً (افتراضي مفعّل)','Hide counts (default ON)')}</span></label>
+          <p class="note" style="margin-top:4px">${L('الاقتراحات: لا يوجد. لا تتبع ولا خوارزميات توصية.','Suggestions: None. No tracking and no recommendation algorithms.')}</p>
+        </div>
+      `:''}
+
+      ${tab==='privacy'?`
+        <div class="card">
+          <div class="eyebrow">${L('وضع حماية النساء (إعداد سريع)','Women Lockdown Preset')}</div>
+          <p class="note" style="margin-top:4px">${L('يُخفي الملف، يمنع تواصل الغرباء، الاسم المستعار فقط، والدوائر فقط.','Hides profile, blocks stranger contact, pseudonym-only, circle-only.')}</p>
+          <button type="button" class="btn ${cfg.privacy.womenLockdown?'':'s2'} sm" data-pf-women style="min-height:44px;margin-top:8px">${cfg.privacy.womenLockdown?L('✓ وضع الحماية مفعّل','✓ Lockdown Preset ON'):L('تفعيل وضع حماية النساء','Enable Women Lockdown Preset')}</button>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('ضوابط الخصوصية (محفوظة محلياً)','Privacy Controls (Persisted Locally)')}</div>
+          <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-hide ${cfg.privacy.hideProfile?'checked':''}> <span>${L('إخفاء الملف بالكامل','Hide profile completely')}</span></label>
+          <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-nosc ${cfg.privacy.noStrangerContact?'checked':''}> <span>${L('منع تواصل الغرباء','No stranger contact')}</span></label>
+          <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-ponly ${cfg.privacy.pseudonymOnly?'checked':''}> <span>${L('الاسم المستعار فقط','Pseudonym-only mode')}</span></label>
+          <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-conly ${cfg.privacy.circleOnly?'checked':''}> <span>${L('الدوائر فقط','Circle-only mode')}</span></label>
+          <div class="note" style="margin-top:8px"><b>${L('الرسائل الخاصة (DM)','Direct Messages (DM)')}:</b> ${L('معطّلة ومغلقة','Disabled / gated')}</div>
+          <div class="note" style="margin-top:6px"><b>${L('حماية الأطفال والوالدين','Child Safety & Parental Note')}:</b> ${L('الافتراضي خاص بالكامل بدون مراسلة أو ظهور عام. يُنصح بإشراف ولي الأمر.','Default is strictly PRIVATE with no messaging or public discovery. Parental guidance recommended.')}</div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('الجمهور لكل قسم','Audience Per Section')}</div>
+          ${[['bio',L('النبذة','Bio')],['interests',L('الاهتمامات','Interests')],['content',L('المحتوى','Content')],['circles',L('الدوائر','Circles')]].map(([sec,lbl])=>`<div class="between" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+            <span>${lbl}</span>
+            <select class="field" data-pf-sec="${sec}" aria-label="${lbl}" style="width:auto;min-height:44px">
+              ${['private','circle','followers','public'].map(a=>`<option value="${a}" ${cfg.privacy.sections[sec]===a?'selected':''}>${audLabel(a)}</option>`).join('')}
+            </select>
+          </div>`).join('')}
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('الحظر والكتم والإبلاغ (أساس محلي فارغ)','Block, Mute & Report (Local Empty Foundation)')}</div>
+          <p class="note" style="margin-top:6px">${L('المحظورون','Blocked')}: <b>${cfg.safety.blocked.length}</b> · ${L('المكتومون','Muted')}: <b>${cfg.safety.muted.length}</b> · ${L('البلاغات','Reports')}: <b>${cfg.safety.reports.length}</b></p>
+          <p class="note" style="font-size:11.5px;margin-top:4px">${L('التنفيذ السحابي ومراجعة البلاغات مغلقة حتى تتوفر الحسابات والإشراف.','Server enforcement and report moderation are gated until accounts and moderation live.')}</p>
+        </div>
+      `:''}
+
+      ${tab==='share'?`
+        <div class="card">
+          <div class="eyebrow">${L('رف محتواي','My Content Shelf')}</div>
+          <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn s2 sm" data-goto="riyad" style="min-height:44px">${L('رياض المسلم','Riyad')}</button>
+            <button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات','Studio')}</button>
+            <button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button>
+          </div>
+          <p class="note" style="margin-top:8px">${L('التعليقات: معطّلة ومغلقة بانتظار الإشراف والحسابات.','Comments: Governed, gated, and disabled pending moderation and accounts.')}</p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">${L('دعوة / تصدير بطاقة الملف (نص محلي فقط)','Invite / Export Profile Card (Local Text Only)')}</div>
+          <p class="note" style="margin-top:4px">${L('لا يوجد رابط عام أو عنوان URL وهمي. يمكنك نسخ الاسم المستعار أو تصدير النص محلياً.','No public link or fake URL. Copy your pseudonym or export local text only.')}</p>
+          <pre style="white-space:pre-wrap;font-size:12.5px;background:rgba(128,128,128,.08);padding:10px;border-radius:10px;margin:8px 0">${esc(cardText())}</pre>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn sm" data-pf-copy-name style="min-height:44px">${L('نسخ الاسم المستعار','Copy Pseudonym')}</button>
+            <button type="button" class="btn s2 sm" data-pf-copy-card style="min-height:44px">${L('نسخ البطاقة النصية','Copy Text Card')}</button>
+            <button type="button" class="btn s2 sm" data-pf-dl-card style="min-height:44px">${L('تنزيل .txt','Download .txt')}</button>
+          </div>
+        </div>
+      `:''}
+    </div>`;
+
+    const nameIn=$('[data-pf-name]',el);
+    if(nameIn) nameIn.oninput=()=>{
+      cfg.pseudonym=nameIn.value.slice(0,32);
+      persist(cfg);
+      const err=$('[data-pf-name-err]',el);
+      if(err) err.textContent=`${cfg.pseudonym.length}/32 · ${L('محلي فقط، غير مسجل عالمياً','Local only, not globally registered')}`;
+    };
+    const iniIn=$('[data-pf-ini]',el);
+    if(iniIn) iniIn.oninput=()=>{ cfg.avInitial=iniIn.value.slice(0,2); persist(cfg); };
+    const bioIn=$('[data-pf-bio]',el);
+    if(bioIn) bioIn.oninput=()=>{
+      cfg.bio=bioIn.value.slice(0,240);
+      persist(cfg);
+      const bl=$('[data-pf-bio-len]',el);
+      if(bl) bl.textContent=`${cfg.bio.length}/240`;
+    };
+
+    el.onchange=ev=>{
+      const t=ev.target;
+      if(t.matches('[data-pf-hcnt]')){ cfg.hideCounts=t.checked; persist(cfg); draw(); return; }
+      if(t.matches('[data-pf-hide]')){ cfg.privacy.hideProfile=t.checked; persist(cfg); return; }
+      if(t.matches('[data-pf-nosc]')){ cfg.privacy.noStrangerContact=t.checked; persist(cfg); return; }
+      if(t.matches('[data-pf-ponly]')){ cfg.privacy.pseudonymOnly=t.checked; persist(cfg); return; }
+      if(t.matches('[data-pf-conly]')){ cfg.privacy.circleOnly=t.checked; persist(cfg); return; }
+      if(t.matches('[data-pf-sec]')){ cfg.privacy.sections[t.dataset.pfSec]=t.value; persist(cfg); toast(L('تم حفظ خصوصية القسم','Section privacy saved')); return; }
+    };
+
+    el.onclick=e=>{
+      const hit=sel=>e.target.closest(sel);
+      let b;
+      if(b=hit('[data-pf-tab]')){ tab=b.dataset.pfTab; draw(); return; }
+      if(b=hit('[data-pf-shape]')){ cfg.avShape=b.dataset.pfShape; persist(cfg); draw(); return; }
+      if(b=hit('[data-pf-col]')){ cfg.avColor=b.dataset.pfCol; persist(cfg); draw(); return; }
+      if(b=hit('[data-pf-cov]')){ cfg.cover=b.dataset.pfCov; persist(cfg); draw(); return; }
+      if(b=hit('[data-pf-tag]')){
+        const k=b.dataset.pfTag, i=cfg.interests.indexOf(k);
+        if(i>=0) cfg.interests.splice(i,1); else cfg.interests.push(k);
+        persist(cfg); draw(); return;
+      }
+      if(b=hit('[data-pf-lang]')){ cfg.lang=b.dataset.pfLang; persist(cfg); draw(); return; }
+      if(b=hit('[data-pf-paud]')){ cfg.previewAud=b.dataset.pfPaud; persist(cfg); draw(); return; }
+      if(hit('[data-pf-cadd]')){
+        const ni=$('[data-pf-cname]',el), v=(ni&&ni.value||'').trim();
+        if(!v){ toast(L('أدخل اسم الدائرة','Enter a circle name')); return; }
+        cfg.circles.push({id:'c'+Date.now(),name:v.slice(0,40),members:[]});
+        persist(cfg); draw(); toast(L('تم إنشاء الدائرة محلياً','Circle created locally')); return;
+      }
+      if(b=hit('[data-pf-cren]')){
+        const c=cfg.circles.find(x=>x.id===b.dataset.pfCren); if(!c) return;
+        const v=(prompt(L('الاسم الجديد للدائرة','New circle name'),c.name)||'').trim();
+        if(v){ c.name=v.slice(0,40); persist(cfg); draw(); }
+        return;
+      }
+      if(b=hit('[data-pf-cdel]')){
+        cfg.circles=cfg.circles.filter(x=>x.id!==b.dataset.pfCdel);
+        persist(cfg); draw(); toast(L('تم حذف الدائرة','Circle deleted')); return;
+      }
+      if(hit('[data-pf-women]')){
+        const on=!cfg.privacy.womenLockdown;
+        cfg.privacy.womenLockdown=on;
+        if(on){
+          cfg.privacy.hideProfile=true;
+          cfg.privacy.noStrangerContact=true;
+          cfg.privacy.pseudonymOnly=true;
+          cfg.privacy.circleOnly=true;
+          cfg.privacy.defaultAud='circle';
+        }
+        persist(cfg); draw(); toast(on?L('تم تفعيل وضع حماية النساء','Women lockdown preset enabled'):L('تم إيقاف الإعداد السريع','Preset turned off')); return;
+      }
+      if(hit('[data-pf-copy-name]')){
+        const v=cfg.pseudonym.trim();
+        if(!v){ toast(L('أدخل اسماً مستعاراً أولاً','Enter a pseudonym first')); return; }
+        if(navigator.clipboard) navigator.clipboard.writeText(v).then(()=>toast(L('تم نسخ الاسم المستعار','Pseudonym copied'))).catch(()=>toast(L('تعذّر النسخ','Copy failed')));
+        return;
+      }
+      if(hit('[data-pf-copy-card]')){
+        if(navigator.clipboard) navigator.clipboard.writeText(cardText()).then(()=>toast(L('تم نسخ البطاقة النصية','Text card copied'))).catch(()=>toast(L('تعذّر النسخ','Copy failed')));
+        return;
+      }
+      if(hit('[data-pf-dl-card]')){
+        const blob=new Blob([cardText()],{type:'text/plain;charset=utf-8'});
+        const u=URL.createObjectURL(blob), a=document.createElement('a');
+        a.href=u; a.download='athar-local-profile-card.txt'; a.click();
+        setTimeout(()=>URL.revokeObjectURL(u),3000);
+        toast(L('تم تنزيل البطاقة النصية','Text card downloaded')); return;
+      }
     };
   };
   draw();
