@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `f7612331357e6cfa1a439168fddc25c612c37384`
-- **Canonical `main` version**: `3.20.0` (Brief 107 pending commit/merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v84` / `athar-v4-runtime-v84` (branch `antigravity/107-quran-gestures` bumps to `v85`)
+- **Canonical `main` commit**: `4617e97a19e5dafe7f51bfc8fd9648f52e589b48`
+- **Canonical `main` version**: `3.20.0` (Brief 107 merged)
+- **Canonical `main` SW cache**: `athar-v4-shell-v85` / `athar-v4-runtime-v85`
 - **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 107; uncommitted)
+- **Status**: `FREE` (released after Brief 107 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/107-quran-gestures`
 - **Brief**: `brief107` (Quran gestures: 3.20.0 / v85)
@@ -230,3 +230,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 106 entry points final**: ayah (ayahSheet, locked quran), dua/adhkar (SCREENS.adhkar, 44px, locked Hisn), hadith (SCREENS.galerts, 44px, locked src), tasbih milestone (SCREENS.tasbih, 44px, milestone cap note), journal confirm handler (data-ry-confirm=1). Deviations: khatmah & journal inline entry buttons deferred (no existing share button surface on those screens).
 - **Brief 106** (PASS / MERGED): Local --no-ff merge f7612331357e6cfa1a439168fddc25c612c37384 to main (3.19.0 / v84). Compare: https://github.com/mamerm77/Athar-v4/compare/22800a0...f7612331357e6cfa1a439168fddc25c612c37384. Lock: FREE.
 - **Brief 107** (UNCOMMITTED / PENDING MUSE VERIFY): Both-axis dominant swipe RIGHT/UP=next LEFT/DOWN=prev (ignoring S.pageSwipeDir gate, 50px threshold), PageDown/PageUp keyboard nav (inputs ignored). Deviations: double-tap cycles zoom modes 0.90/1/1.32 (settled), pinch-in at 1x opens browse index (settled), no finger-follow bend/curl (reduced-motion respected), not-device-verified. Version 3.20.0 / cache v85. Lock: HELD.
+- **Brief 107** (PASS / MERGED): Local --no-ff merge 4617e97a19e5dafe7f51bfc8fd9648f52e589b48 to main (both-axis swipe, PageUp/PageDown, #mp-zpct auto-hide zoom%, 3.20.0 / v85). Compare: https://github.com/mamerm77/Athar-v4/compare/e20925b...4617e97a19e5dafe7f51bfc8fd9648f52e589b48. Lock: FREE.
