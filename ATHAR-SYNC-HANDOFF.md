@@ -2,19 +2,19 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `e18adf234341dee821a78a8e2a27166477d1f935`
+- **Canonical `main` commit**: `b17aff93b8127fe81f07999eb7d1606876d9ba59`
 - **Canonical `main` version**: `3.14.0` (roadmap 048–092 complete)
-- **Canonical `main` SW cache**: `athar-v4-shell-v71` / `athar-v4-runtime-v71`
-- **Branch target**: Brief 092 final regression & 3.14.0 bump
+- **Canonical `main` SW cache**: `athar-v4-shell-v71` / `athar-v4-runtime-v71` (branch `antigravity/093-asr-colors` bumps to `v72`)
+- **Branch target**: Brief 093 preserve Arwa Asr sky colors
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
+- **Status**: `HELD` (pending Muse verification of Brief 093; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/092-final-regression-314` (merged to `main`)
-- **Brief**: `brief092` (Final regression & 3.14.0 / v71)
-- **Base commit**: `a2c7158f513dcbeb40e49e28331ff6c0b8a15e73`
-- **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
+- **Branch**: `antigravity/093-asr-colors` (pushed to `origin`, awaiting Muse verification)
+- **Brief**: `brief093` (Preserve Arwa Asr sky colors)
+- **Base commit**: `b17aff93b8127fe81f07999eb7d1606876d9ba59`
+- **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
 - **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
@@ -202,3 +202,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 090**: Verify-only: tajweed colour layer (tjHTML/tjCSS/TAJWEED_DATA) intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 091**: Verify-only: nightly wind-down in muslim-tools.js, MP sleep timer, and gentle tiny goal (076b) intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 092** (FINAL): Bumped 3.13.0->3.14.0 (web/app.js, README.md, desktop/package.json, mobile/package.json), SW cache v70->v71, registered tinygoal + wordbank in P280. SCREENS=139, QIRAAT_DRAFTS_ENABLED=false, node --check OK. Roadmap 048-092 complete. Gated: 064, 066, 068, 070, 071-Duri, 072, 089 + CC BY-NC-SA 4.0 + Firebase key (Arwa-only) + audible/screen-reader/installer/lock-screen untested caveats. Lock: `FREE`.
+- **Brief 093** (PENDING MUSE VERIFY): Preserved Arwa Asr sky colors (web/app.js SKY_K blend + web/sw.js v71->v72) on branch antigravity/093-asr-colors from b17aff9. Version stays 3.14.0. Lock: HELD. Do NOT merge yet.

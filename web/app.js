@@ -1837,6 +1837,9 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mixH=(a,b,t)=>'#'+hx(a)
 function skyNow(now=skyT()){ const lat=S.loc?.lat??25.2, lng=S.loc?.lng??55.3, sun=sunAt(lat,lng,now), e=sun.el; let i=0; while(i<SKY_K.length-2&&e>SKY_K[i+1][0]) i++;
   const A=SKY_K[i], B=SKY_K[i+1], t=Math.max(0,Math.min(1,(e-A[0])/(B[0]-A[0]))), c=A.map((v,j)=>j?mixH(v,B[j],t):0);
   if(!sun.am&&e<8&&e>-12){ c[3]=mixH(c[3],'#f08a5d',.35); c[2]=mixH(c[2],'#c27aa0',.2); } // warmer, pinker evenings
+  if(!sun.am&&e>=6&&e<32){ const aw=e<12?(e-6)/6:e>24?(32-e)/8:1; // Five Skies Asr: dusty teal-sage sky fading into sunlit cream-gold & warm earthy ground
+    c[1]=mixH(c[1],'#8da8aa',aw*.92); c[2]=mixH(c[2],'#c9cfc0',aw*.92); c[3]=mixH(c[3],'#e7dcac',aw*.95);
+    c[4]=mixH(c[4],'#c6ba8c',aw*.88); c[5]=mixH(c[5],'#c2bbb0',aw*.82); c[6]=mixH(c[6],'#6e5d49',aw*.92); c[7]=mixH(c[7],'#dcd4c4',aw*.9); }
   if(window.ENVSKY){ const p=envPal(now,e,sun.am); return {e,am:sun.am,phase:e<-18?'night':e<-6?(sun.am?'fajr':'isha'):e<0?(sun.am?'dawn':'dusk'):e<12?(sun.am?'morning':'evening'):'day',top:ENVSKY.hex(p.top),mid:ENVSKY.hex(p.mid),hor:ENVSKY.hex(p.hor),far:ENVSKY.hex(p.far),mos:ENVSKY.hex(p.city),gnd:ENVSKY.hex(p.gnd),card:ENVSKY.hex(p.card),dark:!p.dark,p}; }
   const phase=e<-18?'night':e<-6?(sun.am?'fajr':'isha'):e<0?(sun.am?'dawn':'dusk'):e<12?(sun.am?'morning':'evening'):'day';
   return {e,am:sun.am,phase,top:c[1],mid:c[2],hor:c[3],far:c[4],mos:c[5],gnd:c[6],card:c[7],dark:e>2}; }
