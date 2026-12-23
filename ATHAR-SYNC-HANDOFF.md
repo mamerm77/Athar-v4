@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `615ee1bf196461714fa56c16095fc2f80dd7a48c`
-- **Canonical `main` version**: `3.19.0` (Brief 106 pending commit/merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v83` / `athar-v4-runtime-v83` (branch `antigravity/106-riyad-spec-gaps` bumps to `v84`)
+- **Canonical `main` commit**: `f7612331357e6cfa1a439168fddc25c612c37384`
+- **Canonical `main` version**: `3.19.0` (Brief 106 merged)
+- **Canonical `main` SW cache**: `athar-v4-shell-v84` / `athar-v4-runtime-v84`
 - **Branch target**: Brief 106 Riyad sharing spec R1 gaps + §20 decisions
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 106; uncommitted)
+- **Status**: `FREE` (released after Brief 106 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/106-riyad-spec-gaps`
 - **Brief**: `brief106` (Riyad sharing spec R1 gaps + §20 addendum: 3.19.0 / v84)
@@ -228,3 +228,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 105** (PASS / MERGED): Local --no-ff merge 615ee1bf196461714fa56c16095fc2f80dd7a48c to main (Riyad client-side composer, 4 types, draft/edit, report reason sheet, card PNG download, video preview, blocked-words pending-review, 3.18.0 / v83). Compare: https://github.com/mamerm77/Athar-v4/compare/9b179b1...615ee1bf196461714fa56c16095fc2f80dd7a48c. Lock: FREE.
 - **Brief 106** (UNCOMMITTED / PENDING MUSE VERIFY): Added shareToRiyad() + lockedSrc entry buttons (ayah in ayahSheet, tasbih milestone w/ cap note), plain audience consequence lines, 180s local video duration guard, locked verified source chip vs unverified user source vs reflection, alt-text guard, video caption/no-speech guard, rights checkbox, preview-as-audience, 2000-char limit. §20 decisions encoded (RY_SPEC20): comments R2-disabled, deepLinkOrigin https://athar.app (config only), anonDua R2-trusted-only, circles/followers before Public, videoMaxSec=180, milestoneMaxAudience=followers. Version 3.19.0 / cache v84. Lock: HELD.
 - **Brief 106 entry points final**: ayah (ayahSheet, locked quran), dua/adhkar (SCREENS.adhkar, 44px, locked Hisn), hadith (SCREENS.galerts, 44px, locked src), tasbih milestone (SCREENS.tasbih, 44px, milestone cap note), journal confirm handler (data-ry-confirm=1). Deviations: khatmah & journal inline entry buttons deferred (no existing share button surface on those screens).
+- **Brief 106** (PASS / MERGED): Local --no-ff merge f7612331357e6cfa1a439168fddc25c612c37384 to main (3.19.0 / v84). Compare: https://github.com/mamerm77/Athar-v4/compare/22800a0...f7612331357e6cfa1a439168fddc25c612c37384. Lock: FREE.
