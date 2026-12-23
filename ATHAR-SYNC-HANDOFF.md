@@ -2,25 +2,25 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `0a6ebb0de570b3cb12240bd5845ff7614663d0e7`
-- **Canonical `main` version**: `3.13.0` (PR #10 merged)
-- **Canonical `main` SW cache**: `athar-v4-shell-v67` / `athar-v4-runtime-v67`
-- **Branch target**: Brief 048 cold-entry guarantee verification/fixes (rebaselined vs `3.13.0`)
+- **Canonical `main` commit**: `2c5efb4572e5f1878dc83490655215fc6983b0c2`
+- **Canonical `main` version**: `3.13.0` (PR #11 merged)
+- **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
+- **Branch target**: Brief 049 word-by-word highlight runtime verification
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released upon opening PR for Brief 048; next Claude/Antigravity sync from `main`)
+- **Status**: `FREE` (released upon opening PR for Brief 049; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/048-cold-entry` (pushed for PR to `main`; Arwa approved push + PR only — no merge/deploy/release)
-- **Brief**: `brief048` (Brief 048 — cold-entry guarantee verify/port, rebaselined vs 3.13.0)
-- **Base commit**: `0a6ebb0de570b3cb12240bd5845ff7614663d0e7`
-- **Since**: `2026-12-23T13:34:04+04:00` (released `2026-12-23T13:43+04:00`)
+- **Branch**: `antigravity/049-word-highlight-verify` (verify-only / handoff PR to `main`; no merge/deploy/release)
+- **Brief**: `brief049` (Brief 049 — word-by-word highlight runtime verify)
+- **Base commit**: `2c5efb4572e5f1878dc83490655215fc6983b0c2`
+- **Since**: `2026-12-23T13:46:17+04:00` (released `2026-12-23T13:52+04:00`)
 
 ## Last Merged PR
-- **PR #10** (`0a6ebb0`) — `ATHAR 3.13.0: merge 3.7 additions, hide qiraat drafts` (PRs #1–#10 merged into `main`).
+- **PR #11** (`2c5efb4`) — `Brief 048: cold-entry fixes (#stories/<id> deep link, playlist onchange leak, quran draw guard)` (PRs #1–#11 merged into `main`).
 
 ## Next Brief
-- **Brief 048** — Cold-entry guarantee verify/port (P0): verify printed mushaf Play current ayah, cold `#gmedia`/`#gplayer`/`#playlist`/`#gaudio`, cold kids story detail, cold `#review`/`#timetable`/`#daytimes` regression, and fix `SCREENS.playlist` `el.onchange` null-check fault.
+- **Brief 049** — Word-by-word highlight runtime verification & CSP recheck.
 
 ## Open Branches
 Remote (`origin/*`):
@@ -132,3 +132,5 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 | 2026-12-23T13:13 | Antigravity | Arwa approved push + PR after Muse independent verification. Released lock (`FREE` after PR; next Claude/Antigravity sync from `main`). Pushed `antigravity/313-merge-37` to `origin` (no force). |
 | 2026-12-23T13:34 | Antigravity | Merged PR #10 (`0a6ebb0`, `3.13.0`, `v67`). Created branch `antigravity/048-cold-entry` from `origin/main` and claimed lock for Brief 048 (cold-entry guarantee verify/port). |
 | 2026-12-23T13:43 | Antigravity | Brief 048 fixes verified (0 console errors): cleared `app.onchange` in `render()`, guarded `SCREENS.playlist` `el.onchange` & `SCREENS.quran` `draw()`, added `#stories/<id>` deep-link parsing/formatting for cold kids story detail, bumped SW cache `v67` → `v68`. Released lock (`FREE` after PR). |
+| 2026-12-23T13:46 | Antigravity | Merged PR #11 (`2c5efb4`, `3.13.0`, `v68`). Created branch `antigravity/049-word-highlight-verify` from `origin/main` and claimed lock for Brief 049 (word-by-word highlight runtime verify). |
+| 2026-12-23T13:52 | Antigravity | Brief 049 verify-only PASS (0 code defects, 0 console errors): both CSP copies (`web/index.html:6`, `web/vercel.json:12`) already allow `https://audio-cdn.tarteel.ai` in `media-src`; wbw highlight moves `.card.wbw.wnow` across words, re-tap pauses/stops, mutual exclusion with mini-player verified both ways; 11 cold core routes, qira'at hidden check, and `320×640` `en`/`ar`/`ur`/`id` checks all PASS. Released lock (`FREE` after PR). |
