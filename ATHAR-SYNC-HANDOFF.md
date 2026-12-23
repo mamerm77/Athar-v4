@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `1596058e38e355741f857b77b6cdc8368335b090`
+- **Canonical `main` commit**: `4ef08631fc10cc54139f8c9b939f553702c7c2e3`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v70` / `athar-v4-runtime-v70`
-- **Branch target**: Brief 084 Ramadan Khatmah Planner and Imsakiyah
+- **Branch target**: Brief 085 Hadith Power Search and Citations
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/084-ramadan-khatmah-planner` (verify-only / direct merge to `main`)
-- **Brief**: `brief084` (Brief 084 Ramadan Khatmah Planner and Imsakiyah)
-- **Base commit**: `1596058e38e355741f857b77b6cdc8368335b090`
+- **Branch**: `antigravity/085-hadith-power-search` (verify-only / direct merge to `main`)
+- **Brief**: `brief085` (Brief 085 Hadith Power Search and Citations)
+- **Base commit**: `4ef08631fc10cc54139f8c9b939f553702c7c2e3`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -194,3 +194,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 077b** (IMPL): Added SCREENS.wordbank, wbInit/wbToggle, S.wordBank persistence, surah coverage %, ar/en/ur/id strings using existing qul('wbw/<s>.json') only (no new dataset; morph/wbw licence gate noted). Cache bumped v69->v70, version 3.13.0. Lock: `FREE`.
 - **Brief 083**: Verified local-only storage, export/delete controls, humane tracking without streak-shame; no code churn. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 084**: Verify-only: khatmah planner and prayer method/imsakiyah intact in web/app.js. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
+- **Brief 085**: Verify-only: hadith search and source/grading display intact in web/app.js. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
