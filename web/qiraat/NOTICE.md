@@ -1,5 +1,14 @@
 # Sources and licences for ATHAR's ten-qira'at data
 
+> **NON-COMMERCIAL LICENCE WARNING (CC BY-NC-SA 4.0) — NO COMMERCIAL USE**
+> The OpenITI-derived datasets listed below are licensed **CC BY-NC-SA 4.0** and **must NOT be used commercially** without replacing or relicensing them:
+> - `web/qiraat/sci/*` (115 files): al-Wahidi *Asbab Nuzul al-Qur'an* (reasons for revelation), Ibn Qutaybah *Gharib al-Qur'an* (word meanings), Ibn Zanjalah *Hujjat al-Qira'at* section index, and `sci/shatibiyya-links.json`
+> - `web/qiraat/books/*.json.gz` (34 classical books)
+> - `web/qiraat/mutoon/*` **except** `shatibiyya.json` (`durra.json`, `jazariyya.json`, `tayyiba.json`, `tuhfa.json`)
+>
+> **CERTIFICATION GATE (Brief 313 — ATHAR 3.13.0)**
+> All ten-qira'at draft screens, search aliases, hub card, and ayah-sheet chip are **hidden (gated off via `QIRAAT_DRAFTS_ENABLED = false` in `web/app.js`) — NOT deleted** — until qualified scholar certification is complete.
+
 | Files | Source | Licence |
 |---|---|---|
 | `w/*.json`, `diff-index.json` | Built by `tools/qiraat/build.py` from [quran-ws/quran-text](https://github.com/quran-ws/quran-text) (data generated 2026-09-08) | Derived data CC BY 4.0 (Quran.ws, attribution waived inside a product). The Qur'anic text is the King Fahd Glorious Qur'an Printing Complex's 2026 releases, under the Complex's own terms (reproduced in `LICENSE-quran-text.txt`), unmodified |
