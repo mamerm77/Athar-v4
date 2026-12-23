@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `18c4876cadba95fc05b0d4d3d1caf8c21e515bfa`
+- **Canonical `main` commit**: `ba6e89d8de4cc400112ed3784251c68c762516a2`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 066 meanings and asbab GATED
+- **Branch target**: Brief 067 colour bookmarks and notes
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/066-meanings-asbab-gated` (verify-only / direct merge to `main`)
-- **Brief**: `brief066` (Brief 066 meanings and asbab GATED)
-- **Base commit**: `18c4876cadba95fc05b0d4d3d1caf8c21e515bfa`
+- **Branch**: `antigravity/067-bookmarks-notes` (verify-only / direct merge to `main`)
+- **Brief**: `brief067` (Brief 067 colour bookmarks and notes)
+- **Base commit**: `ba6e89d8de4cc400112ed3784251c68c762516a2`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -174,3 +174,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 064**: GATED: QIRAAT_DRAFTS_ENABLED=false; #qdiff hidden (no entry/search/deep-link), web/qiraat.js retained on disk pending scholar/source certification. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 065**: Verified web/qul/similar.json present and used in ayPane('sim') (web/app.js:3394, 6166) with shared-word highlighting; #qsim stays hidden. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 066**: GATED: hidden via QIRAAT_DRAFTS_ENABLED=false; CC BY-NC-SA 4.0 OpenITI datasets flagged in web/qiraat/NOTICE.md pending rights/scholar gate. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 067**: Verify-only: bookmark/note storage and UI intact in web/app.js; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
