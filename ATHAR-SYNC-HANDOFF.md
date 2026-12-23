@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `985c4fb883fb4d81c91279c8cd726ef398ab4824`
+- **Canonical `main` commit**: `399ed7af37251bdb6777725bab2474be787a6e27`
 - **Canonical `main` version**: `3.15.0` (Phase 1 093–097 complete pending 097 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v77` / `athar-v4-runtime-v77` (branch `antigravity/099-reader-core` bumps to `v78`)
+- **Canonical `main` SW cache**: `athar-v4-shell-v78` / `athar-v4-runtime-v78`
 - **Branch target**: Brief 099 Phase 2 P0-5 Reader core
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 099; do NOT merge yet)
+- **Status**: `FREE` (released after Brief 099 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/099-reader-core` (pushed to `origin`, awaiting Muse verify)
 - **Brief**: `brief099` (Phase 2 P0-5 Reader core)
@@ -215,3 +215,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 098** (PENDING MUSE VERIFY): Rechecked Today hero/table/editable Features row/mosque+weather/sky palettes (all ALREADY present; Friday Dhuhr Sunnah=10 harness 6/6 pass). Cache v76->v77, version 3.15.0. Lock: HELD.
 - **Brief 098** (PASS / MERGED): Local --no-ff merge 681c93cc02a160c639c2c49f381fbded358bdc83 to main (editable Today shortcuts row S.tkeys, cache v77). Compare: https://github.com/mamerm77/Athar-v4/compare/2b0a4ca...681c93cc02a160c639c2c49f381fbded358bdc83. Lock: FREE.
 - **Brief 099** (PENDING MUSE VERIFY): Rechecked Reader core (position/dock6/index/exact search/scrubber/095 Peek+veil+Show-all — all ALREADY present). Operator harness 9/9 pass. Cache v77->v78, version 3.15.0. Lock: HELD.
+- **Brief 099** (PASS / MERGED): Local --no-ff merge 399ed7af37251bdb6777725bab2474be787a6e27 to main (reader core verify, cache v78). Compare: https://github.com/mamerm77/Athar-v4/compare/985c4fb...399ed7af37251bdb6777725bab2474be787a6e27. Lock: FREE.
