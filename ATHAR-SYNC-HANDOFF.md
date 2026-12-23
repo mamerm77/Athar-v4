@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `f12469de7ef2ceebc06ffad8bd4528ebedd552dc`
+- **Canonical `main` commit**: `d97880e6aeba744561a02305a042f65b967bd755`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 081 Private Tadabbur Loop
+- **Branch target**: Brief 082 Dua by Need and Repeat
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/081-private-tadabbur-loop` (verify-only / direct merge to `main`)
-- **Brief**: `brief081` (Brief 081 Private Tadabbur Loop)
-- **Base commit**: `f12469de7ef2ceebc06ffad8bd4528ebedd552dc`
+- **Branch**: `antigravity/082-dua-by-need-repeat` (verify-only / direct merge to `main`)
+- **Brief**: `brief082` (Brief 082 Dua by Need and Repeat)
+- **Base commit**: `d97880e6aeba744561a02305a042f65b967bd755`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -189,3 +189,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 079**: Verify-only: bookmark/note storage and backup intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 080**: Verified SCREENS.compare (web/app.js:5809) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 081**: Verified SCREENS.journal (web/app.js:612, 6728) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 082**: Verified SCREENS.dhikr (web/app.js:1965, 6901) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
