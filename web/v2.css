@@ -1200,3 +1200,23 @@ body:has(#athar-mp:not([hidden])) .spread{padding-bottom:calc(160px + env(safe-a
 
 /* 3.7.0 Qur’an knowledge reviews: a wrong pick */
 .qz-wrong{border-color:#c0392b!important;color:#c0392b!important}
+
+/* Brief 115: Web/PWA Widgets fallback & preview */
+.wg-gallery{display:grid;gap:10px;grid-template-columns:1fr}
+.wg-sz-small .wg-tile{max-width:220px;padding:10px}
+.wg-sz-medium{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.wg-sz-large{grid-template-columns:1fr}
+.wg-sz-large .wg-tile{min-height:170px;padding:16px}
+.wg-sz-xlarge{grid-template-columns:1fr}
+.wg-sz-xlarge .wg-tile{min-height:210px;padding:20px}
+.wg-tile{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface,rgba(255,255,255,.04))}
+.wg-sky{background:linear-gradient(135deg,rgba(11,42,34,.92),rgba(24,78,66,.78));color:#fff}
+.wg-sky .note{color:rgba(255,255,255,.84)}
+.wg-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.wg-rem-card{border:1px solid var(--line);border-radius:14px;padding:12px}
+.wg-sil{width:64px;height:40px;flex:0 0 auto;opacity:.9}
+.wg-steps{display:grid;gap:6px;margin-top:6px}
+.wg-tap-circle{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold,#c9a227);background:transparent;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.wg-tap-circle:focus-visible,.wg-scr button:focus-visible{outline:2px solid var(--gold,#c9a227);outline-offset:2px}
+.wg-tas-num{font-size:18px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.wg-scr *{animation:none!important;transition:none!important}}

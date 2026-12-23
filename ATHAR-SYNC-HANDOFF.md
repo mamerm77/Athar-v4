@@ -9,12 +9,12 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 109 merge)
+- **Status**: `HELD` (`PENDING MUSE VERIFY` — Brief 115 ready for Muse verification, do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/109-pack-gaps` (merged to `main`)
-- **Brief**: `brief109` (Pack-vs-3.21.0 audit, verify-only)
-- **Base commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
-- **Since**: `2026-12-23T16:53:39+04:00`
+- **Branch**: `antigravity/115-widgets`
+- **Brief**: `brief115` (Widgets: Web/PWA fallback + native gated foundation — `3.25.0` / cache `v91`, 143 unique routes)
+- **Base commit**: `df82dec`
+- **Since**: `2026-12-23T21:18:00+04:00`
 
 ## Last Merged PR
 - **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
