@@ -1762,7 +1762,7 @@ var GOLDEN = (() => {
     slug,
     sourceName: "spa5k/tafsir_api (Quran.com / QUL / altafsir.com texts)",
     sourceUrl: "https://github.com/spa5k/tafsir_api",
-    licence: "Classical text public domain; dataset MIT-packaged. Modern editions: rights stay with publisher \u2014 verify before release.",
+    licence: "Classical text public domain; dataset MIT-packaged. Modern editions: rights stay with translators/publisher; licence pending, source-linked, no commercial claim.",
     coverage
   }), hadith = (slug, coverage) => ({
     status: "real-api",
@@ -1770,7 +1770,7 @@ var GOLDEN = (() => {
     slug,
     sourceName: "islamic.app API (sunnah.com mirror, keyless)",
     sourceUrl: "https://docs.islamic.app/api-reference/hadith-collections",
-    licence: "Classical collection public domain; English translation rights stay with its translators/publisher \u2014 verify before release.",
+    licence: "Classical collection public domain; English translation rights stay with translators/publisher; licence pending, source-linked, no commercial claim.",
     coverage
   }), hisn = (coverage, chapter) => ({
     status: "real-api",
@@ -1946,7 +1946,7 @@ var GOLDEN = (() => {
       provider: "alquran-cloud",
       sourceName: "AlQuran Cloud (Uthmani text + Saheeh International)",
       sourceUrl: "https://alquran.cloud/api",
-      licence: "Quran text public; translation rights with publisher \u2014 verify before release.",
+      licence: "Quran text public; translation rights stay with translators/publisher; licence pending, source-linked, no commercial claim.",
       coverage: "40 distinct Rabbana ayahs, real Arabic + translation streamed by reference"
     },
     "dua-4": {
@@ -1954,7 +1954,7 @@ var GOLDEN = (() => {
       provider: "alquran-cloud",
       sourceName: "AlQuran Cloud (Uthmani text + Saheeh International)",
       sourceUrl: "https://alquran.cloud/api",
-      licence: "Quran text public; translation rights with publisher \u2014 verify before release.",
+      licence: "Quran text public; translation rights stay with translators/publisher; licence pending, source-linked, no commercial claim.",
       coverage: "33 Quranic duas by topic, real streamed text by reference"
     },
     "dua-5": hisn("Daily wird from the complete Hisn stream (132 chapters)"),
