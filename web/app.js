@@ -4363,7 +4363,7 @@ SCREENS.hcal=(el,p)=>{ const off=p.o|0; let d=new Date(); d.setDate(d.getDate()-
    <div class="between" style="margin-bottom:8px"><button class="chip" data-o="${off-1}">${L('السابق','Previous')}</button><button class="chip" data-o="0">${L('اليوم','Today')}</button><button class="chip" data-o="${off+1}">${L('التالي','Next')}</button></div>
    <div class="card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">${wd.map(x=>`<b class="note">${x}</b>`).join('')}${'<span></span>'.repeat(lead)}${days.map(x=>{ const h=hp(x).d, wk=x.getDay(), t=dayKey(x)===today, wh=h>=13&&h<=15;
      return `<div style="padding:6px 0;border-radius:10px;${t?'background:var(--accent);color:#fff':wh?'background:var(--accent)22':''};${wk===5&&!t?'color:var(--accent);font-weight:700':''}"><div style="font-size:16px">${num(h)}</div><div style="font-size:10px;opacity:.7">${x.getDate()}/${x.getMonth()+1}</div></div>`; }).join('')}</div></div>
-   <p class="note">${L('المظلّل: الأيام البيض (١٣–١٥). الجمعة بلون مميز. حسب تقويم أم القرى مع تعديلك (±يوم)؛ بدايات الشهور بحسب رؤية الهلال.','Shaded: the white days (13–15). Fridays highlighted. Umm al-Qura calendar with your ±1 day setting; months begin by moon sighting.')}</p></div>`;
+   <p class="note">${L('المظلّل: الأيام البيض (١٣–١٥). الجمعة بلون مميز. حسب تقويم أم القرى مع تعديلك (±يومين)؛ بدايات الشهور بحسب رؤية الهلال.','Shaded: the white days (13–15). Fridays highlighted. Umm al-Qura calendar with your ±2 day setting; months begin by moon sighting.')}</p></div>`;
   el.onclick=e=>{ const b=e.target.closest('[data-o]'); if(b){ cur.p={o:+b.dataset.o}; render(); } }; };
 
 /* ───────── Progress levels: descriptive, from what is recorded on this device ───────── */
