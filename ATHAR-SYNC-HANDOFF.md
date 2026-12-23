@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `543321201a0bcea0402c6b51c42619d2d8207918`
-- **Canonical `main` version**: `3.16.0` (Phase 2 final pending 100 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v78` / `athar-v4-runtime-v78` (branch `antigravity/100-audio-follow-hifz` bumps to `v79`)
+- **Canonical `main` commit**: `e8d227196ba6923d849408b0a89a5d9fcd6c0aa8`
+- **Canonical `main` version**: `3.16.0` (Phase 2 098–100 complete)
+- **Canonical `main` SW cache**: `athar-v4-shell-v79` / `athar-v4-runtime-v79`
 - **Branch target**: Brief 100 Phase 2 P0-6 Audio follow-along + silence-gap hifz loop
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 100; do NOT merge yet)
+- **Status**: `FREE` (released after Brief 100 / Phase 2 final merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/100-audio-follow-hifz` (pushed to `origin`, awaiting Muse verify)
 - **Brief**: `brief100` (Phase 2 final: 3.16.0 / v79)
@@ -217,3 +217,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 099** (PENDING MUSE VERIFY): Rechecked Reader core (position/dock6/index/exact search/scrubber/095 Peek+veil+Show-all — all ALREADY present). Operator harness 9/9 pass. Cache v77->v78, version 3.15.0. Lock: HELD.
 - **Brief 099** (PASS / MERGED): Local --no-ff merge 399ed7af37251bdb6777725bab2474be787a6e27 to main (reader core verify, cache v78). Compare: https://github.com/mamerm77/Athar-v4/compare/985c4fb...399ed7af37251bdb6777725bab2474be787a6e27. Lock: FREE.
 - **Brief 100** (PENDING MUSE VERIFY): Rechecked audio follow-along, silence-gap hifz loop (gapMs), persistent mini-player, MediaSession, resume, reciter URLs (7/7 harness pass). Bumped 3.15.0->3.16.0, SW cache v78->v79. SCREENS=139, PLACEHOLDER_HITS=0, OLD_315_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Audible/lock-screen caveats noted. Lock: HELD.
+- **Brief 100** (PASS / MERGED — Phase 2 final): Local --no-ff merge e8d227196ba6923d849408b0a89a5d9fcd6c0aa8 to main (audio follow-along + hifz loop, 3.16.0 / v79). Compare: https://github.com/mamerm77/Athar-v4/compare/5433212...e8d227196ba6923d849408b0a89a5d9fcd6c0aa8. Phase 2 (098-100) complete. Lock: FREE.
