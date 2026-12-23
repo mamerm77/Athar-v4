@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `eb3b2f0cdd6a0cc1bd263cbee6219d8870a72354`
+- **Canonical `main` commit**: `59ee008333f2c23304e5accdbc21478521f927f2`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 061 kids read-aloud and hifz gap
+- **Branch target**: Brief 062 translation-audio
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/061-kids-read-aloud-gap` (verify-only / direct merge to `main`)
-- **Brief**: `brief061` (Brief 061 kids read-aloud and hifz gap)
-- **Base commit**: `eb3b2f0cdd6a0cc1bd263cbee6219d8870a72354`
+- **Branch**: `antigravity/062-translation-audio` (verify-only / direct merge to `main`)
+- **Brief**: `brief062` (Brief 062 translation-audio)
+- **Base commit**: `59ee008333f2c23304e5accdbc21478521f927f2`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -169,3 +169,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 059** (verify-only PASS): Verified mpSession metadata/artwork/action handlers (play/pause/stop/nexttrack/previoustrack/seekbackward/seekforward/seekto), setPositionState, playbackState. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 060** (verify-only PASS): Verified ur/id player string dictionaries in XL, aria-live=polite throttled 10s in mpSay, mpBuild reuses DOM preserving focus, 44px touch targets. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 061** (verify-only PASS): Verified SCREENS.stories speechSynthesis read-aloud with honest device-voice label and gapMs loop. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 062** (verify-only PASS): Verified mpSpeak/mpHush before/after modes, per-language voice availability check, honest no-voice toast. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
