@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `27de7abc22335dc051fed68f8ee58e54a147d019`
+- **Canonical `main` commit**: `0897f44416a9386f2fd0d11c96f20d1f81f21456`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 058 one audio engine and fallback
+- **Branch target**: Brief 059 MediaSession handlers
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/058-one-audio-engine` (verify-only / direct merge to `main`)
-- **Brief**: `brief058` (Brief 058 one audio engine and fallback)
-- **Base commit**: `27de7abc22335dc051fed68f8ee58e54a147d019`
+- **Branch**: `antigravity/059-mediasession-handlers` (verify-only / direct merge to `main`)
+- **Brief**: `brief059` (Brief 059 MediaSession handlers)
+- **Base commit**: `0897f44416a9386f2fd0d11c96f20d1f81f21456`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -166,3 +166,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 
 - **Brief 057** (verify-only PASS): Verified sw.js isPreservedCache preserves athar-audio-*/athar-qul-*/athar-mushaf-*, estMB() size estimates, SCREENS.audio offline manager. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 058** (verify-only PASS): Verified window.__audioClaim mutual exclusion across HTMLMediaElement.prototype.play and story player, mpFail honest error+Retry. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 059** (verify-only PASS): Verified mpSession metadata/artwork/action handlers (play/pause/stop/nexttrack/previoustrack/seekbackward/seekforward/seekto), setPositionState, playbackState. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
