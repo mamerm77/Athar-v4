@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `3210c36c31892d955492bc62394b19509561fee6`
+- **Canonical `main` commit**: `5c4cc1f070cb062b4ef322af1ecf7b009dc415c1`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 069 dual-page mushaf
+- **Branch target**: Brief 070 Qalun pack GATED
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/069-dual-page-mushaf` (verify-only / direct merge to `main`)
-- **Brief**: `brief069` (Brief 069 dual-page mushaf)
-- **Base commit**: `3210c36c31892d955492bc62394b19509561fee6`
+- **Branch**: `antigravity/070-qalun-pack-gated` (verify-only / direct merge to `main`)
+- **Brief**: `brief070` (Brief 070 Qalun pack GATED)
+- **Base commit**: `5c4cc1f070cb062b4ef322af1ecf7b009dc415c1`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -177,3 +177,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 067**: Verify-only: bookmark/note storage and UI intact in web/app.js; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 068**: GATED: #qmutoon/#qmatn hidden via QIRAAT_DRAFTS_ENABLED=false; files retained on disk with CC BY-NC-SA 4.0 rights noted. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 069**: Verified SCREENS.spread (web/app.js:3027) present and intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 070**: GATED: hidden only; no fake Qalun pack added; pending verified source/certification. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
