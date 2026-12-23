@@ -13,16 +13,17 @@ Prepared **before** cherry-picking Claude 3.7 (`3f79374`) onto canonical `main` 
 
 > **Note on other local folders**: `c:\projects\Ather` root has no `.git` repository (nothing to branch-save). `c:\projects\ATHAR v2` contains only release archives (1.5.0–2.94.1). `c:\projects\ATHAR-backup\athar-web` is older v144. `Downloads\ATHAR-3.6.0\Athar-v4` is a `b3028de` clone (inventory reference only, never base).
 
-## Pre-Merge Counts Summary (Target / Initial)
+## Final Verified Counts Summary
 
-| Source | PRESENT | PORTED (Planned Step 4) | SUPERSEDED-BY | BLOCKED | Hidden Draft (kept, gated off) |
+| Source | PRESENT | PORTED | SUPERSEDED-BY | BLOCKED | Hidden Draft (kept, gated off) |
 |---|---:|---:|---:|---:|---:|
-| **A** (PR #1–#9) | 14 | 0 | 0 | 0 | 21 routes + 3 hooks (listed separately below) |
+| **A** (PR #1–#9) | 14 | 0 | 0 | 0 | 21 routes + 3 hooks (24 items listed separately below) |
 | **B** (Claude 3.7 `3f79374`) | 0 | 8 | 0 | 0 | 0 |
 | **C** (AG local 3.6.0 `b3028de`) | 12 | 0 | 0 | 0 | 0 |
 | **D** (Five Skies / Briefs 001–048) | 22 | 0 | 0 | 0 | 0 |
+| **Total** | **48** | **8** | **0** | **0** | **24 hidden draft items** |
 
-*(Final post-verification counts will be confirmed after Steps 4–7.)*
+*(Verified on branch `antigravity/313-merge-37` at `3.13.0`, cache `v67`.)*
 
 ---
 
@@ -44,14 +45,14 @@ Prepared **before** cherry-picking Claude 3.7 (`3f79374`) onto canonical `main` 
 | **A12** | Fasting-day notes and reason tracker | A (`5f4fd8f`, `af39b6d`, `15fa95e`) | Yes | N/A | `web/muslim-plus.js`, `#fasting` | PRESENT |
 | **A13** | Journal photo of the day (local only, never uploaded) | A (`5f4fd8f`, `af39b6d`) | Yes | N/A | `web/muslim-plus.js`, `#journal` | PRESENT |
 | **A14** | Tasmee' & hifz studio + reciter photos & Wikimedia credits | A (`7c4a671`, `c2d611f`) | Yes | N/A | `web/hifz-studio.js`, `#hifzstudio`, `web/app.js` `RECPH`/`recAvatar`/`recCreditsSheet` | PRESENT |
-| **B1** | Brief 080: Side-by-side translation compare (`S.trPair`, ayah sheet chip) | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `trCmpSheet()`, `[data-atc]` in `ayahSheet()` | PENDING-PORT |
-| **B2** | Brief 075: Stepped reveal (`Next word` / `Three words`) & peek count on `#review` | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `SCREENS.review`, `[data-w]`, `[data-part]`, `[data-steps]`, `S.hz.peek` | PENDING-PORT |
-| **B3** | Brief 085: Hadith search operators (`"phrase"`, `-word`, `\|`, `OR`, `wor*`) + UI hint | B (`3f79374`) | No | Planned (Step 4) | `web/lib-worker.js`: `matcher(q)`; `web/app.js`: `SCREENS.library` hint | PENDING-PORT |
-| **B4** | Brief 086: Sun-over-Kaaba dates card on `#qibla` | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `shadowTimes()`, `shadowCard()`, `[data-shadow]` in `SCREENS.qibla` | PENDING-PORT |
-| **B5** | Brief 082: Du'a repeat counter & Wake Lock keep-awake on `#moods` | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `SCREENS.moods`, `[data-mrep]`, `[data-mzero]`, `[data-awake]`, `_WL` | PENDING-PORT |
-| **B6** | Cold `#review` fix with due ayahs (loads `quran-data.js` before reading `D`) | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `SCREENS.review` `if(k&&!(D&&D.length))` + `ensureQuran()` | PENDING-PORT |
-| **B7** | Cold `#timetable` / `#daytimes` prayer-times re-render fix | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `import(ADH_URL)` & `timesChanged()` include `'timetable','daytimes'` | PENDING-PORT |
-| **B8** | Urdu & Indonesian `XL` strings for 3.7.0 UI (075/080/082/085/086) | B (`3f79374`) | No | Planned (Step 4) | `web/app.js`: `XL.ur` / `XL.id` additions | PENDING-PORT |
+| **B1** | Brief 080: Side-by-side translation compare (`S.trPair`, ayah sheet chip) | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `trCmpSheet()`, `[data-atc]` in `ayahSheet()`; browser PASS (`translate-compare`) | PORTED |
+| **B2** | Brief 075: Stepped reveal (`Next word` / `Three words`) & peek count on `#review` | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `SCREENS.review`, `[data-w]`, `[data-part]`, `[data-steps]`, `S.hz.peek`; browser PASS (`Peeks: 2`, `review-cold-stepped`) | PORTED |
+| **B3** | Brief 085: Hadith search operators (`"phrase"`, `-word`, `\|`, `OR`, `wor*`) + UI hint | B (`3f79374`) | No | Yes (`ed26228`) | `web/lib-worker.js`: `matcher(q)` (9/9 Node unit tests); `web/app.js`: `#library` hint; browser PASS (`mercy \| prayer` → 1,360 results) | PORTED |
+| **B4** | Brief 086: Sun-over-Kaaba dates card on `#qibla` | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `shadowTimes()`, `shadowCard()`, `[data-shadow]` in `SCREENS.qibla`; browser PASS (2 dates: May 28 / July 16 2027, `qibla-sun`) | PORTED |
+| **B5** | Brief 082: Du'a repeat counter & Wake Lock keep-awake on `#moods` | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `SCREENS.moods`, `[data-mrep]`, `[data-mzero]`, `[data-awake]`, `_WL`; browser PASS (`0 -> 2 -> 0`, `moods-counter`) | PORTED |
+| **B6** | Cold `#review` fix with due ayahs (loads `quran-data.js` before reading `D`) | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `SCREENS.review` `if(k&&!(D&&D.length))` + `ensureQuran()`; browser cold-load PASS (7 due ayahs, 0 errors) | PORTED |
+| **B7** | Cold `#timetable` / `#daytimes` prayer-times re-render fix | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `import(ADH_URL)` & `timesChanged()` include `'timetable','daytimes'`; browser cold-load PASS (`timetable-cold`, `daytimes-cold`) | PORTED |
+| **B8** | Urdu & Indonesian `XL` strings for 3.7.0 UI (075/080/082/085/086) | B (`3f79374`) | No | Yes (`ed26228`) | `web/app.js`: `XL.ur` / `XL.id` additions; browser PASS (`ar-rtl`, `ur-rtl`, `id-ltr`) | PORTED |
 | **C1** | Brief 063: Hafs & Warsh ayah audio compare (`[data-ahw]`, ayah sheet + `#compare`) | C (`b3028de`) | Yes | N/A | `web/app.js:3664, 5756-5768`, `hwSheet()` | PRESENT |
 | **C2** | Brief 067: Note categories, named colours, and filters on `#notes` | C (`b3028de`) | Yes | N/A | `web/app.js:5769-5784`, `HLN`, `noteCats`, `SCREENS.notes` | PRESENT |
 | **C3** | Brief 066: Honest reasons-of-revelation state | C (`b3028de`) | Yes | N/A | `web/app.js:3389` (`[data-asbab]`) | PRESENT |

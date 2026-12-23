@@ -62,8 +62,10 @@ Local (this repo):
 2. Cold `#timetable` / `#daytimes` did not re-render when `adhan.esm.min.js` / `tz-lookup.js` / `prayer-rules.json` finished loading — fixing in Step 4 (add `'timetable','daytimes'` to both `import(ADH_URL)` and `timesChanged()`).
 3. `web/qiraat.js` shadowed v2.97 `SCREENS.qsearch` (Advanced Qur'an Search) — resolved by gating off `import('./qiraat.js')` in Step 5.
 4. Stale `2.95.0` version strings in `web/app.js:20` (`APP_VER`), `README.md:1`, `desktop/package.json`, and `mobile/package.json` — bumping to `3.13.0` in Step 6.
-5. `web/app.js:5633` feedback GitHub issue URL points to legacy `mamerm77/Athar-v2` (pre-existing, out of scope for Brief 313 — noted only).
+5. `web/app.js:5655` feedback GitHub issue URL points to legacy `mamerm77/Athar-v2` (pre-existing, out of scope for Brief 313 — noted only).
 6. Desktop installer `desktop/installer/athar.nsi` still carries `2.95.0` (not requested in Brief 313 version-bump list; noted as follow-up).
+7. **Pre-existing (`922782a`)**: `SCREENS.playlist` (`web/app.js:4391`) attaches `el.onchange` on the shared `#app` container without checking that `[data-s]`..`[data-gap]` still exist; observed once during browser QA (`TypeError: Cannot read properties of null (reading 'value')`) when changing a `#quran` search input after visiting `#playlist`. Out of scope for Brief 313; flagged for follow-up.
+8. Browser QA sandbox (`page.evaluate` disabled) could not invoke `caches.keys()` or read `document.documentElement.scrollWidth` directly; `web/sw.js` was verified serving HTTP 200 with `athar-v4-shell-v67` / `athar-v4-runtime-v67`, and `html/body/main` bounding-box width was 320px across all 5 tested routes at 320×640.
 
 ## Gates
 ### 1. Qira'at Drafts — HIDDEN, NOT DELETED (Until Scholar Certification)
@@ -122,4 +124,8 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 | Time (+04:00) | Actor | Action |
 |---|---|---|
 | 2026-12-23T12:35 | Antigravity | Verified canonical `922782a` (`3.12.0`, `v66`), `Ather\Athar-v4` (`b3028de`, clean, ancestor), `Ather` root (not a git repo), `3f79374` (1 ahead / 35 behind). Backed up target files to scratch. Created local branch `antigravity/313-merge-37` and claimed lock. |
-| 2026-12-23T12:38 | Antigravity | Wrote initial `docs/FEATURE-INVENTORY-3.13.md` covering Sources A, B, C, D and separate Hidden Qira'at Drafts list before cherry-pick/port. |
+| 2026-12-23T12:38 | Antigravity | Wrote initial `docs/FEATURE-INVENTORY-3.13.md` covering Sources A, B, C, D and separate Hidden Qira'at Drafts list before cherry-pick/port (`88c3f5e`). |
+| 2026-12-23T12:41 | Antigravity | Cherry-picked Claude 3.7 `3f79374` (`ed26228`): briefs 075/080/082/085/086 + cold `#review`/`#timetable`/`#daytimes` fixes; rejected `v59`. |
+| 2026-12-23T12:43 | Antigravity | Gated off all uncertified qira'at drafts (`QIRAAT_DRAFTS_ENABLED = false`) with zero deletions; flagged CC BY-NC-SA 4.0 non-commercial notice in `web/qiraat/NOTICE.md` (`ac280e9`). |
+| 2026-12-23T12:44 | Antigravity | Bumped version to `3.13.0` (`web/app.js`, `desktop/package.json`, `mobile/package.json`, `README.md`) and SW cache `v66` → `v67` (`9e591f1`). |
+| 2026-12-23T12:51 | Antigravity | Verified syntax (11/11), `tools/riyad/media.test.mjs` (7/7), `check-fonts.py` (only system fallback `Times New Roman`), `matcher(q)` (9/9), and live browser QA across Suites 1–4 (`today`, `quran`, `salah`, `qsearch`, `about 3.13.0`, cold `#review`/`#timetable`/`#daytimes`, 080/082/085/086, 20/20 qira'at route fallbacks, `#find`/`#quran` search isolation, `ar`/`en`/`ur`/`id`, 320px). Updated inventory & handoff (ready for Muse QA review; local branch only, NO push/merge/deploy). |
