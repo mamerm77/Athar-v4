@@ -3,16 +3,16 @@
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
 - **Canonical `main` commit**: `4617e97a19e5dafe7f51bfc8fd9648f52e589b48`
-- **Canonical `main` version**: `3.20.0` (Brief 107 merged)
-- **Canonical `main` SW cache**: `athar-v4-shell-v85` / `athar-v4-runtime-v85`
+- **Canonical `main` version**: `3.21.0` (Brief 108 merged)
+- **Canonical `main` SW cache**: `athar-v4-shell-v86` / `athar-v4-runtime-v86`
 - **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 107 merge)
+- **Status**: `HELD` (Brief 108 committing)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/107-quran-gestures`
-- **Brief**: `brief107` (Quran gestures: 3.20.0 / v85)
+- **Branch**: `antigravity/108-khatmah-journal-riyad`
+- **Brief**: `brief108` (Inline Share-to-Riyad on khatmah & journal: 3.21.0 / v86)
 - **Base commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
@@ -231,3 +231,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 106** (PASS / MERGED): Local --no-ff merge f7612331357e6cfa1a439168fddc25c612c37384 to main (3.19.0 / v84). Compare: https://github.com/mamerm77/Athar-v4/compare/22800a0...f7612331357e6cfa1a439168fddc25c612c37384. Lock: FREE.
 - **Brief 107** (UNCOMMITTED / PENDING MUSE VERIFY): Both-axis dominant swipe RIGHT/UP=next LEFT/DOWN=prev (ignoring S.pageSwipeDir gate, 50px threshold), PageDown/PageUp keyboard nav (inputs ignored). Deviations: double-tap cycles zoom modes 0.90/1/1.32 (settled), pinch-in at 1x opens browse index (settled), no finger-follow bend/curl (reduced-motion respected), not-device-verified. Version 3.20.0 / cache v85. Lock: HELD.
 - **Brief 107** (PASS / MERGED): Local --no-ff merge 4617e97a19e5dafe7f51bfc8fd9648f52e589b48 to main (both-axis swipe, PageUp/PageDown, #mp-zpct auto-hide zoom%, 3.20.0 / v85). Compare: https://github.com/mamerm77/Athar-v4/compare/e20925b...4617e97a19e5dafe7f51bfc8fd9648f52e589b48. Lock: FREE.
+- **Brief 108** (MERGING): Added inline Share-to-Riyad (44px) on SCREENS.journal (data-ry-confirm=1, private reflection confirm, ref='' Reflection chip) and SCREENS.khatmah (data-ry-ms=1, milestone cap note). Version 3.21.0 / cache v86. UNIQUE_ROUTES=138, PLACEHOLDER_HITS=0, OLD_320_HITS=0.
