@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `55cce995c6cf963a59c026d1c8d91de0f8f27c3c`
+- **Canonical `main` commit**: `b9781e4c4bf51afd572e35c51858c05238afbe71`
 - **Canonical `main` version**: `3.14.0` (roadmap 048–092 complete)
-- **Canonical `main` SW cache**: `athar-v4-shell-v72` / `athar-v4-runtime-v72` (branch `antigravity/094-defects-a` bumps to `v73`)
-- **Branch target**: Brief 094 defects A
+- **Canonical `main` SW cache**: `athar-v4-shell-v73` / `athar-v4-runtime-v73` (branch `antigravity/095-hifz-peek` bumps to `v74`)
+- **Branch target**: Brief 095 printed-mushaf hifz peek/veil/show-all
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `HELD` (pending Muse verification of Brief 093; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/094-defects-a` (pushed to `origin`, awaiting Muse verify)
-- **Brief**: `brief094` (Defects A)
-- **Base commit**: `55cce995c6cf963a59c026d1c8d91de0f8f27c3c`
+- **Branch**: `antigravity/095-hifz-peek` (pushed to `origin`, awaiting Muse verify)
+- **Brief**: `brief095` (Printed hifz peek/veil/show-all)
+- **Base commit**: `b9781e4c4bf51afd572e35c51858c05238afbe71`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
@@ -206,3 +206,5 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 
 - **Brief 093** (MERGED): Local --no-ff merge 55cce99 to main (GitHub web signed out). Compare: https://github.com/mamerm77/Athar-v4/compare/b17aff9...55cce99. Lock released to 094.
 - **Brief 094** (PENDING MUSE VERIFY): Replaced 4x 'verify before release' licence strings in web/golden-data.js (0 placeholder hits remaining), added visible localized 'Show menu' text to .navpeek button (web/app.js:1945), bumped SW cache v72->v73. Remaining items (2,3,5,6,7,8) noted for focused follow-up/QA. Lock: HELD.
+- **Brief 094** (MERGED): Local --no-ff merge b9781e4 to main. Lock released to 095.
+- **Brief 095** (PENDING MUSE VERIFY): Added Peek toggle ([data-hpeek]), raised Auto-unreviewed veil to Medium+ (bl=[0,4,8,14], tint=[0,0.12,0.22,0.58]), Show-all->Hide-again state sync ([data-hhide]). Cache v73->v74, version 3.14.0. Lock: HELD.

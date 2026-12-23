@@ -2866,18 +2866,20 @@ SCREENS.printed=(el,p)=>{
   /* image content rect (object-fit: contain) */
   const rect=()=>{ if(S.fit!=='fit') { const q=img.getBoundingClientRect(); return {x:q.left,y:q.top,w:q.width,h:q.height}; } const r=img.getBoundingClientRect(), nw=img.naturalWidth||1, nh=img.naturalHeight||1, sc=Math.min(r.width/nw,r.height/nh), w=nw*sc, h=nh*sc; return {x:r.left+(r.width-w)/2,y:r.top+(r.height-h)/2,w,h}; };
   const hzDraw=()=>{ hzl.innerHTML=''; hzb.style.display=HZ.on?'block':'none'; if(!HZ.on) return; const vs=pageMarks(pg); if(!vs.length||!img.naturalWidth){ hzb.innerHTML=`<p class="note">${T('loading')}</p>`; return; }
-    const c0=rect(), K=MPCROP[pg]||{x:0,y:0,w:1,h:1,W:1,H:1}, c={x:c0.x-(K.x/K.w)*c0.w, y:c0.y-(K.y/K.h)*c0.h, w:c0.w*K.W/K.w, h:c0.h*K.H/K.h}, lh=(window.MUSHAF_META&&MUSHAF_META.lh)||.049, keys=vs.map(x=>x.s+':'+x.v), lvl=S.hz.lvl||hzLevel(keys), bl=[0,3.5,7,14][lvl], tint=[0,.08,.16,.55][lvl];
+    const c0=rect(), K=MPCROP[pg]||{x:0,y:0,w:1,h:1,W:1,H:1}, c={x:c0.x-(K.x/K.w)*c0.w, y:c0.y-(K.y/K.h)*c0.h, w:c0.w*K.W/K.w, h:c0.h*K.H/K.h}, lh=(window.MUSHAF_META&&MUSHAF_META.lh)||.049, keys=vs.map(x=>x.s+':'+x.v), rawLvl=S.hz.lvl||0, lvl=rawLvl||Math.max(2,hzLevel(keys)), allShown=HZ.rev>=vs.length, bl=[0,4,8,14][lvl], tint=[0,.12,.22,.58][lvl];
     const bx=(x0,y0,x1,y1)=>{ if(x1<=x0||y1<=y0) return; hzl.insertAdjacentHTML('beforeend',`<div style="position:fixed;left:${c.x+x0*c.w}px;top:${c.y+y0*c.h}px;width:${(x1-x0)*c.w}px;height:${(y1-y0)*c.h}px;backdrop-filter:blur(${bl}px);-webkit-backdrop-filter:blur(${bl}px);background:color-mix(in srgb,var(--pageBg) ${tint*100}%,transparent);border-radius:6px"></div>`); };
     const top=Math.max(.02,vs[0].m[1]-lh*1.5);
-    if(HZ.rev<vs.length){ if(HZ.rev===0) bx(.02,top,.98,.985); else { const m=vs[HZ.rev-1].m; bx(.02,m[1]-lh/2,m[0]-.012,m[1]+lh/2); bx(.02,m[1]+lh/2,.98,.985); } }
+    if(!allShown&&!HZ.peek){ if(HZ.rev===0) bx(.02,top,.98,.985); else { const m=vs[HZ.rev-1].m; bx(.02,m[1]-lh/2,m[0]-.012,m[1]+lh/2); bx(.02,m[1]+lh/2,.98,.985); } }
     vs.forEach(x=>{ const n=(S.hz.mist[x.s+':'+x.v]||[]).length; if(n) hzl.insertAdjacentHTML('beforeend',`<div style="position:fixed;left:${c.x+x.m[0]*c.w+6}px;top:${c.y+x.m[1]*c.h-22}px;min-width:18px;height:18px;border-radius:9px;background:#d9484e;color:#fff;font:700 11px system-ui;display:grid;place-items:center;box-shadow:0 0 0 2px #fff">${n}</div>`); });
     const cv=vs[HZ.rev-1];
-    hzb.innerHTML=`<div class="chips" style="padding-bottom:8px">${[0,1,2,3].map(l=>`<button class="chip ${(S.hz.lvl||0)===l?'on':''}" data-hl="${l}">${T(['hz_auto','hz_l1','hz_l2','hz_l3'][l])}</button>`).join('')}</div>
-      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-hn>${T('hz_next')} ${num(Math.min(HZ.rev+1,vs.length))}/${num(vs.length)}</button><button class="btn s2 sm" data-hall>${T('hz_all')}</button>${cv?`<button class="ib" data-hok aria-label="${T('hz_good')}">${ic('check',18)}</button><button class="ib" data-hx aria-label="${T('hz_tag')}" style="color:#d9484e">⚑</button>`:''}${vs[HZ.rev]?`<button class="ib" data-hmic aria-label="${T('rc_title')}">${ic('mic',18)}</button>`:''}<button class="btn s2 sm" data-hsur>＋ ${T('hz_mem')}</button></div>`; };
+    hzb.innerHTML=`<div class="chips" style="padding-bottom:8px">${[0,1,2,3].map(l=>`<button class="chip ${!allShown&&rawLvl===l?'on':''}" aria-pressed="${!allShown&&rawLvl===l}" data-hl="${l}">${T(['hz_auto','hz_l1','hz_l2','hz_l3'][l])}</button>`).join('')}</div>
+      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-hn>${T('hz_next')} ${num(Math.min(HZ.rev+1,vs.length))}/${num(vs.length)}</button><button type="button" class="btn s2 sm ${HZ.peek?'on':''}" data-hpeek aria-pressed="${!!HZ.peek}" aria-label="${L('إلقاء نظرة','Peek')}">${L('نظرة','Peek')}</button>${allShown?`<button type="button" class="btn sm on" data-hhide aria-pressed="true">${L('إخفاء مجدداً','Hide again')}</button>`:`<button type="button" class="btn s2 sm" data-hall aria-pressed="false">${T('hz_all')}</button>`}${cv?`<button class="ib" data-hok aria-label="${T('hz_good')}">${ic('check',18)}</button><button class="ib" data-hx aria-label="${T('hz_tag')}" style="color:#d9484e">⚑</button>`:''}${vs[HZ.rev]?`<button class="ib" data-hmic aria-label="${T('rc_title')}">${ic('mic',18)}</button>`:''}<button class="btn s2 sm" data-hsur>＋ ${T('hz_mem')}</button></div>`; };
   hzb.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const vs=pageMarks(pg); hapt(8);
-    if(b.dataset.hl){ S.hz.lvl=+b.dataset.hl; save(); }
-    else if(b.hasAttribute('data-hn')){ if(HZ.rev<vs.length) HZ.rev++; else { show(pg+1,1); return; } }
-    else if(b.hasAttribute('data-hall')) HZ.rev=vs.length;
+    if(b.dataset.hl){ S.hz.lvl=+b.dataset.hl; HZ.peek=false; save(); }
+    else if(b.hasAttribute('data-hn')){ HZ.peek=false; if(HZ.rev<vs.length) HZ.rev++; else { show(pg+1,1); return; } }
+    else if(b.hasAttribute('data-hpeek')){ HZ.peek=!HZ.peek; }
+    else if(b.hasAttribute('data-hhide')){ HZ.rev=0; HZ.peek=false; }
+    else if(b.hasAttribute('data-hall')){ HZ.rev=vs.length; HZ.peek=false; }
     else if(b.hasAttribute('data-hmic')){ const c=vs[HZ.rev]; reciteSheet(c.s,c.v,()=>{ if(HZ.rev<vs.length) HZ.rev++; hzDraw(); }); return; }
     else if(b.hasAttribute('data-hok')){ const c=vs[HZ.rev-1], r=hzGrade(c.s+':'+c.v,true); toast(T('hz_nextrev',{d:num(r.iv)})); if(HZ.rev<vs.length) HZ.rev++; }
     else if(b.hasAttribute('data-hx')){ const c=vs[HZ.rev-1]; tagSheet(c.s,c.v,hzDraw); return; }
