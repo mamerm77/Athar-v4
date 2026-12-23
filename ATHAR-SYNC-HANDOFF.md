@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `ca8971773db17b59e5b0c6e32f698ab8b4afe4e8`
-- **Canonical `main` version**: `3.17.0` (Phase 1–3 complete)
-- **Canonical `main` SW cache**: `athar-v4-shell-v82` / `athar-v4-runtime-v82`
-- **Branch target**: Brief 103 Phase 3 final: typed khatmah + Riyad R1 curated
+- **Canonical `main` commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
+- **Canonical `main` version**: `3.18.0` (pending Brief 105 merge)
+- **Canonical `main` SW cache**: `athar-v4-shell-v82` / `athar-v4-runtime-v82` (branch `antigravity/105-riyad-sharing` bumps to `v83`)
+- **Branch target**: Brief 105 Riyad sharing (safe client-side composer + local My Posts)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 103 / Phase 3 final merge)
+- **Status**: `HELD` (pending Muse verification of Brief 105; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/103-khatmah-riyad` (pushed to `origin`, awaiting Muse verify)
-- **Brief**: `brief103` (Phase 3 final: 3.17.0 / v82)
-- **Base commit**: `c7a25a079a1157bc5e32a3afe3df1bf63788ba3f`
+- **Branch**: `antigravity/105-riyad-sharing` (pushed to `origin`, awaiting Muse verify)
+- **Brief**: `brief105` (Riyad sharing client-side composer: 3.18.0 / v83)
+- **Base commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
@@ -224,3 +224,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 102** (PASS / MERGED): Local --no-ff merge a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67 to main (msSkinBar 3 skins + count carry + source lines + wird suggestion, cache v81). Compare: https://github.com/mamerm77/Athar-v4/compare/422e436...a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67. Lock: FREE.
 - **Brief 103** (PENDING MUSE VERIFY): Added local-only Amin toggle ([data-ryam], S.riyad.am), fallback source chip on every ryPost, calm end-of-feed card ([data-ry-end]). Bumped 3.16.0->3.17.0 (OLD_316_HITS=0), SW cache v81->v82. SCREENS=139, PLACEHOLDER_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Lock: HELD.
 - **Brief 103** (PASS / MERGED — Phase 3 final): Local --no-ff merge ca8971773db17b59e5b0c6e32f698ab8b4afe4e8 to main (Riyad Amin/source/end-of-feed, typed khatmah/recall verified, 3.17.0 / v82). Compare: https://github.com/mamerm77/Athar-v4/compare/c7a25a0...ca8971773db17b59e5b0c6e32f698ab8b4afe4e8. Phase 1–3 (093-103) COMPLETE. Lock: FREE.
+- **Brief 105** (PENDING MUSE VERIFY): Added safe client-side Riyad composer (text/card 3 templates + source-required/picture EXIF-stripped <=5MB + allowlisted video URL) + local moderation states (published-local/pending-review/hidden/reported) + consent checkbox + blocked-words check + privacy banner. Bumped 3.17.0->3.18.0, SW cache v82->v83. UNIQUE_ROUTES=138, PLACEHOLDER_HITS=0, OLD_317_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Lock: HELD.
