@@ -7199,7 +7199,9 @@ SCREENS.reels=(el)=>{ const R=typeof ryS==='function'?ryS():{mine:[]};
   try{ const P=typeof ryPosts==='function'?ryPosts():[]; P.slice(0,10).forEach(p=>deck.push({id:p.id,t:p.t||'',ar:p.ar||'',tx:p.tx||p.en||'',ref:p.ref||'',priv:false})); }catch(_){}
   (R.mine||[]).slice(0,10).forEach(p=>deck.push({id:p.id,t:L('مسودة خاصة','Private draft'),ar:'',tx:p.tx||'',ref:p.ref||'',priv:true}));
   const total=deck.length;
+  let paused=false;
   el.innerHTML=`<div class="scr" style="padding-bottom:96px">${title(L('بطاقات هادئة (ريلز)','Calm Reels'),L('مجموعة محدودة ومنتقاه · لا تمرير لانهائي','Finite curated deck · no infinite scroll'))}
+    <div class="row" style="margin-bottom:8px;justify-content:flex-end"><button type="button" class="chip" data-rl-pause aria-pressed="false" style="min-height:44px">${L('إيقاف مؤقت','Pause')}</button></div>
     <div data-rl-deck style="scroll-snap-type:y mandatory;overflow-y:auto;max-height:72dvh;display:flex;flex-direction:column;gap:12px;padding:4px 0" tabindex="0" aria-label="${esc(L('مجموعة البطاقات الهادئة','Calm reels deck'))}">
       ${deck.map((c,i)=>`<article class="card" data-rl-card="${i}" style="scroll-snap-align:start;min-height:60dvh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;text-align:center">
         <div class="between"><span class="tag">${num(i+1)}/${num(total)}</span><span class="tag">${c.priv?L('خاص — على جهازك','Private — on device'):esc(c.ref||L('محتوى أثر','ATHAR content'))}</span></div>
@@ -7207,6 +7209,7 @@ SCREENS.reels=(el)=>{ const R=typeof ryS==='function'?ryS():{mine:[]};
         ${c.ar?`<p class="ayah" dir="rtl" lang="ar" style="font-size:24px;line-height:2">${esc(c.ar)}</p>`:''}
         ${c.tx?`<p dir="auto" style="line-height:1.7;font-size:15px">${esc(c.tx)}</p>`:''}
         <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="btn s2 sm" data-rl-save="${i}" style="min-height:44px">${L('حفظ (خاص)','Save (Private)')}</button>
           <button type="button" class="btn s2 sm" data-rl-share="${i}" style="min-height:44px">${T('share')}</button>
         </div>
       </article>`).join('')}
@@ -7216,24 +7219,28 @@ SCREENS.reels=(el)=>{ const R=typeof ryS==='function'?ryS():{mine:[]};
         <button type="button" class="btn" data-goto="today" style="min-height:44px">${L('العودة إلى اليوم','Back to Today')}</button>
       </article>
     </div></div>`;
-  const dk=$('[data-rl-deck]',el);
-  if(dk) dk.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); dk.scrollBy({top:dk.clientHeight*0.8,behavior:prefersReducedMotion()?'auto':'smooth'}); } else if(e.key==='ArrowUp'){ e.preventDefault(); dk.scrollBy({top:-dk.clientHeight*0.8,behavior:prefersReducedMotion()?'auto':'smooth'}); } });
+  const dk=$('[data-rl-deck]',el), pb=$('[data-rl-pause]',el);
+  if(pb&&dk) pb.onclick=()=>{ paused=!paused; pb.setAttribute('aria-pressed',String(paused)); pb.textContent=paused?L('استئناف','Resume'):L('إيقاف مؤقت','Pause'); dk.style.scrollSnapType=paused?'none':'y mandatory'; dk.style.overflowY=paused?'hidden':'auto'; };
+  if(dk) dk.addEventListener('keydown',e=>{ if(paused) return; if(e.key==='ArrowDown'){ e.preventDefault(); dk.scrollBy({top:dk.clientHeight*0.8,behavior:prefersReducedMotion()?'auto':'smooth'}); } else if(e.key==='ArrowUp'){ e.preventDefault(); dk.scrollBy({top:-dk.clientHeight*0.8,behavior:prefersReducedMotion()?'auto':'smooth'}); } });
+  el.querySelectorAll('[data-rl-save]').forEach(b=>b.onclick=()=>{ const c=deck[+b.dataset.rlSave]; if(!c) return; try{ const RS=ryS(); RS.mine=RS.mine||[]; RS.mine.unshift({id:'rl'+Date.now(),type:'text',k:'kh',tx:[c.ar,c.tx].filter(Boolean).join('\n'),ref:c.ref||'',status:'draft',at:Date.now()}); save(); toast(L('حُفظت كمسودة خاصة','Saved as private draft')); }catch(_){ toast(T('err')); } });
   el.querySelectorAll('[data-rl-share]').forEach(b=>b.onclick=()=>{ const c=deck[+b.dataset.rlShare]; if(!c) return; const txt=[c.ar,c.tx,c.ref].filter(Boolean).join('\n'); if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else copy(txt); });
 };
 
 /* ───────── Brief 114: Recitation Stream (#stream) ───────── */
 SCREENS.stream=(el)=>{ const R=(typeof RECITERS!=='undefined'?RECITERS:[]);
-  let s=Math.max(1,Math.min(114,+(S.streamS||1))), rec=S.reciter||(R[0]&&R[0][0])||'', loop=!!S.streamLoop, sleepMin=0, sleepT=0;
-  let playing=false, au=window.__streamAu||(window.__streamAu=new Audio());
-  const draw=()=>{ const su=(D&&D[s-1])||['Surah '+s,'Surah '+s]; const rObj=R.find(x=>x[0]===rec)||R[0];
-    el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('بث التلاوة','Recitation Stream'),L('قائمة سور متواصلة من نفس القرّاء والمصادر','Continuous surah queue using existing reciters'))}
+  let s=Math.max(1,Math.min(114,+(S.streamS||1))), v=1, rec=S.reciter||(R[0]&&R[0][0])||'', loop=!!S.streamLoop, sleepMin=0, sleepT=0;
+  let playing=false, errMsg='', au=window.__streamAu||(window.__streamAu=new Audio());
+  const aCount=sn=>((D&&D[sn-1]&&D[sn-1][4])?D[sn-1][4].length:7);
+  const draw=()=>{ const su=(D&&D[s-1])||['Surah '+s,'Surah '+s], tot=aCount(s);
+    el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('بث التلاوة','Recitation Stream'),L('قائمة آيات وسور متواصلة من نفس القرّاء والمصادر','Continuous ayah-by-ayah queue using existing reciters'))}
       <div class="card">
         <label class="eyebrow" for="st_rec">${L('القارئ','Reciter')}</label>
-        <select id="st_rec" class="field" data-st-rec style="margin-top:6px;min-height:44px">${R.map(r=>`<option value="${esc(r[0])}" ${r[0]===rec?'selected':''}>${esc(rtl()?r[1]:r[2]||r[1])}</option>`).join('')}</select>
+        <select id="st_rec" class="field" data-st-rec style="margin-top:6px;min-height:44px">${R.map(r=>`<option value="${esc(r[0])}" ${r[0]===rec?'selected':''}>${esc(rtl()?(r[2]||r[1]):r[1])}</option>`).join('')}</select>
         <div style="text-align:center;margin:18px 0">
-          <div class="tag">${num(s)}/114</div>
+          <div class="tag">${L('سورة','Surah')} ${num(s)} · ${L('آية','Ayah')} ${num(v)}/${num(tot)}</div>
           <div class="ar" style="font-size:28px;font-weight:700;margin-top:6px">${esc(rtl()?su[0]:su[1])}</div>
-          <div class="note" data-st-stat style="margin-top:4px">${playing?L('جارٍ التشغيل','Playing'):L('متوقف','Paused')}</div>
+          <div class="note" data-st-stat style="margin-top:4px">${errMsg|| (playing?L('جارٍ التشغيل','Playing'):L('متوقف','Paused'))}</div>
+          ${errMsg?`<button type="button" class="btn s2 sm" data-st-retry style="min-height:44px;margin-top:8px">${L('إعادة المحاولة','Retry')}</button>`:''}
         </div>
         <div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap">
           <button type="button" class="btn s2" data-st-prev style="min-height:44px" aria-label="${L('السورة السابقة','Previous surah')}">‹ ${L('السابقة','Prev')}</button>
@@ -7245,13 +7252,15 @@ SCREENS.stream=(el)=>{ const R=(typeof RECITERS!=='undefined'?RECITERS:[]);
         <p class="note" style="margin-top:8px">${L('لا توجد مصادر موسيقى أو خوادم جديدة. يتوقف البث بصدق عند نهاية القائمة ما لم تُفعّل التكرار.','No music or new hosts. Queue stops honestly at surah 114 unless loop is enabled.')}</p>
       </div></div>`;
     const stat=$('[data-st-stat]',el);
-    const playNow=()=>{ try{ const u=`https://server8.mp3quran.net/afs/${String(s).padStart(3,'0')}.mp3`; if(typeof ayahURL==='function'&&rec){ const auUrl=ayahURL(rec,s,1); if(auUrl) au.src=auUrl; else au.src=u; } else au.src=u; if(stat) stat.textContent=L('جارٍ التحميل…','Buffering…'); playing=true; au.play().then(()=>{ if(stat) stat.textContent=L('جارٍ التشغيل','Playing'); }).catch(()=>{ playing=false; if(stat) stat.textContent=L('تعذّر التشغيل — تحقّق من الاتصال وأعد المحاولة','Playback unavailable — check connection and retry'); }); }catch(_){ playing=false; if(stat) stat.textContent=L('خطأ في التشغيل','Playback error'); } };
-    au.onended=()=>{ if(s<114){ s++; S.streamS=s; save(); draw(); playNow(); } else if(loop){ s=1; S.streamS=s; save(); draw(); playNow(); } else { playing=false; draw(); } };
+    const setMS=()=>{ try{ if('mediaSession' in navigator){ const rObj=R.find(x=>x[0]===rec)||R[0]; navigator.mediaSession.metadata=new MediaMetadata({title:`${rtl()?su[0]:su[1]} · ${s}:${v}`,artist:rObj?(rtl()?(rObj[2]||rObj[1]):rObj[1]):'ATHAR'}); navigator.mediaSession.setActionHandler('play',()=>{ playNow(); draw(); }); navigator.mediaSession.setActionHandler('pause',()=>{ au.pause(); playing=false; draw(); }); navigator.mediaSession.setActionHandler('nexttrack',()=>{ if(s<114){ s++; v=1; } else if(loop){ s=1; v=1; } S.streamS=s; save(); draw(); if(playing) playNow(); }); navigator.mediaSession.setActionHandler('previoustrack',()=>{ s=s>1?s-1:(loop?114:1); v=1; S.streamS=s; save(); draw(); if(playing) playNow(); }); } }catch(_){} };
+    const playNow=()=>{ errMsg=''; try{ const u=typeof ayahURL==='function'?ayahURL(s,v,rec):''; if(!u){ playing=false; errMsg=L('تعذّر تحديد رابط التلاوة','Recitation URL unavailable'); draw(); return; } au.src=u; if(stat) stat.textContent=L('جارٍ التحميل…','Buffering…'); playing=true; setMS(); au.play().then(()=>{ errMsg=''; if(stat) stat.textContent=L('جارٍ التشغيل','Playing'); }).catch(()=>{ playing=false; errMsg=L('تعذّر التشغيل — تحقّق من الاتصال وأعد المحاولة','Playback unavailable — check connection and retry'); draw(); }); }catch(_){ playing=false; errMsg=L('خطأ في التشغيل','Playback error'); draw(); } };
+    au.onended=()=>{ const totNow=aCount(s); if(v<totNow){ v++; draw(); playNow(); } else if(s<114){ s++; v=1; S.streamS=s; save(); draw(); playNow(); } else if(loop){ s=1; v=1; S.streamS=s; save(); draw(); playNow(); } else { playing=false; draw(); } };
     $('[data-st-rec]',el).onchange=e=>{ rec=e.target.value; S.reciter=rec; save(); if(playing) playNow(); };
     $('[data-st-loop]',el).onchange=e=>{ loop=e.target.checked; S.streamLoop=loop; save(); };
-    $('[data-st-prev]',el).onclick=()=>{ s=s>1?s-1:(loop?114:1); S.streamS=s; save(); draw(); if(playing) playNow(); };
-    $('[data-st-next]',el).onclick=()=>{ if(s<114){ s++; } else if(loop){ s=1; } S.streamS=s; save(); draw(); if(playing) playNow(); };
+    $('[data-st-prev]',el).onclick=()=>{ s=s>1?s-1:(loop?114:1); v=1; S.streamS=s; save(); draw(); if(playing) playNow(); };
+    $('[data-st-next]',el).onclick=()=>{ if(s<114){ s++; v=1; } else if(loop){ s=1; v=1; } S.streamS=s; save(); draw(); if(playing) playNow(); };
     $('[data-st-play]',el).onclick=()=>{ if(playing){ au.pause(); playing=false; draw(); } else { playNow(); draw(); } };
+    const rb=$('[data-st-retry]',el); if(rb) rb.onclick=()=>{ playNow(); draw(); };
     el.querySelectorAll('[data-st-slp]').forEach(b=>b.onclick=()=>{ sleepMin=+b.dataset.stSlp; clearTimeout(sleepT); if(sleepMin>0) sleepT=setTimeout(()=>{ au.pause(); playing=false; sleepMin=0; if(cur.r==='stream') draw(); },sleepMin*60000); draw(); });
   }; draw(); };
 
@@ -7268,6 +7277,10 @@ SCREENS.boards=(el)=>{ const B=S.boards=S.boards||{optIn:false,name:''};
       $('[data-bd-on]',el).onclick=()=>{ B.optIn=true; save(); draw(); }; return; }
     const sumDays=(offStart,count)=>{ let pr=0, pg=0, ts=0; const exc=S.exc||{}; for(let i=offStart;i<offStart+count;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=dayKey(d); if(exc[k]) continue; const t=(S.trk||{})[k]||{}; pr+=['fajr','dhuhr','asr','maghrib','isha'].filter(x=>t[x]).length; pg+=((S.pread||{})[k]||[]).length; ts+=(S.tasDay||{})[k]||0; } return {pr,pg,ts}; };
     const wk=sumDays(0,7), prev=sumDays(7,7);
+    const allKeys=new Set([...Object.keys(S.trk||{}),...Object.keys(S.pread||{}),...Object.keys(S.tasDay||{})]);
+    let bPr=0, bPg=0, bTs=0; const exc=S.exc||{};
+    allKeys.forEach(k=>{ if(exc[k]) return; const pr=['fajr','dhuhr','asr','maghrib','isha'].filter(x=>((S.trk||{})[k]||{})[x]).length; const pg=((S.pread||{})[k]||[]).length; const ts=(S.tasDay||{})[k]||0; if(pr>bPr) bPr=pr; if(pg>bPg) bPg=pg; if(ts>bTs) bTs=ts; });
+    const khPct=(S.kh&&Array.isArray(S.kh.pages))?Math.round(Math.min(100,S.kh.pages.length*100/604)):null;
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('لوحة التقدم الخاصة','Private Boards'),L('أنت مقابل نفسك · لا يغادر شيء جهازك','You vs yourself · nothing leaves your device'))}
       <div class="card">
         <label class="eyebrow" for="bd_name">${L('اسمك المحلي المستعار','Local pseudonym')}</label>
@@ -7276,7 +7289,9 @@ SCREENS.boards=(el)=>{ const B=S.boards=S.boards||{optIn:false,name:''};
       <div class="card">
         <div class="between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${L('الصلوات المسجّلة','Logged prayers')}</span><b>${num(wk.pr)} <span class="note">(${L('الأسبوع الماضي','last wk')}: ${num(prev.pr)})</span></b></div>
         <div class="between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${L('الصفحات المقروءة','Pages read')}</span><b>${num(wk.pg)} <span class="note">(${L('الأسبوع الماضي','last wk')}: ${num(prev.pg)})</span></b></div>
-        <div class="between" style="padding:6px 0"><span>${L('التسبيح','Tasbih')}</span><b>${num(wk.ts)} <span class="note">(${L('الأسبوع الماضي','last wk')}: ${num(prev.ts)})</span></b></div>
+        <div class="between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${L('التسبيح','Tasbih')}</span><b>${num(wk.ts)} <span class="note">(${L('الأسبوع الماضي','last wk')}: ${num(prev.ts)})</span></b></div>
+        <div class="between" style="padding:6px 0"><span>${L('أفضل يوم شخصي','Personal best (single day)')}</span><b>${num(bPr)}/5 · ${num(bPg)} ${L('ص','p')} · ${num(bTs)}</b></div>
+        ${khPct!==null?`<div class="between" style="padding:6px 0;border-top:1px solid var(--line)"><span>${L('تقدّم الختمة','Khatmah progress')}</span><b>${num(khPct)}%</b></div>`:''}
         <p class="note" style="margin-top:8px">${L('تُستثنى أيام الأعذار والاستراحة ولا يُخصم منها.','Mercy pause and excused days are excluded and never penalised.')}</p>
       </div>
       <div class="grid2" style="gap:8px">
