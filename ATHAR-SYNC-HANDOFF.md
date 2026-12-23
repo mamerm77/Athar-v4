@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `f97dd08754d03b3f470f944f1a8d9d94508e0a4e`
+- **Canonical `main` commit**: `3e779c04a5ff686ea0973ebeb00d1f3d064d700f`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 078 Forgiving and Topic Search
+- **Branch target**: Brief 079 Collections, Pins, Tags, Sessions
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/078-forgiving-topic-search` (verify-only / direct merge to `main`)
-- **Brief**: `brief078` (Brief 078 Forgiving and Topic Search)
-- **Base commit**: `f97dd08754d03b3f470f944f1a8d9d94508e0a4e`
+- **Branch**: `antigravity/079-collections-pins-tags` (verify-only / direct merge to `main`)
+- **Brief**: `brief079` (Brief 079 Collections, Pins, Tags, Sessions)
+- **Base commit**: `3e779c04a5ff686ea0973ebeb00d1f3d064d700f`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -186,3 +186,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 076**: DEFERRED/GATE: REMAINING feature PR needed for standalone adaptive tiny-goal state; no code churn in verify batch. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 077**: DEFERRED/GATE: REMAINING feature PR needed; existing morph-data licence gate recorded. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 078**: Verified qfNorm() (web/app.js:3400) and qfAyahs() (web/app.js:3409) diacritic/hamza-insensitive forgiving search. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 079**: Verify-only: bookmark/note storage and backup intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
