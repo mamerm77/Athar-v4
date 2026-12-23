@@ -4068,7 +4068,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['dawah','
   const G=[['read',L('اقرأ','Read'),/^(quran|printed|reader|majeed|tayiba|golden|khatmah|review|mistakes|hifz|playlist|gw2q|mushaf|gmedia|tajweed|word|roots|gx|verse|heart|ayah|plan(?!ner)|search|rhythm|coach|audio)/],
     ['pray',L('صلِّ','Pray'),/^(prayers|qibla|hcal|galerts|alerts|masjid|blessed|bless|forbidden|fajr|jumu|ramadan|fast|eid|takbir|sun|tracker|salah|sacred|reminders|place|letter)/],
     ['remember',L('اذكر','Remember'),/^(athar|ist|tasbih|adhkar|dhikr|rabbana|ruqyah|calm|walk|car|race|badges|gbadges|levels|gstats|names|dua|hisn|nightly|muhasaba|prayfor|gift|planner|legacy|grove|reflect|journal|pause)/],
-    ['learn',L('تعلّم','Learn'),/^(library|glib|gcat|gbook|qaida|gkids|stories|kids|seerah|hadith|tafsir|learn|lesson|madhab|fitr)/]];
+    ['learn',L('تعلّم','Learn'),/^(library|glib|gcat|gbook|qaida|gkids|stories|kids|seerah|hadith|tafsir|learn|lesson|madhab|fitr|dawah)/]];
   const MG=[['m_prog',L('تقدّمي والأوسمة','Progress and badges'),/^(gstats|stats|nafl|goals|qadasalah|fasting|rakah|history|badges|gbadges|levels|race|grove|reports|gdash)$/],
     ['m_fam',L('العائلة والأطفال','Family and kids'),/^(kids|gkids|family|qaida)$/],
     ['m_give',L('العطاء والحاسبات','Giving and calculators'),/^(zakat|gsadaqa|sadaqa|calc)$/],
@@ -4078,7 +4078,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['dawah','
   const grp=r=>{ for(const g of MG) if(g[2].test(r)) return g[0]; for(const g of G) if(g[2].test(r)) return g[0]; return 'tools'; };
   G[0][1]=L('أدوات القرآن','Qur’an tools'); G[1][1]=L('أدوات الصلاة','Prayer tools'); G[2][1]=L('أدوات الذكر','Dhikr tools'); G[3][1]=L('تعلّم','Learn');
   const simple=S.uiMode==='simple'&&!el._all;
-  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','kids','qaida','zakat','gsadaqa','journal','settings','account'];
+  const SIMPLE_ORDER=['quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','dawah','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
@@ -7749,6 +7749,33 @@ SCREENS.dawah=(el,q)=>{
   });
 
   const renderSection=()=>{
+    const needle=(cfg.query||'').trim();
+    if(needle){
+      const idx=[
+        {tab:'what',t:L('ما هو الإسلام','What is Islam'),d:L('التعريف بالإسلام وسورة الإخلاص 112:1-2','Introduction to Islam, Allah, submission, peace, Qur’an 112:1-2')},
+        ...PILLARS.map(x=>({tab:'pillars',t:x.t,d:x.d+' '+x.s+' pillars five أركان الإسلام'})),
+        ...ARTICLES.map(x=>({tab:'pillars',t:x.t,d:x.s+' articles six faith إيمان أركان'})),
+        ...NEW_STEPS.map(x=>({tab:'newmuslim',t:x.t,d:x.d+' new muslim checklist مسلم جديد'})),
+        ...FAQS.map(x=>({tab:'faq',t:x.q,d:x.a+' '+x.s+' faq أسئلة شائعة'})),
+        {tab:'stories',t:L('قصص الهداية','Convert Stories'),d:L('مؤجّل بانتظار الموافقة والإشراف','Gated consent moderation empty')},
+        ...MATERIALS.flatMap(m=>m.items.map(it=>({tab:'materials',t:`${m.label}: ${it.t}`,d:it.st+' materials languages مواد لغة'}))),
+        ...CARDS.map(c=>({tab:'cards',t:c.ar,d:c.en+' '+c.src+' share card بطاقة مشاركة'})),
+        {tab:'media',t:L('الصوت والمرئيات القصيرة','Short Audio & Video'),d:L('بث التلاوة والمرئيات المقفولة','stream recitation audio video gated embeds')},
+        {tab:'ask',t:L('اسأل عالماً (ملاحظة خاصة)','Ask Q&A (Private Note)'),d:L('لا فتوى ذكاء اصطناعي ملاحظة محلية','no ai fatwa scholar private note local')},
+        {tab:'orgs',t:L('جهات موثوقة وإرشاد بشري','Trusted Orgs & Mentor Handoff'),d:L('مسجد محلي إرشاد بشري','local masjid mentor criteria')},
+        {tab:'adab',t:L('أدب الدعوة','Inviting with Adab'),d:L('حكمة ورفق لا ضغط ولا إزعاج 16:125','kindness wisdom no pressure consent privacy')},
+        {tab:'channels',t:L('القنوات المنتقاة','Curated Channels (Allowlist)'),d:L('احتشام موسيقى مختلط معايير','modesty music mixed allowlist filter')}
+      ].filter(x=>matchesQ(x.t+' '+x.d));
+      const tabLabel=k=>{ const f=TABS.find(z=>z[0]===k); return f?f[1]:k; };
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('نتائج البحث عبر كل الأقسام','Search results across all sections')}</h3><span class="dw-badge">${num(idx.length)}</span></div>
+        <div style="display:grid;gap:8px;margin-top:8px">${idx.length?idx.map(x=>`<div class="dw-card" style="padding:12px">
+          <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(x.t)}</b><span class="dw-badge">${esc(tabLabel(x.tab))}</span></div>
+          <p class="note" style="margin:0">${esc(x.d)}</p>
+          <div class="row" style="justify-content:flex-end"><button type="button" class="chip" data-dw-tab="${x.tab}" style="min-height:44px">${L('فتح القسم','Open section')}</button></div>
+        </div>`).join(''):`<p class="note">${L('لا توجد نتائج مطابقة في أي قسم.','No matching items in any section.')}</p>`}</div>
+      </div>`;
+    }
     const t=cfg.tab;
     if(t==='what'){
       return `<div class="card">
