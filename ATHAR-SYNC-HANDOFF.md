@@ -9,12 +9,12 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD`
-- **Holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/313-merge-37` (LOCAL ONLY — no push, PR, merge, deploy, publish, or release)
+- **Status**: `FREE` (released upon opening PR to `main`; next Claude/Antigravity sync from `main`)
+- **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
+- **Branch**: `antigravity/313-merge-37` (pushed for PR to `main`; Arwa approved push + PR only — no merge/deploy/release)
 - **Brief**: `brief313` (Brief 313)
 - **Base commit**: `922782ae3e7e59137ba5761f5af3314843410cfe`
-- **Since**: `2026-12-23T12:35:56+04:00`
+- **Since**: `2026-12-23T12:35:56+04:00` (released `2026-12-23T13:13+04:00`)
 
 ## Last Merged PR
 - **PR #9** (`922782a`) — `3.12.0: ready for all twenty riwayat` (PRs #1–#9 merged into `main`).
@@ -129,3 +129,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 | 2026-12-23T12:43 | Antigravity | Gated off all uncertified qira'at drafts (`QIRAAT_DRAFTS_ENABLED = false`) with zero deletions; flagged CC BY-NC-SA 4.0 non-commercial notice in `web/qiraat/NOTICE.md` (`ac280e9`). |
 | 2026-12-23T12:44 | Antigravity | Bumped version to `3.13.0` (`web/app.js`, `desktop/package.json`, `mobile/package.json`, `README.md`) and SW cache `v66` → `v67` (`9e591f1`). |
 | 2026-12-23T12:51 | Antigravity | Verified syntax (11/11), `tools/riyad/media.test.mjs` (7/7), `check-fonts.py` (only system fallback `Times New Roman`), `matcher(q)` (9/9), and live browser QA across Suites 1–4 (`today`, `quran`, `salah`, `qsearch`, `about 3.13.0`, cold `#review`/`#timetable`/`#daytimes`, 080/082/085/086, 20/20 qira'at route fallbacks, `#find`/`#quran` search isolation, `ar`/`en`/`ur`/`id`, 320px). Updated inventory & handoff (ready for Muse QA review; local branch only, NO push/merge/deploy). |
+| 2026-12-23T13:13 | Antigravity | Arwa approved push + PR after Muse independent verification. Released lock (`FREE` after PR; next Claude/Antigravity sync from `main`). Pushed `antigravity/313-merge-37` to `origin` (no force). |
