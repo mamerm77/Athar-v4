@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.19.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.20.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1073,7 +1073,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.19.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.20.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -2935,7 +2935,8 @@ SCREENS.printed=(el,p)=>{
   /* gestures: swipe = turn page (RTL), tap = toggle bars, pinch / double-tap = zoom, drag = pan when zoomed */
   const st=$('[data-stage]',el), Z={s:1,x:0,y:0}, pts=new Map(); let g=null, lastTap=0;
   const applyZ=(anim)=>{ const r=st.getBoundingClientRect(), mx=Math.max(0,(Z.s-1)*r.width/2), my=Math.max(0,(Z.s-1)*r.height/2); Z.x=Math.max(-mx,Math.min(mx,Z.x)); Z.y=Math.max(-my,Math.min(my,Z.y));
-    box.style.transition=anim?'transform .2s':'none'; box.style.transform=Z.s!==1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:''; if(Z.s<=1){ Z.x=0; Z.y=0; } };
+    box.style.transition=anim?'transform .2s':'none'; box.style.transform=Z.s!==1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:''; if(Z.s<=1){ Z.x=0; Z.y=0; }
+    let zc=document.getElementById('mp-zpct'); if(!zc){ zc=document.createElement('div'); zc.id='mp-zpct'; zc.setAttribute('aria-live','polite'); zc.style.cssText='position:fixed;z-index:19;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:rgba(15,35,28,.88);color:#f3e6c4;font:700 12px system-ui;pointer-events:none;transition:opacity .25s'; document.body.appendChild(zc); } zc.textContent=Math.round(Z.s*100)+'%'; zc.style.opacity='1'; clearTimeout(window.__zpctT); window.__zpctT=setTimeout(()=>{ if(zc.isConnected) zc.style.opacity='0'; },1100); };
   const WORDS_MAX_Z=1.32;
   const getZoomMode=()=>[0,1,2].includes(S.mushafZoomMode)?S.mushafZoomMode:(S.mushafWordsMax?2:0);
   const applyZoomMode=(mode,anim)=>{
@@ -2971,16 +2972,12 @@ SCREENS.printed=(el,p)=>{
     if(g.pinch){ if(pts.size===0){ if(Z.s<1.05) resetZ(); g=null; setTimeout(hzDraw,60); } return; }
     const dx=e.clientX-g.sx, dy=e.clientY-g.sy, quick=Date.now()-g.t<350; const was=g; g=null;
     if(Z.s>1){
-      const isVert=S.pageSwipeDir==='v';
-      const swiped=isVert?(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)):(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy));
-      const swipeDir=isVert?(dy<0?1:-1):(dx>0?1:-1);
+      const hor=Math.abs(dx)>=Math.abs(dy), swiped=Math.max(Math.abs(dx),Math.abs(dy))>50, swipeDir=hor?(dx>0?1:-1):(dy<0?1:-1);
       if(S.mushafWordsMax&&Math.abs(Z.s-WORDS_MAX_Z)<0.05&&swiped){ hapt(8); show(pg+swipeDir,swipeDir); if(!root.classList.contains('chrome-off')) chrome(false); return; }
       if(!was.moved&&quick&&Date.now()-lastTap<300){ lastTap=0; applyZoomMode((getZoomMode()+1)%3,true); } else if(!was.moved&&Date.now()-was.t<500){ lastTap=Date.now(); st._wasOn=!root.classList.contains('chrome-off'); chrome(!st._wasOn); } else lastTap=Date.now();
       setTimeout(hzDraw,60); return;
     }
-    const isVert=S.pageSwipeDir==='v';
-    const swiped=isVert?(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)):(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy));
-    const swipeDir=isVert?(dy<0?1:-1):(dx>0?1:-1);
+    const hor=Math.abs(dx)>=Math.abs(dy), swiped=Math.max(Math.abs(dx),Math.abs(dy))>50, swipeDir=hor?(dx>0?1:-1):(dy<0?1:-1);
     if(swiped){ hapt(8); show(pg+swipeDir,swipeDir); if(!root.classList.contains('chrome-off')) chrome(false); return; }
     if(!was.moved&&Date.now()-was.t<500){ if(Date.now()-lastTap<300){ lastTap=0; applyZoomMode((getZoomMode()+1)%3,true); }
       else { lastTap=Date.now(); st._wasOn=!root.classList.contains('chrome-off'); chrome(!st._wasOn); } } };
@@ -3034,7 +3031,7 @@ SCREENS.printed=(el,p)=>{
     });
   };
   if(!window.__immEscBound){ window.__immEscBound=1; document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||cur.r!=='printed') return; const ly=document.getElementById('layer'); if(ly&&ly.children.length) return; const rt=document.querySelector('#app [data-root]'); if(!rt) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if(rt.classList.contains('chrome-off')){ rt.classList.remove('chrome-off'); const nv=document.getElementById('nav'); if(nv) nv.style.opacity=''; } },true); }
-  document.onkeydown=e=>{ if(cur.r!=='printed') return; const ae=document.activeElement; if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT')) return; if(e.key==='ArrowLeft'||(S.pageSwipeDir==='v'&&e.key==='ArrowDown')) show(pg+1,1); if(e.key==='ArrowRight'||(S.pageSwipeDir==='v'&&e.key==='ArrowUp')) show(pg-1,-1); };
+  document.onkeydown=e=>{ if(cur.r!=='printed') return; const ae=document.activeElement; if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT')) return; if(e.key==='ArrowLeft'||e.key==='PageDown'||(S.pageSwipeDir==='v'&&e.key==='ArrowDown')) show(pg+1,1); if(e.key==='ArrowRight'||e.key==='PageUp'||(S.pageSwipeDir==='v'&&e.key==='ArrowUp')) show(pg-1,-1); };
   };
 /* two facing pages on wide screens: odd page on the right, even page on the left, like the printed mushaf */
 const spreadFits=()=>innerWidth>innerHeight&&innerWidth>=640;
@@ -4089,7 +4086,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.19.0';
+  const APP_VER=window.ATHAR_VER='3.20.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5668,7 +5665,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.19.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.20.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
