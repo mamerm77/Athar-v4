@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `3d47f39be223423039ead2184be5932f5260b1eb`
+- **Canonical `main` commit**: `f97dd08754d03b3f470f944f1a8d9d94508e0a4e`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 077 Words of Page and Word Bank
+- **Branch target**: Brief 078 Forgiving and Topic Search
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/077-words-of-page-bank` (verify-only / direct merge to `main`)
-- **Brief**: `brief077` (Brief 077 Words of Page and Word Bank)
-- **Base commit**: `3d47f39be223423039ead2184be5932f5260b1eb`
+- **Branch**: `antigravity/078-forgiving-topic-search` (verify-only / direct merge to `main`)
+- **Brief**: `brief078` (Brief 078 Forgiving and Topic Search)
+- **Base commit**: `f97dd08754d03b3f470f944f1a8d9d94508e0a4e`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -185,3 +185,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 075**: Verified SCREENS.review (web/app.js:2486) and SCREENS.hifzstudio (web/app.js:7009) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 076**: DEFERRED/GATE: REMAINING feature PR needed for standalone adaptive tiny-goal state; no code churn in verify batch. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 077**: DEFERRED/GATE: REMAINING feature PR needed; existing morph-data licence gate recorded. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 078**: Verified qfNorm() (web/app.js:3400) and qfAyahs() (web/app.js:3409) diacritic/hamza-insensitive forgiving search. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
