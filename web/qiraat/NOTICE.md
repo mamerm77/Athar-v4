@@ -6,8 +6,8 @@
 > - `web/qiraat/books/*.json.gz` (34 classical books)
 > - `web/qiraat/mutoon/*` **except** `shatibiyya.json` (`durra.json`, `jazariyya.json`, `tayyiba.json`, `tuhfa.json`)
 >
-> **CERTIFICATION GATE (Brief 313 — ATHAR 3.13.0)**
-> All ten-qira'at draft screens, search aliases, hub card, and ayah-sheet chip are **hidden (gated off via `QIRAAT_DRAFTS_ENABLED = false` in `web/app.js`) — NOT deleted** — until qualified scholar certification is complete.
+> **CERTIFICATION STATUS (ATHAR 3.32.0)**
+> The ten-qira'at screens are **shown as drafts awaiting scholar certification**, at the owner's request (24 Dec 2026). Set `QIRAAT_DRAFTS_ENABLED = false` in `web/app.js` to hide them again.
 
 | Files | Source | Licence |
 |---|---|---|

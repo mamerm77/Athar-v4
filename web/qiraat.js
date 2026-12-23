@@ -133,7 +133,7 @@ SCREENS.qiraat = el => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('الجامع للقراءات العشر', 'The Ten Qiraʾat'), L('القراءات العشر المتواترة ورواتها العشرون', 'The ten mutawatir readings and their twenty rawis'))}
   <div class="eyebrow" style="margin:4px 0 8px">${L('القرّاء العشرة', 'The ten readers')}</div>
   <div class="grid2" style="margin-bottom:12px">${IMAMS.map((im, i) => `<button type="button" class="card tap" data-goto="qimam" data-p='{"id":"${im.id}"}' style="text-align:start;margin:0;padding:12px"><span class="tag">${num(i + 1)}</span><b style="display:block;margin-top:6px">${L(im.ar, im.en)}</b><span class="note">${im.rawis.map(r => L(r.ar, r.en)).join(L(' و', ' · '))}</span></button>`).join('')}</div>
-  ${tile('qsearch', {}, 'search', L('ابحث في القراءات', 'Search the qiraʾat section'), L('القرآن والروايات السبع والمتون والكتب من مربع واحد', 'The Qur’an, the seven riwayat, the mutoon and the books from one box'))}
+  ${tile('qfind', {}, 'search', L('ابحث في القراءات', 'Search the qiraʾat section'), L('القرآن والروايات السبع والمتون والكتب من مربع واحد', 'The Qur’an, the seven riwayat, the mutoon and the books from one box'))}
   ${tile('qread', { r: Q.r }, 'book', L('اقرأ برواية', 'Read in a riwayah'), L('سبع روايات مطبوعة كلمةً كلمة: حفص، شعبة، ورش، قالون، البزي، الدوري، السوسي', 'Seven printed riwayat word by word: Hafs, Shuʿbah, Warsh, Qalun, al-Bazzi, ad-Duri, as-Susi'))}
   ${tile('qcmp', { s: Q.s || 1, a: 1 }, 'layers', L('قارن الآية بين الروايات', 'Compare an ayah across riwayat'), L('الكلمات المختلفة مظلّلة مع بيان من قرأ بكل وجه', 'Differing words are highlighted, with who reads each form'))}
   ${tile('qdiff', { s: 1 }, 'list', L('مواضع الاختلاف', 'Where the riwayat differ'), L('فهرس الاختلافات سورةً سورة', 'An index of differences, surah by surah'))}
@@ -544,7 +544,7 @@ SCREENS.qbm = el => {
 };
 
 /* ── one search: Qur'an, the seven riwayat, mutoon, library ── */
-SCREENS.qsearch = (el, p) => {
+SCREENS.qfind = (el, p) => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('البحث في القراءات', 'Search the qiraʾat section'), L('القرآن والروايات والمتون والمكتبة', 'Qur’an, riwayat, mutoon and library'))}
    <input class="field" type="search" data-qq value="${esc(p.q || '')}" placeholder="${L('اكتب كلمة أو عبارة', 'Type a word or phrase')}" aria-label="${L('البحث', 'Search')}">
    <label class="row" style="gap:8px;margin:6px 0 10px"><input type="checkbox" data-qall ${p.all ? 'checked' : ''}> <span class="note">${L('ابحث أيضًا في رسم الروايات السبع (يُحمّل نحو ٦ م.ب أول مرة)', 'Also search the spelling of the seven riwayat (downloads about 6 MB the first time)')}</span></label>

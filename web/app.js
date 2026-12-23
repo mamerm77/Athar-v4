@@ -17,8 +17,8 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.31.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
-const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
+const BACKUP_V=2, APP_VER='3.32.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
 function stripBadKeys(v,depth=0){
@@ -1081,7 +1081,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.31.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.32.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -4498,7 +4498,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.31.0';
+  const APP_VER=window.ATHAR_VER='3.32.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -6112,7 +6112,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.31.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.32.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6260,16 +6260,17 @@ function studentHubCard(){
 
     <div class="card" data-student-qiraat-gated style="margin:12px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
       <div class="between" style="gap:8px;flex-wrap:wrap">
-        <b>${L('القراءات العشر والمتون — مغلقة بانتظار التدقيق','Ten Qira’at & Mutoon — Gated Pending Certification')}</b>
-        <span class="chip" style="min-height:28px;font-size:11.5px;opacity:.8">${L('المسودات مخفية (معطّل)','Drafts hidden (OFF)')}</span>
+        <b>${L('القراءات العشر والمتون — مسودة بانتظار التدقيق','Ten Qira’at & Mutoon — Draft Awaiting Certification')}</b>
+        <span class="chip" style="min-height:28px;font-size:11.5px;opacity:.8">${L('مسودة ظاهرة','Shown as draft')}</span>
       </div>
-      <p class="note" style="margin:6px 0">${L('تبقى مسودات القراءات العشر مخفية (QIRAAT_DRAFTS_ENABLED = false) حتى تكتمل بوابات الاعتماد العلمي الأربع:','Ten Qira’at drafts remain hidden (QIRAAT_DRAFTS_ENABLED = false) until all four scholar & licence gates are satisfied:')}</p>
+      <p class="note" style="margin:6px 0">${L('هذا القسم ظاهر كمسودة لم يعتمدها عالم مختص بعد. لا تعتمد عليه في الأداء، وما زال ينقصه:','This section is shown as a draft that no qualified scholar has certified yet. Do not rely on it for recitation. Still needed:')}</p>
       <ul class="note" style="margin:4px 0 0;padding-inline-start:18px;line-height:1.55;font-size:12px">
         <li>${L('مراجعة علمية معتمدة لكل خلاف فرشي وأصولي على النشر والشاطبية والطيبة.','Certified muqri’ verification of every farsh and usul row against an-Nashr, ash-Shatibiyyah & at-Tayyibah.')}</li>
         <li>${L('تدقيق متون التجويد والقراءات وشروحها من مقرئين مجازين (لا إجازة من التطبيق).','Scholarly proofreading of mutoon texts and notes (app never grants ijaza).')}</li>
         <li>${L('إذن ترخيص مكتوب للمواد البحثية غير التجارية (CC BY-NC-SA 4.0) والمصاحف المصوّرة.','Written licence clearance for CC BY-NC-SA 4.0 texts and third-party PDF mushafs.')}</li>
         <li>${L('توقيت صوتي دقيق للآيات وفق عدّ الآي الخاص بكل رواية لمقرئين متقنين.','Verified ayah-level audio timings matching each riwayah’s verse numbering.')}</li>
       </ul>
+      <button type="button" class="btn s2 w" data-goto="qiraat" style="margin-top:10px;min-height:44px">${L('افتح قسم القراءات','Open the Qira’at section')}</button>
     </div>
 
     <div class="card" data-student-packs style="margin:10px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
@@ -7549,7 +7550,9 @@ Object.assign(window.__athar2,{mshPicker,ryPosts}); if(['riyad','dhikr','tasbih'
   h.parentNode.insertAdjacentHTML('beforeend','<div class="tminis">'+mini(mu?mu.dataset.goto:'quran','quran',T('mushaf'),mu&&mu.dataset.p)+mini('qibla','qibla',L('القبلة','Qibla'))+'</div>'); const g=rest[0]&&rest[0].parentNode; q.forEach(b=>b.remove()); if(g) rest.forEach(b=>g.append(b)); m.querySelectorAll('div').forEach(d=>{ if(!d.children.length&&!d.textContent.trim()&&/grid/.test(d.getAttribute('style')||d.className)) d.remove(); }); }; if(cur.r==='today') render(); }
 /* ── 3.2.2: the community and sign-in live in riyad-social.js. Until the server has its keys, nothing changes and nothing is sent. ── */
 /* ── 3.7: the ten qira'at, mutoon and library live in qiraat.js, loaded on demand ── */
-if(QIRAAT_DRAFTS_ENABLED){ import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src|conv|sim|bm|search|timed|sci|pages|mushafs))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>console.warn('qiraat',e)); }
+/* the qira'at screens arrive with their module; until then a direct link waits instead of showing "not found" */
+let _qrFail=false; if(QIRAAT_DRAFTS_ENABLED) 'qiraat qimam qread qcmp qdiff qlisten qmutoon qmatn qpath qlib qbinfo qbook qsrc qconv qsim qbm qfind qtimed qsci qpages qmushafs'.split(' ').forEach(r=>{ if(!SCREENS[r]) SCREENS[r]=el=>{ el.innerHTML=`<div class="scr">${title(L('القراءات','Qiraʾat'))}<p class="note" role="status">${_qrFail?L('تعذّر التحميل. تحقّق من الاتصال.','Could not load. Check your connection.'):T('loading')}</p></div>`; }; });
+if(QIRAAT_DRAFTS_ENABLED){ import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src|conv|sim|bm|find|timed|sci|pages|mushafs))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>{ console.warn('qiraat',e); _qrFail=true; if(/^q/.test(cur.r)) render(); }); }
 import('./riyad-social.js').then(m=>{ window.__athar2.RY=m.mount({L,esc,ic,num,$,sheet,toast,hapt,go,render,S,save,SCREENS,title,LOC,shareCard,cur:()=>cur,posts:ryPosts}); if(/^(riyad|account|ry)/.test(cur.r)) render(); }).catch(e=>console.warn('riyad-social',e));
 
 /* the reciter's name opens the list wherever it is shown */
@@ -9598,7 +9601,7 @@ const GATED_FONTS=[
   ['diwani','الخط الديواني','Diwani','غير مضمّن — بانتظار ترخيص مفتوح موثّق','Not in repo — verified open licence pending'],
   ['maghrebi','الخط المغربي المبسوط','Maghrebi Mabsut','غير مضمّن — بانتظار خط مغربي أصيل مرخّص ومُدقّق','Not in repo — authentic licensed Maghrebi OpenType font pending'],
   ['indopak-nastaliq','مصحف نستعليق / إندوباك (١٥ سطراً)','Nastaliq / IndoPak Qur’an Mushaf','غير مضمّن — نوتو نستعليق للأردية فقط ولا يُستبدل به رسم المصحف','Not in repo — Noto Nastaliq is Urdu-only; never substituted for IndoPak Qur’an symbols'],
-  ['warsh-qalun','خطوط ورش وقالون الرقمية (Uthmanic Warsh / Qalun)','Warsh & Qalun Uthmanic Fonts','محفوظة على القرص ومغلقة مع مسودات القراءات (QIRAAT_DRAFTS_ENABLED = false) حتى الاعتماد العلمي','Gated on disk with Qira’at drafts (QIRAAT_DRAFTS_ENABLED = false) pending scholar certification']
+  ['warsh-qalun','خطوط ورش وقالون الرقمية (Uthmanic Warsh / Qalun)','Warsh & Qalun Uthmanic Fonts','تُستخدم داخل قسم القراءات (مسودة بانتظار الاعتماد العلمي)','Used inside the Qira’at section (draft awaiting scholar certification)']
 ];
 
 SCREENS.fonts=(el)=>{
