@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `c7a25a079a1157bc5e32a3afe3df1bf63788ba3f`
-- **Canonical `main` version**: `3.17.0` (Phase 3 final pending 103 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v81` / `athar-v4-runtime-v81` (branch `antigravity/103-khatmah-riyad` bumps to `v82`)
+- **Canonical `main` commit**: `ca8971773db17b59e5b0c6e32f698ab8b4afe4e8`
+- **Canonical `main` version**: `3.17.0` (Phase 1–3 complete)
+- **Canonical `main` SW cache**: `athar-v4-shell-v82` / `athar-v4-runtime-v82`
 - **Branch target**: Brief 103 Phase 3 final: typed khatmah + Riyad R1 curated
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 103; do NOT merge yet)
+- **Status**: `FREE` (released after Brief 103 / Phase 3 final merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/103-khatmah-riyad` (pushed to `origin`, awaiting Muse verify)
 - **Brief**: `brief103` (Phase 3 final: 3.17.0 / v82)
@@ -223,3 +223,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 102** (PENDING MUSE VERIFY): Added 3-skin switcher (Beads/Circular/Golden) to misbaha() preserving S.msb/S.tas/S.gb without data loss, added honest source line to SCREENS.gbeads, verified ROUT 33-33-34 + CUR.src intact. Cache v80->v81, version 3.16.0. Lock: HELD.
 - **Brief 102** (PASS / MERGED): Local --no-ff merge a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67 to main (msSkinBar 3 skins + count carry + source lines + wird suggestion, cache v81). Compare: https://github.com/mamerm77/Athar-v4/compare/422e436...a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67. Lock: FREE.
 - **Brief 103** (PENDING MUSE VERIFY): Added local-only Amin toggle ([data-ryam], S.riyad.am), fallback source chip on every ryPost, calm end-of-feed card ([data-ry-end]). Bumped 3.16.0->3.17.0 (OLD_316_HITS=0), SW cache v81->v82. SCREENS=139, PLACEHOLDER_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Lock: HELD.
+- **Brief 103** (PASS / MERGED — Phase 3 final): Local --no-ff merge ca8971773db17b59e5b0c6e32f698ab8b4afe4e8 to main (Riyad Amin/source/end-of-feed, typed khatmah/recall verified, 3.17.0 / v82). Compare: https://github.com/mamerm77/Athar-v4/compare/c7a25a0...ca8971773db17b59e5b0c6e32f698ab8b4afe4e8. Phase 1–3 (093-103) COMPLETE. Lock: FREE.
