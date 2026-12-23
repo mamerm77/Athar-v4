@@ -153,3 +153,5 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 | 2026-12-23T13:52 | Antigravity | Brief 049 verify-only PASS (0 code defects, 0 console errors): both CSP copies (`web/index.html:6`, `web/vercel.json:12`) already allow `https://audio-cdn.tarteel.ai` in `media-src`; wbw highlight moves `.card.wbw.wnow` across words, re-tap pauses/stops, mutual exclusion with mini-player verified both ways; 11 cold core routes, qira'at hidden check, and `320×640` `en`/`ar`/`ur`/`id` checks all PASS. Released lock (`FREE` after PR). |
 
 - **Brief 051** (verify-only PASS): Verified mpSeek, ±10s seek, aria-valuetext slider a11y, prev/next surah, queue reorder/clear, S.nextSurah. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+
+- **Brief 052** (verify-only PASS): Verified MPSLUG (5 timed reciters), mpWordLoop CSS Highlights API, honest ayah-only fallback label. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
