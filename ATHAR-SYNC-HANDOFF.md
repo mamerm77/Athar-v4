@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `e699f87667fd5842c34fb227627e79d6ba29b88e`
+- **Canonical `main` commit**: `422e436893ee426266cadf5a94dd88f6328f1fea`
 - **Canonical `main` version**: `3.16.0` (Phase 2 098–100 complete)
-- **Canonical `main` SW cache**: `athar-v4-shell-v80` / `athar-v4-runtime-v80`
-- **Branch target**: Brief 101 Phase 3 P0-7 Duas alignment
+- **Canonical `main` SW cache**: `athar-v4-shell-v80` / `athar-v4-runtime-v80` (branch `antigravity/102-mesbaha` bumps to `v81`)
+- **Branch target**: Brief 102 Phase 3 P0-8 Mesbaha one engine/three skins
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 101 merge)
+- **Status**: `HELD` (pending Muse verification of Brief 102; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/101-duas` (pushed to `origin`, awaiting Muse verify)
-- **Brief**: `brief101` (Phase 3 P0-7 Duas alignment)
-- **Base commit**: `731c4dc5196fa409364784dd339d9279c6819354`
+- **Branch**: `antigravity/102-mesbaha` (pushed to `origin`, awaiting Muse verify)
+- **Brief**: `brief102` (Phase 3 P0-8 Mesbaha)
+- **Base commit**: `422e436893ee426266cadf5a94dd88f6328f1fea`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
@@ -220,3 +220,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 100** (PASS / MERGED — Phase 2 final): Local --no-ff merge e8d227196ba6923d849408b0a89a5d9fcd6c0aa8 to main (audio follow-along + hifz loop, 3.16.0 / v79). Compare: https://github.com/mamerm77/Athar-v4/compare/5433212...e8d227196ba6923d849408b0a89a5d9fcd6c0aa8. Phase 2 (098-100) complete. Lock: FREE.
 - **Brief 101** (PENDING MUSE VERIFY): Verified Duas/Adhkar/Heartdua/Moods taxonomy, repeat counter ([data-mrep]/[data-mzero]), wakeLock keep-screen-on, source attribution, honest array counts, search. Cache v79->v80, version 3.16.0. Lock: HELD.
 - **Brief 101** (PASS / MERGED): Local --no-ff merge e699f87667fd5842c34fb227627e79d6ba29b88e to main (per-item source on adhkar + Listen TTS on adhkar/moods, cache v80). Compare: https://github.com/mamerm77/Athar-v4/compare/731c4dc...e699f87667fd5842c34fb227627e79d6ba29b88e. Lock: FREE.
+- **Brief 102** (PENDING MUSE VERIFY): Added 3-skin switcher (Beads/Circular/Golden) to misbaha() preserving S.msb/S.tas/S.gb without data loss, added honest source line to SCREENS.gbeads, verified ROUT 33-33-34 + CUR.src intact. Cache v80->v81, version 3.16.0. Lock: HELD.
