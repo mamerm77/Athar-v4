@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `1da2a0d19c840915edc5608e3ea6b8056ded7ce9`
+- **Canonical `main` commit**: `42df855870be3424aec8bd5015199f8cdf84d125`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v70` / `athar-v4-runtime-v70`
-- **Branch target**: Brief 087 Kids Qaida and Parent Report
+- **Branch target**: Brief 088 Self-Record A/B and Talqeen
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/087-kids-qaida-parent-report` (verify-only / direct merge to `main`)
-- **Brief**: `brief087` (Brief 087 Kids Qaida and Parent Report)
-- **Base commit**: `1da2a0d19c840915edc5608e3ea6b8056ded7ce9`
+- **Branch**: `antigravity/088-self-record-ab-talqeen` (verify-only / direct merge to `main`)
+- **Brief**: `brief088` (Brief 088 Self-Record A/B and Talqeen)
+- **Base commit**: `42df855870be3424aec8bd5015199f8cdf84d125`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -197,3 +197,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 085**: Verify-only: hadith search and source/grading display intact in web/app.js. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 086**: Verify-only: qibla bearing/distance and calibration/location UI intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
 - **Brief 087**: Verify-only: kids routes and original assets intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
+- **Brief 088**: Verify-only: mic-based hifz studio (web/hifz-studio.js) intact. Cache stays `v70`, version `3.13.0`. Lock: `FREE`.
