@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `2b0a4ca9eda451c2fb2ca9b80923c857ec62a533`
+- **Canonical `main` commit**: `681c93cc02a160c639c2c49f381fbded358bdc83`
 - **Canonical `main` version**: `3.15.0` (Phase 1 093–097 complete pending 097 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v76` / `athar-v4-runtime-v76` (branch `antigravity/098-today-hero-features` bumps to `v77`)
+- **Canonical `main` SW cache**: `athar-v4-shell-v77` / `athar-v4-runtime-v77`
 - **Branch target**: Brief 098 Phase 2 P0-4 Today hero/table + editable Features row
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 098; do NOT merge yet)
+- **Status**: `FREE` (released after Brief 098 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/098-today-hero-features` (pushed to `origin`, awaiting Muse verify)
 - **Brief**: `brief098` (Phase 2 P0-4 Today hero/table + editable Features row)
@@ -213,3 +213,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 096** (MERGED): Local --no-ff merge d936d54 to main. Lock released to 097.
 - **Brief 097** (PENDING MUSE VERIFY): Bumped 3.14.0->3.15.0 (web/app.js, README.md, desktop/package.json, mobile/package.json), SW cache v75->v76. Verified Zakat 2.5% maths (5/5 pass: gold 85g / silver 595g / debts), SCREENS=139, PLACEHOLDER_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Phase 1 log (GitHub web signed out; local --no-ff merge fallback used): 093=55cce99, 094=b9781e4, 095=78baa61, 096=d936d54, 097=pending. Lock: FREE.
 - **Brief 098** (PENDING MUSE VERIFY): Rechecked Today hero/table/editable Features row/mosque+weather/sky palettes (all ALREADY present; Friday Dhuhr Sunnah=10 harness 6/6 pass). Cache v76->v77, version 3.15.0. Lock: HELD.
+- **Brief 098** (PASS / MERGED): Local --no-ff merge 681c93cc02a160c639c2c49f381fbded358bdc83 to main (editable Today shortcuts row S.tkeys, cache v77). Compare: https://github.com/mamerm77/Athar-v4/compare/2b0a4ca...681c93cc02a160c639c2c49f381fbded358bdc83. Lock: FREE.
