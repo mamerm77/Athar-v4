@@ -3,16 +3,16 @@
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
 - **Canonical `main` commit**: `f7612331357e6cfa1a439168fddc25c612c37384`
-- **Canonical `main` version**: `3.19.0` (Brief 106 merged)
-- **Canonical `main` SW cache**: `athar-v4-shell-v84` / `athar-v4-runtime-v84`
-- **Branch target**: Brief 106 Riyad sharing spec R1 gaps + §20 decisions
+- **Canonical `main` version**: `3.20.0` (Brief 107 pending commit/merge)
+- **Canonical `main` SW cache**: `athar-v4-shell-v84` / `athar-v4-runtime-v84` (branch `antigravity/107-quran-gestures` bumps to `v85`)
+- **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 106 merge)
+- **Status**: `HELD` (pending Muse verification of Brief 107; uncommitted)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/106-riyad-spec-gaps`
-- **Brief**: `brief106` (Riyad sharing spec R1 gaps + §20 addendum: 3.19.0 / v84)
+- **Branch**: `antigravity/107-quran-gestures`
+- **Brief**: `brief107` (Quran gestures: 3.20.0 / v85)
 - **Base commit**: `9b179b1198de95d644a3610002d4d66efbbbd72b`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
@@ -229,3 +229,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 106** (UNCOMMITTED / PENDING MUSE VERIFY): Added shareToRiyad() + lockedSrc entry buttons (ayah in ayahSheet, tasbih milestone w/ cap note), plain audience consequence lines, 180s local video duration guard, locked verified source chip vs unverified user source vs reflection, alt-text guard, video caption/no-speech guard, rights checkbox, preview-as-audience, 2000-char limit. §20 decisions encoded (RY_SPEC20): comments R2-disabled, deepLinkOrigin https://athar.app (config only), anonDua R2-trusted-only, circles/followers before Public, videoMaxSec=180, milestoneMaxAudience=followers. Version 3.19.0 / cache v84. Lock: HELD.
 - **Brief 106 entry points final**: ayah (ayahSheet, locked quran), dua/adhkar (SCREENS.adhkar, 44px, locked Hisn), hadith (SCREENS.galerts, 44px, locked src), tasbih milestone (SCREENS.tasbih, 44px, milestone cap note), journal confirm handler (data-ry-confirm=1). Deviations: khatmah & journal inline entry buttons deferred (no existing share button surface on those screens).
 - **Brief 106** (PASS / MERGED): Local --no-ff merge f7612331357e6cfa1a439168fddc25c612c37384 to main (3.19.0 / v84). Compare: https://github.com/mamerm77/Athar-v4/compare/22800a0...f7612331357e6cfa1a439168fddc25c612c37384. Lock: FREE.
+- **Brief 107** (UNCOMMITTED / PENDING MUSE VERIFY): Both-axis dominant swipe RIGHT/UP=next LEFT/DOWN=prev (ignoring S.pageSwipeDir gate, 50px threshold), PageDown/PageUp keyboard nav (inputs ignored). Deviations: double-tap cycles zoom modes 0.90/1/1.32 (settled), pinch-in at 1x opens browse index (settled), no finger-follow bend/curl (reduced-motion respected), not-device-verified. Version 3.20.0 / cache v85. Lock: HELD.
