@@ -1942,7 +1942,7 @@ function ambStart(){ if(AMB.ctx||!S.ambient) return; const C=window.AudioContext
     AMB.timer=setTimeout(tick,k.e>-6?900+Math.random()*2600:500+Math.random()*900); }; tick(); }
 document.addEventListener('pointerdown',()=>{ if(S.ambient&&!AMB.ctx) ambStart(); else if(AMB.ctx&&AMB.ctx.state==='suspended') AMB.ctx.resume(); },{passive:true});
 /* Auto-hiding bars: scroll down to hide the bottom bar, scroll up (or tap the handle) to bring it back */
-(function(){ let last=0; const app=document.getElementById('app'); if(!app) return; const pk=document.createElement('button'); pk.className='navpeek'; pk.setAttribute('aria-label','Show menu'); pk.onclick=()=>document.body.classList.remove('navhide'); document.body.appendChild(pk);
+(function(){ let last=0; const app=document.getElementById('app'); if(!app) return; const pk=document.createElement('button'); pk.type='button'; pk.className='navpeek'; pk.textContent=L('إظهار القائمة','Show menu'); pk.setAttribute('aria-label',L('إظهار القائمة','Show menu')); pk.onclick=()=>document.body.classList.remove('navhide'); document.body.appendChild(pk);
   app.addEventListener('scroll',()=>{ if(S.navAuto===false){ document.body.classList.remove('navhide'); return; } const y=app.scrollTop, dy=y-last; if(y<30||dy<-8) document.body.classList.remove('navhide'); else if(dy>8) document.body.classList.add('navhide'); last=y; },{passive:true}); })();
 /* Live preview of a mosque: scrub through the day before applying it */
 function previewMosque(id){ const old=document.getElementById('pv'); old&&old.remove(); const a=artOf(id); if(!a) return; const d=document.createElement('div'); d.id='pv'; document.body.appendChild(d);
