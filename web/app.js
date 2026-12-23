@@ -297,7 +297,7 @@ function hm(d){ return d?fmtT(d,{hour:'2-digit',minute:'2-digit',hour12:false}):
 /* ───────── prayer times (adhan.js) ───────── */
 let ADH=null; const ADH_URL='./adhan.esm.min.js';
 loadScript('vendor/tz-lookup.js').then(()=>{ timesChanged(); }).catch(()=>{});
-import(ADH_URL).then(m=>{ ADH=m; scheduleAlerts(); if(['today','prayers','salah','ramadan','forbidden','bless','blessed','sacred','fajrmap','tracker','timetable','daytimes'].includes(cur.r)) render(); }).catch(()=>{});
+import(ADH_URL).then(m=>{ ADH=m; scheduleAlerts(); if(['today','prayers','salah','ramadan','forbidden','bless','blessed','sacred','fajrmap','tracker','timetable','daytimes','widgets'].includes(cur.r)) render(); }).catch(()=>{});
 const PKEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const METHOD_NAMES={Morocco:['المغرب','Morocco'],Algeria:['الجزائر','Algeria'],Tunisia:['تونس','Tunisia'],Jordan:['الأردن','Jordan'],Malaysia:['ماليزيا','Malaysia'],Indonesia:['إندونيسيا','Indonesia'],France:['فرنسا (UOIF)','France (UOIF)'],Russia:['روسيا','Russia'],Automatic:['تلقائي','Automatic'],Dubai:['دبي (الإمارات)','Dubai (UAE)'],MuslimWorldLeague:['رابطة العالم الإسلامي','Muslim World League'],UmmAlQura:['أم القرى (مكة)','Umm al-Qura (Makkah)'],Egyptian:['الهيئة المصرية العامة للمساحة','Egyptian General Authority'],Karachi:['جامعة العلوم الإسلامية، كراتشي','University of Islamic Sciences, Karachi'],Kuwait:['الكويت','Kuwait'],Qatar:['قطر','Qatar'],Singapore:['سنغافورة','Singapore'],Turkey:['تركيا (ديانت)','Turkey (Diyanet)'],NorthAmerica:['أمريكا الشمالية (ISNA)','North America (ISNA)'],MoonsightingCommittee:['لجنة رؤية الهلال','Moonsighting Committee'],Tehran:['طهران','Tehran'],Jafari:['الجعفري (معهد ليفا، قم)','Jafari (Leva Institute, Qum)'],Custom:['زوايا مخصصة','Custom angles']};
 const mName=m=>{ const x=METHOD_NAMES[m]; return x?L(x[0],x[1]):m; };
@@ -308,7 +308,7 @@ var _rules=null, _rulesAt=0;
 function okRules(j){ return !!(j&&j.countries&&j.zones&&j.methods&&j.default); }
 try{ const j=JSON.parse(localStorage.getItem('athar.rules')||'null'); if(okRules(j)) _rules=j; }catch(e){}
 function loadRules(){ if(Date.now()-_rulesAt<36e5) return; _rulesAt=Date.now(); fetch('./prayer-rules.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(!okRules(j)) return; const changed=JSON.stringify(j)!==JSON.stringify(_rules); _rules=j; try{ localStorage.setItem('athar.rules',JSON.stringify(j)); }catch(e){} if(changed) setTimeout(timesChanged,0); }).catch(()=>{ _rulesAt=0; }); }
-function timesChanged(){ try{ scheduleAlerts(); if(['today','prayers','salah','ramadan','forbidden','bless','blessed','sacred','fajrmap','tracker','timetable','daytimes'].includes(cur.r)) render(); }catch(e){} }
+function timesChanged(){ try{ scheduleAlerts(); if(['today','prayers','salah','ramadan','forbidden','bless','blessed','sacred','fajrmap','tracker','timetable','daytimes','widgets'].includes(cur.r)) render(); }catch(e){} }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadRules(); });
 setTimeout(loadRules,0);
 function ruleHere(){ const z=_rules&&locTZ(); if(!z) return null; return _rules.countries[_rules.zones[z]]||null; }
@@ -7326,32 +7326,20 @@ SCREENS.widgets=(el)=>{
   if(!Array.isArray(cfg.wuduSteps)||cfg.wuduSteps.length!==4) cfg.wuduSteps=[false,false,false,false];
 
   const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const now=new Date();
-  const dk=typeof dayKey==='function'?dayKey(now):now.toISOString().slice(0,10);
-  /* 10) Reset wudu steps & timestamp on a new calendar day */
-  if(cfg.wuduDate!==dk){ cfg.wuduSteps=[false,false,false,false]; cfg.wuduAt=''; cfg.wuduIso=''; cfg.wuduDate=dk; saveCfg(cfg); }
-  const isFri=now.getDay()===5;
-
-  /* 1) Real pstate() -> {cur:[key,Date], next:[key,Date]} or null */
-  const st=(typeof pstate==='function')?pstate():null;
-  const curPair=st&&Array.isArray(st.cur)?st.cur:null;
-  const nextPair=st&&Array.isArray(st.next)?st.next:null;
-  const curKey=curPair?curPair[0]:null;
-  const curDate=curPair?curPair[1]:null;
-  const nextKey=nextPair?nextPair[0]:null;
-  const nextDate=nextPair?nextPair[1]:null;
-  const nextName=nextKey?(typeof T==='function'?T(nextKey):nextKey):'';
-  const nextTimeStr=nextDate?(typeof hm==='function'?hm(nextDate):nextDate.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'';
-  const nextCdStr=nextDate?(typeof cd==='function'?cd(nextDate):`${Math.max(0,Math.round((+nextDate-Date.now())/6e4))}m`):'';
-  const minsToNext=nextDate?Math.round((+nextDate-Date.now())/6e4):null;
-  const minsSinceCur=curDate?Math.round((Date.now()-+curDate)/6e4):null;
-
-  /* 6) Real iqamahOffFor(key) + iqamahState() */
-  const iqSt=(typeof iqamahState==='function')?iqamahState():null;
-  const activeIqKey=curKey||nextKey;
-  const iqOff=(activeIqKey&&typeof iqamahOffFor==='function')?iqamahOffFor(activeIqKey):null;
-
-  /* 2) autoPhase derived from pstate cur/next + iqamahState */
+  const prayers=['fajr','dhuhr','asr','maghrib','isha'];
+  const pLabels={fajr:L('الفجر','Fajr'),dhuhr:L('الظهر','Dhuhr'),asr:L('العصر','Asr'),maghrib:L('المغرب','Maghrib'),isha:L('العشاء','Isha')};
+  const AYAH_POOL=[
+    {ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'Indeed, with hardship comes ease.',src:L('سورة الشرح 94:6','Quran 94:6')},
+    {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Unquestionably, by the remembrance of Allah hearts are assured.',src:L('سورة الرعد 13:28','Quran 13:28')},
+    {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',en:'So remember Me; I will remember you. And be grateful to Me and do not deny Me.',src:L('سورة البقرة 2:152','Quran 2:152')},
+    {ar:'وَقُل رَّبِّ زِدْنِي عِلْمًا',en:'And say, "My Lord, increase me in knowledge."',src:L('سورة طه 20:114','Quran 20:114')},
+    {ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',en:'Sufficient for us is Allah, and He is the best Disposer of affairs.',src:L('سورة آل عمران 3:173','Quran 3:173')},
+    {ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',en:'Our Lord, give us in this world that which is good and in the Hereafter that which is good.',src:L('سورة البقرة 2:201','Quran 2:201')},
+    {ar:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',en:'Allah does not charge a soul except with that within its capacity.',src:L('سورة البقرة 2:286','Quran 2:286')}
+  ];
+  const tasPhases=[L('سبحان الله','SubhanAllah'),L('الحمد لله','Alhamdulillah'),L('الله أكبر','Allahu Akbar')];
+  let stackTimer=null, compassBound=false, stackInteracting=false;
+  let dk='', now=new Date(), isFri=false, st=null, curPair=null, nextPair=null, curKey=null, curDate=null, nextKey=null, nextDate=null, nextName='', nextTimeStr='', nextCdStr='', minsToNext=null, minsSinceCur=null, iqSt=null, activeIqKey=null, iqOff=null, hijriTxt='', ram=null, isRam=false, ramPrep=false, suhIft=null, ramYear=now.getFullYear(), ramFastDone=false, trkDay={}, doneCount=0, khPages=0, khPct=0, tasDay=0, streak=0, hasLoc=false, qDeg=null, wxTxt='', lastAyah=null, ayahOfDay=AYAH_POOL[0], riyadPost=null, stackItems=[];
   const autoPhase=()=>{
     if(iqSt&&(iqSt.state==='adhan'||iqSt.state==='iqamah')) return 'pray';
     if(minsToNext!=null&&minsToNext<=15&&minsToNext>10) return 'wudu';
@@ -7362,47 +7350,53 @@ SCREENS.widgets=(el)=>{
     }
     return 'tasbih';
   };
-
-  const hijri=(typeof hijriStr==='function')?hijriStr(now):'';
-  /* 7) Real ramSt(now) -> {active,prep,toGo,day} & ramSuhIft(now) -> {suh,ift,next:{k,at,tmr}} */
-  const ram=(typeof ramSt==='function')?ramSt(now):null;
-  const isRam=!!(ram&&ram.active);
-  const ramPrep=!!(ram&&ram.prep);
-  const suhIft=(isRam&&typeof ramSuhIft==='function')?ramSuhIft(now):null;
-  const ramYear=(ram&&ram.y)||now.getFullYear();
-  const ramFastDone=!!((S.fastLog&&S.fastLog[ramYear]&&S.fastLog[ramYear][dk])||(cfg.ramFastDate===dk&&cfg.ramFastToday));
-
-  const trkDay=(S.trk&&S.trk[dk])||{};
-  const prayers=['fajr','dhuhr','asr','maghrib','isha'];
-  const pLabels={fajr:L('الفجر','Fajr'),dhuhr:L('الظهر','Dhuhr'),asr:L('العصر','Asr'),maghrib:L('المغرب','Maghrib'),isha:L('العشاء','Isha')};
-  const doneCount=prayers.filter(k=>trkDay[k]).length;
-  /* 5) Real Khatmah shape S.kh={on,pos} */
-  const khPages=(S.kh&&S.kh.on)?Math.min(604,Math.max(0,+S.kh.pos||0)):0;
-  const khPct=Math.round(Math.min(100,khPages*100/604));
-  const tasDay=(S.tasDay&&S.tasDay[dk])||0;
-  const streak=(()=>{ let n=0; const d=new Date(now); for(let i=0;i<365;i++){ const k=typeof dayKey==='function'?dayKey(d):d.toISOString().slice(0,10); if(S.exc&&S.exc[k]){ d.setDate(d.getDate()-1); continue; } const t=(S.trk||{})[k]||{}; if(prayers.some(x=>t[x])){ n++; d.setDate(d.getDate()-1); } else break; } return n; })();
-  /* 4) Real S.loc.{lat,lng} & qiblaDeg() with no args */
-  const hasLoc=!!(S.loc&&typeof S.loc.lat==='number'&&typeof S.loc.lng==='number');
-  const qDeg=(hasLoc&&typeof qiblaDeg==='function')?Math.round(qiblaDeg()):null;
-  /* 3) Real cached Open-Meteo S.wx.cur.temperature_2m + S.wx.at (<3h fresh) */
-  const wxCur=S.wx&&S.wx.cur;
-  const wxFresh=!!(wxCur&&S.wx.at&&Date.now()-S.wx.at<3*3600e3&&wxCur.temperature_2m!=null);
-  const wxTxt=wxFresh?`${Math.round(wxCur.temperature_2m)}°C · Open-Meteo`:'';
-  const lastAyah=S.last&&S.last.s?{s:+S.last.s,v:+S.last.v||1}:null;
-  /* 9) Deterministic day-of-year rotation over small sourced ayah set */
-  const AYAH_POOL=[
-    {ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'Indeed, with hardship comes ease.',src:L('سورة الشرح 94:6','Quran 94:6')},
-    {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Unquestionably, by the remembrance of Allah hearts are assured.',src:L('سورة الرعد 13:28','Quran 13:28')},
-    {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',en:'So remember Me; I will remember you. And be grateful to Me and do not deny Me.',src:L('سورة البقرة 2:152','Quran 2:152')},
-    {ar:'وَقُل رَّبِّ زِدْنِي عِلْمًا',en:'And say, "My Lord, increase me in knowledge."',src:L('سورة طه 20:114','Quran 20:114')},
-    {ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',en:'Sufficient for us is Allah, and He is the best Disposer of affairs.',src:L('سورة آل عمران 3:173','Quran 3:173')},
-    {ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',en:'Our Lord, give us in this world that which is good and in the Hereafter that which is good.',src:L('سورة البقرة 2:201','Quran 2:201')},
-    {ar:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',en:'Allah does not charge a soul except with that within its capacity.',src:L('سورة البقرة 2:286','Quran 2:286')}
-  ];
-  const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
-  const ayahOfDay=AYAH_POOL[Math.abs(doy)%AYAH_POOL.length];
-  const riyadPost=(typeof ryPosts==='function'&&ryPosts().length)?ryPosts()[0]:null;
-  const tasPhases=[L('سبحان الله','SubhanAllah'),L('الحمد لله','Alhamdulillah'),L('الله أكبر','Allahu Akbar')];
+  const refreshLive=()=>{
+    now=new Date();
+    dk=typeof dayKey==='function'?dayKey(now):now.toISOString().slice(0,10);
+    if(cfg.wuduDate!==dk){ cfg.wuduSteps=[false,false,false,false]; cfg.wuduAt=''; cfg.wuduIso=''; cfg.wuduDate=dk; saveCfg(cfg); }
+    isFri=now.getDay()===5;
+    st=(typeof pstate==='function')?pstate():null;
+    curPair=st&&Array.isArray(st.cur)?st.cur:null;
+    nextPair=st&&Array.isArray(st.next)?st.next:null;
+    curKey=curPair?curPair[0]:null; curDate=curPair?curPair[1]:null;
+    nextKey=nextPair?nextPair[0]:null; nextDate=nextPair?nextPair[1]:null;
+    nextName=nextKey?(typeof T==='function'?T(nextKey):nextKey):'';
+    nextTimeStr=nextDate?(typeof hm==='function'?hm(nextDate):nextDate.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'';
+    nextCdStr=nextDate?(typeof cd==='function'?cd(nextDate):`${Math.max(0,Math.round((+nextDate-Date.now())/6e4))}m`):'';
+    minsToNext=nextDate?Math.round((+nextDate-Date.now())/6e4):null;
+    minsSinceCur=curDate?Math.round((Date.now()-+curDate)/6e4):null;
+    iqSt=(typeof iqamahState==='function')?iqamahState():null;
+    activeIqKey=curKey||nextKey;
+    iqOff=(activeIqKey&&typeof iqamahOffFor==='function')?iqamahOffFor(activeIqKey):null;
+    hijriTxt=(typeof window.hijri==='function')?window.hijri(now):(typeof hijri==='function'?hijri(now):'');
+    ram=(typeof ramSt==='function')?ramSt(now):null;
+    isRam=!!(ram&&ram.active);
+    ramPrep=!!(ram&&ram.prep);
+    suhIft=(isRam&&typeof ramSuhIft==='function')?ramSuhIft(now):null;
+    ramYear=(ram&&ram.y)||now.getFullYear();
+    ramFastDone=!!((S.fastLog&&S.fastLog[ramYear]&&S.fastLog[ramYear][dk])||(cfg.ramFastDate===dk&&cfg.ramFastToday));
+    trkDay=(S.trk&&S.trk[dk])||{};
+    doneCount=prayers.filter(k=>trkDay[k]).length;
+    khPages=(S.kh&&S.kh.on)?Math.min(604,Math.max(0,+S.kh.pos||0)):0;
+    khPct=Math.round(Math.min(100,khPages*100/604));
+    tasDay=(S.tasDay&&S.tasDay[dk])||0;
+    streak=(()=>{ let n=0; const d=new Date(now); for(let i=0;i<365;i++){ const k=typeof dayKey==='function'?dayKey(d):d.toISOString().slice(0,10); if(S.exc&&S.exc[k]){ d.setDate(d.getDate()-1); continue; } const t=(S.trk||{})[k]||{}; if(prayers.some(x=>t[x])){ n++; d.setDate(d.getDate()-1); } else break; } return n; })();
+    hasLoc=!!(S.loc&&typeof S.loc.lat==='number'&&typeof S.loc.lng==='number');
+    qDeg=(hasLoc&&typeof qiblaDeg==='function')?Math.round(qiblaDeg()):null;
+    const wxCur=S.wx&&S.wx.cur;
+    const wxFresh=!!(wxCur&&S.wx.at&&Date.now()-S.wx.at<3*3600e3&&wxCur.temperature_2m!=null);
+    wxTxt=wxFresh?`${Math.round(wxCur.temperature_2m)}°C · Open-Meteo`:'';
+    lastAyah=S.last&&S.last.s?{s:+S.last.s,v:+S.last.v||1}:null;
+    const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+    ayahOfDay=AYAH_POOL[Math.abs(doy)%AYAH_POOL.length];
+    riyadPost=(typeof ryPosts==='function'&&ryPosts().length)?ryPosts()[0]:null;
+    stackItems=[
+      {id:'next',label:L('الصلاة القادمة','Next Prayer'),val:nextName?`${nextName}${nextTimeStr?' · '+nextTimeStr:''}${nextCdStr?' ('+nextCdStr+')':''}`:L('اضبط الموقع لعرض المواقيت','Set location for times'),go:'salah'},
+      {id:'phase',label:L('المرحلة الحالية','Current Phase'),val:({wudu:L('وضوء (-15د)','Wudu (-15m)'),walk:L('مشي للمسجد (-10د)','Walk to masjid (-10m)'),pray:L('الأذان / الإقامة','Adhan / Iqama'),quran:L('قراءة القرآن','Reading Qur’an'),tasbih:L('التسبيح بعد الصلاة','Post-prayer Tasbih')})[autoPhase()],go:'widgets'},
+      ...(isFri?[{id:'fri',label:L('تذكير الجمعة','Friday Reminder'),val:L('سورة الكهف والصدقة والصلاة على النبي ﷺ','Surah Al-Kahf, charity & salawat'),go:'adhkar'}]:[]),
+      ...(isRam?[{id:'ram',label:L('رمضان','Ramadan'),val:suhIft&&suhIft.next?`${suhIft.next.k==='suh'?L('السحور','Suhoor'):L('الإفطار','Iftar')} · ${typeof hm==='function'?hm(suhIft.next.at):''}`:L('متابعة السحور والإفطار والصيام','Suhoor, iftar & fast check'),go:'ramadan'}]:[])
+    ];
+  };
 
   const silSvg=k=>{
     const svgs={
@@ -7415,13 +7409,7 @@ SCREENS.widgets=(el)=>{
     return svgs[k]||'';
   };
 
-  const stackItems=[
-    {id:'next',label:L('الصلاة القادمة','Next Prayer'),val:nextName?`${nextName}${nextTimeStr?' · '+nextTimeStr:''}${nextCdStr?' ('+nextCdStr+')':''}`:L('اضبط الموقع لعرض المواقيت','Set location for times'),go:'salah'},
-    {id:'phase',label:L('المرحلة الحالية','Current Phase'),val:({wudu:L('وضوء (-15د)','Wudu (-15m)'),walk:L('مشي للمسجد (-10د)','Walk to masjid (-10m)'),pray:L('الأذان / الإقامة','Adhan / Iqama'),quran:L('قراءة القرآن','Reading Qur’an'),tasbih:L('التسبيح بعد الصلاة','Post-prayer Tasbih')})[autoPhase()],go:'widgets'},
-    ...(isFri?[{id:'fri',label:L('تذكير الجمعة','Friday Reminder'),val:L('سورة الكهف والصدقة والصلاة على النبي ﷺ','Surah Al-Kahf, charity & salawat'),go:'adhkar'}]:[]),
-    ...(isRam?[{id:'ram',label:L('رمضان','Ramadan'),val:suhIft&&suhIft.next?`${suhIft.next.k==='suh'?L('السحور','Suhoor'):L('الإفطار','Iftar')} · ${typeof hm==='function'?hm(suhIft.next.at):''}`:L('متابعة السحور والإفطار والصيام','Suhoor, iftar & fast check'),go:'ramadan'}]:[])
-  ];
-  let stackTimer=null, compassBound=false, stackInteracting=false;
+
 
   const remMeta={
     wudu:{title:L('الوضوء (-15 دقيقة)','Wudu (-15 min)'),sub:L('قائمة خطوات + ملاحظة توفير الماء','Checklist + water-saving note'),go:'adhkar'},
@@ -7460,6 +7448,7 @@ SCREENS.widgets=(el)=>{
   };
 
   const draw=()=>{
+    refreshLive();
     const si=cfg.stackIdx%stackItems.length;
     const sItem=stackItems[si];
     const visibleOrder=cfg.order.filter(k=>!cfg.disabled.includes(k));
@@ -7486,7 +7475,7 @@ SCREENS.widgets=(el)=>{
 
         <div class="wg-gallery wg-sz-${esc(cfg.size)}">
           <div class="wg-tile wg-sky">
-            <div class="between"><span class="tag">${L('السماء الحية','Living sky')}</span><span class="note">${hijri?esc(hijri):L('التاريخ الهجري غير متوفر','Hijri unavailable')}</span></div>
+            <div class="between"><span class="tag">${L('السماء الحية','Living sky')}</span><span class="note">${hijriTxt?esc(hijriTxt):L('التاريخ الهجري غير متوفر','Hijri unavailable')}</span></div>
             <div style="font-size:20px;font-weight:700;margin:8px 0">${nextName?`${esc(nextName)}${nextTimeStr?' · '+esc(nextTimeStr):''}`:L('مواقيت الصلاة','Prayer times')}</div>
             <div class="note">${nextDate?`${esc(nextCdStr)}`:L('اضبط الموقع لعرض العدّ التنازلي','Set location for countdown')}${wxTxt?` · ${esc(wxTxt)}`:` · ${L('الطقس غير متوفر','Weather unavailable')}`}</div>
             <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="salah" style="min-height:44px">${L('الصلاة','Prayers')}</button><button type="button" class="btn s2 sm" data-goto="today" style="min-height:44px">${L('اليوم','Today')}</button></div>
