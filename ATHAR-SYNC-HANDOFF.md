@@ -155,3 +155,5 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 051** (verify-only PASS): Verified mpSeek, ±10s seek, aria-valuetext slider a11y, prev/next surah, queue reorder/clear, S.nextSurah. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 
 - **Brief 052** (verify-only PASS): Verified MPSLUG (5 timed reciters), mpWordLoop CSS Highlights API, honest ayah-only fallback label. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+
+- **Brief 053** (verify-only PASS): Verified slpSet fade-out/cancel/+5m extend/end-of-surah, mpSpeed persistence (S.aRate). No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
