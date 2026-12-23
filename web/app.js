@@ -7328,39 +7328,81 @@ SCREENS.widgets=(el)=>{
   const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now=new Date();
   const dk=typeof dayKey==='function'?dayKey(now):now.toISOString().slice(0,10);
+  /* 10) Reset wudu steps & timestamp on a new calendar day */
+  if(cfg.wuduDate!==dk){ cfg.wuduSteps=[false,false,false,false]; cfg.wuduAt=''; cfg.wuduIso=''; cfg.wuduDate=dk; saveCfg(cfg); }
   const isFri=now.getDay()===5;
-  const st=(typeof pState==='function')?pState(now):null;
-  const nextP=st&&st.next?st.next:null;
-  const nextName=nextP&&typeof nextP.n==='string'?nextP.n:(nextP&&nextP.name?nextP.name:'');
-  const nextAt=nextP&&(nextP.at||nextP.t||nextP[1]);
-  const minsToNext=(nextAt&&!isNaN(+new Date(nextAt)))?Math.round((+new Date(nextAt)-Date.now())/6e4):null;
+
+  /* 1) Real pstate() -> {cur:[key,Date], next:[key,Date]} or null */
+  const st=(typeof pstate==='function')?pstate():null;
+  const curPair=st&&Array.isArray(st.cur)?st.cur:null;
+  const nextPair=st&&Array.isArray(st.next)?st.next:null;
+  const curKey=curPair?curPair[0]:null;
+  const curDate=curPair?curPair[1]:null;
+  const nextKey=nextPair?nextPair[0]:null;
+  const nextDate=nextPair?nextPair[1]:null;
+  const nextName=nextKey?(typeof T==='function'?T(nextKey):nextKey):'';
+  const nextTimeStr=nextDate?(typeof hm==='function'?hm(nextDate):nextDate.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'';
+  const nextCdStr=nextDate?(typeof cd==='function'?cd(nextDate):`${Math.max(0,Math.round((+nextDate-Date.now())/6e4))}m`):'';
+  const minsToNext=nextDate?Math.round((+nextDate-Date.now())/6e4):null;
+  const minsSinceCur=curDate?Math.round((Date.now()-+curDate)/6e4):null;
+
+  /* 6) Real iqamahOffFor(key) + iqamahState() */
+  const iqSt=(typeof iqamahState==='function')?iqamahState():null;
+  const activeIqKey=curKey||nextKey;
+  const iqOff=(activeIqKey&&typeof iqamahOffFor==='function')?iqamahOffFor(activeIqKey):null;
+
+  /* 2) autoPhase derived from pstate cur/next + iqamahState */
+  const autoPhase=()=>{
+    if(iqSt&&(iqSt.state==='adhan'||iqSt.state==='iqamah')) return 'pray';
+    if(minsToNext!=null&&minsToNext<=15&&minsToNext>10) return 'wudu';
+    if(minsToNext!=null&&minsToNext<=10&&minsToNext>=0) return 'walk';
+    if(minsSinceCur!=null&&iqOff!=null){
+      if(minsSinceCur>=0&&minsSinceCur<=iqOff+10) return 'pray';
+      if(minsSinceCur>iqOff+10&&minsSinceCur<=iqOff+25) return 'quran';
+    }
+    return 'tasbih';
+  };
+
   const hijri=(typeof hijriStr==='function')?hijriStr(now):'';
+  /* 7) Real ramSt(now) -> {active,prep,toGo,day} & ramSuhIft(now) -> {suh,ift,next:{k,at,tmr}} */
   const ram=(typeof ramSt==='function')?ramSt(now):null;
-  const isRam=!!(ram&&(ram.on||ram.isRamadan||ram.active));
+  const isRam=!!(ram&&ram.active);
+  const ramPrep=!!(ram&&ram.prep);
+  const suhIft=(isRam&&typeof ramSuhIft==='function')?ramSuhIft(now):null;
+  const ramYear=(ram&&ram.y)||now.getFullYear();
+  const ramFastDone=!!((S.fastLog&&S.fastLog[ramYear]&&S.fastLog[ramYear][dk])||(cfg.ramFastDate===dk&&cfg.ramFastToday));
+
   const trkDay=(S.trk&&S.trk[dk])||{};
   const prayers=['fajr','dhuhr','asr','maghrib','isha'];
   const pLabels={fajr:L('الفجر','Fajr'),dhuhr:L('الظهر','Dhuhr'),asr:L('العصر','Asr'),maghrib:L('المغرب','Maghrib'),isha:L('العشاء','Isha')};
   const doneCount=prayers.filter(k=>trkDay[k]).length;
-  const khPages=(S.kh&&Array.isArray(S.kh.pages))?S.kh.pages.length:0;
+  /* 5) Real Khatmah shape S.kh={on,pos} */
+  const khPages=(S.kh&&S.kh.on)?Math.min(604,Math.max(0,+S.kh.pos||0)):0;
   const khPct=Math.round(Math.min(100,khPages*100/604));
   const tasDay=(S.tasDay&&S.tasDay[dk])||0;
   const streak=(()=>{ let n=0; const d=new Date(now); for(let i=0;i<365;i++){ const k=typeof dayKey==='function'?dayKey(d):d.toISOString().slice(0,10); if(S.exc&&S.exc[k]){ d.setDate(d.getDate()-1); continue; } const t=(S.trk||{})[k]||{}; if(prayers.some(x=>t[x])){ n++; d.setDate(d.getDate()-1); } else break; } return n; })();
-  const hasLoc=!!(S.loc&&typeof S.loc.lat==='number'&&typeof S.loc.lon==='number');
-  const qDeg=(hasLoc&&typeof qiblaDeg==='function')?Math.round(qiblaDeg(S.loc.lat,S.loc.lon)):null;
-  const wxTxt=(()=>{ try{ if(typeof wxNow==='function'){ const w=wxNow(); if(w&&w.t!=null) return `${Math.round(w.t)}°C`; } }catch(e){} return ''; })();
+  /* 4) Real S.loc.{lat,lng} & qiblaDeg() with no args */
+  const hasLoc=!!(S.loc&&typeof S.loc.lat==='number'&&typeof S.loc.lng==='number');
+  const qDeg=(hasLoc&&typeof qiblaDeg==='function')?Math.round(qiblaDeg()):null;
+  /* 3) Real cached Open-Meteo S.wx.cur.temperature_2m + S.wx.at (<3h fresh) */
+  const wxCur=S.wx&&S.wx.cur;
+  const wxFresh=!!(wxCur&&S.wx.at&&Date.now()-S.wx.at<3*3600e3&&wxCur.temperature_2m!=null);
+  const wxTxt=wxFresh?`${Math.round(wxCur.temperature_2m)}°C · Open-Meteo`:'';
   const lastAyah=S.last&&S.last.s?{s:+S.last.s,v:+S.last.v||1}:null;
-  const ayahOfDay={ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'Indeed, with hardship comes ease.',src:L('سورة الشرح 94:6','Quran 94:6')};
+  /* 9) Deterministic day-of-year rotation over small sourced ayah set */
+  const AYAH_POOL=[
+    {ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'Indeed, with hardship comes ease.',src:L('سورة الشرح 94:6','Quran 94:6')},
+    {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Unquestionably, by the remembrance of Allah hearts are assured.',src:L('سورة الرعد 13:28','Quran 13:28')},
+    {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',en:'So remember Me; I will remember you. And be grateful to Me and do not deny Me.',src:L('سورة البقرة 2:152','Quran 2:152')},
+    {ar:'وَقُل رَّبِّ زِدْنِي عِلْمًا',en:'And say, "My Lord, increase me in knowledge."',src:L('سورة طه 20:114','Quran 20:114')},
+    {ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',en:'Sufficient for us is Allah, and He is the best Disposer of affairs.',src:L('سورة آل عمران 3:173','Quran 3:173')},
+    {ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',en:'Our Lord, give us in this world that which is good and in the Hereafter that which is good.',src:L('سورة البقرة 2:201','Quran 2:201')},
+    {ar:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',en:'Allah does not charge a soul except with that within its capacity.',src:L('سورة البقرة 2:286','Quran 2:286')}
+  ];
+  const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+  const ayahOfDay=AYAH_POOL[Math.abs(doy)%AYAH_POOL.length];
   const riyadPost=(typeof ryPosts==='function'&&ryPosts().length)?ryPosts()[0]:null;
   const tasPhases=[L('سبحان الله','SubhanAllah'),L('الحمد لله','Alhamdulillah'),L('الله أكبر','Allahu Akbar')];
-
-  const autoPhase=()=>{
-    if(minsToNext!=null&&minsToNext<=15&&minsToNext>10) return 'wudu';
-    if(minsToNext!=null&&minsToNext<=10&&minsToNext>0) return 'walk';
-    if(minsToNext!=null&&minsToNext<=0&&minsToNext>=-15) return 'pray';
-    if(minsToNext!=null&&minsToNext<-15&&minsToNext>=-30) return 'quran';
-    return 'tasbih';
-  };
-  const currentPhase=cfg.activeRem||autoPhase();
 
   const silSvg=k=>{
     const svgs={
@@ -7374,12 +7416,12 @@ SCREENS.widgets=(el)=>{
   };
 
   const stackItems=[
-    {id:'next',label:L('الصلاة القادمة','Next Prayer'),val:nextName?`${nextName}${minsToNext!=null?' · '+num(Math.max(0,minsToNext))+' '+L('د','m'):''}`:L('اضبط الموقع لعرض المواقيت','Set location for times'),go:'salah'},
+    {id:'next',label:L('الصلاة القادمة','Next Prayer'),val:nextName?`${nextName}${nextTimeStr?' · '+nextTimeStr:''}${nextCdStr?' ('+nextCdStr+')':''}`:L('اضبط الموقع لعرض المواقيت','Set location for times'),go:'salah'},
     {id:'phase',label:L('المرحلة الحالية','Current Phase'),val:({wudu:L('وضوء (-15د)','Wudu (-15m)'),walk:L('مشي للمسجد (-10د)','Walk to masjid (-10m)'),pray:L('الأذان / الإقامة','Adhan / Iqama'),quran:L('قراءة القرآن','Reading Qur’an'),tasbih:L('التسبيح بعد الصلاة','Post-prayer Tasbih')})[autoPhase()],go:'widgets'},
     ...(isFri?[{id:'fri',label:L('تذكير الجمعة','Friday Reminder'),val:L('سورة الكهف والصدقة والصلاة على النبي ﷺ','Surah Al-Kahf, charity & salawat'),go:'adhkar'}]:[]),
-    ...(isRam?[{id:'ram',label:L('رمضان','Ramadan'),val:L('متابعة السحور والإفطار والصيام','Suhoor, iftar & fast check'),go:'ramadan'}]:[])
+    ...(isRam?[{id:'ram',label:L('رمضان','Ramadan'),val:suhIft&&suhIft.next?`${suhIft.next.k==='suh'?L('السحور','Suhoor'):L('الإفطار','Iftar')} · ${typeof hm==='function'?hm(suhIft.next.at):''}`:L('متابعة السحور والإفطار والصيام','Suhoor, iftar & fast check'),go:'ramadan'}]:[])
   ];
-  let stackTimer=null, compassBound=false;
+  let stackTimer=null, compassBound=false, stackInteracting=false;
 
   const remMeta={
     wudu:{title:L('الوضوء (-15 دقيقة)','Wudu (-15 min)'),sub:L('قائمة خطوات + ملاحظة توفير الماء','Checklist + water-saving note'),go:'adhkar'},
@@ -7403,7 +7445,7 @@ SCREENS.widgets=(el)=>{
         <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="adhkar" style="min-height:44px">${L('فتح الأذكار','Open Adhkar')}</button><button type="button" class="btn s2 sm" data-goto="settings" style="min-height:44px">${L('إعداد الموقع/المسجد','Setup location/mosque')}</button></div>`;
     }
     if(k==='pray'){
-      const iqama=S.iqama&&S.iqama.mins?`${num(S.iqama.mins)} ${L('د','min')}`:L('غير مضبوط','Not set');
+      const iqama=iqOff!=null?`${num(iqOff)} ${L('د بعد الأذان (تقدير/إعداد التطبيق — غير مؤكد من المسجد)','min after adhan (app estimate/setting — not mosque-confirmed)')}`:L('غير مضبوط','Not set');
       return `<p class="note" style="margin:4px 0">${L('تذكير: فعّل الوضع الصامت قبل الدخول في الصلاة.','Reminder: switch phone to silent mode before prayer.')} · ${L('الإقامة:','Iqama:')} <b>${iqama}</b></p>
         <div class="row" style="gap:6px;flex-wrap:wrap">${prayers.map(p=>`<button type="button" class="chip ${trkDay[p]?'on':''}" data-wg-ptick="${p}" style="min-height:44px">${trkDay[p]?'✓ ':''}${pLabels[p]}</button>`).join('')}</div>`;
     }
@@ -7420,9 +7462,12 @@ SCREENS.widgets=(el)=>{
   const draw=()=>{
     const si=cfg.stackIdx%stackItems.length;
     const sItem=stackItems[si];
-    const activeRem=cfg.activeRem||autoPhase();
     const visibleOrder=cfg.order.filter(k=>!cfg.disabled.includes(k));
+    const wantRem=cfg.activeRem||autoPhase();
+    const activeRem=visibleOrder.includes(wantRem)?wantRem:(visibleOrder[0]||'');
     const ringDash=Math.round((khPct/100)*188.5);
+    const fmtTime=d=>d?(typeof hm==='function'?hm(d):new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'';
+    const ramText=isRam?(suhIft?`${L('السحور:','Suhoor:')} ${fmtTime(suhIft.suh)} · ${L('الإفطار:','Iftar:')} ${fmtTime(suhIft.ift)}${suhIft.next?` · ${L('القادم:','Next:')} ${suhIft.next.k==='suh'?L('السحور','Suhoor'):L('الإفطار','Iftar')} (${typeof cd==='function'?cd(suhIft.next.at):fmtTime(suhIft.next.at)})`:''}`:L('رمضان نشط — تابع الصيام اليوم','Ramadan active — tick today’s fast')):(ramPrep&&ram.toGo!=null?`${L('متبقي على رمضان:','Ramadan in:')} ${num(ram.toGo)} ${L('يوم','days')}`:L('ليس رمضان الآن — يظهر العد التنازلي تلقائياً عند دخول الشهر.','Not currently Ramadan — countdown activates when the month begins.'));
     el.innerHTML=`<div class="scr wg-scr" style="padding-bottom:120px">
       ${title(L('الأدوات المصغّرة (معاينة ويب/PWA)','Widgets (Web/PWA preview)'),L('بديل ويب محلي — ليست أدوات iOS/Android/Watch أصلية','Local web fallback — NOT native iOS/Android/Watch widgets'))}
       <div class="card wg-honest">
@@ -7442,19 +7487,19 @@ SCREENS.widgets=(el)=>{
         <div class="wg-gallery wg-sz-${esc(cfg.size)}">
           <div class="wg-tile wg-sky">
             <div class="between"><span class="tag">${L('السماء الحية','Living sky')}</span><span class="note">${hijri?esc(hijri):L('التاريخ الهجري غير متوفر','Hijri unavailable')}</span></div>
-            <div style="font-size:20px;font-weight:700;margin:8px 0">${nextName?esc(nextName):L('مواقيت الصلاة','Prayer times')}</div>
-            <div class="note">${minsToNext!=null?`${L('بعد','In')} ${num(Math.max(0,minsToNext))} ${L('دقيقة','min')}`:L('اضبط الموقع لعرض العدّ التنازلي','Set location for countdown')}${wxTxt?` · ${wxTxt}`:` · ${L('الطقس غير متوفر','Weather unavailable')}`}</div>
+            <div style="font-size:20px;font-weight:700;margin:8px 0">${nextName?`${esc(nextName)}${nextTimeStr?' · '+esc(nextTimeStr):''}`:L('مواقيت الصلاة','Prayer times')}</div>
+            <div class="note">${nextDate?`${esc(nextCdStr)}`:L('اضبط الموقع لعرض العدّ التنازلي','Set location for countdown')}${wxTxt?` · ${esc(wxTxt)}`:` · ${L('الطقس غير متوفر','Weather unavailable')}`}</div>
             <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="salah" style="min-height:44px">${L('الصلاة','Prayers')}</button><button type="button" class="btn s2 sm" data-goto="today" style="min-height:44px">${L('اليوم','Today')}</button></div>
           </div>
 
           <div class="wg-tile">
-            <div class="between"><span class="tag">${L('المجموعة الذكية','Smart Stack')}</span><span class="note">${num(si+1)}/${num(stackItems.length)}</span></div>
-            <div style="margin:8px 0" aria-live="polite"><b>${esc(sItem.label)}</b><p class="note" style="margin:4px 0">${esc(sItem.val)}</p></div>
+            <div class="between"><span class="tag">${L('المجموعة الذكية','Smart Stack')}</span><span class="note" data-wg-stack-idx>${num(si+1)}/${num(stackItems.length)}</span></div>
+            <div style="margin:8px 0" aria-live="polite" data-wg-stack-body><b>${esc(sItem.label)}</b><p class="note" style="margin:4px 0">${esc(sItem.val)}</p></div>
             <div class="row" style="gap:6px;flex-wrap:wrap">
               <button type="button" class="chip" data-wg-sprev style="min-height:44px" aria-label="${L('السابق','Previous')}">‹</button>
               <button type="button" class="chip" data-wg-spause style="min-height:44px">${(cfg.stackPaused||reduced)?L('تشغيل','Resume'):L('إيقاف','Pause')}</button>
               <button type="button" class="chip" data-wg-snext style="min-height:44px" aria-label="${L('التالي','Next')}">›</button>
-              <button type="button" class="btn s2 sm" data-goto="${sItem.go}" style="min-height:44px">${L('فتح','Open')}</button>
+              <button type="button" class="btn s2 sm" data-wg-sopen data-goto="${sItem.go}" style="min-height:44px">${L('فتح','Open')}</button>
             </div>
           </div>
         </div>
@@ -7501,8 +7546,8 @@ SCREENS.widgets=(el)=>{
 
         <div class="card">
           <b>${L('رمضان (السحور / الإفطار)','Ramadan (Suhoor / Iftar)')}</b>
-          <p class="note" style="margin:6px 0">${isRam?L('رمضان نشط — تابع الصيام اليوم','Ramadan active — tick today’s fast'):L('ليس رمضان الآن — يظهر العد التنازلي تلقائياً عند دخول الشهر.','Not currently Ramadan — countdown activates when the month begins.')}</p>
-          <div class="row" style="gap:8px;flex-wrap:wrap">${isRam?`<button type="button" class="chip ${cfg.ramFastToday?'on':''}" data-wg-fast style="min-height:44px">${cfg.ramFastToday?'✓ ':''}${L('صمت اليوم','Fasted today')}</button>`:''}<button type="button" class="btn s2 sm" data-goto="ramadan" style="min-height:44px">${L('رمضان','Ramadan')}</button></div>
+          <p class="note" style="margin:6px 0">${esc(ramText)}</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">${isRam?`<button type="button" class="chip ${ramFastDone?'on':''}" data-wg-fast style="min-height:44px">${ramFastDone?'✓ ':''}${L('صمت اليوم','Fasted today')}</button>`:''}<button type="button" class="btn s2 sm" data-goto="ramadan" style="min-height:44px">${L('رمضان','Ramadan')}</button></div>
         </div>
 
         <div class="card">
@@ -7544,12 +7589,12 @@ SCREENS.widgets=(el)=>{
     el.querySelectorAll('[data-wg-up]').forEach(b=>b.onclick=()=>{ const k=b.dataset.wgUp, i=cfg.order.indexOf(k); if(i>0){ [cfg.order[i-1],cfg.order[i]]=[cfg.order[i],cfg.order[i-1]]; saveCfg(cfg); draw(); } });
     el.querySelectorAll('[data-wg-dn]').forEach(b=>b.onclick=()=>{ const k=b.dataset.wgDn, i=cfg.order.indexOf(k); if(i>=0&&i<cfg.order.length-1){ [cfg.order[i+1],cfg.order[i]]=[cfg.order[i],cfg.order[i+1]]; saveCfg(cfg); draw(); } });
     el.querySelectorAll('[data-wg-wstep]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.wgWstep; cfg.wuduSteps[i]=!cfg.wuduSteps[i]; saveCfg(cfg); draw(); });
-    const wb=$('[data-wg-wudu]',el); if(wb) wb.onclick=()=>{ cfg.wuduAt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(15);}catch(e){} draw(); };
+    const wb=$('[data-wg-wudu]',el); if(wb) wb.onclick=()=>{ const n=new Date(); cfg.wuduIso=n.toISOString(); cfg.wuduDate=dk; cfg.wuduAt=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(15);}catch(e){} draw(); };
     el.querySelectorAll('[data-wg-ptick]').forEach(b=>b.onclick=()=>{ const p=b.dataset.wgPtick; S.trk=S.trk||{}; S.trk[dk]=S.trk[dk]||{}; S.trk[dk][p]=!S.trk[dk][p]; save(); draw(); });
     const tb=$('[data-wg-tas]',el); if(tb) tb.onclick=()=>{ cfg.tasbihCount++; if(cfg.tasbihCount>=33){ cfg.tasbihCount=0; cfg.tasbihPhase=(cfg.tasbihPhase+1)%3; } S.tasDay=S.tasDay||{}; S.tasDay[dk]=(S.tasDay[dk]||0)+1; save(); saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(12);}catch(e){} draw(); };
     const tr=$('[data-wg-tas-rst]',el); if(tr) tr.onclick=()=>{ cfg.tasbihCount=0; cfg.tasbihPhase=0; saveCfg(cfg); draw(); };
     $('[data-wg-ayah]',el).onclick=()=>{ cfg.ayahReveal=!cfg.ayahReveal; saveCfg(cfg); draw(); };
-    const fb=$('[data-wg-fast]',el); if(fb) fb.onclick=()=>{ cfg.ramFastToday=!cfg.ramFastToday; saveCfg(cfg); draw(); };
+    const fb=$('[data-wg-fast]',el); if(fb) fb.onclick=()=>{ const next=!ramFastDone; cfg.ramFastToday=next; cfg.ramFastDate=dk; saveCfg(cfg); S.fastLog=S.fastLog||{}; S.fastLog[ramYear]=S.fastLog[ramYear]||{}; if(next) S.fastLog[ramYear][dk]=true; else delete S.fastLog[ramYear][dk]; save(); draw(); };
     $('[data-wg-dua]',el).onclick=()=>{ cfg.duaCount++; saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(10);}catch(e){} draw(); };
     $('[data-wg-dua-rst]',el).onclick=()=>{ cfg.duaCount=0; saveCfg(cfg); draw(); };
     $('[data-wg-amin]',el).onclick=()=>{ cfg.riyadAmin=!cfg.riyadAmin; saveCfg(cfg); draw(); };
@@ -7561,9 +7606,22 @@ SCREENS.widgets=(el)=>{
       else if(typeof DeviceOrientationEvent!=='undefined') bind();
       else if(out) out.textContent=L('الحساس غير مدعوم على هذا الجهاز.','Sensor not supported on this device.');
     };
+    const scrEl=el.querySelector('.wg-scr');
+    if(scrEl){
+      scrEl.addEventListener('focusin',()=>{ stackInteracting=true; });
+      scrEl.addEventListener('focusout',()=>{ stackInteracting=false; });
+      scrEl.addEventListener('pointerdown',()=>{ stackInteracting=true; setTimeout(()=>{ stackInteracting=false; },4000); });
+    }
+    const updateStackDom=()=>{
+      const i=cfg.stackIdx%stackItems.length, it=stackItems[i];
+      const body=$('[data-wg-stack-body]',el), idxEl=$('[data-wg-stack-idx]',el), openEl=$('[data-wg-sopen]',el);
+      if(body) body.innerHTML=`<b>${esc(it.label)}</b><p class="note" style="margin:4px 0">${esc(it.val)}</p>`;
+      if(idxEl) idxEl.textContent=`${num(i+1)}/${num(stackItems.length)}`;
+      if(openEl) openEl.setAttribute('data-goto',it.go);
+    };
     if(stackTimer) clearInterval(stackTimer);
     if(!cfg.stackPaused&&!reduced&&stackItems.length>1){
-      stackTimer=setInterval(()=>{ if(!document.body.contains(el)||!el.querySelector('.wg-scr')){ clearInterval(stackTimer); return; } cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); draw(); },8000);
+      stackTimer=setInterval(()=>{ if(!document.body.contains(el)||!el.querySelector('.wg-scr')){ clearInterval(stackTimer); return; } if(stackInteracting) return; cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); updateStackDom(); },8000);
     }
   };
   draw();
