@@ -2885,7 +2885,14 @@ SCREENS.printed=(el,p)=>{
     vs.forEach(x=>{ const n=(S.hz.mist[x.s+':'+x.v]||[]).length; if(n) hzl.insertAdjacentHTML('beforeend',`<div style="position:fixed;left:${c.x+x.m[0]*c.w+6}px;top:${c.y+x.m[1]*c.h-22}px;min-width:18px;height:18px;border-radius:9px;background:#d9484e;color:#fff;font:700 11px system-ui;display:grid;place-items:center;box-shadow:0 0 0 2px #fff">${n}</div>`); });
     const cv=vs[HZ.rev-1];
     hzb.innerHTML=`<div class="chips" style="padding-bottom:8px">${[0,1,2,3].map(l=>`<button class="chip ${!allShown&&rawLvl===l?'on':''}" aria-pressed="${!allShown&&rawLvl===l}" data-hl="${l}">${T(['hz_auto','hz_l1','hz_l2','hz_l3'][l])}</button>`).join('')}</div>
-      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-hn>${T('hz_next')} ${num(Math.min(HZ.rev+1,vs.length))}/${num(vs.length)}</button><button type="button" class="btn s2 sm ${HZ.peek?'on':''}" data-hpeek aria-pressed="${!!HZ.peek}" aria-label="${L('إلقاء نظرة','Peek')}">${L('نظرة','Peek')}</button>${allShown?`<button type="button" class="btn sm on" data-hhide aria-pressed="true">${L('إخفاء مجدداً','Hide again')}</button>`:`<button type="button" class="btn s2 sm" data-hall aria-pressed="false">${T('hz_all')}</button>`}${cv?`<button class="ib" data-hok aria-label="${T('hz_good')}">${ic('check',18)}</button><button class="ib" data-hx aria-label="${T('hz_tag')}" style="color:#d9484e">⚑</button>`:''}${vs[HZ.rev]?`<button class="ib" data-hmic aria-label="${T('rc_title')}">${ic('mic',18)}</button>`:''}<button class="btn s2 sm" data-hsur>＋ ${T('hz_mem')}</button></div>`; };
+      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-hn>${T('hz_next')} ${num(Math.min(HZ.rev+1,vs.length))}/${num(vs.length)}</button><button type="button" class="btn s2 sm ${HZ.peek?'on':''}" data-hpeek aria-pressed="${!!HZ.peek}" aria-label="${L('إلقاء نظرة','Peek')}">${L('نظرة','Peek')}</button>${allShown?`<button type="button" class="btn sm on" data-hhide aria-pressed="true">${L('إخفاء مجدداً','Hide again')}</button>`:`<button type="button" class="btn s2 sm" data-hall aria-pressed="false">${T('hz_all')}</button>`}${cv?`<button class="ib" data-hok aria-label="${T('hz_good')}">${ic('check',18)}</button><button class="ib" data-hx aria-label="${T('hz_tag')}" style="color:#d9484e">⚑</button>`:''}${vs[HZ.rev]?`<button class="ib" data-hmic aria-label="${T('rc_title')}">${ic('mic',18)}</button>`:''}<button class="btn s2 sm" data-hsur>＋ ${T('hz_mem')}</button></div>${!allShown&&!HZ.peek?`<p class="note" style="margin:6px 0 0;font-size:11.5px">${L('اسحب إصبعك للإظهار','Drag your finger to reveal')}</p>`:''}`; };
+  { const clrMask=()=>{ hzl.style.webkitMaskImage=''; hzl.style.maskImage=''; };
+    const setMask=e=>{ const m=`radial-gradient(circle 70px at ${e.clientX}px ${e.clientY}px, transparent 68px, black 72px)`; hzl.style.webkitMaskImage=m; hzl.style.maskImage=m; };
+    let revOn=false;
+    st.addEventListener('pointerdown',e=>{ if(!HZ.on||HZ.peek||HZ.rev>=pageMarks(pg).length) return; revOn=true; setMask(e); },{passive:true});
+    st.addEventListener('pointermove',e=>{ if(!revOn) return; if(!HZ.on||HZ.peek){ revOn=false; clrMask(); return; } setMask(e); },{passive:true});
+    st.addEventListener('pointerup',()=>{ if(revOn){ revOn=false; clrMask(); } },{passive:true});
+    st.addEventListener('pointercancel',()=>{ if(revOn){ revOn=false; clrMask(); } },{passive:true}); }
   hzb.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const vs=pageMarks(pg); hapt(8);
     if(b.dataset.hl){ S.hz.lvl=+b.dataset.hl; HZ.peek=false; save(); }
     else if(b.hasAttribute('data-hn')){ HZ.peek=false; if(HZ.rev<vs.length) HZ.rev++; else { show(pg+1,1); return; } }
@@ -5700,6 +5707,7 @@ const FIND_ALIASES=[
     {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد','Mutoon of qiraʾat and tajweed'),r:'qmutoon',cat:'ed'},
     {k:'library qiraat books طلب العلم كتب القراءات النشر التيسير ابراز المعاني غاية النهاية seeking knowledge',t:()=>L('مكتبة القراءات وطلب العلم','Qiraʾat library and study path'),r:'qlib',cat:'ed'}
   ]:[]),
+  {k:'trace تتبع الحروف كتابة الحروف أطفال kids letter tracing',t:()=>L('تتبّع الحروف العربية','Trace a letter'),r:'trace',cat:'scr'},
   {k:'majeed مجيد القرآن المجيد',t:()=>L('القرآن المجيد','Quran Majeed'),r:'majeed',cat:'ed'},
   {k:'tayiba طيبة قرآن طيبة',t:()=>L('قرآن طيبة','Quran Tayiba'),r:'tayiba',cat:'ed'},
   {k:'golden ذهبي القرآن الذهبي',t:()=>L('القرآن الذهبي','Golden Quran'),r:'golden',cat:'ed'},
@@ -6579,7 +6587,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ═════════ v2.96 — QUL study layer 2: lemmas, stems, mutashabihat phrases, colour-coded word meanings (data on qul-data/study) ═════════ */
-const _wbw2=SCREENS.wbw; SCREENS.wbw=async(el,p={})=>{ await _wbw2(el,p); const s=+p.s||1, v=+p.v||1, grid=$('.wbwgrid',el); if(!grid) return; const D=QD();
+const _wbw2=SCREENS.wbw; SCREENS.wbw=async(el,p={})=>{ await _wbw2(el,p); const s=+p.s||1, v=+p.v||1, grid=$('.wbwgrid',el); if(!grid) return; if(S.fadeMastered&&Array.isArray(S.wordBank)&&S.wordBank.length){ const bset=new Set(S.wordBank.map(x=>x.ar)); grid.querySelectorAll('button, .card, .wbw-cell').forEach(c=>{ const arEl=c.querySelector('.ar, b')||c; if(bset.has(arEl.textContent.trim())){ c.querySelectorAll('.note, small, span:last-child').forEach(g=>{ if(g!==arEl) g.style.opacity='0.25'; }); } }); } const D=QD();
   const bar=$('[data-wtaj]',el)&&$('[data-wtaj]',el).parentNode; if(bar){ const b=document.createElement('button'); b.className='chip'+(S.wbwCol?' on':''); b.textContent=L('ألوان قواعد المعنى','Grammar colours'); b.onclick=()=>{ S.wbwCol=!S.wbwCol; save(); go('wbw',{s,v}); }; bar.appendChild(b); }
   try{ const [ST,PH]=await Promise.all([qget(`study/${s}.json`),qget('study/phrases.json')]); const W=(ST.w||{})[v]||[], cards=[...grid.querySelectorAll('.wbw')];
     W.forEach(([lm,sm,col],i)=>{ const c=cards[i]; if(!c) return; if(S.wbwCol&&col){ const en=c.children[2]; if(en) en.innerHTML=qSafe(col.replace(/class='/g,'class="wc-').replace(/'>/g,'">')); }
@@ -7146,6 +7154,7 @@ SCREENS.wordbank=async(el,p={})=>{ const s=Math.max(1,Math.min(114,+(p.s||(S.las
     const surahName=(D&&D[s-1])?D[s-1][rtl()?0:1]:L('سورة ','Surah ')+num(s);
     el.innerHTML=`<div class="scr">${title(L('بنك الكلمات','Word bank'))}
       <div class="card"><div class="between"><b>${esc(surahName)}</b><span class="tag">${L('التغطية','Coverage')}: ${num(pct)}% (${num(hit)}/${num(uniq.length)})</span></div>
+      <label class="between" style="min-height:44px;margin-top:8px;gap:8px"><span>${L('تعتيم معاني الكلمات المتقنة','Fade mastered word meanings')}</span><input type="checkbox" data-wb-fade ${S.fadeMastered?'checked':''} style="width:22px;height:22px;accent-color:var(--accent)"></label>
       <p class="note" style="margin-top:6px">${L('المصدر: بيانات الكلمة بكلمة الموجودة في التطبيق.','Source: existing in-app word-by-word data.')}</p></div>
       <div class="card"><div class="eyebrow">${L('الكلمات المحفوظة','Saved words')} · ${num(B.length)}</div>
       ${B.length?B.slice(0,40).map(x=>`<div class="set-row"><span class="grow"><b class="ar">${esc(x.ar)}</b> <span class="note">${esc(x.en)} (${x.s}:${x.v})</span></span><button type="button" class="ib" data-wb-rm="${esc(x.k)}" style="min-width:44px;min-height:44px" aria-label="${L('إزالة','Remove')}">✕</button></div>`).join(''):`<p class="note">${L('لا توجد كلمات محفوظة بعد.','No saved words yet.')}</p>`}</div>
@@ -7153,4 +7162,29 @@ SCREENS.wordbank=async(el,p={})=>{ const s=Math.max(1,Math.min(114,+(p.s||(S.las
       <div class="wbwgrid" style="margin-top:8px">${uniq.slice(0,60).map(r=>{ const on=bankedSet.has(r.ar); return `<button type="button" class="chip ${on?'on':''}" data-wb-ar="${esc(r.ar)}" data-wb-en="${esc(r.en)}" data-wb-s="${s}" data-wb-v="${r.v}" style="min-height:44px">${esc(r.ar)} · ${esc(r.en.slice(0,14))}${on?' ✓':''}</button>`; }).join('')}</div></div></div>`;
     el.querySelectorAll('[data-wb-rm]').forEach(b=>b.onclick=()=>{ const i=B.findIndex(x=>x.k===b.dataset.wbRm); if(i>=0){ B.splice(i,1); save(); render(); } });
     el.querySelectorAll('[data-wb-ar]').forEach(b=>b.onclick=()=>{ wbToggle(b.dataset.wbAr,b.dataset.wbEn,+b.dataset.wbS,+b.dataset.wbV); render(); });
+    const fcb=$('[data-wb-fade]',el); if(fcb) fcb.onchange=e=>{ S.fadeMastered=!!e.target.checked; save(); };
   }catch(e){ el.innerHTML=`<div class="scr">${title(L('بنك الكلمات','Word bank'))}<div class="card"><p class="note">${T('err')}</p></div></div>`; } };
+
+const TRACE_LETTERS=['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+SCREENS.trace=(el,p={})=>{ let idx=Math.max(0,Math.min(27,+p.i||0));
+  const drawUI=()=>{ const ch=TRACE_LETTERS[idx];
+    el.innerHTML=`<div class="scr">${title(L('تتبّع الحروف','Trace a letter'),L('للتدرّب فقط — بدون نقاط','Practice only — no score'))}
+      <div class="card" style="text-align:center;padding:12px">
+        <canvas data-trc width="320" height="240" aria-label="${esc(L('لوحة رسم الحرف ','Letter tracing canvas ')+ch)}" style="width:100%;max-width:340px;height:240px;border:1px solid var(--line);border-radius:16px;background:var(--soft);touch-action:none;display:block;margin:0 auto"></canvas>
+        <p class="note" style="margin:8px 0">${L('للتدرّب فقط — بدون نقاط أو تقييم. يعمل بدون إنترنت.','Practice only — no score or grading. Works offline.')}</p>
+        <div class="grid2" style="gap:8px;margin-top:8px"><button type="button" class="btn s2" data-tr-clr style="min-height:44px">${L('مسح','Clear')}</button><button type="button" class="btn" data-tr-nx style="min-height:44px">${L('الحرف التالي','Next letter')}</button></div>
+      </div>
+      <div class="card"><div class="chips" style="flex-wrap:wrap;gap:6px;justify-content:center">${TRACE_LETTERS.map((c,i)=>`<button type="button" class="chip ${i===idx?'on':''}" data-tr-i="${i}" style="min-width:44px;min-height:44px;font-size:20px;font-family:var(--arfont,'Amiri'),serif">${c}</button>`).join('')}</div></div></div>`;
+    const cv=$('[data-trc]',el), ctx=cv.getContext('2d');
+    const paintGuide=()=>{ ctx.clearRect(0,0,cv.width,cv.height); ctx.save(); ctx.fillStyle='rgba(128,128,128,0.24)'; ctx.font='160px Amiri, serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(ch,cv.width/2,cv.height/2+8); ctx.restore(); };
+    paintGuide();
+    let drawing=false;
+    const pt=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*(cv.width/r.width),y:(e.clientY-r.top)*(cv.height/r.height)}; };
+    cv.addEventListener('pointerdown',e=>{ drawing=true; const q=pt(e); ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineWidth=10; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2f9e5b'; });
+    cv.addEventListener('pointermove',e=>{ if(!drawing) return; const q=pt(e); ctx.lineTo(q.x,q.y); ctx.stroke(); });
+    cv.addEventListener('pointerup',()=>{ drawing=false; });
+    cv.addEventListener('pointercancel',()=>{ drawing=false; });
+    $('[data-tr-clr]',el).onclick=paintGuide;
+    $('[data-tr-nx]',el).onclick=()=>{ idx=(idx+1)%TRACE_LETTERS.length; drawUI(); };
+    el.querySelectorAll('[data-tr-i]').forEach(b=>b.onclick=()=>{ idx=+b.dataset.trI; drawUI(); });
+  }; drawUI(); };
