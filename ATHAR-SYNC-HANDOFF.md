@@ -2,25 +2,25 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `922782ae3e7e59137ba5761f5af3314843410cfe`
-- **Canonical `main` version**: `3.12.0` (`ATHAR_VER` / `SCREENS.settings`; note stale `2.95.0` remained in `web/app.js:20`, `README.md:1`, `desktop/package.json`, `mobile/package.json` — bumped to `3.13.0` on this branch)
-- **Canonical `main` SW cache**: `athar-v4-shell-v66` / `athar-v4-runtime-v66`
-- **Branch target**: `3.13.0` / `athar-v4-shell-v67` / `athar-v4-runtime-v67`
+- **Canonical `main` commit**: `0a6ebb0de570b3cb12240bd5845ff7614663d0e7`
+- **Canonical `main` version**: `3.13.0` (PR #10 merged)
+- **Canonical `main` SW cache**: `athar-v4-shell-v67` / `athar-v4-runtime-v67`
+- **Branch target**: Brief 048 cold-entry guarantee verification/fixes (rebaselined vs `3.13.0`)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released upon opening PR to `main`; next Claude/Antigravity sync from `main`)
+- **Status**: `FREE` (released upon opening PR for Brief 048; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/313-merge-37` (pushed for PR to `main`; Arwa approved push + PR only — no merge/deploy/release)
-- **Brief**: `brief313` (Brief 313)
-- **Base commit**: `922782ae3e7e59137ba5761f5af3314843410cfe`
-- **Since**: `2026-12-23T12:35:56+04:00` (released `2026-12-23T13:13+04:00`)
+- **Branch**: `antigravity/048-cold-entry` (pushed for PR to `main`; Arwa approved push + PR only — no merge/deploy/release)
+- **Brief**: `brief048` (Brief 048 — cold-entry guarantee verify/port, rebaselined vs 3.13.0)
+- **Base commit**: `0a6ebb0de570b3cb12240bd5845ff7614663d0e7`
+- **Since**: `2026-12-23T13:34:04+04:00` (released `2026-12-23T13:43+04:00`)
 
 ## Last Merged PR
-- **PR #9** (`922782a`) — `3.12.0: ready for all twenty riwayat` (PRs #1–#9 merged into `main`).
+- **PR #10** (`0a6ebb0`) — `ATHAR 3.13.0: merge 3.7 additions, hide qiraat drafts` (PRs #1–#10 merged into `main`).
 
 ## Next Brief
-- **Brief 313** — Sync to `3.12.0`, cherry-pick Claude 3.7 (`3f79374`) as `3.13.0`, preserve ALL features from sources A–D, hide uncertified qira'at drafts (NOT deleted), flag CC BY-NC-SA 4.0 datasets, bump version to `3.13.0` and SW cache `v66` → `v67`, verify & screenshot.
+- **Brief 048** — Cold-entry guarantee verify/port (P0): verify printed mushaf Play current ayah, cold `#gmedia`/`#gplayer`/`#playlist`/`#gaudio`, cold kids story detail, cold `#review`/`#timetable`/`#daytimes` regression, and fix `SCREENS.playlist` `el.onchange` null-check fault.
 
 ## Open Branches
 Remote (`origin/*`):
@@ -130,3 +130,5 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 | 2026-12-23T12:44 | Antigravity | Bumped version to `3.13.0` (`web/app.js`, `desktop/package.json`, `mobile/package.json`, `README.md`) and SW cache `v66` → `v67` (`9e591f1`). |
 | 2026-12-23T12:51 | Antigravity | Verified syntax (11/11), `tools/riyad/media.test.mjs` (7/7), `check-fonts.py` (only system fallback `Times New Roman`), `matcher(q)` (9/9), and live browser QA across Suites 1–4 (`today`, `quran`, `salah`, `qsearch`, `about 3.13.0`, cold `#review`/`#timetable`/`#daytimes`, 080/082/085/086, 20/20 qira'at route fallbacks, `#find`/`#quran` search isolation, `ar`/`en`/`ur`/`id`, 320px). Updated inventory & handoff (ready for Muse QA review; local branch only, NO push/merge/deploy). |
 | 2026-12-23T13:13 | Antigravity | Arwa approved push + PR after Muse independent verification. Released lock (`FREE` after PR; next Claude/Antigravity sync from `main`). Pushed `antigravity/313-merge-37` to `origin` (no force). |
+| 2026-12-23T13:34 | Antigravity | Merged PR #10 (`0a6ebb0`, `3.13.0`, `v67`). Created branch `antigravity/048-cold-entry` from `origin/main` and claimed lock for Brief 048 (cold-entry guarantee verify/port). |
+| 2026-12-23T13:43 | Antigravity | Brief 048 fixes verified (0 console errors): cleared `app.onchange` in `render()`, guarded `SCREENS.playlist` `el.onchange` & `SCREENS.quran` `draw()`, added `#stories/<id>` deep-link parsing/formatting for cold kids story detail, bumped SW cache `v67` → `v68`. Released lock (`FREE` after PR). |
