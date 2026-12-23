@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67`
-- **Canonical `main` version**: `3.16.0` (Phase 2 098–100 complete)
-- **Canonical `main` SW cache**: `athar-v4-shell-v81` / `athar-v4-runtime-v81`
-- **Branch target**: Brief 102 Phase 3 P0-8 Mesbaha one engine/three skins
+- **Canonical `main` commit**: `c7a25a079a1157bc5e32a3afe3df1bf63788ba3f`
+- **Canonical `main` version**: `3.17.0` (Phase 3 final pending 103 merge)
+- **Canonical `main` SW cache**: `athar-v4-shell-v81` / `athar-v4-runtime-v81` (branch `antigravity/103-khatmah-riyad` bumps to `v82`)
+- **Branch target**: Brief 103 Phase 3 final: typed khatmah + Riyad R1 curated
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 102 merge)
+- **Status**: `HELD` (pending Muse verification of Brief 103; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/102-mesbaha` (pushed to `origin`, awaiting Muse verify)
-- **Brief**: `brief102` (Phase 3 P0-8 Mesbaha)
-- **Base commit**: `422e436893ee426266cadf5a94dd88f6328f1fea`
+- **Branch**: `antigravity/103-khatmah-riyad` (pushed to `origin`, awaiting Muse verify)
+- **Brief**: `brief103` (Phase 3 final: 3.17.0 / v82)
+- **Base commit**: `c7a25a079a1157bc5e32a3afe3df1bf63788ba3f`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
@@ -222,3 +222,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 101** (PASS / MERGED): Local --no-ff merge e699f87667fd5842c34fb227627e79d6ba29b88e to main (per-item source on adhkar + Listen TTS on adhkar/moods, cache v80). Compare: https://github.com/mamerm77/Athar-v4/compare/731c4dc...e699f87667fd5842c34fb227627e79d6ba29b88e. Lock: FREE.
 - **Brief 102** (PENDING MUSE VERIFY): Added 3-skin switcher (Beads/Circular/Golden) to misbaha() preserving S.msb/S.tas/S.gb without data loss, added honest source line to SCREENS.gbeads, verified ROUT 33-33-34 + CUR.src intact. Cache v80->v81, version 3.16.0. Lock: HELD.
 - **Brief 102** (PASS / MERGED): Local --no-ff merge a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67 to main (msSkinBar 3 skins + count carry + source lines + wird suggestion, cache v81). Compare: https://github.com/mamerm77/Athar-v4/compare/422e436...a8e9f920c975cdb2f833886cb1aa2cd9c57b9a67. Lock: FREE.
+- **Brief 103** (PENDING MUSE VERIFY): Added local-only Amin toggle ([data-ryam], S.riyad.am), fallback source chip on every ryPost, calm end-of-feed card ([data-ry-end]). Bumped 3.16.0->3.17.0 (OLD_316_HITS=0), SW cache v81->v82. SCREENS=139, PLACEHOLDER_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Lock: HELD.
