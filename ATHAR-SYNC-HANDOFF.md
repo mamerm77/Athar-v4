@@ -9,7 +9,7 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 116 merge to `main` at `366e9a0` — `3.26.0` / cache `v92` / routes `144`)
+- **Status**: `HELD` (Brief 117 — `antigravity/117-riyad-cards-video` — `3.27.0` / cache `v93` / routes `145` — PENDING MUSE VERIFY)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/116-riyad-dawah` (merged to `main` at `366e9a0`)
 - **Brief**: `brief116` (Riyad `#dawah` curated safe foundation + channels allowlist — PASS/MERGED)
