@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `399ed7af37251bdb6777725bab2474be787a6e27`
-- **Canonical `main` version**: `3.15.0` (Phase 1 093–097 complete pending 097 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v78` / `athar-v4-runtime-v78`
-- **Branch target**: Brief 099 Phase 2 P0-5 Reader core
+- **Canonical `main` commit**: `543321201a0bcea0402c6b51c42619d2d8207918`
+- **Canonical `main` version**: `3.16.0` (Phase 2 final pending 100 merge)
+- **Canonical `main` SW cache**: `athar-v4-shell-v78` / `athar-v4-runtime-v78` (branch `antigravity/100-audio-follow-hifz` bumps to `v79`)
+- **Branch target**: Brief 100 Phase 2 P0-6 Audio follow-along + silence-gap hifz loop
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 099 merge)
+- **Status**: `HELD` (pending Muse verification of Brief 100; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/099-reader-core` (pushed to `origin`, awaiting Muse verify)
-- **Brief**: `brief099` (Phase 2 P0-5 Reader core)
-- **Base commit**: `985c4fb883fb4d81c91279c8cd726ef398ab4824`
+- **Branch**: `antigravity/100-audio-follow-hifz` (pushed to `origin`, awaiting Muse verify)
+- **Brief**: `brief100` (Phase 2 final: 3.16.0 / v79)
+- **Base commit**: `543321201a0bcea0402c6b51c42619d2d8207918`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
@@ -216,3 +216,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 098** (PASS / MERGED): Local --no-ff merge 681c93cc02a160c639c2c49f381fbded358bdc83 to main (editable Today shortcuts row S.tkeys, cache v77). Compare: https://github.com/mamerm77/Athar-v4/compare/2b0a4ca...681c93cc02a160c639c2c49f381fbded358bdc83. Lock: FREE.
 - **Brief 099** (PENDING MUSE VERIFY): Rechecked Reader core (position/dock6/index/exact search/scrubber/095 Peek+veil+Show-all — all ALREADY present). Operator harness 9/9 pass. Cache v77->v78, version 3.15.0. Lock: HELD.
 - **Brief 099** (PASS / MERGED): Local --no-ff merge 399ed7af37251bdb6777725bab2474be787a6e27 to main (reader core verify, cache v78). Compare: https://github.com/mamerm77/Athar-v4/compare/985c4fb...399ed7af37251bdb6777725bab2474be787a6e27. Lock: FREE.
+- **Brief 100** (PENDING MUSE VERIFY): Rechecked audio follow-along, silence-gap hifz loop (gapMs), persistent mini-player, MediaSession, resume, reciter URLs (7/7 harness pass). Bumped 3.15.0->3.16.0, SW cache v78->v79. SCREENS=139, PLACEHOLDER_HITS=0, OLD_315_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Audible/lock-screen caveats noted. Lock: HELD.
