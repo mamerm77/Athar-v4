@@ -1,4 +1,4 @@
-# ATHAR | أثر — v2.95.0
+# ATHAR | أثر — v3.13.0
 
 A Qur'an, prayer and dhikr companion: local-first, guest mode by default, no sacred figures.
 Religious content is marked as a draft pending review by a qualified scholar; Qur'an text comes only from the verified data in `web/quran-data.js` (Tanzil).
@@ -39,6 +39,20 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - Native-speaker review of Urdu and Indonesian; scholar review of religious content.
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
+
+## 3.13.0: Brief 313 — sync to 3.12.0, Claude 3.7 features, qira'at drafts hidden
+
+- Merged Claude 3.7 (`3f79374`) onto `3.12.0` (`922782a`) with cache bumped once from `v66` to `v67`:
+  - Side-by-side translation compare (Brief 080) inside the ayah sheet
+  - Stepped reveal (`Next word` / `Three words`) and peek count on `#review` (Brief 075)
+  - Hadith search operators (`"phrase"`, `-word`, `|`, `OR`, `wor*`) in `web/lib-worker.js` and `#library` (Brief 085)
+  - Sun-over-Kaaba dates card on `#qibla` (Brief 086)
+  - Du'a repeat counter and screen keep-awake (Wake Lock) on `#moods` (Brief 082)
+  - Cold-entry fixes for `#review` (with due ayahs), `#timetable`, and `#daytimes`
+  - Urdu and Indonesian strings for the new 3.7 UI
+- All features from canonical `3.12.0` (PR #1–#9), local `3.6.0` (`b3028de`), and Five Skies `2.95.0` / Briefs 001–048 inventoried and preserved in `docs/FEATURE-INVENTORY-3.13.md`.
+- Uncertified ten-qira'at drafts are **hidden (gated off via `QIRAAT_DRAFTS_ENABLED = false`), NOT deleted**, until scholar certification; this also restores v2.97 Advanced Qur'an Search on `#qsearch`.
+- Non-commercial CC BY-NC-SA 4.0 datasets (`web/qiraat/sci/*`, `web/qiraat/books/*`, most `web/qiraat/mutoon/*`) are flagged in `ATHAR-SYNC-HANDOFF.md` and `web/qiraat/NOTICE.md`.
 
 ## 3.12.0: ready for all twenty riwayat
 
