@@ -7,8 +7,13 @@ async function chunk(p){ if(MEM[p]) return MEM[p];
   const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   return MEM[p]=JSON.parse(txt); }
 const strip=s=>String(s).replace(/[ً-ٰٟۖ-ۭـ‏‎]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+/* Brief 085: "phrase", -word (not), a | b (or), wor* (wildcard). A plain query still matches as one phrase. */
+function matcher(q){ if(!/["*|]|(^|\s)-\S|\sOR\s/.test(q)){ const a=strip(q); return t=>t.includes(a); }
+  const esc=x=>x.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'[^\\s]*');
+  const alts=q.split(/\s\|\s|\sOR\s|\|/).map(part=>(part.match(/-?"[^"]*"|\S+/g)||[]).map(x=>{ const no=x[0]==='-'; const w=strip((no?x.slice(1):x).replace(/"/g,'')).trim(); return w?{no,re:new RegExp(esc(w))}:null; }).filter(Boolean)).filter(a=>a.some(x=>!x.no));
+  return t=>alts.some(a=>a.every(x=>x.re.test(t)!==x.no)); }
 onmessage=async e=>{ const {id,op,p,col,n,q}=e.data;
   try{ if(op==='chunk') postMessage({id,ok:await chunk(p)});
-    else if(op==='search'){ const cs=await Promise.all([...Array(n)].map((_,i)=>chunk(`lib/hd/${col}/${i}.json`))); const qa=strip(q), ql=q.toLowerCase(), out=[];
-      cs.forEach(c=>Object.keys(c).forEach(k=>c[k].forEach(r=>{ if(strip(r[1]).includes(qa)||String(r[2]).toLowerCase().includes(ql)||String(r[0])===q) out.push([k,r]); }))); postMessage({id,ok:out}); } }
+    else if(op==='search'){ const cs=await Promise.all([...Array(n)].map((_,i)=>chunk(`lib/hd/${col}/${i}.json`))); const hit=matcher(q), out=[];
+      cs.forEach(c=>Object.keys(c).forEach(k=>c[k].forEach(r=>{ if(hit(strip(r[1]))||hit(strip(r[2]))||String(r[0])===q) out.push([k,r]); }))); postMessage({id,ok:out}); } }
   catch(err){ postMessage({id,err:String(err)}); } };
