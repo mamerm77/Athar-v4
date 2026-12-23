@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `681c93cc02a160c639c2c49f381fbded358bdc83`
+- **Canonical `main` commit**: `985c4fb883fb4d81c91279c8cd726ef398ab4824`
 - **Canonical `main` version**: `3.15.0` (Phase 1 093–097 complete pending 097 merge)
-- **Canonical `main` SW cache**: `athar-v4-shell-v77` / `athar-v4-runtime-v77`
-- **Branch target**: Brief 098 Phase 2 P0-4 Today hero/table + editable Features row
+- **Canonical `main` SW cache**: `athar-v4-shell-v77` / `athar-v4-runtime-v77` (branch `antigravity/099-reader-core` bumps to `v78`)
+- **Branch target**: Brief 099 Phase 2 P0-5 Reader core
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 098 merge)
+- **Status**: `HELD` (pending Muse verification of Brief 099; do NOT merge yet)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/098-today-hero-features` (pushed to `origin`, awaiting Muse verify)
-- **Brief**: `brief098` (Phase 2 P0-4 Today hero/table + editable Features row)
-- **Base commit**: `2b0a4ca9eda451c2fb2ca9b80923c857ec62a533`
+- **Branch**: `antigravity/099-reader-core` (pushed to `origin`, awaiting Muse verify)
+- **Brief**: `brief099` (Phase 2 P0-5 Reader core)
+- **Base commit**: `985c4fb883fb4d81c91279c8cd726ef398ab4824`
 - **Since**: `2026-12-23T16:53:39+04:00`
 
 ## Last Merged PR
@@ -214,3 +214,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 097** (PENDING MUSE VERIFY): Bumped 3.14.0->3.15.0 (web/app.js, README.md, desktop/package.json, mobile/package.json), SW cache v75->v76. Verified Zakat 2.5% maths (5/5 pass: gold 85g / silver 595g / debts), SCREENS=139, PLACEHOLDER_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Phase 1 log (GitHub web signed out; local --no-ff merge fallback used): 093=55cce99, 094=b9781e4, 095=78baa61, 096=d936d54, 097=pending. Lock: FREE.
 - **Brief 098** (PENDING MUSE VERIFY): Rechecked Today hero/table/editable Features row/mosque+weather/sky palettes (all ALREADY present; Friday Dhuhr Sunnah=10 harness 6/6 pass). Cache v76->v77, version 3.15.0. Lock: HELD.
 - **Brief 098** (PASS / MERGED): Local --no-ff merge 681c93cc02a160c639c2c49f381fbded358bdc83 to main (editable Today shortcuts row S.tkeys, cache v77). Compare: https://github.com/mamerm77/Athar-v4/compare/2b0a4ca...681c93cc02a160c639c2c49f381fbded358bdc83. Lock: FREE.
+- **Brief 099** (PENDING MUSE VERIFY): Rechecked Reader core (position/dock6/index/exact search/scrubber/095 Peek+veil+Show-all — all ALREADY present). Operator harness 9/9 pass. Cache v77->v78, version 3.15.0. Lock: HELD.
