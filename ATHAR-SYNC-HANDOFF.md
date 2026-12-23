@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `76b457e0607102abb7b989708487114fed657541`
+- **Canonical `main` commit**: `7b810abfcdd6df441b4a841c09522c6caea1c25c`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 073 khatmah listening plan
+- **Branch target**: Brief 074 Ayah Study Drawer
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/073-khatmah-listening-plan` (verify-only / direct merge to `main`)
-- **Brief**: `brief073` (Brief 073 khatmah listening plan)
-- **Base commit**: `76b457e0607102abb7b989708487114fed657541`
+- **Branch**: `antigravity/074-ayah-study-drawer` (verify-only / direct merge to `main`)
+- **Brief**: `brief074` (Brief 074 Ayah Study Drawer)
+- **Base commit**: `7b810abfcdd6df441b4a841c09522c6caea1c25c`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -181,3 +181,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 071**: Shu'bah pre-existing mushaf unaffected; Duri hidden/gated pending verified source. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 072**: GATED: mobile/package.json present; NO signing, store publish, or native release performed; pending owner Capacitor/signing/background-audio gates. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 073**: Verified khHeard()/khPos() (web/app.js:3357-3358) track listening khatmah from >=80% real ayah playback with gentle completion toast. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 074**: Verified ayahSheet() (web/app.js:3632) and ayPane() (web/app.js:3391) with tafsir, translation, similar, wbw, and [data-ahw] Hafs/Warsh. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
