@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.29.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.30.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1079,7 +1079,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.29.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.30.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -2047,9 +2047,9 @@ const ME_TABS=tod=>`<div class="seg" style="margin-bottom:12px"><button class="$
 /* Listen: the app hears you say the dhikr (voice counting), or reads it aloud for you to repeat; each one heard adds to that dhikr's counter */
 const DL={mode:null,L:null,counts:{},key:'',base:0,tts:0}; window.__DL=DL;
 const adCur=()=>{ if(cur.r!=='adhkar'||cur.p.c==null) return null; const c=H[cur.p.c], done=cur.p.done||{}, tod=cur.p.c===0?(cur.p.tod||meAuto()):null; for(let i=0;i<c.i.length;i++){ if(cur.p.c===0&&!meKeep(i,tod)) continue; const n=+c.i[i][1]||1; if((done[i]||0)<n) return {i,t:cur.p.c===0?meText(c.i[i][0],tod).main:c.i[i][0]}; } return null; };
-const dhPhrase=()=>{ if(cur.r==='adhkar'){ const a=adCur(); return a?String(a.t).replace(/^[\s(﴿«]*(أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ|بسم الله الرحمن الرحيم)\s*/,'').replace(/[()﴿﴾«»]/g,''):''; } if(S.dhTab==='ist') return phNow().ar; if(S.dhTab==='msb') return msbCur().ar; const RS=allRout(), R=RS[S.tas.chain]||RS[0]; return (R.steps[S.tas.step]||R.steps[0])[0]; };
+const dhPhrase=()=>{ if(cur.r==='adhkar'){ const a=adCur(); return a?String(a.t).replace(/^[\s(﴿«]*(أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ|بسم الله الرحمن الرحيم)\s*/,'').replace(/[()﴿﴾«»]/g,''):''; } if(S.dhTab==='ist') return phNow().ar; if(S.dhTab==='msb') return msbCur().ar; if(typeof dtActive==='function'){ const ds=dtActive(); if(ds&&ds.ar) return ds.ar; } const RS=allRout(), R=RS[S.tas.chain]||RS[0]; return (R.steps[S.tas.step]||R.steps[0])[0]; };
 const dhKey=t=>{ let n=normQ(t); for(const pre of ['اعوذباللهمنالشيطانالرجيم','بسماللهالرحمنالرحيم']) if(n.startsWith(pre)&&n.length>pre.length+4) n=n.slice(pre.length); return n.slice(0,9); };
-function dhBump(){ if(cur.r==='adhkar'){ const a=adCur(); if(a){ const card=document.querySelector(`[data-i="${a.i}"]`); card&&card.click(); } else { toast(L('اكتملت الأذكار','All adhkar complete')); dlStop(); } } else if(S.dhTab==='ist'){ const r=document.querySelector('.dh-sub [data-ring]'); r&&r.click(); } else if(S.dhTab==='msb'){ const st=document.querySelector('[data-stage]'); if(st){ st.dispatchEvent(new PointerEvent('pointerdown',{clientX:0,bubbles:true})); st.dispatchEvent(new PointerEvent('pointerup',{clientX:0,bubbles:true})); } } else { const r=document.querySelector('.dh-sub [data-ring]'); r&&r.click(); } const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('سُمع','Heard')+' ✓'; }
+function dhBump(){ if(cur.r==='adhkar'){ const a=adCur(); if(a){ const card=document.querySelector(`[data-i="${a.i}"]`); card&&card.click(); } else { toast(L('اكتملت الأذكار','All adhkar complete')); dlStop(); } } else if(S.dhTab==='ist'){ const r=document.querySelector('.dh-sub [data-ring]'); r&&r.click(); } else if(S.dhTab==='msb'){ const st=document.querySelector('[data-stage]'); if(st){ st.dispatchEvent(new PointerEvent('pointerdown',{clientX:0,bubbles:true})); st.dispatchEvent(new PointerEvent('pointerup',{clientX:0,bubbles:true})); } } else { const dt=document.querySelector('[data-dtouch-tap]'); if(dt) dt.click(); else { const r=document.querySelector('.dh-sub [data-ring]'); r&&r.click(); } } const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('سُمع','Heard')+' ✓'; }
 function dlStop(){ DL.mode=null; try{ DL.L&&DL.L.stop(); }catch(e){} DL.L=null; clearTimeout(DL.tts); try{ speechSynthesis.cancel(); }catch(e){} const b=document.querySelector('[data-dlbar]'); b&&dlBar(b); }
 function dlVoice(){ DL.mode='voice'; let acc=''; DL.key=dhKey(dhPhrase()); DL.base=0;
   DL.lastN=''; const start=()=>{ if(DL.mode!=='voice') return; DL.L=reciteListener(t=>{ if(DL.mode!=='voice') return; acc=String(t); const n=normQ(acc); let guard=0; for(;;){ const k=dhKey(dhPhrase()); if(k!==DL.key){ DL.key=k; DL.base=k?(DL.lastN||'').split(k).length-1:0; } const c=k?n.split(k).length-1:0; if(c>DL.base&&guard++<200){ DL.base++; dhBump(); DL.lastN=n.slice(0,(function(){ let idx=-1,m=0; while(m<DL.base){ idx=n.indexOf(k,idx+1); if(idx<0) break; m++; } return idx<0?n.length:idx+k.length; })()); continue; } break; } DL.lastN=n; const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('أسمع','Hearing')+': '+acc.split(/\s+/).slice(-6).join(' '); },()=>{ DL.base=0; DL.lastN=''; acc=''; if(DL.mode==='voice') setTimeout(start,250); });
@@ -2222,7 +2222,7 @@ function nudges(){ if(S.nudges===false) return ''; const st=pstate(), now=new Da
   const left=planGoal()-((S.pread||{})[k]||[]).length; if(left>0&&now.getHours()>=8) out.push(['read',ic('book',22),T('rp_title'),T('nw_read',{n:num(left)}),'printed','{}']);
   const B=blessWindows(now), bn=B&&B.list.find(w=>w.now); if(bn) out.push(['bl'+bn.id,ic('sun',22),TV('w_'+bn.id),T('nw_bless',{w:TV('w_'+bn.id)}),'bless','{}']);
   if(st&&now>t('isha')&&!(S.mh||{})[k]) out.push(['mh',ic('moon',22),T('nw_reflect'),TV('mh_intro').split('.')[0]+'.','reflect','{}']);
-  return out.filter(x=>!off[k+x[0]]).map(([id,i,h,b,r,pp])=>`<div class="card row" style="gap:12px;border-color:var(--accent)"><span style="color:var(--accent)">${i}</span><button class="grow" style="text-align:start" data-goto="${r}" data-p='${pp}'><b>${h}</b><div class="note">${b}</div></button><button class="ib" style="width:34px;height:34px" data-ndx="${id}" aria-label="${T('nd_hide')}">${ic('close',14)}</button></div>`).join(''); }
+  return out.filter(x=>!off[k+x[0]]).map(([id,i,h,b,r,pp])=>`<div class="card row" style="gap:12px;border-color:var(--accent)"><span style="color:var(--accent)">${i}</span><button class="grow" style="text-align:start;min-height:44px" data-goto="${r}" data-p='${pp}'><b>${h}</b><div class="note">${b}</div></button><button class="ib" style="width:44px;height:44px" data-ndx="${id}" aria-label="${T('nd_hide')}">${ic('close',14)}</button></div>`).join(''); }
 document.addEventListener('click',e=>{ const b=e.target.closest("[data-ndx]"); if(!b||cur.r!=="today") return; e.stopPropagation(); S.nudgeOff=S.nudgeOff||{}; const k=dayKey(); Object.keys(S.nudgeOff).forEach(x=>{ if(!x.startsWith(k)) delete S.nudgeOff[x]; }); S.nudgeOff[k+b.dataset.ndx]=1; save(); render(); },true);
 
 const extraTiles=()=>`<div class="grid2" style="margin-bottom:12px">${[['planner','pl_title','calendar'],['tajweed','tj_title','sparkle'],['bless','bl_t','sun'],['roots','gx_t','sparkle'],['journal','jr_title','type'],['search','sx_title','search'],['heart','hr_t','heart'],['reflect','mh_t','moon'],['stories','ks_title','sparkle'],['seerah','sr_title','compass']].map(([r,l,i])=>`<button class="card tap row" style="margin:0;gap:10px" data-goto="${r}"><span style="color:var(--accent)">${ic(i,22)}</span><b style="font-size:13.5px;text-align:start">${T(l)}</b></button>`).join('')}</div>`;
@@ -2351,7 +2351,7 @@ SCREENS.today=(el)=>{ if(S.home==='living'||MM()) return todayLiving(el); if(['t
       <div class="disp" style="font-size:22px;margin-top:26px">${T('in',{p:nextN})}</div><div class="count" style="font-size:76px;margin-top:6px" data-cd>${cdv}</div>
       <div style="font-weight:600;margin-top:10px">${st?T('begins',{t:hm(st.next[1])}):''}</div><div style="font-size:13px;opacity:.8;margin-top:2px">${city} · <span data-hijri>${hj}</span></div>
       ${a?`<div style="margin-top:auto;margin-bottom:96px"><span class="pill">${ic('mosque',14)} ${esc(artName(a.name))}</span></div>`:''}</div></div>
-      <div class="card g" style="margin-top:-70px">${st?`<div class="ptable"><div class="h">${T('prayers')}</div>${st.L.map(([k])=>`<div class="${st.next[0]===k?'cur':''}" style="padding:4px 0">${T(k)}</div>`).join('')}<div class="h">${L('الوقت','Time')}</div>${st.L.map(([k,v])=>`<div style="font-variant-numeric:tabular-nums">${hm(v)}</div>`).join('')}<div class="h">✓</div>${st.L.map(([k])=>k==='sunrise'?'<div class="mut">—</div>':`<div><button data-trk="${k}" aria-label="${T(k)}" style="min-width:32px;min-height:32px">${(S.trk[dayKey()]||{})[k]?'●':'○'}</button></div>`).join('')}</div><div class="note" data-prayer-note style="text-align:center;margin-top:6px">${esc(prayerNote())}</div>`:T('loading')}</div>
+      <div class="card g" style="margin-top:-70px">${st?`<div class="ptable"><div class="h">${T('prayers')}</div>${st.L.map(([k])=>`<div class="${st.next[0]===k?'cur':''}" style="padding:4px 0">${T(k)}</div>`).join('')}<div class="h">${L('الوقت','Time')}</div>${st.L.map(([k,v])=>`<div style="font-variant-numeric:tabular-nums">${hm(v)}</div>`).join('')}<div class="h">✓</div>${st.L.map(([k])=>k==='sunrise'?'<div class="mut">—</div>':`<div><button data-trk="${k}" aria-label="${T(k)}" style="min-width:44px;min-height:44px">${(S.trk[dayKey()]||{})[k]?'●':'○'}</button></div>`).join('')}</div><div class="note" data-prayer-note style="text-align:center;margin-top:6px">${esc(prayerNote())}</div>`:T('loading')}</div>
       <div class="grid2" style="margin-bottom:12px"><button class="btn" data-goto="qibla">${ic('compass',18)} ${T('qibla')}</button><button class="btn s2" data-goto="printed">${ic('book',18)} ${T('openm')}</button></div>
       ${journeyCard()}${ramadanTodayCard()}${nudges()}${readCard()}${extraTiles()}${atharMini()}${ayahCard()}</div>`;
   } else if(S.home==='dashboard'){
@@ -3817,6 +3817,7 @@ SCREENS.athar=el=>{ if(S.niyAsk&&!cur.p.niy){ cur.p.niy=1; S.niyNow=null; setTim
     <p class="note" style="padding:0 4px">${L('العدّ محفوظ على جهازك فقط. لا ترتيب ولا مقارنة.','Counts stay on this device. No leaderboards, no comparisons.')}</p></div>`;
   const tap=()=>{ tallyAdd(phNow().ar,1); S.ist.day[k]=(S.ist.day[k]||0)+1; S.ist.total++; window.__lgTap&&__lgTap(); S.ist.hour=S.ist.hour||{}; const hh=S.ist.hour[k]=S.ist.hour[k]||Array(24).fill(0); hh[new Date().getHours()]++; Object.keys(S.ist.hour).forEach(d=>{ if(d!==k&&Date.now()-new Date(d)>8*864e5) delete S.ist.hour[d]; }); const n=S.ist.day[k]; hapt(n===g?[20,40,20,40,60]:8); save();
     const r=112,c=2*Math.PI*r; $('[data-n]',el).textContent=num(n); $('[data-ring] circle+circle',el).setAttribute('stroke-dashoffset',c*(1-Math.min(1,n/g))); $('[data-ring]',el).setAttribute('aria-label',`${T('ist')} — ${num(n)} / ${num(g)}`); $('[data-td]',el).textContent=num(n); $('[data-lt]',el).textContent=num(S.ist.total); if(n===g) toast(T('done')); };
+  mountDhikrTouch($('[data-dtouch-slot]',el));
   $('[data-ring]',el).onclick=tap; $('[data-ring]',el).onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); tap(); } };
   el.onclick=e=>{ const b=e.target.closest('[data-g]'); if(b){ S.ist.goal=+b.dataset.g; save(); render(); } const p=e.target.closest('[data-ph]'); if(p){ S.ph=p.dataset.ph; save(); hapt(8); render(); } }; };
 
@@ -3824,10 +3825,315 @@ SCREENS.athar=el=>{ if(S.niyAsk&&!cur.p.niy){ cur.p.niy=1; S.niyNow=null; setTim
 const DHIKR=[['سُبْحَانَ اللَّهِ','SubhanAllah'],['الْحَمْدُ لِلَّهِ','Alhamdulillah'],['اللَّهُ أَكْبَرُ','Allahu Akbar'],['لَا إِلَٰهَ إِلَّا اللَّهُ','La ilaha illallah'],['أَسْتَغْفِرُ اللَّهَ','Astaghfirullah'],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','SubhanAllahi wa bihamdihi']];
 const ROUT=[{n:'33 · 33 · 34',steps:[[0,33],[1,33],[2,34]]},{n:'Tahlil 100',steps:[[3,100]]},{n:'Istighfar 100',steps:[[4,100]]},{n:'Tasbih 100',steps:[[5,100]]}];
 const allRout=()=>[...ROUT.map(r=>({n:r.n,steps:r.steps.map(([i,c])=>[DHIKR[i][0],DHIKR[i][1],c])})),...(S.tas.custom||[]),...(S.tas.solo?[S.tas.solo]:[])];
+/* ───────── Brief 120: Dhikr Touch Custom Sessions (local, persisted, single-source counting) ───────── */
+const DTOUCH_KEY='athar.dhikrtouch.v1';
+function dtLoad(){
+  try{
+    const r=JSON.parse(localStorage.getItem(DTOUCH_KEY)||'null');
+    if(!r||typeof r!=='object') return {sound:false,haptic:true,activeId:'',sessions:[]};
+    const ss=Array.isArray(r.sessions)?r.sessions.filter(x=>x&&typeof x==='object'&&x.id&&x.ar).map(x=>({
+      id:String(x.id),
+      name:String(x.name||x.en||x.ar).slice(0,48),
+      ar:String(x.ar).slice(0,300),
+      en:String(x.en||'').slice(0,160),
+      src:String(x.src||'').slice(0,120),
+      target:Math.max(1,Math.min(9999,parseInt(x.target)||33)),
+      count:Math.max(0,parseInt(x.count)||0)
+    })):[];
+    const aid=ss.some(x=>x.id===r.activeId)?r.activeId:(ss[0]?ss[0].id:'');
+    return {sound:!!r.sound,haptic:r.haptic!==false,activeId:aid,sessions:ss};
+  }catch(_){ return {sound:false,haptic:true,activeId:'',sessions:[]}; }
+}
+function dtSave(c){ try{ localStorage.setItem(DTOUCH_KEY,JSON.stringify(c)); }catch(_){} }
+function dtActive(){ const c=dtLoad(); return c.sessions.find(x=>x.id===c.activeId)||null; }
+let _dtAC=null;
+function dtSound(done){
+  if(S.masjid) return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) return;
+    if(!_dtAC) _dtAC=new Ctx();
+    if(_dtAC.state==='suspended') _dtAC.resume().catch(()=>{});
+    const notes=done?[523.25,659.25]:[493.88];
+    notes.forEach((f,i)=>{
+      const o=_dtAC.createOscillator(), g=_dtAC.createGain();
+      o.type='sine'; o.frequency.value=f;
+      const t0=_dtAC.currentTime+i*0.11, dur=done?0.22:0.045;
+      g.gain.setValueAtTime(0.0001,t0);
+      g.gain.exponentialRampToValueAtTime(done?0.09:0.05,t0+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+      o.connect(g).connect(_dtAC.destination);
+      o.start(t0); o.stop(t0+dur+0.01);
+    });
+  }catch(_){}
+}
+function dtCatalogue(){
+  const list=[];
+  DHIKR.forEach((d,i)=>list.push({k:'d'+i,ar:d[0],en:d[1],src:L('أذكار ATHAR الأساسية','ATHAR core dhikr')}));
+  PHRASES.forEach(p=>list.push({k:'p_'+p.phrase_id,ar:p.ar,en:p.title_en||p.translit||p.en||'',src:S.lang==='ar'?(p.source_ar||p.source||''):(p.source||'')}));
+  return list;
+}
+function mountDhikrTouch(host){
+  if(!host) return;
+  let cfg=dtLoad();
+  let form=null; // null | {editId:'', name:'', mode:'cat'|'own', catKey:'d0', ownAr:'', ownEn:'', src:'', preset:'33'|'100'|'custom', target:33}
+  let liveMsg='';
+  const catList=dtCatalogue();
+
+  const openForm=(sess)=>{
+    if(sess){
+      const hit=catList.find(x=>normQ(x.ar)===normQ(sess.ar));
+      const pr=sess.target===33?'33':sess.target===100?'100':'custom';
+      form={editId:sess.id,name:sess.name,mode:hit?'cat':'own',catKey:hit?hit.k:'d0',ownAr:hit?'':sess.ar,ownEn:hit?'':sess.en,src:sess.src||'',preset:pr,target:sess.target};
+    }else{
+      form={editId:'',name:'',mode:'cat',catKey:'d0',ownAr:'',ownEn:'',src:catList[0].src,preset:'33',target:33};
+    }
+    draw();
+  };
+
+  const milestoneText=(n,tg,nm)=>{
+    if(n>=tg) return L(`اكتملت جلسة ${nm}: ${num(n)} من ${num(tg)}`,`Session ${nm} complete: ${n} of ${tg}`);
+    const half=tg>=10?Math.floor(tg/2):0;
+    if((half&&n===half)||(n>0&&(n%33===0||n%10===0))) return `${nm}: ${num(n)} / ${num(tg)}`;
+    return '';
+  };
+
+  const recordCount=(ar,delta)=>{
+    const isIst=/استغفر|اغفر/.test(normQ(ar));
+    const dk=dayKey();
+    if(delta>0){
+      if(isIst){
+        addIst(1,ar);
+      }else{
+        tallyAdd(ar,1);
+        S.tasDay=S.tasDay||{};
+        S.tasDay[dk]=(S.tasDay[dk]||0)+1;
+        save();
+      }
+    }else if(delta<0){
+      if(isIst){
+        tallyAdd(ar,-1);
+        S.ist.day[dk]=Math.max(0,(S.ist.day[dk]||0)-1);
+        S.ist.total=Math.max(0,(S.ist.total||0)-1);
+        save();
+      }else{
+        tallyAdd(ar,-1);
+        S.tasDay=S.tasDay||{};
+        S.tasDay[dk]=Math.max(0,(S.tasDay[dk]||0)-1);
+        save();
+      }
+    }
+  };
+
+  const draw=()=>{
+    const act=cfg.sessions.find(x=>x.id===cfg.activeId)||null;
+    const pct=act?Math.min(100,Math.round((act.count/act.target)*100)):0;
+    const isDone=!!(act&&act.count>=act.target);
+    host.innerHTML=`<div class="card" data-dtouch style="border:1px solid var(--accent)">
+      <div class="between" style="gap:8px;flex-wrap:wrap">
+        <div>
+          <div class="eyebrow">${L('لمسة الذكر · جلسات مخصّصة','Dhikr Touch · Custom Sessions')}</div>
+          <div class="note" style="font-size:11.5px">${L('يُحفظ محلياً ويُضاف مرة واحدة لسجل ذكرك دون تكرار.','Saved locally; adds once to your dhikr record with no double count.')}</div>
+        </div>
+        <button type="button" class="btn s2 sm" data-dt-new style="min-height:44px">＋ ${L('جلسة مخصّصة','New session')}</button>
+      </div>
+
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap" role="group" aria-label="${L('إعدادات الصوت والاهتزاز','Sound and haptic settings')}">
+        <button type="button" class="chip ${cfg.sound?'on':''}" data-dt-sound aria-pressed="${cfg.sound}" style="min-height:44px">${cfg.sound?'🔊 ':'🔇 '}${L('الصوت','Sound')}: ${cfg.sound?L('مفعّل','On'):L('متوقف','Off')}</button>
+        <button type="button" class="chip ${cfg.haptic?'on':''}" data-dt-haptic aria-pressed="${cfg.haptic}" style="min-height:44px">${cfg.haptic?'📳 ':''}${L('الاهتزاز','Haptic')}: ${cfg.haptic?L('مفعّل','On'):L('متوقف','Off')}</button>
+      </div>
+
+      ${form?`
+        <div class="card" data-dt-form style="margin:10px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
+          <div class="eyebrow">${form.editId?L('تعديل الجلسة','Edit session'):L('جلسة ذكر مخصّصة جديدة','New custom dhikr session')}</div>
+          <label class="note" style="display:block;margin-top:8px">${L('اسم الجلسة','Session name')}</label>
+          <input class="field" data-dt-name maxlength="48" dir="auto" value="${esc(form.name)}" placeholder="${L('مثال: ورد الصباح الهادئ','e.g. Calm morning tasbih')}" style="min-height:44px;margin-top:4px">
+
+          <div class="eyebrow" style="margin-top:10px">${L('نص الذكر','Dhikr phrase')}</div>
+          <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+            <button type="button" class="chip ${form.mode==='cat'?'on':''}" data-dt-mode="cat" aria-pressed="${form.mode==='cat'}" style="min-height:44px">${L('من الفهرس الموثّق','From catalogue')}</button>
+            <button type="button" class="chip ${form.mode==='own'?'on':''}" data-dt-mode="own" aria-pressed="${form.mode==='own'}" style="min-height:44px">${L('نصي الخاص','My own text')}</button>
+            <button type="button" class="chip" data-dt-pickall style="min-height:44px">${ic('list',14)} ${L('كل الأذكار','All dhikr')}</button>
+          </div>
+          ${form.mode==='cat'?`
+            <select class="field" data-dt-cat aria-label="${L('اختر ذكراً من الفهرس','Choose catalogue dhikr')}" style="min-height:44px;margin-top:8px">
+              ${catList.map(c=>`<option value="${c.k}" ${form.catKey===c.k?'selected':''}>${esc(c.ar.slice(0,54))}${c.en?' — '+esc(c.en.slice(0,34)):''}</option>`).join('')}
+            </select>
+          `:`
+            <input class="field" data-dt-own maxlength="300" dir="auto" value="${esc(form.ownAr)}" placeholder="${L('اكتب الذكر أو الدعاء…','Enter dhikr or du‘a text…')}" style="min-height:44px;margin-top:8px">
+          `}
+
+          <div class="eyebrow" style="margin-top:10px">${L('العدد المستهدف','Target count')}</div>
+          <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+            ${[['33','33'],['100','100'],['custom',L('مخصّص','Custom')]].map(([k,lbl])=>`<button type="button" class="chip ${form.preset===k?'on':''}" data-dt-tp="${k}" aria-pressed="${form.preset===k}" style="min-height:44px">${lbl}</button>`).join('')}
+            <input class="field" type="number" min="1" max="9999" inputmode="numeric" data-dt-target aria-label="${L('العدد المستهدف','Target count')}" value="${form.target}" style="width:96px;min-height:44px;text-align:center">
+          </div>
+
+          <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button type="button" class="btn sm" data-dt-save style="min-height:44px">${L('حفظ الجلسة','Save session')}</button>
+            <button type="button" class="btn s2 sm" data-dt-cancel style="min-height:44px">${L('إلغاء','Cancel')}</button>
+          </div>
+        </div>
+      `:''}
+
+      ${cfg.sessions.length?`
+        <div class="chips" data-dt-list style="gap:6px;margin-top:10px;flex-wrap:wrap">
+          ${cfg.sessions.map(s=>`<button type="button" class="chip ${act&&act.id===s.id?'on':''}" data-dt-sel="${esc(s.id)}" aria-pressed="${!!(act&&act.id===s.id)}" style="min-height:44px">${s.count>=s.target?'✓ ':''}${esc(s.name)} · ${num(s.count)}/${num(s.target)}</button>`).join('')}
+        </div>
+      `:`<p class="note" style="margin-top:10px">${L('أنشئ جلسة مخصّصة باسمك وعددك المستهدف (٣٣ / ١٠٠ / مخصّص) مع ضبط الصوت والاهتزاز.','Create a named session with your target (33 / 100 / custom) and sound/haptic preferences.')}</p>`}
+
+      ${act?`
+        <div style="margin-top:12px" data-dt-active="${esc(act.id)}">
+          <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <b>${esc(act.name)}</b>
+            <div class="row" style="gap:6px">
+              <button type="button" class="btn s2 sm" data-dt-edit="${esc(act.id)}" style="min-height:44px">${T('tb_edit')}</button>
+              <button type="button" class="btn s2 sm" data-dt-del="${esc(act.id)}" style="min-height:44px">${T('au_del')}</button>
+            </div>
+          </div>
+          <div class="ar" style="font-size:26px;line-height:1.75;color:var(--accent);text-align:center;margin:6px 0">${esc(act.ar)}</div>
+          ${act.en&&S.lang!=='ar'?`<div class="mut" style="text-align:center;font-size:13px;margin-bottom:4px">${esc(act.en)}</div>`:''}
+          <div class="note" style="text-align:center;font-size:11.5px;margin-bottom:10px">${esc(act.src||L('نص مخصّص على هذا الجهاز','Personal text on this device'))}</div>
+
+          <button type="button" class="dtouch-tap" data-dtouch-tap aria-label="${esc(act.name)} — ${L('اضغط للعد','Tap to count')} (${num(act.count)} / ${num(act.target)})">
+            <span style="font-family:var(--display);font-size:46px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums" data-dtouch-num>${num(act.count)}</span>
+            <span class="note" style="font-size:14px">/ ${num(act.target)} · ${T('tap')}</span>
+          </button>
+
+          <div class="dtouch-prog" style="margin-top:10px" role="progressbar" aria-valuemin="0" aria-valuemax="${act.target}" aria-valuenow="${Math.min(act.count,act.target)}" aria-label="${esc(act.name)}"><i data-dtouch-bar style="width:${pct}%"></i></div>
+          <div class="sr" aria-live="polite" aria-atomic="true" data-dtouch-live>${esc(liveMsg)}</div>
+
+          ${isDone?`
+            <div class="card" data-dtouch-done style="margin:10px 0 0;text-align:center;border-color:var(--accent)">
+              <b>${L('اكتملت الجلسة بهدوء — تقبّل الله ذكرك.','Session complete — may Allah accept your remembrance.')}</b>
+              <div class="note" style="margin-top:4px">${L('بلا سلاسل ولا مقارنة — أعد العد متى شئت.','No streaks, no comparisons — count again whenever you wish.')}</div>
+            </div>
+          `:''}
+
+          <div class="row" style="gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn s2 sm" data-dtouch-undo style="min-height:44px">↶ ${L('تراجع','Undo')}</button>
+            <button type="button" class="btn s2 sm" data-dtouch-reset style="min-height:44px">${T('reset')}</button>
+          </div>
+        </div>
+      `:''}
+    </div>`;
+
+    const syncFormInputs=()=>{
+      if(!form) return;
+      const ni=$('[data-dt-name]',host); if(ni) form.name=ni.value;
+      const oi=$('[data-dt-own]',host); if(oi) form.ownAr=oi.value;
+      const ci=$('[data-dt-cat]',host); if(ci) form.catKey=ci.value;
+      const ti=$('[data-dt-target]',host); if(ti){ form.target=Math.max(1,Math.min(9999,parseInt(ti.value)||33)); form.preset=form.target===33?'33':form.target===100?'100':'custom'; }
+    };
+
+    const ti=$('[data-dt-target]',host);
+    if(ti) ti.oninput=()=>{ if(form){ form.target=Math.max(1,Math.min(9999,parseInt(ti.value)||1)); form.preset=form.target===33?'33':form.target===100?'100':'custom'; } };
+
+    host.onclick=ev=>{
+      const hit=sel=>ev.target.closest(sel);
+      let b;
+      if(hit('[data-dt-sound]')){ syncFormInputs(); cfg.sound=!cfg.sound; dtSave(cfg); if(cfg.sound) dtSound(false); draw(); return; }
+      if(hit('[data-dt-haptic]')){ syncFormInputs(); cfg.haptic=!cfg.haptic; dtSave(cfg); if(cfg.haptic) hapt(8); draw(); return; }
+      if(hit('[data-dt-new]')){ openForm(null); return; }
+      if(hit('[data-dt-cancel]')){ form=null; draw(); return; }
+      if(b=hit('[data-dt-mode]')){ syncFormInputs(); form.mode=b.dataset.dtMode; draw(); return; }
+      if(hit('[data-dt-pickall]')){
+        syncFormInputs();
+        msbPicker(x=>{
+          if(!form) form={editId:'',name:'',mode:'own',catKey:'d0',ownAr:'',ownEn:'',src:'',preset:'33',target:33};
+          form.mode='own'; form.ownAr=x.ar; form.ownEn=x.en||''; form.src=x.src||'';
+          if(!form.name.trim()) form.name=(x.en||x.ar).slice(0,32);
+          draw();
+        },null);
+        return;
+      }
+      if(b=hit('[data-dt-tp]')){
+        syncFormInputs();
+        const k=b.dataset.dtTp;
+        form.preset=k;
+        if(k==='33') form.target=33; else if(k==='100') form.target=100;
+        draw();
+        if(k==='custom'){ const inp=$('[data-dt-target]',host); inp&&inp.focus(); }
+        return;
+      }
+      if(hit('[data-dt-save]')){
+        syncFormInputs();
+        if(!form) return;
+        let ar='', en='', src='';
+        if(form.mode==='cat'){
+          const c=catList.find(x=>x.k===form.catKey)||catList[0];
+          ar=c.ar; en=c.en; src=c.src;
+        }else{
+          ar=(form.ownAr||'').trim();
+          en=(form.ownEn||'').trim();
+          src=form.src||L('نص مخصّص على هذا الجهاز','Personal text on this device');
+        }
+        if(!ar){ toast(T('tb_empty')); return; }
+        const nm=(form.name||'').trim()||(en||ar).slice(0,32);
+        const tg=Math.max(1,Math.min(9999,parseInt(form.target)||33));
+        if(form.editId){
+          const ex=cfg.sessions.find(x=>x.id===form.editId);
+          if(ex){ ex.name=nm; ex.ar=ar; ex.en=en; ex.src=src; ex.target=tg; cfg.activeId=ex.id; }
+        }else{
+          const id='dt'+Date.now().toString(36);
+          cfg.sessions.unshift({id,name:nm,ar,en,src,target:tg,count:0});
+          cfg.activeId=id;
+        }
+        form=null; liveMsg='';
+        dtSave(cfg); draw(); toast(T('saved')); return;
+      }
+      if(b=hit('[data-dt-sel]')){ cfg.activeId=b.dataset.dtSel; liveMsg=''; dtSave(cfg); draw(); return; }
+      if(b=hit('[data-dt-edit]')){ const s=cfg.sessions.find(x=>x.id===b.dataset.dtEdit); if(s) openForm(s); return; }
+      if(b=hit('[data-dt-del]')){
+        cfg.sessions=cfg.sessions.filter(x=>x.id!==b.dataset.dtDel);
+        if(cfg.activeId===b.dataset.dtDel) cfg.activeId=cfg.sessions[0]?cfg.sessions[0].id:'';
+        liveMsg=''; dtSave(cfg); draw(); return;
+      }
+      if(hit('[data-dtouch-tap]')){
+        const s=cfg.sessions.find(x=>x.id===cfg.activeId);
+        if(!s) return;
+        const wasDone=s.count>=s.target;
+        s.count++;
+        const nowDone=s.count>=s.target;
+        const justCompleted=!wasDone&&nowDone;
+        recordCount(s.ar,1);
+        dtSave(cfg);
+        if(cfg.haptic) hapt(justCompleted?[20,40,20]:8);
+        if(cfg.sound) dtSound(justCompleted);
+        const ms=milestoneText(s.count,s.target,s.name);
+        if(ms) liveMsg=ms;
+        if(justCompleted){ draw(); return; }
+        const numEl=$('[data-dtouch-num]',host), barEl=$('[data-dtouch-bar]',host), prEl=$('[role="progressbar"]',host), tapBtn=$('[data-dtouch-tap]',host), lvEl=$('[data-dtouch-live]',host), chipEl=$(`[data-dt-sel="${CSS.escape(s.id)}"]`,host);
+        if(numEl) numEl.textContent=num(s.count);
+        if(barEl) barEl.style.width=Math.min(100,Math.round((s.count/s.target)*100))+'%';
+        if(prEl) prEl.setAttribute('aria-valuenow',String(Math.min(s.count,s.target)));
+        if(tapBtn) tapBtn.setAttribute('aria-label',`${s.name} — ${L('اضغط للعد','Tap to count')} (${num(s.count)} / ${num(s.target)})`);
+        if(chipEl) chipEl.textContent=`${s.count>=s.target?'✓ ':''}${s.name} · ${num(s.count)}/${num(s.target)}`;
+        if(ms&&lvEl) lvEl.textContent=ms;
+        return;
+      }
+      if(hit('[data-dtouch-undo]')){
+        const s=cfg.sessions.find(x=>x.id===cfg.activeId);
+        if(!s||s.count<=0) return;
+        s.count--;
+        recordCount(s.ar,-1);
+        liveMsg=''; dtSave(cfg); draw(); return;
+      }
+      if(hit('[data-dtouch-reset]')){
+        const s=cfg.sessions.find(x=>x.id===cfg.activeId);
+        if(!s) return;
+        s.count=0; liveMsg=''; dtSave(cfg); draw(); return;
+      }
+    };
+  };
+  draw();
+}
+
 SCREENS.tasbih=el=>{ const RS=allRout(); if(S.tas.chain>=RS.length) S.tas.chain=0; const R=RS[S.tas.chain]; if(S.tas.step>=R.steps.length) S.tas.step=0; const [ar,en,goal]=R.steps[S.tas.step];
   const H=S.tas.hist||[], days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); const k=dayKey(d); return [d,(S.tasDay||{})[k]||0]; }), mx=Math.max(1,...days.map(x=>x[1]));
   el.innerHTML=`<div class="scr" style="padding-top:calc(env(safe-area-inset-top) + 10px)">${title(T('tasbih'),'','<button class="ib" data-rs aria-label="'+T('reset')+'">'+ic('undo',20)+'</button>',true)}
     ${msSkinBar('tas')}
+    <div data-dtouch-slot></div>
     <div class="chips"><button class="chip allfirst" data-allx>${ic('list',14)} ${L('كل الأذكار','All dhikr')} · ${num(msbList().length)}</button>${RS.map((r,i)=>`<button class="chip ${S.tas.chain===i?'on':''}" data-ch="${i}">${esc(AL(r.n))}</button>`).join('')}<button class="chip" data-new>＋ ${T('tb_new')}</button></div>
     <div class="card" style="text-align:center"><div class="row" style="justify-content:center;gap:6px;margin-bottom:6px">${R.steps.map((x,i)=>`<span style="width:${i===S.tas.step?22:8}px;height:8px;border-radius:9px;background:var(--accent);opacity:${i<=S.tas.step?1:.3};transition:.2s"></span>`).join('')}</div>
     <div class="ar" style="font-size:34px;color:var(--accent);margin-top:6px">${esc(ar)}</div><div class="mut">${S.lang==='ar'?'':esc(en)}</div><div class="note" style="font-size:12px;margin-top:4px">${L('المصدر: غير محدد في الفهرس','Source: not stated in catalogue')}</div>${fsWindows(S.tas.n,goal)}${ring(S.tas.n,goal,en||ar)}<p class="note">${T('tap')}</p><button class="btn s2 sm" data-shtxt data-ar="${esc(ar)}" data-en="${esc(S.lang==='ar'?'':en)}" data-ref="${esc(L('التسبيح','Dhikr'))}" style="margin-top:8px">${ic('share',16)} ${L('شارك كبطاقة','Share as a card')}</button> <button type="button" class="btn s2 sm" data-ry-share data-ry-type="milestone" data-ry-ms="1" data-ry-ref="Mesbaha ${num(S.tas.n)}/${num(goal)}" data-ry-lbl="${esc(L('إنجاز تسبيح','Tasbih milestone'))}" data-ry-tx="${esc(ar+' ('+num(S.tas.n)+'/'+num(goal)+')')}" style="margin-top:8px;min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')}</button>
@@ -3836,6 +4142,7 @@ SCREENS.tasbih=el=>{ const RS=allRout(); if(S.tas.chain>=RS.length) S.tas.chain=
       <div class="list" style="margin-top:8px">${H.slice(0,5).map(h=>`<div class="li" style="min-height:44px"><div class="grow">${esc(h.n)}</div><span class="note">${num(h.total)} · ${new Date(h.at).toLocaleString(LOC(),{weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`).join('')||`<p class="note">${T('tb_nohist')}</p>`}</div></div>
     <p class="note" style="padding:0 6px">${L('العدّ ينتقل تلقائيًا إلى الذكر التالي عند بلوغ العدد.','The counter moves on to the next dhikr by itself when each count is complete.')}</p></div>`;
   const tap=()=>{ tallyAdd(R.steps[S.tas.step][0],1); S.tasDay=S.tasDay||{}; S.tasDay[dayKey()]=(S.tasDay[dayKey()]||0)+1; S.tas.n++; hapt(8); fsLight(el,S.tas.n,goal); if(S.tas.n>=goal){ hapt([20,40,20]); fsBloom(); if(S.tas.step<R.steps.length-1){ S.tas.step++; S.tas.n=0; toast(T('next',{x:R.steps[S.tas.step][1]||R.steps[S.tas.step][0]})); } else { S.tas.step=0; S.tas.n=0; (S.tas.hist=S.tas.hist||[]).unshift({n:R.n,at:Date.now(),total:R.steps.reduce((a,x)=>a+ +x[2],0)}); S.tas.hist.length=Math.min(S.tas.hist.length,200); toast(T('done')); } save(); render(); return; } save(); $('[data-n]',el).textContent=num(S.tas.n); const r=112,c=2*Math.PI*r; $('[data-ring] circle+circle',el).setAttribute('stroke-dashoffset',c*(1-S.tas.n/goal)); $('[data-ring]',el).setAttribute('aria-label',`${en||ar} — ${num(S.tas.n)} / ${num(goal)}`); };
+  mountDhikrTouch($('[data-dtouch-slot]',el));
   $('[data-ring]',el).onclick=tap; $('[data-ring]',el).onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); tap(); } };
   el.onclick=e=>{ const c=e.target.closest('[data-ch]'); if(c){ S.tas={...S.tas,chain:+c.dataset.ch,step:0,n:0}; save(); render(); } if(e.target.closest('[data-rs]')){ S.tas.step=0; S.tas.n=0; save(); render(); }
     if(e.target.closest('[data-allx]')){ const cs=S.tas.solo&&S.tas.solo.id; msbPicker(x=>{ S.tas.solo={n:x.ar.replace(/[،,:].*$/,'').split(/\s+/).slice(0,3).join(' ')+(x.ar.split(/\s+/).length>3?'…':''),id:x.id,steps:[[x.ar,x.en||'',x.n||33]]}; S.tas.chain=allRout().length-1; S.tas.step=0; S.tas.n=0; save(); render(); },cs); return; } if(e.target.closest('[data-new]')) routineSheet(-1); if(e.target.closest('[data-ed]')) routineSheet(S.tas.chain-ROUT.length);
@@ -3843,7 +4150,7 @@ SCREENS.tasbih=el=>{ const RS=allRout(); if(S.tas.chain>=RS.length) S.tas.chain=
 function routineSheet(idx){ const C=S.tas.custom=S.tas.custom||[]; const r=idx>=0?structuredClone(C[idx]):{n:'',steps:[[DHIKR[0][0],DHIKR[0][1],33],[DHIKR[1][0],DHIKR[1][1],33],[DHIKR[2][0],DHIKR[2][1],34]]};
   const w=sheet(idx>=0?T('tb_edit'):T('tb_new'),'<div data-rb></div>'); const B=$('[data-rb]',w);
   const draw=()=>{ B.innerHTML=`<input class="field" data-nm placeholder="${T('tb_name')}" value="${esc(r.n)}" style="margin-bottom:12px">
-    <div class="card list" style="padding:4px 12px">${r.steps.map((x,i)=>`<div class="li"><div class="grow"><div class="ar" style="text-align:start;font-size:19px">${esc(x[0])}</div><div class="note">${esc(x[1])}</div></div><input class="field" data-c="${i}" inputmode="numeric" value="${x[2]}" style="width:74px;padding:0 10px;text-align:center"><button class="ib" style="width:36px;height:36px" data-up="${i}" aria-label="Up">↑</button><button class="ib" style="width:36px;height:36px" data-rm="${i}" aria-label="${T('au_del')}">${ic('close',14)}</button></div>`).join('')}</div>
+    <div class="card list" style="padding:4px 12px">${r.steps.map((x,i)=>`<div class="li"><div class="grow"><div class="ar" style="text-align:start;font-size:19px">${esc(x[0])}</div><div class="note">${esc(x[1])}</div></div><input class="field" data-c="${i}" inputmode="numeric" value="${x[2]}" style="width:74px;padding:0 10px;text-align:center"><button class="ib" style="width:44px;height:44px" data-up="${i}" aria-label="Up">↑</button><button class="ib" style="width:44px;height:44px" data-rm="${i}" aria-label="${T('au_del')}">${ic('close',14)}</button></div>`).join('')}</div>
     <div class="eyebrow" style="margin:12px 0 8px">${T('tb_add')}</div><div class="chips" style="flex-wrap:wrap">${DHIKR.map((d,i)=>`<button class="chip" data-add="${i}">${esc(d[1])}</button>`).join('')}<button class="chip" data-addall>${ic('list',14)} ${L('من كل الأذكار','From all dhikr')}</button></div>
     <div class="row" style="gap:8px;margin-top:6px"><input class="field" data-ct placeholder="${T('tb_own')}" dir="auto"><button class="btn s2 sm" data-addc>＋</button></div>
     <button class="btn w" data-sv style="margin-top:14px">${ic('check',18)} ${T('tb_save')}</button>`; };
@@ -4171,7 +4478,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.29.0';
+  const APP_VER=window.ATHAR_VER='3.30.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -4559,11 +4866,29 @@ SCREENS.glib=el=>gdWait(el,X=>{ const G=GQ(), C=X.golden.BOOK_CATEGORIES, n=X.w2
     if(b.dataset.cat) return go('gcat',{c:b.dataset.cat}); if(b.dataset.bk) return go('gbook',{id:b.dataset.bk}); }; });
 const GCAT_AR={prints:'طبعات المصحف',tafsir:'التفسير',translations:'الترجمات',hadith:'الحديث',causes:'أسباب النزول',meanings:'معاني الكلمات',grammar:'الإعراب',morphology:'الصرف',balaghah:'البلاغة',dua:'الأدعية والأذكار',seerah:'السيرة والتاريخ',foundations:'الأساسيات وللأطفال'};
 const gCatName=c=>S.lang==='ar'&&GCAT_AR[c.id]?GCAT_AR[c.id]:c.name;
-SCREENS.gcat=(el,p)=>gdWait(el,X=>{ const c=X.golden.BOOK_CATEGORIES.find(x=>x.id===p.c)||{name:p.c}, B=X.lib.booksInCategory(p.c);
-  el.innerHTML=`<div class="scr">${title(esc(gCatName(c)),L(`${num(B.length)} كتابًا`,`${B.length} books`))}${B.map(b=>{ const d=X.real.bookData(b.id)||{}; return `<button class="card set-row" data-bk="${b.id}" style="margin-bottom:8px;text-align:start"><span class="grow"><b>${esc(b.title)}</b><span class="note">${esc(b.author)} · ${esc(b.era||'')} · ${esc(b.language||'')}</span><span class="tag" style="margin-top:4px;display:inline-block;${d.status==='licence-pending'?'background:#d98a1f22;color:#b06a10':''}">${esc(X.real.STATUS_LABEL[d.status]||d.status||'')}</span></span><span class="flip">${ic('chev',18)}</span></button>`; }).join('')}</div>`;
-  el.onclick=e=>{ const b=e.target.closest('[data-bk]'); if(b) go('gbook',{id:b.dataset.bk}); }; });
+SCREENS.gcat=(el,p={})=>gdWait(el,X=>{
+  const rawC=(p&&p.c)?String(p.c):'';
+  const catObj=rawC?X.golden.BOOK_CATEGORIES.find(x=>x.id===rawC):null;
+  const B=catObj?X.lib.booksInCategory(rawC):[];
+  const hdrTitle=catObj?esc(gCatName(catObj)):L('تصنيفات المكتبة','Library categories');
+  const hdrSub=catObj?L(`${num(B.length)} كتابًا`,`${B.length} books`):L('لم يُحدَّد تصنيف متاح','No valid category selected');
+  const emptyMsg=!rawC
+    ?L('لم يُحدَّد تصنيف بعد. افتح المكتبة أو مكتبة المصحف الذهبي لتصفّح الكتب المتاحة.','No category selected yet. Open Library or Golden Library to browse verified books.')
+    :!catObj
+      ?L(`التصنيف «${esc(rawC)}» غير موجود في الفهرس الحالي.`,`Category "${esc(rawC)}" was not found in the current catalogue.`)
+      :L('لا توجد كتب متاحة حاليًا في هذا التصنيف بانتظار التحقق من المصدر والترخيص.','No books are currently available in this category pending source and licence verification.');
+  const navBack=`<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button type="button" class="btn sm" data-goto="library" style="min-height:44px">${T('library')}</button>
+    <button type="button" class="btn s2 sm" data-goto="glib" style="min-height:44px">${L('مكتبة المصحف الذهبي','Golden Library')}</button>
+    <button type="button" class="btn s2 sm" data-goto="golden" style="min-height:44px">${L('القرآن الذهبي','Golden Quran')}</button>
+  </div>`;
+  el.innerHTML=`<div class="scr">${title(hdrTitle,hdrSub,'',true)}
+    ${B.length?B.map(b=>{ const d=X.real.bookData(b.id)||{}; return `<button class="card set-row" data-bk="${b.id}" style="margin-bottom:8px;text-align:start"><span class="grow"><b>${esc(b.title)}</b><span class="note">${esc(b.author)} · ${esc(b.era||'')} · ${esc(b.language||'')}</span><span class="tag" style="margin-top:4px;display:inline-block;${d.status==='licence-pending'?'background:#d98a1f22;color:#b06a10':''}">${esc(X.real.STATUS_LABEL[d.status]||d.status||'')}</span></span><span class="flip">${ic('chev',18)}</span></button>`; }).join('')+`<div class="card" style="margin-top:8px">${navBack}</div>`:`<div class="card" data-gcat-empty><p class="note" style="margin:0">${emptyMsg}</p>${navBack}</div>`}
+  </div>`;
+  el.onclick=e=>{ const b=e.target.closest('[data-bk]'); if(b) go('gbook',{id:b.dataset.bk}); };
+});
 const GROUTE={Reader:'quran',TafsirPicker:'quran',Hadith:'library',Athkar:'dhikr',Foundations:'seerah',Search:'search'};
-SCREENS.gbook=(el,p={})=>gdWait(el,X=>{ const b=X.lib.LIBRARY_BOOKS.find(x=>x.id===(p&&p.id)); if(!b){ el.innerHTML=`<div class="scr">${title(L('الكتب','Books'))}<div class="card"><p class="note">${L('اختر كتابًا من المكتبة لعرض تفاصيله.','Choose a book from the Library to view its details.')}</p></div></div>`; return; } const d=X.real.bookData(b.id)||{}, A=X.booksApi, P=X.parsers;
+SCREENS.gbook=(el,p={})=>gdWait(el,X=>{ const b=X.lib.LIBRARY_BOOKS.find(x=>x.id===(p&&p.id)); if(!b){ el.innerHTML=`<div class="scr">${title(L('الكتب','Books'),L('لم يُحدَّد كتاب','No book selected'),'',true)}<div class="card" data-gbook-empty><p class="note" style="margin:0">${L('اختر كتابًا من المكتبة لعرض تفاصيله ومصدره.','Choose a book from the Library to view its details and source.')}</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn sm" data-goto="library" style="min-height:44px">${T('library')}</button><button type="button" class="btn s2 sm" data-goto="glib" style="min-height:44px">${L('مكتبة المصحف الذهبي','Golden Library')}</button></div></div></div>`; return; } const d=X.real.bookData(b.id)||{}, A=X.booksApi, P=X.parsers;
   const surahSel=`<select class="field" data-su>${D.map((x,i)=>`<option value="${i+1}" ${(p.s|0)===i+1?'selected':''}>${num(i+1)}. ${esc(x[1])}</option>`).join('')}</select>`;
   el.innerHTML=`<div class="scr">${title(esc(b.title),esc(b.author))}<div class="card"><p style="margin:0 0 8px;line-height:1.6">${esc(b.about||'')}</p>${(b.contents||[]).length?`<div class="row" style="flex-wrap:wrap;gap:6px">${b.contents.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
     <p class="note" style="margin-top:10px">${esc(d.sourceName||'')} · ${esc(d.coverage||'')}</p><p class="note">${esc(d.licence||'')}</p></div>
@@ -5321,7 +5646,7 @@ function sakinahCard(){ const on=!!S.sakinah, lg=S.lang||'en';
   const desc={ar:'يخفف تشبّع ألوان السماء ويُهدّئ الحركة لتركيز أعمق دون التأثير على المصحف.',en:'Gently desaturates the sky and slows motion for a calmer view without affecting the Mushaf.',ur:'سکون کے لیے آسمان کے رنگ نرم اور حرکت سست کرتا ہے، مصحف پر کوئی اثر نہیں۔',id:'Menurunkan saturasi langit dan memperlambat gerak agar lebih tenang tanpa memengaruhi Mushaf.'}[lg]||'Gently desaturates the sky and slows motion for a calmer view without affecting the Mushaf.';
   const btnL=on?({ar:'مفعّل',en:'On',ur:'فعال',id:'Aktif'}[lg]||'On'):({ar:'متوقف',en:'Off',ur:'بند',id:'Mati'}[lg]||'Off');
   const goTas={ar:'افتح التسبيح',en:'Open Tasbih',ur:'تسبیح کھولیں',id:'Buka Tasbih'}[lg]||'Open Tasbih';
-  return `<div class="card" data-sakinah-card style="margin:10px 0"><div class="between" style="gap:8px"><b>${esc(hdr)}</b><button class="chip ${on?'on':''}" data-sakinah-toggle aria-pressed="${on}" style="min-height:40px">${esc(btnL)}</button></div><p class="note" style="margin:6px 0 0">${esc(desc)}</p>${on?`<button class="btn s2 sm" data-goto="tasbih" style="width:100%;margin-top:8px;min-height:44px">${ic('drop',15)} ${esc(goTas)}</button>`:''}</div>`; }
+  return `<div class="card" data-sakinah-card style="margin:10px 0"><div class="between" style="gap:8px"><b>${esc(hdr)}</b><button class="chip ${on?'on':''}" data-sakinah-toggle aria-pressed="${on}" style="min-height:44px">${esc(btnL)}</button></div><p class="note" style="margin:6px 0 0">${esc(desc)}</p>${on?`<button class="btn s2 sm" data-goto="tasbih" style="width:100%;margin-top:8px;min-height:44px">${ic('drop',15)} ${esc(goTas)}</button>`:''}</div>`; }
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-sakinah-toggle]')){ S.sakinah=!S.sakinah; save(); applySakinah(); render(); } });
 setTimeout(applySakinah,0);
 function liveSkyCard(){ const on=wxOn(), c=S.wx&&S.wx.cur, q=skyState();
@@ -5365,7 +5690,7 @@ function wuduCard(){ const lg=S.lang||'en', st=S.wudu||{};
   const hdr={ar:'قائمة الوضوء (٧ خطوات)',en:'Wudu checklist (7 steps)',ur:'وضو کی فہرست (7 مراحل)',id:'Daftar wudu (7 langkah)'}[lg]||'Wudu checklist (7 steps)';
   const rst={ar:'إعادة',en:'Reset',ur:'ری سیٹ',id:'Ulang'}[lg]||'Reset';
   const done=steps.filter((_,i)=>st[i]).length;
-  return `<div class="card" data-wudu style="margin:10px 0"><div class="between" style="margin-bottom:6px"><b>${esc(hdr)}</b><div class="row" style="gap:8px;align-items:center"><span class="note">${num(done)} / ${num(7)}</span><button class="chip" data-wudu-reset style="min-height:36px">${esc(rst)}</button></div></div>
+  return `<div class="card" data-wudu style="margin:10px 0"><div class="between" style="margin-bottom:6px"><b>${esc(hdr)}</b><div class="row" style="gap:8px;align-items:center"><span class="note">${num(done)} / ${num(7)}</span><button class="chip" data-wudu-reset style="min-height:44px">${esc(rst)}</button></div></div>
    <div style="display:grid;gap:2px">${steps.map((s,i)=>`<button class="set-row jum-row" data-wudu-step="${i}" aria-pressed="${!!st[i]}"><span class="jum-ck">${st[i]?'✓':num(i+1)}</span><span class="grow" style="text-align:start;${st[i]?'text-decoration:line-through;opacity:.75':''}">${esc(s)}</span></button>`).join('')}</div></div>`; }
 const MOMENT_KEYS=[
   ['morning',/صباح|morning/i,{ar:'الصباح',en:'Morning',ur:'صبح',id:'Pagi'}],
@@ -5389,7 +5714,7 @@ function duaMomentCard(){ const lg=S.lang||'en', sel=S._dmSel||'';
   const active=chips.some(x=>x.k===sel)?sel:chips[0].k;
   const rows=duaMomentMatches(active).slice(0,5);
   return `<div class="card" data-dua-moment="${active}" style="margin:10px 0"><b style="display:block;margin-bottom:8px">${esc(hdr)}</b>
-   <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${chips.map(c=>`<button class="chip ${c.k===active?'on':''}" data-dm-chip="${c.k}" style="min-height:40px">${esc(c.lb)} · ${num(c.n)}</button>`).join('')}</div>
+   <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${chips.map(c=>`<button class="chip ${c.k===active?'on':''}" data-dm-chip="${c.k}" style="min-height:44px">${esc(c.lb)} · ${num(c.n)}</button>`).join('')}</div>
    <div class="dm-list">${rows.map(({cat,it})=>{ const txt=Array.isArray(it)?it[0]:(it.ar||it.text||it.en||''); const rep=Array.isArray(it)&&it[1]?` · ${num(it[1])}×`:''; const src=Array.isArray(it)?`${cat} · ${L('حصن المسلم','Hisn al-Muslim')}${rep}`:(it.source||it.src||it.ref||cat||''); return `<div class="dm-item"><div class="ar" style="font-size:16px;line-height:1.7">${esc(txt)}</div>${src?`<div class="note" style="margin-top:4px">${esc(src)}</div>`:''}</div>`; }).join('')}</div></div>`; }
 document.addEventListener('click',e=>{ const ws=e.target.closest&&e.target.closest('[data-wudu-step]'); if(ws){ S.wudu=S.wudu||{}; const i=ws.dataset.wuduStep; S.wudu[i]=!S.wudu[i]; hapt(10); save(); render(); return; }
   if(e.target.closest&&e.target.closest('[data-wudu-reset]')){ S.wudu={}; hapt(10); save(); render(); return; }
@@ -5754,7 +6079,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.29.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.30.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -7206,7 +7531,7 @@ function tinyGoalAdapt(){ const g=tinyGoalInit(), today=dayKey(); if(!g.on||g.la
 function tinyGoalMark(done){ const g=tinyGoalInit(), today=dayKey(); if(done) g.log[today]=1; else delete g.log[today]; save(); render(); }
 function tinyGoalLabel(g){ return `${num(g.target)} ${g.unit==='min'?L('دقيقة','min'):L('آية','ayahs')}`; }
 function tinyGoalCard(){ const g=tinyGoalAdapt(); if(!g.on) return ''; const today=dayKey(), isDone=!!g.log[today];
-  return `<div class="card" data-tiny-goal style="margin:10px 0;padding:14px"><div class="between" style="gap:8px;align-items:center"><div class="grow"><b>${L('هدف يومي صغير','Tiny daily goal')}</b><div class="note">${L('خطوتك اللطيفة اليوم','Today\'s gentle step')}: <strong>${tinyGoalLabel(g)}</strong>${isDone?' · '+L('مكتمل لليوم','Done for today'):''}</div></div><button type="button" class="btn sm ${isDone?'s2':''}" data-tg-toggle style="min-height:44px">${isDone?L('تراجع عن اليوم','Undo today'):L('إتمام اليوم','Mark done')}</button></div><div class="between" style="margin-top:8px"><span class="note">${L('محفوظ محلياً. بلا ضغط.','Saved locally. No streaks, no pressure.')}</span><button type="button" class="link" data-goto="tinygoal" style="min-height:36px">${L('إعدادات الهدف','Goal settings')}</button></div></div>`; }
+  return `<div class="card" data-tiny-goal style="margin:10px 0;padding:14px"><div class="between" style="gap:8px;align-items:center"><div class="grow"><b>${L('هدف يومي صغير','Tiny daily goal')}</b><div class="note">${L('خطوتك اللطيفة اليوم','Today\'s gentle step')}: <strong>${tinyGoalLabel(g)}</strong>${isDone?' · '+L('مكتمل لليوم','Done for today'):''}</div></div><button type="button" class="btn sm ${isDone?'s2':''}" data-tg-toggle style="min-height:44px">${isDone?L('تراجع عن اليوم','Undo today'):L('إتمام اليوم','Mark done')}</button></div><div class="between" style="margin-top:8px"><span class="note">${L('محفوظ محلياً. بلا ضغط.','Saved locally. No streaks, no pressure.')}</span><button type="button" class="link" data-goto="tinygoal" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;padding:0 8px">${L('إعدادات الهدف','Goal settings')}</button></div></div>`; }
 SCREENS.tinygoal=el=>{ const g=tinyGoalAdapt(); el.innerHTML=`<div class="scr">${title(L('هدف يومي صغير','Tiny daily goal'))}<div class="card"><label class="set-row"><span class="grow"><b>${L('تفعيل الهدف الصغير','Enable tiny goal')}</b></span><input type="checkbox" data-tg-on ${g.on?'checked':''} style="width:24px;height:24px;accent-color:var(--accent)"></label>
   <label class="set-row"><span class="grow"><b>${L('الوحدة','Target unit')}</b></span><select class="field" data-tg-unit style="max-width:140px"><option value="ayah" ${g.unit==='ayah'?'selected':''}>${L('آيات','ayahs')}</option><option value="min" ${g.unit==='min'?'selected':''}>${L('دقائق','min')}</option></select></label>
   <label class="set-row"><span class="grow"><b>${L('المقدار','Amount')}</b></span><input class="field" type="number" min="1" max="10" data-tg-num value="${g.target}" style="max-width:96px"></label>

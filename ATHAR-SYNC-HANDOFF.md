@@ -9,11 +9,11 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 119 merge to `main` — `3.29.0` / cache `v95` / routes `147`)
+- **Status**: `HELD` (`antigravity/120-dhikr-touch` — Brief 120 Dhikr Touch + Today 44px a11y + `#gcat` empty/back, `3.30.0` / cache `v96` / routes `147`, `PENDING MUSE VERIFY`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/119-athar-flow` (merged to `main`)
-- **Brief**: `brief119` (ATHAR Flow `#flow` + Today primary Continue your journey card — PASS/MERGED)
-- **Base commit**: `d619547`
+- **Branch**: `antigravity/120-dhikr-touch` (base `main` `397b3f0`)
+- **Brief**: `brief120` (Dhikr Touch custom sessions + Today 44px a11y + `#gcat`/`#gbook` empty states — PENDING MUSE VERIFY)
+- **Base commit**: `397b3f0`
 - **Since**: `2026-12-23T22:36:27+04:00`
 
 ## Last Merged PR
