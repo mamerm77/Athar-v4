@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `4617e97a19e5dafe7f51bfc8fd9648f52e589b48`
+- **Canonical `main` commit**: `1abd7d1d71400c826f2a961cf600ee514a65687e`
 - **Canonical `main` version**: `3.21.0` (Brief 108 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v86` / `athar-v4-runtime-v86`
 - **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (Brief 108 committing)
+- **Status**: `FREE` (released after Brief 108 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/108-khatmah-journal-riyad`
 - **Brief**: `brief108` (Inline Share-to-Riyad on khatmah & journal: 3.21.0 / v86)
@@ -232,3 +232,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 107** (UNCOMMITTED / PENDING MUSE VERIFY): Both-axis dominant swipe RIGHT/UP=next LEFT/DOWN=prev (ignoring S.pageSwipeDir gate, 50px threshold), PageDown/PageUp keyboard nav (inputs ignored). Deviations: double-tap cycles zoom modes 0.90/1/1.32 (settled), pinch-in at 1x opens browse index (settled), no finger-follow bend/curl (reduced-motion respected), not-device-verified. Version 3.20.0 / cache v85. Lock: HELD.
 - **Brief 107** (PASS / MERGED): Local --no-ff merge 4617e97a19e5dafe7f51bfc8fd9648f52e589b48 to main (both-axis swipe, PageUp/PageDown, #mp-zpct auto-hide zoom%, 3.20.0 / v85). Compare: https://github.com/mamerm77/Athar-v4/compare/e20925b...4617e97a19e5dafe7f51bfc8fd9648f52e589b48. Lock: FREE.
 - **Brief 108** (MERGING): Added inline Share-to-Riyad (44px) on SCREENS.journal (data-ry-confirm=1, private reflection confirm, ref='' Reflection chip) and SCREENS.khatmah (data-ry-ms=1, milestone cap note). Version 3.21.0 / cache v86. UNIQUE_ROUTES=138, PLACEHOLDER_HITS=0, OLD_320_HITS=0.
+- **Brief 108** (PASS / MERGED): Local --no-ff merge 1abd7d1d71400c826f2a961cf600ee514a65687e to main (3.21.0 / v86). Compare: https://github.com/mamerm77/Athar-v4/compare/338c137...1abd7d1d71400c826f2a961cf600ee514a65687e. Lock: FREE.
