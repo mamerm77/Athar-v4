@@ -9,12 +9,12 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (`antigravity/120-dhikr-touch` — Brief 120 Dhikr Touch + Today 44px a11y + `#gcat` empty/back, `3.30.0` / cache `v96` / routes `147`, `PENDING MUSE VERIFY`)
+- **Status**: `FREE` (released after Brief 120 merge to `main` — `3.30.0` / cache `v96` / routes `147`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/120-dhikr-touch` (base `main` `397b3f0`)
-- **Brief**: `brief120` (Dhikr Touch custom sessions + Today 44px a11y + `#gcat`/`#gbook` empty states — PENDING MUSE VERIFY)
+- **Branch**: `antigravity/120-dhikr-touch` (merged to `main`)
+- **Brief**: `brief120` (Dhikr Touch custom sessions + Today 44px a11y + `#gcat`/`#gbook` empty states — PASS/MERGED)
 - **Base commit**: `397b3f0`
-- **Since**: `2026-12-23T22:36:27+04:00`
+- **Since**: `2026-12-23T22:51:04+04:00`
 
 ## Last Merged PR
 - **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
