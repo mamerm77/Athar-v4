@@ -9,11 +9,11 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released after Brief 120 merge to `main` — `3.30.0` / cache `v96` / routes `147`)
+- **Status**: `HELD` (`antigravity/121-fonts-student` — Brief 121 Fonts/pronunciation studio `#fonts` + Sharia Student UX toggle, `3.31.0` / cache `v97` / routes `148`, `PENDING MUSE VERIFY`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/120-dhikr-touch` (merged to `main`)
-- **Brief**: `brief120` (Dhikr Touch custom sessions + Today 44px a11y + `#gcat`/`#gbook` empty states — PASS/MERGED)
-- **Base commit**: `397b3f0`
+- **Branch**: `antigravity/121-fonts-student` (base `main` `2b5a1a0`)
+- **Brief**: `brief121` (`#fonts` verified repo fonts picker + pronunciation audit + Simple/Student UX toggle — PENDING MUSE VERIFY)
+- **Base commit**: `2b5a1a0`
 - **Since**: `2026-12-23T22:51:04+04:00`
 
 ## Last Merged PR
