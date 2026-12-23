@@ -2,14 +2,14 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `731c4dc5196fa409364784dd339d9279c6819354`
+- **Canonical `main` commit**: `e699f87667fd5842c34fb227627e79d6ba29b88e`
 - **Canonical `main` version**: `3.16.0` (Phase 2 098–100 complete)
-- **Canonical `main` SW cache**: `athar-v4-shell-v79` / `athar-v4-runtime-v79` (branch `antigravity/101-duas` bumps to `v80`)
+- **Canonical `main` SW cache**: `athar-v4-shell-v80` / `athar-v4-runtime-v80`
 - **Branch target**: Brief 101 Phase 3 P0-7 Duas alignment
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (pending Muse verification of Brief 101; do NOT merge yet)
+- **Status**: `FREE` (released after Brief 101 merge)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
 - **Branch**: `antigravity/101-duas` (pushed to `origin`, awaiting Muse verify)
 - **Brief**: `brief101` (Phase 3 P0-7 Duas alignment)
@@ -219,3 +219,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 100** (PENDING MUSE VERIFY): Rechecked audio follow-along, silence-gap hifz loop (gapMs), persistent mini-player, MediaSession, resume, reciter URLs (7/7 harness pass). Bumped 3.15.0->3.16.0, SW cache v78->v79. SCREENS=139, PLACEHOLDER_HITS=0, OLD_315_HITS=0, QIRAAT_DRAFTS_ENABLED=false. Audible/lock-screen caveats noted. Lock: HELD.
 - **Brief 100** (PASS / MERGED — Phase 2 final): Local --no-ff merge e8d227196ba6923d849408b0a89a5d9fcd6c0aa8 to main (audio follow-along + hifz loop, 3.16.0 / v79). Compare: https://github.com/mamerm77/Athar-v4/compare/5433212...e8d227196ba6923d849408b0a89a5d9fcd6c0aa8. Phase 2 (098-100) complete. Lock: FREE.
 - **Brief 101** (PENDING MUSE VERIFY): Verified Duas/Adhkar/Heartdua/Moods taxonomy, repeat counter ([data-mrep]/[data-mzero]), wakeLock keep-screen-on, source attribution, honest array counts, search. Cache v79->v80, version 3.16.0. Lock: HELD.
+- **Brief 101** (PASS / MERGED): Local --no-ff merge e699f87667fd5842c34fb227627e79d6ba29b88e to main (per-item source on adhkar + Listen TTS on adhkar/moods, cache v80). Compare: https://github.com/mamerm77/Athar-v4/compare/731c4dc...e699f87667fd5842c34fb227627e79d6ba29b88e. Lock: FREE.
