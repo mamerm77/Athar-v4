@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `3efd441496a54cb8689f3b8c4ffbda1e463dbdf6`
+- **Canonical `main` commit**: `376956601f9d9f2d0399c623debf2fc6134e7fe8`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 071 Duri and Shubah
+- **Branch target**: Brief 072 mobile packaging GATED
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/071-duri-shubah-gated` (verify-only / direct merge to `main`)
-- **Brief**: `brief071` (Brief 071 Duri and Shubah)
-- **Base commit**: `3efd441496a54cb8689f3b8c4ffbda1e463dbdf6`
+- **Branch**: `antigravity/072-mobile-packaging-gated` (verify-only / direct merge to `main`)
+- **Brief**: `brief072` (Brief 072 mobile packaging GATED)
+- **Base commit**: `376956601f9d9f2d0399c623debf2fc6134e7fe8`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -179,3 +179,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 069**: Verified SCREENS.spread (web/app.js:3027) present and intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 070**: GATED: hidden only; no fake Qalun pack added; pending verified source/certification. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 071**: Shu'bah pre-existing mushaf unaffected; Duri hidden/gated pending verified source. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 072**: GATED: mobile/package.json present; NO signing, store publish, or native release performed; pending owner Capacitor/signing/background-audio gates. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
