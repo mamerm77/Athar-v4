@@ -1,19 +1,19 @@
-# ATHAR Sync Handoff
+﻿# ATHAR Sync Handoff
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `c8a7c0492c495b97dddf400ac1454d6a7142a170`
+- **Canonical `main` commit**: `a26adf3c995a3fb97777a493c39a78c899190868`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 050 persistent player
+- **Branch target**: Brief 057 offline integrity and sizes
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/050-persistent-player` (verify-only / handoff PR to `main`; no merge/deploy/release)
-- **Brief**: `brief050` (Brief 050 — persistent player)
-- **Base commit**: `c8a7c0492c495b97dddf400ac1454d6a7142a170`
+- **Branch**: `antigravity/057-offline-integrity-sizes` (verify-only / direct merge to `main`)
+- **Brief**: `brief057` (Brief 057 offline integrity and sizes)
+- **Base commit**: `a26adf3c995a3fb97777a493c39a78c899190868`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -163,3 +163,5 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 055** (verify-only PASS): Verified mpRange, loopPreview exact sequence/play count, gapMs with repeat prompt. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 
 - **Brief 056** (verify-only PASS): Verified mpSaveAt, mpLog (S.lhist), mpRestore, SCREENS.history integration. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+
+- **Brief 057** (verify-only PASS): Verified sw.js isPreservedCache preserves athar-audio-*/athar-qul-*/athar-mushaf-*, estMB() size estimates, SCREENS.audio offline manager. No code churn, cache stays `v68`, version `3.13.0`. Lock: `FREE`.
