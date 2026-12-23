@@ -6855,10 +6855,23 @@ setTimeout(()=>{ envTheme.k=''; envScan(); if(envOn()) render(); },0);
 function todayLite(){ return S.todayLay==='full'?'':(S.todayLay||'scroll'); }
 function TKALL(){ return [['quran','quran',L('القرآن','Quran')],['qibla','qibla',L('القبلة','Qibla')],['tracker','tracker',L('صلواتي','Tracker')],['adhkar','adhkar',L('الأذكار','Adhkar')],['tasbih','tasbih',L('التسبيح','Tasbih')],['moods','dua',L('الدعاء','Du‘a')],['gplayer','listen',L('استماع','Listen')],['recall','memorise',L('الحفظ','Memorise')],['khatmah','khatmah',L('الختمة','Khatmah')],['mosques','mosques',L('المساجد','Mosques')],['hcal','calendar',L('التقويم','Calendar')],
   ['salah','prayer',L('الصلاة','Prayer')],['timetable','times',L('المواقيت','Timetable')],['daytimes','daytimes',L('أوقات اليوم','Day times')],['nafl','qiyam',L('النوافل','Night & nafl')],['sunnahs','sunnah',L('السنن','Sunnahs')],['galerts','hadith',L('الحديث','Hadith')],['ruqyah','ruqyah',L('الرقية','Ruqyah')],['ramadan','ramadan',L('رمضان','Ramadan')],['zakat','zakat',L('الزكاة','Zakat')],['stats','stats',L('إحصاءاتي','Statistics')],['reminders','reminders',L('التذكيرات','Reminders')],['settings','settings',L('الإعدادات','Settings')]]; }
-function TKEYS(){ return TKALL().slice(0,11); }
+function TKEYS(){ const all=TKALL(), map=new Map(all.map(x=>[x[0],x])); const raw=Array.isArray(S.tkeys)?S.tkeys:[]; const ids=[...new Set(raw.filter(id=>typeof id==='string'&&map.has(id)))].slice(0,11); return ids.length?ids.map(id=>map.get(id)):all.slice(0,11); }
 function tkBtn([r,i,l]){ return `<button data-goto="${r}" aria-label="${esc(l)}"><img src="art/env/i-${i}.webp" alt="" width="66" height="66" loading="lazy"><span>${esc(l)}</span></button>`; }
 function todayKeys(k){ return `<nav class="tkeys ${k}" aria-label="${esc(L('اختصارات','Shortcuts'))}">${TKEYS().map(tkBtn).join('')}<button data-tkall aria-label="${esc(L('أدوات سريعة','Quick tools'))}"><i class="tkall">${ic('grid',26)}</i><span>${L('أدوات سريعة','Quick tools')}</span></button></nav>`; }
-document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('[data-tkall]')) return; const w=sheet(L('أدوات سريعة','Quick tools'),`<nav class="tkeys sheetk">${TKALL().map(tkBtn).join('')}</nav><button class="btn s2 w" data-goto="more" style="margin-top:14px">${ic('menu',18)} ${L('كل صفحات التطبيق','Every page in the app')}</button>`); w.addEventListener('click',x=>{ if(x.target.closest('[data-goto]')) w.close(); }); });
+document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('[data-tkall]')) return;
+  const draw=(w)=>{ const all=TKALL(), sel=new Set(TKEYS().map(x=>x[0]));
+    w.querySelector('[data-tk-body]').innerHTML=`<nav class="tkeys sheetk">${all.map(tkBtn).join('')}</nav>
+    <details style="margin-top:12px" ${w._ed?'open':''}><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">${L('اختصاراتي','My shortcuts')} · ${L('اختر','Choose')} (${num(sel.size)}/11)</summary>
+      <div class="chips" style="flex-wrap:wrap;gap:6px;margin-top:8px">${all.map(([r,,l])=>`<button type="button" class="chip ${sel.has(r)?'on':''}" data-tk-tog="${r}" aria-pressed="${sel.has(r)}" style="min-height:44px">${sel.has(r)?'✓ ':''}${esc(l)}</button>`).join('')}</div>
+      <button type="button" class="btn s2 sm" data-tk-rst style="margin-top:10px;min-height:44px">${L('إعادة الضبط','Reset')}</button></details>
+    <button class="btn s2 w" data-goto="more" style="margin-top:14px">${ic('menu',18)} ${L('كل صفحات التطبيق','Every page in the app')}</button>`; };
+  const w=sheet(L('أدوات سريعة','Quick tools'),'<div data-tk-body></div>'); draw(w);
+  w.addEventListener('click',x=>{ if(x.target.closest('[data-goto]')) return w.close();
+    const tog=x.target.closest('[data-tk-tog]'); if(tog){ w._ed=1; const id=tog.dataset.tkTog, curIds=TKEYS().map(z=>z[0]), idx=curIds.indexOf(id);
+      if(idx>=0){ if(curIds.length<=1){ toast(L('يجب إبقاء اختصار واحد على الأقل','Keep at least 1 shortcut')); return; } curIds.splice(idx,1); }
+      else { if(curIds.length>=11){ toast(L('الحد الأقصى ١١ اختصاراً','Maximum 11 shortcuts')); return; } curIds.push(id); }
+      S.tkeys=curIds; save(); draw(w); if(cur.r==='today') render(); return; }
+    if(x.target.closest('[data-tk-rst]')){ w._ed=1; delete S.tkeys; save(); draw(w); if(cur.r==='today') render(); } }); });
 function todayDock(st,cls,cur1,nx){ return `<div class="heroDock tdock lite">${todayLite()==='row'?todayKeys('row'):''}<div class="card g skycard" data-strip role="group" aria-label="${esc(L('أوقات الصلاة. انقر مرتين على الصلاة لتعليمها كمصلّاة','Prayer times. Double-tap a prayer to mark it as prayed'))}">${st?`<div class="tstrip">${st.L.map(([k,v])=>{ const d=k!=='sunrise'&&(S.trk[stripDay(k)]||{})[k]; return `<button data-dt="${k}" class="${k===cur1?'on':k===nx?'nx':''} ${d?'done':''}" ${k===cur1?'aria-current="true"':''} ${k==='sunrise'?'':`aria-pressed="${!!d}"`}><span>${T(k)}</span><b>${hm(v)}</b></button>`; }).join('')}</div>`:T('loading')}</div></div>`; }
 
 /* shortcuts stay hidden over the open sky and rise in, one after another, when the page starts to scroll */
