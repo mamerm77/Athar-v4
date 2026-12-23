@@ -2,25 +2,42 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `2c5efb4572e5f1878dc83490655215fc6983b0c2`
-- **Canonical `main` version**: `3.13.0` (PR #11 merged)
+- **Canonical `main` commit**: `c8a7c0492c495b97dddf400ac1454d6a7142a170`
+- **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 049 word-by-word highlight runtime verification
+- **Branch target**: Brief 050 persistent player
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `FREE` (released upon opening PR for Brief 049; next Claude/Antigravity sync from `main`)
+- **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/049-word-highlight-verify` (verify-only / handoff PR to `main`; no merge/deploy/release)
-- **Brief**: `brief049` (Brief 049 — word-by-word highlight runtime verify)
-- **Base commit**: `2c5efb4572e5f1878dc83490655215fc6983b0c2`
-- **Since**: `2026-12-23T13:46:17+04:00` (released `2026-12-23T13:52+04:00`)
+- **Branch**: `antigravity/050-persistent-player` (verify-only / handoff PR to `main`; no merge/deploy/release)
+- **Brief**: `brief050` (Brief 050 — persistent player)
+- **Base commit**: `c8a7c0492c495b97dddf400ac1454d6a7142a170`
+- **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
-- **PR #11** (`2c5efb4`) — `Brief 048: cold-entry fixes (#stories/<id> deep link, playlist onchange leak, quran draw guard)` (PRs #1–#11 merged into `main`).
+- **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
 
 ## Next Brief
-- **Brief 049** — Word-by-word highlight runtime verification & CSP recheck.
+- **Brief 050** — Complete (verify-only; no code churn, no cache bump). Ready for Arwa merge decision.
+
+## Brief 050 Verification Summary (2026-12-23)
+- **Result**: PASS (verify-only — unified `MP` engine already meets requirements; `web/app.js`, `web/v2.css`, `web/sw.js` untouched; cache stays `v68`, version stays `3.13.0`).
+- **Syntax**: `node --check web/app.js` OK; `node --check web/sw.js` OK.
+- **Routes**: 137 `SCREENS.*` assignments intact; `QIRAAT_DRAFTS_ENABLED=false`; `#qiraat` does not open draft hub.
+- **Runtime (fresh profile, `http://127.0.0.1:8765/`)**:
+  - Playback started at Surah 36:3 (`Ya-Sin · 36:3`, reciter `Mishary Alafasy`); `currentTime` advanced (`0:00 -> 0:01`, auto-advanced `36:3 -> 36:4 -> 36:5`).
+  - Toured all 6 tabs (`#today`, `#quran`, `#salah`, `#dhikr`, `#riyad`, `#more`): `#athar-mp` stayed visible/playing on every tab; Pause held exact ayah/second and Resume continued from same ayah/second; `Previous ayah` / `Next ayah` and reciter display worked on all 6 tabs.
+  - `#reader` (`36:11`) and `#printed` (page 440): dock `.mp-db[data-play]` stayed in sync with `#athar-mp`; active ayah card in `#reader` unobstructed above player (`y=133.6..404.6` vs `#athar-mp` `y=420.8..638.4`).
+  - `#printed` Play and `#wbw` spot-check loaded and worked without JS errors.
+  - **Console errors / pageerrors**: 0.
+- **Caveats**:
+  - Audible audio was **unheard** (automated browser environment).
+  - `#riyad` logged two `GET /api/riyad` HTTP 404s on static local server (no backend API).
+  - In `#printed`, bottom two lines of page 440 (`36:12`) sit behind `#athar-mp` while controls are shown until auto-hide.
+  - `#wbw` showed a minor duplicate control row (pre-existing, out of scope).
+  - Backup saved outside repo at `c:\projects\brief050-backup\`.
 
 ## Open Branches
 Remote (`origin/*`):
