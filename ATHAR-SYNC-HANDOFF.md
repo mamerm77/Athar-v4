@@ -9,12 +9,12 @@
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
-- **Status**: `HELD` (`antigravity/121-fonts-student` — Brief 121 Fonts/pronunciation studio `#fonts` + Sharia Student UX toggle, `3.31.0` / cache `v97` / routes `148`, `PENDING MUSE VERIFY`)
+- **Status**: `FREE` (released after Brief 121 merge to `main` — `3.31.0` / cache `v97` / routes `148`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/121-fonts-student` (base `main` `2b5a1a0`)
-- **Brief**: `brief121` (`#fonts` verified repo fonts picker + pronunciation audit + Simple/Student UX toggle — PENDING MUSE VERIFY)
+- **Branch**: `antigravity/121-fonts-student` (merged to `main`)
+- **Brief**: `brief121` (`#fonts` verified repo fonts picker + pronunciation audit + Simple/Student UX toggle — PASS/MERGED)
 - **Base commit**: `2b5a1a0`
-- **Since**: `2026-12-23T22:51:04+04:00`
+- **Since**: `2026-12-23T23:13:57+04:00`
 
 ## Last Merged PR
 - **PR #12** (`c8a7c04`) — Brief 049 word-by-word highlight runtime verification (PRs #1–#12 merged into `main`).
