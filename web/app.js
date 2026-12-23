@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.30.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.31.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -51,7 +51,8 @@ function fixState(s){ const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
     else if(d!==null&&typeof v!==typeof d) s[k]=d; }
   /* enums */
   if(!['ar','ur','id','en'].includes(s.lang)) s.lang=DEF.lang;
-  if(!['simple','pro'].includes(s.uiMode)) s.uiMode=DEF.uiMode;
+  if(!['simple','student','pro','full'].includes(s.uiMode)) s.uiMode=DEF.uiMode;
+  if(s.adhkarTTS!=null) s.adhkarTTS=!!s.adhkarTTS;
   if(!['mushaf','text'].includes(s.mode)) s.mode=DEF.mode;
   if(!['H','W'].includes(s.riw)) s.riw=DEF.riw;
   if(!['new','green','warsh'].includes(s.printedDef)) s.printedDef='new';
@@ -713,7 +714,8 @@ const PHRASES=[{"phrase_id": "astaghfirullah", "ar": "أَسْتَغْفِرُ �
 const phNow=()=>PHRASES.find(p=>p.phrase_id===S.ph)||PHRASES[0];
 const quiet=()=>!!S.masjid;
 const _hapt=hapt; hapt=(p)=>{ if(!quiet()) _hapt(p); };
-const say=(t,lang='ar-SA')=>{ try{ if(!window.speechSynthesis||quiet()) return; const u=new SpeechSynthesisUtterance(String(t)); u.lang=lang; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
+const adhTtsOn=()=>S.adhkarTTS!==false;
+const say=(t,lang='ar-SA')=>{ try{ if(!adhTtsOn()||!window.speechSynthesis||quiet()) return; const u=new SpeechSynthesisUtterance(String(t)); u.lang=lang; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
 function tallyAdd(ar,n=1){ if(!ar||!n) return; const key=normQ(ar).slice(0,60); if(!key) return; const T2=S.dtally=S.dtally||{}, d=dayKey(), e=T2[key]=T2[key]||{ar:String(ar).trim(),total:0,day:{},last:0}; e.total=Math.max(0,e.total+n); e.day[d]=Math.max(0,(e.day[d]||0)+n); e.last=Date.now(); Object.keys(e.day).forEach(x=>{ if(Date.now()-new Date(x)>40*864e5) delete e.day[x]; }); }
 const addIst=(n,ar)=>{ tallyAdd(ar||'أَسْتَغْفِرُ اللَّهَ',n); const k=dayKey(); S.ist.day[k]=(S.ist.day[k]||0)+n; S.ist.total+=n; S.ist.hour=S.ist.hour||{}; const hh=S.ist.hour[k]=S.ist.hour[k]||Array(24).fill(0); hh[new Date().getHours()]+=n; save(); };
 function overlay(html){ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;z-index:40;background:#000;color:#e9e3d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation'; d.className='athar-ov'; d.innerHTML=html; document.body.appendChild(d); return d; }
@@ -1079,7 +1081,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.30.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.31.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -2055,11 +2057,11 @@ function dlVoice(){ DL.mode='voice'; let acc=''; DL.key=dhKey(dhPhrase()); DL.ba
   DL.lastN=''; const start=()=>{ if(DL.mode!=='voice') return; DL.L=reciteListener(t=>{ if(DL.mode!=='voice') return; acc=String(t); const n=normQ(acc); let guard=0; for(;;){ const k=dhKey(dhPhrase()); if(k!==DL.key){ DL.key=k; DL.base=k?(DL.lastN||'').split(k).length-1:0; } const c=k?n.split(k).length-1:0; if(c>DL.base&&guard++<200){ DL.base++; dhBump(); DL.lastN=n.slice(0,(function(){ let idx=-1,m=0; while(m<DL.base){ idx=n.indexOf(k,idx+1); if(idx<0) break; m++; } return idx<0?n.length:idx+k.length; })()); continue; } break; } DL.lastN=n; const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('أسمع','Hearing')+': '+acc.split(/\s+/).slice(-6).join(' '); },()=>{ DL.base=0; DL.lastN=''; acc=''; if(DL.mode==='voice') setTimeout(start,250); });
     if(!DL.L){ toast(TV('car_na')); return dlStop(); } DL.L.start().catch(()=>{ dlStop(); }); };
   start(); }
-function dlRead(){ if(!window.speechSynthesis){ toast(L('القراءة الصوتية غير متاحة على هذا الجهاز','Read-aloud is not available on this device')); return; } DL.mode='read';
+function dlRead(){ if(!adhTtsOn()){ toast(L('الصوت الآلي للأذكار معطّل في الإعدادات','Adhkar device TTS is disabled')); return; } if(!window.speechSynthesis){ toast(L('القراءة الصوتية غير متاحة على هذا الجهاز','Read-aloud is not available on this device')); return; } DL.mode='read';
   const one=()=>{ if(DL.mode!=='read') return; if(S.masjid){ toast(TV('mm_on_t')); return dlStop(); } const u=new SpeechSynthesisUtterance(dhPhrase()); u.lang='ar-SA'; u.rate=S.dlRate||.85; u.onend=()=>{ if(DL.mode!=='read') return; dhBump(); DL.tts=setTimeout(one,S.dlGap??700); }; u.onerror=()=>{ dlStop(); }; speechSynthesis.cancel(); speechSynthesis.speak(u); };
   one(); }
-function dlBar(box){ const can=micSupported();
-  box.innerHTML=`<div class="dlbar"><button class="dlb ${DL.mode==='voice'?'on':''}" data-dlv ${can?'':'disabled'}>${ic('mic',16)} <span>${DL.mode==='voice'?L('إيقاف الاستماع','Stop listening'):L('عُدّ بصوتي','Count by voice')}</span></button><button class="dlb ${DL.mode==='read'?'on':''}" data-dlr>${ic('speaker',16)} <span>${DL.mode==='read'?L('إيقاف','Stop'):L('استمع وردّد','Listen and repeat')}</span></button></div>
+function dlBar(box){ const can=micSupported(), ttsOk=adhTtsOn();
+  box.innerHTML=`<div class="dlbar"><button class="dlb ${DL.mode==='voice'?'on':''}" data-dlv ${can?'':'disabled'}>${ic('mic',16)} <span>${DL.mode==='voice'?L('إيقاف الاستماع','Stop listening'):L('عُدّ بصوتي','Count by voice')}</span></button><button class="dlb ${DL.mode==='read'?'on':''}" data-dlr ${ttsOk?'':'disabled aria-disabled="true"'}>${ic('speaker',16)} <span>${DL.mode==='read'?L('إيقاف','Stop'):L('استمع وردّد (صوت الجهاز — غير قرآني)','Listen & repeat (device TTS — non-Qur’an)')}</span></button></div>
    <p class="note" data-dlh style="text-align:center;min-height:1.3em;margin:4px 0 0">${DL.mode==='voice'?L('قل الذكر بصوت مسموع، وكل مرة أسمعها تُضاف إلى العدّاد.','Say the dhikr aloud; each time it is heard is added to the counter.'):DL.mode==='read'?L('يُقرأ الذكر بصوت الجهاز، ويُضاف إلى العدّاد بعد كل مرة. ردّده معه.','Your device reads the dhikr aloud and adds to the counter after each one. Repeat it along.'):can?'':L('العدّ بالصوت غير متاح في هذا المتصفح','Voice counting is not available in this browser')}</p>`;
   box.onclick=e=>{ if(e.target.closest('[data-dlv]')){ if(DL.mode==='voice') dlStop(); else { dlStop(); dlVoice(); dlBar(box); } } if(e.target.closest('[data-dlr]')){ if(DL.mode==='read') dlStop(); else { dlStop(); dlRead(); dlBar(box); } } }; }
 
@@ -2371,7 +2373,7 @@ SCREENS.today=(el)=>{ if(S.home==='living'||MM()) return todayLiving(el); if(['t
 const stripA=s=>String(s).replace(/[\u064B-\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 const JUZP=j=>j===1?1:j===7?121:j===11?201:22+20*(j-2);
 SCREENS.quran=(el,p)=>{ const tab=p.tab||'surah';
-  el.innerHTML=`<div class="scr">${title(T('quran'),L('كل المصاحف في مكان واحد','Every mushaf in one place'),'',false)}<div data-msh-slot>${quranMushafCard()}</div>
+  el.innerHTML=`<div class="scr">${title(T('quran'),L('كل المصاحف في مكان واحد','Every mushaf in one place'),'',false)}${typeof studentModeBar==='function'?studentModeBar():''}${typeof studentHubCard==='function'&&(S.uiMode||'simple')==='student'?studentHubCard():''}<div data-msh-slot>${quranMushafCard()}</div>
     <input class="field" type="search" data-q placeholder="${T('search')}" aria-label="${T('search')}" style="margin-bottom:10px">
     <div class="seg" style="margin-bottom:10px">${['surah','juz','bookmarks'].map(k=>`<button class="${tab===k?'on':''}" data-t="${k}">${T(k)}</button>`).join('')}</div>
     ${qverStrip()}<div data-l></div>
@@ -4164,15 +4166,32 @@ function routineSheet(idx){ const C=S.tas.custom=S.tas.custom||[]; const r=idx>=
     draw(); }); draw(); }
 
 /* ───────── ADHKAR (Hisn al-Muslim) ───────── */
-SCREENS.adhkar=(el,p)=>{ if(p.c!=null){ const c=H[p.c]; const tod=p.c===0?(p.tod||meAuto()):null; const done=p.done||{...(((S.adDone||{})[dayKey()]||{})[p.c+(tod?':'+tod:'')]||{})};
-    el.innerHTML=`<div class="scr">${title(p.c===0?(tod==='e'?L('أذكار المساء','Evening adhkar'):L('أذكار الصباح','Morning adhkar')):(rtl()?c.ar:c.en),p.c===0?L('حصن المسلم','Hisn al-Muslim'):S.lang==='ar'?L('حصن المسلم','Hisn al-Muslim'):(rtl()?c.en:c.ar),`<button class="ib ${(S.hfav||[]).includes(p.c)?'on':''}" data-fav aria-label="${T('fav')}">★</button>`)}${(p.c===0?ME_TABS(tod):'')}${c.note?`<p class="card note" style="margin:0 0 12px;padding:10px 14px">${esc(rtl()?c.note.ar:c.note.en)}</p>`:''}${c.i.map((it,i)=>[it,i]).filter(([it,i])=>p.c!==0||meKeep(i,tod)).map(([it,i])=>{ const n=+it[1]||1, left=n-(done[i]||0), tx=p.c===0?meText(it[0],tod):{main:it[0],note:''}; return `<div class="card tap" data-i="${i}" style="opacity:${left<=0?.55:1}">${tx.note?`<div class="menote"><b>${L('في المساء يقول','In the evening say')}</b><span class="ar">${esc(tx.note)}</span></div>`:''}<p class="ar" style="font-size:21px;line-height:2;white-space:pre-line">${esc(tx.main)}</p><p class="note" data-adsrc style="font-size:12px;margin:4px 0 8px">${L('المصدر: حصن المسلم','Source: Hisn al-Muslim')} · ${esc(rtl()?c.ar:c.en)}</p><div class="adfoot"><span class="adcnt ${left<=0?'done':''}" aria-label="${L('المتبقي','Remaining')} ${left} / ${n}"><b>${left<=0?'✓':num(left)}</b></span><span class="adreq">${n===1?L('مرة واحدة','Once'):L('العدد المطلوب','Repeat')+' <b>'+num(n)+'</b>'+L(' مرات',' times')}${n>1&&left>0&&left<n?`<br><small>${L('تبقّى','left')} ${num(left)}</small>`:''}</span><span class="row adact" style="gap:6px"><button class="ib" style="width:36px;height:36px" data-sayz="${i}" aria-label="${L('استماع','Listen')}">${ic('headphones',16)}</button><button class="ib" style="width:36px;height:36px" data-shz="${i}" aria-label="${T('share')}">${ic('image',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-ry-share data-ry-type="dua" data-ry-ref="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-lbl="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-tx="${esc(tx.main)}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}">${ic('flower',16)}</button><button class="ib" style="width:36px;height:36px" data-cpz="${i}" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div></div>`; }).join('')}<p class="note">${L('المصدر: حصن المسلم (نصوص موثّقة في المشروع).','Source: Hisn al-Muslim (texts verified in the project notes).')} ${T('draft')}</p></div>`;
+function adhkarTtsBar(){
+  const on=adhTtsOn();
+  return `<div class="card between" data-adhkar-tts-card style="gap:10px;padding:10px 14px;margin:0 0 12px;flex-wrap:wrap">
+    <div class="grow" style="min-width:180px">
+      <b style="font-size:13.5px">${L('صوت الجهاز الآلي للأذكار (غير قرآني)','Device TTS for Adhkar (Non-Qur’an)')}</b>
+      <div class="note" style="font-size:11.5px">${L('صوت آلي مساعد للأذكار فقط — لا يُستخدم لتلاوة القرآن أبداً وليس مرجعاً في النطق أو الإجازة.','Automated device voice for adhkar only — never used as Qur’an recitation authority or ijaza.')}</div>
+    </div>
+    <button type="button" class="chip ${on?'on':''}" data-adhkar-tts aria-pressed="${on}" style="min-height:44px">${on?L('صوت الأذكار: مفعّل','Adhkar TTS: On'):L('صوت الأذكار: معطّل','Adhkar TTS: Off')}</button>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-adhkar-tts]');
+  if(!b) return;
+  S.adhkarTTS=!adhTtsOn();
+  if(!S.adhkarTTS){ try{ speechSynthesis.cancel(); window.__adSay=''; }catch(_){} if(typeof DL!=='undefined'&&DL.mode==='read') dlStop(); }
+  save(); hapt(8); render();
+});
+SCREENS.adhkar=(el,p)=>{ if(p.c!=null){ const c=H[p.c]; const tod=p.c===0?(p.tod||meAuto()):null; const done=p.done||{...(((S.adDone||{})[dayKey()]||{})[p.c+(tod?':'+tod:'')]||{})}; const ttsOk=adhTtsOn();
+    el.innerHTML=`<div class="scr">${title(p.c===0?(tod==='e'?L('أذكار المساء','Evening adhkar'):L('أذكار الصباح','Morning adhkar')):(rtl()?c.ar:c.en),p.c===0?L('حصن المسلم','Hisn al-Muslim'):S.lang==='ar'?L('حصن المسلم','Hisn al-Muslim'):(rtl()?c.en:c.ar),`<button class="ib ${(S.hfav||[]).includes(p.c)?'on':''}" data-fav aria-label="${T('fav')}">★</button>`)}${(p.c===0?ME_TABS(tod):'')}${adhkarTtsBar()}${c.note?`<p class="card note" style="margin:0 0 12px;padding:10px 14px">${esc(rtl()?c.note.ar:c.note.en)}</p>`:''}${c.i.map((it,i)=>[it,i]).filter(([it,i])=>p.c!==0||meKeep(i,tod)).map(([it,i])=>{ const n=+it[1]||1, left=n-(done[i]||0), tx=p.c===0?meText(it[0],tod):{main:it[0],note:''}; return `<div class="card tap" data-i="${i}" style="opacity:${left<=0?.55:1}">${tx.note?`<div class="menote"><b>${L('في المساء يقول','In the evening say')}</b><span class="ar">${esc(tx.note)}</span></div>`:''}<p class="ar" style="font-size:21px;line-height:2;white-space:pre-line">${esc(tx.main)}</p><p class="note" data-adsrc style="font-size:12px;margin:4px 0 8px">${L('المصدر: حصن المسلم','Source: Hisn al-Muslim')} · ${esc(rtl()?c.ar:c.en)}</p><div class="adfoot"><span class="adcnt ${left<=0?'done':''}" aria-label="${L('المتبقي','Remaining')} ${left} / ${n}"><b>${left<=0?'✓':num(left)}</b></span><span class="adreq">${n===1?L('مرة واحدة','Once'):L('العدد المطلوب','Repeat')+' <b>'+num(n)+'</b>'+L(' مرات',' times')}${n>1&&left>0&&left<n?`<br><small>${L('تبقّى','left')} ${num(left)}</small>`:''}</span><span class="row adact" style="gap:6px"><button type="button" class="ib" style="width:44px;height:44px;${ttsOk?'':'opacity:.4'}" data-sayz="${i}" ${ttsOk?'':'disabled aria-disabled="true"'} aria-label="${L('صوت الجهاز الآلي (غير قرآني)','Device TTS (non-Qur’an)')}">${ic('headphones',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-shz="${i}" aria-label="${T('share')}">${ic('image',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-ry-share data-ry-type="dua" data-ry-ref="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-lbl="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-tx="${esc(tx.main)}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}">${ic('flower',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-cpz="${i}" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div></div>`; }).join('')}<p class="note">${L('المصدر: حصن المسلم (نصوص موثّقة في المشروع).','Source: Hisn al-Muslim (texts verified in the project notes).')} ${T('draft')}</p></div>`;
     el.onclick=e=>{ const mt=e.target.closest('[data-tod]'); if(mt){ cur.p={c:0,tod:mt.dataset.tod}; hapt(8); render(); $('#app').scrollTop=0; return; } const sh=e.target.closest('[data-shz]'), cp=e.target.closest('[data-cpz]'), sy=e.target.closest('[data-sayz]');
-      if(sy){ if(quiet()||!window.speechSynthesis){ toast(L('لا يوجد صوت على هذا الجهاز.','Device voice not available.')); return; } const t=p.c===0?meText(c.i[+sy.dataset.sayz][0],tod).main:c.i[+sy.dataset.sayz][0]; if(window.__adSay===t){ speechSynthesis.cancel(); window.__adSay=''; return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.onend=()=>{ window.__adSay=''; }; window.__adSay=t; speechSynthesis.speak(u); toast(L('بصوت الجهاز','Device voice')); }catch(_){} return; }
+      if(sy){ if(!adhTtsOn()){ toast(L('الصوت الآلي للأذكار معطّل','Adhkar device TTS is disabled')); return; } if(quiet()||!window.speechSynthesis){ toast(L('لا يوجد صوت على هذا الجهاز.','Device voice not available.')); return; } const t=p.c===0?meText(c.i[+sy.dataset.sayz][0],tod).main:c.i[+sy.dataset.sayz][0]; if(window.__adSay===t){ speechSynthesis.cancel(); window.__adSay=''; return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.onend=()=>{ window.__adSay=''; }; window.__adSay=t; speechSynthesis.speak(u); toast(L('صوت الجهاز الآلي (للأذكار فقط — غير قرآني)','Device TTS (adhkar only — non-Qur’an)')); }catch(_){} return; }
       if(e.target.closest('[data-fav]')){ S.hfav=S.hfav||[]; const k=S.hfav.indexOf(p.c); k<0?S.hfav.unshift(p.c):S.hfav.splice(k,1); save(); hapt(10); toast(k<0?T('saved'):'—'); const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; return; }
       if(sh){ const t=c.i[+sh.dataset.shz][0]; shareCard({ar:t.length>500?t.slice(0,500)+'…':t,en:'',ref:(rtl()?c.ar:c.en)+' · '+L('حصن المسلم','Hisn al-Muslim')}); return; }
       if(cp){ copy(c.i[+cp.dataset.cpz][0]+'\n— '+c.ar); return; }
       const b=e.target.closest('[data-i]'); if(!b) return; const i=+b.dataset.i, n=+c.i[i][1]||1; if((done[i]||0)<n){ tallyAdd(p.c===0?meText(c.i[i][0],tod).main:c.i[i][0],1); const dk=dayKey(); (S.adDay=S.adDay||{})[dk]=(S.adDay[dk]||0)+1; S.adTotal=(S.adTotal||0)+1; } done[i]=Math.min(n,(done[i]||0)+1); { const dk=dayKey(); const g=(S.adDone=S.adDone||{}); Object.keys(g).forEach(x=>{ if(x!==dk) delete g[x]; }); (g[dk]=g[dk]||{})[p.c+(tod?':'+tod:'')]=done; } save(); hapt(done[i]===n?[20,40,20]:8); cur.p={c:p.c,done,tod}; const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; }; return; }
-  el.innerHTML=`<div class="scr">${title(T('adhkar'),L('حصن المسلم','Hisn al-Muslim'),'',false)}<div class="grid2" style="margin-bottom:12px"><button class="btn" data-goto="adhkar" data-p='{"c":0,"tod":"m"}'>${ic('sun',18)} ${T('morning')}</button><button class="btn s2" data-goto="adhkar" data-p='{"c":0,"tod":"e"}'>${ic('moon',18)} ${T('evening')}</button></div>
+  el.innerHTML=`<div class="scr">${title(T('adhkar'),L('حصن المسلم','Hisn al-Muslim'),'',false)}${adhkarTtsBar()}<div class="grid2" style="margin-bottom:12px"><button class="btn" data-goto="adhkar" data-p='{"c":0,"tod":"m"}'>${ic('sun',18)} ${T('morning')}</button><button class="btn s2" data-goto="adhkar" data-p='{"c":0,"tod":"e"}'>${ic('moon',18)} ${T('evening')}</button></div>
     ${(S.hfav||[]).length?`<div class="eyebrow" style="margin:4px 4px 8px">★ ${T('fav')}</div><div class="chips" style="flex-wrap:wrap">${S.hfav.map(i=>`<button class="chip" data-goto="adhkar" data-p='{"c":${i}}'>${esc(rtl()?H[i].ar:H[i].en)}</button>`).join('')}</div>`:''}<input class="field" type="search" data-q placeholder="${L('ابحث في الأذكار','Search adhkar')}" style="margin-bottom:12px"><div class="card list" style="padding:4px 14px" data-l></div></div>`;
   const draw=()=>{ const q=$('[data-q]',el).value.trim().toLowerCase(); $('[data-l]',el).innerHTML=H_ORDER().map((i,pos)=>[H[i],i,pos]).filter(([c])=>!q||c.en.toLowerCase().includes(q)||stripA(c.ar).includes(stripA(q))).map(([c,i,pos])=>`<button class="li" data-goto="adhkar" data-p='{"c":${i}}'><div class="badge"><i></i><i></i><b>${num(pos+1)}</b></div><div class="grow"><div style="font-weight:600">${(S.hfav||[]).includes(i)?'★ ':''}${esc(rtl()?c.ar:c.en)}</div><div class="mut ar" style="font-size:14px;text-align:start">${S.lang==='ar'?'':esc(rtl()?c.en:c.ar)}</div></div></button>`).join(''); };
   $('[data-q]',el).oninput=draw; draw(); };
@@ -4437,7 +4456,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
@@ -4454,15 +4473,16 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['flow','s
     ['m_help',L('الإعدادات والمساعدة','Settings and help'),/^(settings|feedback|batt|privacy|account|packs|timetable|downloads|hconv|daytimes)$/]];
   const grp=r=>{ for(const g of MG) if(g[2].test(r)) return g[0]; for(const g of G) if(g[2].test(r)) return g[0]; return 'tools'; };
   G[0][1]=L('أدوات القرآن','Qur’an tools'); G[1][1]=L('أدوات الصلاة','Prayer tools'); G[2][1]=L('أدوات الذكر','Dhikr tools'); G[3][1]=L('تعلّم','Learn');
-  const simple=S.uiMode==='simple'&&!el._all;
-  const SIMPLE_ORDER=['flow','quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','profile','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
+  const simple=(S.uiMode||'simple')==='simple'&&!el._all;
+  const isStudent=(S.uiMode||'simple')==='student';
+  const SIMPLE_ORDER=['flow','fonts','quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','profile','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
     if(simple&&!qw.length){ const byR=new Map(list.map(x=>[x[0],x])); const core=SIMPLE_ORDER.map(r=>byR.get(r)).filter(Boolean); $('[data-ml]',el).innerHTML=core.length?`<div class="eyebrow" style="margin:16px 4px 8px">${L('الأساسيات','Essentials')}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${core.map(tile).join('')}</div>`:''; return; }
     if(qw.length){ $('[data-ml]',el).innerHTML=list.length?`<div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">${list.map(tile).join('')}</div>`:`<div class="card note">${L('لا توجد نتيجة. جرّب كلمة أخرى.','Nothing matched. Try another word.')}</div>`; return; }
     $('[data-ml]',el).innerHTML=list.length?sections.map(([k,t])=>{ const xs=list.filter(x=>grp(x[0])===k); return xs.length?`<div class="eyebrow" style="margin:16px 4px 8px">${t}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${xs.map(tile).join('')}</div>`:''; }).join(''):`<div class="card note">${L('لا توجد نتيجة. جرّب كلمة أخرى.','Nothing matched. Try another word.')}</div>`; };
-  el.innerHTML=`<div class="scr">${title(T('more'),'','',false)}<input class="field" type="search" data-ms placeholder="${L('ابحث في الأدوات…','Search tools…')}" aria-label="${L('ابحث في الأدوات','Search tools')}" style="margin-bottom:4px">${sakinahCard()}${wuduCard()}${duaMomentCard()}<div data-ml></div></div>`;
+  el.innerHTML=`<div class="scr">${title(T('more'),'','',false)}${typeof studentModeBar==='function'?studentModeBar():''}${isStudent&&typeof studentHubCard==='function'?studentHubCard():''}<input class="field" type="search" data-ms placeholder="${L('ابحث في الأدوات…','Search tools…')}" aria-label="${L('ابحث في الأدوات','Search tools')}" style="margin-bottom:4px">${sakinahCard()}${wuduCard()}${duaMomentCard()}<div data-ml></div></div>`;
   $('[data-ms]',el).oninput=e=>{ if(e.target.value&&simple){ el._all=1; } draw(e.target.value); }; draw('');
   if(simple){ const b=document.createElement('button'); b.className='btn s2'; b.style.cssText='width:100%;margin-top:12px'; b.textContent=L('عرض كل الأدوات','Show all tools'); b.onclick=()=>{ el._all=1; SCREENS.more(el); }; $('[data-ml]',el).after(b); } };
 SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===k);
@@ -4478,7 +4498,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.30.0';
+  const APP_VER=window.ATHAR_VER='3.31.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5336,9 +5356,21 @@ window.__athar2={S,go,render,setPreset,importV61,reciteSheet,alignRecite,schedul
 const FONT_UI=[['','افتراضي النمط','Style default'],['Manrope','Manrope','Manrope'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Atkinson Hyperlegible','واضح جدًا','Atkinson Hyperlegible']];
 const FONT_AR=[['Amiri','أميري','Amiri'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Scheherazade New','شهرزاد','Scheherazade'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi']];
 const FONT_Q=[['Amiri Quran','أميري قرآن','Amiri Quran'],['KFGQPC Hafs','مجمع الملك فهد – حفص (QPC)','KFGQPC Hafs (QPC)'],['DigitalKhatt','الخط الرقمي (DigitalKhatt)','DigitalKhatt'],['me_quran','ME Quran','ME Quran'],['Scheherazade New','شهرزاد','Scheherazade']];
-function applyFonts(){ const r=document.documentElement.style, F=S.fonts=Object.assign({ui:'',ar:'Amiri',q:'Amiri Quran',z:100,w:500,as:2,qs:2},S.fonts||{});
-  F.ui?r.setProperty('--uifont',`'${F.ui}'`):r.removeProperty('--uifont'); r.setProperty('--arfont',`'${F.ar}'`); r.setProperty('--qfont',`'${F.q}'`);
-  r.setProperty('--uiz',F.z/100); r.setProperty('--uiw',F.w); r.setProperty('--arstroke',(F.as*.125)+'px'); r.setProperty('--qstroke',(F.qs*.1)+'px'); }
+const FONT_BOLD_WEIGHT={'Amiri':700,'Scheherazade New':700,'Noto Naskh Arabic':700,'IBM Plex Sans Arabic':600,'Noto Kufi Arabic':600,'Reem Kufi':600,'Aref Ruqaa':700,'Noto Nastaliq Urdu':600,'Manrope':700,'Atkinson Hyperlegible':700};
+function applyFonts(){ const r=document.documentElement.style, F=S.fonts=Object.assign({ui:'',ar:'Amiri',q:'Amiri Quran',h:'',card:'',z:100,w:500,as:2,qs:2,qlh:2.1,arlh:1.85,qb:false,arb:false},S.fonts||{});
+  F.ui?r.setProperty('--uifont',`'${F.ui}'`):r.removeProperty('--uifont');
+  r.setProperty('--arfont',`'${F.ar}'`);
+  r.setProperty('--qfont',`'${F.q}'`);
+  F.h?r.setProperty('--hfont',`'${F.h}'`):r.removeProperty('--hfont');
+  F.card?r.setProperty('--cardfont',`'${F.card}'`):r.removeProperty('--cardfont');
+  r.setProperty('--uiz',F.z/100);
+  r.setProperty('--uiw',F.w);
+  r.setProperty('--arstroke',(F.as*.125)+'px');
+  r.setProperty('--qstroke',(F.qs*.1)+'px');
+  r.setProperty('--qlh',String(F.qlh||2.1));
+  r.setProperty('--arlh',String(F.arlh||1.85));
+  r.setProperty('--qw',String((F.qb&&FONT_BOLD_WEIGHT[F.q])?FONT_BOLD_WEIGHT[F.q]:400));
+  r.setProperty('--arw',String((F.arb&&FONT_BOLD_WEIGHT[F.ar])?FONT_BOLD_WEIGHT[F.ar]:400)); }
 applyFonts();
 let FD=null; /* draft font settings: shown in the preview only until Apply */
 const FW=v=>({400:L('عادي','Regular'),500:L('متوسط','Medium'),600:L('سميك','Semi-bold'),700:L('عريض','Bold')})[v];
@@ -5361,6 +5393,7 @@ function fontsCard(){ const F=FD||(FD={...S.fonts,fs:S.fs}), ch=(k,list)=>`<div 
    ${rng('qs',L('سُمك خط القرآن','Qur’an text weight'),0,6,1,v=>num(v))}
    <div class="grid2" style="margin-top:10px"><button class="btn" data-fapply ${changed?'':'disabled style="opacity:.5"'}>${L('تطبيق','Apply')}</button><button class="btn s2" data-fcancel>${changed?L('تراجع','Undo'):L('الافتراضي','Defaults')}</button></div>
    ${qbSettingsHTML()}
+   <button type="button" class="btn s2 w" data-goto="fonts" style="margin-top:10px;min-height:44px">${ic('type',16)} ${L('فتح استوديو الخطوط والنطق الكامل (#fonts)','Open full Fonts & Pronunciation Studio (#fonts)')}</button>
    <p class="note" style="margin-top:8px">${L('خطوط القرآن KFGQPC Hafs وDigitalKhatt وme_quran من حزمة QUL.','Qur’an fonts KFGQPC Hafs, DigitalKhatt and me_quran come from the QUL bundle.')}</p></div>`; }
 function fontPreview(){ const F=FD, c=document.querySelector('[data-fpv]'); if(!F||!c) return; const u=c.querySelector('[data-pv-ui]'), r=c.querySelector('[data-pv-ar]'), q=c.querySelector('[data-pv-q]');
   u.style.fontFamily=F.ui?`'${F.ui}',system-ui`:''; u.style.fontWeight=F.w; u.style.fontSize=(15*F.z/100)+'px';
@@ -6079,7 +6112,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.30.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.31.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6187,7 +6220,68 @@ const FIND_HUBS=new Set(['today','quran','prayers','salah','athar','dhikr','more
 function findBtn(){ if(!FIND_HUBS.has(cur&&cur.r)) return; if(document.querySelector('#app .findb')) return; let t=document.querySelector('#app .title'); if(!t){ const g=document.querySelector('#app [data-goto="settings"]'); t=g&&g.parentElement; if(t){ const b=document.createElement('button'); b.className='ib findb'; b.setAttribute('aria-label',L('ابحث في أثر','Search ATHAR')); b.innerHTML=ic('search',20); b.onclick=()=>go('find',{}); t.insertBefore(b,g); } return; } const b=document.createElement('button'); b.className='ib findb'; b.setAttribute('aria-label',L('ابحث في أثر','Search ATHAR')); b.innerHTML=ic('search',20); b.onclick=()=>go('find',{}); t.appendChild(b); }
 let findT=0; new MutationObserver(()=>{ clearTimeout(findT); findT=setTimeout(findBtn,120); }).observe(document.body,{childList:true,subtree:true});
 
-function uiModeCard(){ const m=S.uiMode||'simple'; return `<div class="card"><div class="eyebrow" style="margin-bottom:8px">${L('طريقة العرض','How much to show')}</div><div class="chips">${[['simple',L('مبسّط','Simple')],['full',L('كامل','Full')]].map(([v,t])=>`<button class="chip ${m===v?'on':''}" data-uim="${v}">${t}</button>`).join('')}</div><p class="note" style="margin-top:6px">${L('المبسّط يُظهر الأهم في «المزيد»، وكل الأدوات تبقى متاحة بزر «عرض كل الأدوات» وبالبحث.','Simple shows the essentials in More; every tool stays one tap away under “Show all tools” and in search.')}</p></div>`; }
+function studentModeBar(){
+  const m=(S.uiMode||'simple')==='student'?'student':'simple';
+  return `<div class="card between" data-student-bar style="gap:8px;padding:10px 14px;margin:0 0 12px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow">${L('وضع التصفح والدراسة','Experience mode')}</div>
+      <div class="note" style="font-size:11.5px">${m==='student'?L('وضع طالب العلم مفعّل — أدوات التفسير والمتشابهات والتجويد والجذور بارزة','Student mode active — Tafsir, Mutashabihat, Tajweed & Roots surfaced'):L('الوضع المبسّط (افتراضي) — القرآن والأدوات الأساسية بهدوء','Simple mode (default) — calm essentials, Qur’an always present')}</div>
+    </div>
+    <div class="chips" role="radiogroup" aria-label="${L('وضع التصفح والدراسة','Experience mode')}" style="gap:6px">
+      <button type="button" role="radio" aria-checked="${m==='simple'}" class="chip ${m==='simple'?'on':''}" data-uim="simple" style="min-height:44px">${L('مبسّط','Simple')}</button>
+      <button type="button" role="radio" aria-checked="${m==='student'}" class="chip ${m==='student'?'on':''}" data-uim="student" style="min-height:44px">${L('طالب علم','Student')}</button>
+    </div>
+  </div>`;
+}
+function studentHubCard(){
+  const ct=typeof contTarget==='function'?contTarget():{s:1,v:1};
+  const tools=[
+    ['library','library',L('المكتبة والحديث','Library & Hadith'),L('كتب التفسير والحديث المعتمدة','Sourced tafsir & hadith collections'),{}],
+    ['glib','book',L('مكتبة المصحف الذهبي','Golden Library'),L('مصنفات العلوم والطبعات','Classical sciences & mushaf prints'),{}],
+    ['wbw','layers',L('كلمة بكلمة والمتشابهات','Word-by-Word & Mutashabihat'),L('إعراب، جذور، وآيات متشابهة (QUL)','Word gloss, grammar & similar ayahs (QUL)'),{s:ct.s||1,v:ct.v||1}],
+    ['tajweed','sparkle',L('أحكام التجويد','Tajweed Rules'),L('الأحكام الملوّنة وشرحها المبدئي','Colour rules & study overview'),{}],
+    ['roots','search',L('جذور الكلمات','Word Roots'),L('البحث بالجذر والمشتقات في القرآن','Triliteral root & lexicon search'),{}],
+    ['wordbank','book',L('بنك الكلمات','Word Bank'),L('مفردات السورة ونسبة التغطية','Surah vocabulary & coverage'),{s:ct.s||1}],
+    ['playlist','headphones',L('التلقين والتكرار','Talqeen & Loop'),L('تكرار الآيات مع سكتات الترديد','Ayah/range repeat with pause gaps'),{}],
+    ['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation'),L('خطوط المصحف الموثّقة وضوابط الصوت','Verified fonts & audio governance'),{}]
+  ];
+  const packs=[
+    [L('مصحف حفص ونص تنزيل','Hafs Mushaf & Tanzil Text'),L('مضمّن (~٩ م.ب)','Bundled (~9 MB)'),'Tanzil / KFGQPC','CC BY 3.0 / Waqf'],
+    [L('كلمة بكلمة والجذور والمتشابهات','WBW, Roots & Mutashabihat'),L('عند الطلب / للتنزيل (~١٤ م.ب)','On-demand / offline (~14 MB)'),'QUL (qul.tarteel.ai)',L('مفتوح مع العزو','Open study attribution')],
+    [L('مصحف ورش ومصحف المدينة الأخضر','Warsh & Classic Green Mushafs'),L('اختياري (~٤٨–٥٢ م.ب)','Optional (~48–52 MB)'),'Open Mushaf Native / KFGQPC','MIT / Waqf'],
+    [L('التفسير والحديث','Tafsir & Hadith Chunks'),L('حزم عند الطلب','On-demand chunks'),'Al-Muyassar / spa5k / fawazahmed0',L('مفتوح المصدر (مسودة للمراجعة)','Open source (scholar review pending)')]
+  ];
+  return `<div class="card" data-student-hub style="border:1px solid var(--accent)">
+    <div class="eyebrow">${L('منصة طالب العلم الشرعي','Sharia Student Study Shelf')}</div>
+    <p class="note" style="margin:4px 0 10px">${L('القرآن الكريم حاضر دائماً في تبويبه الأساسي بلا إخفاء. جميع الأدوات أدناه من المصادر الموثّقة داخل التطبيق، بلا إجازة آلية ولا فتوى بالذكاء الاصطناعي.','The Qur’an is never hidden and remains in its primary tab. All tools below use verified in-app sources — no automated ijaza and no AI fatwa.')}</p>
+    <div class="grid2" style="gap:8px">
+      ${tools.map(([r,icName,t,sub,pp])=>`<button type="button" class="card tap" data-goto="${r}" ${Object.keys(pp).length?`data-p='${esc(JSON.stringify(pp))}'`:''} style="margin:0;padding:10px 12px;text-align:start;min-height:64px"><div class="row" style="gap:8px"><span style="color:var(--accent)">${ic(icName,18)}</span><b style="font-size:13px">${esc(t)}</b></div><div class="note" style="font-size:11px;margin-top:4px">${esc(sub)}</div></button>`).join('')}
+    </div>
+
+    <div class="card" data-student-qiraat-gated style="margin:12px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
+      <div class="between" style="gap:8px;flex-wrap:wrap">
+        <b>${L('القراءات العشر والمتون — مغلقة بانتظار التدقيق','Ten Qira’at & Mutoon — Gated Pending Certification')}</b>
+        <span class="chip" style="min-height:28px;font-size:11.5px;opacity:.8">${L('المسودات مخفية (معطّل)','Drafts hidden (OFF)')}</span>
+      </div>
+      <p class="note" style="margin:6px 0">${L('تبقى مسودات القراءات العشر مخفية (QIRAAT_DRAFTS_ENABLED = false) حتى تكتمل بوابات الاعتماد العلمي الأربع:','Ten Qira’at drafts remain hidden (QIRAAT_DRAFTS_ENABLED = false) until all four scholar & licence gates are satisfied:')}</p>
+      <ul class="note" style="margin:4px 0 0;padding-inline-start:18px;line-height:1.55;font-size:12px">
+        <li>${L('مراجعة علمية معتمدة لكل خلاف فرشي وأصولي على النشر والشاطبية والطيبة.','Certified muqri’ verification of every farsh and usul row against an-Nashr, ash-Shatibiyyah & at-Tayyibah.')}</li>
+        <li>${L('تدقيق متون التجويد والقراءات وشروحها من مقرئين مجازين (لا إجازة من التطبيق).','Scholarly proofreading of mutoon texts and notes (app never grants ijaza).')}</li>
+        <li>${L('إذن ترخيص مكتوب للمواد البحثية غير التجارية (CC BY-NC-SA 4.0) والمصاحف المصوّرة.','Written licence clearance for CC BY-NC-SA 4.0 texts and third-party PDF mushafs.')}</li>
+        <li>${L('توقيت صوتي دقيق للآيات وفق عدّ الآي الخاص بكل رواية لمقرئين متقنين.','Verified ayah-level audio timings matching each riwayah’s verse numbering.')}</li>
+      </ul>
+    </div>
+
+    <div class="card" data-student-packs style="margin:10px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
+      <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <div class="eyebrow">${L('حزم الدراسة · الحجم والمصدر والترخيص','Study Packs · Size, Source & Licence')}</div>
+        <button type="button" class="btn s2 sm" data-goto="downloads" style="min-height:44px">${ic('download',15)} ${L('مدير التنزيلات','Downloads Manager')}</button>
+      </div>
+      ${packs.map(([nm,sz,src,lic])=>`<div style="padding:6px 0;border-top:1px solid var(--line,rgba(128,128,128,.18));font-size:12.5px"><div class="between" style="gap:8px;flex-wrap:wrap"><b>${esc(nm)}</b><span class="note">${esc(sz)}</span></div><div class="note" style="font-size:11.5px">${L('المصدر','Source')}: ${esc(src)} · ${L('الترخيص','Licence')}: ${esc(lic)}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+function uiModeCard(){ const raw=S.uiMode||'simple', m=raw==='student'?'student':raw==='full'?'full':'simple'; return `<div class="card" data-uim-card><div class="eyebrow" style="margin-bottom:8px">${L('وضع التصفح والدراسة','Experience & Study Mode')}</div><div class="chips" style="flex-wrap:wrap">${[['simple',L('مبسّط (افتراضي)','Simple (Default)')],['student',L('طالب علم','Student')],['full',L('كل الأدوات','All tools')]].map(([v,t])=>`<button type="button" class="chip ${m===v?'on':''}" data-uim="${v}" aria-pressed="${m===v}" style="min-height:44px">${t}</button>`).join('')}</div><p class="note" style="margin-top:6px">${L('المبسّط هو الافتراضي الهادئ؛ ووضع «طالب علم» يُبرز المكتبة والمتشابهات والتجويد وكلمة بكلمة والجذور وحزم المصادر، مع بقاء القرآن الكريم حاضراً دائماً ومسودات القراءات العشر مخفية حتى الاعتماد العلمي.','Simple is the calm default; Student mode surfaces Library, Mutashabihat, Tajweed, Word-by-Word, Roots, and pack licences while keeping Qur’an always present and Ten Qira’at drafts hidden pending certification.')}</p></div>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-uim]'); if(!b) return; S.uiMode=b.dataset.uim; save(); FIND_SCR=null; render(); });
 
 /* ═════════ v2.80 — remaining phases, batch: audio, reading, prayer tools, habits, study, sharing ═════════ */
@@ -6471,7 +6565,7 @@ const MOODS=[
    ['الحمدُ للهِ على كلِّ حالٍ — ويقول له أخوه: يرحمُكَ اللهُ — ويردّ: يَهْدِيكمُ اللهُ ويُصْلِحُ بالَكم',L('أبو أيوب — الترمذي (2741)','Abu Ayyub — al-Tirmidhi (2741)'),DH+'110321']]]];
 SCREENS.moods=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('أدعية حسب الحال','Du‘as for how you feel'),L('من الدرر السنية','From Dorar al-Saniyya'))}
    ${MOODS.map(([id,n,arr])=>`<div class="eyebrow" style="margin:16px 4px 6px">${n}</div>`+arr.map(([t,src,u])=>`<div class="card"><p class="ar" style="font-size:21px;line-height:2;text-align:center">${t}</p><div class="note" style="text-align:center">${src} · <a href="${u}" target="_blank" rel="noopener">${L('المصدر','Source')}</a></div><div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button type="button" class="chip" data-msay aria-label="${L('استماع','Listen')}" style="min-height:44px">${ic('headphones',15)} <span>${L('استماع','Listen')}</span></button><button type="button" class="chip" data-mrep style="min-height:44px">${ic('beads',15)} <span>${L('كرّر','Repeat')}</span> · <b data-mn aria-live="polite">0</b></button><button type="button" class="chip" data-mzero style="min-height:44px">${L('من جديد','Reset')}</button></div></div>`).join('')).join('')}
-   <p class="note">${L('النصوص منقولة كما تظهر في الصفحة المرتبطة على الدرر السنية. مسودة بانتظار مراجعة عالم.','Texts copied as they appear on the linked Dorar page. Draft pending scholar review.')}</p></div>`; if(navigator.wakeLock){ const sc=el.querySelector('.scr'), b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.awake=''; b.style.minHeight='44px'; const paint=()=>{ b.setAttribute('aria-pressed',!!_WL); b.classList.toggle('on',!!_WL); b.textContent=L('أبقِ الشاشة مضيئة','Keep screen on'); }; b.onclick=async()=>{ try{ if(_WL){ await _WL.release(); _WL=null; } else { _WL=await navigator.wakeLock.request('screen'); _WL.onrelease=()=>{ _WL=null; paint(); }; } }catch(x){ toast(L('تعذّر على هذا الجهاز.','Not available on this device.')); } paint(); }; paint(); sc.children[0].after(b); } el.querySelectorAll('[data-mrep],[data-mzero]').forEach(b=>b.onclick=()=>{ const n=b.parentNode.querySelector('[data-mn]'); n.textContent='mzero' in b.dataset?0:+n.textContent+1; if(!('mzero' in b.dataset)) hapt(8); }); el.querySelectorAll('[data-msay]').forEach(b=>b.onclick=()=>{ if(quiet()||!window.speechSynthesis){ toast(L('لا يوجد صوت على هذا الجهاز.','Device voice not available.')); return; } const t=b.closest('.card').querySelector('.ar').textContent||''; if(window.__adSay===t){ speechSynthesis.cancel(); window.__adSay=''; return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.onend=()=>{ window.__adSay=''; }; window.__adSay=t; speechSynthesis.speak(u); toast(L('بصوت الجهاز','Device voice')); }catch(_){} }); };
+   <p class="note">${L('النصوص منقولة كما تظهر في الصفحة المرتبطة على الدرر السنية. مسودة بانتظار مراجعة عالم.','Texts copied as they appear on the linked Dorar page. Draft pending scholar review.')}</p></div>`; if(navigator.wakeLock){ const sc=el.querySelector('.scr'), b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.awake=''; b.style.minHeight='44px'; const paint=()=>{ b.setAttribute('aria-pressed',!!_WL); b.classList.toggle('on',!!_WL); b.textContent=L('أبقِ الشاشة مضيئة','Keep screen on'); }; b.onclick=async()=>{ try{ if(_WL){ await _WL.release(); _WL=null; } else { _WL=await navigator.wakeLock.request('screen'); _WL.onrelease=()=>{ _WL=null; paint(); }; } }catch(x){ toast(L('تعذّر على هذا الجهاز.','Not available on this device.')); } paint(); }; paint(); sc.children[0].after(b); } el.querySelectorAll('[data-mrep],[data-mzero]').forEach(b=>b.onclick=()=>{ const n=b.parentNode.querySelector('[data-mn]'); n.textContent='mzero' in b.dataset?0:+n.textContent+1; if(!('mzero' in b.dataset)) hapt(8); }); el.querySelectorAll('[data-msay]').forEach(b=>b.onclick=()=>{ if(!adhTtsOn()){ toast(L('الصوت الآلي للأذكار معطّل','Adhkar device TTS is disabled')); return; } if(quiet()||!window.speechSynthesis){ toast(L('لا يوجد صوت على هذا الجهاز.','Device voice not available.')); return; } const t=b.closest('.card').querySelector('.ar').textContent||''; if(window.__adSay===t){ speechSynthesis.cancel(); window.__adSay=''; return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.onend=()=>{ window.__adSay=''; }; window.__adSay=t; speechSynthesis.speak(u); toast(L('صوت الجهاز الآلي (غير قرآني)','Device TTS (non-Qur’an)')); }catch(_){} }); };
 P280.unshift(['moods','heart',L('أدعية حسب الحال (الدرر السنية)','Du‘as for how you feel (Dorar)')]);
 
 /* ═════════ v2.87 — Dorar sunnahs batch 3: wudu, dress, travel, visiting the sick ═════════ */
@@ -9476,6 +9570,235 @@ SCREENS.flow=(el,q={})=>{
         flowWrite(cfg);
         toast(L('غادرت الجلسة بهدوء — بلا أي تبعات','Left session calmly — no penalty'));
         go('today',{}); return;
+      }
+    };
+  };
+  draw();
+};
+
+/* ---------- Brief 121: Verified Fonts & Pronunciation Studio (#fonts) ---------- */
+const VERIFIED_FONTS=[
+  {id:'Amiri Quran',ar:'أميري قرآن',en:'Amiri Quran',file:'fonts/fs/amiri-quran-arabic-400-normal.woff2',lic:'SIL OFL 1.1',src:'Khaled Hosny / Fontsource',proofAr:'مُدقّق للرسم العثماني (وزن 400)',proofEn:'Proofread Uthmani Naskh (weight 400)',bold:0,ctxs:['reader']},
+  {id:'KFGQPC Hafs',ar:'مجمع الملك فهد — حفص (QPC v2.2)',en:'KFGQPC Hafs (QPC v2.2)',file:'fonts/kfgqpc-hafs-v22.woff2',lic:'KFGQPC Waqf / QUL CC BY 4.0',src:'King Fahd Complex via QUL',proofAr:'مُدقّق لمصحف المدينة برواية حفص (وزن 400)',proofEn:'Proofread Madinah Hafs script (weight 400)',bold:0,ctxs:['reader']},
+  {id:'DigitalKhatt',ar:'الخط الرقمي القرآني (DigitalKhatt v2)',en:'DigitalKhatt Qur’an v2',file:'fonts/digitalkhatt-v2.woff2',lic:'Open Qur’anic Font / QUL bundle',src:'DigitalKhatt via QUL',proofAr:'مُدقّق للرسم العثماني المتصل (وزن 400)',proofEn:'Proofread OpenType Uthmani shaping (weight 400)',bold:0,ctxs:['reader']},
+  {id:'me_quran',ar:'مصحف ME Quran',en:'ME Quran',file:'fonts/me-quran.woff2',lic:'Open Waqf / Tanzil & QUL',src:'Meor Ridzuan via Tanzil/QUL',proofAr:'مُدقّق لنص تنزيل العثماني (وزن 400)',proofEn:'Proofread for Tanzil Uthmani text (weight 400)',bold:0,ctxs:['reader']},
+  {id:'Scheherazade New',ar:'شهرزاد الجديد',en:'Scheherazade New',file:'fonts/fs/scheherazade-new-arabic-400/700.woff2',lic:'SIL OFL 1.1',src:'SIL International',proofAr:'نسخ عربي واسع التشكيل (يدعم العريض 700)',proofEn:'Extended vocalized Naskh (supports Bold 700)',bold:700,ctxs:['reader','adhkar','cards']},
+  {id:'Amiri',ar:'أميري نسخ',en:'Amiri Naskh',file:'fonts/fs/amiri-arabic-400/700.woff2',lic:'SIL OFL 1.1',src:'Khaled Hosny / Bulaq revival',proofAr:'نسخ بولاقي للأذكار والمتون (يدعم العريض 700)',proofEn:'Classical Naskh for adhkar & prose (Bold 700)',bold:700,ctxs:['adhkar','headings','cards']},
+  {id:'Noto Naskh Arabic',ar:'نوتو نسخ عربي',en:'Noto Naskh Arabic',file:'fonts/fs/noto-naskh-arabic-400/600/700.woff2',lic:'SIL OFL 1.1',src:'Google Noto / Monotype',proofAr:'نسخ واضح للأذكار والواجهة (يدعم العريض 700)',proofEn:'Clear Naskh for adhkar & UI (Bold 700)',bold:700,ctxs:['adhkar','headings','cards']},
+  {id:'IBM Plex Sans Arabic',ar:'آي بي إم بليكس عربي',en:'IBM Plex Sans Arabic',file:'fonts/fs/ibm-plex-sans-arabic-400/600.woff2',lic:'SIL OFL 1.1',src:'IBM / Bold Monday',proofAr:'خط حديث للعناوين والأذكار (وزن 600)',proofEn:'Modern UI, headings & adhkar (Semi-bold 600)',bold:600,ctxs:['adhkar','headings','cards']},
+  {id:'Reem Kufi',ar:'ريم كوفي (للعناوين والبطاقات)',en:'Reem Kufi (Headings & Cards)',file:'fonts/fs/reem-kufi-arabic-400/600.woff2',lic:'SIL OFL 1.1',src:'Khaled Hosny',proofAr:'كوفي فاطمي للعناوين والبطاقات فقط (لا للمصحف)',proofEn:'Display Kufi for headings/cards only (not Mushaf)',bold:600,ctxs:['headings','cards']},
+  {id:'Noto Kufi Arabic',ar:'نوتو كوفي (للعناوين والبطاقات)',en:'Noto Kufi Arabic (Headings & Cards)',file:'fonts/fs/noto-kufi-arabic-400/600.woff2',lic:'SIL OFL 1.1',src:'Google Noto',proofAr:'كوفي هندسي للعناوين والواجهة فقط (لا للمصحف)',proofEn:'Geometric Kufi for headings/UI only (not Mushaf)',bold:600,ctxs:['headings','cards']},
+  {id:'Aref Ruqaa',ar:'عارف رقعة (للعناوين والبطاقات)',en:'Aref Ruqaa (Headings & Cards)',file:'fonts/fs/aref-ruqaa-arabic-400/700.woff2',lic:'SIL OFL 1.1',src:'Abdullah Aref',proofAr:'رقعة كلاسيكي للعناوين والبطاقات (يدعم العريض 700)',proofEn:'Classical Ruq’ah for headings/cards (Bold 700)',bold:700,ctxs:['headings','cards']},
+  {id:'Noto Nastaliq Urdu',ar:'نوتو نستعليق أردو (للترجمة والبطاقات)',en:'Noto Nastaliq Urdu (Urdu & Cards)',file:'fonts/fs/noto-nastaliq-urdu-arabic-400/600.woff2',lic:'SIL OFL 1.1',src:'Google Noto',proofAr:'نستعليق للنصوص الأردية والبطاقات (ليس مصحف إندوباك)',proofEn:'Urdu Nastaliq prose/cards (not IndoPak Mushaf)',bold:600,ctxs:['cards']}
+];
+const GATED_FONTS=[
+  ['mushaf-kufi','الكوفي المصحفي القديم','Classical Mushaf Kufi','غير مضمّن — بانتظار خط كوفي مصحفي مرخّص ومُدقّق لعلامات الوقف','Not in repo — licence & Uthmani waqf-mark proofreading pending'],
+  ['quran-ruqaa','الرقعة المشكول للمتون والمصحف','Vocalized Qur’an Ruq’ah','غير مضمّن للتلاوة المشكولة — بانتظار تدقيق تراكب الحركات والترخيص','Not in repo for full-tashkeel scripture — harakat collision & licence audit pending'],
+  ['thuluth','خط الثلث','Thuluth','غير مضمّن — بانتظار ترخيص مفتوح موثّق وتدقيق التشكيل المركّب','Not in repo — verified open licence & complex shaping QA pending'],
+  ['diwani','الخط الديواني','Diwani','غير مضمّن — بانتظار ترخيص مفتوح موثّق','Not in repo — verified open licence pending'],
+  ['maghrebi','الخط المغربي المبسوط','Maghrebi Mabsut','غير مضمّن — بانتظار خط مغربي أصيل مرخّص ومُدقّق','Not in repo — authentic licensed Maghrebi OpenType font pending'],
+  ['indopak-nastaliq','مصحف نستعليق / إندوباك (١٥ سطراً)','Nastaliq / IndoPak Qur’an Mushaf','غير مضمّن — نوتو نستعليق للأردية فقط ولا يُستبدل به رسم المصحف','Not in repo — Noto Nastaliq is Urdu-only; never substituted for IndoPak Qur’an symbols'],
+  ['warsh-qalun','خطوط ورش وقالون الرقمية (Uthmanic Warsh / Qalun)','Warsh & Qalun Uthmanic Fonts','محفوظة على القرص ومغلقة مع مسودات القراءات (QIRAAT_DRAFTS_ENABLED = false) حتى الاعتماد العلمي','Gated on disk with Qira’at drafts (QIRAAT_DRAFTS_ENABLED = false) pending scholar certification']
+];
+
+SCREENS.fonts=(el)=>{
+  let sample='fatiha';
+  let ctxTab='reader';
+  const getDraft=()=>({
+    q:(S.fonts&&S.fonts.q)||'Amiri Quran',
+    ar:(S.fonts&&S.fonts.ar)||'Amiri',
+    h:(S.fonts&&S.fonts.h)||'',
+    card:(S.fonts&&S.fonts.card)||'',
+    fs:S.fs||26,
+    qlh:+(S.fonts&&S.fonts.qlh)||2.1,
+    arlh:+(S.fonts&&S.fonts.arlh)||1.85,
+    qb:!!(S.fonts&&S.fonts.qb),
+    arb:!!(S.fonts&&S.fonts.arb)
+  });
+  let draft=getDraft();
+
+  if(!(D&&D.length)){
+    ensureQuran().then(()=>{ if(cur.r==='fonts'&&el.isConnected) draw(); }).catch(()=>{});
+  }
+
+  const activeFontId=()=>ctxTab==='reader'?draft.q:ctxTab==='adhkar'?draft.ar:ctxTab==='headings'?(draft.h||'Amiri'):(draft.card||draft.ar||'Amiri');
+  const activeMeta=()=>VERIFIED_FONTS.find(f=>f.id===activeFontId())||VERIFIED_FONTS[0];
+
+  const sampleHTML=()=>{
+    const fm=activeMeta();
+    const isQ=ctxTab==='reader';
+    const boldW=(isQ?(draft.qb&&fm.bold):(draft.arb&&fm.bold))||400;
+    const lh=isQ?draft.qlh:draft.arlh;
+    const sz=isQ?draft.fs:Math.max(18,Math.round(draft.fs*0.82));
+    const sty=`font-family:'${fm.id}',serif;font-size:${sz}px;line-height:${lh};font-weight:${boldW};direction:rtl;text-align:${ctxTab==='headings'?'start':'center'}`;
+    if(!(D&&D.length)) return `<p class="note">${T('loading')}</p>`;
+    if(sample==='kursi'){
+      const ay=D[1]&&D[1][4]&&D[1][4][254]?D[1][4][254][0]:'';
+      return `<div data-fn-preview-text style="${sty}">${esc(ay)} <span class="mark">${arN(255)}</span></div><div class="note" style="text-align:center;margin-top:6px">${L('سورة البقرة ٢:٢٥٥ (آية الكرسي) — من بيانات المصحف المضمّنة','Surah Al-Baqarah 2:255 (Ayat al-Kursi) — from bundled Qur’an data')}</div>`;
+    }
+    if(sample==='adhkar'){
+      const txt=PHRASES&&PHRASES[0]?PHRASES[0].ar:'أَسْتَغْفِرُ اللَّهَ';
+      return `<div data-fn-preview-text style="${sty}">${esc(txt)}</div><div class="note" style="text-align:center;margin-top:6px">${L('معاينة سياق الأذكار والعناوين والبطاقات','Adhkar, headings & cards context sample')}</div>`;
+    }
+    const fatiha=(D[0]&&D[0][4]||[]).map((v,i)=>`${esc(v[0])} <span class="mark">${arN(i+1)}</span>`).join(' ');
+    return `<div data-fn-preview-text style="${sty}">${fatiha}</div><div class="note" style="text-align:center;margin-top:6px">${L('سورة الفاتحة ١:١–٧ — من بيانات المصحف المضمّنة','Surah Al-Fatihah 1:1–7 — from bundled Qur’an data')}</div>`;
+  };
+
+  const draw=()=>{
+    const fm=activeMeta();
+    const ctxFonts=VERIFIED_FONTS.filter(f=>f.ctxs.includes(ctxTab));
+    const curVal=ctxTab==='reader'?draft.q:ctxTab==='adhkar'?draft.ar:ctxTab==='headings'?draft.h:draft.card;
+    const boldOn=ctxTab==='reader'?draft.qb:draft.arb;
+
+    el.innerHTML=`<div class="scr" style="padding-bottom:120px">
+      ${title(L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio'),L('خطوط موثّقة ومضمّنة محلياً فقط — بلا خطوط بديلة وهمية وبلا استضافة خارجية','Verified bundled fonts only — no fake substitutes and no external hosts'),'',true)}
+
+      <div class="card" data-fn-preview style="border:1px solid var(--accent)">
+        <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div class="eyebrow">${L('معاينة حية من النص الموثّق','Live Scripture & Context Preview')}</div>
+          <div class="chips" style="gap:6px;flex-wrap:wrap">
+            ${[['fatiha',L('الفاتحة ١:١–٧','Al-Fatihah 1:1–7')],['kursi',L('آية الكرسي ٢:٢٥٥','Ayat al-Kursi 2:255')],['adhkar',L('ذكر وعنوان','Adhkar & Card')]].map(([k,lbl])=>`<button type="button" class="chip ${sample===k?'on':''}" data-fn-smp="${k}" aria-pressed="${sample===k}" style="min-height:44px">${lbl}</button>`).join('')}
+          </div>
+        </div>
+        ${sampleHTML()}
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">${L('١) اختر السياق للتخصيص','1) Choose Context to Style')}</div>
+        <div class="seg" role="tablist" aria-label="${L('سياق الخط','Font context')}" style="margin:8px 0 10px">
+          ${[['reader',L('قارئ القرآن','Qur’an Reader')],['adhkar',L('الأذكار','Adhkar')],['headings',L('العناوين','Headings')],['cards',L('البطاقات','Cards')]].map(([k,lbl])=>`<button type="button" role="tab" aria-selected="${ctxTab===k}" class="${ctxTab===k?'on':''}" data-fn-ctx="${k}" style="min-height:44px">${lbl}</button>`).join('')}
+        </div>
+
+        ${(ctxTab==='headings'||ctxTab==='cards')?`
+          <button type="button" class="chip ${!curVal?'on':''}" data-fn-pick="" aria-pressed="${!curVal}" style="min-height:44px;margin-bottom:8px">${ctxTab==='headings'?L('افتراضي السمة (الحالي)','Theme default'):L('يتبع خط الأذكار الافتراضي','Follow Adhkar font default')}</button>
+        `:''}
+
+        <div style="display:grid;gap:8px" data-fn-list>
+          ${ctxFonts.map(f=>{
+            const sel=curVal===f.id;
+            return `<button type="button" class="card tap" data-fn-pick="${esc(f.id)}" aria-pressed="${sel}" style="margin:0;padding:12px;text-align:start;${sel?'border:2px solid var(--accent)':''}">
+              <div class="between" style="gap:8px;flex-wrap:wrap">
+                <b>${esc(f.ar)} · ${esc(f.en)}</b>
+                <span class="tag">${f.bold?L(`يدعم العريض (${num(f.bold)})`,`Bold (${f.bold})`):L('وزن واحد (400)','Regular 400 only')}</span>
+              </div>
+              <div style="font-family:'${f.id}',serif;font-size:22px;line-height:1.85;direction:rtl;margin-top:6px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+              <div class="note" style="font-size:11.5px;margin-top:6px">${L('الحالة','Status')}: <b>${esc(L(f.proofAr,f.proofEn))}</b> · ${L('الترخيص','Licence')}: ${esc(f.lic)} · ${L('المصدر','Source')}: ${esc(f.src)}</div>
+            </button>`;
+          }).join('')}
+        </div>
+
+        <div style="margin-top:14px">
+          <label style="display:block;margin:10px 0">
+            <div class="between"><span>${L('حجم الخط (px)','Font size (px)')}</span><b data-fn-fs-val>${num(draft.fs)}px</b></div>
+            <input type="range" min="20" max="44" step="1" value="${draft.fs}" data-fn-fs aria-label="${L('حجم الخط','Font size')}" style="width:100%">
+          </label>
+          <label style="display:block;margin:10px 0">
+            <div class="between"><span>${L('تباعد الأسطر','Line height')}</span><b data-fn-lh-val>${(ctxTab==='reader'?draft.qlh:draft.arlh).toFixed(2)}</b></div>
+            <input type="range" min="1.6" max="2.6" step="0.05" value="${ctxTab==='reader'?draft.qlh:draft.arlh}" data-fn-lh aria-label="${L('تباعد الأسطر','Line height')}" style="width:100%">
+          </label>
+          <div class="between" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+            <div>
+              <b>${L('الوزن العريض (Bold)','Bold weight')}</b>
+              <div class="note" style="font-size:11.5px">${fm.bold?L(`متاح في ملف الخط (${num(fm.bold)})`,`Supported by bundled font (${fm.bold})`):L('معطّل لحماية حركات وعلامات الرسم العثماني من التسميك الصناعي','Disabled on single-weight Uthmani script to prevent synthetic diacritic distortion')}</div>
+            </div>
+            <button type="button" class="chip ${boldOn&&fm.bold?'on':''}" data-fn-bold aria-pressed="${!!(boldOn&&fm.bold)}" ${fm.bold?'':'disabled aria-disabled="true"'} style="min-height:44px;${fm.bold?'':'opacity:.5'}">${boldOn&&fm.bold?L('عريض: مفعّل','Bold: On'):L('عريض: متوقف','Bold: Off')}</button>
+          </div>
+        </div>
+
+        <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button type="button" class="btn sm" data-fn-apply style="min-height:44px">${L('تطبيق وحفظ السياقات','Apply & save contexts')}</button>
+          <button type="button" class="btn s2 sm" data-fn-reset style="min-height:44px">${L('استعادة الافتراضي','Reset defaults')}</button>
+        </div>
+      </div>
+
+      <div class="card" data-fn-gated>
+        <div class="eyebrow">${L('٢) خطوط معلّقة بانتظار الترخيص والتدقيق (مغلقة — بلا معاينة بديلة)','2) Licence-Pending & Scholar-Gated Scripts (Disabled — No Substitute Preview)')}</div>
+        <p class="note" style="margin:6px 0 10px">${L('لا نعرض أبداً خطاً بديلاً وهمياً باسم خط آخر، ولا نحمّل خطوطاً من خوادم خارجية.','We never render a fake fallback pretending to be another calligraphic script, and we never load fonts from external hosts.')}</p>
+        <div style="display:grid;gap:8px">
+          ${GATED_FONTS.map(([id,ar,en,whyAr,whyEn])=>`<div class="card" data-fn-gated-item="${id}" style="margin:0;padding:10px 12px;opacity:.72">
+            <div class="between" style="gap:8px;flex-wrap:wrap">
+              <b>${esc(L(ar,en))}</b>
+              <button type="button" class="chip" disabled aria-disabled="true" style="min-height:44px;opacity:.65">${L('مغلق · بانتظار الترخيص/التدقيق','Gated · Licence/QA pending')}</button>
+            </div>
+            <div class="note" style="font-size:11.5px;margin-top:4px">${esc(L(whyAr,whyEn))}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card" data-fn-pronunciation>
+        <div class="eyebrow">${L('٣) ضوابط النطق والتلاوة والتلقين','3) Pronunciation, Recitation & TTS Governance')}</div>
+        <ul class="note" style="margin:8px 0 10px;padding-inline-start:18px;line-height:1.6">
+          <li><b>${L('تلاوة القرآن الأساسية','Primary Qur’an audio')}:</b> ${L('بأصوات القرّاء المتقنين المعتمدين فقط (مع الحصري المعلّم للتلقين). لا يُستخدم الصوت الآلي (TTS) لتلاوة القرآن أبداً، ولا يمنح التطبيق إجازة.','Certified human reciters only (including Al-Husary Muallim for talqeen). Device TTS is never Qur’an authority, and the app never grants ijaza.')}</li>
+          <li><b>${L('كلمة بكلمة (تظليل متزامن)','Word-by-word timed highlight')}:</b> ${L('تظليل الكلمات بتوقيت تلاوة القارئ البشري في شاشة كلمة بكلمة؛ النطق المنفرد المقطّع لكل كلمة مغلق بدون محاكاة آلية.','Highlights words using human reciter timings in #wbw; isolated synthesized word audio is gated and never simulated.')}</li>
+          <li><b>${L('الإبطاء والتكرار للتلقين','Slow & Talqeen repeat')}:</b> ${L('متاح عبر سرعة التلاوة مع حفظ طبقة الصوت (0.5×–2×) وتكرار الآيات مع سكتات الترديد.','Available via pitch-preserved speed (0.5×–2×) and ayah loop with pause gaps in Playlists.')}</li>
+        </ul>
+        ${adhkarTtsBar()}
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn s2 sm" data-goto="tajweed" style="min-height:44px">${L('أحكام التجويد','Tajweed Basics')}</button>
+          <button type="button" class="btn s2 sm" data-goto="wbw" data-p='{"s":1,"v":1}' style="min-height:44px">${L('كلمة بكلمة','Word by Word')}</button>
+          <button type="button" class="btn s2 sm" data-goto="playlist" style="min-height:44px">${L('التلقين والتكرار','Talqeen Repeat')}</button>
+          <button type="button" class="btn s2 sm" data-goto="downloads" style="min-height:44px">${L('سرعة التلاوة والتنزيلات','Speed & Downloads')}</button>
+        </div>
+      </div>
+    </div>`;
+
+    const fsIn=$('[data-fn-fs]',el);
+    if(fsIn) fsIn.oninput=()=>{
+      draft.fs=Math.max(20,Math.min(44,+fsIn.value||26));
+      const v=$('[data-fn-fs-val]',el); if(v) v.textContent=num(draft.fs)+'px';
+      const pv=$('[data-fn-preview-text]',el); if(pv) pv.style.fontSize=(ctxTab==='reader'?draft.fs:Math.max(18,Math.round(draft.fs*0.82)))+'px';
+    };
+    const lhIn=$('[data-fn-lh]',el);
+    if(lhIn) lhIn.oninput=()=>{
+      const val=Math.max(1.6,Math.min(2.6,+lhIn.value||2.1));
+      if(ctxTab==='reader') draft.qlh=val; else draft.arlh=val;
+      const v=$('[data-fn-lh-val]',el); if(v) v.textContent=val.toFixed(2);
+      const pv=$('[data-fn-preview-text]',el); if(pv) pv.style.lineHeight=String(val);
+    };
+
+    el.onclick=ev=>{
+      const hit=sel=>ev.target.closest(sel);
+      let b;
+      if(b=hit('[data-fn-smp]')){ sample=b.dataset.fnSmp; draw(); return; }
+      if(b=hit('[data-fn-ctx]')){ ctxTab=b.dataset.fnCtx; if(ctxTab!=='reader'&&sample==='fatiha'){} draw(); return; }
+      if(b=hit('[data-fn-pick]')){
+        const id=b.dataset.fnPick;
+        if(ctxTab==='reader') draft.q=id||'Amiri Quran';
+        else if(ctxTab==='adhkar') draft.ar=id||'Amiri';
+        else if(ctxTab==='headings') draft.h=id||'';
+        else draft.card=id||'';
+        draw(); return;
+      }
+      if(hit('[data-fn-bold]')){
+        if(!fm.bold) return;
+        if(ctxTab==='reader') draft.qb=!draft.qb; else draft.arb=!draft.arb;
+        draw(); return;
+      }
+      if(hit('[data-fn-apply]')){
+        S.fonts=Object.assign({},S.fonts||{},{
+          q:draft.q,
+          ar:draft.ar,
+          h:draft.h,
+          card:draft.card,
+          qlh:draft.qlh,
+          arlh:draft.arlh,
+          qb:!!(draft.qb&&FONT_BOLD_WEIGHT[draft.q]),
+          arb:!!(draft.arb&&FONT_BOLD_WEIGHT[draft.ar])
+        });
+        S.fs=draft.fs;
+        FD=null;
+        applyFonts(); save(); hapt(10);
+        toast(L('تم تطبيق وحفظ إعدادات الخطوط','Font contexts applied and saved'));
+        draw(); return;
+      }
+      if(hit('[data-fn-reset]')){
+        S.fonts={ui:'',ar:'Amiri',q:'Amiri Quran',h:'',card:'',z:100,w:500,as:2,qs:2,qlh:2.1,arlh:1.85,qb:false,arb:false};
+        S.fs=26;
+        FD=null;
+        draft=getDraft();
+        applyFonts(); save(); hapt(8);
+        toast(L('تمت استعادة الخطوط الافتراضية','Default fonts restored'));
+        draw(); return;
       }
     };
   };
