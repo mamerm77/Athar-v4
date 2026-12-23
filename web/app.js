@@ -7035,3 +7035,24 @@ SCREENS.tinygoal=el=>{ const g=tinyGoalAdapt(); el.innerHTML=`<div class="scr">$
   if(nm) nm.onchange=()=>{ g.target=Math.max(1,Math.min(10,+nm.value||1)); save(); toast(T('saved')); }; };
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-tg-toggle]'); if(!b) return; const g=tinyGoalInit(); tinyGoalMark(!g.log[dayKey()]); });
 { const _td076=SCREENS.today; if(typeof _td076==='function') SCREENS.today=(el,p)=>{ _td076(el,p); const scr=el.querySelector('.scr'); if(scr&&!scr.querySelector('[data-tiny-goal]')) scr.insertAdjacentHTML('beforeend',tinyGoalCard()); }; }
+
+/* ───────── Brief 077b: Words of Page + Word Bank (uses existing in-app qul('wbw/<s>.json') only; no new dataset) ───────── */
+[['ur',{"Word bank":"الفاظ کا ذخیرہ","Words of this surah":"اس سورت کے الفاظ","Saved words":"محفوظ الفاظ","Coverage":"احاطہ","Add to bank":"ذخیرے میں شامل کریں","Remove":"ہٹائیں","No saved words yet.":"ابھی کوئی لفظ محفوظ نہیں۔","Source: existing in-app word-by-word data.":"ماخذ: ایپ میں موجود لفظ بہ لفظ ڈیٹا۔"}],['id',{"Word bank":"Bank kata","Words of this surah":"Kata surah ini","Saved words":"Kata tersimpan","Coverage":"Cakupan","Add to bank":"Simpan kata","Remove":"Hapus","No saved words yet.":"Belum ada kata tersimpan.","Source: existing in-app word-by-word data.":"Sumber: data kata per kata bawaan aplikasi."}]].forEach(([k,o])=>{ XL[k]=Object.assign({},o,XL[k]||{}); });
+function wbInit(){ if(!Array.isArray(S.wordBank)) S.wordBank=[]; return S.wordBank; }
+function wbToggle(ar,en,s,v){ const B=wbInit(), k=`${s}:${v}:${ar}`, i=B.findIndex(x=>x.k===k); if(i>=0) B.splice(i,1); else B.unshift({k,ar,en,s,v,at:Date.now()}); save(); return i<0; }
+SCREENS.wordbank=async(el,p={})=>{ const s=Math.max(1,Math.min(114,+(p.s||(S.lastRecite&&S.lastRecite.s)||1))), B=wbInit();
+  el.innerHTML=`<div class="scr">${title(L('بنك الكلمات','Word bank'))}<p class="note">${T('loading')}</p></div>`;
+  try{ await ensureQuran(); const W=await qul(`wbw/${s}.json`); const rows=[]; Object.keys(W||{}).forEach(vk=>{ (W[vk]||[]).forEach(w=>{ if(w&&w[0]) rows.push({ar:w[0],en:w[1]||'',rt:w[3]||'',v:+vk}); }); });
+    const seen=new Set(), uniq=rows.filter(r=>{ if(seen.has(r.ar)) return false; seen.add(r.ar); return true; });
+    const bankedSet=new Set(B.map(x=>x.ar)), hit=uniq.filter(r=>bankedSet.has(r.ar)).length, pct=uniq.length?Math.round(hit*100/uniq.length):0;
+    const surahName=(D&&D[s-1])?D[s-1][rtl()?0:1]:L('سورة ','Surah ')+num(s);
+    el.innerHTML=`<div class="scr">${title(L('بنك الكلمات','Word bank'))}
+      <div class="card"><div class="between"><b>${esc(surahName)}</b><span class="tag">${L('التغطية','Coverage')}: ${num(pct)}% (${num(hit)}/${num(uniq.length)})</span></div>
+      <p class="note" style="margin-top:6px">${L('المصدر: بيانات الكلمة بكلمة الموجودة في التطبيق.','Source: existing in-app word-by-word data.')}</p></div>
+      <div class="card"><div class="eyebrow">${L('الكلمات المحفوظة','Saved words')} · ${num(B.length)}</div>
+      ${B.length?B.slice(0,40).map(x=>`<div class="set-row"><span class="grow"><b class="ar">${esc(x.ar)}</b> <span class="note">${esc(x.en)} (${x.s}:${x.v})</span></span><button type="button" class="ib" data-wb-rm="${esc(x.k)}" style="min-width:44px;min-height:44px" aria-label="${L('إزالة','Remove')}">✕</button></div>`).join(''):`<p class="note">${L('لا توجد كلمات محفوظة بعد.','No saved words yet.')}</p>`}</div>
+      <div class="card"><div class="eyebrow">${L('كلمات هذه السورة','Words of this surah')}</div>
+      <div class="wbwgrid" style="margin-top:8px">${uniq.slice(0,60).map(r=>{ const on=bankedSet.has(r.ar); return `<button type="button" class="chip ${on?'on':''}" data-wb-ar="${esc(r.ar)}" data-wb-en="${esc(r.en)}" data-wb-s="${s}" data-wb-v="${r.v}" style="min-height:44px">${esc(r.ar)} · ${esc(r.en.slice(0,14))}${on?' ✓':''}</button>`; }).join('')}</div></div></div>`;
+    el.querySelectorAll('[data-wb-rm]').forEach(b=>b.onclick=()=>{ const i=B.findIndex(x=>x.k===b.dataset.wbRm); if(i>=0){ B.splice(i,1); save(); render(); } });
+    el.querySelectorAll('[data-wb-ar]').forEach(b=>b.onclick=()=>{ wbToggle(b.dataset.wbAr,b.dataset.wbEn,+b.dataset.wbS,+b.dataset.wbV); render(); });
+  }catch(e){ el.innerHTML=`<div class="scr">${title(L('بنك الكلمات','Word bank'))}<div class="card"><p class="note">${T('err')}</p></div></div>`; } };

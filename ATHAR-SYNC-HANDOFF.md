@@ -2,17 +2,17 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `2e9e53eb34d65d44e09179c782f0a69c5e58202c`
+- **Canonical `main` commit**: `9ab8577e6224f99568c205b955867717e894f960`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
-- **Canonical `main` SW cache**: `athar-v4-shell-v69` / `athar-v4-runtime-v69`
-- **Branch target**: Brief 076b Tiny Adaptive Goal
+- **Canonical `main` SW cache**: `athar-v4-shell-v70` / `athar-v4-runtime-v70`
+- **Branch target**: Brief 077b Words of Page and Word Bank
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/076b-tiny-adaptive-goal-impl` (merged to `main`)
-- **Brief**: `brief076b` (Tiny Adaptive Goal)
+- **Branch**: `antigravity/077b-word-bank-impl` (merged to `main`)
+- **Brief**: `brief077b` (Words of Page and Word Bank)
 - **Base commit**: `d97880e6aeba744561a02305a042f65b967bd755`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
@@ -191,3 +191,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 081**: Verified SCREENS.journal (web/app.js:612, 6728) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 082**: Verified SCREENS.dhikr (web/app.js:1965, 6901) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 076b** (IMPL): Added tiny adaptive goal (S.tinyGoal, tinyGoalAdapt/Mark/Card, SCREENS.tinygoal, Today card hook, ar/en/ur/id strings). Cache bumped v68->v69, version 3.13.0. Lock: `FREE`.
+- **Brief 077b** (IMPL): Added SCREENS.wordbank, wbInit/wbToggle, S.wordBank persistence, surah coverage %, ar/en/ur/id strings using existing qul('wbw/<s>.json') only (no new dataset; morph/wbw licence gate noted). Cache bumped v69->v70, version 3.13.0. Lock: `FREE`.
