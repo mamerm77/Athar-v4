@@ -2,18 +2,18 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `3e779c04a5ff686ea0973ebeb00d1f3d064d700f`
+- **Canonical `main` commit**: `6b1d4d28d55edb3b2e520be2441c0c1b095c2a6d`
 - **Canonical `main` version**: `3.13.0` (PR #12 merged)
 - **Canonical `main` SW cache**: `athar-v4-shell-v68` / `athar-v4-runtime-v68`
-- **Branch target**: Brief 079 Collections, Pins, Tags, Sessions
+- **Branch target**: Brief 080 Translation Compare and Provenance
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Lock
 - **Status**: `FREE` (released upon opening PR for Brief 050; next Claude/Antigravity sync from `main`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)
-- **Branch**: `antigravity/079-collections-pins-tags` (verify-only / direct merge to `main`)
-- **Brief**: `brief079` (Brief 079 Collections, Pins, Tags, Sessions)
-- **Base commit**: `3e779c04a5ff686ea0973ebeb00d1f3d064d700f`
+- **Branch**: `antigravity/080-translation-compare-prov` (verify-only / direct merge to `main`)
+- **Brief**: `brief080` (Brief 080 Translation Compare and Provenance)
+- **Base commit**: `6b1d4d28d55edb3b2e520be2441c0c1b095c2a6d`
 - **Since**: `2026-12-23T14:06:38+04:00` (released `2026-12-23T14:12+04:00`)
 
 ## Last Merged PR
@@ -187,3 +187,4 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **Brief 077**: DEFERRED/GATE: REMAINING feature PR needed; existing morph-data licence gate recorded. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 078**: Verified qfNorm() (web/app.js:3400) and qfAyahs() (web/app.js:3409) diacritic/hamza-insensitive forgiving search. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
 - **Brief 079**: Verify-only: bookmark/note storage and backup intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
+- **Brief 080**: Verified SCREENS.compare (web/app.js:5809) intact; no code churn. Cache stays `v68`, version `3.13.0`. Lock: `FREE`.
