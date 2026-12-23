@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.24.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.25.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=false; /* Brief 313: keep qira'at draft code/data intact on disk, gated off until scholar certification */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1078,7 +1078,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.24.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.25.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -1659,7 +1659,7 @@ function todayLiving(el){ if(pageArt('today')) S.art=pageArt('today'); if(S.scen
   const _fsCls=_fsBleed?' fs-today':'';
   const _fsSty=_fsK?` style="--sky-top:${_fsK.top};--sky-mid:${_fsK.mid};--sky-hor:${_fsK.hor};--sky-gnd:${_fsK.gnd};--sky-card:${_fsK.card}"`:'';
   el.innerHTML=`<div class="scr${_fsCls}"${_fsSty}><div class="hero living ${S.todayFull!==false?'full':''} ${!_noScene&&S.scene!=='still'&&sceneOn('today')?(skyNow().dark?'lit':'dim'):''}" style="height:${FULLT?'100dvh':'min(640px,78vh)'}${_noScene?';background:var(--bg);color:var(--ink)':''}">${_noScene?'':(S.scene==='still'||!sceneOn('today')?heroImg()+'<div class="veil"></div>':sceneHTML(pageArt('today')))}<div class="in" style="display:flex;flex-direction:column;height:100%">
-     <div class="between fs-hero-top"><div data-period="${_curPeriod}" class="fs-period" style="font-family:var(--display);font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${curN?T('now',{p:_curPeriod==='sunrise'&&st&&Date.now()-+((st.L.find(x=>x[0]==='sunrise')||[])[1]||Date.now())>20*6e4?({ar:'الضحى',ur:'چاشت',id:'Dhuha'}[S.lang]||'Duha'):curN}):''}</div><div class="row fs-hero-acts" style="gap:8px"><button class="ib" style="${_hIb}" data-goto="mosques" aria-label="${T('gallery')}">${ic('mosque',20)}</button><button class="ib" style="${_hIb}" data-skysheet aria-label="${L('السماء والطقس','Sky and weather')}">${ic('more',20)}</button><button class="ib" style="${_hIb}" data-goto="settings" aria-label="${T('settings')}">${ic('settings',20)}</button></div></div>
+     <div class="between fs-hero-top"><div data-period="${_curPeriod}" class="fs-period" style="font-family:var(--display);font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${curN?T('now',{p:_curPeriod==='sunrise'&&st&&Date.now()-+((st.L.find(x=>x[0]==='sunrise')||[])[1]||Date.now())>20*6e4?({ar:'الضحى',ur:'چاشت',id:'Dhuha'}[S.lang]||'Duha'):curN}):''}</div><div class="row fs-hero-acts" style="gap:8px"><button class="ib" style="${_hIb}" data-goto="widgets" aria-label="${L('الأدوات المصغّرة','Widgets')}">${ic('grid',20)}</button><button class="ib" style="${_hIb}" data-goto="mosques" aria-label="${T('gallery')}">${ic('mosque',20)}</button><button class="ib" style="${_hIb}" data-skysheet aria-label="${L('السماء والطقس','Sky and weather')}">${ic('more',20)}</button><button class="ib" style="${_hIb}" data-goto="settings" aria-label="${T('settings')}">${ic('settings',20)}</button></div></div>
      <div style="font-family:var(--display);font-size:20px;margin-top:16px;opacity:.95">${T('in',{p:nextN})}</div><div class="count" style="font-size:74px;margin-top:4px" data-cd>${S.lang==='ar'?arN(cdv):cdv}</div>
      <div style="font-weight:600;margin-top:8px">${st?T('begins',{t:hm(st.next[1])}):''}</div><div style="font-size:13px;opacity:.85;margin-top:2px">${S.locSet?city:L('لم يتم تحديد المدينة (مثال)','City not set (example)')} · <span data-hijri>${hj}</span></div>
      ${S.locSet?'':`<button class="pill" data-goto="place" style="margin-top:8px;align-self:flex-start;background:var(--accent);color:#111;border-color:transparent;font-weight:700">${ic('compass',14)} ${L('حدّد مدينتك لأوقات الصلاة الدقيقة','Set your city for accurate prayer times')}</button>`}
@@ -4060,7 +4060,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
@@ -4101,7 +4101,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.24.0';
+  const APP_VER=window.ATHAR_VER='3.25.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5684,7 +5684,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.24.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.25.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -5709,6 +5709,7 @@ const FIND_ALIASES=[
     {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد','Mutoon of qiraʾat and tajweed'),r:'qmutoon',cat:'ed'},
     {k:'library qiraat books طلب العلم كتب القراءات النشر التيسير ابراز المعاني غاية النهاية seeking knowledge',t:()=>L('مكتبة القراءات وطلب العلم','Qiraʾat library and study path'),r:'qlib',cat:'ed'}
   ]:[]),
+  {k:'widgets widget ودجت أدوات مصغرة شاشة القفل lock screen watch smart stack',t:()=>L('الأدوات المصغّرة (معاينة ويب)','Widgets (Web Preview)'),r:'widgets',cat:'scr'},
   {k:'reels ريلز بطاقات هادئة calm reels deck',t:()=>L('بطاقات هادئة (ريلز)','Calm Reels'),r:'reels',cat:'scr'},
   {k:'stream radio بث تلاوة إذاعة القرآن recitation streaming',t:()=>L('بث التلاوة','Recitation Stream'),r:'stream',cat:'scr'},
   {k:'boards leaderboards لوحة الترتيب الخاصة private leaderboards',t:()=>L('لوحة التقدم الخاصة','Private Boards'),r:'boards',cat:'scr'},
@@ -6990,7 +6991,7 @@ SCREENS.riyad=(el,q)=>{ const R=ryS(), f=q.f||'all', P=ryPosts(), K=RY_K(), mine
   const L1=f==='mine'?mine:f==='saved'?Object.values(R.sv):P; const story=(g,i,l,pp)=>`<button data-goto="${g}" ${pp?`data-p='${pp}'`:''}><i><img src="art/env/i-${i}.webp" alt=""></i><span>${l}</span></button>`;
   el.innerHTML=`<div class="scr riyad" style="padding-bottom:120px">${title(L('رياض المسلم','Riyad al-Muslim'),L('خير كل يوم، تقرؤه وتشاركه','Something good each day, to read and pass on'))}
    <div class="card note" data-ry-priv style="padding:10px 14px;margin:0 0 10px">${L('على هذا الجهاز حتى تتوفر الحسابات والإشراف.','On this device until accounts + moderation live.')}</div>
-   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
+   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
    <div class="rystory">${story('moods','dua',L('دعاء','Du‘a'))}${story('gcat','hadith',L('حديث','Hadith'),'{"c":"hadith"}')}${story('sunnahs','sunnah',L('سنة','Sunnah'))}${story('prayfor','prayer',L('ادعُ لغيرك','Pray for others'))}${story('race','tasbih',L('تحديات','Challenges'))}${story('greet','calendar',L('بطاقات','Cards'))}${story('gift','zakat',L('إهداء','Gift'))}</div>
    <div class="card rynew noshx">
      <div class="chips" style="margin-bottom:8px">${[['text',L('نص','Text')],['card',L('بطاقة','Card')],['picture',L('صورة','Picture')],['video',L('فيديو','Video')]].map(([t,l])=>`<button type="button" class="chip ${(R.ct||'text')===t?'on':''}" data-ryct="${t}" style="min-height:44px">${l}</button>`).join('')}</div>
@@ -7304,3 +7305,266 @@ SCREENS.boards=(el)=>{ const B=S.boards=S.boards||{optIn:false,name:''};
     $('[data-bd-hide]',el).onclick=()=>{ B.optIn=false; save(); draw(); };
     $('[data-bd-del]',el).onclick=()=>{ delete S.boards; save(); SCREENS.boards(el); };
   }; draw(); };
+
+/* ───────── BRIEF 115: WIDGETS (WEB/PWA FALLBACK + PREVIEW) ───────── */
+SCREENS.widgets=(el)=>{
+  const STORE='athar.widgets.v1';
+  const loadCfg=()=>{ try{ return JSON.parse(localStorage.getItem(STORE)||'{}')||{}; }catch(e){ return {}; } };
+  const saveCfg=c=>{ try{ localStorage.setItem(STORE,JSON.stringify(c)); }catch(e){} };
+  const DEFAULT_ORDER=['wudu','walk','pray','quran','tasbih'];
+  const cfg=Object.assign({
+    size:'medium', stackIdx:0, stackPaused:false,
+    order:DEFAULT_ORDER.slice(), disabled:[],
+    wuduSteps:[false,false,false,false], wuduAt:'',
+    tasbihCount:0, tasbihPhase:0,
+    duaCount:0, ayahReveal:false,
+    riyadAmin:false, riyadSaved:false,
+    ramFastToday:false, activeRem:''
+  },loadCfg());
+  if(!Array.isArray(cfg.order)||!cfg.order.length) cfg.order=DEFAULT_ORDER.slice();
+  if(!Array.isArray(cfg.disabled)) cfg.disabled=[];
+  if(!Array.isArray(cfg.wuduSteps)||cfg.wuduSteps.length!==4) cfg.wuduSteps=[false,false,false,false];
+
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now=new Date();
+  const dk=typeof dayKey==='function'?dayKey(now):now.toISOString().slice(0,10);
+  const isFri=now.getDay()===5;
+  const st=(typeof pState==='function')?pState(now):null;
+  const nextP=st&&st.next?st.next:null;
+  const nextName=nextP&&typeof nextP.n==='string'?nextP.n:(nextP&&nextP.name?nextP.name:'');
+  const nextAt=nextP&&(nextP.at||nextP.t||nextP[1]);
+  const minsToNext=(nextAt&&!isNaN(+new Date(nextAt)))?Math.round((+new Date(nextAt)-Date.now())/6e4):null;
+  const hijri=(typeof hijriStr==='function')?hijriStr(now):'';
+  const ram=(typeof ramSt==='function')?ramSt(now):null;
+  const isRam=!!(ram&&(ram.on||ram.isRamadan||ram.active));
+  const trkDay=(S.trk&&S.trk[dk])||{};
+  const prayers=['fajr','dhuhr','asr','maghrib','isha'];
+  const pLabels={fajr:L('الفجر','Fajr'),dhuhr:L('الظهر','Dhuhr'),asr:L('العصر','Asr'),maghrib:L('المغرب','Maghrib'),isha:L('العشاء','Isha')};
+  const doneCount=prayers.filter(k=>trkDay[k]).length;
+  const khPages=(S.kh&&Array.isArray(S.kh.pages))?S.kh.pages.length:0;
+  const khPct=Math.round(Math.min(100,khPages*100/604));
+  const tasDay=(S.tasDay&&S.tasDay[dk])||0;
+  const streak=(()=>{ let n=0; const d=new Date(now); for(let i=0;i<365;i++){ const k=typeof dayKey==='function'?dayKey(d):d.toISOString().slice(0,10); if(S.exc&&S.exc[k]){ d.setDate(d.getDate()-1); continue; } const t=(S.trk||{})[k]||{}; if(prayers.some(x=>t[x])){ n++; d.setDate(d.getDate()-1); } else break; } return n; })();
+  const hasLoc=!!(S.loc&&typeof S.loc.lat==='number'&&typeof S.loc.lon==='number');
+  const qDeg=(hasLoc&&typeof qiblaDeg==='function')?Math.round(qiblaDeg(S.loc.lat,S.loc.lon)):null;
+  const wxTxt=(()=>{ try{ if(typeof wxNow==='function'){ const w=wxNow(); if(w&&w.t!=null) return `${Math.round(w.t)}°C`; } }catch(e){} return ''; })();
+  const lastAyah=S.last&&S.last.s?{s:+S.last.s,v:+S.last.v||1}:null;
+  const ayahOfDay={ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'Indeed, with hardship comes ease.',src:L('سورة الشرح 94:6','Quran 94:6')};
+  const riyadPost=(typeof ryPosts==='function'&&ryPosts().length)?ryPosts()[0]:null;
+  const tasPhases=[L('سبحان الله','SubhanAllah'),L('الحمد لله','Alhamdulillah'),L('الله أكبر','Allahu Akbar')];
+
+  const autoPhase=()=>{
+    if(minsToNext!=null&&minsToNext<=15&&minsToNext>10) return 'wudu';
+    if(minsToNext!=null&&minsToNext<=10&&minsToNext>0) return 'walk';
+    if(minsToNext!=null&&minsToNext<=0&&minsToNext>=-15) return 'pray';
+    if(minsToNext!=null&&minsToNext<-15&&minsToNext>=-30) return 'quran';
+    return 'tasbih';
+  };
+  const currentPhase=cfg.activeRem||autoPhase();
+
+  const silSvg=k=>{
+    const svgs={
+      wudu:`<svg class="wg-sil" viewBox="0 0 64 40" role="img" aria-label="${L('رمز الوضوء وقطرات الماء','Wudu and water droplets silhouette')}"><path d="M12 28c6-10 14-10 20 0M44 10c4 6 6 10 6 14a6 6 0 1 1-12 0c0-4 2-8 6-14z" fill="currentColor" opacity=".82"/></svg>`,
+      walk:`<svg class="wg-sil" viewBox="0 0 64 40" role="img" aria-label="${L('رمز المشي إلى المسجد','Walking to masjid silhouette')}"><path d="M8 34h48M40 34V18l8-6 8 6v16M48 6v4M18 14a3 3 0 1 1 0 .01M18 17l-4 9m4-9 5 7m-5-1-3 11m3-11 4 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`,
+      pray:`<svg class="wg-sil" viewBox="0 0 64 40" role="img" aria-label="${L('رمز هيئات الصلاة','Prayer posture silhouettes')}"><circle cx="14" cy="10" r="3" fill="currentColor"/><path d="M14 14v12l-3 8m3-8 3 8M30 16a3 3 0 1 1 0 .01M30 19h8l2 15M52 28c-4 0-6-3-6-6s3 0 6 2 5 6 2 8H44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`,
+      quran:`<svg class="wg-sil" viewBox="0 0 64 40" role="img" aria-label="${L('رمز مصحف مفتوح','Open mushaf silhouette')}"><path d="M8 12c8-3 16-1 24 4 8-5 16-7 24-4v20c-8-3-16-1-24 4-8-5-16-7-24-4z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 16v20" stroke="currentColor" stroke-width="2"/></svg>`,
+      tasbih:`<svg class="wg-sil" viewBox="0 0 64 40" role="img" aria-label="${L('رمز مسبحة التسبيح','Tasbih beads silhouette')}"><circle cx="32" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 5"/></svg>`
+    };
+    return svgs[k]||'';
+  };
+
+  const stackItems=[
+    {id:'next',label:L('الصلاة القادمة','Next Prayer'),val:nextName?`${nextName}${minsToNext!=null?' · '+num(Math.max(0,minsToNext))+' '+L('د','m'):''}`:L('اضبط الموقع لعرض المواقيت','Set location for times'),go:'salah'},
+    {id:'phase',label:L('المرحلة الحالية','Current Phase'),val:({wudu:L('وضوء (-15د)','Wudu (-15m)'),walk:L('مشي للمسجد (-10د)','Walk to masjid (-10m)'),pray:L('الأذان / الإقامة','Adhan / Iqama'),quran:L('قراءة القرآن','Reading Qur’an'),tasbih:L('التسبيح بعد الصلاة','Post-prayer Tasbih')})[autoPhase()],go:'widgets'},
+    ...(isFri?[{id:'fri',label:L('تذكير الجمعة','Friday Reminder'),val:L('سورة الكهف والصدقة والصلاة على النبي ﷺ','Surah Al-Kahf, charity & salawat'),go:'adhkar'}]:[]),
+    ...(isRam?[{id:'ram',label:L('رمضان','Ramadan'),val:L('متابعة السحور والإفطار والصيام','Suhoor, iftar & fast check'),go:'ramadan'}]:[])
+  ];
+  let stackTimer=null, compassBound=false;
+
+  const remMeta={
+    wudu:{title:L('الوضوء (-15 دقيقة)','Wudu (-15 min)'),sub:L('قائمة خطوات + ملاحظة توفير الماء','Checklist + water-saving note'),go:'adhkar'},
+    walk:{title:L('المشي للمسجد (-10 دقائق)','Walking to masjid (-10 min)'),sub:L('دعاء الخروج والمسافة','Leaving-home du‘a & distance'),go:'adhkar'},
+    pray:{title:L('الصلاة عند الأذان / الإقامة','Praying at adhan / iqama'),sub:L('هيئات الصلاة + الصامت + التتبع','Postures + silent mode + tracker'),go:'salah'},
+    quran:{title:L('قراءة القرآن بعد الصلاة','Reading Qur’an after prayer'),sub:L('متابعة الورد أو آخر آية','Continue wird or last ayah'),go:lastAyah?'reader':'quran'},
+    tasbih:{title:L('التسبيح بعد الصلاة','Tasbih after prayer'),sub:L('33 / 33 / 33 حلقة متدرجة','33 / 33 / 33 phased tap circle'),go:'tasbih'}
+  };
+
+  const renderRemBody=k=>{
+    if(k==='wudu'){
+      const steps=[L('النية والتسمية','Intention & Bismillah'),L('غسل الكفين والمضمضة والاستنشاق','Hands, rinse mouth & nose'),L('غسل الوجه والذراعين','Face & arms'),L('مسح الرأس وغسل القدمين','Wipe head & wash feet')];
+      return `<div class="wg-steps">${steps.map((t,i)=>`<button type="button" class="chip ${cfg.wuduSteps[i]?'on':''}" data-wg-wstep="${i}" style="min-height:44px;justify-content:flex-start">${cfg.wuduSteps[i]?'✓ ':'○ '}${t}</button>`).join('')}</div>
+        <p class="note" style="margin:6px 0">${L('حافظ على الماء ولو كنت على نهر جارٍ.','Save water even by a flowing river.')}</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-wg-wudu style="min-height:44px">${L('تأكيد الوضوء','Mark wudu done')}</button>${cfg.wuduAt?`<span class="note" aria-live="polite">${L('آخر وضوء:','Last wudu:')} ${esc(cfg.wuduAt)}</span>`:`<span class="note">${L('لم يُسجّل اليوم','Not logged yet')}</span>`}</div>`;
+    }
+    if(k==='walk'){
+      const hasMosque=!!(S.mosque&&S.mosque.dist);
+      return `<p class="note" style="margin:4px 0">${L('دعاء الخروج من المنزل (راجع حصن المسلم/الأذكار الموثّقة).','Dua when leaving home (open sourced adhkar).')}</p>
+        <p class="note" style="margin:4px 0">${hasMosque?`${L('المسافة:','Distance:')} ${esc(String(S.mosque.dist))}`:L('المسافة / وقت المغادرة غير مضبوطين — أضفهما من الإعدادات.','Distance / leave-by not set — configure in settings.')}</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="adhkar" style="min-height:44px">${L('فتح الأذكار','Open Adhkar')}</button><button type="button" class="btn s2 sm" data-goto="settings" style="min-height:44px">${L('إعداد الموقع/المسجد','Setup location/mosque')}</button></div>`;
+    }
+    if(k==='pray'){
+      const iqama=S.iqama&&S.iqama.mins?`${num(S.iqama.mins)} ${L('د','min')}`:L('غير مضبوط','Not set');
+      return `<p class="note" style="margin:4px 0">${L('تذكير: فعّل الوضع الصامت قبل الدخول في الصلاة.','Reminder: switch phone to silent mode before prayer.')} · ${L('الإقامة:','Iqama:')} <b>${iqama}</b></p>
+        <div class="row" style="gap:6px;flex-wrap:wrap">${prayers.map(p=>`<button type="button" class="chip ${trkDay[p]?'on':''}" data-wg-ptick="${p}" style="min-height:44px">${trkDay[p]?'✓ ':''}${pLabels[p]}</button>`).join('')}</div>`;
+    }
+    if(k==='quran'){
+      return `<p class="note" style="margin:4px 0">${khPages?`${L('الختمة:','Khatmah:')} ${num(khPages)}/604 (${num(khPct)}%)`:L('لا توجد ختمة نشطة — ابدأ وردك من صفحة القرآن.','No active khatmah — start your wird in Qur’an.')}${lastAyah?` · ${L('آخر آية:','Last ayah:')} ${num(lastAyah.s)}:${num(lastAyah.v)}`:''}</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-goto="${lastAyah?'reader':'quran'}" ${lastAyah?`data-p='{"s":${lastAyah.s},"v":${lastAyah.v}}'`:''} style="min-height:44px">${L('متابعة القراءة','Continue reading')}</button><button type="button" class="btn s2 sm" data-goto="khatmah" style="min-height:44px">${L('الختمة','Khatmah')}</button></div>`;
+    }
+    return `<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
+      <button type="button" class="wg-tap-circle" data-wg-tas aria-label="${L('تسبيح','Tap tasbih')} ${esc(tasPhases[cfg.tasbihPhase])}"><span class="wg-tas-num">${num(cfg.tasbihCount)}/33</span><span class="note">${esc(tasPhases[cfg.tasbihPhase])}</span></button>
+      <div><button type="button" class="btn s2 sm" data-wg-tas-rst style="min-height:44px">${L('إعادة ضبط','Reset')}</button><p class="note" style="margin-top:6px">${L('تسبيح اليوم:','Today total:')} ${num(tasDay)}</p></div>
+    </div>`;
+  };
+
+  const draw=()=>{
+    const si=cfg.stackIdx%stackItems.length;
+    const sItem=stackItems[si];
+    const activeRem=cfg.activeRem||autoPhase();
+    const visibleOrder=cfg.order.filter(k=>!cfg.disabled.includes(k));
+    const ringDash=Math.round((khPct/100)*188.5);
+    el.innerHTML=`<div class="scr wg-scr" style="padding-bottom:120px">
+      ${title(L('الأدوات المصغّرة (معاينة ويب/PWA)','Widgets (Web/PWA preview)'),L('بديل ويب محلي — ليست أدوات iOS/Android/Watch أصلية','Local web fallback — NOT native iOS/Android/Watch widgets'))}
+      <div class="card wg-honest">
+        <b>${L('حالة التطوير الصريحة','Honest status')}</b>
+        <p class="note" style="margin:6px 0">${L('الأدوات الأصلية للشاشة الرئيسية والقفل والساعة لا تزال مقفلة (توقيع/متاجر/موافقة المالك).','Native home, lock-screen & watch widgets remain gated (signing/stores/owner approval).')}</p>
+        <p class="note" style="margin:0">${L('الخصوصية: كل البيانات محلية على جهازك فقط — لا إعلانات، لا اشتراك، لا تتبّع.','Privacy: local on this device only — no ads, no paywall, no tracking.')} · <code style="font-size:11px">docs/WIDGETS-NATIVE-GATED.md</code></p>
+      </div>
+
+      <div class="card">
+        <div class="between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <b>${L('حجم المعاينة','Preview size')}</b>
+          <div class="chips" role="group" aria-label="${L('اختيار حجم الأداة','Widget preview size')}">
+            ${[['small',L('صغير','Small')],['medium',L('متوسط','Medium')],['large',L('كبير','Large')],['xlarge',L('كبير جداً','X-Large')]].map(([sz,lb])=>`<button type="button" class="chip ${cfg.size===sz?'on':''}" data-wg-sz="${sz}" style="min-height:44px">${lb}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="wg-gallery wg-sz-${esc(cfg.size)}">
+          <div class="wg-tile wg-sky">
+            <div class="between"><span class="tag">${L('السماء الحية','Living sky')}</span><span class="note">${hijri?esc(hijri):L('التاريخ الهجري غير متوفر','Hijri unavailable')}</span></div>
+            <div style="font-size:20px;font-weight:700;margin:8px 0">${nextName?esc(nextName):L('مواقيت الصلاة','Prayer times')}</div>
+            <div class="note">${minsToNext!=null?`${L('بعد','In')} ${num(Math.max(0,minsToNext))} ${L('دقيقة','min')}`:L('اضبط الموقع لعرض العدّ التنازلي','Set location for countdown')}${wxTxt?` · ${wxTxt}`:` · ${L('الطقس غير متوفر','Weather unavailable')}`}</div>
+            <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="salah" style="min-height:44px">${L('الصلاة','Prayers')}</button><button type="button" class="btn s2 sm" data-goto="today" style="min-height:44px">${L('اليوم','Today')}</button></div>
+          </div>
+
+          <div class="wg-tile">
+            <div class="between"><span class="tag">${L('المجموعة الذكية','Smart Stack')}</span><span class="note">${num(si+1)}/${num(stackItems.length)}</span></div>
+            <div style="margin:8px 0" aria-live="polite"><b>${esc(sItem.label)}</b><p class="note" style="margin:4px 0">${esc(sItem.val)}</p></div>
+            <div class="row" style="gap:6px;flex-wrap:wrap">
+              <button type="button" class="chip" data-wg-sprev style="min-height:44px" aria-label="${L('السابق','Previous')}">‹</button>
+              <button type="button" class="chip" data-wg-spause style="min-height:44px">${(cfg.stackPaused||reduced)?L('تشغيل','Resume'):L('إيقاف','Pause')}</button>
+              <button type="button" class="chip" data-wg-snext style="min-height:44px" aria-label="${L('التالي','Next')}">›</button>
+              <button type="button" class="btn s2 sm" data-goto="${sItem.go}" style="min-height:44px">${L('فتح','Open')}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <b>${L('رحلة بطاقات التذكير','Reminder-card journey')}</b>
+          <span class="note">${L('المرحلة التلقائية:','Auto phase:')} ${esc(remMeta[autoPhase()].title)}</span>
+        </div>
+        <div class="chips" style="margin-bottom:10px" role="tablist" aria-label="${L('معاينة بطاقات التذكير','Preview reminder cards')}">
+          ${cfg.order.map(k=>`<button type="button" role="tab" aria-selected="${activeRem===k}" class="chip ${activeRem===k?'on':''}" data-wg-rem="${k}" style="min-height:44px;${cfg.disabled.includes(k)?'opacity:.5;text-decoration:line-through':''}">${esc(remMeta[k].title.split(' ')[0])}</button>`).join('')}
+        </div>
+        ${visibleOrder.length?cfg.order.filter(k=>k===activeRem).map(k=>`<div class="wg-rem-card">
+          <div class="between" style="gap:8px;align-items:center"><div><b>${esc(remMeta[k].title)}</b><div class="note">${esc(remMeta[k].sub)}</div></div>${silSvg(k)}</div>
+          <div style="margin-top:8px">${renderRemBody(k)}</div>
+        </div>`).join(''):`<p class="note">${L('جميع البطاقات معطّلة. فعّل إحداها من الإعدادات أدناه.','All cards are disabled. Enable one below.')}</p>`}
+        <details style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">${L('تخصيص البطاقات (ترتيب / تفعيل)','Customize cards (reorder / toggle)')}</summary>
+          <div class="wg-cfg-list">${cfg.order.map((k,i)=>`<div class="between" style="padding:6px 0;border-bottom:1px solid var(--line);gap:6px">
+            <label class="row" style="gap:6px;min-height:44px"><input type="checkbox" data-wg-tog="${k}" ${cfg.disabled.includes(k)?'':'checked'}> <span>${esc(remMeta[k].title)}</span></label>
+            <div class="row" style="gap:4px">
+              <button type="button" class="chip" data-wg-up="${k}" ${i===0?'disabled':''} aria-label="${L('أعلى','Move up')}" style="min-height:44px;min-width:44px">↑</button>
+              <button type="button" class="chip" data-wg-dn="${k}" ${i===cfg.order.length-1?'disabled':''} aria-label="${L('أسفل','Move down')}" style="min-height:44px;min-width:44px">↓</button>
+            </div>
+          </div>`).join('')}</div>
+        </details>
+      </div>
+
+      <div class="wg-grid">
+        <div class="card">
+          <b>${L('حلقة الورد / الختمة','Wird / Khatmah ring')}</b>
+          <div class="row" style="gap:12px;align-items:center;margin:8px 0">
+            <svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="${num(khPct)}%"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="${ringDash} 188.5" transform="rotate(-90 36 36)"/><text x="36" y="40" text-anchor="middle" font-size="14" fill="currentColor">${num(khPct)}%</text></svg>
+            <div><div class="note">${khPages?`${num(khPages)}/604 ${L('صفحة','pages')}`:L('0 — لم تبدأ الختمة بعد','0 — no khatmah started')}</div><button type="button" class="btn s2 sm" data-goto="khatmah" style="margin-top:6px;min-height:44px">${L('فتح الختمة','Open Khatmah')}</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <b>${L('آية اليوم','Ayah of the day')}</b>
+          <p class="ar" style="font-size:20px;line-height:1.8;margin:6px 0">${ayahOfDay.ar}</p>
+          <button type="button" class="btn s2 sm" data-wg-ayah style="min-height:44px">${cfg.ayahReveal?L('إخفاء الترجمة','Hide translation'):L('إظهار الترجمة والمصدر','Reveal translation & source')}</button>
+          ${cfg.ayahReveal?`<p class="note" style="margin-top:6px" aria-live="polite">${esc(ayahOfDay.en)} — <b>${esc(ayahOfDay.src)}</b></p>`:''}
+        </div>
+
+        <div class="card">
+          <b>${L('رمضان (السحور / الإفطار)','Ramadan (Suhoor / Iftar)')}</b>
+          <p class="note" style="margin:6px 0">${isRam?L('رمضان نشط — تابع الصيام اليوم','Ramadan active — tick today’s fast'):L('ليس رمضان الآن — يظهر العد التنازلي تلقائياً عند دخول الشهر.','Not currently Ramadan — countdown activates when the month begins.')}</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">${isRam?`<button type="button" class="chip ${cfg.ramFastToday?'on':''}" data-wg-fast style="min-height:44px">${cfg.ramFastToday?'✓ ':''}${L('صمت اليوم','Fasted today')}</button>`:''}<button type="button" class="btn s2 sm" data-goto="ramadan" style="min-height:44px">${L('رمضان','Ramadan')}</button></div>
+        </div>
+
+        <div class="card">
+          <b>${L('بوصلة القبلة','Qibla compass')}</b>
+          <p class="note" style="margin:6px 0" data-wg-qdeg>${qDeg!=null?`${L('الاتجاه:','Bearing:')} ${num(qDeg)}°`:L('الموقع غير مضبوط — لا يوجد اتجاه حقيقي بعد.','Location not set — no bearing available yet.')}</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-wg-qperm style="min-height:44px">${L('تفعيل البوصلة','Enable sensor')}</button><button type="button" class="btn s2 sm" data-goto="qibla" style="min-height:44px">${L('القبلة','Qibla')}</button></div>
+        </div>
+
+        <div class="card">
+          <b>${L('عدّاد الدعاء','Du‘a counter')}</b>
+          <div class="between" style="margin:8px 0"><span style="font-size:24px;font-weight:700" aria-live="polite">${num(cfg.duaCount)}</span><div class="row" style="gap:6px"><button type="button" class="btn sm" data-wg-dua style="min-height:44px">+1</button><button type="button" class="btn s2 sm" data-wg-dua-rst style="min-height:44px">${L('تصفير','Reset')}</button></div></div>
+        </div>
+
+        <div class="card">
+          <b>${L('الأثر والاستمرارية','Trace / Streak')}</b>
+          <p class="note" style="margin:6px 0">${doneCount||streak?`${L('صلوات اليوم:','Today:')} ${num(doneCount)}/5 · ${L('أيام متتالية:','Streak:')} ${num(streak)}`:L('لا توجد بيانات مسجّلة بعد.','No logged days yet.')}</p>
+          <button type="button" class="btn s2 sm" data-goto="trace" style="min-height:44px">${L('فتح الأثر','Open Trace')}</button>
+        </div>
+
+        <div class="card">
+          <b>${L('بطاقة رياض المسلم','Riyad card')}</b>
+          <p class="note" style="margin:6px 0">${riyadPost?esc(String(riyadPost.tx||riyadPost.text||'').slice(0,80)):L('لا توجد منشورات محلية بعد.','No local posts yet.')}</p>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="chip ${cfg.riyadAmin?'on':''}" data-wg-amin style="min-height:44px">${cfg.riyadAmin?'✓ ':''}${L('آمين','Amin')}</button><button type="button" class="chip ${cfg.riyadSaved?'on':''}" data-wg-rsave style="min-height:44px">${cfg.riyadSaved?'✓ ':''}${L('حفظ محلي','Save local')}</button><button type="button" class="btn s2 sm" data-goto="riyad" style="min-height:44px">${L('رياض','Riyad')}</button></div>
+        </div>
+
+        <div class="card">
+          <b>${L('تذكير صدقة الجمعة','Friday charity reminder')}</b>
+          <p class="note" style="margin:6px 0">${isFri?L('اليوم الجمعة — الصدقة من خير الأعمال (لا توجد روابط دفع داخل التطبيق).','It is Friday — charity is a blessed deed (no payment links in app).'):L('يُفعّل التذكير المميّز يوم الجمعة. لا توجد روابط دفع أو جمع تبرعات.','Highlighted on Fridays. No payment or fundraising links.')}</p>
+        </div>
+      </div>
+    </div>`;
+
+    el.querySelectorAll('[data-wg-sz]').forEach(b=>b.onclick=()=>{ cfg.size=b.dataset.wgSz; saveCfg(cfg); draw(); });
+    $('[data-wg-sprev]',el).onclick=()=>{ cfg.stackIdx=(cfg.stackIdx-1+stackItems.length)%stackItems.length; saveCfg(cfg); draw(); };
+    $('[data-wg-snext]',el).onclick=()=>{ cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); draw(); };
+    $('[data-wg-spause]',el).onclick=()=>{ cfg.stackPaused=!cfg.stackPaused; saveCfg(cfg); draw(); };
+    el.querySelectorAll('[data-wg-rem]').forEach(b=>b.onclick=()=>{ cfg.activeRem=b.dataset.wgRem; saveCfg(cfg); draw(); });
+    el.querySelectorAll('[data-wg-tog]').forEach(c=>c.onchange=()=>{ const k=c.dataset.wgTog; cfg.disabled=c.checked?cfg.disabled.filter(x=>x!==k):Array.from(new Set([...cfg.disabled,k])); saveCfg(cfg); draw(); });
+    el.querySelectorAll('[data-wg-up]').forEach(b=>b.onclick=()=>{ const k=b.dataset.wgUp, i=cfg.order.indexOf(k); if(i>0){ [cfg.order[i-1],cfg.order[i]]=[cfg.order[i],cfg.order[i-1]]; saveCfg(cfg); draw(); } });
+    el.querySelectorAll('[data-wg-dn]').forEach(b=>b.onclick=()=>{ const k=b.dataset.wgDn, i=cfg.order.indexOf(k); if(i>=0&&i<cfg.order.length-1){ [cfg.order[i+1],cfg.order[i]]=[cfg.order[i],cfg.order[i+1]]; saveCfg(cfg); draw(); } });
+    el.querySelectorAll('[data-wg-wstep]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.wgWstep; cfg.wuduSteps[i]=!cfg.wuduSteps[i]; saveCfg(cfg); draw(); });
+    const wb=$('[data-wg-wudu]',el); if(wb) wb.onclick=()=>{ cfg.wuduAt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(15);}catch(e){} draw(); };
+    el.querySelectorAll('[data-wg-ptick]').forEach(b=>b.onclick=()=>{ const p=b.dataset.wgPtick; S.trk=S.trk||{}; S.trk[dk]=S.trk[dk]||{}; S.trk[dk][p]=!S.trk[dk][p]; save(); draw(); });
+    const tb=$('[data-wg-tas]',el); if(tb) tb.onclick=()=>{ cfg.tasbihCount++; if(cfg.tasbihCount>=33){ cfg.tasbihCount=0; cfg.tasbihPhase=(cfg.tasbihPhase+1)%3; } S.tasDay=S.tasDay||{}; S.tasDay[dk]=(S.tasDay[dk]||0)+1; save(); saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(12);}catch(e){} draw(); };
+    const tr=$('[data-wg-tas-rst]',el); if(tr) tr.onclick=()=>{ cfg.tasbihCount=0; cfg.tasbihPhase=0; saveCfg(cfg); draw(); };
+    $('[data-wg-ayah]',el).onclick=()=>{ cfg.ayahReveal=!cfg.ayahReveal; saveCfg(cfg); draw(); };
+    const fb=$('[data-wg-fast]',el); if(fb) fb.onclick=()=>{ cfg.ramFastToday=!cfg.ramFastToday; saveCfg(cfg); draw(); };
+    $('[data-wg-dua]',el).onclick=()=>{ cfg.duaCount++; saveCfg(cfg); if(navigator.vibrate) try{navigator.vibrate(10);}catch(e){} draw(); };
+    $('[data-wg-dua-rst]',el).onclick=()=>{ cfg.duaCount=0; saveCfg(cfg); draw(); };
+    $('[data-wg-amin]',el).onclick=()=>{ cfg.riyadAmin=!cfg.riyadAmin; saveCfg(cfg); draw(); };
+    $('[data-wg-rsave]',el).onclick=()=>{ cfg.riyadSaved=!cfg.riyadSaved; saveCfg(cfg); draw(); };
+    $('[data-wg-qperm]',el).onclick=()=>{
+      const out=$('[data-wg-qdeg]',el);
+      const bind=()=>{ if(compassBound) return; compassBound=true; window.addEventListener('deviceorientation',ev=>{ if(ev.alpha!=null&&out){ out.textContent=`${L('اتجاه الجهاز:','Heading:')} ${Math.round(ev.alpha)}°${qDeg!=null?` · ${L('القبلة:','Qibla:')} ${num(qDeg)}°`:''}`; } },{passive:true}); };
+      if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ DeviceOrientationEvent.requestPermission().then(r=>{ if(r==='granted') bind(); else if(out) out.textContent=L('تم رفض إذن البوصلة.','Compass permission denied.'); }).catch(()=>{}); }
+      else if(typeof DeviceOrientationEvent!=='undefined') bind();
+      else if(out) out.textContent=L('الحساس غير مدعوم على هذا الجهاز.','Sensor not supported on this device.');
+    };
+    if(stackTimer) clearInterval(stackTimer);
+    if(!cfg.stackPaused&&!reduced&&stackItems.length>1){
+      stackTimer=setInterval(()=>{ if(!document.body.contains(el)||!el.querySelector('.wg-scr')){ clearInterval(stackTimer); return; } cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); draw(); },8000);
+    }
+  };
+  draw();
+};
