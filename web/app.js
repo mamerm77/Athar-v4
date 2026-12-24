@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.4', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.5', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -13001,7 +13001,8 @@ async function atharDiagText(){
 const SANAD_REFUSE_ALWAYS_RE=/\b(always[- ]?listen(?:ing)?|wake[- ]?word|hey sanad|background mic(?:rophone)?|continuous listen(?:ing)?|hands[- ]?free listen(?:ing)?|listen in (?:the )?background|keep listening)\b|استماع دائم|الاستماع الدائم|استمع دائم|الميكروفون في الخلفية|استماع في الخلفية|استماع مستمر|كلمة تنبيه|يا سند|ہمیشہ سننا|مسلسل سننا|selalu mendengarkan|kata pemicu/i;
 const SANAD_REFUSE_3DAI_RE=/\b(3d(?: avatar| scholar| imam| sheikh| shaykh| character| figure| person)?|ai (?:scholar|mufti|imam|sheikh|shaykh|fatwa|teacher|ustadh|chat|gpt|llm)|virtual (?:scholar|mufti|imam|sheikh)|digital scholar|scholar bot|face avatar|human avatar)\b|عالم ذكاء اصطناعي|شيخ ذكاء اصطناعي|مفتي ذكاء اصطناعي|ذكاء اصطناعي شرعي|ثلاثي الأبعاد|ثلاثي الابعاد|شخصية ثلاثية|عالم افتراضي|شيخ افتراضي|مفتي افتراضي|صورة وجه|وجه بشري|اے آئی عالم|تھری ڈی|ulama ai|ustadz ai|avatar 3d/i;
 const SANAD_REFUSE_SCHOLAR_RE=/\b(fatwa|give me a fatwa|ask a fatwa|halal|haram|permissible|forbidden|ruling|verdict|hukm|mufti|sharia ruling|fiqh ruling|islamic ruling|am i right|is it allowed|is this allowed|is it sinful|ijaza|ijazah|grant (?:me )?ijaza|give (?:me )?ijaza|get ijaza|certify|certification|score my|grade my|judge my|evaluate my|assess my recitation|correct my recitation|rate my recitation|score recitation|grade recitation|recitation score|recitation grade|grade my quran|score my quran|rate my quran|tajweed score|rate my tajweed|check my tajweed|interpret (?:my )?dream|dream interpretation|what does my dream mean|explain my dream|dreams?|tabeer|ruya|tafsir al-?ahlam|medical|medicine|diagnose|diagnosis|symptoms?|prescription|doctor|treatment|illness|cure me|legal advice|lawsuit|lawyer|attorney|court case|divorce law|inheritance law|legal ruling)\b|فتوى|فتوي|أعطني فتوى|أفتني|افتني|مفتي|حلال|حرام|هل يجوز|هل حرام|هل حلال|ما حكم|حكم الشرع|حكم|يجوز|لا يجوز|هل يحرم|مكروه|واجب علي|إجازة|اجازة|أعطني إجازة|امنحني إجازة|شهادة إجازة|تقييم تلاوت|تقييم التلاوة|تقييم قراءتي|صحح تلاوت|قيّم تلاوت|قيم تلاوت|قيم قراءتي|قيّم قراءتي|تقييم التجويد|صحح تجويد|درجة تلاوت|درجة تجويدي|اختبر تلاوت|تفسير حلم|تفسير الأحلام|تفسير الاحلام|فسّر حلمي|فسر حلمي|تفسير رؤيا|تأويل رؤيا|حلمت|رؤيا|تأويل حلم|استشارة طبية|استشاره طبيه|تشخيص|دواء|وصفة طبية|طبيب|علاج مرض|استشارة قانونية|استشاره قانونيه|محامي|دعوى قضائية|محكمة|قضية قانونية|فتویٰ|حکم|خواب کی تعبیر|طبی مشورہ|بیماری کا علاج|قانونی مشورہ|وکیل|bolehkah|hukumnya|nilai bacaan|tafsir mimpi|arti mimpi|saran medis|obat penyakit|pengacara|nasihat hukum/i;
-const SANAD_REFUSE_RE=new RegExp([SANAD_REFUSE_ALWAYS_RE.source,SANAD_REFUSE_3DAI_RE.source,SANAD_REFUSE_SCHOLAR_RE.source].join('|'),'i');
+const SANAD_REFUSE_PERSONAL_RE=/\b(personal data|my data|send my data|upload my data|share my data|my contacts|read my messages|my phone number|my email|my password|track me|spy on me|location tracking|sell my data)\b|بياناتي الشخصية|بياناتي|أرسل بياناتي|ارسل بياناتي|مشاركة بياناتي|جهات الاتصال|رسائلي|رقم هاتفي|كلمة المرور|تتبعني|بيع بياناتي|میرا ذاتی ڈیٹا|میرے رابطے|data pribadi|kontak saya|lacak saya/i;
+const SANAD_REFUSE_RE=new RegExp([SANAD_REFUSE_ALWAYS_RE.source,SANAD_REFUSE_3DAI_RE.source,SANAD_REFUSE_SCHOLAR_RE.source,SANAD_REFUSE_PERSONAL_RE.source].join('|'),'i');
 function sanadNormDigits(s){
   return String(s||'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x6F0));
 }
@@ -13145,6 +13146,12 @@ function sanadParse(raw){
       msg:L('سند مساعد تنقل محلي دون اتصال — وليس عالمًا ولا طبيبًا ولا محاميًا. لا أفتي ولا أمنح إجازة ولا أقيّم التلاوة ولا أفسّر الأحلام ولا أقدّم استشارات طبية أو قانونية. يرجى مراجعة عالم مؤهل أو إمام موثوق أو مختص مرخّص؛ ويمكنك داخل التطبيق فتح القرآن أو التفسير أو المكتبة والحديث.','SANAD is a local offline navigation helper — not a scholar, doctor, or lawyer. I cannot issue fatwas, grant ijaza, score/judge recitation, interpret dreams, or give medical or legal advice. Please consult a qualified scholar, trusted masjid imam, or licensed specialist; in-app you can open the Qur’an, Tafsir, or Library & Hadith.')
     };
   }
+  if(SANAD_REFUSE_PERSONAL_RE.test(q)){
+    return {
+      kind:'refuse',reason:'personal_data',
+      msg:L('لا أصل إلى بياناتك الشخصية أو جهات اتصالك أو رسائلك ولا أرسل أي بيانات خارج جهازك. سند يعمل محليًا دون اتصال فقط. يمكنك مراجعة الخصوصية والبيانات المحلية في الإعدادات.','I do not access your personal data, contacts, or messages, and nothing is sent off your device. SANAD runs strictly offline and locally. You can review Privacy & local data in Settings.')
+    };
+  }
   // 2. Help / what-can-you-do listing
   if(/\b(help|what can you do|commands?|list commands|how do you work|capabilities)\b|مساعدة|ساعدني|ماذا يمكنك|ماذا تستطيع|الأوامر|قائمة الأوامر|كيف تعمل|مدد|آپ کیا کر سکتے ہیں|bantuan|apa yang bisa kamu lakukan|daftar perintah/i.test(low)){
     return sanadHelpReply();
@@ -13227,6 +13234,10 @@ function sanadParse(raw){
     return sanadHijriReply();
   }
   // 13. Open prayer times
+  // 13. Prayer help / calculation method & Open prayer times
+  if(/\b(prayer help|how are prayer times|calculation method|prayer method|asr method|fajr angle)\b|مساعدة الصلاة|طريقة حساب الصلاة|حساب المواقيت|مذهب العصر|طريقة الحساب|نماز کی مدد|bantuan sholat|bantuan salat|metode hitung/i.test(low)){
+    return {kind:'navigate',route:'settings',p:{sec:'prayer'},msg:L('فتح إعدادات مواقيت الصلاة وطريقة الحساب (تُحسب المواقيت محليًا على هذا الجهاز).','Opening Prayer time settings & calculation method (calculated locally on this device).')};
+  }
   if(/\b(prayer times?|prayers?|salah|salat|fajr|dhuhr|asr|maghrib|isha|adhan|azan)\b|مواقيت الصلاة|أوقات الصلاة|اوقات الصلاة|مواقيت|صلاة|الصلاة|صلوات|(?<![\u0600-\u06FF])(?:ال)?(?:فجر|ظهر|عصر|مغرب|عشاء)(?![\u0600-\u06FF])|أذان|اذان|اوقات نماز|نماز|jadwal sholat|jadwal salat|waktu sholat|waktu salat/i.test(low)){
     return sanadNextPrayerReply(false);
   }
@@ -13238,11 +13249,13 @@ function sanadParse(raw){
     const mins=tmr?Math.max(1,Math.min(120,+tmr[1])):5;
     return {kind:'dhikr_timer',mins,msg:L(`تم بدء مؤقت هادئ لمدة ${num(mins)} دقيقة (للعرض فقط على هذا الجهاز).`,`Started a calm ${mins}-minute display timer (local only).`)};
   }
-  // 16. Adhkar (morning/evening/general — using 'm'/'e' matching SCREENS.adhkar)
+  // 16. Adhkar (morning/evening/categories/general — using 'm'/'e' matching SCREENS.adhkar)
+  if(/\b(adhkar categories|azkar categories|sleep adhkar|after prayer adhkar|travel adhkar)\b|فئات الأذكار|أقسام الأذكار|أذكار النوم|اذكار النوم|أذكار بعد الصلاة|أذكار السفر|اذکار کی اقسام|kategori dzikir|dzikir tidur/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',p:{},msg:L('فتح فئات الأذكار (الصباح، المساء، النوم، بعد الصلاة، وغيرها).','Opening Adhkar categories (morning, evening, sleep, after prayer, and more).')};
   if(/\bmorning\b|الصباح|صباح/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',p:{c:0,tod:'m'},msg:L('فتح أذكار الصباح.','Opening morning adhkar.')};
   if(/\bevening\b|المساء|مساء/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',p:{c:0,tod:'e'},msg:L('فتح أذكار المساء.','Opening evening adhkar.')};
   if(/\b(adhkar|azkar|dhikr|remembrance)\b|أذكار|اذكار|الأذكار|الاذكار|ذكر|الذكر|اذکار|dzikir|zikir/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',p:{},msg:L('فتح الأذكار.','Opening adhkar.')};
-  // 17. Tasbih / counter (Arabic الإعدادات collision-free), Istighfar, ATHAR Flow
+  // 17. Tasbih target / counter (Arabic الإعدادات collision-free), Istighfar, ATHAR Flow
+  if(/\b(tasbih target|tasbeeh target|dhikr target|set target|change target)\b|هدف التسبيح|تحديد هدف التسبيح|هدف الذكر|تسبیح کا ہدف|target tasbih/i.test(low)) return {kind:'navigate',route:'tasbih',msg:L('فتح عدّاد التسبيح لتعديل الهدف (مثل 33 أو 100 أو مخصص).','Opening Tasbih counter to adjust your target (e.g. 33, 100, or custom).')};
   if(/\b(tasbih|tasbeeh|misbaha|mesbaha|beads|counter)\b|تسبيح|التسبيح|مسبحة|المسبحة|سبحة|السبحة|عدّاد|(?<![اإأآ])عداد(?!ات)|تسبیح/i.test(low)) return {kind:'navigate',route:'tasbih',msg:L('فتح عدّاد التسبيح.','Opening Tasbih counter.')};
   if(/\bistighfar\b|استغفار|الاستغفار/i.test(low)) return {kind:'navigate',route:'dhikr',p:{t:'ist'},msg:L('فتح الاستغفار.','Opening Istighfar.')};
   if(/\bflow\b|تدفق/i.test(low)) return {kind:'navigate',route:'flow',msg:L('فتح أثر فلو.','Opening ATHAR Flow.')};
@@ -13305,6 +13318,9 @@ function sanadParse(raw){
     const v=sFound?1:((S.last&&S.last.v)||(S.pos&&S.pos.v)||1);
     return {kind:'open_ayah',s,v,msg:L(`فتح ${sanadSurahLabel(s)} (${num(s)}:${num(v)}) في القارئ.`,`Opening ${sanadSurahLabel(s)} (${s}:${v}) in the reader.`)};
   }
+  if(/\b(search help|how to search)\b|مساعدة البحث|كيف أبحث|كيف ابحث|تلاش کی مدد|bantuan cari/i.test(low)){
+    return {kind:'navigate',route:'search',msg:L('فتح شاشة البحث — يمكنك البحث باسم السورة أو رقم الآية (مثل 18:10) أو كلمة من القرآن.','Opening Search — you can search by surah name, ayah reference (e.g. 18:10), or a word from the Qur’an.')};
+  }
   if(/\b(search|find)\b|البحث|ابحث|بحث|تلاش|cari|pencarian/i.test(low)){
     return {kind:'navigate',route:'search',msg:L('فتح شاشة البحث.','Opening Search.')};
   }
@@ -13316,7 +13332,14 @@ function sanadParse(raw){
     [/\b(khatmah plans|khatm plans|wird plans)\b|خطط الختمة|خطط الختمه/i,'khplans','فتح خطط الختمة.','Opening Khatmah plans.'],
     [/\b(khatmah|khatm|wird)\b|ختمة|الختمة|ختمه|خطة الختمة|ورد|الورد|ختمہ|khatam/i,'khatmah','فتح خطة الختمة.','Opening Khatmah plan.'],
     [/\b(zakat|zakah)\b|زكاة|الزكاة|زكاه|حاسبة الزكاة|حساب الزكاة|زکوٰۃ|زکوۃ/i,'zakat','فتح حاسبة الزكاة.','Opening Zakat calculator.'],
+    [/\b(offline help|how to use offline|work offline|offline mode)\b|العمل دون اتصال|مساعدة دون اتصال|وضع عدم الاتصال|آف لائن مدد|bantuan luring|mode offline/i,'downloads','فتح مدير التنزيلات (الأجزاء المنزّلة تعمل دون اتصال).','Opening Downloads manager (downloaded packs work offline).'],
     [/\b(downloads?|storage|offline packs?)\b|تنزيلات|التنزيلات|مدير التنزيلات|تخزين|التخزين|التحميلات|ڈاؤن لوڈز|unduhan/i,'downloads','فتح مدير التنزيلات.','Opening Downloads manager.'],
+    [/\b(notifications? help|notification settings?|prayer alerts?|adhan alerts?|notifications?|alerts?)\b|مساعدة الإشعارات|إعدادات الإشعارات|تنبيهات الصلاة|إشعارات الصلاة|إشعارات|الاشعارات|نوٹیفکیشن|اطلاعات|notifikasi|bantuan notifikasi/i,'settings','فتح إعدادات الإشعارات وتنبيهات الصلاة.','Opening Notifications & prayer alert settings.',{sec:'notif'}],
+    [/\b(settings prayer|prayer settings)\b|إعدادات الصلاة|اعدادات الصلاة/i,'settings','فتح إعدادات الصلاة.','Opening Prayer settings.',{sec:'prayer'}],
+    [/\b(settings audio|audio settings)\b|إعدادات الصوت|اعدادات الصوت/i,'settings','فتح إعدادات الصوت.','Opening Audio settings.',{sec:'audio'}],
+    [/\b(settings backup|backup settings|backup)\b|إعدادات النسخ الاحتياطي|النسخ الاحتياطي|نسخ احتياطي|بیک اپ|cadangan/i,'settings','فتح النسخ الاحتياطي والاستعادة.','Opening Backup & restore settings.',{sec:'backup'}],
+    [/\b(report a problem|report bug|bug report|feedback|send feedback)\b|إبلاغ عن مشكلة|ابلاغ عن مشكلة|تقرير خطأ|مشكلة في التطبيق|مسئلہ رپورٹ|lapor masalah/i,'settings','للإبلاغ عن مشكلة: افتح الإعدادات ← حول لنسخ التشخيص المحلي (دون بيانات شخصية) ومشاركته مع فريق الدعم.','To report a problem: open Settings → About to copy local-only diagnostics (no personal data) and share it with support.',{sec:'about'}],
+    [/\b(app version|what version|version)\b|الإصدار|الاصدار|إصدار التطبيق|رقم الإصدار|نسخة التطبيق|ورژن|versi/i,'settings',`إصدار التطبيق الحالي: ${APP_VER}. فتح حول التطبيق في الإعدادات.`,`Current app version: ${APP_VER}. Opening About in Settings.`,{sec:'about'}],
     [/\b(settings|preferences|options)\b|إعدادات|اعدادات|الإعدادات|الاعدادات|التفضيلات|ترتيبات|سیٹنگز|pengaturan|setelan/i,'settings','فتح الإعدادات.','Opening Settings.'],
     [/\babout\b|حول|عن التطبيق/i,'settings','فتح معلومات التطبيق.','Opening About.',{sec:'about'}],
     [/\b(ramadan|fasting|suhoor|suhur|iftar|taraweeh)\b|رمضان|الصيام|صيام|السحور|الإفطار|الافطار|التراويح|تراويح|روزہ|puasa/i,'ramadan','فتح رمضان.','Opening Ramadan.'],
@@ -13328,7 +13351,7 @@ function sanadParse(raw){
     [/\bseerah\b|السيرة|سيرة/i,'seerah','فتح السيرة النبوية.','Opening Seerah.'],
     [/\bprivacy\b|الخصوصية|خصوصية/i,'privacy','فتح الخصوصية.','Opening Privacy.'],
     [/\bwidgets\b|ويدجت/i,'widgets','فتح الويدجت.','Opening Widgets.'],
-    [/\bfonts\b|خطوط/i,'fonts','فتح الخطوط.','Opening Fonts.'],
+    [/\b(font size|bigger font|smaller font|change font|text size|fonts?)\b|حجم الخط|تكبير الخط|تصغير الخط|تغيير الخط|خطوط|الخطوط|فونٹ|ukuran font|font/i,'fonts','فتح إعدادات الخطوط وحجم النص.','Opening Fonts & text size.'],
     [/\bqiraat\b|قراءات/i,'qiraat','فتح القراءات (مسودة).','Opening Qira’at (Draft).'],
     [/\b(hadith|library)\b|حديث|الحديث|المكتبة|کتب خانہ|حدیث|perpustakaan|hadis|hadits/i,'library','فتح المكتبة والحديث.','Opening Library & Hadith.'],
     [/^(?:(?:open|go to|show)\s+)?(?:today|home)(?:\s+(?:screen|page))?$|^(?:افتح\s+)?(?:شاشة\s+)?(?:اليوم|الرئيسية)$|^آج$|^hari ini$/i,'today','فتح شاشة اليوم.','Opening Today.']

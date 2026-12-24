@@ -9,20 +9,20 @@
   "role": null,
   "brief": null,
   "branch": null,
-  "baseCommit": "c1384e7b7bebaa73c41e1dd17bb76d3afb9925e3",
+  "baseCommit": "527d3077af90eddeb0dec05603bcbdec66df768f",
   "acquiredAt": null,
-  "releasedAt": "2026-12-24T16:42:00+04:00",
+  "releasedAt": "2026-12-24T17:28:00+04:00",
   "expiresAt": null,
-  "notes": "Lock FREE after Brief 142d (Antigravity: added vercel.json with git.deploymentEnabled.main=false to disable auto-deploy on main; deploy manually at night after owner approval). Claude and Antigravity must both sync from new main before any writing.",
+  "notes": "Lock FREE after Brief 143 LOCAL-ONLY (Antigravity: Task 0 pause hardening in root + web/vercel.json; Task A SANAD intents round 2 + personal_data refusal; Task B residual audit; 3.39.5/v119). Merged to LOCAL main only; NO push/deploy until after Brief 146.",
   "lastCompleted": {
-    "brief": "142d",
-    "title": "Disable Vercel auto-deploy on main via vercel.json (Antigravity)",
+    "brief": "143",
+    "title": "Gate 0 re-verify + Vercel pause hardening (local) + SANAD intents round 2 + residual audit (3.39.5/v119)",
     "holder": "antigravity",
-    "branch": "antigravity/142d-disable-autodeploy",
-    "baseCommit": "c1384e7b7bebaa73c41e1dd17bb76d3afb9925e3",
-    "appVersion": "3.39.4",
-    "swCache": "v118",
-    "completedAt": "2026-12-24T16:42:00+04:00",
-    "docsToolingOnly": true
+    "branch": "antigravity/143-sanad-residual",
+    "baseCommit": "527d3077af90eddeb0dec05603bcbdec66df768f",
+    "appVersion": "3.39.5",
+    "swCache": "v119",
+    "completedAt": "2026-12-24T17:28:00+04:00",
+    "docsToolingOnly": false
   }
 }
