@@ -11,9 +11,9 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `58f750b33489bad6cb4e7b666e2174313f729de4` (base of Brief 142c) | Brief 142 (`Merge branch 'antigravity/142-urid-residual2'`) |
-| **App Version** | `3.39.4` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 142c) |
-| **SW Caches** | `athar-v4-shell-v118`, `athar-v4-runtime-v118` | `web/sw.js` (bumped in Brief 142c) |
+| **Canonical `main` SHA** | `527d3077af90eddeb0dec05603bcbdec66df768f` (base of Brief 143) | Brief 142d (`Merge branch 'antigravity/142d-disable-autodeploy'`) |
+| **App Version** | `3.39.5` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 143) |
+| **SW Caches** | `athar-v4-shell-v119`, `athar-v4-runtime-v119` | `web/sw.js` (bumped in Brief 143) |
 | **Live Production URL** | `https://athar-v4-main.vercel.app/` | Observed at Brief 142b: `LIVE_VER=3.39.2` / `LIVE_CACHE=v116` (auto-deploy only; NO manual promote/deploy performed) |
 | **ur/id Residual (Brief 142c)** | `+290` symmetric `ui_chrome` drafts | `web/app.js` (**398→108 excluded**; `97 dorar_hadith_src` + `11 sacred_or_dua` stay excluded); `0` placeholder issues; `onlyUr=5`, `onlyId=0`; native review pending |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
@@ -74,6 +74,8 @@
 > **Brief 141 Update — `ur`/`id` Residual XL Chunk (`3.39.2` / `v116`, draft, native review pending)**: Added **+589** symmetric builder-draft `ur` and **+589** symmetric builder-draft `id` UI-chrome-only entries to `XL` in `web/app.js` (main `XL`: `2,754 -> 3,343` each; full runtime `XL` incl. 8 late blocks: `2,895 -> 3,484` each; `0` asymmetry, `0` empty values, `0` placeholder mismatches; `STR_V2`: `335` `en`/`ar`, `336` `ur`/`id`, `0` missing). Missing static `L(ar, en)` / `lbl(ar, en)` keys dropped: `web/hifz-studio.js` `215 -> 0` (`-215`); `web/muslim-tools.js` `147 -> 0` (`-147`); `web/muslim-plus.js` `5 -> 0` (`-5`); `web/app.js` `593 -> 365` (`-228`; `widgets` 115->0, `profile` 100->0, `QULC` 1->0, `sunnahs`/`MOODS` UI headers 10->0, plus 2 shared keys matching `dawah`); `web/riyad-social.js` `261 -> 257` (`-4` shared); `web/riyad-demo.js` `14 -> 14` (`0`); **6 non-qira'at modules unique union `1,225 -> 636` (`-589`)**; `web/qiraat.js` `2 -> 2` (`", "` and `" + "` punctuation only, `0` UI-chrome words); **all 7 modules unique union `1,227 -> 638` (`-589`)**. **NOT claimed complete** — exact post-141 remainder is **`636` non-qira'at** (`web/app.js` `365`: `148` `dawah` + `216` Dorar sunnah/hadith/mood citation items + `1` empty `""`; `web/riyad-social.js` `257`; `web/riyad-demo.js` `14`) / **`638` all 7**. Verified `node --check` 6/6 exit 0, `check-gated-manifest.mjs` `ok: true` (`53` items unchanged, `0` certified), headless Chromium CDP: cold `#qdrill` (`3.39.2`, draft-labelled), `191/191` routes (`0` pageerrors, `0` empty), `22/22` qira'at draft labels, `ur` (RTL) & `id` (LTR) across 17 spot screens × `320/360/390px` (`0` overflow, `0` truncation, draft notices retained), `en`/`ar` 10/10 regression spots (`0` pageerrors, `0` overflow). No sacred text, no Hisn/hadith/sunnah data changes, no live promote/redeploy (live stays `3.38.2` / `v111`). **`ur`/`id` native-speaker review remains gated.**
 >
 > **Sync Rule (after Brief 141 merge)**: **Claude and Antigravity must both sync from new `main` before any writing.**
+>
+> **Brief 143 Update — Qira'at practice filters (`3.39.5` / `v119`, Claude)**: `#qdrill` in `web/qiraat.js` gains a surah select (only surahs with differences) and a rawi select (`S.qr.drill.su` / `.rw`); with a rawi other than Hafs it asks only words where that rawi differs from Hafs. A "Your score by rawi" card (`S.qr.drill.by`) and a "Practise this surah's differences" button on `#qcmp`. No new routes (`172` app+qiraat / `182` all). Tested at 390x844 in English and Arabic; the 33 `q*` routes sweep clean.
 
 ---
 
