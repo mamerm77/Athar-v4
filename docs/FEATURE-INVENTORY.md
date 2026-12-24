@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 142)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 142c)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,11 +11,11 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `6468b9afbdd8722d656eb0d4463729084a4834b3` (base of Brief 142) | Brief 141 (`Merge branch 'antigravity/141-urid-residual'`) |
-| **App Version** | `3.39.3` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 142) |
-| **SW Caches** | `athar-v4-shell-v117`, `athar-v4-runtime-v117` | `web/sw.js` (bumped in Brief 142) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Checked at Brief 142 Gate 0: `SW cache=v116` (auto-deployed from `main` prior to Brief 142; NO manual promote/deploy performed) |
-| **ur/id Residual (Brief 142)** | `+428` symmetric UI-chrome drafts | `web/riyad-social.js` (257→0), `web/riyad-demo.js` (14→0), `web/app.js` (555→398; 157 pure UI-chrome translated; remaining 398 primarily Dorar/hadith refs & niche strings); `0` placeholder issues; native review pending |
+| **Canonical `main` SHA** | `58f750b33489bad6cb4e7b666e2174313f729de4` (base of Brief 142c) | Brief 142 (`Merge branch 'antigravity/142-urid-residual2'`) |
+| **App Version** | `3.39.4` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 142c) |
+| **SW Caches** | `athar-v4-shell-v118`, `athar-v4-runtime-v118` | `web/sw.js` (bumped in Brief 142c) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Observed at Brief 142b: `LIVE_VER=3.39.2` / `LIVE_CACHE=v116` (auto-deploy only; NO manual promote/deploy performed) |
+| **ur/id Residual (Brief 142c)** | `+290` symmetric `ui_chrome` drafts | `web/app.js` (**398→108 excluded**; `97 dorar_hadith_src` + `11 sacred_or_dua` stay excluded); `0` placeholder issues; `onlyUr=5`, `onlyId=0`; native review pending |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`172` unique** | `web/app.js` (150) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`182` unique** | Above 172 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
