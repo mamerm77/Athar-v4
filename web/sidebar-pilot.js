@@ -1,7 +1,10 @@
-/* Brief 169: Canonical 1-20 Order + Scrolling Glass Rail + Full-Screen Quick Tools Dashboard (43-icon inventory) */
+/* Brief 172: Arwa-uploaded 3D icons wired (icons3d/, emoji fallback). Brief 169: Canonical 1-20 Order + Scrolling Glass Rail + Full-Screen Quick Tools Dashboard (43-icon inventory) */
 (function () {
   const isAr = () => (document.documentElement.lang === 'ar' || (window.__athar2 && window.__athar2.S && window.__athar2.S.lang === 'ar'));
   const t = (ar, en) => isAr() ? ar : en;
+  const icoHtml = (icon, icn) => icon
+    ? `<img class="ico3d" src="icons3d/${icon}" alt="" loading="lazy" decoding="async" data-fb="${icn || ''}" onerror="this.outerHTML=this.dataset.fb">`
+    : (icn || '');
 
   function routeName() {
     const h = (location.hash || '').replace(/^#/, '').split('?')[0].split('/')[0].trim();
@@ -199,22 +202,22 @@
         sub: t('قراءة · دراسة · صوت', 'Read · Study · Audio'),
         groups: [
           { id: 'read', lbl: t('القراءة', 'READ'), items: [
-            ['reader', t('متابعة القراءة', 'Continue reading'), '📖'],
-            ['quran', t('فهرس السور', 'Surah index'), '📑', { tab: 'surah' }],
-            ['quran', t('الأجزاء والأحزاب', 'Juz / Hizb'), '🗂', { tab: 'juz' }],
-            ['search', t('بحث القرآن', 'Search Qur’an'), '🔎']
+            ['reader', t('متابعة القراءة', 'Continue reading'), '📖', null, 'icon-q-continue.webp'],
+            ['quran', t('فهرس السور', 'Surah index'), '📑', { tab: 'surah' }, 'icon-surah-index.webp'],
+            ['quran', t('الأجزاء والأحزاب', 'Juz / Hizb'), '🗂', { tab: 'juz' }, 'icon-juz.webp'],
+            ['search', t('بحث القرآن', 'Search Qur’an'), '🔎', null, 'icon-quran-search.webp']
           ]},
           { id: 'study', lbl: t('الدراسة', 'STUDY'), items: [
-            ['fawasil', t('العلامات والفواصل', 'Bookmarks · Fawasil'), '🔖'],
-            ['khatmah', t('الختمة', 'Khatmah'), '✓'],
-            ['hifzstudio', t('التسميع والحفظ', 'Tasmee’ · Hifz'), '🧠'],
-            ['qtafsir', t('التفسير والترجمة', 'Tafsir · Translation'), '📜']
+            ['fawasil', t('العلامات والفواصل', 'Bookmarks · Fawasil'), '🔖', null, 'icon-fawasil.webp'],
+            ['khatmah', t('الختمة', 'Khatmah'), '✓', null, 'icon-khatmah.webp'],
+            ['hifzstudio', t('التسميع والحفظ', 'Tasmee’ · Hifz'), '🧠', null, 'icon-q-hifz.webp'],
+            ['qtafsir', t('التفسير والترجمة', 'Tafsir · Translation'), '📜', null, 'icon-tafsir.webp']
           ]},
           { id: 'audio', lbl: t('الصوت والمزيد', 'AUDIO + MORE'), items: [
-            ['audio', t('القرّاء والصوت', 'Reciters · Audio'), '🎧'],
-            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚'],
-            ['downloads', t('التنزيلات', 'Downloads'), '⬇'],
-            ['readprefs', t('إعدادات القرآن', 'Qur’an settings'), '⚙']
+            ['audio', t('القرّاء والصوت', 'Reciters · Audio'), '🎧', null, 'icon-reciters.webp'],
+            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚', null, 'icon-qiraat.webp'],
+            ['downloads', t('التنزيلات', 'Downloads'), '⬇', null, 'icon-downloads.webp'],
+            ['readprefs', t('إعدادات القرآن', 'Qur’an settings'), '⚙', null, 'icon-quran-settings.webp']
           ]}
         ],
         foot: t('نص القرآن: تنزيل (CC BY 3.0). القراءات مسودة.', 'Qur’an: Tanzil (CC BY 3.0). Qira’at draft.')
@@ -226,22 +229,22 @@
         sub: t('صفحة · آية · استماع', 'Page · Ayah · Listen'),
         groups: [
           { id: 'page', lbl: t('الصفحة', 'PAGE'), items: [
-            ['search', t('انتقال لصفحة/آية', 'Go to page / ayah'), '🔎'],
-            ['spread', t('مفرد · مزدوج', 'Single · Spread'), '🕮'],
-            ['readprefs', t('تكبير · ملاءمة', 'Zoom · Fit page'), '⤢'],
-            ['settings', t('ليلي · المظهر', 'Night · Theme'), '☾', { sec: 'look' }]
+            ['search', t('انتقال لصفحة/آية', 'Go to page / ayah'), '🔎', null, 'icon-goto-page.webp'],
+            ['spread', t('مفرد · مزدوج', 'Single · Spread'), '🕮', null, 'icon-spread.webp'],
+            ['readprefs', t('تكبير · ملاءمة', 'Zoom · Fit page'), '⤢', null, 'icon-zoom.webp'],
+            ['settings', t('ليلي · المظهر', 'Night · Theme'), '☾', { sec: 'look' }, 'icon-night-theme.webp']
           ]},
           { id: 'ayah', lbl: t('الآية', 'AYAH'), items: [
-            ['fawasil', t('فاصل الآية', 'Bookmark ribbon'), '🔖'],
-            ['notes', t('تظليل وملاحظة', 'Highlight'), '✎'],
-            ['qtafsir', t('تفسير الآية', 'Tafsir of ayah'), '📜'],
-            ['wbw', t('ترجمة وكلمة بكلمة', 'Translation · Word tap'), 'Aa']
+            ['fawasil', t('فاصل الآية', 'Bookmark ribbon'), '🔖', null, 'icon-ribbon.webp'],
+            ['notes', t('تظليل وملاحظة', 'Highlight'), '✎', null, 'icon-highlight.webp'],
+            ['qtafsir', t('تفسير الآية', 'Tafsir of ayah'), '📜', null, 'icon-ayah-tafsir.webp'],
+            ['wbw', t('ترجمة وكلمة بكلمة', 'Translation · Word tap'), 'Aa', null, 'icon-word-tap.webp']
           ]},
           { id: 'listen', lbl: t('استماع ومشاركة', 'LISTEN + SHARE'), items: [
-            ['audio', t('تشغيل وتكرار', 'Play · Repeat ayah'), '▶'],
-            ['audio', t('القارئ', 'Reciter'), '🎧'],
-            ['studio', t('مشاركة ونسخ', 'Share · Copy ayah'), '▣'],
-            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚']
+            ['audio', t('تشغيل وتكرار', 'Play · Repeat ayah'), '▶', null, 'icon-repeat-ayah.webp'],
+            ['audio', t('القارئ', 'Reciter'), '🎧', null, 'icon-reciter.webp'],
+            ['studio', t('مشاركة ونسخ', 'Share · Copy ayah'), '▣', null, 'icon-share-ayah.webp'],
+            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚', null, 'icon-qiraat.webp']
           ]}
         ],
         foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. القراءات مسودة.', 'Hold header for labels. Qira’at draft.')
@@ -273,13 +276,13 @@
       ? CANONICAL_20.filter(it => (it.ar + ' ' + it.en + ' ' + it.syn).toLowerCase().includes(q))
       : CANONICAL_20;
 
-    const mkTailored = ([rt, lbl, icn, p]) =>
-      `<button type="button" class="sb-item" data-sb-go="${rt}" data-sb-p='${p ? JSON.stringify(p) : ''}' title="${lbl}" aria-label="${lbl}"><span class="sb-item-ico" aria-hidden="true">${icn}</span><span class="sb-item-lbl">${lbl}</span></button>`;
+    const mkTailored = ([rt, lbl, icn, p, icon]) =>
+      `<button type="button" class="sb-item" data-sb-go="${rt}" data-sb-p='${p ? JSON.stringify(p) : ''}' title="${lbl}" aria-label="${lbl}" data-icon="${icon || ''}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(icon, icn)}</span><span class="sb-item-lbl">${lbl}</span></button>`;
 
     const mkCanon = (it) => {
       const lbl = isAr() ? it.ar : it.en;
       const isAct = (it.route === r || (it.id === 'mushaf' && /^(reader|printed|spread)$/.test(r)));
-      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${it.order}. ${lbl}"><span class="sb-item-ico" aria-hidden="true">${it.icn}</span><span class="sb-item-lbl">${it.order}. ${lbl}</span></button>`;
+      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${it.order}. ${lbl}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(it.icon, it.icn)}</span><span class="sb-item-lbl">${it.order}. ${lbl}</span></button>`;
     };
 
     const tailoredHtml = cfg.groups.map(g =>
@@ -293,7 +296,7 @@
       </div>
       <div class="sb-hint">${t('اضغط مطوّلًا على العنوان لإظهار/إخفاء الأسماء', 'Hold header for labels')}</div>
       <button type="button" class="sb-qt-btn" data-sb-open-qt data-icon="icon-quick-tools-3d.webp" aria-label="${t('أدوات سريعة', 'Quick Tools')}">
-        <span class="sb-qt-ico" aria-hidden="true">✦</span>
+        <span class="sb-qt-ico" aria-hidden="true">${icoHtml('icon-quick-tools-3d.webp', '✦')}</span>
         <span class="sb-qt-lbl">${t('أدوات سريعة', 'Quick Tools')}</span>
       </button>
       <div class="sb-search-wrap">
@@ -419,7 +422,7 @@
       const ordAttr = (opts && opts.includeOrder && it.order) ? ` data-order="${it.order}"` : '';
       return `<button type="button" class="qt-tile" data-qt-go="${it.route}" data-qt-id="${it.id}" data-qt-p='${it.p ? JSON.stringify(it.p) : ''}' data-icon="${it.icon}"${ordAttr} aria-label="${lbl}">
         ${pinHtml}${badgeHtml}
-        <span class="qt-ico" aria-hidden="true">${it.icn}</span>
+        <span class="qt-ico" aria-hidden="true">${icoHtml(it.icon, it.icn)}</span>
         <span class="qt-lbl">${lbl}</span>
       </button>`;
     };
@@ -467,12 +470,12 @@
         </section>
 
         ${favTools.length ? `<section data-qt-sec="favs">
-          <div class="qt-sec-head"><h3 class="qt-sec-title"><span data-icon="icon-favourite-star-3d.webp">★</span> ${t('المفضّلة', 'Favourites')}</h3></div>
+          <div class="qt-sec-head"><h3 class="qt-sec-title"><span class="ico3d-sm" data-icon="icon-favourite-star-3d.webp">${icoHtml('icon-favourite-star-3d.webp', '★')}</span> ${t('المفضّلة', 'Favourites')}</h3></div>
           <div class="qt-grid">${favTools.map(it => mkTile(it, { showPin: false })).join('')}</div>
         </section>` : ''}
 
         ${recTools.length ? `<section data-qt-sec="recent">
-          <div class="qt-sec-head"><h3 class="qt-sec-title"><span data-icon="icon-recent-clock-3d.webp">↺</span> ${t('الأخيرة', 'Recent')}</h3></div>
+          <div class="qt-sec-head"><h3 class="qt-sec-title"><span class="ico3d-sm" data-icon="icon-recent-clock-3d.webp">${icoHtml('icon-recent-clock-3d.webp', '↺')}</span> ${t('الأخيرة', 'Recent')}</h3></div>
           <div class="qt-grid">${recTools.map(it => mkTile(it, { showPin: false })).join('')}</div>
         </section>` : ''}
 
@@ -493,8 +496,8 @@
         }).join('')}
 
         <div class="qt-ui-strip" aria-hidden="true">
-          ${UI_ICONS.map(u => `<span class="qt-ui-pill" data-icon="${u.icon}">${u.icn} ${isAr() ? u.ar : u.en}</span>`).join('')}
-          <span class="qt-ui-pill" data-icon="icon-quick-tools-3d.webp">✦ ${t('أدوات سريعة', 'Quick Tools')}</span>
+          ${UI_ICONS.map(u => `<span class="qt-ui-pill" data-icon="${u.icon}"><span class="ico3d-sm">${icoHtml(u.icon, u.icn)}</span> ${isAr() ? u.ar : u.en}</span>`).join('')}
+          <span class="qt-ui-pill" data-icon="icon-quick-tools-3d.webp"><span class="ico3d-sm">${icoHtml('icon-quick-tools-3d.webp', '✦')}</span> ${t('أدوات سريعة', 'Quick Tools')}</span>
         </div>
 
         <div class="qt-foot">${t('اضغط مطوّلًا على أي أداة لتثبيتها في المفضّلة. القراءات مسودة. المشاركة العامة مقيّدة. لا إعلانات أو اشتراكات.', 'Long-press any tool to pin/unpin Favourite. Qira’at draft. Public sharing gated. No ads or paywalls.')}</div>

@@ -4,8 +4,8 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v154';
-const RUNTIME_CACHE = 'athar-v4-runtime-v154';
+const CACHE_NAME = 'athar-v4-shell-v156';
+const RUNTIME_CACHE = 'athar-v4-runtime-v156';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-'];
 
@@ -19,6 +19,27 @@ const SHELL_ASSETS = [
   './v2.css',
   './sidebar-pilot.css',
   './sidebar-pilot.js',
+  './icons3d/icon-quran-3d.webp',
+  './icons3d/icon-prayers-3d.webp',
+  './icons3d/icon-adhkar-3d.webp',
+  './icons3d/icon-qibla-3d.webp',
+  './icons3d/icon-tasbih-3d.webp',
+  './icons3d/icon-dua-hisn-3d.webp',
+  './icons3d/icon-khatmah-3d.webp',
+  './icons3d/icon-hifz-3d.webp',
+  './icons3d/icon-listen-3d.webp',
+  './icons3d/icon-mushaf-3d.webp',
+  './icons3d/icon-calendar-hijri-3d.webp',
+  './icons3d/icon-mosques-3d.webp',
+  './icons3d/icon-ramadan-3d.webp',
+  './icons3d/icon-zakat-3d.webp',
+  './icons3d/icon-library-3d.webp',
+  './icons3d/icon-hadith-3d.webp',
+  './icons3d/icon-riyad-3d.webp',
+  './icons3d/icon-guide-sanad-3d.webp',
+  './icons3d/icon-widgets-3d.webp',
+  './icons3d/icon-settings-3d.webp',
+  './icons3d/icon-quick-tools-3d.webp',
   './fonts-local.css',
   './art/art.js',
   './env-sky.js',

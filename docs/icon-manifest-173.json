@@ -1,0 +1,762 @@
+{
+ "count80": 83,
+ "count43": 43,
+ "files": {
+  "icon-today.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "plain",
+   "bytes": 14350
+  },
+  "icon-quran.webp": {
+   "source": "6.jpg",
+   "artwork": "mushaf_closed",
+   "variant": "plain",
+   "bytes": 10190
+  },
+  "icon-prayers.webp": {
+   "source": "25.jpg",
+   "artwork": "mosque",
+   "variant": "plain",
+   "bytes": 16566
+  },
+  "icon-athar.webp": {
+   "source": "2.jpg",
+   "artwork": "beads",
+   "variant": "plain",
+   "bytes": 15658
+  },
+  "icon-riyad.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "plain",
+   "bytes": 14690
+  },
+  "icon-more.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "plain",
+   "bytes": 22138
+  },
+  "icon-next-prayer.webp": {
+   "source": "34.jpg",
+   "artwork": "hourglass",
+   "variant": "plain",
+   "bytes": 12504
+  },
+  "icon-wird.webp": {
+   "source": "26.jpg",
+   "artwork": "mushaf_ribbon",
+   "variant": "plain",
+   "bytes": 15068
+  },
+  "icon-adhkar-morning.webp": {
+   "source": "3.jpg",
+   "artwork": "lantern",
+   "variant": "plain",
+   "bytes": 8770
+  },
+  "icon-adhkar-evening.webp": {
+   "source": "36.jpg",
+   "artwork": "arch",
+   "variant": "plain",
+   "bytes": 15160
+  },
+  "icon-continue-quran.webp": {
+   "source": "12.jpg",
+   "artwork": "rehal_callig",
+   "variant": "plain",
+   "bytes": 13512
+  },
+  "icon-misbaha.webp": {
+   "source": "2.jpg",
+   "artwork": "beads",
+   "variant": "mirror",
+   "bytes": 15584
+  },
+  "icon-dua.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "mirror",
+   "bytes": 14268
+  },
+  "icon-hisn.webp": {
+   "source": "6.jpg",
+   "artwork": "mushaf_closed",
+   "variant": "mirror",
+   "bytes": 10254
+  },
+  "icon-qibla.webp": {
+   "source": "5.jpg",
+   "artwork": "compass",
+   "variant": "plain",
+   "bytes": 13256
+  },
+  "icon-hifz.webp": {
+   "source": "21.jpg",
+   "artwork": "chart",
+   "variant": "plain",
+   "bytes": 15900
+  },
+  "icon-calendar.webp": {
+   "source": "23.jpg",
+   "artwork": "calendar",
+   "variant": "plain",
+   "bytes": 11832
+  },
+  "icon-zakat.webp": {
+   "source": "24.jpg",
+   "artwork": "zakat",
+   "variant": "plain",
+   "bytes": 14006
+  },
+  "icon-sanad.webp": {
+   "source": "3.jpg",
+   "artwork": "lantern",
+   "variant": "mirror",
+   "bytes": 8726
+  },
+  "icon-downloads.webp": {
+   "source": "27.jpg",
+   "artwork": "box",
+   "variant": "mirror crop",
+   "bytes": 12254
+  },
+  "icon-settings.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "mirror",
+   "bytes": 22044
+  },
+  "icon-q-continue.webp": {
+   "source": "Gemini_Generated_Image_997b4eabca7c0f14.jpg",
+   "artwork": "rehal_white",
+   "variant": "plain",
+   "bytes": 16752
+  },
+  "icon-surah-index.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "plain",
+   "bytes": 6358
+  },
+  "icon-juz.webp": {
+   "source": "26.jpg",
+   "artwork": "mushaf_ribbon",
+   "variant": "mirror",
+   "bytes": 15024
+  },
+  "icon-quran-search.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "plain",
+   "bytes": 15054
+  },
+  "icon-fawasil.webp": {
+   "source": "26.jpg",
+   "artwork": "mushaf_ribbon",
+   "variant": "crop",
+   "bytes": 14504
+  },
+  "icon-khatmah.webp": {
+   "source": "23.jpg",
+   "artwork": "calendar",
+   "variant": "mirror",
+   "bytes": 11924
+  },
+  "icon-q-hifz.webp": {
+   "source": "21.jpg",
+   "artwork": "chart",
+   "variant": "mirror",
+   "bytes": 15860
+  },
+  "icon-tafsir.webp": {
+   "source": "14.jpg",
+   "artwork": "rehal_blank",
+   "variant": "plain",
+   "bytes": 14286
+  },
+  "icon-translation.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "mirror",
+   "bytes": 14920
+  },
+  "icon-reciters.webp": {
+   "source": "1.jpg",
+   "artwork": "headphones",
+   "variant": "plain",
+   "bytes": 10350
+  },
+  "icon-qiraat.webp": {
+   "source": "12.jpg",
+   "artwork": "rehal_callig",
+   "variant": "mirror",
+   "bytes": 13556
+  },
+  "icon-quran-settings.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "crop",
+   "bytes": 24958
+  },
+  "icon-goto-page.webp": {
+   "source": "5.jpg",
+   "artwork": "compass",
+   "variant": "mirror",
+   "bytes": 13198
+  },
+  "icon-spread.webp": {
+   "source": "14.jpg",
+   "artwork": "rehal_blank",
+   "variant": "mirror",
+   "bytes": 14140
+  },
+  "icon-zoom.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "crop",
+   "bytes": 16158
+  },
+  "icon-night-theme.webp": {
+   "source": "36.jpg",
+   "artwork": "arch",
+   "variant": "mirror",
+   "bytes": 15226
+  },
+  "icon-ribbon.webp": {
+   "source": "26.jpg",
+   "artwork": "mushaf_ribbon",
+   "variant": "mirror crop",
+   "bytes": 14526
+  },
+  "icon-highlight.webp": {
+   "source": "14.jpg",
+   "artwork": "rehal_blank",
+   "variant": "crop",
+   "bytes": 15848
+  },
+  "icon-ayah-tafsir.webp": {
+   "source": "Gemini_Generated_Image_997b4eabca7c0f14.jpg",
+   "artwork": "rehal_white",
+   "variant": "mirror",
+   "bytes": 16762
+  },
+  "icon-word-tap.webp": {
+   "source": "33.jpg",
+   "artwork": "rehal_plain",
+   "variant": "mirror",
+   "bytes": 11882
+  },
+  "icon-repeat-ayah.webp": {
+   "source": "1.jpg",
+   "artwork": "headphones",
+   "variant": "mirror",
+   "bytes": 10196
+  },
+  "icon-reciter.webp": {
+   "source": "1.jpg",
+   "artwork": "headphones",
+   "variant": "crop",
+   "bytes": 9096
+  },
+  "icon-share-ayah.webp": {
+   "source": "27.jpg",
+   "artwork": "box",
+   "variant": "mirror",
+   "bytes": 11918
+  },
+  "icon-copy.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "crop",
+   "bytes": 6010
+  },
+  "icon-reader-qiraat.webp": {
+   "source": "12.jpg",
+   "artwork": "rehal_callig",
+   "variant": "crop",
+   "bytes": 15428
+  },
+  "icon-prayer-times.webp": {
+   "source": "34.jpg",
+   "artwork": "hourglass",
+   "variant": "mirror",
+   "bytes": 12614
+  },
+  "icon-qibla-compass.webp": {
+   "source": "5.jpg",
+   "artwork": "compass",
+   "variant": "crop",
+   "bytes": 13170
+  },
+  "icon-prayer-method.webp": {
+   "source": "25.jpg",
+   "artwork": "mosque",
+   "variant": "crop",
+   "bytes": 18124
+  },
+  "icon-notifications.webp": {
+   "source": "20.jpg",
+   "artwork": "bell",
+   "variant": "plain",
+   "bytes": 9548
+  },
+  "icon-wudu.webp": {
+   "source": "35.jpg",
+   "artwork": "wudu",
+   "variant": "plain",
+   "bytes": 16248
+  },
+  "icon-masjid.webp": {
+   "source": "25.jpg",
+   "artwork": "mosque",
+   "variant": "mirror",
+   "bytes": 16434
+  },
+  "icon-ramadan.webp": {
+   "source": "22.jpg",
+   "artwork": "dates",
+   "variant": "plain",
+   "bytes": 13198
+  },
+  "icon-prayer-settings.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "mirror crop",
+   "bytes": 24704
+  },
+  "icon-misbaha-type.webp": {
+   "source": "2.jpg",
+   "artwork": "beads",
+   "variant": "crop",
+   "bytes": 16114
+  },
+  "icon-misbaha-shape.webp": {
+   "source": "2.jpg",
+   "artwork": "beads",
+   "variant": "mirror crop",
+   "bytes": 15870
+  },
+  "icon-target.webp": {
+   "source": "21.jpg",
+   "artwork": "chart",
+   "variant": "crop",
+   "bytes": 16618
+  },
+  "icon-sound.webp": {
+   "source": "20.jpg",
+   "artwork": "bell",
+   "variant": "mirror",
+   "bytes": 9544
+  },
+  "icon-vibration.webp": {
+   "source": "20.jpg",
+   "artwork": "bell",
+   "variant": "crop",
+   "bytes": 10310
+  },
+  "icon-dhikr.webp": {
+   "source": "32.jpg",
+   "artwork": "incense",
+   "variant": "plain",
+   "bytes": 13634
+  },
+  "icon-dhikr-history.webp": {
+   "source": "34.jpg",
+   "artwork": "hourglass",
+   "variant": "crop",
+   "bytes": 13784
+  },
+  "icon-adhkar.webp": {
+   "source": "36.jpg",
+   "artwork": "arch",
+   "variant": "crop",
+   "bytes": 16980
+  },
+  "icon-dua-list.webp": {
+   "source": "37.jpg",
+   "artwork": "attar",
+   "variant": "plain",
+   "bytes": 7944
+  },
+  "icon-undo.webp": {
+   "source": "34.jpg",
+   "artwork": "hourglass",
+   "variant": "mirror crop",
+   "bytes": 13722
+  },
+  "icon-riyad-feed.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "mirror",
+   "bytes": 14616
+  },
+  "icon-create-card.webp": {
+   "source": "27.jpg",
+   "artwork": "box",
+   "variant": "crop",
+   "bytes": 12380
+  },
+  "icon-channels.webp": {
+   "source": "3.jpg",
+   "artwork": "lantern",
+   "variant": "crop",
+   "bytes": 8604
+  },
+  "icon-dawah.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "crop",
+   "bytes": 16492
+  },
+  "icon-circles.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "crop",
+   "bytes": 16508
+  },
+  "icon-share-post.webp": {
+   "source": "27.jpg",
+   "artwork": "box",
+   "variant": "mirror crop",
+   "bytes": 12254
+  },
+  "icon-saved.webp": {
+   "source": "27.jpg",
+   "artwork": "box",
+   "variant": "plain",
+   "bytes": 12022
+  },
+  "icon-riyad-settings.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "crop",
+   "bytes": 24958
+  },
+  "icon-library.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "mirror",
+   "bytes": 6306
+  },
+  "icon-hadith.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "mirror crop",
+   "bytes": 5764
+  },
+  "icon-learn.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "crop",
+   "bytes": 6010
+  },
+  "icon-kids.webp": {
+   "source": "3.jpg",
+   "artwork": "lantern",
+   "variant": "mirror crop",
+   "bytes": 8622
+  },
+  "icon-family.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "mirror crop",
+   "bytes": 16354
+  },
+  "icon-widgets.webp": {
+   "source": "23.jpg",
+   "artwork": "calendar",
+   "variant": "crop",
+   "bytes": 9292
+  },
+  "icon-ocr.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "mirror crop",
+   "bytes": 16010
+  },
+  "icon-trace.webp": {
+   "source": "33.jpg",
+   "artwork": "rehal_plain",
+   "variant": "crop",
+   "bytes": 12416
+  },
+  "icon-language.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "mirror",
+   "bytes": 14920
+  },
+  "icon-about.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "mirror crop",
+   "bytes": 16492
+  },
+  "icon-help.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "crop",
+   "bytes": 16508
+  },
+  "icon-quran-3d.webp": {
+   "source": "6.jpg",
+   "artwork": "mushaf_closed",
+   "variant": "plain",
+   "bytes": 10190
+  },
+  "icon-prayers-3d.webp": {
+   "source": "4.jpg",
+   "artwork": "mat",
+   "variant": "plain",
+   "bytes": 9158
+  },
+  "icon-adhkar-3d.webp": {
+   "source": "36.jpg",
+   "artwork": "arch",
+   "variant": "plain",
+   "bytes": 15160
+  },
+  "icon-qibla-3d.webp": {
+   "source": "5.jpg",
+   "artwork": "compass",
+   "variant": "plain",
+   "bytes": 13256
+  },
+  "icon-tasbih-3d.webp": {
+   "source": "2.jpg",
+   "artwork": "beads",
+   "variant": "plain",
+   "bytes": 15658
+  },
+  "icon-dua-hisn-3d.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "mirror",
+   "bytes": 14268
+  },
+  "icon-khatmah-3d.webp": {
+   "source": "26.jpg",
+   "artwork": "mushaf_ribbon",
+   "variant": "plain",
+   "bytes": 15068
+  },
+  "icon-hifz-3d.webp": {
+   "source": "21.jpg",
+   "artwork": "chart",
+   "variant": "plain",
+   "bytes": 15900
+  },
+  "icon-listen-3d.webp": {
+   "source": "1.jpg",
+   "artwork": "headphones",
+   "variant": "plain",
+   "bytes": 10350
+  },
+  "icon-mushaf-3d.webp": {
+   "source": "12.jpg",
+   "artwork": "rehal_callig",
+   "variant": "plain",
+   "bytes": 13512
+  },
+  "icon-calendar-hijri-3d.webp": {
+   "source": "23.jpg",
+   "artwork": "calendar",
+   "variant": "plain",
+   "bytes": 11832
+  },
+  "icon-mosques-3d.webp": {
+   "source": "25.jpg",
+   "artwork": "mosque",
+   "variant": "plain",
+   "bytes": 16566
+  },
+  "icon-ramadan-3d.webp": {
+   "source": "22.jpg",
+   "artwork": "dates",
+   "variant": "plain",
+   "bytes": 13198
+  },
+  "icon-zakat-3d.webp": {
+   "source": "24.jpg",
+   "artwork": "zakat",
+   "variant": "plain",
+   "bytes": 14006
+  },
+  "icon-library-3d.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "mirror",
+   "bytes": 6306
+  },
+  "icon-hadith-3d.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "plain",
+   "bytes": 6358
+  },
+  "icon-riyad-3d.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "plain",
+   "bytes": 14690
+  },
+  "icon-guide-sanad-3d.webp": {
+   "source": "3.jpg",
+   "artwork": "lantern",
+   "variant": "mirror",
+   "bytes": 8726
+  },
+  "icon-widgets-3d.webp": {
+   "source": "23.jpg",
+   "artwork": "calendar",
+   "variant": "crop",
+   "bytes": 9292
+  },
+  "icon-settings-3d.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "plain",
+   "bytes": 22138
+  },
+  "icon-tafsir-3d.webp": {
+   "source": "14.jpg",
+   "artwork": "rehal_blank",
+   "variant": "plain",
+   "bytes": 14286
+  },
+  "icon-translation-3d.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "mirror",
+   "bytes": 14920
+  },
+  "icon-qiraat-3d.webp": {
+   "source": "12.jpg",
+   "artwork": "rehal_callig",
+   "variant": "mirror",
+   "bytes": 13556
+  },
+  "icon-fawasil-3d.webp": {
+   "source": "26.jpg",
+   "artwork": "mushaf_ribbon",
+   "variant": "crop",
+   "bytes": 14504
+  },
+  "icon-ocr-align-3d.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "plain",
+   "bytes": 15054
+  },
+  "icon-giving-3d.webp": {
+   "source": "24.jpg",
+   "artwork": "zakat",
+   "variant": "mirror",
+   "bytes": 13890
+  },
+  "icon-seerah-3d.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "plain",
+   "bytes": 14350
+  },
+  "icon-tajweed-3d.webp": {
+   "source": "1.jpg",
+   "artwork": "headphones",
+   "variant": "crop",
+   "bytes": 9096
+  },
+  "icon-arabic-3d.webp": {
+   "source": "38.jpg",
+   "artwork": "scroll",
+   "variant": "crop",
+   "bytes": 6010
+  },
+  "icon-kids-3d.webp": {
+   "source": "3.jpg",
+   "artwork": "lantern",
+   "variant": "crop",
+   "bytes": 8604
+  },
+  "icon-trace-writing-3d.webp": {
+   "source": "33.jpg",
+   "artwork": "rehal_plain",
+   "variant": "crop",
+   "bytes": 12416
+  },
+  "icon-dawah-3d.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "crop",
+   "bytes": 16492
+  },
+  "icon-channels-3d.webp": {
+   "source": "32.jpg",
+   "artwork": "incense",
+   "variant": "mirror",
+   "bytes": 13574
+  },
+  "icon-family-elder-3d.webp": {
+   "source": "31.jpg",
+   "artwork": "mihrab",
+   "variant": "mirror",
+   "bytes": 14616
+  },
+  "icon-group-khatmah-3d.webp": {
+   "source": "23.jpg",
+   "artwork": "calendar",
+   "variant": "mirror",
+   "bytes": 11924
+  },
+  "icon-downloads-storage-3d.webp": {
+   "source": "27.jpg",
+   "artwork": "box",
+   "variant": "plain",
+   "bytes": 12022
+  },
+  "icon-quick-tools-3d.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "mirror",
+   "bytes": 22044
+  },
+  "icon-search-3d.webp": {
+   "source": "30.jpg",
+   "artwork": "astrolabe",
+   "variant": "crop",
+   "bytes": 16158
+  },
+  "icon-favourite-star-3d.webp": {
+   "source": "0.jpg",
+   "artwork": "medallion",
+   "variant": "crop",
+   "bytes": 16508
+  },
+  "icon-recent-clock-3d.webp": {
+   "source": "34.jpg",
+   "artwork": "hourglass",
+   "variant": "plain",
+   "bytes": 12504
+  },
+  "icon-pin-3d.webp": {
+   "source": "25.jpg",
+   "artwork": "mosque",
+   "variant": "crop",
+   "bytes": 18124
+  },
+  "icon-3dot-menu-3d.webp": {
+   "source": "39.jpg",
+   "artwork": "gearstar",
+   "variant": "crop",
+   "bytes": 24958
+  },
+  "icon-back-3d.webp": {
+   "source": "36.jpg",
+   "artwork": "arch",
+   "variant": "mirror crop",
+   "bytes": 16826
+  }
+ }
+}
