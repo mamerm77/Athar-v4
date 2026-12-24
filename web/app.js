@@ -25,7 +25,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.15', APP_BUILD='151+b839831', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.16', APP_BUILD='152+d90c9cd', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -221,6 +221,8 @@ Object.assign(XL.ur,{'Boundary-aware portions (optional)':'حدود پر ختم 
 Object.assign(XL.id,{'Boundary-aware portions (optional)':'Porsi sesuai batas (opsional)','Ruku':'Ruku/Seperempat','Snaps upcoming portion ends only; never alters your existing progress.':'Hanya menyesuaikan akhir porsi berikutnya; tidak mengubah progres Anda.','Week-shaping & prayer-session split (optional)':'Pola pekan & bagi per salat (opsional)','Even daily':'Rata tiap hari','Friday-heavier (same finish date)':'Jumat lebih banyak (tanggal khatam tetap)','Split across 5 prayers':'Bagi ke 5 waktu salat','Finish date held':'Tanggal khatam tetap','Friday 2× weight, other days 1×':'Bobot Jumat 2×, hari lain 1×','Khatmah stats (honest local data)':'Statistik khatam (data lokal jujur)','Days present':'Hari hadir','Weekly report':'Laporan mingguan','30-Juz map':'Peta 30 Juz','12-week calendar (84 days)':'Kalender 12 pekan (84 hari)','Sittings by prayer':'Sesi per salat','No prayer sittings logged yet — enable “Split across 5 prayers” above to track locally.':'Belum ada sesi salat tercatat — aktifkan “Bagi ke 5 waktu salat” di atas untuk mencatat secara lokal.'});
 Object.assign(XL.ur,{'Start 30-awrad · 1 juz/day':'30 اوراد شروع کریں · 1 پارہ روزانہ','Start 30-awrad · flexible weekly (skip without debt)':'30 اوراد شروع کریں · ہفتہ وار لچکدار (بغیر قرض)','Customise plan':'منصوبہ ترتیب دیں','Adjust pace / Skip today':'رفتار بدلیں / آج چھوڑیں','Du‘a al-Khatm':'دعاءِ ختمِ قرآن','Du‘a on completing the Qur’an':'ختمِ قرآن کی دعا','City not set (example: Dubai) · ':'شہر منتخب نہیں (مثال: دبئی) · ','Set city':'شہر منتخب کریں','Gentle / Any':'ہلکا / کوئی بھی','8 rak‘ahs':'8 رکعات','20 rak‘ahs':'20 رکعات','Home Qiyam':'گھر میں قیام','Last ten nights focus':'آخری دس راتوں کی توجہ','Odd nights highlighted · gentle local check-ins (no streaks or shame)':'طاق راتیں نمایاں · نرمی کے ساتھ مقامی اندراج','Qiyam / Night prayer':'قیام اللیل','Qur’an portion':'قرآن کا ورد','Personal du‘a':'ذاتی دعا','Quiet charity':'خفیہ صدقہ','Open personal du‘a list':'ذاتی دعاؤں کی فہرست کھولیں','Official Zakat & charity directories (external links only)':'سرکاری زکوٰۃ اور فلاحی ڈائریکٹریز (صرف بیرونی لنکس)','Opens in your browser. ATHAR processes no payments or donations and takes no fees.':'آپ کے براؤزر میں کھلتے ہیں۔ اثر کوئی ادائیگی یا عطیہ قبول نہیں کرتا۔','UAE Zakat Fund (Official Gov Portal)':'امارات زکوٰۃ فنڈ (سرکاری پورٹل)','UNHCR Refugee Zakat Fund':'UNHCR پناہ گزین زکوٰۃ فنڈ','Charity Navigator (Independent Registry)':'Charity Navigator (آزاد ڈائریکٹری)'});
 Object.assign(XL.id,{'Start 30-awrad · 1 juz/day':'Mulai 30 wirid · 1 juz/hari','Start 30-awrad · flexible weekly (skip without debt)':'Mulai 30 wirid · fleksibel mingguan (tanpa utang)','Customise plan':'Sesuaikan rencana','Adjust pace / Skip today':'Atur ritme / Lewati hari ini','Du‘a al-Khatm':'Doa Khatam Al-Qur’an','Du‘a on completing the Qur’an':'Doa saat khatam Al-Qur’an','City not set (example: Dubai) · ':'Kota belum diatur (contoh: Dubai) · ','Set city':'Atur kota','Gentle / Any':'Ringan / Bebas','8 rak‘ahs':'8 rakaat','20 rak‘ahs':'20 rakaat','Home Qiyam':'Qiyam di rumah','Last ten nights focus':'Fokus sepuluh malam terakhir','Odd nights highlighted · gentle local check-ins (no streaks or shame)':'Malam ganjil disorot · catatan lokal yang lembut','Qiyam / Night prayer':'Qiyam / Salat malam','Qur’an portion':'Porsi Al-Qur’an','Personal du‘a':'Doa pribadi','Quiet charity':'Sedekah tersembunyi','Open personal du‘a list':'Buka daftar doa pribadi','Official Zakat & charity directories (external links only)':'Direktori resmi zakat & amal (tautan eksternal saja)','Opens in your browser. ATHAR processes no payments or donations and takes no fees.':'Terbuka di peramban Anda. ATHAR tidak memproses pembayaran/donasi dan tanpa biaya.','UAE Zakat Fund (Official Gov Portal)':'UAE Zakat Fund (Portal Resmi)','UNHCR Refugee Zakat Fund':'UNHCR Refugee Zakat Fund','Charity Navigator (Independent Registry)':'Charity Navigator (Registri Independen)'});
+Object.assign(XL.ur,{'Local Group Khatmah (No Account)':'مقامی اجتماعی ختمہ (بغیر اکاؤنٹ)','Local group board':'مقامی اجتماعی بورڈ','Family & Elder Mode':'خاندان اور بزرگ موڈ','Family & elder mode':'خاندان اور بزرگ موڈ','Create local board':'مقامی بورڈ بنائیں','Fair divide':'منصفانہ تقسیم','Rotate +1 for next round':'اگلے دور کے لیے +1 گھمائیں','Copy gentle update':'نرم پیغام کاپی کریں','Share via WhatsApp (prefilled text only)':'واٹس ایپ پر شیئر کریں (تیار متن فقط)','Export board code':'بورڈ کوڈ برآمد کریں','Import board code':'بورڈ کوڈ درآمد کریں','Elder mode':'بزرگ موڈ','Open Today’s Wird':'آج کا ورد کھولیں','Mark Wird Done':'ورد مکمل نشان زد کریں','Print progress':'پیش رفت پرنٹ کریں','Voice-first SANAD':'آواز ترجیحی سند','Add proxy profile':'نیابی پروفائل شامل کریں','Delete board':'بورڈ حذف کریں','Claim':'حاصل کریں','Release':'چھوڑ دیں','Rescue gently':'نرمی سے سنبھالیں'});
+Object.assign(XL.id,{'Local Group Khatmah (No Account)':'Khatam Grup Lokal (Tanpa Akun)','Local group board':'Papan grup lokal','Family & Elder Mode':'Mode Keluarga & Lansia','Family & elder mode':'Mode keluarga & lansia','Create local board':'Buat papan lokal','Fair divide':'Bagi rata','Rotate +1 for next round':'Putar +1 putaran berikut','Copy gentle update':'Salin pesan lembut','Share via WhatsApp (prefilled text only)':'Bagikan ke WhatsApp (teks saja)','Export board code':'Ekspor kode papan','Import board code':'Impor kode papan','Elder mode':'Mode lansia','Open Today’s Wird':'Buka Wirid Hari Ini','Mark Wird Done':'Tandai Wirid Selesai','Print progress':'Cetak progres','Voice-first SANAD':'SANAD suara dulu','Add proxy profile':'Tambah profil wali','Delete board':'Hapus papan','Claim':'Ambil','Release':'Lepas','Rescue gently':'Alihkan dengan lembut'});
 Object.assign(XL.ur,{'In the same currency as your amounts. A jeweller or bank can tell you today’s price.':'اسی کرنسی میں جس میں آپ نے اپنی رقم لکھی ہے۔ آج کا بھاؤ کسی جوہری یا بینک سے معلوم کریں۔','Enter today’s price above':'اوپر آج کا بھاؤ درج کریں','Zakat al-Fitr and Fidya':'زکوٰۃ الفطر اور فدیہ','Zakat al-Fitr':'زکوٰۃ الفطر','Given for each person you support, before the Eid prayer. Scholars differ on giving food or its value in money; follow what your local religious authority announces.':'ہر اس فرد کی طرف سے جن کی کفالت آپ کے ذمے ہے، عید کی نماز سے پہلے ادا کریں۔ اناج یا اس کی قیمت دینے میں علماء کا اختلاف ہے؛ اپنے مقامی دینی ادارے کے اعلان پر عمل کریں۔','People':'افراد','Amount per person':'فی فرد رقم','local amount':'مقامی رقم','Currency':'کرنسی','Written by ATHAR':'اثر کی تحریر','Fidya':'فدیہ','For someone who cannot fast because of old age or a lasting illness: feeding one person in need for each day. Ask a scholar about your own situation.':'اس شخص کے لیے جو بڑھاپے یا دائمی بیماری کی وجہ سے روزہ نہیں رکھ سکتا: ہر دن ایک مسکین کو کھانا کھلانا۔ اپنی صورت حال کے بارے میں کسی عالم سے پوچھیں۔','Al-Baqarah 2:184':'البقرہ 2:184','Days':'دن','Cost of one day’s meal':'ایک دن کے کھانے کی قیمت','Zakat calculator':'زکوٰۃ کیلکولیٹر','Sadaqa ledger':'صدقہ کا رجسٹر','Private, on this device':'نجی، اسی آلے پر','For whom or what (optional)':'کس کے لیے یا کس مقصد کے لیے (اختیاری)','Amount (optional)':'رقم (اختیاری)','Log it':'درج کریں','gifts':'عطیات','Sadaqa':'صدقہ','Nothing yet. This ledger stays with you alone.':'ابھی کچھ نہیں۔ یہ رجسٹر صرف آپ کے پاس رہتا ہے۔','Nothing in this ledger is uploaded or shared.':'اس رجسٹر کی کوئی چیز اپ لوڈ یا شیئر نہیں کی جاتی۔'});
 Object.assign(XL.id,{'In the same currency as your amounts. A jeweller or bank can tell you today’s price.':'Dalam mata uang yang sama dengan jumlah Anda. Toko emas atau bank dapat memberi tahu harga hari ini.','Enter today’s price above':'Masukkan harga hari ini di atas','Zakat al-Fitr and Fidya':'Zakat Fitrah dan Fidyah','Zakat al-Fitr':'Zakat Fitrah','Given for each person you support, before the Eid prayer. Scholars differ on giving food or its value in money; follow what your local religious authority announces.':'Diberikan untuk setiap orang yang Anda tanggung, sebelum salat Id. Ulama berbeda pendapat antara makanan pokok atau nilainya dalam uang; ikuti ketetapan lembaga agama setempat.','People':'Jumlah orang','Amount per person':'Jumlah per orang','local amount':'nominal setempat','Currency':'Mata uang','Written by ATHAR':'Ditulis oleh ATHAR','Fidya':'Fidyah','For someone who cannot fast because of old age or a lasting illness: feeding one person in need for each day. Ask a scholar about your own situation.':'Bagi yang tidak mampu berpuasa karena usia lanjut atau sakit menahun: memberi makan satu orang miskin untuk setiap hari. Tanyakan kepada ulama tentang kondisi Anda.','Al-Baqarah 2:184':'Al-Baqarah 2:184','Days':'Jumlah hari','Cost of one day’s meal':'Biaya makan satu hari','Zakat calculator':'Kalkulator zakat','Sadaqa ledger':'Catatan sedekah','Private, on this device':'Pribadi, di perangkat ini','For whom or what (optional)':'Untuk siapa atau apa (opsional)','Amount (optional)':'Jumlah (opsional)','Log it':'Catat','gifts':'pemberian','Sadaqa':'Sedekah','Nothing yet. This ledger stays with you alone.':'Belum ada catatan. Buku ini hanya tersimpan untuk Anda sendiri.','Nothing in this ledger is uploaded or shared.':'Tidak ada isi catatan ini yang diunggah atau dibagikan.'});
 /* Brief 128 XL core drafts — builder-generated, pending native-speaker review (no sacred text translation). */
@@ -12060,12 +12062,12 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT_DRAFTS_ENABLED?[['qiraat','library',L('الجامع للقراءات العشر (مسودة)','Ten Qiraʾat Hub (Draft)')],['qpath','sparkle',L('منهج دراسة القراءات (مسودة)','Qiraʾat Study Path (Draft)')]]:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT_DRAFTS_ENABLED?[['qiraat','library',L('الجامع للقراءات العشر (مسودة)','Ten Qiraʾat Hub (Draft)')],['qpath','sparkle',L('منهج دراسة القراءات (مسودة)','Qiraʾat Study Path (Draft)')]]:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['gkhatmah','users',L('ختمة جماعية محلية (بلا حساب)','Local Group Khatmah (No Account)')],['family','heart',L('وضع العائلة وكبار السن','Family & Elder Mode')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
   GOLD.forEach(([r,i,n])=>{ if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
-  const G=[['read',L('اقرأ','Read'),/^(quran|printed|reader|majeed|tayiba|golden|khatmah|review|mistakes|hifz|playlist|gw2q|mushaf|gmedia|tajweed|word|roots|gx|verse|heart|ayah|plan(?!ner)|search|rhythm|coach|audio)/],
+  const G=[['read',L('اقرأ','Read'),/^(quran|printed|reader|majeed|tayiba|golden|khatmah|gkhatmah|review|mistakes|hifz|playlist|gw2q|mushaf|gmedia|tajweed|word|roots|gx|verse|heart|ayah|plan(?!ner)|search|rhythm|coach|audio)/],
     ['pray',L('صلِّ','Pray'),/^(prayers|qibla|hcal|galerts|alerts|masjid|blessed|bless|forbidden|fajr|jumu|ramadan|fast|eid|takbir|sun|tracker|salah|sacred|reminders|place|letter)/],
     ['remember',L('اذكر','Remember'),/^(athar|ist|tasbih|adhkar|dhikr|rabbana|ruqyah|calm|walk|car|race|badges|gbadges|levels|gstats|names|dua|hisn|nightly|muhasaba|prayfor|gift|planner|legacy|grove|reflect|journal|pause)/],
     ['learn',L('تعلّم','Learn'),/^(library|glib|gcat|gbook|qaida|gkids|stories|kids|seerah|hadith|tafsir|learn|lesson|madhab|fitr|dawah|qiraat|qpath)/]];
@@ -12081,7 +12083,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT
   const isStudent=(S.uiMode||'simple')==='student';
   const SIMPLE_ORDER=['flow','fonts','quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','profile','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
-  const MORE_SYN={qpath:'sharia student study path qiraat path seeking knowledge checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات شرعي شريعة مسودة',qiraat:'ten readings riwayat qiraah sharia القراءات العشر روايات رواية مسودة'};
+  const MORE_SYN={qpath:'sharia student study path qiraat path seeking knowledge checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات شرعي شريعة مسودة',qiraat:'ten readings riwayat qiraah sharia القراءات العشر روايات رواية مسودة',gkhatmah:'group khatmah board local family juz slots ختمة جماعية لوحة الختمة تقسيم الأجزاء',family:'elder senior parents proxy large print family كبار السن الوالدين العائلة خط كبير طباعة'};
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]+' '+(MORE_SYN[x[0]]||'')).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
     if(simple&&!qw.length){ const byR=new Map(list.map(x=>[x[0],x])); const core=SIMPLE_ORDER.map(r=>byR.get(r)).filter(Boolean); $('[data-ml]',el).innerHTML=core.length?`<div class="eyebrow" style="margin:16px 4px 8px">${L('الأساسيات','Essentials')}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${core.map(tile).join('')}</div>`:''; return; }
@@ -12122,7 +12124,7 @@ SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; 
       ${(S.cardStyle||'glass')!=='solid'?`<div class="set-row"><span class="grow"><b>${L('العتامة','Opacity')}</b></span><input type="range" min="10" max="100" step="5" value="${S.cardOp??((S.cardStyle||'glass')==='clear'?38:70)}" data-cop aria-label="${L('العتامة','Opacity')}" style="width:150px;accent-color:var(--accent)"></div><div class="set-row"><span class="grow"><b>${L('التمويه','Blur')}</b></span><input type="range" min="0" max="30" step="2" value="${S.cardBlur??14}" data-cblur aria-label="${L('التمويه','Blur')}" style="width:150px;accent-color:var(--accent)"></div>`:''}
       <div class="eyebrow" style="margin:14px 0 8px">${T('nav')}</div>${chipsSet('nav',[['drawer',T('nv_drawer')],['skies',T('nv_dock')],['floating',T('nv_pill')],['classic',T('nv_classic')]])}
       <div class="eyebrow" style="margin:14px 0 8px">${T('tabset')}</div>${segs('tabs',[['athar','Athar'],['skies','Five Skies'],['sky5',L('الملاذ','Sanctuary')],['tayiba','Tayiba']])}<p class="note" style="margin-top:6px">${L('«الملاذ»: اليوم · الصلاة · القبلة · القرآن · البطاقات','Sanctuary: Today · Prayers · Qibla · Quran · Cards')}</p>${''}</div>
-    <div class="card" data-e10-a11y><div class="eyebrow" style="margin-bottom:6px">${L('إمكانية الوصول','Accessibility')}</div>${tog('data-e10-large',!!S.largeText,L('وضع النص الكبير','Large-text mode'),L('يكبّر نص الواجهة في جميع الشاشات دون التأثير على تخطيط المصحف.','Enlarges interface text across screens without affecting Mushaf layout.'))}<p class="note" style="margin:6px 0 0">${L('يُحترم خيار تقليل الحركة في جهازك تلقائيًا.','Your device’s reduced-motion preference is honoured automatically.')}</p></div>
+    <div class="card" data-e10-a11y><div class="eyebrow" style="margin-bottom:6px">${L('إمكانية الوصول','Accessibility')}</div>${tog('data-e10-large',!!S.largeText,L('وضع النص الكبير','Large-text mode'),L('يكبّر نص الواجهة في جميع الشاشات دون التأثير على تخطيط المصحف.','Enlarges interface text across screens without affecting Mushaf layout.'))}<p class="note" style="margin:6px 0 0">${L('يُحترم خيار تقليل الحركة في جهازك تلقائيًا.','Your device’s reduced-motion preference is honoured automatically.')}</p>${row('family','heart',L('وضع العائلة وكبار السن','Family & Elder Mode'),S.elderMode?L('مفعّل','On'):L('محلي · خط كبير وورد بلمسة','Local · large type & one-tap wird'))}</div>
     <div class="card" data-sanad-set-card><div class="eyebrow" style="margin-bottom:8px">${L('سند — مساعد التنقل','SANAD — Offline Helper')}</div>${segs('sanadMode',[['faceless',L('بلا وجه','Faceless')],['voice-only',L('صوت فقط','Voice-only')],['off',L('إيقاف','Off')]])}<p class="note" style="margin-top:8px">${L('بلا وجه: رمز هندسي فقط دون وجه. صوت فقط: يخفي الرمز. إيقاف: يعطّل الصوت والرمز معًا. الصوت عند الضغط فقط ولا يغطي القرآن أبدًا.','Faceless: geometric emblem only, no face. Voice-only: hides avatar. Off: disables both voice and avatar. Voice is tap-only and never covers the Qur’an.')}</p><button type="button" class="set-row" data-goto="sanad" style="margin-top:6px"><span style="color:var(--accent)">${ic('sparkle',20)}</span><span class="grow"><b>${L('فتح سند','Open SANAD')}</b></span><span class="flip">${ic('chev',18)}</span></button></div>`;
   else if(sec==='read') h=`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('pagecol')} · ${T('frame')}</div><div class="chips">${Object.keys(PAGE_COLORS).map(k=>`<button class="chip ${S.pageColor===k?'on':''}" data-set="pageColor" data-v="${k}">${PAGE_COLORS[k].name}</button>`).join('')}</div>${segs('frame',[['ornate','Ornate'],['classic','Classic'],['minimal','Minimal']])}</div>
     <div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('tr')}</div><select class="field" data-trs2>${TRS.map(([k,n])=>`<option value="${k}" ${trKey()===k?'selected':''}>${n}</option>`).join('')}</select></div>
@@ -12135,7 +12137,7 @@ SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; 
   else if(sec==='data') h=`<div class="card" style="padding-top:4px;padding-bottom:4px">${row('account','users',L('الحساب والنسخ الاحتياطي','Account and backup'))}${window.atharDesktop&&window.atharDesktop.packs?row('packs','download',L('تنزيل المحتوى (مصاحف ومكتبة)','Downloadable content (mushafs & library)')):''}${row('privacy','lock',TV('pv_title'))}${row('reports','bell',TV('tb_list'),(S.reports||[]).length?FX('tb_list_s',{n:num(S.reports.length)}):'')}${row('legacy','heart',TV('lg_t'))}${row('kids','users',TV('kd_t'),S.kd&&S.kd.h?TV('kd_go'):'')}</div>
     <div class="card"><div class="eyebrow" style="margin-bottom:6px">${T('im_title')}</div><p class="note" style="margin-bottom:10px">${T('im_how')}</p><label class="btn s2 w" style="cursor:pointer">${ic('download',18)} ${T('im_pick')}<input type="file" accept="application/json,.json" data-imp hidden></label></div>`;
   else h=`<div class="card"><b style="font-size:17px" data-about-ver>${L('الإصدار','Version')} ${(window.atharDesktop&&window.atharDesktop.version)||APP_VER} · ${APP_BUILD}</b><p class="note">ATHAR · ${L('نسخة جديدة كليًا بدون مشاهد ثلاثية الأبعاد','fresh rebuild, no 3D')}.<br>Qur'an text: Tanzil (CC BY 3.0) · English: Saheeh International · Mushaf pages: Madinah Mushaf SVG · Prayer times: adhan.js · Audio: EveryAyah · Tafsir: spa5k/tafsir_api · Hadith: fawazahmed0/hadith-api · Adhkar: Hisn al-Muslim.<br>${T('draft')}<br>${L('الترجمات الأردية والإندونيسية مسودات بانتظار مراجعة متحدثين أصليين.','Urdu and Indonesian translations are drafts pending native-speaker review.')}</p><button class="btn s2 sm" data-recred style="margin-top:8px">${L('صور القرّاء ومصادرها','Reciter photos and credits')}</button></div>
-    <div class="card" data-whats-new><div class="eyebrow" style="margin-bottom:6px">${L('ما الجديد في هذا الإصدار','What’s new')}</div><ul class="note" style="margin:0 0 0 18px;line-height:1.65"><li><b>3.39.15 (151)</b>: ${L('شريحة رمضان N1 (٣٠ وردًا، مرونة وتخطٍّ بلا دين، مصدر المواقيت، تفضيل التراويح، العشر الأواخر، روابط أدلة الزكاة الرسمية، ودعاء ختم القرآن).','Ramadan N1 slice (30-awrad preset, flexible skip-without-debt, prayer source label, gentle Taraweeh/Qiyam, last ten nights card, official Zakat directory link-outs, and Du‘a al-Khatm link).')}</li><li><b>3.39.14 (150b)</b>: ${L('تذكيرات مشروطة محلية بالصلاة (أذكار/ورد/الملك/الكهف)، وضع النص الكبير، ما الجديد، وحالات فارغة صادقة.','Local prayer-relative conditional reminders (adhkar/wird/Al-Mulk/Al-Kahf), large-text mode, What’s new, and honest empty states.')}</li><li><b>3.39.13 (150a)</b>: ${L('تطبيع البحث العربي، أرقام متسقة، لهجات سند، عزل اتجاه النص، وتسمية شرح مبسط.','Arabic search folding, consistent numerals, SANAD dialect routing, RTL bidi isolation, and Arabic reader label.')}</li><li><b>3.39.12 (149)</b>: ${L('حفظ تبويب اللغة عند التبديل، قائمة التحقق قبل الإصدار، وتسمية المصحف المميز المجاني.','Language tab preservation on reload, release regression checklist, and Featured (Free) Mushaf label.')}</li><li><b>3.39.11 (148)</b>: ${L('فواصل الختمة (جزء/حزب/ربع/سورة)، الجمعة الأثقل بنفس تاريخ الختم، تقسيم الصلوات، وإحصاءات محلية صادقة.','Khatmah boundary portions (Juz/Hizb/Ruku/Surah), Friday-heavier holding finish date, prayer-session split, and honest local stats.')}</li></ul></div>
+    <div class="card" data-whats-new><div class="eyebrow" style="margin-bottom:6px">${L('ما الجديد في هذا الإصدار','What’s new')}</div><ul class="note" style="margin:0 0 0 18px;line-height:1.65"><li><b>3.39.16 (152)</b>: ${L('لوحة ختمة جماعية محلية بلا حساب (توزيع عادل، تدوير، إنقاذ لطيف، تصدير/استيراد)، ووضع العائلة وكبار السن المحلي (خط كبير، ورد بلمسة، تسجيل نيابي واضح، وطباعة التقدم).','No-account local Group Khatmah board (fair division, rotation, gentle rescue, export/import) and local Family & Elder mode (large Arabic type, one-tap wird, transparent proxy log, printable progress).')}</li><li><b>3.39.15 (151)</b>: ${L('شريحة رمضان N1 (٣٠ وردًا، مرونة وتخطٍّ بلا دين، مصدر المواقيت، تفضيل التراويح، العشر الأواخر، روابط أدلة الزكاة الرسمية، ودعاء ختم القرآن).','Ramadan N1 slice (30-awrad preset, flexible skip-without-debt, prayer source label, gentle Taraweeh/Qiyam, last ten nights card, official Zakat directory link-outs, and Du‘a al-Khatm link).')}</li><li><b>3.39.14 (150b)</b>: ${L('تذكيرات مشروطة محلية بالصلاة (أذكار/ورد/الملك/الكهف)، وضع النص الكبير، ما الجديد، وحالات فارغة صادقة.','Local prayer-relative conditional reminders (adhkar/wird/Al-Mulk/Al-Kahf), large-text mode, What’s new, and honest empty states.')}</li><li><b>3.39.13 (150a)</b>: ${L('تطبيع البحث العربي، أرقام متسقة، لهجات سند، عزل اتجاه النص، وتسمية شرح مبسط.','Arabic search folding, consistent numerals, SANAD dialect routing, RTL bidi isolation, and Arabic reader label.')}</li><li><b>3.39.12 (149)</b>: ${L('حفظ تبويب اللغة عند التبديل، قائمة التحقق قبل الإصدار، وتسمية المصحف المميز المجاني.','Language tab preservation on reload, release regression checklist, and Featured (Free) Mushaf label.')}</li><li><b>3.39.11 (148)</b>: ${L('فواصل الختمة (جزء/حزب/ربع/سورة)، الجمعة الأثقل بنفس تاريخ الختم، تقسيم الصلوات، وإحصاءات محلية صادقة.','Khatmah boundary portions (Juz/Hizb/Ruku/Surah), Friday-heavier holding finish date, prayer-session split, and honest local stats.')}</li></ul></div>
     <div class="card" data-diag-card><div class="between" style="gap:8px;flex-wrap:wrap"><b>${L('التشخيص المحلي','Local diagnostics')}</b><span class="tag">${L('محلي فقط · بلا تتبّع','Local only · no telemetry')}</span></div><p class="note" style="margin:4px 0 8px">${L('لا يتضمن أي بيانات شخصية أو موقعك أو مذكراتك، ولا يُرسل إلى أي خادم.','Contains no personal data, location, or notes. Nothing is sent anywhere.')}</p><pre data-diag-pre dir="ltr" style="font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:10px;border-radius:10px;margin:0 0 10px;max-height:240px;overflow:auto">${L('جارٍ التجميع…','Collecting…')}</pre><button type="button" class="btn s2 w sm" data-diag-copy style="min-height:44px">${L('نسخ تقرير التشخيص','Copy diagnostics report')}</button></div>`;
   el.innerHTML=`<div class="scr">${title(T('settings'))}<div class="set-tabs" role="tablist">${SEC.map(([k,l,i])=>`<button class="chip ${sec===k?'on':''}" role="tab" aria-selected="${sec===k}" data-sec="${k}">${ic(i,15)} ${l}</button>`).join('')}</div>${h}</div>`;
   { const scr=el.querySelector('.scr'), tabs=scr.querySelector('.set-tabs');
@@ -12348,6 +12350,7 @@ SCREENS.khatmah=el=>{ const K=S.kh;
    ${statsHtml}
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-goto="fawasil">${ic('bookmark',16)} ${L('الفواصل الملوّنة','Fawasil')}</button><button class="btn s2" data-goto="khplans">${L('خطط الختمة','Khatmah plans')}</button></div>
    <button type="button" class="btn s2 w" data-open-khatm-dua style="margin-top:8px;min-height:44px">${ic('heart',16)} ${L('دعاء ختم القرآن','Du‘a on completing the Qur’an')}</button>
+   <div class="grid2" style="margin-top:8px"><button type="button" class="btn s2" data-goto="gkhatmah" style="min-height:44px">${ic('users',16)} ${L('ختمة جماعية محلية','Local group board')}</button><button type="button" class="btn s2" data-goto="family" style="min-height:44px">${ic('heart',16)} ${L('وضع العائلة وكبار السن','Family & elder mode')}</button></div>
    ${list?`<div class="eyebrow" style="margin:14px 4px 6px">${L('الورد اليومي','Daily wird')}</div><div class="card" style="padding:4px 0">${list}</div>`:''}
    <button class="btn s2 w" data-rst style="margin-top:10px">${ic('undo',16)} ${L('إعادة الختمة','Restart khatmah')}</button><button class="btn s2 w" data-end style="margin-top:8px">${L('إنهاء الختمة','End khatmah')}</button></div>`;
   const fin=()=>{ if((K.pos||0)>=604){ (S.khHist=S.khHist||[]).push({name:K.name,at:Date.now()}); toast(L('تمت الختمة. تقبّل الله منك','Khatmah complete. May Allah accept it')); if(K.cont){ K.pos=0; K.start=Date.now(); } else K.on=0; } save(); render(); };
@@ -13385,6 +13388,8 @@ function sanadParse(raw){
   }
   // 26. Named routes
   const NAV=[
+    [/\b(group khatmah|khatmah board|juz board)\b|ختمة جماعية|لوحة الختمة|تقسيم الأجزاء/i,'gkhatmah','فتح لوحة الختمة الجماعية المحلية (بلا حساب).','Opening local Group Khatmah board (no account).'],
+    [/\b(elder mode|family mode|senior mode|parents? mode)\b|وضع كبار السن|كبار السن|وضع العائلة/i,'family','فتح وضع العائلة وكبار السن المحلي.','Opening local Family & Elder Mode.'],
     [/\b(khatmah plans|khatm plans|wird plans)\b|خطط الختمة|خطط الختمه/i,'khplans','فتح خطط الختمة.','Opening Khatmah plans.'],
     [/\b(khatmah|khatm|wird)\b|ختمة|الختمة|ختمه|خطة الختمة|ورد|الورد|ختمہ|khatam/i,'khatmah','فتح خطة الختمة.','Opening Khatmah plan.'],
     [/\b(zakat|zakah)\b|زكاة|الزكاة|زكاه|حاسبة الزكاة|حساب الزكاة|زکوٰۃ|زکوۃ/i,'zakat','فتح حاسبة الزكاة.','Opening Zakat calculator.'],
@@ -18630,6 +18635,298 @@ SCREENS.fonts=(el)=>{
         draw(); return;
       }
     };
+  };
+  draw();
+};
+
+/* ───────── Brief 152 N2: Local No-Account Group Khatmah Board (#gkhatmah) ───────── */
+function gkhInit(){
+  const g=S.gkh=S.gkh||{boards:[],curId:'',who:''};
+  if(!Array.isArray(g.boards)) g.boards=[];
+  const tk=dayKey();
+  g.boards=g.boards.filter(b=>b&&!(b.autoDel&&b.autoDel<=tk));
+  if(g.curId&&!g.boards.some(b=>b.id===g.curId)) g.curId=g.boards[0]?g.boards[0].id:'';
+  if(!g.curId&&g.boards[0]) g.curId=g.boards[0].id;
+  return g;
+}
+function gkhUnitLbl(u,i){
+  if(u==='hizb') return L('الحزب ','Hizb ')+num(i);
+  if(u==='quarter') return L('الربع ','Quarter ')+num(i);
+  const a=JUZP(i), b=i<30?JUZP(i+1)-1:604;
+  return L('الجزء ','Juz ')+num(i)+' ('+L('ص','p.')+' '+num(a)+'–'+num(b)+')';
+}
+function gkhSummaryText(b){
+  const total=b.total||30, slots=b.slots||{};
+  const done=[], pend=[], open=[];
+  for(let i=1;i<=total;i++){ const sl=slots[i]; if(!sl) open.push(i); else if(sl.done) done.push(i); else pend.push(i+' ('+sl.by+')'); }
+  const head=`${b.name} — ${done.length}/${total} ${L('مكتمل','done')}`;
+  const pLine=pend.length?`${L('قيد القراءة بلطف: ','In progress gently: ')}${pend.slice(0,12).join(', ')}${pend.length>12?'…':''}`:'';
+  const oLine=open.length?`${L('متاح للحجز: ','Open to claim: ')}${open.slice(0,12).join(', ')}${open.length>12?'…':''}`:'';
+  return [head,pLine,oLine,L('لا ضغط ولا لوم — شارك التحديث برفق.','No pressure, no shame — gentle reminder.')].filter(Boolean).join('\n');
+}
+function gkhSanitizeImport(raw){
+  const obj=JSON.parse(raw);
+  if(!obj||obj.type!=='athar-gkh'||!obj.board||typeof obj.board!=='object') throw new Error('bad');
+  const sb=obj.board;
+  const unit=['juz','hizb','quarter'].includes(sb.unit)?sb.unit:'juz';
+  const total=unit==='quarter'?120:unit==='hizb'?60:30;
+  const clean={
+    id:String(sb.id||('gk'+Date.now().toString(36))).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('gk'+Date.now().toString(36)),
+    name:String(sb.name||L('لوحة ختمة','Khatmah Board')).slice(0,80),
+    niyyah:String(sb.niyyah||'').slice(0,200),
+    unit, total,
+    autoDel:/^\d{4}-\d{2}-\d{2}$/.test(String(sb.autoDel||''))?String(sb.autoDel):'',
+    createdAt:+sb.createdAt||Date.now(),
+    slots:{}
+  };
+  if(sb.slots&&typeof sb.slots==='object'){
+    for(const k of Object.keys(sb.slots)){
+      if(_BAD_KEYS.has(k)) continue;
+      const idx=parseInt(k,10);
+      if(!(idx>=1&&idx<=total)) continue;
+      const v=sb.slots[k];
+      if(!v||typeof v!=='object') continue;
+      const by=String(v.by||'').trim().slice(0,60);
+      if(!by) continue;
+      clean.slots[idx]={by,done:!!v.done,at:+v.at||Date.now(),...(v.ext?{ext:true}:{})};
+    }
+  }
+  return clean;
+}
+SCREENS.gkhatmah=(el)=>{
+  const g=gkhInit();
+  const flt=el._gkFlt=el._gkFlt||'all';
+  let delConfirm=!!el._gkDelAsk;
+  const draw=()=>{
+    const b=g.boards.find(x=>x.id===g.curId)||null;
+    const total=b?b.total:0, slots=b?(b.slots||{}):{};
+    let doneN=0, claimN=0, nextOpen=0;
+    if(b){ for(let i=1;i<=total;i++){ const sl=slots[i]; if(!sl){ if(!nextOpen) nextOpen=i; } else if(sl.done) doneN++; else claimN++; } }
+    const sumTxt=b?gkhSummaryText(b):'';
+    const waUrl=b?'https://wa.me/?text='+encodeURIComponent(sumTxt):'';
+    const visible=[];
+    if(b){ for(let i=1;i<=total;i++){ const sl=slots[i]; if(flt==='open'&&sl) continue; if(flt==='claimed'&&(!sl||sl.done)) continue; if(flt==='done'&&(!sl||!sl.done)) continue; visible.push(i); } }
+    el.innerHTML=`<div class="scr" style="padding-bottom:110px">
+      ${title(L('ختمة جماعية محلية (بلا حساب)','Local Group Khatmah (No Account)'),L('خاصة على هذا الجهاز · بلا خادم أو مزامنة حية','Private on this device · no server or live sync'))}
+      <div class="card noshx" data-gk-honest style="border-color:var(--line);background:var(--soft)">
+        <p class="note" style="margin:0">${L('محلية وخاصة على هذا الجهاز — بلا حساب ولا خادم ولا مزامنة حية. شارك التحديثات يدويًا بنسخ الرسالة أو رمز اللوحة. المزامنة الحية بين الأجهزة مقفلة (الخادم والخصوصية والحماية من الإساءة).','Local & private on this device — no account, no server, no live sync. Share updates manually via copied text or board code. Multi-device live sync remains gated (backend, privacy & abuse protection).')}</p>
+      </div>
+      <div class="card" data-gk-create-card>
+        <div class="eyebrow" style="margin-bottom:6px">${L('إنشاء لوحة محلية جديدة','Create local board')}</div>
+        <input class="field" data-gk-new-name placeholder="${L('اسم اللوحة (مثال: ختمة العائلة)','Board name (e.g. Family Khatmah)')}" aria-label="${L('اسم اللوحة','Board name')}" style="margin-bottom:8px;min-height:44px">
+        <input class="field" data-gk-new-niy placeholder="${L('نية خاصة (محلية فقط)','Private intention (local only)')}" aria-label="${L('نية خاصة','Private intention')}" style="margin-bottom:8px;min-height:44px">
+        <div class="grid2" style="gap:8px;margin-bottom:8px">
+          <select class="field" data-gk-new-unit aria-label="${L('التقسيم','Subdivision')}" style="min-height:44px"><option value="juz">${L('30 جزءًا','30 Juz')}</option><option value="hizb">${L('60 حزبًا','60 Hizb')}</option><option value="quarter">${L('120 ربعًا','120 Quarter-Juz')}</option></select>
+          <input class="field" type="date" data-gk-new-del aria-label="${L('تاريخ الحذف التلقائي (اختياري)','Auto-delete date (optional)')}" style="min-height:44px">
+        </div>
+        <button type="button" class="btn w" data-gk-create style="min-height:44px">${L('إنشاء لوحة محلية','Create local board')}</button>
+      </div>
+      ${g.boards.length>1?`<div class="chips" style="flex-wrap:wrap;gap:6px;margin:8px 0">${g.boards.map(x=>`<button type="button" class="chip ${x.id===g.curId?'on':''}" data-gk-pick="${esc(x.id)}" style="min-height:40px">${esc(x.name)}</button>`).join('')}</div>`:''}
+      ${b?`
+      <div class="card" data-gk-board>
+        <div class="between" style="gap:8px;flex-wrap:wrap"><b>${esc(b.name)}</b><span class="tag" data-gk-progress>${num(doneN)} / ${num(total)}</span></div>
+        ${b.niyyah?`<p class="note" style="margin:4px 0 0">${L('نية خاصة','Private intention')}: ${esc(b.niyyah)}</p>`:''}
+        <div style="height:8px;background:var(--line);border-radius:6px;margin:8px 0"><i style="display:block;height:100%;width:${Math.round(doneN/Math.max(1,total)*100)}%;background:var(--accent);border-radius:6px"></i></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <label class="note" style="flex:1;min-width:160px">${L('تاريخ الحذف التلقائي','Auto-delete date')}<input class="field" type="date" data-gk-autodel value="${esc(b.autoDel||'')}" style="margin-top:4px;min-height:42px"></label>
+          ${delConfirm?`<button type="button" class="btn sm" data-gk-del-yes style="min-height:44px">${L('تأكيد الحذف','Confirm delete')}</button><button type="button" class="btn s2 sm" data-gk-del-no style="min-height:44px">${L('إلغاء','Cancel')}</button>`:`<button type="button" class="btn s2 sm" data-gk-del style="min-height:44px">${L('حذف اللوحة','Delete board')}</button>`}
+        </div>
+        <label class="note" style="display:block;margin-bottom:8px">${L('اسمك المحلي للحجز','Your local display name')}<input class="field" data-gk-who value="${esc(g.who||'')}" placeholder="${L('مثال: أمينة','e.g. Amina')}" style="margin-top:4px;min-height:44px"></label>
+        ${nextOpen?`<button type="button" class="btn s2 w sm" data-gk-claim-next="${nextOpen}" style="min-height:44px;margin-bottom:8px">${L('التالي المقترح للحجز','Suggested next open')}: ${gkhUnitLbl(b.unit,nextOpen)}</button>`:`<p class="note">${L('جميع الأجزاء محجوزة أو مكتملة','All slots are claimed or done')}</p>`}
+        <div class="card" style="background:var(--soft);margin:8px 0" data-gk-fair>
+          <div class="eyebrow" style="margin-bottom:6px">${L('مساعد التوزيع العادل','Fair division helper')}</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><input class="field grow" data-gk-fair-in placeholder="${L('أسماء مفصولة بفاصلة أو عدد (مثل 3)','Comma-separated names or N (e.g. 3)')}" style="min-height:44px;min-width:160px"><button type="button" class="btn s2 sm" data-gk-fair-go style="min-height:44px">${L('توزيع عادل متوازن','Fair divide')}</button></div>
+          ${el._gkFairOut?`<p class="note" data-gk-fair-out style="margin:6px 0 0">${esc(el._gkFairOut)}</p>`:''}
+        </div>
+        <div class="grid2" style="gap:6px;margin-bottom:8px">
+          <button type="button" class="btn s2 sm" data-gk-rotate style="min-height:44px">${L('تدوير +١ للجولة القادمة','Rotate +1 for next round')}</button>
+          <button type="button" class="btn s2 sm" data-gk-copy-msg style="min-height:44px">${L('نسخ رسالة لطيفة','Copy gentle update')}</button>
+        </div>
+        <a class="btn s2 w sm" href="${waUrl}" target="_blank" rel="noopener noreferrer" data-gk-wa style="min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none">${L('مشاركة عبر واتساب (نص معدّ فقط)','Share via WhatsApp (prefilled text only)')} ↗</a>
+      </div>
+      <div class="chips" style="flex-wrap:wrap;gap:6px;margin:8px 0">${[['all',L('الكل','All')+' ('+num(total)+')'],['open',L('متاح','Open')+' ('+num(total-doneN-claimN)+')'],['claimed',L('محجوز','Claimed')+' ('+num(claimN)+')'],['done',L('مكتمل','Done')+' ('+num(doneN)+')']].map(([k,lb])=>`<button type="button" class="chip ${flt===k?'on':''}" data-gk-flt="${k}" style="min-height:40px">${lb}</button>`).join('')}</div>
+      <div class="card" style="padding:4px 10px" data-gk-slots>
+        ${visible.map(i=>{
+          const sl=slots[i];
+          const lbl=gkhUnitLbl(b.unit,i);
+          if(!sl) return `<div class="between" style="gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span class="grow" style="min-width:120px"><b>${lbl}</b></span><button type="button" class="btn s2 sm" data-gk-claim="${i}" style="min-height:40px">${L('حجز','Claim')}</button></div>`;
+          if(sl.done) return `<div class="between" style="gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span class="grow" style="min-width:120px"><b>✓ ${lbl}</b><span class="note" style="display:block">${esc(sl.by)}</span></span><button type="button" class="chip" data-gk-undo="${i}" style="min-height:40px">${L('تراجع','Undo')}</button></div>`;
+          return `<div class="between" style="gap:6px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span class="grow" style="min-width:120px"><b>${lbl}</b><span class="note" style="display:block">${esc(sl.by)}${sl.ext?' · '+L('ممدّد برفق','Extended gently'):''}</span></span><span class="row" style="gap:4px;flex-wrap:wrap"><button type="button" class="btn sm" data-gk-done="${i}" style="min-height:40px">${L('تم','Done')}</button><button type="button" class="chip" data-gk-rescue="${i}" style="min-height:40px">${L('إنقاذ لطيف','Rescue gently')}</button><button type="button" class="chip" data-gk-rel="${i}" style="min-height:40px">${L('إلغاء الحجز','Release')}</button></span></div>`;
+        }).join('')||`<p class="note" style="padding:10px 4px">${L('لا توجد أجزاء في هذا التصنيف.','No slots in this filter.')}</p>`}
+      </div>`:`<div class="card note" data-gk-empty>${L('لا توجد لوحات بعد — أنشئ لوحة جديدة أو استورد رمز لوحة أدناه.','No boards yet — create a local board above or import a board code below.')}</div>`}
+      <div class="card" data-gk-io style="margin-top:8px">
+        <div class="eyebrow" style="margin-bottom:6px">${L('تصدير / استيراد رمز اللوحة (مشاركة يدوية)','Export / import board code (manual share)')}</div>
+        <textarea class="field" data-gk-code rows="3" dir="ltr" placeholder='{"v":1,"type":"athar-gkh",...}' aria-label="${L('رمز اللوحة','Board code')}" style="font-size:12px;margin-bottom:8px"></textarea>
+        <div class="grid2" style="gap:6px">
+          <button type="button" class="btn s2 sm" data-gk-export ${b?'':'disabled'} style="min-height:44px">${L('تصدير رمز اللوحة','Export board code')}</button>
+          <button type="button" class="btn s2 sm" data-gk-import style="min-height:44px">${L('استيراد رمز اللوحة','Import board code')}</button>
+        </div>
+      </div>
+    </div>`;
+    const whoEl=$('[data-gk-who]',el); if(whoEl) whoEl.oninput=()=>{ g.who=whoEl.value.trim().slice(0,60); save(); };
+    const adEl=$('[data-gk-autodel]',el); if(adEl&&b) adEl.onchange=()=>{ b.autoDel=adEl.value||''; save(); toast(T('saved')); };
+  };
+  el.onclick=e=>{
+    const btn=e.target.closest('button'); if(!btn) return;
+    const d=btn.dataset, b=g.boards.find(x=>x.id===g.curId)||null;
+    const who=()=>(($('[data-gk-who]',el)?.value)||g.who||'').trim().slice(0,60)||L('أنا','Me');
+    if('gkCreate' in d){
+      const name=($('[data-gk-new-name]',el)?.value||'').trim().slice(0,80)||L('ختمة العائلة','Family Khatmah');
+      const niyyah=($('[data-gk-new-niy]',el)?.value||'').trim().slice(0,200);
+      const unit=$('[data-gk-new-unit]',el)?.value||'juz';
+      const autoDel=$('[data-gk-new-del]',el)?.value||'';
+      const total=unit==='quarter'?120:unit==='hizb'?60:30;
+      const nb={id:'gk'+Date.now().toString(36),name,niyyah,unit,total,autoDel,createdAt:Date.now(),slots:{}};
+      g.boards.unshift(nb); g.curId=nb.id; el._gkDelAsk=false; delConfirm=false; save(); toast(T('saved')); draw(); return;
+    }
+    if(d.gkPick){ g.curId=d.gkPick; el._gkDelAsk=false; delConfirm=false; save(); draw(); return; }
+    if(d.gkFlt){ el._gkFlt=d.gkFlt; draw(); return; }
+    if('gkDel' in d){ el._gkDelAsk=true; delConfirm=true; draw(); return; }
+    if('gkDelNo' in d){ el._gkDelAsk=false; delConfirm=false; draw(); return; }
+    if('gkDelYes' in d&&b){
+      const idx=g.boards.indexOf(b), snap=b;
+      g.boards.splice(idx,1); g.curId=g.boards[0]?g.boards[0].id:''; el._gkDelAsk=false; delConfirm=false; save(); draw();
+      undoBar(L('تم حذف اللوحة','Board deleted'),()=>{ g.boards.splice(idx,0,snap); g.curId=snap.id; save(); draw(); },5000);
+      return;
+    }
+    if('gkClaimNext' in d&&b){ const idx=+d.gkClaimNext; b.slots[idx]={by:who(),done:false,at:Date.now()}; save(); draw(); return; }
+    if(d.gkClaim&&b){ b.slots[+d.gkClaim]={by:who(),done:false,at:Date.now()}; save(); draw(); return; }
+    if(d.gkDone&&b&&b.slots[+d.gkDone]){ b.slots[+d.gkDone].done=true; b.slots[+d.gkDone].at=Date.now(); save(); draw(); return; }
+    if(d.gkUndo&&b&&b.slots[+d.gkUndo]){ b.slots[+d.gkUndo].done=false; save(); draw(); return; }
+    if(d.gkRel&&b){ delete b.slots[+d.gkRel]; save(); draw(); return; }
+    if(d.gkRescue&&b&&b.slots[+d.gkRescue]){
+      const idx=+d.gkRescue, old=Object.assign({},b.slots[idx]), w=who();
+      if(old.ext||old.by===w) delete b.slots[idx]; else b.slots[idx]={by:old.by,done:false,at:Date.now(),ext:true};
+      save(); toast(L('تم إنقاذ الجزء برفق دون لوم','Slot rescued gently — no blame')); draw(); return;
+    }
+    if('gkFairGo' in d&&b){
+      const raw=($('[data-gk-fair-in]',el)?.value||'').trim();
+      let names=[];
+      if(/^\d+$/.test(raw)){ const n=Math.max(2,Math.min(60,+raw)); names=Array.from({length:n},(_,i)=>L('مشارك ','Person ')+(i+1)); }
+      else names=raw.split(/[,،]+/).map(x=>x.trim().slice(0,40)).filter(Boolean);
+      if(!names.length){ toast(L('أدخل أسماءً أو عددًا (مثل 3)','Enter names or a count (e.g. 3)')); return; }
+      const snap=JSON.parse(JSON.stringify(b.slots));
+      const counts={}; names.forEach(n=>counts[n]=0);
+      for(let i=1;i<=b.total;i++){ const owner=names[(i-1)%names.length]; counts[owner]++; const prev=b.slots[i]; b.slots[i]={by:owner,done:!!(prev&&prev.done&&prev.by===owner),at:Date.now()}; }
+      el._gkFairOut=names.map(n=>`${n}: ${counts[n]}`).join(' · ');
+      save(); draw();
+      undoBar(L('تم التوزيع العادل','Fair division applied'),()=>{ b.slots=snap; el._gkFairOut=''; save(); draw(); },5000);
+      return;
+    }
+    if('gkRotate' in d&&b){
+      const snap=JSON.parse(JSON.stringify(b.slots)), nxt={};
+      for(let i=1;i<=b.total;i++){ if(snap[i]) nxt[(i%b.total)+1]={by:snap[i].by,done:false,at:Date.now()}; }
+      b.slots=nxt; save(); draw();
+      undoBar(L('تم التدوير +١ للجولة القادمة','Rotated +1 for next round'),()=>{ b.slots=snap; save(); draw(); },5000);
+      return;
+    }
+    if('gkCopyMsg' in d&&b){ copy(gkhSummaryText(b)); return; }
+    if('gkExport' in d&&b){
+      const code=JSON.stringify({v:1,type:'athar-gkh',board:b});
+      const ta=$('[data-gk-code]',el); if(ta) ta.value=code;
+      copy(code); return;
+    }
+    if('gkImport' in d){
+      const raw=($('[data-gk-code]',el)?.value||'').trim();
+      if(!raw){ toast(L('الصق رمز اللوحة أولًا','Paste a board code first')); return; }
+      try{
+        const nb=gkhSanitizeImport(raw);
+        const ei=g.boards.findIndex(x=>x.id===nb.id);
+        if(ei>=0) g.boards[ei]=nb; else g.boards.unshift(nb);
+        g.curId=nb.id; save(); toast(L('تم استيراد اللوحة محليًا','Board imported locally')); draw();
+      }catch(_){ toast(L('رمز اللوحة غير صالح','Invalid board code')); }
+    }
+  };
+  draw();
+};
+
+/* ───────── Brief 152 N3: Local Family & Elder Mode (#family) ───────── */
+function applyElderMode(){
+  try{
+    if(!document.getElementById('athar-elder-css')){
+      const st=document.createElement('style'); st.id='athar-elder-css';
+      st.textContent='html.elder-on{font-size:124%!important}html.elder-on .ar,html.elder-on .ayah{font-size:1.32em!important;line-height:2.15!important}html.elder-on .btn,html.elder-on .chip,html.elder-on .set-row,html.elder-on button.tile{min-height:52px!important}html.elder-on *{max-width:100%;box-sizing:border-box}@media print{#nav,header,.top,[data-no-print]{display:none!important}body,#app{background:#fff!important;color:#000!important;height:auto!important;overflow:visible!important}[data-fam-print-view]{display:block!important;border:1px solid #ccc!important;background:#fff!important;color:#000!important}}';
+      document.head.appendChild(st);
+    }
+    document.documentElement.classList.toggle('elder-on',!!S.elderMode);
+  }catch(_){}
+}
+try{ applyElderMode(); }catch(_){}
+{ const _td152=SCREENS.today; if(typeof _td152==='function') SCREENS.today=(el,p)=>{ _td152(el,p); if(!S.elderMode) return; const scr=el.querySelector('.scr'); if(!scr||scr.querySelector('[data-elder-home-card]')) return;
+  const pg=Math.min(604,((S.kh&&S.kh.pos)||0)+1);
+  scr.insertAdjacentHTML('afterbegin',`<div class="card noshx" data-elder-home-card style="border:2px solid var(--accent);margin-bottom:10px"><div class="eyebrow" style="margin-bottom:6px">${L('وضع كبار السن · وصول سريع','Elder Mode · Quick Access')}</div><button type="button" class="btn w" data-goto="goldenr" data-p='{"page":${pg}}' data-elder-go-wird style="min-height:54px;margin-bottom:8px">${ic('book',20)} ${L('افتح ورد اليوم','Open Today’s Wird')} (${L('ص','p.')} ${num(pg)})</button><div class="grid2" style="gap:8px"><button type="button" class="btn s2" data-goto="sanad" style="min-height:52px">${ic('mic',18)} ${L('سند الصوتي','Voice-first SANAD')}</button><button type="button" class="btn s2" data-goto="family" style="min-height:52px">${ic('heart',18)} ${L('العائلة وكبار السن','Family & Elder')}</button></div></div>`);
+}; }
+SCREENS.family=(el)=>{
+  const fam=S.fam=S.fam||{proxies:[]};
+  if(!Array.isArray(fam.proxies)) fam.proxies=[];
+  const srOk=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  const draw=()=>{
+    const K=S.kh&&S.kh.on?S.kh:null;
+    const pg=K?Math.min(604,(K.pos||0)+1):1;
+    const gb=(S.gkh&&Array.isArray(S.gkh.boards))?S.gkh.boards:[];
+    el.innerHTML=`<div class="scr" style="padding-bottom:110px">
+      ${title(L('وضع العائلة وكبار السن','Family & Elder Mode'),L('محلي على هذا الجهاز · بلا حساب أو انتحال','Local on this device · no accounts or impersonation'))}
+      <div class="card noshx" data-no-print><p class="note" style="margin:0">${L('محفوظ على هذا الجهاز فقط — بلا حسابات ولا مزامنة سحابية، مع توضيح من قام بالتسجيل النيابي دائمًا (دون انتحال).','Saved on this device only — no accounts, no cloud sync, never impersonation. Proxy logs always show who marked them.')}</p></div>
+      <div class="card" data-elder-card data-no-print>
+        <div class="between" style="gap:8px;flex-wrap:wrap"><div><b>${L('وضع كبار السن','Elder mode')}</b><p class="note" style="margin:2px 0 0">${L('خط عربي أكبر (١٢٤٪)، أزرار أوسع، وبطاقة ورد مبسّطة في اليوم.','Larger Arabic type (124%), taller tap targets, and simplified Today card.')}</p></div><button type="button" class="btn ${S.elderMode?'':'s2'} sm" data-elder-toggle aria-pressed="${!!S.elderMode}" style="min-height:48px">${S.elderMode?L('مفعّل','On'):L('إيقاف','Off')}</button></div>
+      </div>
+      <div class="card" data-fam-wird-card data-no-print>
+        <div class="eyebrow" style="margin-bottom:6px">${L('ورد اليوم بلمسة واحدة','One-tap personal wird')}</div>
+        ${K?`<p class="note" style="margin:0 0 8px">${esc(K.name)} · ${L('الصفحة','Page')} ${num(K.pos||0)} / 604</p><button type="button" class="btn w" data-fam-open-wird style="min-height:52px;margin-bottom:8px">${ic('book',18)} ${L('افتح ورد اليوم','Open Today’s Wird')} (${L('ص','p.')} ${num(pg)})</button><div class="grid2" style="gap:6px"><button type="button" class="btn s2" data-fam-mark-wird style="min-height:48px">${ic('check',16)} ${L('تم الورد (+٢٠ ص)','Mark Wird Done')}</button>${el._famPrevPos!=null?`<button type="button" class="btn s2" data-fam-undo-wird style="min-height:48px">${ic('undo',16)} ${L('تراجع','Undo')}</button>`:''}</div>`:`<button type="button" class="btn w" data-fam-start-kh style="min-height:48px">${L('ابدأ ختمة هادئة (٣٠ يومًا)','Start gentle 30-day Khatmah')}</button>`}
+      </div>
+      <div class="card" data-fam-sanad-card data-no-print>
+        <div class="eyebrow" style="margin-bottom:6px">${L('دخول صوتي لسند (عند الضغط فقط)','Voice-first SANAD entry')}</div>
+        <p class="note" style="margin:0 0 8px">${srOk?L('الإدخال الصوتي عند الضغط متاح في هذا المتصفح (بلا استماع دائم).','Tap-only voice input is supported in this browser (no always-listening).'):L('التعرف الصوتي غير متاح في هذا المتصفح — يمكنك استخدام الأزرار الكبيرة أو الكتابة داخل سند.','Voice recognition unavailable in this browser — tap large command chips or type in SANAD.')}</p>
+        <button type="button" class="btn s2 w" data-fam-sanad style="min-height:48px">${ic('mic',18)} ${L('فتح سند الصوتي','Voice-first SANAD')}</button>
+      </div>
+      <div class="card" data-fam-proxy-card data-no-print>
+        <div class="eyebrow" style="margin-bottom:6px">${L('تسجيل نيابي لوالد أو فرد من العائلة (محلي فقط)','Proxy marking for parent / family member (local only)')}</div>
+        <div class="grid2" style="gap:6px;margin-bottom:8px">
+          <input class="field" data-px-name placeholder="${L('اسم القريب (مثال: أم أحمد)','Family member (e.g. Umm Ahmad)')}" style="min-height:44px">
+          <input class="field" data-px-by placeholder="${L('سُجّل بواسطة (مثال: طارق)','Marked by (e.g. Tariq)')}" style="min-height:44px">
+        </div>
+        <button type="button" class="btn s2 w" data-px-add style="min-height:46px;margin-bottom:8px">${L('إضافة سجل نيابي محلي','Add proxy profile')}</button>
+        ${fam.proxies.map(px=>`<div class="card" data-px-item="${esc(px.id)}" style="background:var(--soft);margin-top:8px">
+          <b>${esc(px.name)}</b>
+          <div class="note" data-px-label style="margin:2px 0 6px">${L(`سجل نيابي محلي على هذا الجهاز: ${esc(px.name)} (سُجّل بواسطة ${esc(px.by)})`,`Proxy log on this device: ${esc(px.name)} (marked by ${esc(px.by)})`)}</div>
+          <div class="between" style="margin-bottom:6px"><span class="note">${L('التقدم المنفصل','Separate progress')}</span><b>${L('ص','p.')} ${num(px.pos||0)} / 604</b></div>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm" data-px-mark="${esc(px.id)}" style="min-height:42px">+${num(20)} ${L('ص','p.')}</button>
+            ${px.prev!=null?`<button type="button" class="chip" data-px-undo="${esc(px.id)}" style="min-height:42px">${L('تراجع','Undo')}</button>`:''}
+            <button type="button" class="chip" data-px-del="${esc(px.id)}" style="min-height:42px">${L('حذف','Delete')}</button>
+          </div>
+        </div>`).join('')||`<p class="note" style="margin:0">${L('لا توجد سجلات نيابية بعد.','No proxy logs yet.')}</p>`}
+      </div>
+      <div class="card" data-fam-print-card>
+        <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px" data-no-print><b>${L('تصدير تقدم قابل للطباعة','Printable progress export')}</b><button type="button" class="btn s2 sm" data-fam-print-btn style="min-height:44px">${L('طباعة / PDF','Print progress')}</button></div>
+        <div data-fam-print-view style="padding:10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13px;line-height:1.6">
+          <b>${L('ملخص التقدم المحلي — أثر','Local Progress Summary — ATHAR')} (${dayKey()})</b>
+          <div>${L('الختمة الشخصية','Personal Khatmah')}: ${K?`${esc(K.name)} — ${num(K.pos||0)}/604`:L('لا توجد ختمة نشطة','None active')}</div>
+          ${fam.proxies.map(px=>`<div>${esc(px.name)} (${L('سُجّل بواسطة','marked by')} ${esc(px.by)}): ${num(px.pos||0)}/604</div>`).join('')}
+          ${gb.map(b=>{ const dn=Object.values(b.slots||{}).filter(x=>x&&x.done).length; return `<div>${L('لوحة جماعية محلية','Local group board')}: ${esc(b.name)} — ${num(dn)}/${num(b.total||30)}</div>`; }).join('')}
+        </div>
+      </div>
+    </div>`;
+  };
+  el.onclick=e=>{
+    const btn=e.target.closest('button'); if(!btn) return;
+    const d=btn.dataset;
+    if('elderToggle' in d){ S.elderMode=!S.elderMode; applyElderMode(); save(); toast(S.elderMode?L('تم تفعيل وضع كبار السن','Elder mode enabled'):L('تم إيقاف وضع كبار السن','Elder mode disabled')); draw(); return; }
+    if('famStartKh' in d){ S.kh={on:1,name:L('ختمتي اليومية','My Daily Khatmah'),days:30,start:Date.now(),pos:0,cont:false}; save(); draw(); return; }
+    if('famOpenWird' in d){ const pg=Math.min(604,((S.kh&&S.kh.pos)||0)+1); go('goldenr',{page:pg}); return; }
+    if('famMarkWird' in d&&S.kh){ el._famPrevPos=S.kh.pos||0; S.kh.pos=Math.min(604,(S.kh.pos||0)+20); save(); toast(L('تم تسجيل الورد','Wird marked done')); draw(); return; }
+    if('famUndoWird' in d&&S.kh&&el._famPrevPos!=null){ S.kh.pos=el._famPrevPos; el._famPrevPos=null; save(); draw(); return; }
+    if('famSanad' in d){ go('sanad'); return; }
+    if('pxAdd' in d){
+      const name=($('[data-px-name]',el)?.value||'').trim().slice(0,60);
+      const by=($('[data-px-by]',el)?.value||'').trim().slice(0,60)||L('أحد أفراد العائلة','Family member');
+      if(!name){ toast(L('أدخل اسم القريب أولًا','Enter the family member’s name first')); return; }
+      fam.proxies.push({id:'px'+Date.now().toString(36),name,by,pos:0,prev:null}); save(); toast(T('saved')); draw(); return;
+    }
+    if(d.pxMark){ const px=fam.proxies.find(x=>x.id===d.pxMark); if(px){ px.prev=px.pos||0; px.pos=Math.min(604,(px.pos||0)+20); save(); draw(); } return; }
+    if(d.pxUndo){ const px=fam.proxies.find(x=>x.id===d.pxUndo); if(px&&px.prev!=null){ px.pos=px.prev; px.prev=null; save(); draw(); } return; }
+    if(d.pxDel){ const i=fam.proxies.findIndex(x=>x.id===d.pxDel); if(i>=0){ fam.proxies.splice(i,1); save(); draw(); } return; }
+    if('famPrintBtn' in d){ try{ window.print(); }catch(_){ toast(L('الطباعة غير متاحة هنا','Printing unavailable here')); } }
   };
   draw();
 };
