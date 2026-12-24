@@ -9,20 +9,20 @@
   "role": null,
   "brief": null,
   "branch": null,
-  "baseCommit": "9de8741e3587efb07bd1a85c91f18a44ed34e409",
+  "baseCommit": "be3e6993d479f09a442ee5e5aefe51b14cb46c32",
   "acquiredAt": null,
-  "releasedAt": "2026-12-24T17:32:00+04:00",
+  "releasedAt": "2026-12-24T17:36:00+04:00",
   "expiresAt": null,
-  "notes": "Lock FREE after Brief 144b LOCAL-ONLY (verification audit of Ember partials 1,4,5,6,7,8,10,11,12 on 3.39.6/v120; no additional code edits needed). Merged to LOCAL main only; NO push/deploy until after Brief 147.",
+  "notes": "Lock FREE after Brief 144c LOCAL-ONLY (headless Chromium CDP runtime verify all 9 Ember partials + SANAD small/medium size toggle + 172-route sweep 0 errors/0 empty; 3.39.7/v121). Merged to LOCAL main only; NO push/deploy.",
   "lastCompleted": {
-    "brief": "144b",
-    "title": "Ember partials verification audit 1,4,5,6,7,8,10,11,12 (3.39.6/v120)",
+    "brief": "144c",
+    "title": "Ember partials runtime verification + SANAD small/medium size (3.39.7/v121)",
     "holder": "antigravity",
-    "branch": "antigravity/144b-ember-complete",
-    "baseCommit": "9de8741e3587efb07bd1a85c91f18a44ed34e409",
-    "appVersion": "3.39.6",
-    "swCache": "v120",
-    "completedAt": "2026-12-24T17:32:00+04:00",
-    "docsToolingOnly": true
+    "branch": "antigravity/144c-runtime",
+    "baseCommit": "be3e6993d479f09a442ee5e5aefe51b14cb46c32",
+    "appVersion": "3.39.7",
+    "swCache": "v121",
+    "completedAt": "2026-12-24T17:36:00+04:00",
+    "docsToolingOnly": false
   }
 }
