@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.33.1', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.34.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1494,7 +1494,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.33.1'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.34.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -3812,7 +3812,7 @@ function mpFail(s,v){ if(!MP.active||MP.s!==s||MP.v!==v) return; MP.loading=fals
     :L('تعذّر تشغيل التلاوة. تحقق من الاتصال وحاول مجدداً.','Could not play recitation. Check your connection and retry.'); mpRender(); }
 function mpEnded(){ khHeard(); const last=D&&D[MP.s-1]?MP.v>=D[MP.s-1][4].length:MP.idx+1>=MP.list.length; if(slpEnd&&last){ slpEnd=false; MP.playing=false; mpSaveAt(true); return mpRender(); }
   if(MP.trv==='after') return mpSpeak(MP.s,MP.v,mpAdvance); mpAdvance(); }
-function mpGo(s,v){ const f=()=>{ if(MP.trv==='before'){ MP.s=s; MP.v=v; mpRender(); mpHighlight(true); return mpSpeak(s,v,()=>mpLoadAyah(s,v,true)); } mpLoadAyah(s,v,true); }; f(); }
+function mpGo(s,v){ const f=()=>{ if(MP.trv==='before'){ MP.s=s; MP.v=v; mpRender(); mpHighlight(true); return mpSpeak(s,v,()=>mpLoadAyah(s,v,true)); } mpLoadAyah(s,v,true); }; f(); atharAnnounce(`${L('تشغيل','Playing')} ${mpName(s)} ${num(s)}:${num(v)}`,'polite'); }
 function mpAdvance(){ if(!MP.active) return; const tk=MP.tk, gap=(ms,fn)=>{ if(!ms) return fn(); MP.wait=L('دورك: ردّد الآية…','Your turn: repeat the ayah…'); mpRender(); MP.gt=setTimeout(()=>{ if(MP.active&&tk===MP.tk){ MP.wait=''; fn(); } },ms); }; const X=MP.loop;
   if(X){ const g=gapMs(X.gap,MPA); X.ce++; if(X.ce<X.each) return gap(g,()=>mpGo(MP.s,MP.v)); X.ce=0; if(MP.v<X.b) return gap(g,()=>{ MP.idx=MP.v; mpGo(MP.s,MP.v+1); }); X.cr++; if(!X.range||X.cr<X.range) return gap(g,()=>{ MP.idx=X.a-1; mpGo(X.s,X.a); }); MP.loop=null; X.fin=true; return mpFinish(); }
   if(MP.repeat==='ayah') return mpGo(MP.s,MP.v);
@@ -3830,14 +3830,14 @@ function mpSurah(s,keep){ s=Math.max(1,Math.min(114,s)); ensureQuran().then(()=>
 function mpOpen(list,idx,o={}){ MQ.man=0; MP.active=true; MP.list=list; MP.idx=idx; MP.userScrolled=false; MP.loop=o.loop||null; MP.cont=o.cont||'surah'; MP.qq=o.qq||null; MP.eachN=o.each||0; MP.ec=0; MP.repPage=false; MP.plan=o.plan||null; MP.rec=o.rec||null; MP.logged=false; MP._start=list[idx][1]; mpBindScroll(); const [s,v]=list[idx]; if(MP.trv==='before'&&!o.ct) mpGo(s,v); else mpLoadAyah(s,v,true,o.ct); }
 function mpToggle(){ if(!MP.active) return; const a=mpEl(); if(MP.wait){ clearTimeout(MP.gt); MP.wait=''; MP.held=true; return mpRender(); } if(MP.speaking){ mpHush(); MP.held=true; return mpRender(); }
   if(MP.held){ MP.held=false; return MP.done?mpGo(MP.s,MP.v):mpLoadAyah(MP.s,MP.v,true); }
-  if(MP.playing||(MP.loading&&!a.paused)){ a.pause(); MP.loading=false; return mpRender(); }
+  if(MP.playing||(MP.loading&&!a.paused)){ a.pause(); MP.loading=false; atharAnnounce(L('توقفت التلاوة مؤقتًا','Recitation paused'),'polite'); return mpRender(); }
   if(MP.pend){ const p=MP.pend; MP.loading=true; mpRender(); return ensureQuran().then(()=>mpOpen(D[p.s-1][4].map((_,i)=>[p.s,i+1]),p.v-1,{ct:p.ct,rec:p.rec})).catch(()=>{ MP.loading=false; mpFail(p.s,p.v); }); }
-  if(MP.error||MP.done||!a.src) return mpLoadAyah(MP.s,MP.v,true); a.play().catch(()=>mpFail(MP.s,MP.v)); }
+  if(MP.error||MP.done||!a.src) return mpLoadAyah(MP.s,MP.v,true); a.play().then(()=>atharAnnounce(`${L('تشغيل','Playing')} ${mpName(MP.s)} ${num(MP.s)}:${num(MP.v)}`,'polite')).catch(()=>{ atharAnnounce(L('تعذّر تشغيل التلاوة','Recitation playback error'),'assertive'); mpFail(MP.s,MP.v); }); }
 function mpStartFrom(s,v,btn,onEach,o={}){ if(!(D&&D.length)) return ensureQuran().then(()=>mpStartFrom(s,v,btn,onEach,o)).catch(()=>toast(T('err'))); const su=D[s-1]; if(!su) return; const l=su[4].map((_,i)=>[s,i+1]), i=Math.max(0,Math.min(l.length-1,(v||1)-1)); if(MP.active&&MP.s===s&&MP.v===l[i][1]&&MP.playing&&!o.force) return mpToggle(); mpOpen(l,i,o); }
 function mpRange(s,a,b,o={}){ ensureQuran().then(()=>{ const l=D[s-1][4].map((_,i)=>[s,i+1]); b=Math.min(b,l.length); mpOpen(l,a-1,{loop:{s,a,b,each:o.each||1,range:o.range==null?1:o.range,gap:o.gap||0,ce:0,cr:0},rec:o.rec}); }).catch(()=>toast(T('err'))); }
 function playList(list,btn,onEach){ if(list&&list.length) mpOpen(list.slice(),0,{}); }
 function playNext(){ if(MP.active) mpAdvance(); }
-function stopAudio(){ if(AU) AU.pause(); AUQ=[]; clearTimeout(MP.gt); clearTimeout(MP.pt); mpHush(); MP.tk=(MP.tk||0)+1; if(MP.pend&&S.resume){ S.resume.open=false; save(); } else if(MP.active) mpSaveAt(true,true); MP.active=false; mqStop(); $$('.mq-now').forEach(x=>x.classList.remove('mq-now')); if(MPA) MPA.pause(); Object.assign(MP,{playing:false,loading:false,error:null,userScrolled:false,loop:null,wait:'',pend:null,held:false,done:false,words:null,rec:null,qq:null,eachN:0,plan:null,repPage:false}); slpSet(0,true); if(MP.blobUrl){ try{ URL.revokeObjectURL(MP.blobUrl); }catch(e){} MP.blobUrl=null; } mpClearHL(); mpRender(); try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='none'; }catch(e){} }
+function stopAudio(){ if(AU) AU.pause(); AUQ=[]; clearTimeout(MP.gt); clearTimeout(MP.pt); mpHush(); MP.tk=(MP.tk||0)+1; if(MP.pend&&S.resume){ S.resume.open=false; save(); } else if(MP.active) mpSaveAt(true,true); MP.active=false; mqStop(); $$('.mq-now').forEach(x=>x.classList.remove('mq-now')); if(MPA) MPA.pause(); atharAnnounce(L('توقفت التلاوة','Recitation stopped'),'polite'); Object.assign(MP,{playing:false,loading:false,error:null,userScrolled:false,loop:null,wait:'',pend:null,held:false,done:false,words:null,rec:null,qq:null,eachN:0,plan:null,repPage:false}); slpSet(0,true); if(MP.blobUrl){ try{ URL.revokeObjectURL(MP.blobUrl); }catch(e){} MP.blobUrl=null; } mpClearHL(); mpRender(); try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='none'; }catch(e){} }
 /* another screen starting its own sound pauses the recitation, and the reverse: never two voices */
 window.__audioClaim=x=>{ if(x&&window.__storyStop) window.__storyStop(); const p=window.__auNow; if(p&&p!==x&&!p.paused){ try{ p.pause(); }catch(e){} } if(x!==MPA&&MP.active){ if(MPA&&!MPA.paused) MPA.pause(); clearTimeout(MP.gt); if(MP.wait||MP.speaking){ mpHush(); MP.wait=''; MP.held=true; mpRender(); } } window.__auNow=x; };
 /* translation read by the device voice, always labelled as such */
@@ -4914,7 +4914,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.33.1';
+  const APP_VER=window.ATHAR_VER='3.34.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -4944,7 +4944,8 @@ SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; 
   else if(sec==='lang') h=`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('lang')}</div>${segs('lang',[['en','English'],['ar','العربية'],['ur','اردو (beta)'],['id','Indonesia (beta)']])}<div class="eyebrow" style="margin:14px 0 8px">${L('الأرقام','Numbers')}</div>${segs('arDigits',[[false,L('إنجليزية 123 (افتراضي)','English 123 (default)')],[true,L('عربية <span data-keepdig>١٢٣</span>','Arabic <span data-keepdig>١٢٣</span>')]])}<p class="note" style="margin-top:10px">${L('الترجمات الأردية والإندونيسية مسودات بانتظار مراجعة متحدثين أصليين.','Urdu and Indonesian translations are drafts pending native-speaker review.')}</p></div>`;
   else if(sec==='data') h=`<div class="card" style="padding-top:4px;padding-bottom:4px">${row('account','users',L('الحساب والنسخ الاحتياطي','Account and backup'))}${window.atharDesktop&&window.atharDesktop.packs?row('packs','download',L('تنزيل المحتوى (مصاحف ومكتبة)','Downloadable content (mushafs & library)')):''}${row('privacy','lock',TV('pv_title'))}${row('reports','bell',TV('tb_list'),(S.reports||[]).length?FX('tb_list_s',{n:num(S.reports.length)}):'')}${row('legacy','heart',TV('lg_t'))}${row('kids','users',TV('kd_t'),S.kd&&S.kd.h?TV('kd_go'):'')}</div>
     <div class="card"><div class="eyebrow" style="margin-bottom:6px">${T('im_title')}</div><p class="note" style="margin-bottom:10px">${T('im_how')}</p><label class="btn s2 w" style="cursor:pointer">${ic('download',18)} ${T('im_pick')}<input type="file" accept="application/json,.json" data-imp hidden></label></div>`;
-  else h=`<div class="card"><b style="font-size:17px">${L('الإصدار','Version')} ${(window.atharDesktop&&window.atharDesktop.version)||APP_VER}</b><p class="note">ATHAR · ${L('نسخة جديدة كليًا بدون مشاهد ثلاثية الأبعاد','fresh rebuild, no 3D')}.<br>Qur'an text: Tanzil (CC BY 3.0) · English: Saheeh International · Mushaf pages: Madinah Mushaf SVG · Prayer times: adhan.js · Audio: EveryAyah · Tafsir: spa5k/tafsir_api · Hadith: fawazahmed0/hadith-api · Adhkar: Hisn al-Muslim.<br>${T('draft')}<br>${L('الترجمات الأردية والإندونيسية مسودات بانتظار مراجعة متحدثين أصليين.','Urdu and Indonesian translations are drafts pending native-speaker review.')}</p><button class="btn s2 sm" data-recred style="margin-top:8px">${L('صور القرّاء ومصادرها','Reciter photos and credits')}</button></div>`;
+  else h=`<div class="card"><b style="font-size:17px">${L('الإصدار','Version')} ${(window.atharDesktop&&window.atharDesktop.version)||APP_VER}</b><p class="note">ATHAR · ${L('نسخة جديدة كليًا بدون مشاهد ثلاثية الأبعاد','fresh rebuild, no 3D')}.<br>Qur'an text: Tanzil (CC BY 3.0) · English: Saheeh International · Mushaf pages: Madinah Mushaf SVG · Prayer times: adhan.js · Audio: EveryAyah · Tafsir: spa5k/tafsir_api · Hadith: fawazahmed0/hadith-api · Adhkar: Hisn al-Muslim.<br>${T('draft')}<br>${L('الترجمات الأردية والإندونيسية مسودات بانتظار مراجعة متحدثين أصليين.','Urdu and Indonesian translations are drafts pending native-speaker review.')}</p><button class="btn s2 sm" data-recred style="margin-top:8px">${L('صور القرّاء ومصادرها','Reciter photos and credits')}</button></div>
+    <div class="card" data-diag-card><div class="between" style="gap:8px;flex-wrap:wrap"><b>${L('التشخيص المحلي','Local diagnostics')}</b><span class="tag">${L('محلي فقط · بلا تتبّع','Local only · no telemetry')}</span></div><p class="note" style="margin:4px 0 8px">${L('لا يتضمن أي بيانات شخصية أو موقعك أو مذكراتك، ولا يُرسل إلى أي خادم.','Contains no personal data, location, or notes. Nothing is sent anywhere.')}</p><pre data-diag-pre dir="ltr" style="font-size:11px;line-height:1.45;white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:10px;border-radius:10px;margin:0 0 10px;max-height:240px;overflow:auto">${L('جارٍ التجميع…','Collecting…')}</pre><button type="button" class="btn s2 w sm" data-diag-copy style="min-height:44px">${L('نسخ تقرير التشخيص','Copy diagnostics report')}</button></div>`;
   el.innerHTML=`<div class="scr">${title(T('settings'))}<div class="set-tabs" role="tablist">${SEC.map(([k,l,i])=>`<button class="chip ${sec===k?'on':''}" role="tab" aria-selected="${sec===k}" data-sec="${k}">${ic(i,15)} ${l}</button>`).join('')}</div>${h}</div>`;
   { const scr=el.querySelector('.scr'), tabs=scr.querySelector('.set-tabs');
     const sb=document.createElement('input'); sb.className='field'; sb.type='search'; sb.placeholder=L('ابحث في الإعدادات…','Search settings…'); sb.setAttribute('aria-label',L('ابحث في الإعدادات','Search settings')); sb.style.margin='0 0 10px'; tabs.after(sb);
@@ -4965,6 +4966,7 @@ SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; 
   const im=$('[data-imp]',el); im&&(im.onchange=e=>{ const f=e.target.files[0]; if(!f) return; if(f.size>IMPORT_MAX_BYTES) return toast(S.lang==='ar'?'الملف كبير جدًا (الحد الأقصى 10 ميجابايت)':'File too large (max 10 MB)'); f.text().then(t=>{ let j; try{ j=JSON.parse(t); }catch(_){ throw new Error(T('im_bad')); } const r=importV61(j); toast(T('im_done',{i:num(r.ist),b:num(r.bm+r.pg),h:num(r.hz)})); render(); }).catch(err=>toast(String(err.message||err))); });
   const ny=$('[data-niy]',el); ny&&(ny.onchange=e=>{ S.niyAsk=e.target.checked; save(); });
   const nd=$('[data-nd]',el); nd&&(nd.onchange=e=>{ S.nudges=e.target.checked; save(); });
+  if(sec==='about'){ const dPre=$('[data-diag-pre]',el), dBtn=$('[data-diag-copy]',el); if(dPre) atharDiagText().then(txt=>{ if(dPre.isConnected) dPre.textContent=txt; }); if(dBtn) dBtn.onclick=async()=>{ const txt=await atharDiagText(); if(dPre) dPre.textContent=txt; let ok=false; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); ok=true; } }catch(_){} if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(_){} } toast(ok?L('تم نسخ تقرير التشخيص','Diagnostics report copied'):L('تعذّر النسخ','Could not copy')); atharAnnounce(ok?L('تم نسخ تقرير التشخيص','Diagnostics report copied'):L('تعذّر النسخ','Could not copy'),ok?'polite':'assertive'); }; }
   el.onclick=e=>{ const fb=e.target.closest('[data-sfx]'),sb=e.target.closest('[data-ssnd]'); if(fb||sb){ fb?fxToggle(fb.dataset.sfx):sndToggle(sb.dataset.ssnd); hapt(8); const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; return; } const so=e.target.closest('[data-son]'); if(so){ let on=[...(S.sceneOn||['today'])]; const r=so.dataset.son; if(r==='all') on=on.includes('all')?['today']:['all']; else { on=on.filter(x=>x!=='all'); on=on.includes(r)?on.filter(x=>x!==r):[...on,r]; } S.sceneOn=on; save(); const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; return; } const sc=e.target.closest('[data-sec]'); if(sc){ el._sec=sc.dataset.sec; render(); $('#app').scrollTop=0; return; }
     const hj=e.target.closest('[data-hj]'); if(hj){ S.hijriOff=+hj.dataset.hj; save(); const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; return; } if(e.target.closest('[data-qset]')) return quickSetup();
     const p=e.target.closest('[data-pre]'), t=e.target.closest('[data-th]'), s=e.target.closest('[data-set]');
@@ -5759,7 +5761,64 @@ function widgetData(){ const now=new Date(), times=[], nm={fajr:L('الفجر','
 function widgetSync(force){ const P=window.Capacitor?.Plugins?.AtharWidget; if(!P) return; const t=Date.now(); if(!force&&t-WSYNC<20000) return; WSYNC=t; try{ P.update(widgetData()).catch(()=>{}); }catch(e){} try{ const st=pstate(); P.countdown&&P.countdown({on:!!S.liveCd&&!!st,at:st?+st.next[1]:0,title:st?L(`${T(st.next[0])} بعد`,`${T(st.next[0])} in`):'ATHAR',text:cityName()}).catch(()=>{}); }catch(e){} }
 setTimeout(()=>widgetSync(true),1500); setInterval(()=>widgetSync(),60000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) widgetSync(true); });
 { const _save=save; }
-window.__athar2={S,go,render,setPreset,importV61,reciteSheet,alignRecite,scheduleAlerts};
+/* ───────── Global aria-live announcer & local diagnostics (Brief 123) ───────── */
+function atharAnnounce(msg,politeness='polite'){
+  try{
+    if(!msg||typeof document==='undefined'||!document.body) return;
+    const pol=politeness==='assertive'?'assertive':'polite';
+    const id='athar-live-'+pol;
+    let el=document.getElementById(id);
+    if(!el){ el=document.createElement('div'); el.id=id; el.setAttribute('role',pol==='assertive'?'alert':'status'); el.setAttribute('aria-live',pol); el.setAttribute('aria-atomic','true'); el.style.cssText='position:fixed;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none'; document.body.appendChild(el); }
+    el.textContent='';
+    const txt=String(msg);
+    if(typeof requestAnimationFrame==='function') requestAnimationFrame(()=>{ el.textContent=txt; });
+    else setTimeout(()=>{ el.textContent=txt; },20);
+  }catch(_){}
+}
+async function atharDiagText(){
+  const ver=(window.atharDesktop&&window.atharDesktop.version)||window.ATHAR_VER||'3.34.0';
+  const swCache='athar-v4-shell-v102';
+  let atharCaches=[], cacheEntries=0, cacheBytes=0;
+  try{
+    if(typeof caches!=='undefined'){
+      const ks=(await caches.keys()).filter(k=>k.startsWith('athar-'));
+      atharCaches=ks;
+      for(const k of ks){
+        try{ const c=await caches.open(k); const rqs=await c.keys(); cacheEntries+=rqs.length; }catch(_){}
+      }
+    }
+  }catch(_){}
+  let estTxt='unsupported';
+  try{
+    if(navigator.storage&&navigator.storage.estimate){
+      const est=await navigator.storage.estimate();
+      const used=((est.usage||0)/1048576).toFixed(1), quota=((est.quota||0)/1048576).toFixed(0);
+      estTxt=`${used} MB / ${quota} MB`;
+    }
+  }catch(_){}
+  const dlStates=Object.values(S.dlState||{});
+  const dlReady=dlStates.filter(x=>x&&x.status==='ready').length;
+  const dlFail=dlStates.filter(x=>x&&x.status==='failed').length;
+  const streamAu=window.__streamAu;
+  const audioSrc=MP&&MP.active?'recitation-player':(streamAu&&!streamAu.paused?'stream':'idle');
+  const audioState=(MP&&MP.playing)||(streamAu&&!streamAu.paused)?'playing':((MP&&MP.active)||streamAu?'paused':'idle');
+  const audioRec=(MP&&MP.active?mpRec():(streamAu&&!streamAu.paused?S.reciter:''))||'none';
+  const notif=(typeof Notification!=='undefined')?Notification.permission:'unsupported';
+  const routesCount=Object.keys(SCREENS).length;
+  const qirLoaded=!!(window.__athar2&&window.__athar2.QR);
+  return [
+    'ATHAR Diagnostics (local only · no personal data · no telemetry · nothing sent)',
+    `Version: ${ver}`,
+    `SW Cache: ${swCache} (live athar-* caches: ${atharCaches.length}, entries: ${cacheEntries})`,
+    `Routes: ${routesCount} (qiraat module mounted: ${qirLoaded})`,
+    `Platform: ${typeof PLAT==='function'?PLAT():'web'} | Lang: ${S.lang||'en'} | Dir: ${document.documentElement.dir||'ltr'}`,
+    `Audio: source=${audioSrc}, state=${audioState}, reciter=${audioRec}`,
+    `Notifications: ${notif}`,
+    `Storage: estimate=${estTxt} | downloads tracked=${dlStates.length} (ready=${dlReady}, failed=${dlFail})`,
+    `Qiraat drafts flag: ${typeof QIRAAT_DRAFTS_ENABLED!=='undefined'?QIRAAT_DRAFTS_ENABLED:'unknown'}`
+  ].join('\n');
+}
+window.__athar2={S,go,render,setPreset,importV61,reciteSheet,alignRecite,scheduleAlerts,announce:atharAnnounce,diagReport:atharDiagText};
 
 /* Numbers: English digits by default; Arabic-Indic digits only when chosen in Settings → Language → Numbers.
    Converts any Arabic-Indic digits left in fixed text (labels, dates) so the whole app follows the setting.
@@ -6532,7 +6591,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.33.1'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.34.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -7266,7 +7325,7 @@ P280.unshift(['qpage','book',L('مصاحف المدينة المطابقة لل�
 const DL_LIMIT_BYTES=50*1024*1024;
 const DL_JOBS=new Map();
 const dlFmtSize=b=>b>0?(b/1048576).toFixed(1)+' MB':L('الحجم غير معروف','Size unknown');
-function dlSetState(key,patch){ S.dlState=S.dlState||{}; S.dlState[key]=Object.assign({},S.dlState[key]||{},patch,{at:Date.now()}); save(); }
+function dlSetState(key,patch){ S.dlState=S.dlState||{}; const prevSt=(S.dlState[key]||{}).status; S.dlState[key]=Object.assign({},S.dlState[key]||{},patch,{at:Date.now()}); save(); if(patch&&patch.status&&patch.status!==prevSt){ if(patch.status==='ready') atharAnnounce(L('اكتمل التنزيل','Download complete'),'polite'); else if(patch.status==='failed') atharAnnounce(L('فشل التنزيل','Download failed'),'assertive'); else if(patch.status==='cancelled') atharAnnounce(L('أُلغي التنزيل','Download cancelled'),'assertive'); } }
 function dlGetState(key){ const st=(S.dlState||{})[key]; if(!st) return {status:'idle',done:0,total:0,bytes:0,err:''}; if(st.status==='downloading'&&!DL_JOBS.has(key)) return Object.assign({},st,{status:'failed',err:st.err||L('توقف التنزيل قبل اكتماله','Download interrupted before completion')}); return st; }
 function dlConfirm(label,bytes,isBundle){ const need=!!isBundle||(bytes>0&&bytes>DL_LIMIT_BYTES); if(!need) return Promise.resolve(true);
   return new Promise(res=>{ const sz=dlFmtSize(bytes); const w=sheet(L('تأكيد التنزيل','Confirm download'),`<p style="line-height:1.7">${esc(label)}</p><p class="note" style="margin:8px 0 14px">${L('الحجم: ','Size: ')}<b>${esc(sz)}</b>${isBundle?' · '+L('حزمة مصحف كاملة','Whole-mushaf bundle'):''}</p><div class="grid2"><button class="btn s2" data-no>${L('إلغاء','Cancel')}</button><button class="btn" data-yes>${L('بدء التنزيل','Start download')}</button></div>`);
@@ -8662,14 +8721,17 @@ SCREENS.stream=(el)=>{ const R=(typeof RECITERS!=='undefined'?RECITERS:[]);
         <p class="note" style="margin-top:8px">${L('لا توجد مصادر موسيقى أو خوادم جديدة. يتوقف البث بصدق عند نهاية القائمة ما لم تُفعّل التكرار.','No music or new hosts. Queue stops honestly at surah 114 unless loop is enabled.')}</p>
       </div></div>`;
     const stat=$('[data-st-stat]',el);
-    const setMS=()=>{ try{ if('mediaSession' in navigator){ const rObj=R.find(x=>x[0]===rec)||R[0]; navigator.mediaSession.metadata=new MediaMetadata({title:`${rtl()?su[0]:su[1]} · ${s}:${v}`,artist:rObj?(rtl()?(rObj[2]||rObj[1]):rObj[1]):'ATHAR'}); navigator.mediaSession.setActionHandler('play',()=>{ playNow(); draw(); }); navigator.mediaSession.setActionHandler('pause',()=>{ au.pause(); playing=false; draw(); }); navigator.mediaSession.setActionHandler('nexttrack',()=>{ if(s<114){ s++; v=1; } else if(loop){ s=1; v=1; } S.streamS=s; save(); draw(); if(playing) playNow(); }); navigator.mediaSession.setActionHandler('previoustrack',()=>{ s=s>1?s-1:(loop?114:1); v=1; S.streamS=s; save(); draw(); if(playing) playNow(); }); } }catch(_){} };
-    const playNow=()=>{ errMsg=''; try{ const u=typeof ayahURL==='function'?ayahURL(s,v,rec):''; if(!u){ playing=false; errMsg=L('تعذّر تحديد رابط التلاوة','Recitation URL unavailable'); draw(); return; } au.src=u; if(stat) stat.textContent=L('جارٍ التحميل…','Buffering…'); playing=true; setMS(); au.play().then(()=>{ errMsg=''; if(stat) stat.textContent=L('جارٍ التشغيل','Playing'); }).catch(()=>{ playing=false; errMsg=L('تعذّر التشغيل — تحقّق من الاتصال وأعد المحاولة','Playback unavailable — check connection and retry'); draw(); }); }catch(_){ playing=false; errMsg=L('خطأ في التشغيل','Playback error'); draw(); } };
+    const setPos=()=>{ try{ if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&isFinite(au.duration)&&au.duration>0){ navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.max(0,Math.min(au.duration,au.currentTime||0))}); } }catch(_){} };
+    const seekTo=t=>{ if(!isFinite(au.duration)||au.duration<=0) return; au.currentTime=Math.max(0,Math.min(au.duration-0.05,t)); setPos(); };
+    const setMS=()=>{ try{ if('mediaSession' in navigator){ const m=navigator.mediaSession, rObj=R.find(x=>x[0]===rec)||R[0]; m.metadata=new MediaMetadata({title:`${rtl()?su[0]:su[1]} · ${s}:${v}`,artist:rObj?(rtl()?(rObj[2]||rObj[1]):rObj[1]):'ATHAR',album:'ATHAR · أثر',artwork:[192,512].map(z=>({src:new URL(`icons/icon-${z}.png`,document.baseURI).href,sizes:`${z}x${z}`,type:'image/png'}))}); m.playbackState=playing?'playing':'paused'; const H={play:()=>{ if(!playing){ playNow(); draw(); } },pause:()=>{ au.pause(); playing=false; try{ m.playbackState='paused'; }catch(_){} atharAnnounce(L('توقفت التلاوة مؤقتًا','Stream paused'),'polite'); draw(); },stop:()=>{ au.pause(); au.currentTime=0; playing=false; try{ m.playbackState='none'; }catch(_){} atharAnnounce(L('توقفت التلاوة','Stream stopped'),'polite'); draw(); },nexttrack:()=>{ if(s<114){ s++; v=1; } else if(loop){ s=1; v=1; } S.streamS=s; save(); draw(); if(playing) playNow(); },previoustrack:()=>{ s=s>1?s-1:(loop?114:1); v=1; S.streamS=s; save(); draw(); if(playing) playNow(); },seekbackward:d=>seekTo((au.currentTime||0)-(d&&d.seekOffset||10)),seekforward:d=>seekTo((au.currentTime||0)+(d&&d.seekOffset||10)),seekto:d=>{ if(d&&isFinite(d.seekTime)) seekTo(d.seekTime); }}; Object.keys(H).forEach(k=>{ try{ m.setActionHandler(k,H[k]); }catch(_){} }); setPos(); } }catch(_){} };
+    au.ontimeupdate=setPos; au.onloadedmetadata=setPos;
+    const playNow=()=>{ errMsg=''; try{ const u=typeof ayahURL==='function'?ayahURL(s,v,rec):''; if(!u){ playing=false; errMsg=L('تعذّر تحديد رابط التلاوة','Recitation URL unavailable'); atharAnnounce(errMsg,'assertive'); draw(); return; } au.src=u; if(stat) stat.textContent=L('جارٍ التحميل…','Buffering…'); playing=true; setMS(); au.play().then(()=>{ errMsg=''; if(stat) stat.textContent=L('جارٍ التشغيل','Playing'); try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; }catch(_){} atharAnnounce(`${L('تشغيل','Playing')} ${rtl()?su[0]:su[1]} ${s}:${v}`,'polite'); }).catch(()=>{ playing=false; errMsg=L('تعذّر التشغيل — تحقّق من الاتصال وأعد المحاولة','Playback unavailable — check connection and retry'); try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; }catch(_){} atharAnnounce(errMsg,'assertive'); draw(); }); }catch(_){ playing=false; errMsg=L('خطأ في التشغيل','Playback error'); atharAnnounce(errMsg,'assertive'); draw(); } };
     au.onended=()=>{ const totNow=aCount(s); if(v<totNow){ v++; draw(); playNow(); } else if(s<114){ s++; v=1; S.streamS=s; save(); draw(); playNow(); } else if(loop){ s=1; v=1; S.streamS=s; save(); draw(); playNow(); } else { playing=false; draw(); } };
     $('[data-st-rec]',el).onchange=e=>{ rec=e.target.value; S.reciter=rec; save(); if(playing) playNow(); };
     $('[data-st-loop]',el).onchange=e=>{ loop=e.target.checked; S.streamLoop=loop; save(); };
     $('[data-st-prev]',el).onclick=()=>{ s=s>1?s-1:(loop?114:1); v=1; S.streamS=s; save(); draw(); if(playing) playNow(); };
     $('[data-st-next]',el).onclick=()=>{ if(s<114){ s++; v=1; } else if(loop){ s=1; v=1; } S.streamS=s; save(); draw(); if(playing) playNow(); };
-    $('[data-st-play]',el).onclick=()=>{ if(playing){ au.pause(); playing=false; draw(); } else { playNow(); draw(); } };
+    $('[data-st-play]',el).onclick=()=>{ if(playing){ au.pause(); playing=false; try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; }catch(_){} atharAnnounce(L('توقفت التلاوة مؤقتًا','Stream paused'),'polite'); draw(); } else { playNow(); draw(); } };
     const rb=$('[data-st-retry]',el); if(rb) rb.onclick=()=>{ playNow(); draw(); };
     el.querySelectorAll('[data-st-slp]').forEach(b=>b.onclick=()=>{ sleepMin=+b.dataset.stSlp; clearTimeout(sleepT); if(sleepMin>0) sleepT=setTimeout(()=>{ au.pause(); playing=false; sleepMin=0; if(cur.r==='stream') draw(); },sleepMin*60000); draw(); });
   }; draw(); };
