@@ -150,7 +150,6 @@ SCREENS.qiraat = el => {
   ${tile('qpath', {}, 'sparkle', L('طلب العلم: منهج القراءات', 'Seeking knowledge: a qiraʾat path'), L('من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين', 'From tajweed to the major ten, with a local study checklist for the twenty riwayat'))}
   ${tile('qlib', {}, 'book', L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة: النشر، التيسير، إبراز المعاني، غاية النهاية وغيرها', 'Classical books: an-Nashr, at-Taysir, Ibraz al-Maʿani, Ghayat an-Nihayah and more'))}
   ${tile('qsrc', {}, 'flag', L('المصادر والتراخيص', 'Sources and licences'), L('من أين جاء كل نص وتسجيل', 'Where every text and recording comes from'))}
-  ${tile('gw2q', { f: 'qiraat' }, 'download', L('مصاحف القراءات (PDF)', 'Qiraʾat mushafs (PDF)'), L('مصاحف مطبوعة للروايات الأخرى من Way2Quran', 'Printed mushafs for the other riwayat, from Way2Quran'))}
   ${LICENCE()}${DRAFT()}</div>`;
 };
 

@@ -35,12 +35,12 @@
       <div style="border-radius:16px;padding:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="font-size:13px;">${it.title}</strong>
-          <button data-sc-toggle="${idx}" style="padding:4px 10px;border-radius:999px;border:0;font-size:11px;font-weight:700;cursor:pointer;${it.enabled?'background:var(--accent,#E8BC52);color:#1E1B16;':'background:rgba(255,255,255,0.14);color:inherit;'}">${it.enabled?'مفعّل':'متوقف'}</button>
+          <button data-sc-toggle="${idx}" style="padding:4px 10px;border-radius:999px;border:0;font-size:12px;font-weight:700;cursor:pointer;${it.enabled?'background:var(--accent,#E8BC52);color:#1E1B16;':'background:rgba(255,255,255,0.14);color:inherit;'}">${it.enabled?'مفعّل':'متوقف'}</button>
         </div>
-        <div style="font-size:11.5px;opacity:0.75;">التكرار: ${it.freq} · الوقت: ${it.time} · المناسبة: ${it.occasion}</div>
+        <div style="font-size:12px;opacity:0.75;">التكرار: ${it.freq} · الوقت: ${it.time} · المناسبة: ${it.occasion}</div>
         <div style="display:flex;gap:6px;">
-          <button data-sc-share="${idx}" style="flex:1;padding:7px;border-radius:999px;border:0;background:var(--accent,#E8BC52);color:#1E1B16;font-size:11.5px;font-weight:700;cursor:pointer;">مشاركة الآن / نسخ</button>
-          <button data-sc-del="${idx}" style="padding:7px 12px;border-radius:999px;border:0;background:rgba(255,80,80,0.2);color:#fca5a5;font-size:11.5px;cursor:pointer;">حذف</button>
+          <button data-sc-share="${idx}" style="flex:1;padding:7px;border-radius:999px;border:0;background:var(--accent,#E8BC52);color:#1E1B16;font-size:12px;font-weight:700;cursor:pointer;">مشاركة الآن / نسخ</button>
+          <button data-sc-del="${idx}" style="padding:7px 12px;border-radius:999px;border:0;background:rgba(255,80,80,0.2);color:#fca5a5;font-size:12px;cursor:pointer;">حذف</button>
         </div>
       </div>`).join('');
 
