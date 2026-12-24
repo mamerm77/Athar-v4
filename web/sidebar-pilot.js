@@ -33,13 +33,13 @@
     { order: 3,  id: 'adhkar',   route: 'adhkar',     ar: 'الأذكار',          en: 'Adhkar',            icn: '🌙', icon: 'icon-adhkar-3d.webp',           cat: 'daily',     syn: 'adhkar azkar morning evening أذكار صباح مساء', p: { c: 0 } },
     { order: 4,  id: 'qibla',    route: 'qibla',      ar: 'القبلة',           en: 'Qibla',             icn: '🧭', icon: 'icon-qibla-3d.webp',            cat: 'prayer',    syn: 'qibla compass kaaba قبلة بوصلة كعبة' },
     { order: 5,  id: 'tasbih',   route: 'athar',      ar: 'التسبيح',          en: 'Tasbih',            icn: '📿', icon: 'icon-tasbih-3d.webp',           cat: 'daily',     syn: 'tasbih misbaha counter beads تسبيح مسبحة عداد' },
-    { order: 6,  id: 'dua',      route: 'dua',        ar: 'الدعاء والحصن',    en: 'Dua / Hisn',        icn: '🤲', icon: 'icon-dua-hisn-3d.webp',         cat: 'daily',     syn: 'dua hisn fortress supplication دعاء حصن المسلم' },
+    { order: 6,  id: 'dua',      route: 'moods',      ar: 'الدعاء والحصن',    en: 'Dua / Hisn',        icn: '🤲', icon: 'icon-dua-hisn-3d.webp',         cat: 'daily',     syn: 'dua hisn fortress supplication دعاء حصن المسلم' },
     { order: 7,  id: 'khatmah',  route: 'khatmah',    ar: 'الختمة والورد',    en: 'Khatmah / Wird',    icn: '✓',  icon: 'icon-khatmah-3d.webp',          cat: 'quran',     syn: 'khatmah wird plan ختمة ورد خطة' },
     { order: 8,  id: 'hifz',     route: 'hifzstudio', ar: 'الحفظ والتسميع',   en: 'Hifz',              icn: '🧠', icon: 'icon-hifz-3d.webp',             cat: 'quran',     syn: 'hifz memorize tasmee حفظ تسميع مراجعة' },
     { order: 9,  id: 'listen',   route: 'audio',      ar: 'الاستماع',         en: 'Listen',            icn: '🎧', icon: 'icon-listen-3d.webp',           cat: 'quran',     syn: 'listen audio reciter mp3 استماع صوت قارئ' },
     { order: 10, id: 'mushaf',   route: 'reader',     ar: 'المصحف',           en: 'Mushaf',            icn: '🕮', icon: 'icon-mushaf-3d.webp',           cat: 'quran',     syn: 'mushaf reader page مصحف قراءة صفحة' },
     { order: 11, id: 'calendar', route: 'timetable',  ar: 'التقويم الهجري',   en: 'Calendar / Hijri',  icn: '📅', icon: 'icon-calendar-hijri-3d.webp',   cat: 'prayer',    syn: 'calendar hijri timetable تقويم هجري جدول' },
-    { order: 12, id: 'mosques',  route: 'masjids',    ar: 'المساجد',          en: 'Mosques',           icn: '📍', icon: 'icon-mosques-3d.webp',          cat: 'prayer',    syn: 'mosque masjid nearby مساجد مسجد قريب' },
+    { order: 12, id: 'mosques',  route: 'halal',      p: { kind: 'mosque' }, ar: 'المساجد',          en: 'Mosques',           icn: '📍', icon: 'icon-mosques-3d.webp',          cat: 'prayer',    syn: 'mosque masjid nearby مساجد مسجد قريب' },
     { order: 13, id: 'ramadan',  route: 'ramadan',    ar: 'رمضان',            en: 'Ramadan',           icn: '☪',  icon: 'icon-ramadan-3d.webp',          cat: 'prayer',    syn: 'ramadan fasting suhoor iftar رمضان صيام' },
     { order: 14, id: 'zakat',    route: 'zakat',      ar: 'الزكاة والعطاء',   en: 'Zakat / Giving',    icn: '💠', icon: 'icon-zakat-3d.webp',            cat: 'prayer',    syn: 'zakat giving charity sadaqah زكاة صدقة عطاء' },
     { order: 15, id: 'library',  route: 'library',    ar: 'المكتبة',          en: 'Library',           icn: '📚', icon: 'icon-library-3d.webp',          cat: 'learn',     syn: 'library books مكتبة كتب' },
@@ -57,13 +57,13 @@
     { id: 'translation', route: 'wbw',       ar: 'الترجمة والكلمات',   en: 'Translation',      icn: '🌐', icon: 'icon-translation-3d.webp',       cat: 'quran',     sec: 'quran',     syn: 'translation word by word ترجمة كلمة' },
     { id: 'qiraat',      route: 'qiraat',    ar: 'القراءات (مسودة)',  en: 'Qira’at (Draft)',  icn: '📚', icon: 'icon-qiraat-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش', badge: 'draft' },
     { id: 'fawasil',     route: 'fawasil',   ar: 'الفواصل والعلامات', en: 'Fawasil',          icn: '🔖', icon: 'icon-fawasil-3d.webp',           cat: 'quran',     sec: 'quran',     syn: 'fawasil bookmark ribbon فواصل علامة' },
-    { id: 'ocr-align',   route: 'ocr',       ar: 'المسح الضوئي OCR',  en: 'OCR Align',        icn: '⌁',  icon: 'icon-ocr-align-3d.webp',         cat: 'tools',     sec: 'quran',     syn: 'ocr scan align مسح ضوئي' },
+    { id: 'ocr-align',   route: 'qalign',    ar: 'المسح الضوئي OCR',  en: 'OCR Align',        icn: '⌁',  icon: 'icon-ocr-align-3d.webp',         cat: 'tools',     sec: 'quran',     syn: 'ocr scan align مسح ضوئي' },
     // Prayer & Daily extra (1 -> giving)
     { id: 'giving',      route: 'zakat',     ar: 'العطاء والصدقة',    en: 'Giving',           icn: '💚', icon: 'icon-giving-3d.webp',            cat: 'prayer',    sec: 'prayer',    syn: 'giving charity sadaqah عطاء صدقة', p: { tab: 'giving' } },
     // Learn extras (5 -> seerah,tajweed,arabic,kids,trace-writing)
     { id: 'seerah',        route: 'library', ar: 'السيرة النبوية',    en: 'Seerah',           icn: '🌙', icon: 'icon-seerah-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'seerah biography سيرة نبوية', p: { tab: 'seerah' } },
-    { id: 'tajweed',       route: 'learn',   ar: 'التجويد',           en: 'Tajweed',          icn: '🎶', icon: 'icon-tajweed-3d.webp',           cat: 'learn',     sec: 'learn',     syn: 'tajweed rules تجويد أحكام' },
-    { id: 'arabic',        route: 'learn',   ar: 'العربية',           en: 'Arabic',           icn: 'ع',  icon: 'icon-arabic-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'arabic language عربية', p: { tab: 'arabic' } },
+    { id: 'tajweed',       route: 'tajweed', ar: 'التجويد',           en: 'Tajweed',          icn: '🎶', icon: 'icon-tajweed-3d.webp',           cat: 'learn',     sec: 'learn',     syn: 'tajweed rules تجويد أحكام' },
+    { id: 'arabic',        route: 'qaida',   ar: 'العربية',           en: 'Arabic',           icn: 'ع',  icon: 'icon-arabic-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'arabic language عربية', p: { tab: 'arabic' } },
     { id: 'kids',          route: 'kids',    ar: 'الأطفال',           en: 'Kids',             icn: '☆',  icon: 'icon-kids-3d.webp',              cat: 'learn',     sec: 'learn',     syn: 'kids children qaida أطفال قاعدة' },
     { id: 'trace-writing', route: 'trace',   ar: 'التتبّع والخط',     en: 'Trace Writing',    icn: '✎',  icon: 'icon-trace-writing-3d.webp',     cat: 'learn',     sec: 'learn',     syn: 'trace writing calligraphy تتبع خط' },
     // Life & Community extras (5 -> dawah,channels,family-elder,group-khatmah,downloads-storage)
@@ -601,6 +601,39 @@
     if (qtOpen) closeQT(false);
     renderPanel();
   });
+
+  // Brief 174 fix: dock the menu button inside the current page header (next to its own buttons),
+  // so it never covers search/settings; hide it on the Mushaf reader, which has its own toolbar.
+  const READER_RE = /^(reader|printed|spread|majeed|tayiba)$/;
+  function headerHost() {
+    const app = document.getElementById('app');
+    if (!app) return null;
+    const cands = [app.querySelector('.fs-hero-acts'), app.querySelector('.title')];
+    for (const h of cands) if (h && h.offsetParent !== null) return h;
+    return null;
+  }
+  function dockTrigger() {
+    const onReader = READER_RE.test(routeName());
+    const host = onReader ? null : headerHost();
+    if (host) {
+      if (trig.parentNode !== host) host.appendChild(trig);
+      trig.classList.add('sb-inline');
+    } else if (trig.parentNode !== document.body) {
+      document.body.appendChild(trig);
+      trig.classList.remove('sb-inline');
+    } else {
+      trig.classList.remove('sb-inline');
+    }
+    trig.hidden = onReader && !panelOpen;
+  }
+  let dockRaf = 0;
+  const dockSoon = () => { if (dockRaf) return; dockRaf = requestAnimationFrame(() => { dockRaf = 0; dockTrigger(); }); };
+  try {
+    const appEl = document.getElementById('app');
+    if (appEl) new MutationObserver(dockSoon).observe(appEl, { childList: true, subtree: true });
+  } catch (_) {}
+  window.addEventListener('hashchange', dockSoon);
+  setTimeout(dockTrigger, 250);
 
   window.__atharSidebar = { sync: renderPanel, open: openPanel, close: closePanel, isOpen: () => panelOpen };
   window.__atharQuickTools = { open: openQT, close: closeQT, isOpen: () => qtOpen, tools: ALL_TOOLS, canonical20: CANONICAL_20 };
