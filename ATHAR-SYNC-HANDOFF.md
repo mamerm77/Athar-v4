@@ -8,6 +8,12 @@
 - **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
+## Claude Brief 137 — MERGED into `main` (2026-12-24, `3.38.3` / `v112`)
+- **Merged**: `origin/claude/137-deep-test-fixes` (`dd33875cad9a5bc12721ea1e008914478e71cdaf`, base `93b2104` / `3.38.2` / `v111`) reviewed, verified headless, and merged into `main` by Antigravity via `antigravity/137-merge-claude-fixes` (version `3.38.3` / `v112`).
+- **Files changed**: `web/app.js`, `web/v2.css`, `web/qiraat.js`, `web/muslim-plus.js`, `web/sw.js`, small font-size edits in `web/hifz-studio.js`, `web/muslim-tools.js`, `web/quran-majeed.js`, `web/quran-tayiba.js`, `web/share-scheduler.js`, `web/riyad-media.css`, plus version files and `docs/`.
+- **Added**: qira'at practice drill (new `#qdrill` route in `web/qiraat.js`, tile on `#qiraat`, draft-labelled). Routes now `172` app+qiraat / `182` all.
+- **Sync & renumbering**: **Both Claude and Antigravity MUST sync from the new `main` before any writing.** Next `ur`/`id` XL chunk 3 is **Brief 138** (`3.38.4` / `v113`). Next SANAD brief is **Brief 139**.
+
 ## Lock
 - **Status**: `FREE` (released after Brief 121 merge to `main` — `3.31.0` / cache `v97` / routes `148`)
 - **Last holder**: Antigravity (builder; owner: Arwa; manager/QA: Muse)

@@ -134,7 +134,7 @@ const CSS=`
 #qmjsheet .qbrand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:12px;min-width:0}
 #qmjsheet .qbm{width:40px;height:40px;flex:none;border-radius:11px}
 #qmjsheet .qbrand b{display:block;font-size:15px;font-weight:600;line-height:1.2}
-#qmjsheet .qbrand small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--q-muted);margin-top:2px}
+#qmjsheet .qbrand small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--q-muted);margin-top:2px}
 #qmjsheet [data-nav] button,#qmjsheet [data-x]{color:var(--q-ink)!important;background:var(--q-surface)!important;border:1px solid color-mix(in srgb,var(--q-strong) 70%,transparent)!important}
 #qmjsheet .qctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #qmjsheet .qdd{position:relative}
@@ -153,7 +153,7 @@ const CSS=`
 #qmjsheet .qempty{padding:14px;text-align:center;color:var(--q-muted);font-size:13px;margin:0}
 #qmjsheet .qmain{max-width:56rem;margin:0 auto;padding:24px 16px 12rem}
 #qmjsheet .qtop{text-align:center;margin:8px 0 6px}
-#qmjsheet .qjz{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--q-gold);font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+#qmjsheet .qjz{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--q-gold);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
 #qmjsheet .qjz i{display:block;width:44px;height:1px;background:color-mix(in srgb,var(--q-gold) 60%,transparent)}
 #qmjsheet .qsn{font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:30px;font-weight:400;margin:10px 0 2px;line-height:1.6}
 #qmjsheet .qen{margin:0;font-size:14px;font-weight:500} #qmjsheet .qmeta{margin:4px 0 0;font-size:12px;color:var(--q-muted)}
@@ -174,7 +174,7 @@ const CSS=`
 #qmjsheet .qv .qvp{position:absolute;inset-inline-start:8px;top:8px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--q-strong);background:var(--q-surface);color:var(--q-ink);font:inherit;font-size:12px}
 #qmjsheet .qv .qvp:not(:focus){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 #qmjsheet .qtr{direction:ltr;text-align:left;font-size:15px;line-height:1.65;color:var(--q-muted);margin:8px 0 2px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--q-gold) 55%,transparent)}
-#qmjsheet .qfoot{text-align:center;font-size:11px;color:var(--q-muted);margin:40px auto 0;max-width:36rem;line-height:1.6}
+#qmjsheet .qfoot{text-align:center;font-size:12px;color:var(--q-muted);margin:40px auto 0;max-width:36rem;line-height:1.6}
 #qmjsheet .qsk{display:flex;flex-direction:column;gap:18px;margin-top:40px}
 #qmjsheet .qsk i{display:block;height:22px;border-radius:10px;margin-inline-start:auto;background:linear-gradient(90deg,var(--q-line),var(--q-active),var(--q-line));background-size:200% 100%;animation:qsh 1.4s linear infinite}
 @keyframes qsh{to{background-position:-200% 0}}
@@ -191,7 +191,7 @@ const CSS=`
 #qmjsheet .qb.qpp{background:var(--q-forest);color:#fff;border-radius:50%} #qmjsheet .qb.qpp:hover{filter:brightness(1.1)}
 #qmjsheet .qb.sm{width:36px;height:36px}
 #qmjsheet .qspin{animation:qsp 1s linear infinite} @keyframes qsp{to{transform:rotate(360deg)}}
-#qmjsheet .qread{display:none;font-size:11.5px;color:var(--q-muted);line-height:1.3;padding:0 6px;text-align:center;white-space:nowrap}
+#qmjsheet .qread{display:none;font-size:12px;color:var(--q-muted);line-height:1.3;padding:0 6px;text-align:center;white-space:nowrap}
 #qmjsheet .qtoast{position:fixed;left:50%;bottom:8.5rem;transform:translate(-50%,8px);z-index:60;background:var(--q-ink);color:var(--q-canvas);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
 #qmjsheet .qtoast.on{opacity:1;transform:translate(-50%,0)}
 #qmjsheet[dir="rtl"] .qflip{transform:scaleX(-1)}

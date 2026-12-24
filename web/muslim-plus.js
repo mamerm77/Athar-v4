@@ -21,7 +21,11 @@ const safetyCard = () => `<div class="card" style="border-color:var(--accent)"><
 
 /* ───────── 1. Ask ATHAR ───────── */
 let ASK = null;
-async function askState() { if (ASK) return ASK; const r = await getJSON(BASE + '/api/ask', { on: false }); ASK = { on: !!(r && r.on === true) }; return ASK; }
+async function askState() { if (ASK) return ASK;
+  /* 3.38.3: wait at most 4 s for the server; a slow or missing answer shows the sources form now and asks again next time */
+  const ac = window.AbortController ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 4000);
+  let r = null; try { const x = await fetch(BASE + '/api/ask', { cache: 'no-cache', signal: ac ? ac.signal : undefined }); r = x.ok ? await x.json() : { on: false }; } catch (e) { r = null; } clearTimeout(tm);
+  const st = { on: !!(r && r.on === true) }; if (r) ASK = st; return st; }
 const refOK = (s, v) => { const d = D()[s - 1]; return !!(d && v >= 1 && v <= d[4].length); };
 const askCard = (x, i) => `<div class="card"><div class="between"><b dir="auto" style="line-height:1.5">${esc(x.q)}</b><button class="ib" style="width:34px;height:34px;flex:none" data-adel="${i}" aria-label="${L('احذف', 'Delete')}">${ic('close', 14)}</button></div>
   ${x.a ? `<div class="note" style="margin:10px 0 6px;padding:8px 10px;border-radius:10px;background:var(--line)">${ic('flag', 12)} ${L('كتبه ذكاء اصطناعي. ليس فتوى، وقد يخطئ. تحقّق من المصادر واسأل عالمًا مؤهلًا.', 'Written by AI. Not a fatwa, and it can be wrong. Check the sources and ask a qualified scholar.')}</div><p dir="auto" style="white-space:pre-wrap;line-height:1.75">${esc(x.a)}</p>` : ''}
@@ -30,7 +34,7 @@ const askCard = (x, i) => `<div class="card"><div class="between"><b dir="auto" 
 SCREENS.askq = async (el, p = {}) => {
   const H = S.askH = S.askH || [];
   el.innerHTML = `<div class="scr">${title(L('اسأل أثر', 'Ask ATHAR'))}<p class="note">${T('loading')}</p></div>`;
-  const st = await askState(); try { await ensureQuran(); } catch (e) {} if (cur().r !== 'askq') return;
+  const qReady = Promise.resolve().then(() => ensureQuran()).catch(() => {}); const st = await askState(); if (cur().r !== 'askq') return; /* 3.38.3: the form shows without waiting for the Qur'an text */
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('اسأل أثر', 'Ask ATHAR'), st.on ? L('إجابات بالذكاء الاصطناعي مع مصادرها، وليست فتوى', 'AI answers with their sources. Not a fatwa') : L('يدلّك على الآيات والأدعية والسنن بمصادرها', 'Points you to ayahs, du‘as and sunnahs with their sources'))}
    <form data-af class="card"><label class="note" for="askin">${L('سؤالك', 'Your question')}</label><textarea id="askin" class="field" data-aq rows="3" maxlength="500" dir="auto" style="margin:6px 0 10px;width:100%" placeholder="${L('مثلًا: كيف أصبر عند البلاء؟', 'For example: how do I stay patient in hardship?')}">${esc(p.q || '')}</textarea><button class="btn w" data-ago>${ic('sparkle', 16)} ${st.on ? L('اسأل', 'Ask') : L('اعرض المصادر', 'Show sources')}</button>
    <p class="note" style="margin-top:8px">${st.on ? L('يُرسَل سؤالك وحده إلى خادم أثر ليكتب الإجابة، ولا يُحفظ هناك. تُحفظ أسئلتك على جهازك فقط.', 'Only your question is sent to ATHAR’s server to write the answer, and it is not kept there. Your questions are saved on this device only.') : L('إجابات الذكاء الاصطناعي غير مفعّلة في هذه النسخة، فتظهر لك المصادر نفسها. لا يكتب التطبيق فتوى.', 'AI-written answers are switched off in this version, so you get the sources themselves. The app never writes a fatwa.')}</p></form>
@@ -41,6 +45,7 @@ SCREENS.askq = async (el, p = {}) => {
     e.preventDefault(); const q = $('[data-aq]', el).value.trim().slice(0, 500); if (q.length < 3) { toast(L('اكتب سؤالًا أوضح', 'Type a fuller question')); return; }
     if (CRISIS.test(q)) { R.innerHTML = safetyCard(); return; }
     if (!st.on) return go('tguide', { q });
+    await qReady;
     const b = $('[data-ago]', el); b.disabled = true; R.innerHTML = `<p class="note">${L('يكتب الإجابة…', 'Writing the answer…')}</p>`;
     let r = null; try { const x = await fetch(BASE + '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, lang: S.lang }) }); r = await x.json().catch(() => null); if (!x.ok) r = { error: (r && r.error) || 'server' }; } catch (e2) { r = { error: 'offline' }; }
     b.disabled = false; if (cur().r !== 'askq') return;
@@ -163,7 +168,7 @@ if (SCREENS.journal && window.indexedDB) { const _jo = SCREENS.journal; SCREENS.
     box.innerHTML = `<div class="between"><b>${L('صورة اليوم', 'Photo of the day')}</b><span class="note">${L('على جهازك فقط', 'On this device only')}</span></div>
      ${b ? `<button data-ph="${k}" style="all:unset;cursor:pointer;display:block;margin-top:10px"><img src="${urlOf(k, b)}" alt="${L('صورة اليوم', 'Today’s photo')}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;display:block"></button>` : ''}
      <label class="btn ${b ? 's2 ' : ''}w" style="margin-top:10px;cursor:pointer">${ic('image', 16)} ${b ? L('غيّر صورة اليوم', 'Change today’s photo') : L('أضف صورة اليوم', 'Add today’s photo')}<input type="file" accept="image/*" data-phin hidden></label>
-     ${past.length ? `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px">${past.map((x, i) => pastB[i] ? `<button data-ph="${x}" style="all:unset;cursor:pointer;flex:none;text-align:center"><img src="${urlOf(x, pastB[i])}" alt="${esc(x)}" style="width:64px;height:64px;object-fit:cover;border-radius:10px;display:block"><span class="note" style="font-size:11px">${esc(new Date(x + 'T12:00').toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }))}</span></button>` : '').join('')}</div>` : ''}
+     ${past.length ? `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px">${past.map((x, i) => pastB[i] ? `<button data-ph="${x}" style="all:unset;cursor:pointer;flex:none;text-align:center"><img src="${urlOf(x, pastB[i])}" alt="${esc(x)}" style="width:64px;height:64px;object-fit:cover;border-radius:10px;display:block"><span class="note" style="font-size:12px">${esc(new Date(x + 'T12:00').toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }))}</span></button>` : '').join('')}</div>` : ''}
      <p class="note" style="margin-top:8px">${L('لا تُرفع الصور ولا تدخل في النسخ الاحتياطي.', 'Photos are never uploaded and are not part of backups.')}</p>`;
     $('[data-phin]', box).onchange = async e => { const f = e.target.files && e.target.files[0]; if (!f) return; try { await photoPut(k, await shrink(f)); hapt(12); toast(T('saved')); } catch (er) { toast(L('تعذّر حفظ الصورة', 'The photo could not be saved')); } paint(); };
     box.querySelectorAll('[data-ph]').forEach(btn => btn.onclick = async () => { const d = btn.dataset.ph, bb = await photoGet(d).catch(() => null); if (!bb) return; const w = sheet(new Date(d + 'T12:00').toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), `<img src="${urlOf(d, bb)}" alt="" style="width:100%;border-radius:12px;display:block"><button class="btn s2 w" data-phdel style="margin-top:10px">${L('احذف الصورة', 'Delete the photo')}</button>`); $('[data-phdel]', w).onclick = async () => { await photoDel(d).catch(() => {}); const x = w.querySelector('[data-x]'); if (x) x.click(); toast(L('حُذفت', 'Deleted')); paint(); }; });

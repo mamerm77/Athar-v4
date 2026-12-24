@@ -26,7 +26,7 @@ const STRICT={lenient:.6,normal:.7,strict:.82};
 
 /* ───────── style (once) ───────── */
 function style(){ if(document.getElementById('hs-css')) return; const st=document.createElement('style'); st.id='hs-css'; st.textContent=`
-.hs-new{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--accent);color:var(--accentInk,#fff);vertical-align:middle;margin-inline-start:6px}
+.hs-new{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--accent);color:var(--accentInk,#fff);vertical-align:middle;margin-inline-start:6px}
 .hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .hs-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;min-height:96px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .hs-tile b{font-size:15px}.hs-tile .note{font-size:12.5px;line-height:1.4}
@@ -408,7 +408,7 @@ MODES.map=(el,p)=>{ const mem=C.S.hz.mem; if(p.s){ const s=+p.s, n=nAy(s), ks=ra
    <div class="card noshx"><p style="line-height:1.55">${L('كل مربع سورة. اللون يبين قوة حفظك اليوم، محسوبًا من فترات المراجعة ونتائج التسميع؛ والخط السفلي يبين كم حفظت منها.','Each square is a surah. The colour shows how strong it is today, from your review gaps and tasmee’ results; the bar shows how much of it you know.')} ${NEW()}</p>
    ${soon?`<p class="note" style="margin-top:6px">${L(`${num(soon)} آية ستضعف خلال أسبوع إن لم تراجعها.`,`${soon} ayahs will fade within a week unless you review them.`)}</p>`:''}
    <div class="hs-chiprow note" style="margin-top:8px">${[[.95,L('قوي','strong')],[.85,''],[.7,''],[.5,''],[.2,L('ضعيف','weak')]].map(([r,t])=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:12px;height:12px;border-radius:3px;background:${colFor(r)}"></i>${t}</span>`).join('')}</div></div>
-   <div class="hs-map" dir="rtl">${cells.map(x=>`<button class="hs-cell" data-s="${x.s}" style="background:${x.c?colFor(x.r)+'33':'transparent'};border-color:${x.c?colFor(x.r):'var(--line)'}" aria-label="${esc(sn(x.s))}: ${num(x.c)} / ${num(x.n)}"><b>${num(x.s)}</b><span style="font-size:10px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(sn(x.s))}</span><i style="display:block;height:3px;border-radius:2px;background:${x.c?colFor(x.r):'var(--line)'};width:${Math.round(x.c/x.n*100)}%;align-self:flex-start"></i></button>`).join('')}</div></div>`;
+   <div class="hs-map" dir="rtl">${cells.map(x=>`<button class="hs-cell" data-s="${x.s}" style="background:${x.c?colFor(x.r)+'33':'transparent'};border-color:${x.c?colFor(x.r):'var(--line)'}" aria-label="${esc(sn(x.s))}: ${num(x.c)} / ${num(x.n)}"><b>${num(x.s)}</b><span style="font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(sn(x.s))}</span><i style="display:block;height:3px;border-radius:2px;background:${x.c?colFor(x.r):'var(--line)'};width:${Math.round(x.c/x.n*100)}%;align-self:flex-start"></i></button>`).join('')}</div></div>`;
   el.onclick=e=>{ const b=e.target.closest('[data-s]'); if(b) C.go('hifzstudio',{m:'map',s:+b.dataset.s}); }; };
 
 /* ───────── REVISE IN YOUR PRAYERS (NEW) ───────── */
