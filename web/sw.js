@@ -19,6 +19,8 @@ const SHELL_ASSETS = [
   './v2.css',
   './sidebar-pilot.css',
   './sidebar-pilot.js',
+  './crystal-nav.css',
+  './crystal-nav.js',
   './icons3d/icon-quran-3d.webp',
   './icons3d/icon-prayers-3d.webp',
   './icons3d/icon-adhkar-3d.webp',

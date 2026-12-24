@@ -1,0 +1,36 @@
+/* Crystal navigator: S.nav = crystal | pearl. See crystal-nav.js */
+.cnav{position:absolute;left:6px;right:6px;max-width:560px;margin:0 auto;bottom:calc(5px + env(safe-area-inset-bottom) * .6);height:63px;border-radius:25px;padding:5px;display:flex;gap:4px;background:linear-gradient(180deg,rgba(28,30,46,.64),rgba(14,16,30,.54));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.3),0 18px 34px -14px rgba(0,0,0,.6)}
+.cnav::after{content:"";position:absolute;left:0;bottom:0;width:120px;height:2px;margin-left:-60px;transform:translateX(var(--x,-200px));background:radial-gradient(closest-side,#fff,transparent);pointer-events:none;transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.cnav button{flex:1 1 0;min-width:0;position:relative;border-radius:20px;padding:3px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:12px;line-height:1.2;white-space:nowrap;transition:transform .28s cubic-bezier(.3,1.6,.5,1),background-color .3s,box-shadow .3s,color .25s}
+.cnav button svg{width:21px;height:21px;flex:none}
+.cnav button::after{content:"";width:14px;height:3px;border-radius:3px;background:currentColor;opacity:.25;flex:none}
+.cnav.in button{animation:cnpop .5s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes cnpop{from{opacity:0;transform:translateY(18px) scale(.8)}}
+.cnav.crystal button{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:linear-gradient(165deg,rgba(255,255,255,.3),rgba(255,255,255,.07) 55%,rgba(255,255,255,.15));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.2),0 5px 10px -4px rgba(0,0,0,.5)}
+.cnav.pearl button{color:#1a2036;background:linear-gradient(165deg,#fff 8%,#eceef4 55%,#d3d8e4);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 5px rgba(60,70,110,.24),inset 0 0 0 1px rgba(255,255,255,.7),0 5px 9px -3px rgba(0,0,0,.5)}
+#nav .cnav button[aria-selected=true]{color:#fff;transform:translateY(1.5px) scale(.965);background:linear-gradient(180deg,rgba(8,10,22,.78),rgba(40,45,72,.72));box-shadow:inset 0 3px 8px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.16),0 1px 0 rgba(255,255,255,.25)}
+#nav .cnav button[aria-selected=true]::after{opacity:1;background:#f0c766;box-shadow:0 0 8px #f0c766}
+.cnav button:not([aria-selected=true]):active{transform:translateY(2px) scale(.96)}
+/* long labels on a narrow phone: keys share the width by label length */
+.cnav.fit{gap:3px}.cnav.fit button{flex:1 1 auto;min-width:40px;padding-inline:1px}
+@media(hover:hover){.cnav button:not([aria-selected=true]):hover{transform:translateY(-2px)}}
+.cnav button:focus-visible,#cdial button:focus-visible{outline:3px solid #f0c766;outline-offset:2px}
+#cdial{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:rgba(6,8,24,.46);opacity:0;transition:opacity .25s;touch-action:none;color:#fff}
+#cdial.on{opacity:1}#cdial button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#cdial svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cd-box{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12vh}
+.cd-dial{position:relative;width:308px;height:308px;transform:translateY(60px) scale(.6) rotate(-25deg);transition:transform .55s cubic-bezier(.2,1.3,.4,1)}
+#cdial.on .cd-dial{transform:none}
+.cd-disc{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(16,18,34,.3) 52%,rgba(46,50,76,.76) 54%,rgba(20,22,40,.74) 98%);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 10px 22px -8px rgba(255,255,255,.4),inset 0 -10px 20px -8px rgba(255,255,255,.18),0 28px 50px -18px rgba(0,0,0,.7)}
+#cdial .cd-t{position:absolute;inset:0;width:100%;height:100%;stroke:#fff;stroke-width:1.3}
+#cdial .cd-it{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center;border-radius:50%}.cd-it svg{width:22px;height:22px}
+#cdial .cd-core{position:absolute;inset:80px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#343a5c,#0d1022 75%);box-shadow:0 0 0 7px rgba(255,255,255,.13),0 0 0 8.5px rgba(255,255,255,.4),inset 0 8px 18px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.cd-core b{font-size:17px;max-width:84px;text-align:center}.cd-core small{font-size:13px;font-weight:600;color:#c9cee8}
+#cdial .cd-lens{position:absolute;left:50%;top:4px;width:66px;height:66px;margin-left:-33px;border-radius:50%;color:#1a2036;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff,#fff3d6 62%,#f3d597);box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 26px 4px rgba(255,222,150,.6),inset 0 -4px 8px rgba(170,120,30,.25)}.cd-lens svg{width:28px;height:28px}
+#cdial .cd-st{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;font-size:24px;line-height:1}#cdial .cd-st.a{left:72px}#cdial .cd-st.b{right:72px}
+.cd-row{display:flex;gap:10px}#cdial .cd-row button{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:rgba(20,24,48,.8);font-weight:700;font-size:15px}
+.cd-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:560px){.cd-box{flex-direction:row;padding-top:0}.cd-row{flex-direction:column}}@media(max-height:330px){.cd-dial{zoom:.8}}
+body.cn-lite .cnav{background:#171b34;-webkit-backdrop-filter:none;backdrop-filter:none}body.cn-lite .cnav.crystal button{background:#343b60}body.cn-lite #nav .cnav button[aria-selected=true]{background:#0a0d1e}body.cn-lite .cd-disc{background:#20253f;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.nomotion .cnav,body.nomotion .cnav *,body.nomotion .cnav::after,body.nomotion .cnav *::after,body.nomotion #cdial,body.nomotion #cdial *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.cnav *,.cnav::after,#cdial,#cdial *{animation:none!important;transition:none!important}}
