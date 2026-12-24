@@ -70,16 +70,14 @@
     ov.onclick = e => {
       if (moved) return; const q = s => e.target.closest(s);
       if (q('.cd-st')) return turn(+q('.cd-st').dataset.n); if (q('.cd-it')) return pick(+q('.cd-it').dataset.i);
-      if (q('.cd-lens,.cd-core')) return use(); if (q('.cd-full')) { close(false); const b = document.querySelector('[data-sb-trigger]'); if (b) { pass = true; b.click(); } return; }
+      if (q('.cd-lens,.cd-core')) return use(); if (q('.cd-full')) { close(false); const m = window.__atharSidebar; if (m) m.open(); return; }
       if (q('.cd-x') || !q('.cd-dial,.cd-row')) close();
     };
   }
-  function close(focus = true) { if (!ov) return; const o = ov; ov = null; grab = null; cancelAnimationFrame(raf); o.classList.remove('on'); o.inert = true; setTimeout(() => o.remove(), still() ? 0 : 260); if (focus && back && back.isConnected) back.focus({ preventScroll: true }); }
+  function close(focus = true) { if (!ov) return; const o = ov; ov = null; grab = null; cancelAnimationFrame(raf); o.classList.remove('on'); o.inert = true; setTimeout(() => o.remove(), still() ? 0 : 260); if (focus) { const b = back && back.isConnected ? back : document.querySelector('[data-sb-trigger]'); if (b) b.focus({ preventScroll: true }); } }
 
-  let pass = false;
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-sb-trigger]'); if (!b) return;
-    if (pass) { pass = false; return; }
     const r = A().cur ? A().cur().r : ''; if (!on() || READ.test(r)) return;
     e.preventDefault(); e.stopImmediatePropagation(); open();
   }, true);
