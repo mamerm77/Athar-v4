@@ -25,15 +25,4 @@
     "completedAt": "2026-12-24T21:33:00+04:00",
     "docsToolingOnly": false
   }
-  "lastCompleted": {
-    "brief": "165d",
-    "title": "Scoped unicode-bidi:isolate for hadith/library refs (3.39.33/v147)",
-    "holder": "antigravity",
-    "branch": "antigravity/165d-hadith-bidi",
-    "baseCommit": "b38991b5ee2d9cc344cd4543811ea8b82910f2bb",
-    "appVersion": "3.39.33",
-    "swCache": "v147",
-    "completedAt": "2026-12-24T21:04:00+04:00",
-    "docsToolingOnly": false
-  }
 }
