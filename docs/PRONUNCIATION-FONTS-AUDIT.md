@@ -50,3 +50,11 @@ Every selectable font in `#fonts` (`SCREENS.fonts`) is locally bundled in `web/f
 | **Recitation Check Aid** | `reciteSheet`, `#hifzstudio`, `#coach` | Browser/device speech recognition (`ar-SA`) + self-recorded comparison | Explicitly labelled as a non-scholar, non-tajweed study aid that never replaces a qualified teacher or grants ijaza. |
 | **Adhkar / Du'a Device TTS** | `#adhkar` (`[data-sayz]`), `dlBar` (`dlRead`), `[data-msay]`, `#fonts` | Browser `window.speechSynthesis` (`ar-SA`) | Explicitly labelled **"Device TTS for Adhkar (Non-Qur'an)"** and governed by persisted disable toggle `S.adhkarTTS` (`[data-adhkar-tts]`). Turning it off immediately cancels speech and disables TTS buttons. |
 | **Translation Read-Aloud** | `mpSpeak` in `MP` | Browser `window.speechSynthesis` (`en`, `ur`, `id`, `fr`, `es`, `tr` only) | Speaks non-Arabic translation text only after human Arabic recitation; never speaks Arabic Qur'an. |
+
+---
+
+## 3. Brief 124 Delta Check (vs Brief 121)
+
+- **Already shipped in Brief 121 (no duplicate work)**: `#fonts` studio, 12 verified bundled Arabic/Qur'an fonts, `Simple`/`Student` UX toggle, `S.adhkarTTS` disable toggle (`[data-adhkar-tts]`), human-reciter-first policy.
+- **Only delta since Brief 121**: `QIRAAT_DRAFTS_ENABLED = true` (Brief 126, owner approval 2026-12-24) now exposes the 7 KFGQPC qira'at `.ttf` fonts strictly inside draft-labelled qira'at routes (`uncertified-draft-labelled`). The 6 unavailable calligraphic/regional scripts (Mushaf Kufi, vocalized Ruq'ah, Thuluth, Diwani, Maghrebi, IndoPak Qur'an Nastaliq) and isolated per-word synthetic audio remain **gated (`visible: false`)** — tracked in [gated-manifest.json](gated-manifest.json).
+
