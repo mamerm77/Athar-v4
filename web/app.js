@@ -25,7 +25,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.17', APP_BUILD='153+758bfd5', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.18', APP_BUILD='154+fa30143', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -225,6 +225,8 @@ Object.assign(XL.ur,{'Local Group Khatmah (No Account)':'مقامی اجتماع
 Object.assign(XL.id,{'Local Group Khatmah (No Account)':'Khatam Grup Lokal (Tanpa Akun)','Local group board':'Papan grup lokal','Family & Elder Mode':'Mode Keluarga & Lansia','Family & elder mode':'Mode keluarga & lansia','Create local board':'Buat papan lokal','Fair divide':'Bagi rata','Rotate +1 for next round':'Putar +1 putaran berikut','Copy gentle update':'Salin pesan lembut','Share via WhatsApp (prefilled text only)':'Bagikan ke WhatsApp (teks saja)','Export board code':'Ekspor kode papan','Import board code':'Impor kode papan','Elder mode':'Mode lansia','Open Today’s Wird':'Buka Wirid Hari Ini','Mark Wird Done':'Tandai Wirid Selesai','Print progress':'Cetak progres','Voice-first SANAD':'SANAD suara dulu','Add proxy profile':'Tambah profil wali','Delete board':'Hapus papan','Claim':'Ambil','Release':'Lepas','Rescue gently':'Alihkan dengan lembut'});
 Object.assign(XL.ur,{'Athar Trace: Ayahs (Draft)':'اثرِ خط: آیات کی مشق (مسودہ)','Athar Trace: Ayah practice (Draft)':'اثرِ خط: آیات کی مشق (مسودہ)','1. Trace':'1. ٹریس کریں','2. Copy beside':'2. ساتھ نقل کریں','3. Recall':'3. یاد سے لکھیں','Peek':'جھلک','Hide':'چھپائیں','Kids large mode':'بچوں کا بڑا موڈ','Undo stroke':'آخری لکیر واپس','Print worksheet':'ورک شیٹ پرنٹ کریں','Arabic letter tracing':'عربی حروف کی مشق','Prayer-phase journey':'نماز کے مراحل کا سفر','1. Wudu':'1. وضو','2. Masjid / Prepare':'2. مسجد / تیاری','3. Prayer':'3. نماز','4. Qur’an':'4. قرآن','5. Tasbih':'5. تسبیح','Current':'موجودہ'});
 Object.assign(XL.id,{'Athar Trace: Ayahs (Draft)':'Athar Trace: Ayat (Draf)','Athar Trace: Ayah practice (Draft)':'Athar Trace: Latihan ayat (Draf)','1. Trace':'1. Jiplak','2. Copy beside':'2. Salin di samping','3. Recall':'3. Ingatan','Peek':'Intip','Hide':'Sembunyikan','Kids large mode':'Mode besar anak','Undo stroke':'Urungkan goresan','Print worksheet':'Cetak lembar kerja','Arabic letter tracing':'Latihan huruf Arab','Prayer-phase journey':'Perjalanan fase salat','1. Wudu':'1. Wudu','2. Masjid / Prepare':'2. Masjid / Persiapan','3. Prayer':'3. Salat','4. Qur’an':'4. Al-Qur’an','5. Tasbih':'5. Tasbih','Current':'Saat ini'});
+Object.assign(XL.ur,{'Qur’an Text-Alignment (Local OCR)':'قرآن متن مطابقت (مقامی OCR)','Match pasted text':'چسپاں متن ملائیں','Local image preview':'مقامی تصویر کا پیش منظر','Clear preview':'پیش منظر صاف کریں','Overlap estimate':'مماثلت کا اندازہ','Open in Reader':'قاری میں کھولیں','Word-by-word':'لفظ بہ لفظ','AR-first Ayah Card Creator':'عربی ترجیحی آیت کارڈ بنانے والا','Save private draft':'نجی مسودہ محفوظ کریں','Download PNG':'PNG ڈاؤن لوڈ کریں','Share card':'کارڈ شیئر کریں','Private by default':'بنیادی طور پر نجی'});
+Object.assign(XL.id,{'Qur’an Text-Alignment (Local OCR)':'Pencocokan Teks Al-Qur’an (OCR Lokal)','Match pasted text':'Cocokkan teks tempelan','Local image preview':'Pratinjau gambar lokal','Clear preview':'Hapus pratinjau','Overlap estimate':'Perkiraan kecocokan','Open in Reader':'Buka di Pembaca','Word-by-word':'Kata demi kata','AR-first Ayah Card Creator':'Pembuat Kartu Ayat (Utama Arab)','Save private draft':'Simpan draf pribadi','Download PNG':'Unduh PNG','Share card':'Bagikan kartu','Private by default':'Pribadi secara bawaan'});
 Object.assign(XL.ur,{'In the same currency as your amounts. A jeweller or bank can tell you today’s price.':'اسی کرنسی میں جس میں آپ نے اپنی رقم لکھی ہے۔ آج کا بھاؤ کسی جوہری یا بینک سے معلوم کریں۔','Enter today’s price above':'اوپر آج کا بھاؤ درج کریں','Zakat al-Fitr and Fidya':'زکوٰۃ الفطر اور فدیہ','Zakat al-Fitr':'زکوٰۃ الفطر','Given for each person you support, before the Eid prayer. Scholars differ on giving food or its value in money; follow what your local religious authority announces.':'ہر اس فرد کی طرف سے جن کی کفالت آپ کے ذمے ہے، عید کی نماز سے پہلے ادا کریں۔ اناج یا اس کی قیمت دینے میں علماء کا اختلاف ہے؛ اپنے مقامی دینی ادارے کے اعلان پر عمل کریں۔','People':'افراد','Amount per person':'فی فرد رقم','local amount':'مقامی رقم','Currency':'کرنسی','Written by ATHAR':'اثر کی تحریر','Fidya':'فدیہ','For someone who cannot fast because of old age or a lasting illness: feeding one person in need for each day. Ask a scholar about your own situation.':'اس شخص کے لیے جو بڑھاپے یا دائمی بیماری کی وجہ سے روزہ نہیں رکھ سکتا: ہر دن ایک مسکین کو کھانا کھلانا۔ اپنی صورت حال کے بارے میں کسی عالم سے پوچھیں۔','Al-Baqarah 2:184':'البقرہ 2:184','Days':'دن','Cost of one day’s meal':'ایک دن کے کھانے کی قیمت','Zakat calculator':'زکوٰۃ کیلکولیٹر','Sadaqa ledger':'صدقہ کا رجسٹر','Private, on this device':'نجی، اسی آلے پر','For whom or what (optional)':'کس کے لیے یا کس مقصد کے لیے (اختیاری)','Amount (optional)':'رقم (اختیاری)','Log it':'درج کریں','gifts':'عطیات','Sadaqa':'صدقہ','Nothing yet. This ledger stays with you alone.':'ابھی کچھ نہیں۔ یہ رجسٹر صرف آپ کے پاس رہتا ہے۔','Nothing in this ledger is uploaded or shared.':'اس رجسٹر کی کوئی چیز اپ لوڈ یا شیئر نہیں کی جاتی۔'});
 Object.assign(XL.id,{'In the same currency as your amounts. A jeweller or bank can tell you today’s price.':'Dalam mata uang yang sama dengan jumlah Anda. Toko emas atau bank dapat memberi tahu harga hari ini.','Enter today’s price above':'Masukkan harga hari ini di atas','Zakat al-Fitr and Fidya':'Zakat Fitrah dan Fidyah','Zakat al-Fitr':'Zakat Fitrah','Given for each person you support, before the Eid prayer. Scholars differ on giving food or its value in money; follow what your local religious authority announces.':'Diberikan untuk setiap orang yang Anda tanggung, sebelum salat Id. Ulama berbeda pendapat antara makanan pokok atau nilainya dalam uang; ikuti ketetapan lembaga agama setempat.','People':'Jumlah orang','Amount per person':'Jumlah per orang','local amount':'nominal setempat','Currency':'Mata uang','Written by ATHAR':'Ditulis oleh ATHAR','Fidya':'Fidyah','For someone who cannot fast because of old age or a lasting illness: feeding one person in need for each day. Ask a scholar about your own situation.':'Bagi yang tidak mampu berpuasa karena usia lanjut atau sakit menahun: memberi makan satu orang miskin untuk setiap hari. Tanyakan kepada ulama tentang kondisi Anda.','Al-Baqarah 2:184':'Al-Baqarah 2:184','Days':'Jumlah hari','Cost of one day’s meal':'Biaya makan satu hari','Zakat calculator':'Kalkulator zakat','Sadaqa ledger':'Catatan sedekah','Private, on this device':'Pribadi, di perangkat ini','For whom or what (optional)':'Untuk siapa atau apa (opsional)','Amount (optional)':'Jumlah (opsional)','Log it':'Catat','gifts':'pemberian','Sadaqa':'Sedekah','Nothing yet. This ledger stays with you alone.':'Belum ada catatan. Buku ini hanya tersimpan untuk Anda sendiri.','Nothing in this ledger is uploaded or shared.':'Tidak ada isi catatan ini yang diunggah atau dibagikan.'});
 /* Brief 128 XL core drafts — builder-generated, pending native-speaker review (no sacred text translation). */
@@ -12064,12 +12066,12 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('.card').innerText)" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT_DRAFTS_ENABLED?[['qiraat','library',L('الجامع للقراءات العشر (مسودة)','Ten Qiraʾat Hub (Draft)')],['qpath','sparkle',L('منهج دراسة القراءات (مسودة)','Qiraʾat Study Path (Draft)')]]:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['gkhatmah','users',L('ختمة جماعية محلية (بلا حساب)','Local Group Khatmah (No Account)')],['family','heart',L('وضع العائلة وكبار السن','Family & Elder Mode')],['atrace','type',L('أثر الخط: تتبّع الآيات (مسودة)','Athar Trace: Ayahs (Draft)')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT_DRAFTS_ENABLED?[['qiraat','library',L('الجامع للقراءات العشر (مسودة)','Ten Qiraʾat Hub (Draft)')],['qpath','sparkle',L('منهج دراسة القراءات (مسودة)','Qiraʾat Study Path (Draft)')]]:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['gkhatmah','users',L('ختمة جماعية محلية (بلا حساب)','Local Group Khatmah (No Account)')],['family','heart',L('وضع العائلة وكبار السن','Family & Elder Mode')],['atrace','type',L('أثر الخط: تتبّع الآيات (مسودة)','Athar Trace: Ayahs (Draft)')],['qalign','search',L('مطابقة نص القرآن (OCR محلي)','Qur’an Text-Alignment (Local OCR)')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
   GOLD.forEach(([r,i,n])=>{ if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
-  const G=[['read',L('اقرأ','Read'),/^(quran|printed|reader|majeed|tayiba|golden|khatmah|gkhatmah|atrace|review|mistakes|hifz|playlist|gw2q|mushaf|gmedia|tajweed|word|roots|gx|verse|heart|ayah|plan(?!ner)|search|rhythm|coach|audio)/],
+  const G=[['read',L('اقرأ','Read'),/^(quran|printed|reader|majeed|tayiba|golden|khatmah|gkhatmah|atrace|qalign|review|mistakes|hifz|playlist|gw2q|mushaf|gmedia|tajweed|word|roots|gx|verse|heart|ayah|plan(?!ner)|search|rhythm|coach|audio)/],
     ['pray',L('صلِّ','Pray'),/^(prayers|qibla|hcal|galerts|alerts|masjid|blessed|bless|forbidden|fajr|jumu|ramadan|fast|eid|takbir|sun|tracker|salah|sacred|reminders|place|letter)/],
     ['remember',L('اذكر','Remember'),/^(athar|ist|tasbih|adhkar|dhikr|rabbana|ruqyah|calm|walk|car|race|badges|gbadges|levels|gstats|names|dua|hisn|nightly|muhasaba|prayfor|gift|planner|legacy|grove|reflect|journal|pause)/],
     ['learn',L('تعلّم','Learn'),/^(library|glib|gcat|gbook|qaida|gkids|stories|kids|seerah|hadith|tafsir|learn|lesson|madhab|fitr|dawah|qiraat|qpath)/]];
@@ -12085,7 +12087,7 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT
   const isStudent=(S.uiMode||'simple')==='student';
   const SIMPLE_ORDER=['flow','fonts','quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','profile','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
-  const MORE_SYN={qpath:'sharia student study path qiraat path seeking knowledge checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات شرعي شريعة مسودة',qiraat:'ten readings riwayat qiraah sharia القراءات العشر روايات رواية مسودة',gkhatmah:'group khatmah board local family juz slots ختمة جماعية لوحة الختمة تقسيم الأجزاء',family:'elder senior parents proxy large print family كبار السن الوالدين العائلة خط كبير طباعة',atrace:'athar trace ayah tracing writing worksheet calligraphy kids أثر الخط تتبع الآيات كتابة تدريب مسودة'};
+  const MORE_SYN={qpath:'sharia student study path qiraat path seeking knowledge checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات شرعي شريعة مسودة',qiraat:'ten readings riwayat qiraah sharia القراءات العشر روايات رواية مسودة',gkhatmah:'group khatmah board local family juz slots ختمة جماعية لوحة الختمة تقسيم الأجزاء',family:'elder senior parents proxy large print family كبار السن الوالدين العائلة خط كبير طباعة',atrace:'athar trace ayah tracing writing worksheet calligraphy kids أثر الخط تتبع الآيات كتابة تدريب مسودة',qalign:'ocr text alignment match ayah photo image preview paste arabic folding مطابقة نص قرآن صورة تعرف'};
   const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]+' '+(MORE_SYN[x[0]]||'')).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
     if(simple&&!qw.length){ const byR=new Map(list.map(x=>[x[0],x])); const core=SIMPLE_ORDER.map(r=>byR.get(r)).filter(Boolean); $('[data-ml]',el).innerHTML=core.length?`<div class="eyebrow" style="margin:16px 4px 8px">${L('الأساسيات','Essentials')}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${core.map(tile).join('')}</div>`:''; return; }
@@ -12139,7 +12141,7 @@ SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; 
   else if(sec==='data') h=`<div class="card" style="padding-top:4px;padding-bottom:4px">${row('account','users',L('الحساب والنسخ الاحتياطي','Account and backup'))}${window.atharDesktop&&window.atharDesktop.packs?row('packs','download',L('تنزيل المحتوى (مصاحف ومكتبة)','Downloadable content (mushafs & library)')):''}${row('privacy','lock',TV('pv_title'))}${row('reports','bell',TV('tb_list'),(S.reports||[]).length?FX('tb_list_s',{n:num(S.reports.length)}):'')}${row('legacy','heart',TV('lg_t'))}${row('kids','users',TV('kd_t'),S.kd&&S.kd.h?TV('kd_go'):'')}</div>
     <div class="card"><div class="eyebrow" style="margin-bottom:6px">${T('im_title')}</div><p class="note" style="margin-bottom:10px">${T('im_how')}</p><label class="btn s2 w" style="cursor:pointer">${ic('download',18)} ${T('im_pick')}<input type="file" accept="application/json,.json" data-imp hidden></label></div>`;
   else h=`<div class="card"><b style="font-size:17px" data-about-ver>${L('الإصدار','Version')} ${(window.atharDesktop&&window.atharDesktop.version)||APP_VER} · ${APP_BUILD}</b><p class="note">ATHAR · ${L('نسخة جديدة كليًا بدون مشاهد ثلاثية الأبعاد','fresh rebuild, no 3D')}.<br>Qur'an text: Tanzil (CC BY 3.0) · English: Saheeh International · Mushaf pages: Madinah Mushaf SVG · Prayer times: adhan.js · Audio: EveryAyah · Tafsir: spa5k/tafsir_api · Hadith: fawazahmed0/hadith-api · Adhkar: Hisn al-Muslim.<br>${T('draft')}<br>${L('الترجمات الأردية والإندونيسية مسودات بانتظار مراجعة متحدثين أصليين.','Urdu and Indonesian translations are drafts pending native-speaker review.')}</p><button class="btn s2 sm" data-recred style="margin-top:8px">${L('صور القرّاء ومصادرها','Reciter photos and credits')}</button></div>
-    <div class="card" data-whats-new><div class="eyebrow" style="margin-bottom:6px">${L('ما الجديد في هذا الإصدار','What’s new')}</div><ul class="note" style="margin:0 0 0 18px;line-height:1.65"><li><b>3.39.17 (153)</b>: ${L('أثر الخط لتتبّع الآيات (مسودة تدريبية بـ3 مراحل وورقة قابلة للطباعة)، وبطاقة رحلة مراحل الصلاة الحية في شاشة اليوم (وضوء ← استعداد ← صلاة ← قرآن ← تسبيح).','Athar Trace ayah practice (draft 3-pass canvas + printable worksheet) and Prayer-Phase Journey live Web/PWA card on Today (wudu → prepare → prayer → Qur’an → tasbih).')}</li><li><b>3.39.16 (152)</b>: ${L('لوحة ختمة جماعية محلية بلا حساب (توزيع عادل، تدوير، إنقاذ لطيف، تصدير/استيراد)، ووضع العائلة وكبار السن المحلي (خط كبير، ورد بلمسة، تسجيل نيابي واضح، وطباعة التقدم).','No-account local Group Khatmah board (fair division, rotation, gentle rescue, export/import) and local Family & Elder mode (large Arabic type, one-tap wird, transparent proxy log, printable progress).')}</li><li><b>3.39.15 (151)</b>: ${L('شريحة رمضان N1 (٣٠ وردًا، مرونة وتخطٍّ بلا دين، مصدر المواقيت، تفضيل التراويح، العشر الأواخر، روابط أدلة الزكاة الرسمية، ودعاء ختم القرآن).','Ramadan N1 slice (30-awrad preset, flexible skip-without-debt, prayer source label, gentle Taraweeh/Qiyam, last ten nights card, official Zakat directory link-outs, and Du‘a al-Khatm link).')}</li><li><b>3.39.14 (150b)</b>: ${L('تذكيرات مشروطة محلية بالصلاة (أذكار/ورد/الملك/الكهف)، وضع النص الكبير، ما الجديد، وحالات فارغة صادقة.','Local prayer-relative conditional reminders (adhkar/wird/Al-Mulk/Al-Kahf), large-text mode, What’s new, and honest empty states.')}</li><li><b>3.39.13 (150a)</b>: ${L('تطبيع البحث العربي، أرقام متسقة، لهجات سند، عزل اتجاه النص، وتسمية شرح مبسط.','Arabic search folding, consistent numerals, SANAD dialect routing, RTL bidi isolation, and Arabic reader label.')}</li><li><b>3.39.12 (149)</b>: ${L('حفظ تبويب اللغة عند التبديل، قائمة التحقق قبل الإصدار، وتسمية المصحف المميز المجاني.','Language tab preservation on reload, release regression checklist, and Featured (Free) Mushaf label.')}</li><li><b>3.39.11 (148)</b>: ${L('فواصل الختمة (جزء/حزب/ربع/سورة)، الجمعة الأثقل بنفس تاريخ الختم، تقسيم الصلوات، وإحصاءات محلية صادقة.','Khatmah boundary portions (Juz/Hizb/Ruku/Surah), Friday-heavier holding finish date, prayer-session split, and honest local stats.')}</li></ul></div>
+    <div class="card" data-whats-new><div class="eyebrow" style="margin-bottom:6px">${L('ما الجديد في هذا الإصدار','What’s new')}</div><ul class="note" style="margin:0 0 0 18px;line-height:1.65"><li><b>3.39.18 (154)</b>: ${L('مطابقة نص القرآن (محلي/OCR-مجاور) مع معاينة صورة على الجهاز فقط ومطابقة عربية تقديرية، وتحسين حديقة رياض المسلم R1 بصانع بطاقات آيات عربي أولًا خاص بالمسودات المحلية.','Local Qur’an Text-Alignment (OCR-adjacent paste + on-device-only image preview with Arabic overlap estimate) and Riyad R1 AR-first Ayah-Card Creator with locked source and private local drafts.')}</li><li><b>3.39.17 (153)</b>: ${L('أثر الخط لتتبّع الآيات (مسودة تدريبية بـ3 مراحل وورقة قابلة للطباعة)، وبطاقة رحلة مراحل الصلاة الحية في شاشة اليوم (وضوء ← استعداد ← صلاة ← قرآن ← تسبيح).','Athar Trace ayah practice (draft 3-pass canvas + printable worksheet) and Prayer-Phase Journey live Web/PWA card on Today (wudu → prepare → prayer → Qur’an → tasbih).')}</li><li><b>3.39.16 (152)</b>: ${L('لوحة ختمة جماعية محلية بلا حساب (توزيع عادل، تدوير، إنقاذ لطيف، تصدير/استيراد)، ووضع العائلة وكبار السن المحلي (خط كبير، ورد بلمسة، تسجيل نيابي واضح، وطباعة التقدم).','No-account local Group Khatmah board (fair division, rotation, gentle rescue, export/import) and local Family & Elder mode (large Arabic type, one-tap wird, transparent proxy log, printable progress).')}</li><li><b>3.39.15 (151)</b>: ${L('شريحة رمضان N1 (٣٠ وردًا، مرونة وتخطٍّ بلا دين، مصدر المواقيت، تفضيل التراويح، العشر الأواخر، روابط أدلة الزكاة الرسمية، ودعاء ختم القرآن).','Ramadan N1 slice (30-awrad preset, flexible skip-without-debt, prayer source label, gentle Taraweeh/Qiyam, last ten nights card, official Zakat directory link-outs, and Du‘a al-Khatm link).')}</li><li><b>3.39.14 (150b)</b>: ${L('تذكيرات مشروطة محلية بالصلاة (أذكار/ورد/الملك/الكهف)، وضع النص الكبير، ما الجديد، وحالات فارغة صادقة.','Local prayer-relative conditional reminders (adhkar/wird/Al-Mulk/Al-Kahf), large-text mode, What’s new, and honest empty states.')}</li><li><b>3.39.13 (150a)</b>: ${L('تطبيع البحث العربي، أرقام متسقة، لهجات سند، عزل اتجاه النص، وتسمية شرح مبسط.','Arabic search folding, consistent numerals, SANAD dialect routing, RTL bidi isolation, and Arabic reader label.')}</li><li><b>3.39.12 (149)</b>: ${L('حفظ تبويب اللغة عند التبديل، قائمة التحقق قبل الإصدار، وتسمية المصحف المميز المجاني.','Language tab preservation on reload, release regression checklist, and Featured (Free) Mushaf label.')}</li><li><b>3.39.11 (148)</b>: ${L('فواصل الختمة (جزء/حزب/ربع/سورة)، الجمعة الأثقل بنفس تاريخ الختم، تقسيم الصلوات، وإحصاءات محلية صادقة.','Khatmah boundary portions (Juz/Hizb/Ruku/Surah), Friday-heavier holding finish date, prayer-session split, and honest local stats.')}</li></ul></div>
     <div class="card" data-diag-card><div class="between" style="gap:8px;flex-wrap:wrap"><b>${L('التشخيص المحلي','Local diagnostics')}</b><span class="tag">${L('محلي فقط · بلا تتبّع','Local only · no telemetry')}</span></div><p class="note" style="margin:4px 0 8px">${L('لا يتضمن أي بيانات شخصية أو موقعك أو مذكراتك، ولا يُرسل إلى أي خادم.','Contains no personal data, location, or notes. Nothing is sent anywhere.')}</p><pre data-diag-pre dir="ltr" style="font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:10px;border-radius:10px;margin:0 0 10px;max-height:240px;overflow:auto">${L('جارٍ التجميع…','Collecting…')}</pre><button type="button" class="btn s2 w sm" data-diag-copy style="min-height:44px">${L('نسخ تقرير التشخيص','Copy diagnostics report')}</button></div>`;
   el.innerHTML=`<div class="scr">${title(T('settings'))}<div class="set-tabs" role="tablist">${SEC.map(([k,l,i])=>`<button class="chip ${sec===k?'on':''}" role="tab" aria-selected="${sec===k}" data-sec="${k}">${ic(i,15)} ${l}</button>`).join('')}</div>${h}</div>`;
   { const scr=el.querySelector('.scr'), tabs=scr.querySelector('.set-tabs');
@@ -13391,6 +13393,7 @@ function sanadParse(raw){
   // 26. Named routes
   const NAV=[
     [/\b(athar trace|ayah trace|trace ayah|writing worksheet)\b|أثر الخط|اثر الخط|تتبع الآيات|تتبّع الآيات/i,'atrace','فتح أثر الخط لتتبّع الآيات (مسودة تدريبية).','Opening Athar Trace ayah practice (Draft).'],
+    [/\b(text alignment|ocr|match ayah|align ayah)\b|مطابقة نص|مطابقة آية|مطابقة اية|تعرف نص/i,'qalign','فتح مطابقة نص القرآن المحلية (دون رفع الصور).','Opening local Qur’an text-alignment (no image uploads).'],
     [/\b(prayer phase|prayer journey)\b|رحلة الصلاة|مراحل الصلاة/i,'today','فتح رحلة مراحل الصلاة في شاشة اليوم.','Opening Prayer-Phase Journey on Today.'],
     [/\b(group khatmah|khatmah board|juz board)\b|ختمة جماعية|لوحة الختمة|تقسيم الأجزاء/i,'gkhatmah','فتح لوحة الختمة الجماعية المحلية (بلا حساب).','Opening local Group Khatmah board (no account).'],
     [/\b(elder mode|family mode|senior mode|parents? mode)\b|وضع كبار السن|كبار السن|وضع العائلة/i,'family','فتح وضع العائلة وكبار السن المحلي.','Opening local Family & Elder Mode.'],
@@ -14381,6 +14384,7 @@ let FIND_SCR=null, FIND_SET=null;
 function findNz(x){ return String(x||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-_]+/g,' '); }
 const FIND_ALIASES=[
   {k:'sanad assistant helper voice mic navigate offline faceless voice-only off سند مساعد صوتي تنقل بلا وجه صوت فقط إيقاف',t:()=>L('سند — مساعد التنقل','SANAD — Offline Helper'),r:'sanad',cat:'scr'},
+  {k:'qalign ocr text alignment match ayah photo image preview paste arabic folding مطابقة نص قرآن صورة',t:()=>L('مطابقة نص القرآن (OCR محلي)','Qur’an Text-Alignment (Local OCR)'),r:'qalign',cat:'scr'},
   {k:'new madinah المدينة الجديد مصحف المدينة الجديد hafs printed مصحف حفص المطبوع premium default جديد مطبوع',t:()=>L('مصحف المدينة الجديد','New Madinah Mushaf'),qver:'hafs-printed',cat:'ed'},
   {k:'green hafs حفص الأخضر حفص الاخضر madinah mushaf مصحف المدينة hafs حفص printed',t:()=>L('حفص الأخضر — مصحف المدينة','Green Hafs — Madinah Mushaf'),qver:'printed',cat:'ed'},
   {k:'warsh ورش مصحف ورش نافع qiraah edition',t:()=>L('مصحف ورش عن نافع','Warsh Mushaf'),qver:'warsh',cat:'ed'},
@@ -16310,6 +16314,7 @@ SCREENS.riyad=(el,q)=>{ const R=ryS(), f=q.f||'all', P=ryPosts(), K=RY_K(), mine
   const L1=f==='mine'?mine:f==='saved'?Object.values(R.sv):P; const story=(g,i,l,pp)=>`<button data-goto="${g}" ${pp?`data-p='${pp}'`:''}><i><img src="art/env/i-${i}.webp" alt=""></i><span>${l}</span></button>`;
   el.innerHTML=`<div class="scr riyad" style="padding-bottom:120px">${title(L('رياض المسلم','Riyad al-Muslim'),L('خير كل يوم، تقرؤه وتشاركه','Something good each day, to read and pass on'))}
    <div class="card note" data-ry-priv style="padding:10px 14px;margin:0 0 10px">${L('على هذا الجهاز حتى تتوفر الحسابات والإشراف.','On this device until accounts + moderation live.')}</div>
+   <div class="card note" data-ry-r2-gate style="padding:10px 14px;margin:0 0 10px;background:var(--soft)">${L('رياض R1 حديقة منتقاة محلية وخاصة من محتوى التطبيق الموثّق فقط (بلا قنوات مخترعة ولا عدّادات وهمية). المجتمع العام R2 مقفل بانتظار الإشراف وسلامة الأطفال وFirebase.','Riyad R1 is a local, private curated garden from existing in-app sourced content only (no invented channels or fake counts). R2 community/public feeds remain gated (moderation, child-safety & Firebase).')}</div>
    <div class="ryquick" role="navigation" aria-label="${L('أقسام رياض المسلم','Riyad sections')}"><button type="button" class="btn s2 sm" data-goto="profile" style="min-height:44px">${L('الملف الشخصي','Profile')}</button><button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات والفيديو','Cards & Video Studio')}</button><button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
    <div class="rystory">${story('moods','dua',L('دعاء','Du‘a'))}${story('gcat','hadith',L('حديث','Hadith'),'{"c":"hadith"}')}${story('sunnahs','sunnah',L('سنة','Sunnah'))}${story('prayfor','prayer',L('ادعُ لغيرك','Pray for others'))}${story('race','tasbih',L('تحديات','Challenges'))}${story('greet','calendar',L('بطاقات','Cards'))}${story('gift','zakat',L('إهداء','Gift'))}</div>
    <div class="card rynew noshx">
@@ -19116,3 +19121,168 @@ document.addEventListener('click',e=>{
   if(card) card.outerHTML=n5PhaseCardHTML();
 });
 { const _td153=SCREENS.today; if(typeof _td153==='function') SCREENS.today=(el,p)=>{ _td153(el,p); const scr=el.querySelector('.scr'); if(!scr||scr.querySelector('[data-n5-phase-card]')) return; const jc=scr.querySelector('[data-journey-card]'); if(jc) jc.insertAdjacentHTML('afterend',n5PhaseCardHTML()); else scr.insertAdjacentHTML('beforeend',n5PhaseCardHTML()); }; }
+
+/* ───────── Brief 154 N6: Qur'an Text-Alignment (OCR-adjacent) LOCAL (#qalign) ───────── */
+SCREENS.qalign=async(el,p={})=>{
+  const st=el._qa=el._qa||{q:p.q||'',imgUrl:'',imgName:''};
+  el.innerHTML=`<div class="scr">${title(L('مطابقة نص القرآن (OCR محلي)','Qur’an Text-Alignment (Local OCR)'))}<p class="note">${T('loading')}</p></div>`;
+  try{ await ensureQuran(); }catch(_){}
+  if(cur.r!=='qalign'||!el.isConnected) return;
+  const revImg=()=>{ if(st.imgUrl){ try{ URL.revokeObjectURL(st.imgUrl); }catch(_){} st.imgUrl=''; st.imgName=''; } };
+  const calcMatches=txt=>{
+    const q=String(txt||'').trim();
+    if(!q||q.length<3||!D||!D.length) return [];
+    const qToks=qfWords(q);
+    const hits=qfAyahs(q,10);
+    return hits.map(h=>{
+      const ayTxt=(D[h.s-1]&&D[h.s-1][4]&&D[h.s-1][4][h.v-1])?D[h.s-1][4][h.v-1][0]:'';
+      const aSet=new Set(qfWords(ayTxt));
+      const matched=qToks.filter(w=>aSet.has(w)||[...aSet].some(a=>a.includes(w)||w.includes(a))).length;
+      const pct=qToks.length?Math.round((matched/qToks.length)*100):0;
+      return {s:h.s,v:h.v,ar:ayTxt,name:SNM(D[h.s-1]),pct:Math.min(100,Math.max(10,pct))};
+    });
+  };
+  const drawRes=()=>{
+    const box=$('[data-qa-res]',el); if(!box) return;
+    const q=($('[data-qa-in]',el)?.value||'').trim();
+    if(!q||q.length<3){ box.innerHTML=`<div class="card note">${L('الصق نصًا عربيًا من أي تطبيق صور/OCR أو اكتب جزءًا من آية (٣ أحرف على الأقل).','Paste recognized Arabic text from your own photo/OCR app or type an ayah fragment (min 3 characters).')}</div>`; return; }
+    const rows=calcMatches(q);
+    if(!rows.length){ box.innerHTML=`<div class="card note">${L('لم تُعثر على آيات مطابقة. جرّب إزالة الكلمات الإضافية أو كتابة جزء أقصر.','No matching ayahs found. Try removing extra words or typing a shorter fragment.')}</div>`; return; }
+    box.innerHTML=`<p class="note" style="margin:6px 2px 8px">${L('اقتراحات تقريبية فقط — وليست توثيقًا أو اعتمادًا.','Estimated suggestions only — NOT certification.')}</p>`+rows.map(r=>`<div class="card" data-qa-hit="${r.s}:${r.v}" style="margin-bottom:8px">
+      <div class="between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="tag">${esc(r.name)} ${num(r.s)}:${num(r.v)}</span>
+        <span class="chip" data-qa-est style="min-height:28px;font-size:12px">${L('تقدير التطابق','Overlap estimate')}: ~${num(r.pct)}%</span>
+      </div>
+      <p class="ar" dir="rtl" lang="ar" style="font-size:20px;line-height:1.9;margin:0 0 8px">${esc(r.ar)}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" data-goto="reader" data-p='{"s":${r.s},"v":${r.v}}' style="min-height:42px">${L('فتح في القارئ','Open in Reader')}</button>
+        <button type="button" class="btn s2 sm" data-goto="wbw" data-p='{"s":${r.s},"v":${r.v}}' style="min-height:42px">${L('كلمة بكلمة','Word-by-word')}</button>
+      </div>
+    </div>`).join('');
+  };
+  el.innerHTML=`<div class="scr" style="padding-bottom:110px">
+    ${title(L('مطابقة نص القرآن (OCR محلي)','Qur’an Text-Alignment (Local OCR)'),L('محلي فقط · لا تُرفع الصور أبدًا','Local only · images never leave device'))}
+    <div class="card noshx" data-qa-honest style="background:var(--soft);border-color:var(--line)">
+      <p class="note" style="margin:0">${L('محرّك OCR المدمج على الجهاز مقفل (الترخيص والحجم والدقة). لا يوجد OCR سحابي، والصورة تبقى على جهازك فقط. النتائج اقتراحات تقديرية وليست اعتمادًا.','On-device OCR engine is gated (licence, size & accuracy). No cloud OCR is used, and images never leave your device. Results are overlap estimates, not certification.')}</p>
+    </div>
+    <div class="card">
+      <label class="eyebrow" for="qa-in" style="display:block;margin-bottom:6px">${L('الصق النص المتعرَّف عليه أو جزء الآية','Paste recognized text or ayah fragment')}</label>
+      <textarea id="qa-in" class="field" data-qa-in rows="3" dir="auto" placeholder="${L('مثال: الله لا اله الا هو الحي القيوم…','Example: الله لا اله الا هو الحي القيوم…')}">${esc(st.q)}</textarea>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="btn sm" data-qa-run style="min-height:44px">${L('مطابقة النص','Match pasted text')}</button>
+        <button type="button" class="btn s2 sm" data-qa-clr style="min-height:44px">${L('مسح','Clear')}</button>
+      </div>
+    </div>
+    <div class="card" data-qa-imgcard>
+      <div class="eyebrow" style="margin-bottom:6px">${L('معاينة صورة محلية فقط (لا تُرفع)','Local image preview only (never uploaded)')}</div>
+      <input type="file" accept="image/*" data-qa-file aria-label="${L('اختر صورة للمعاينة المحلية','Choose an image for local preview')}" style="width:100%;margin-bottom:8px">
+      <div data-qa-prev></div>
+    </div>
+    <div data-qa-res></div>
+  </div>`;
+  const drawPrev=()=>{
+    const pv=$('[data-qa-prev]',el); if(!pv) return;
+    if(!st.imgUrl){ pv.innerHTML=`<p class="note" style="margin:0">${L('لا توجد صورة محددة. يمكنك اختيار لقطة شاشة لمعاينتها بجانب مربع النص دون رفعها.','No image selected. Pick a screenshot to preview it beside the text box with zero uploads.')}</p>`; return; }
+    pv.innerHTML=`<div style="text-align:center"><img src="${st.imgUrl}" alt="${esc(st.imgName||'local preview')}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--line)"><div class="between" style="margin-top:6px;gap:6px"><span class="note">${esc(st.imgName)} · ${L('محلي فقط','Local only')}</span><button type="button" class="chip" data-qa-rmimg style="min-height:36px">${L('إزالة','Clear preview')}</button></div></div>`;
+  };
+  drawPrev(); drawRes();
+  const inp=$('[data-qa-in]',el);
+  if(inp) inp.oninput=()=>{ st.q=inp.value; };
+  const fi=$('[data-qa-file]',el);
+  if(fi) fi.onchange=ev=>{
+    const f=ev.target.files&&ev.target.files[0]; revImg();
+    if(f){ st.imgUrl=URL.createObjectURL(f); st.imgName=f.name; }
+    drawPrev();
+  };
+  el.onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if('qaRun' in b.dataset){ drawRes(); return; }
+    if('qaClr' in b.dataset){ st.q=''; if(inp) inp.value=''; drawRes(); return; }
+    if('qaRmimg' in b.dataset){ revImg(); if(fi) fi.value=''; drawPrev(); }
+  };
+};
+
+/* ───────── Brief 154 N7: Riyad R1 AR-first Ayah-Card Creator (local/private) ───────── */
+const RY_CREATOR_PRESETS=[[94,5],[2,255],[13,28],[65,3],[2,286],[20,114]];
+const RY_CARD_STYLES={teal:'linear-gradient(135deg,#0f3d3e,#1e6f5c);color:#fff',gold:'linear-gradient(135deg,#f6ecd2,#e7cf8e);color:#1f241f',night:'linear-gradient(135deg,#0d1b2a,#1b263b);color:#f3e6c4',minimal:'linear-gradient(135deg,#f6f4ee,#ebe6dc);color:#1f2622'};
+function ryCreatorHTML(el){
+  const R=ryS(), st=el._ryc=el._ryc||{s:94,v:5,tpl:'teal'};
+  const su=(D&&D[st.s-1])||null, maxV=su&&Array.isArray(su[4])?su[4].length:1;
+  if(st.v>maxV) st.v=1;
+  const ayAr=(su&&su[4]&&su[4][st.v-1])?su[4][st.v-1][0]:'';
+  const sName=su?SNM(su):(L('سورة ','Surah ')+num(st.s));
+  const ref=`${sName} ${num(st.s)}:${num(st.v)} · Tanzil`;
+  return `<div class="card noshx" data-ry-card-creator style="margin:0 0 12px">
+    <div class="between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">
+      <b>${L('صانع بطاقات الآيات (عربي أولًا)','AR-first Ayah Card Creator')}</b>
+      <span class="chip" data-ry-card-priv style="min-height:28px;font-size:12px">🔒 ${L('خاص افتراضيًا','Private by default')}</span>
+    </div>
+    <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${RY_CREATOR_PRESETS.map(([ps,pv])=>`<button type="button" class="chip ${st.s===ps&&st.v===pv?'on':''}" data-ryc-pre="${ps}:${pv}" style="min-height:38px">${num(ps)}:${num(pv)}</button>`).join('')}</div>
+    <div class="grid2" style="gap:8px;margin-bottom:8px">
+      <select class="field" data-ryc-s aria-label="${L('السورة','Surah')}" style="min-height:42px">${(D||[]).map((x,i)=>`<option value="${i+1}" ${st.s===i+1?'selected':''}>${num(i+1)}. ${esc(SNM(x))}</option>`).join('')}</select>
+      <select class="field" data-ryc-v aria-label="${L('الآية','Ayah')}" style="min-height:42px">${Array.from({length:maxV},(_,i)=>`<option value="${i+1}" ${st.v===i+1?'selected':''}>${L('آية','Ayah')} ${num(i+1)}</option>`).join('')}</select>
+    </div>
+    <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${Object.keys(RY_CARD_STYLES).map(tp=>`<button type="button" class="chip ${st.tpl===tp?'on':''}" data-ryc-tpl="${tp}" style="min-height:38px">${tp}</button>`).join('')}</div>
+    <div data-ryc-preview style="background:${RY_CARD_STYLES[st.tpl]||RY_CARD_STYLES.teal};padding:18px;border-radius:14px;text-align:center;margin-bottom:8px">
+      <p class="ar" dir="rtl" lang="ar" style="font-size:22px;line-height:2;margin:0 0 8px">${esc(ayAr||L('جارٍ تحميل نص القرآن…','Loading Qur’an text…'))}</p>
+      <div data-ryc-src style="font-size:12px;opacity:.9">🔒 ${esc(ref)}</div>
+    </div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn sm" data-ryc-save style="min-height:42px">${L('حفظ مسودة خاصة','Save private draft')}</button>
+      <button type="button" class="btn s2 sm" data-ryc-dl style="min-height:42px">${L('تنزيل PNG','Download PNG')}</button>
+      <button type="button" class="btn s2 sm" data-ryc-share style="min-height:42px">${L('مشاركة البطاقة','Share card')}</button>
+    </div>
+  </div>`;
+}
+{
+  const _ry154=SCREENS.riyad;
+  if(typeof _ry154==='function') SCREENS.riyad=(el,q)=>{
+    _ry154(el,q);
+    const scr=el.querySelector('.scr'), r2=el.querySelector('[data-ry-r2-gate]');
+    if(!scr||!r2||el.querySelector('[data-ry-card-creator]')) return;
+    r2.insertAdjacentHTML('afterend',ryCreatorHTML(el));
+    const reDraw=()=>{
+      const c=el.querySelector('[data-ry-card-creator]');
+      if(c) c.outerHTML=ryCreatorHTML(el);
+      bind();
+    };
+    const bind=()=>{
+      const c=el.querySelector('[data-ry-card-creator]'); if(!c) return;
+      const st=el._ryc=el._ryc||{s:94,v:5,tpl:'teal'};
+      const sSel=c.querySelector('[data-ryc-s]'), vSel=c.querySelector('[data-ryc-v]');
+      if(sSel) sSel.onchange=()=>{ st.s=+sSel.value||1; st.v=1; reDraw(); };
+      if(vSel) vSel.onchange=()=>{ st.v=+vSel.value||1; reDraw(); };
+      c.onclick=e=>{
+        const b=e.target.closest('button'); if(!b) return;
+        const d=b.dataset;
+        if(d.rycPre){ const [ps,pv]=d.rycPre.split(':').map(Number); st.s=ps; st.v=pv; reDraw(); return; }
+        if(d.rycTpl){ st.tpl=d.rycTpl; reDraw(); return; }
+        const su=(D&&D[st.s-1])||null, ayAr=(su&&su[4]&&su[4][st.v-1])?su[4][st.v-1][0]:'';
+        const ref=`${su?SNM(su):('Surah '+st.s)} ${st.s}:${st.v} · Tanzil`;
+        if('rycSave' in d){
+          const R=ryS();
+          R.mine.unshift({id:'c'+Date.now(),type:'card',tpl:st.tpl,title:'',k:'kh',ar:ayAr,tx:'',ref,srcLocked:true,sourceLabel:ref,audience:'private',status:'draft',at:Date.now()});
+          save(); toast(L('حُفظت مسودة البطاقة الخاصة محليًا','Private card draft saved locally'));
+          cur.p={f:'mine'}; render(); return;
+        }
+        if('rycDl' in d){
+          try{
+            const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
+            const g=cv.getContext('2d');
+            g.fillStyle=st.tpl==='gold'?'#f0dfb0':st.tpl==='night'?'#13243f':st.tpl==='minimal'?'#f2efe8':'#124c48';
+            g.fillRect(0,0,1080,1080);
+            g.fillStyle=(st.tpl==='gold'||st.tpl==='minimal')?'#1f241f':'#f7f3e8';
+            g.textAlign='center'; g.direction='rtl'; g.font='44px "Amiri Quran", Amiri, serif';
+            g.fillText((ayAr||'').slice(0,90),540,520);
+            g.direction='ltr'; g.font='28px sans-serif'; g.fillText(ref,540,900);
+            const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=`athar-ayah-${st.s}-${st.v}.png`; a.click();
+            toast(L('تم تنزيل البطاقة','Card downloaded'));
+          }catch(_){ toast(L('تعذّر تنزيل البطاقة','Could not download card')); }
+          return;
+        }
+        if('rycShare' in d){ shareCard({ar:ayAr,en:'',ref,tpl:st.tpl}); }
+      };
+    };
+    bind();
+  };
+}
