@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "canonicalRepo": "mamerm77/Athar-v4",
+  "canonicalPath": "c:\\projects\\Athar-v4-canonical",
+  "liveUrl": "https://athar-v4-main.vercel.app/",
+  "status": "FREE",
+  "owner": "Arwa",
+  "holder": null,
+  "role": null,
+  "brief": null,
+  "branch": null,
+  "baseCommit": "3e76a6a8998feebb03d02f192ea90fb21a7d869a",
+  "acquiredAt": null,
+  "releasedAt": "2026-12-24T12:08:30+04:00",
+  "expiresAt": null,
+  "notes": "Lock FREE after Brief 131 (docs/tooling only). Next writer must follow docs/ORCHESTRATION-LOCK.md and run node tools/orchestration-check.mjs.",
+  "lastCompleted": {
+    "brief": "131",
+    "title": "Orchestration lock: merge all without loss, Claude+Antigravity always aligned",
+    "holder": "antigravity",
+    "branch": "antigravity/131-orchestration-lock",
+    "baseCommit": "3e76a6a8998feebb03d02f192ea90fb21a7d869a",
+    "appVersion": "3.36.1",
+    "swCache": "v106",
+    "completedAt": "2026-12-24T12:08:30+04:00",
+    "docsToolingOnly": true
+  }
+}
