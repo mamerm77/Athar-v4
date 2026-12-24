@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.9', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.10', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -13017,15 +13017,27 @@ function sanadNormAr(s){
 function sanadNormEn(s){
   return String(s||'').toLowerCase().replace(/['’`-]+/g,' ').replace(/\s+/g,' ').trim();
 }
+const SANAD_SURAH_FALLBACK=[[1,'الفاتحة','al fatihah'],[2,'البقرة','al baqarah'],[3,'آل عمران','aal imran'],[4,'النساء','an nisa'],[5,'المائدة','al maidah'],[12,'يوسف','yusuf'],[14,'إبراهيم','ibrahim'],[17,'الإسراء','al isra'],[18,'الكهف','al kahf'],[19,'مريم','maryam'],[20,'طه','ta ha'],[21,'الأنبياء','al anbiya'],[23,'المؤمنون','al muminun'],[24,'النور','an nur'],[36,'يس','ya sin'],[55,'الرحمن','ar rahman'],[56,'الواقعة','al waqiah'],[67,'الملك','al mulk'],[73,'المزمل','al muzzammil'],[78,'النبأ','an naba'],[87,'الأعلى','al ala'],[93,'الضحى','ad duha'],[94,'الشرح','ash sharh'],[97,'القدر','al qadr'],[103,'العصر','al asr'],[109,'الكافرون','al kafirun'],[112,'الإخلاص','al ikhlas'],[113,'الفلق','al falaq'],[114,'الناس','an nas']];
 function sanadFindSurah(text){
-  const list=(typeof D!=='undefined'&&Array.isArray(D)&&D.length)?D:[];
-  if(!list.length) return 0;
+  const list=(typeof D!=='undefined'&&Array.isArray(D)&&D.length)?D:null;
   const arQ=sanadNormAr(text);
   const arTokens=new Set(arQ.split(/[^\u0600-\u06FF]+/).filter(Boolean));
   const enQ=sanadNormEn(text);
   const enQFlat=enQ.replace(/\s+/g,'');
   let best=0, bestLen=0;
   const tryMatch=(idx,len)=>{ if(len>bestLen){ best=idx; bestLen=len; } };
+  if(!list){
+    for(const [idx,ar0,en0] of SANAD_SURAH_FALLBACK){
+      const arRaw=sanadNormAr(ar0), arBare=arRaw.replace(/^ال/,'');
+      if(arRaw.length<=2){ if(arTokens.has(arRaw)) tryMatch(idx,arRaw.length); }
+      else if(arQ.includes(arRaw)) tryMatch(idx,arRaw.length);
+      if(arBare.length>=3&&arQ.includes(arBare)) tryMatch(idx,arBare.length);
+      const enRaw=sanadNormEn(en0), enBare=enRaw.replace(/^(al|an|ar|as|at|az|ad|ash)\s+/,'');
+      if(enRaw.length>=3&&enQ.includes(enRaw)) tryMatch(idx,enRaw.length);
+      if(enBare.length>=3&&new RegExp(`\\b${enBare.replace(/\s+/g,'\\s+')}\\b`).test(enQ)) tryMatch(idx,enBare.length);
+    }
+    return best;
+  }
   for(let i=0;i<list.length;i++){
     const arRaw=sanadNormAr(list[i][0]||'');
     const arBare=arRaw.replace(/^ال/,'');
@@ -13376,6 +13388,7 @@ function sanadParse(raw){
 const SANAD_SUGS_AR=['افتح 18:10','المصحف','الصلاة القادمة','ورد اليوم','التاريخ الهجري','أذكار الصباح','التسبيح','الحفظ','القبلة','حاسبة الزكاة','التنزيلات','الإعدادات','مساعدة'];
 const SANAD_SUGS_EN=['open 18:10','mushaf','next prayer',"today's wird",'hijri date','morning adhkar','tasbih','hifz','qibla','zakat calculator','downloads','settings','help'];
 SCREENS.sanad=(el)=>{
+  if(!(typeof D!=='undefined'&&D&&D.length)&&typeof ensureQuran==='function') ensureQuran().catch(()=>{});
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const log=el._slog=el._slog||[{role:'bot',kind:'info',msg:L('أهلًا بك. أساعدك في التنقل وفتح الآيات والمواقيت والتذكيرات محليًا.','Welcome. I can help you navigate, open ayahs, check prayer times, and start a calm timer offline.')}];
