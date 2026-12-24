@@ -172,7 +172,7 @@ SCREENS.qread = (el, p) => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('رواية ', 'Riwayah: ') + RNAME(r), L('نص مجمع الملك فهد · تُعدّ الآيات بعدّ الرواية', 'King Fahd Complex text · ayahs numbered in the riwayah’s own count'))}
    ${riwPicker(r, 'data-qrr')}${ensureSel(s)}
    <div class="between" style="margin-bottom:8px"><span class="note">${L('حجم الخط', 'Text size')}</span><span class="row" style="gap:6px"><button type="button" class="chip" data-qsz="-2" aria-label="${L('تصغير', 'Smaller')}">A−</button><button type="button" class="chip" data-qsz="2" aria-label="${L('تكبير', 'Larger')}">A+</button><button type="button" class="chip" data-goto="qpages" data-p='{"r":"${r}","s":${s}}' aria-label="${L('عرض الصفحات', 'Page view')}">${ic('book', 14)}</button><button type="button" class="chip" data-qfol aria-label="${L('تلاوة السورة مع المتابعة', 'Play the surah and follow along')}">${ic('headphones', 14)}</button><button type="button" class="chip" data-qopt aria-label="${L('خيارات القراءة', 'Reading options')}">${ic('settings', 14)}</button></span></div>
-   <div data-qbody>${loading()}</div>${nowBar()}<p class="note">${L('المس آية لتقارنها بالروايات الأخرى أو تستمع إليها.', 'Tap an ayah to compare it with the other riwayat or to listen.')}</p></div>`;
+   <div data-qbody>${loading()}</div>${nowBar()}<p class="note">${L('المس آية لتقارنها بالروايات الأخرى أو تستمع إليها.', 'Tap an ayah to compare it with the other riwayat or to listen.')}</p>${DRAFT()}</div>`;
   function ensureSel(s) { return `<div data-qsel>${surahSelect(s, 'data-qs')}</div>`; }
   ensureQ().then(() => { const w = $('[data-qsel]', el); if (w) w.innerHTML = surahSelect(s, 'data-qs'); wire(); }).catch(() => wire());
   function wire() { const sel = $('[data-qs]', el); if (sel) sel.onchange = () => go('qread', { r, s: +sel.value }, false); }
@@ -273,13 +273,13 @@ function wordSheet(C, o) {
 function skey(t) { return String(t).replace(/[\u0870-\u0882\u0671]/g, 'ا').replace(/[\u0651\u0652\u06E1\u064B-\u064D\u08F0-\u08F2\u0653\u06EC\u06DF-\u06ED\u065C\u0656\u0657]/g, '').replace(/[\u06D2\u0649]/g, 'ي').replace(/ا+/g, 'ا'); }
 /* ── differences index ── */
 SCREENS.qdiff = (el, p) => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مواضع الاختلاف', 'Where the riwayat differ'), L('بين الروايات السبع المطبوعة، بعدّ حفص', 'Between the seven printed riwayat, in the Hafs count'))}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مواضع الاختلاف', 'Where the riwayat differ'), L('بين الروايات السبع المطبوعة، بعدّ حفص', 'Between the seven printed riwayat, in the Hafs count'))}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   Promise.all([J('diff-index.json'), ensureQ().catch(() => {})]).then(([I]) => {
     const A = I.ayahs || {}, tot = Object.values(A).reduce((n, o) => n + Object.keys(o).length, 0);
     const s = p.s ? +p.s : 0;
     if (!s) {
       $('[data-qbody]', el).innerHTML = `<div class="card"><b>${L(`${num((I.words.f || 0) + (I.words.h || 0))} كلمة في ${num(tot)} آية`, `${(I.words.f || 0) + (I.words.h || 0)} words in ${tot} ayahs`)}</b><p class="note" style="margin-top:6px">${L(`فرش: ${num(I.words.f || 0)} · همز وتسهيل: ${num(I.words.h || 0)}`, `Farsh: ${I.words.f || 0} · hamzah and easing: ${I.words.h || 0}`)}</p></div>` +
-        Array.from({ length: 114 }, (_, i) => i + 1).filter(x => A[x]).map(x => `<button type="button" class="li" data-goto="qdiff" data-p='{"s":${x}}'><div class="badge"><i></i><i></i><b>${num(x)}</b></div><div class="grow"><b>${esc(SNM(x))}</b><div class="note">${L(`${num(Object.keys(A[x]).length)} آية`, `${Object.keys(A[x]).length} ayahs`)}</div></div><span class="flip">${ic('chev', 16)}</span></button>`).join('') + DRAFT();
+        Array.from({ length: 114 }, (_, i) => i + 1).filter(x => A[x]).map(x => `<button type="button" class="li" data-goto="qdiff" data-p='{"s":${x}}'><div class="badge"><i></i><i></i><b>${num(x)}</b></div><div class="grow"><b>${esc(SNM(x))}</b><div class="note">${L(`${num(Object.keys(A[x]).length)} آية`, `${Object.keys(A[x]).length} ayahs`)}</div></div><span class="flip">${ic('chev', 16)}</span></button>`).join('');
       return;
     }
     const ays = Object.keys(A[s] || {}).map(Number).sort((a, b) => a - b);
@@ -295,10 +295,10 @@ SCREENS.qlisten = (el, p) => {
       ${Object.entries(MP3RW).filter(([id]) => +id !== 1).map(([id, n]) => `<button type="button" class="li" data-goto="qlisten" data-p='{"rw":${id}}'>${ic('headphones', 18)}<div class="grow"><b>${n}</b></div><span class="flip">${ic('chev', 16)}</span></button>`).join('')}
       <button type="button" class="li" data-goto="qlisten" data-p='{"rw":1}'>${ic('headphones', 18)}<div class="grow"><b>${MP3RW[1]}</b></div><span class="flip">${ic('chev', 16)}</span></button>
       <div class="card"><b>${L('ورش آيةً آية', 'Warsh ayah by ayah')}</b><p class="note">${EA_WARSH.map(x => x[1]).join(' · ')} — ${L('من EveryAyah، في «قارن الآية».', 'from EveryAyah, inside “Compare an ayah”.')}</p></div>
-      <p class="note">${L('لا تتوفر بعد تلاوات لروايات خلاد وأبي الحارث وابن وردان وإسحاق وإدريس في هذا المصدر.', 'This source has no recitations yet for Khallad, Abu al-Harith, Ibn Wardan, Ishaq or Idris.')}</p></div>`;
+      <p class="note">${L('لا تتوفر بعد تلاوات لروايات خلاد وأبي الحارث وابن وردان وإسحاق وإدريس في هذا المصدر.', 'This source has no recitations yet for Khallad, Abu al-Harith, Ibn Wardan, Ishaq or Idris.')}</p>${DRAFT()}</div>`;
     return;
   }
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(MP3RW[rw] || L('رواية', 'Riwayah'), L('قرّاء هذه الرواية · من mp3quran.net', 'Reciters of this riwayah · from mp3quran.net'))}${nowBar()}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(MP3RW[rw] || L('رواية', 'Riwayah'), L('قرّاء هذه الرواية · من mp3quran.net', 'Reciters of this riwayah · from mp3quran.net'))}${nowBar()}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   Promise.all([mp3q(rw), ensureQ().catch(() => {})]).then(([list]) => {
     const B = $('[data-qbody]', el); if (!B) return;
     if (!list.length) { B.innerHTML = `<div class="card"><p>${L('لا يوجد قرّاء لهذه الرواية في المصدر الآن.', 'The source lists no reciters for this riwayah right now.')}</p></div>`; return; }
@@ -320,15 +320,15 @@ function reciterSheet(rc, s0) {
 const MUTOON = [['tuhfa', 1], ['jazariyya', 1], ['shatibiyya', 2], ['durra', 3], ['tayyiba', 4]];
 let CAT = null; const cat = () => CAT || (CAT = J('catalog.json').then(c => { c.byId = {}; c.books.forEach(b => c.byId[b.id] = b); return c; }));
 SCREENS.qmutoon = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتون', 'Mutoon'), L('منظومات التجويد والقراءات، بيتًا بيتًا', 'The poems of tajweed and qiraʾat, line by line'))}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتون', 'Mutoon'), L('منظومات التجويد والقراءات، بيتًا بيتًا', 'The poems of tajweed and qiraʾat, line by line'))}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   cat().then(C => {
-    $('[data-qbody]', el).innerHTML = MUTOON.map(([id]) => { const b = C.byId[id], m = Q.mt[id] || {}; return `<button type="button" class="card tap" data-goto="qmatn" data-p='{"id":"${id}"}' style="width:100%;text-align:start"><div class="between"><b>${esc(L(b.ar, b.en))}</b>${m.mem ? `<span class="tag">${L(`حُفظ ${num(Object.keys(m.mem).length)}`, `${Object.keys(m.mem).length} memorised`)}</span>` : ''}</div><div class="note">${esc(L(b.author_ar, b.author_en))} · ${yr(b.died)}${L(' هـ', ' AH')}</div></button>`; }).join('') + `<p class="note">${L('المتن نفسه من التراث العام. نُقلت الشاطبية مشكولة من مستودع me7me7/shatibiya، والبقية من مدونة OpenITI.', 'The poems are public domain. The vowelled Shatibiyyah is from me7me7/shatibiya; the others are from the OpenITI corpus.')}</p>`;
+    $('[data-qbody]', el).innerHTML = MUTOON.map(([id]) => { const b = C.byId[id], m = Q.mt[id] || {}; return `<button type="button" class="card tap" data-goto="qmatn" data-p='{"id":"${id}"}' style="width:100%;text-align:start"><div class="between"><b>${esc(L(b.ar, b.en))}</b>${m.mem ? `<span class="tag">${L(`حُفظ ${num(Object.keys(m.mem).length)}`, `${Object.keys(m.mem).length} memorised`)}</span>` : ''}</div><div class="note">${esc(L(b.author_ar, b.author_en))} · ${yr(b.died)}${L(' هـ', ' AH')}</div></button>`; }).join('') + `<p class="note">${L('المتن نفسه من التراث العام. نُقلت الشاطبية مشكولة من مستودع me7me7/shatibiya، والبقية من مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية).', 'The poems are public domain. The vowelled Shatibiyyah is from me7me7/shatibiya; the others are from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial).')}</p>`;
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 SCREENS.qmatn = (el, p) => {
   const id = p.id || 'shatibiyya'; const M = Q.mt[id] = Q.mt[id] || {}; M.mem = M.mem || {};
   let mode = p.mode || 'read', ci = p.c != null ? +p.c : (M.c || 0), q = '';
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتن', 'Matn'), '')}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتن', 'Matn'), '')}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   Promise.all([J('mutoon/' + id + '.json'), cat(), id === 'shatibiyya' ? J('sci/shatibiyya-links.json').catch(() => null) : null]).then(([D, C, SL]) => {
     const b = C.byId[id] || {}; $('.title h1', el).textContent = L(b.ar || D.t, b.en || D.te);
     const ch = D.ch && D.ch.length ? D.ch : [[L('المتن', 'Matn'), 0]];
@@ -346,7 +346,7 @@ SCREENS.qmatn = (el, p) => {
         ${q ? '' : `<select class="field" data-qch aria-label="${L('الباب', 'Chapter')}" style="margin-bottom:10px">${ch.map((c, i) => `<option value="${i}" ${i === ci ? 'selected' : ''}>${esc(c[0])} (${yr(range(i)[0] + 1)})</option>`).join('')}</select>`}
         ${rows.map(verse).join('') || `<p class="note">${L('لا نتائج', 'No results')}</p>`}
         ${q ? '' : `<div class="grid2"><button type="button" class="btn s2" data-qcn="-1" ${ci ? '' : 'disabled'}>${L('الباب السابق', 'Previous chapter')}</button><button type="button" class="btn s2" data-qcn="1" ${ci + 1 < ch.length ? '' : 'disabled'}>${L('الباب التالي', 'Next chapter')}</button></div>`}
-        <p class="note" style="margin-top:10px">${L('المصدر: ', 'Source: ')}${esc(b.where || D.src)}</p>${DRAFT()}`;
+        <p class="note" style="margin-top:10px">${L('المصدر: ', 'Source: ')}${esc(b.where || D.src)}${b.licence ? ' · ' + esc(b.licence) : id !== 'shatibiyya' ? ' · ' + L('CC BY-NC-SA 4.0 — غير تجاري', 'CC BY-NC-SA 4.0 — non-commercial') : ''}</p>`;
       const qq = $('[data-qq]', el); qq.onchange = () => { q = qq.value.trim(); draw(); };
       const sc = $('[data-qch]', el); if (sc) sc.onchange = () => { ci = +sc.value; draw(); top(); };
     };
@@ -369,9 +369,9 @@ const PATH = [
  { t: L('٥. علوم مساندة', '5. Supporting sciences'), d: L('الرسم، والوقف والابتداء، وعدّ الآي، وتوجيه القراءات، وتراجم القرّاء.', 'Rasm, pausing and starting, counting the ayahs, the reasons behind the readings, and the lives of the readers.'), items: [['muqnic'], ['muktafi'], ['idahwaqf'], ['bayanadd'], ['hujjaz'], ['hujjakh'], ['macani'], ['macrifa'], ['ghaya'], ['jamal']] },
  { t: L('٦. الإجازة والسند', '6. Ijazah and isnad'), d: L('القراءات تُتلقّى مشافهةً: اقرأ ختمتك كاملة على شيخ متصل السند ليجيزك. لا يغني التطبيق عن الشيخ.', 'Qiraʾat are received by mouth: read your whole khatmah to a teacher with a connected chain to receive an ijazah. No app replaces the teacher.'), items: [] }];
 SCREENS.qpath = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('طلب العلم', 'Seeking knowledge'), L('منهج مقترح لدراسة القراءات', 'A suggested path for studying the qiraʾat'))}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('طلب العلم', 'Seeking knowledge'), L('منهج مقترح لدراسة القراءات', 'A suggested path for studying the qiraʾat'))}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   cat().then(C => {
-    $('[data-qbody]', el).innerHTML = PATH.map((lv, li) => `<div class="card"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${L('أنجزتُه', 'Done')}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('') + DRAFT();
+    $('[data-qbody]', el).innerHTML = PATH.map((lv, li) => `<div class="card"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${L('أنجزتُه', 'Done')}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
     $('[data-qbody]', el).addEventListener('click', e => { const k = e.target.closest('[data-qpk]'); if (!k) return; const id = k.dataset.qpk; if (Q.path[id]) delete Q.path[id]; else Q.path[id] = Date.now(); save(); SCREENS.qpath(el); });
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
@@ -380,7 +380,7 @@ SCREENS.qpath = el => {
 const SUBJ = { qiraat: L('القراءات', 'Qiraʾat'), tajweed: L('التجويد', 'Tajweed'), tawjih: L('توجيه القراءات', 'Reasons of the readings'), rasm: L('الرسم', 'Rasm'), waqf: L('الوقف والابتداء', 'Pausing and starting'), adad: L('عدّ الآي', 'Counting the ayahs'), tabaqat: L('تراجم القرّاء', 'Lives of the readers'), adab: L('آداب المقرئ', 'Conduct of the reciter') };
 SCREENS.qlib = (el, p) => {
   const f = p.f || 'all';
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة، تُحمَّل عند فتحها', 'Classical books, downloaded when you open them'))}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة، تُحمَّل عند فتحها', 'Classical books, downloaded when you open them'))}<div data-qbody>${loading()}</div><p class="note" style="margin-top:8px">${L('الكتب المضمّنة من مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — للاستخدام غير التجاري فقط).', 'Included books are from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial use only).')}</p>${DRAFT()}</div>`;
   cat().then(C => {
     const B = C.books.filter(b => !b.matn || b.book);
     const show = B.filter(b => f === 'all' || b.subject === f || (f === 'listed' && b.status !== 'saved'));
@@ -390,12 +390,12 @@ SCREENS.qlib = (el, p) => {
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 SCREENS.qbinfo = (el, p) => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('عن الكتاب', 'About the book'), '')}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('عن الكتاب', 'About the book'), '')}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   cat().then(C => { const b = C.byId[p.id]; if (!b) return go('qlib', {}); $('[data-qbody]', el).innerHTML = `<div class="card"><b>${esc(b.ar)}</b><p class="note">${esc(b.en)}</p><p style="margin-top:8px">${[L(b.author_ar, b.author_en), b.died ? yr(b.died) + L(' هـ', ' AH') : ''].filter(Boolean).map(esc).join(' · ') || L('المؤلف غير مذكور', 'Author not listed')}</p><p class="note" style="margin-top:8px">${esc(b.note || '')}</p><p class="note">${esc(b.licence || '')}</p>${b.status === 'saved' ? `<button type="button" class="btn w" data-goto="qbook" data-p='{"id":"${b.id}"}' style="margin-top:8px">${L('افتح الكتاب', 'Open the book')}</button>` : `<p class="note">${L('لم نضع نسخة منه في التطبيق.', 'No copy is included in the app.')}</p>`}</div>`; }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 SCREENS.qbook = (el, p) => {
   const id = p.id; let hi = p.h != null ? +p.h : -1, page = +(p.pg || 0), q = ''; const pi = p.pi != null ? +p.pi : -1;
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('الكتاب', 'Book'), L('جارٍ تنزيل الكتاب…', 'Downloading the book…'))}<div data-qbody>${loading()}</div></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('الكتاب', 'Book'), L('جارٍ تنزيل الكتاب…', 'Downloading the book…'))}<div data-qbody>${loading()}</div><p class="note" style="margin-top:8px">${L('المصدر: مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية)، دون الحواشي والمقدمات الحديثة.', 'Source: OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial), without modern footnotes and introductions.')}</p>${DRAFT()}</div>`;
   J('books/' + id + '.json.gz').then(D => {
     $('.title h1', el).textContent = L(D.t, D.te || D.t); const sub = $('.title p', el); if (sub) sub.textContent = `${L(D.a, D.ae || D.a)} · ${yr(D.d)}${L(' هـ', ' AH')}`;
     const H = D.h.length ? D.h : [[1, D.t, 0]], PER = 40;
@@ -431,10 +431,10 @@ SCREENS.qsrc = el => {
    ${row(L('نصوص الروايات السبع وخطوطها', 'Text and fonts of the seven riwayat'), L('مجمع الملك فهد لطباعة المصحف الشريف (إصدارات 2026)، عبر مستودع quran-ws/quran-text. البيانات المشتقة CC BY 4.0، والنص والخطوط بشروط المجمع، ولم تُعدَّل.', 'King Fahd Glorious Qurʾan Printing Complex (2026 releases), through the quran-ws/quran-text repository. The derived data is CC BY 4.0; the text and fonts are under the Complex’s own terms and are unmodified.'))}
    ${row(L('مواضع الاختلاف', 'The differences'), L('تُستخرج آليًّا في أثر بمقارنة الكلمات بعد تجاوز اختلاف الرسم والضبط بين المصاحف المشرقية والمغاربية. مسودة بانتظار مراجعة عالم مختص.', 'Computed by ATHAR, word by word, after setting aside spelling and marking conventions that differ between the Eastern and Maghribi mushafs. A draft awaiting review by a qualified scholar.'))}
    ${row(L('التلاوات', 'Recitations'), L('mp3quran.net لروايات القرّاء (تُبث مباشرة)، وEveryAyah لحفص وورش آيةً آية. لا ننسخ أي تسجيل.', 'mp3quran.net for the riwayat (streamed), EveryAyah for Hafs and Warsh ayah by ayah. No recording is copied.'))}
-   ${row(L('المتون والكتب', 'Mutoon and books'), L('مدونة OpenITI ‏(CC BY-NC-SA 4.0؛ والأصول من التراث العام)، والشاطبية المشكولة من me7me7/shatibiya. الكتب الحديثة المحمية مذكورة دون نسخ.', 'The OpenITI corpus (CC BY-NC-SA 4.0; the original works are public domain) and the vowelled Shatibiyyah from me7me7/shatibiya. Modern books still under copyright are listed, not copied.'))}
+   ${row(L('المتون والكتب', 'Mutoon and books'), L('مدونة OpenITI ‏(CC BY-NC-SA 4.0 — غير تجارية؛ والأصول من التراث العام)، والشاطبية المشكولة من me7me7/shatibiya. الكتب الحديثة المحمية مذكورة دون نسخ.', 'The OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial; the original works are public domain) and the vowelled Shatibiyyah from me7me7/shatibiya. Modern books still under copyright are listed, not copied.'))}
    ${row(L('عدّ الآي', 'Ayah counting'), L('quran-ws/qiraat-ayah-map ‏(CC BY 4.0).', 'quran-ws/qiraat-ayah-map (CC BY 4.0).'))}
    ${row(L('التراجم ومنهج الطلب', 'Biographies and study path'), L('ملخّصات كتبها فريق أثر من المصادر المعروفة كغاية النهاية والنشر. مسودة بانتظار مراجعة عالم مختص.', 'Summaries written by the ATHAR team from standard works such as Ghayat an-Nihayah and an-Nashr. A draft awaiting review by a qualified scholar.'))}
-   <button type="button" class="btn s2 w" data-goto="qlib" data-p='{"f":"listed"}'>${L('الكتب المذكورة دون نسخ', 'Books listed but not copied')}</button></div>`;
+   <button type="button" class="btn s2 w" data-goto="qlib" data-p='{"f":"listed"}'>${L('الكتب المذكورة دون نسخ', 'Books listed but not copied')}</button>${DRAFT()}</div>`;
 };
 
 /* ══ 3.8 quick wins: ayah-count converter, mutashabihat, bookmarks and notes per riwayah, one search, matn links ══ */
@@ -452,7 +452,7 @@ SCREENS.qconv = (el, p) => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مطابقة عدّ الآي', 'Match ayah numbers'), L('رقم الآية في كل رواية وعدّها', 'The ayah’s number in each riwayah and its count'))}
    <p class="note" style="margin-bottom:6px">${L('اختر الرواية التي تعرف رقم الآية فيها', 'Pick the riwayah whose number you know')}</p>${riwPicker(r, 'data-qcr')}
    <div data-qsel>${surahSelect(s, 'data-qs')}</div><div class="row" style="gap:8px;margin-bottom:10px"><input class="field" type="number" min="1" inputmode="numeric" data-qan value="${+(p.a || 1)}" aria-label="${L('رقم الآية', 'Ayah number')}" style="margin:0"><button type="button" class="btn s2 sm" data-qgo>${L('طابق', 'Match')}</button></div>
-   <div data-qbody>${loading()}</div></div>`;
+   <div data-qbody>${loading()}</div><p class="note" style="margin-top:8px">${L('المصدر: نصوص مجمع الملك فهد وخريطة عدّ الآي quran-ws/qiraat-ayah-map ‏(CC BY 4.0).', 'Source: King Fahd Complex texts and quran-ws/qiraat-ayah-map (CC BY 4.0).')}</p>${DRAFT()}</div>`;
   ensureQ().then(() => { const w = $('[data-qsel]', el); if (w) { w.innerHTML = surahSelect(s, 'data-qs'); $('[data-qs]', el).onchange = e => go('qconv', { r, s: +e.target.value, a: 1 }, false); } }).catch(() => {});
   $('[data-qs]', el).onchange = e => go('qconv', { r, s: +e.target.value, a: 1 }, false);
   el.querySelectorAll('[data-qcr]').forEach(b => b.onclick = () => go('qconv', { r: b.dataset.qcr, s, a: +$('[data-qan]', el).value || 1 }, false));
@@ -534,7 +534,7 @@ SCREENS.qbm = el => {
   const by = {}; keys.forEach(k => { const r = k.split(':')[0]; (by[r] = by[r] || []).push(k); });
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('علاماتي في الروايات', 'My riwayah bookmarks'), L('علامات وملاحظات لكل رواية', 'Bookmarks and notes for each riwayah'))}
    <div data-qbody>${loading()}</div>
-   <div class="grid2" style="margin-top:12px"><button type="button" class="btn s2" data-qex>${L('تصدير', 'Export')}</button><label class="btn s2" style="text-align:center">${L('استيراد', 'Import')}<input type="file" accept="application/json" data-qim hidden></label></div></div>`;
+   <div class="grid2" style="margin-top:12px"><button type="button" class="btn s2" data-qex>${L('تصدير', 'Export')}</button><label class="btn s2" style="text-align:center">${L('استيراد', 'Import')}<input type="file" accept="application/json" data-qim hidden></label></div>${DRAFT()}</div>`;
   ensureQ().catch(() => {}).then(() => {
     $('[data-qbody]', el).innerHTML = keys.length ? R7.filter(r => by[r]).map(r => `<div class="eyebrow" style="margin:12px 0 6px">${RNAME(r)}</div>` + by[r].map(k => { const [, s, a] = k.split(':').map(Number), b = Q.bm[k]; return `<button type="button" class="li" data-goto="qread" data-p='{"r":"${r}","s":${s},"a":${a}}'><span style="width:12px;height:12px;border-radius:50%;flex:none;background:${bmBg(b.c).replace(/[\d.]+\)$/, '1)')}"></span><div class="grow"><b>${esc(SNM(s))} ${num(s)}:${num(a)}</b>${b.t ? `<div class="note">${esc(b.t)}</div>` : ''}</div><span class="flip">${ic('chev', 16)}</span></button>`; }).join('')).join('')
       : `<div class="card"><p>${L('لا توجد علامات بعد. افتح «اقرأ برواية» والمس آية لتضع علامة.', 'No bookmarks yet. Open “Read in a riwayah” and tap an ayah to add one.')}</p></div>`;
@@ -548,7 +548,7 @@ SCREENS.qfind = (el, p) => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('البحث في القراءات', 'Search the qiraʾat section'), L('القرآن والروايات والمتون والمكتبة', 'Qur’an, riwayat, mutoon and library'))}
    <input class="field" type="search" data-qq value="${esc(p.q || '')}" placeholder="${L('اكتب كلمة أو عبارة', 'Type a word or phrase')}" aria-label="${L('البحث', 'Search')}">
    <label class="row" style="gap:8px;margin:6px 0 10px"><input type="checkbox" data-qall ${p.all ? 'checked' : ''}> <span class="note">${L('ابحث أيضًا في رسم الروايات السبع (يُحمّل نحو ٦ م.ب أول مرة)', 'Also search the spelling of the seven riwayat (downloads about 6 MB the first time)')}</span></label>
-   <div data-qbody></div></div>`;
+   <div data-qbody></div><p class="note" style="margin-top:8px">${L('المصادر: نصوص مجمع الملك فهد، والكتب والمتون من OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية)، والشاطبية من me7me7/shatibiya.', 'Sources: King Fahd Complex texts, OpenITI mutoon/books (CC BY-NC-SA 4.0 — non-commercial), and Shatibiyyah from me7me7/shatibiya.')}</p>${DRAFT()}</div>`;
   const B = $('[data-qbody]', el), qq = $('[data-qq]', el), all = $('[data-qall]', el);
   let gen = 0;
   const run = async () => {
@@ -648,7 +648,7 @@ async function saveOffline(u) { const c = await caches.open(QAC); let r = await 
 async function dropOffline(u) { const c = await caches.open(QAC); await c.delete(u); if (Q.off) delete Q.off[u]; save(); }
 /* coverage: which rawis have timed recordings, and saved surahs */
 SCREENS.qtimed = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('التلاوات الموقوتة', 'Timed recitations'), L('تسجيلات بتوقيت كل آية من mp3quran.net', 'Recordings with each ayah timed, from mp3quran.net'))}<div data-qbody>${loading()}</div>${nowBar()}</div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('التلاوات الموقوتة', 'Timed recitations'), L('تسجيلات بتوقيت كل آية من mp3quran.net', 'Recordings with each ayah timed, from mp3quran.net'))}<div data-qbody>${loading()}</div>${nowBar()}${DRAFT()}</div>`;
   const B = $('[data-qbody]', el);
   const draw = async () => {
     let by; try { by = await treads(); } catch (e) { B.innerHTML = fail(e); return; }
@@ -669,7 +669,7 @@ SCREENS.qsci = (el, p) => {
   const s = Math.min(114, Math.max(1, +(p.s || Q.s || 1))); let a = Math.max(1, +(p.a || 1));
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('علوم الآية', 'Sciences of the ayah'), L('أسباب النزول، وغريب الألفاظ، وتوجيه القراءات', 'Reasons for revelation, word meanings and the reasons for each reading'))}
    <div data-qsel>${surahSelect(s, 'data-qs')}</div><div class="between" style="margin-bottom:10px"><button type="button" class="chip" data-qnav="-1"><span class="flip">${ic('back', 14)}</span> ${L('السابقة', 'Previous')}</button><span class="tag" data-qan></span><button type="button" class="chip" data-qnav="1">${L('التالية', 'Next')} <span class="flip">${ic('chev', 14)}</span></button></div>
-   <div data-qbody>${loading()}</div></div>`;
+   <div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   const wire = () => { const sel = $('[data-qs]', el); if (sel) sel.onchange = () => go('qsci', { s: +sel.value, a: 1 }, false); };
   ensureQ().then(() => { $('[data-qsel]', el).innerHTML = surahSelect(s, 'data-qs'); wire(); }).catch(wire); wire();
   Promise.all([J('sci/' + pad3(s) + '.json'), ensureQ().catch(() => {}), J('books/hujjaz.json.gz').catch(() => null)]).then(([X, , HZ]) => {
@@ -681,10 +681,9 @@ SCREENS.qsci = (el, p) => {
       const R = X[String(a)] || {}, ayah = D[s - 1] ? D[s - 1][4][a - 1][0] : '';
       const near = k => { const ks = Object.keys(X).map(Number).filter(x => X[x][k]).sort((x, y) => x - y); const nx = ks.find(x => x > a), pv = [...ks].reverse().find(x => x < a); return `<p class="note">${L('لا شيء لهذه الآية في هذا الكتاب.', 'Nothing for this ayah in this book.')}${pv ? ` <button type="button" class="chip" data-qja="${pv}">${L('السابق: ', 'Previous: ')}${num(pv)}</button>` : ''}${nx ? ` <button type="button" class="chip" data-qja="${nx}">${L('التالي: ', 'Next: ')}${num(nx)}</button>` : ''}</p>`; };
       $('[data-qbody]', el).innerHTML = `<div class="card"><div dir="rtl" lang="ar" style="font-family:'Amiri',serif;font-size:${Math.max(20, (Q.size || 26) - 4)}px;line-height:2.1">${esc(ayah)}</div><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="chip" data-goto="qcmp" data-p='{"s":${s},"a":${a}}'>${ic('layers', 13)} ${L('قارن الروايات', 'Compare riwayat')}</button><button type="button" class="chip" data-qsa>${ic('headphones', 13)} ${L('استمع بكل رواية', 'Hear in every riwayah')}</button></div></div>
-        ${sec(L('أسباب النزول', 'Reasons for revelation'), L('الواحدي (ت ٤٦٨ هـ)، «أسباب نزول القرآن»، من مدونة OpenITI. الأسانيد كما في الكتاب ولم تُحقَّق درجتها هنا.', 'al-Wahidi (d. 468 AH), Asbab Nuzul al-Qurʾan, from the OpenITI corpus. Chains are as in the book; their grading is not checked here.'), R.w ? R.w.map(P).join('') : near('w'))}
-        ${sec(L('غريب الألفاظ', 'Word meanings'), L('ابن قتيبة (ت ٢٧٦ هـ)، «غريب القرآن»، من مدونة OpenITI.', 'Ibn Qutaybah (d. 276 AH), Gharib al-Qurʾan, from the OpenITI corpus.'), R.g ? R.g.map(P).join('') : near('g'))}
-        ${sec(L('توجيه القراءات', 'Reasons for each reading'), L('ابن زنجلة (ت ٤٠٣ هـ)، «حجة القراءات»، من مدونة OpenITI. رُبطت الفقرات بالآية آليًّا.', 'Ibn Zanjalah (d. 403 AH), Hujjat al-Qiraʾat, from the OpenITI corpus. Sections are matched to the ayah automatically.'), R.t ? R.t.map(i => { if (!HZ) return ''; const h = HZ.h[i], z = i + 1 < HZ.h.length ? HZ.h[i + 1][2] : HZ.p.length; return `<div style="margin-bottom:10px"><b class="ar" dir="rtl" style="display:block">${esc(orn(h[1]))}</b>${HZ.p.slice(h[2], Math.min(z, h[2] + 4)).map(P).join('')}<button type="button" class="chip" data-goto="qbook" data-p='{"id":"hujjaz","h":${i}}'>${L('اقرأ الباب في الكتاب', 'Read this section in the book')}</button></div>`; }).join('') : near('t'))}
-        ${DRAFT()}`;
+        ${sec(L('أسباب النزول', 'Reasons for revelation'), L('الواحدي (ت ٤٦٨ هـ)، «أسباب نزول القرآن»، من مدونة OpenITI (CC BY-NC-SA 4.0 — غير تجاري). الأسانيد كما في الكتاب ولم تُحقَّق درجتها هنا.', 'al-Wahidi (d. 468 AH), Asbab Nuzul al-Qurʾan, from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial). Chains are as in the book; their grading is not checked here.'), R.w ? R.w.map(P).join('') : near('w'))}
+        ${sec(L('غريب الألفاظ', 'Word meanings'), L('ابن قتيبة (ت ٢٧٦ هـ)، «غريب القرآن»، من مدونة OpenITI (CC BY-NC-SA 4.0 — غير تجاري).', 'Ibn Qutaybah (d. 276 AH), Gharib al-Qurʾan, from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial).'), R.g ? R.g.map(P).join('') : near('g'))}
+        ${sec(L('توجيه القراءات', 'Reasons for each reading'), L('ابن زنجلة (ت ٤٠٣ هـ)، «حجة القراءات»، من مدونة OpenITI (CC BY-NC-SA 4.0 — غير تجاري). رُبطت الفقرات بالآية آليًّا.', 'Ibn Zanjalah (d. 403 AH), Hujjat al-Qiraʾat, from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial). Sections are matched to the ayah automatically.'), R.t ? R.t.map(i => { if (!HZ) return ''; const h = HZ.h[i], z = i + 1 < HZ.h.length ? HZ.h[i + 1][2] : HZ.p.length; return `<div style="margin-bottom:10px"><b class="ar" dir="rtl" style="display:block">${esc(orn(h[1]))}</b>${HZ.p.slice(h[2], Math.min(z, h[2] + 4)).map(P).join('')}<button type="button" class="chip" data-goto="qbook" data-p='{"id":"hujjaz","h":${i}}'>${L('اقرأ الباب في الكتاب', 'Read this section in the book')}</button></div>`; }).join('') : near('t'))}`;
     };
     draw();
     el.addEventListener('click', e => { const j = e.target.closest('[data-qja]'); if (j) { a = +j.dataset.qja; draw(); top(); } if (e.target.closest('[data-qsa]')) hearAll(s, a); });
@@ -836,7 +835,7 @@ async function xCards(s, offs, C) {
 /* ── hooks into the rest of ATHAR ── */
 const _q = SCREENS.quran;
 if (_q && !_q.__qiraat) {
-  SCREENS.quran = (el, p) => { _q(el, p); const l = el.querySelector('[data-l]'); if (!l || el.querySelector('[data-qhub]')) return; const b = document.createElement('div'); b.setAttribute('data-qhub', ''); b.innerHTML = `<button type="button" class="card tap row" data-goto="qiraat" style="width:100%;text-align:start;margin:4px 0 10px">${ic('layers', 22)}<div class="grow"><b>${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</b><div class="note">${L('الروايات، المقارنة، التلاوات، المتون والكتب', 'Riwayat, comparison, recitations, mutoon and books')}</div></div><span class="flip">${ic('chev', 18)}</span></button>`; l.parentNode.insertBefore(b, l); };
+  SCREENS.quran = (el, p) => { _q(el, p); const l = el.querySelector('[data-l]'); if (!l || el.querySelector('[data-qhub]')) return; const b = document.createElement('div'); b.setAttribute('data-qhub', ''); b.innerHTML = `<button type="button" class="card tap row" data-goto="qiraat" style="width:100%;text-align:start;margin:4px 0 10px">${ic('layers', 22)}<div class="grow"><div class="between" style="gap:8px"><b>${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</b><span class="tag">${L('مسودة', 'Draft')}</span></div><div class="note">${L('مسودة بانتظار المراجعة العلمية · الروايات، المقارنة، التلاوات، المتون والكتب', 'Draft awaiting scholar review · riwayat, comparison, recitations, mutoon and books')}</div></div><span class="flip">${ic('chev', 18)}</span></button>`; l.parentNode.insertBefore(b, l); };
   SCREENS.quran.__qiraat = 1;
 }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-aqr]'); if (!a) return; const [s, v] = a.dataset.aqr.split(':').map(Number); document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.querySelectorAll('#layer .sheet').forEach(w => w.close && w.close(true)); go('qcmp', { s, a: v }); }, true);

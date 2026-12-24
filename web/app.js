@@ -17,7 +17,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.32.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.32.1', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1081,7 +1081,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.32.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.32.1'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -1395,7 +1395,7 @@ function printedCoverSVG(id){
 /* how many New Madinah pages are really on this device */
 var _hpN=0, _hpAt=0;
 function hpCount(){ if(typeof caches==='undefined'||Date.now()-_hpAt<5000) return; _hpAt=Date.now(); caches.open('athar-mushaf-hafs-printed-v1').then(c=>c.keys()).then(k=>{ _hpN=k.filter(r=>/\d{3}\.webp$/.test(r.url)).length; }).catch(()=>{}); }
-function pageMissing(pg){ const off=navigator.onLine===false; const w=sheet(L('الصفحة غير متاحة','Page not available'),`<p style="line-height:1.7">${off?L('هذه الصفحة غير محفوظة على جهازك. اتصل بالإنترنت مرة واحدة ونزّل المصحف كاملًا (٥٠ م.ب) ليعمل دون اتصال.','This page is not saved on your device. Connect once and download the whole Mushaf (50 MB) so it works offline.'):L('تعذّر تحميل الصفحة. حاول مرة أخرى.','The page could not be loaded. Please try again.')}</p><button class="btn w" data-dlm style="margin-top:12px">${L('مدير التنزيلات','Downloads manager')}</button>`); const b=$('[data-dlm]',w); if(b) b.onclick=()=>{ w.close?w.close():w.remove(); go('downloads'); }; }
+function pageMissing(pg,onRetry){ const off=navigator.onLine===false; const w=sheet(L('الصفحة غير متاحة','Page not available'),`<p style="line-height:1.7">${off?L('هذه الصفحة غير محفوظة على جهازك. اتصل بالإنترنت مرة واحدة ونزّل المصحف كاملًا (٥٠ م.ب) ليعمل دون اتصال.','This page is not saved on your device. Connect once and download the whole Mushaf (50 MB) so it works offline.'):L('تعذّر تحميل الصفحة. حاول مرة أخرى.','The page could not be loaded. Please try again.')}</p><div class="grid2" style="margin-top:12px">${onRetry?`<button class="btn" data-dlr>${L('إعادة المحاولة','Retry')}</button>`:''}<button class="btn ${onRetry?'s2':'w'}" data-dlm${onRetry?'':' style="grid-column:1/-1"'}>${L('مدير التنزيلات','Downloads manager')}</button></div>`); const r=$('[data-dlr]',w); if(r) r.onclick=()=>{ w.close?w.close():w.remove(); onRetry&&onRetry(); }; const b=$('[data-dlm]',w); if(b) b.onclick=()=>{ w.close?w.close():w.remove(); go('downloads'); }; }
 function printedCopyState(id){
   if(id==='new'){
     hpCount(); const all=_hpN>=604, bi=all?L('محفوظ على الجهاز','Saved on device'):L('عبر الإنترنت · ٥٠ م.ب لحفظه كاملًا','Online · 50 MB to save it all');
@@ -3007,16 +3007,16 @@ SCREENS.printed=(el,p)=>{
     const ab=$('[data-ayah-btn]',el);
     if(ab&&curAyah){ ab.textContent=`${L('آية','Ayah')} ${num(curAyah.s)}:${num(curAyah.v)}`; ab.setAttribute('aria-label',`${L('خيارات الآية','Ayah actions')} ${curAyah.s}:${curAyah.v}`); }
   };
-  const show=(n,dir=0,hint=null)=>{ if(!MQ.auto) MQ.man=Date.now(); const prevPg=pg; pg=Math.max(1,Math.min(604,n)); HZ.rev=0; clearTimeout(window.__rdT); const pp=pg; window.__rdT=setTimeout(()=>{ if(cur.r==='printed'&&pg===pp) markRead(pp); },8000); if(window.__mpZ&&!S.mushafWordsMax) window.__mpZ(); const ed=mMeta.riw; if(W) S.pageW=pg; else S.page=pg; const pa=resolvePageAyah(pg,hint||(pg===prevPg?curAyah:null)); curAyah=pa; posSet(pa.s,pa.v,ed,pg); S.readView='printed'; S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save();
+  const show=(n,dir=0,hint=null,init=false)=>{ if(!init&&!MQ.auto) MQ.man=Date.now(); const prevPg=pg; pg=Math.max(1,Math.min(604,n)); HZ.rev=0; clearTimeout(window.__rdT); const pp=pg; window.__rdT=setTimeout(()=>{ if(cur.r==='printed'&&pg===pp) markRead(pp); },8000); if(window.__mpZ&&!S.mushafWordsMax) window.__mpZ(); const ed=mMeta.riw; if(W) S.pageW=pg; else S.page=pg; const pa=resolvePageAyah(pg,hint||(pg===prevPg?curAyah:null)); curAyah=pa; posSet(pa.s,pa.v,ed,pg); S.readView='printed'; S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save();
     cur.p=Object.assign({},cur.p,{page:pg,copy:copyId,s:pa.s,v:pa.v}); if(HP) cur.p.pack='hafs-printed'; else delete cur.p.pack;
     try{ history.replaceState({r:'printed',p:cur.p,n:hist.length},'',formatHash('printed',cur.p)); }catch(e){}
     const s=pageSurah(pg), j=pageJuz(pg); $('[data-h]',el).textContent=`${(D&&D[s-1])?D[s-1][0]:(L('سورة ','Surah ')+num(s))} · ${L('الجزء ','Juz ')}${num(j)}`; $('[data-s]',el).textContent=`${mMeta.name()} · ${T('page',{n:num(pg)})}`; const rg=$('[data-r]',el); rg.value=pg; rg.setAttribute('aria-label',T('page',{n:num(pg)})); const sci=$('[data-sc-info]',el); if(sci) sci.textContent=scReadout(pg); const gtn=$('[data-gt-num]',el); if(gtn) gtn.value=pg; updateAyahBtn();
     const prEd=mMeta.riw, prOn=bmHasPage(pg,prEd)||bmHasAyah(pa.s,pa.v);
     $('[data-bm]',el).classList.toggle('on',prOn); $('[data-bm]',el).setAttribute('aria-pressed',String(prOn)); hzl.innerHTML='';
     if(dir&&!prefersReducedMotion()){ const zs=S.mushafWordsMax?` scale(${typeof WORDS_MAX_Z==='number'?WORDS_MAX_Z:1.32})`:''; const axis=S.pageSwipeDir==='v'?'Y':'X'; box.style.transition='none'; box.style.transform=`translate${axis}(${-dir*45}%)${zs}`; box.style.opacity='0'; requestAnimationFrame(()=>{ box.style.transition=''; box.style.transform=zs?`translate(0px,0px)${zs}`:''; box.style.opacity='1'; setTimeout(hzDraw,260); }); }
-    (HP?hafsPackURL(pg):W?wURL(pg).then(u=>cropURL('w'+pg,u)):mpURL(pg)).then(u=>{ if((W?S.pageW:S.page)===pg){ img.src=u; try{ let sn=1; MP_SURAH.forEach((st,i)=>{ if(st<=pg) sn=i+1; }); img.alt=L(`صفحة المصحف ${num(pg)}، سورة ${D[sn-1][0]}`,`Mushaf page ${pg}, ${SNM(D[sn-1])}`); }catch(e){ img.alt=L(`صفحة المصحف ${num(pg)}`,`Mushaf page ${pg}`); } } }).catch(()=>{ img.removeAttribute('src'); if(HP&&cur.r==='printed') pageMissing(pg); else toast(T('err')); });
+    (HP?hafsPackURL(pg):W?wURL(pg).then(u=>cropURL('w'+pg,u)):mpURL(pg)).then(u=>{ if((W?S.pageW:S.page)===pg){ img.src=u; try{ let sn=1; MP_SURAH.forEach((st,i)=>{ if(st<=pg) sn=i+1; }); img.alt=L(`صفحة المصحف ${num(pg)}، سورة ${D[sn-1][0]}`,`Mushaf page ${pg}, ${SNM(D[sn-1])}`); }catch(e){ img.alt=L(`صفحة المصحف ${num(pg)}`,`Mushaf page ${pg}`); } } }).catch(()=>{ if((W?S.pageW:S.page)!==pg) return; img.removeAttribute('src'); if(HP&&cur.r==='printed') pageMissing(pg,()=>show(pg,0,curAyah,true)); else toast(T('err')); });
     if(HP) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) hafsPackURL(x).catch(()=>{}); }); else if(!W) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) mpChunk(Math.floor((x-1)/20)).catch(()=>{}); }); else [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) wChunk(Math.floor((x-1)/20)).catch(()=>{}); }); };
-  meta().then(()=>{ if(cur.r==='printed'&&el.isConnected){ const pa=resolvePageAyah(pg,curAyah); curAyah=pa; posSet(pa.s,pa.v,mMeta.riw,pg); S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save(); updateAyahBtn(); bmSyncDOM(pa.s,pa.v,pg,mMeta.riw); hzDraw(); } }); show(pg,0,curAyah);
+  meta().then(()=>{ if(cur.r==='printed'&&el.isConnected){ const pa=resolvePageAyah(pg,curAyah); curAyah=pa; posSet(pa.s,pa.v,mMeta.riw,pg); S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save(); updateAyahBtn(); bmSyncDOM(pa.s,pa.v,pg,mMeta.riw); hzDraw(); } }); show(pg,0,curAyah,true);
   /* gestures: swipe = turn page (RTL), tap = toggle bars, pinch / double-tap = zoom, drag = pan when zoomed */
   const Z={s:1,x:0,y:0}, pts=new Map(); let g=null, lastTap=0;
   const applyZ=(anim)=>{ const r=st.getBoundingClientRect(), mx=Math.max(0,(Z.s-1)*r.width/2), my=Math.max(0,(Z.s-1)*r.height/2); Z.x=Math.max(-mx,Math.min(mx,Z.x)); Z.y=Math.max(-my,Math.min(my,Z.y));
@@ -3159,7 +3159,7 @@ SCREENS.spread=(el,p)=>{
   $('[data-nx]',el).onclick=()=>step(1);
   $('[data-pv]',el).onclick=()=>step(-1);
   $('[data-one]',el).onclick=()=>{ S.spread=false; save(); single(right()); };
-  $('[data-play]',el).onclick=()=>{ meta().then(()=>{ if(mpHere()) return mpToggle(); const vs=pageVerses(right()); if(!vs.length) return toast(T('err')); mpOpen(vs,0); }); };
+  $('[data-play]',el).onclick=()=>{ meta().then(()=>{ if(mpHere()) return mpToggle(); const vs=pageVerses(right()); if(!vs.length) return toast(T('err')); mpOpen(vs,0,{cont:'page'}); }); };
   /* swiping right brings the next pages, as in a right-to-left book */
   /* holding an ayah opens the same actions as on the single page: tafsir, bookmark, share, listen */
   let x0=null,y0=0,hold=0;
@@ -3765,7 +3765,7 @@ function ayahSheet(s,v,opts={}){
         <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">
           <button type="button" class="chip" data-aqt="${curS}:${curV}" style="min-height:44px">${ic('book',15)} ${L('تفاسير وترجمات QUL','QUL tafsirs & translations')}</button><button type="button" class="chip" data-anote="${curS}:${curV}" style="min-height:44px">${ic('pen',15)} ${L('ملاحظة','Note')}</button>
           <button type="button" class="chip" data-atc="${curS}:${curV}" style="min-height:44px">${ic('type',15)} ${L('قارِن الترجمات','Compare translations')}</button>
-          <button type="button" class="chip" data-ahw="${curS}:${curV}" style="min-height:44px">${ic('headphones',15)} ${L('حفص وورش','Hafs and Warsh')}</button><button type="button" class="chip" data-ry-share data-ry-type="quran" data-ry-ref="Quran ${curS}:${curV}" data-ry-lbl="Quran ${curS}:${curV}" data-ry-tx="${esc((D&&D[curS-1]&&D[curS-1][4][curV-1]?D[curS-1][4][curV-1][0]:'')+' — Quran '+curS+':'+curV)}" style="min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')}</button>${QIRAAT_DRAFTS_ENABLED?`<button type="button" class="chip" data-aqr="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('القراءات','Qiraʾat')}</button>`:''}
+          <button type="button" class="chip" data-ahw="${curS}:${curV}" style="min-height:44px">${ic('headphones',15)} ${L('حفص وورش','Hafs and Warsh')}</button><button type="button" class="chip" data-ry-share data-ry-type="quran" data-ry-ref="Quran ${curS}:${curV}" data-ry-lbl="Quran ${curS}:${curV}" data-ry-tx="${esc((D&&D[curS-1]&&D[curS-1][4][curV-1]?D[curS-1][4][curV-1][0]:'')+' — Quran '+curS+':'+curV)}" style="min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')}</button>${QIRAAT_DRAFTS_ENABLED?`<button type="button" class="chip" data-aqr="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('القراءات (مسودة)','Qiraʾat (Draft)')}</button>`:''}
           <button type="button" class="chip" data-apin="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('قارِن الآية','Compare ayah')}</button>
           <button type="button" class="chip" data-awbw="${curS}:${curV}" style="min-height:44px">${ic('book',15)} ${L('كلمة بكلمة','Word by word')}</button>
           <button type="button" class="chip" data-rc style="min-height:44px">${ic('mic',15)} ${T('rc_title')}</button>
@@ -4498,7 +4498,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.32.0';
+  const APP_VER=window.ATHAR_VER='3.32.1';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -6112,7 +6112,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.32.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.32.1'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6131,11 +6131,11 @@ const FIND_ALIASES=[
   {k:'tajweed تجويد مصحف التجويد',t:()=>L('مصحف التجويد','Tajweed Mushaf'),qver:'tajweed',cat:'ed'},
   {k:'shubah شعبة مصحف شعبة عاصم',t:()=>L('مصحف شعبة','Shubah Mushaf'),qver:'shubah',cat:'ed'},
   ...(QIRAAT_DRAFTS_ENABLED?[
-    {k:'qiraat qiraah القراءات العشر الجامع للقراءات روايات رواية قالون البزي قنبل الدوري السوسي هشام ابن ذكوان حمزة الكسائي خلف ابو جعفر يعقوب ten readings',t:()=>L('الجامع للقراءات العشر','The Ten Qiraʾat'),r:'qiraat',cat:'ed'},
-    {k:'mutashabihat look-alike similar ayahs متشابهات متشابه الآيات المتشابهة',t:()=>L('المتشابهات','Mutashabihat'),r:'qsim',cat:'ed'},
-    {k:'ayah count number kufan madani basri makki عد الآي عدد الآيات العد الكوفي المدني',t:()=>L('مطابقة عدّ الآي','Match ayah numbers'),r:'qconv',cat:'ed'},
-    {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد','Mutoon of qiraʾat and tajweed'),r:'qmutoon',cat:'ed'},
-    {k:'library qiraat books طلب العلم كتب القراءات النشر التيسير ابراز المعاني غاية النهاية seeking knowledge',t:()=>L('مكتبة القراءات وطلب العلم','Qiraʾat library and study path'),r:'qlib',cat:'ed'}
+    {k:'qiraat qiraah القراءات العشر الجامع للقراءات روايات رواية قالون البزي قنبل الدوري السوسي هشام ابن ذكوان حمزة الكسائي خلف ابو جعفر يعقوب ten readings',t:()=>L('الجامع للقراءات العشر (مسودة)','The Ten Qiraʾat (Draft)'),r:'qiraat',cat:'ed'},
+    {k:'mutashabihat look-alike similar ayahs متشابهات متشابه الآيات المتشابهة',t:()=>L('المتشابهات (مسودة)','Mutashabihat (Draft)'),r:'qsim',cat:'ed'},
+    {k:'ayah count number kufan madani basri makki عد الآي عدد الآيات العد الكوفي المدني',t:()=>L('مطابقة عدّ الآي (مسودة)','Match ayah numbers (Draft)'),r:'qconv',cat:'ed'},
+    {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد (مسودة)','Mutoon of qiraʾat and tajweed (Draft)'),r:'qmutoon',cat:'ed'},
+    {k:'library qiraat books طلب العلم كتب القراءات النشر التيسير ابراز المعاني غاية النهاية seeking knowledge',t:()=>L('مكتبة القراءات وطلب العلم (مسودة)','Qiraʾat library and study path (Draft)'),r:'qlib',cat:'ed'}
   ]:[]),
   {k:'widgets widget ودجت أدوات مصغرة شاشة القفل lock screen watch smart stack',t:()=>L('الأدوات المصغّرة (معاينة ويب)','Widgets (Web Preview)'),r:'widgets',cat:'scr'},
   {k:'reels ريلز بطاقات هادئة calm reels deck',t:()=>L('بطاقات هادئة (ريلز)','Calm Reels'),r:'reels',cat:'scr'},
@@ -6961,13 +6961,39 @@ async function hafsPackManifest(){
   if(cache) cache.put(HAFS_PACK_URL+'manifest.json',new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})).catch(()=>{});
   return j;
 }
+const _hpURLs=new Map();
 async function hafsPackURL(pg){
+  const key='N'+pg;
+  if(_hpURLs.has(key)){ const u=_hpURLs.get(key); _hpURLs.delete(key); _hpURLs.set(key,u); return u; }
   const fname=String(pg).padStart(3,'0')+'.webp', url=HAFS_PACK_URL+fname;
+  const keep=blob=>{ const obj=URL.createObjectURL(blob); _hpURLs.set(key,obj); if(_hpURLs.size>12){ const old=_hpURLs.keys().next().value; try{ URL.revokeObjectURL(_hpURLs.get(old)); }catch(_){} _hpURLs.delete(old); } return obj; };
+  const okResp=r=>r&&r.ok&&!/text\/html/i.test(r.headers.get('content-type')||'');
   const cache=typeof caches!=='undefined'?await caches.open(HAFS_PACK_CACHE).catch(()=>null):null;
-  if(cache){ const cr=await cache.match(url); if(cr){ const blob=await cr.blob(); return URL.createObjectURL(blob); } }
-  const r=await fetch(url); if(!r.ok) throw new Error('Page not available');
-  const blob=await r.blob();
-  return URL.createObjectURL(blob);
+  if(cache){ const cr=await cache.match(url).catch(()=>null); if(cr){ const blob=await cr.blob(); if(blob&&blob.size>100) return keep(blob); } }
+  if(typeof caches!=='undefined'){ const gr=await caches.match(url).catch(()=>null); if(gr&&okResp(gr)){ const blob=await gr.blob(); if(blob&&blob.size>100) return keep(blob); } }
+  const bases=[''];
+  if(/^https?:$/i.test(location.protocol)&&location.pathname.split('/').filter(Boolean).length>1) bases.push('/');
+  bases.push('https://cdn.jsdelivr.net/gh/mamerm77/Athar-v4@main/web/','https://raw.githubusercontent.com/mamerm77/Athar-v4/main/web/');
+  let lastErr=null;
+  for(const base of bases){
+    const target=base+url;
+    const tries=base===''?2:1;
+    for(let a=0;a<tries;a++){
+      try{
+        const r=await fetch(target);
+        if(okResp(r)){
+          const blob=await r.clone().blob();
+          if(blob&&blob.size>100){
+            if(cache) cache.put(url,r.clone()).then(()=>{ _hpAt=0; }).catch(()=>{});
+            return keep(blob);
+          }
+        }
+        lastErr=new Error('HTTP '+(r?r.status:'invalid'));
+      }catch(e){ lastErr=e; }
+      if(a+1<tries) await new Promise(res=>setTimeout(res,250*(a+1)));
+    }
+  }
+  throw lastErr||new Error('Page not available');
 }
 async function hafsPackDownload(onp){
   const key='pack:'+HAFS_PACK_ID;
@@ -7026,6 +7052,11 @@ SCREENS.downloads=async el=>{
   for(const v of Object.keys(QMUSH)){ const key=`qmush:${v}`, ps=dlGetState(key);
     const status=DL_JOBS.has(key)?'downloading':ps.status==='ready'?'ready':ps.status==='failed'?'failed':ps.status==='cancelled'?'cancelled':'idle';
     items.push({key,type:'qmush',v,name:QMUSH[v],catLabel:L('مصحف كامل (QPC)','Whole mushaf (QPC)'),bytes:0,have:ps.done||0,total:604,status,err:ps.err||''}); }
+  { let hpHave=0;
+    try{ if(typeof caches!=='undefined'){ const c=await caches.open(HAFS_PACK_CACHE); hpHave=(await c.keys()).filter(r=>/\d{3}\.webp$/.test(r.url)).length; _hpN=hpHave; _hpAt=Date.now(); } }catch(_){}
+    const hpKey='pack:'+HAFS_PACK_ID, hpPs=dlGetState(hpKey), hpBytes=hpPs.bytes||50008960;
+    const hpSt=hpHave>=604?'ready':DL_JOBS.has(hpKey)?'downloading':hpPs.status==='failed'?'failed':hpPs.status==='cancelled'?'cancelled':hpHave>0?'partial':'idle';
+    items.push({key:hpKey,type:'hafspack',name:L('مصحف المدينة الجديد','New Madinah Mushaf'),catLabel:L('مصحف مطبوع (٦٠٤ صفحة · يعمل عبر الإنترنت أو أوفلاين)','Printed mushaf (604 pages · online or offline)'),bytes:hpBytes,have:hpHave,total:604,status:hpSt,err:hpPs.err||''}); }
   { const stG=printedCopyState('green'); items.push({key:'pack:green',type:'mushafpack',packId:'green',name:L('حفص الأخضر — مصحف المدينة','Green Hafs — Madinah Mushaf'),catLabel:L('مصحف مطبوع قابل للتنزيل (٣١ حزمة)','Downloadable printed mushaf (31 chunks)'),bytes:MUSHAF_PACKS.green.bytes,have:stG.done,total:stG.total,status:stG.downloading?'downloading':stG.ready?'ready':stG.failed?'failed':stG.cancelled?'cancelled':'idle',err:dlGetState('pack:green').err||''}); }
   { const stW=printedCopyState('warsh'); items.push({key:'pack:warsh',type:'mushafpack',packId:'warsh',name:L('مصحف ورش','Warsh Mushaf'),catLabel:L('مصحف مطبوع قابل للتنزيل (٣٢ حزمة)','Downloadable printed mushaf (32 chunks)'),bytes:MUSHAF_PACKS.warsh.bytes,have:stW.done,total:stW.total,status:stW.downloading?'downloading':stW.ready?'ready':stW.failed?'failed':stW.cancelled?'cancelled':'idle',err:dlGetState('pack:warsh').err||''}); }
   for(const m of (S.pdfm||[])){ const key='pdf:'+m.id; items.push({key,type:'pdf',id:m.id,name:S.lang==='ar'?m.ar:m.en,catLabel:L('مصحف PDF محفوظ','Saved PDF mushaf'),bytes:m.bytes||0,have:m.pages||0,total:m.pages||0,status:'ready',err:''}); }
@@ -7554,7 +7585,7 @@ Object.assign(window.__athar2,{mshPicker,ryPosts}); if(['riyad','dhikr','tasbih'
 /* ── 3.2.2: the community and sign-in live in riyad-social.js. Until the server has its keys, nothing changes and nothing is sent. ── */
 /* ── 3.7: the ten qira'at, mutoon and library live in qiraat.js, loaded on demand ── */
 /* the qira'at screens arrive with their module; until then a direct link waits instead of showing "not found" */
-let _qrFail=false; if(QIRAAT_DRAFTS_ENABLED) 'qiraat qimam qread qcmp qdiff qlisten qmutoon qmatn qpath qlib qbinfo qbook qsrc qconv qsim qbm qfind qtimed qsci qpages qmushafs'.split(' ').forEach(r=>{ if(!SCREENS[r]) SCREENS[r]=el=>{ el.innerHTML=`<div class="scr">${title(L('القراءات','Qiraʾat'))}<p class="note" role="status">${_qrFail?L('تعذّر التحميل. تحقّق من الاتصال.','Could not load. Check your connection.'):T('loading')}</p></div>`; }; });
+let _qrFail=false; if(QIRAAT_DRAFTS_ENABLED) 'qiraat qimam qread qcmp qdiff qlisten qmutoon qmatn qpath qlib qbinfo qbook qsrc qconv qsim qbm qfind qtimed qsci qpages qmushafs'.split(' ').forEach(r=>{ if(!SCREENS[r]) SCREENS[r]=el=>{ el.innerHTML=`<div class="scr">${title(L('القراءات','Qiraʾat'))}<p class="note" role="status">${_qrFail?L('تعذّر التحميل. تحقّق من الاتصال.','Could not load. Check your connection.'):T('loading')}</p><p class="note" style="margin-top:6px">${ic('flag',13)} ${L('مسودة بانتظار مراجعة عالم مختص','Draft awaiting review by a qualified scholar')}</p></div>`; }; });
 if(QIRAAT_DRAFTS_ENABLED){ import('./qiraat.js').then(m=>{ window.__athar2.QR=m.mount({L,esc,ic,num,$,sheet,toast,go,render,S,save,SCREENS,title,ensureQuran}); if(/^(q(iraat|imam|read|cmp|diff|listen|mutoon|matn|path|lib|binfo|book|src|conv|sim|bm|find|timed|sci|pages|mushafs))$/.test(cur.r)||cur.r==='quran') render(); }).catch(e=>{ console.warn('qiraat',e); _qrFail=true; if(/^q/.test(cur.r)) render(); }); }
 import('./riyad-social.js').then(m=>{ window.__athar2.RY=m.mount({L,esc,ic,num,$,sheet,toast,hapt,go,render,S,save,SCREENS,title,LOC,shareCard,cur:()=>cur,posts:ryPosts}); if(/^(riyad|account|ry)/.test(cur.r)) render(); }).catch(e=>console.warn('riyad-social',e));
 
