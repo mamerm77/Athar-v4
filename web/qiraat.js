@@ -148,7 +148,7 @@ SCREENS.qiraat = el => {
   ${tile('qtimed', {}, 'play', L('التلاوات الموقوتة', 'Timed recitations'), L('الآية وحدها بكل رواية، والمتابعة، والحفظ دون اتصال', 'One ayah in every riwayah, follow-along and offline saving'))}
   ${tile('qlisten', {}, 'headphones', L('استمع بالروايات والقراءات', 'Listen by riwayah'), L('قرّاء متقنون لكل رواية متاحة', 'Expert reciters for every riwayah available'))}
   ${tile('qmutoon', {}, 'library', L('متون القراءات والتجويد', 'Mutoon of qiraʾat and tajweed'), L('الشاطبية، الدرة، الطيبة، الجزرية، التحفة · مع وضع الحفظ', 'ash-Shatibiyyah, ad-Durrah, at-Tayyibah, al-Jazariyyah, at-Tuhfah · with a memorising mode'))}
-  ${tile('qpath', {}, 'sparkle', L('طلب العلم: منهج القراءات', 'Seeking knowledge: a qiraʾat path'), L('من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين', 'From tajweed to the major ten, with a local study checklist for the twenty riwayat'))}
+  ${tile('qpath', {}, 'sparkle', L('منهج دراسة القراءات (مسودة)', 'Qiraʾat study path (Draft)'), L('طلب العلم: من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين (ليست إجازة)', 'Seeking knowledge: from tajweed to the major ten, with a local 20-riwayat study checklist (not an ijaza)'))}
   ${tile('qlib', {}, 'book', L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة: النشر، التيسير، إبراز المعاني، غاية النهاية وغيرها', 'Classical books: an-Nashr, at-Taysir, Ibraz al-Maʿani, Ghayat an-Nihayah and more'))}
   ${tile('qsrc', {}, 'flag', L('المصادر والتراخيص', 'Sources and licences'), L('من أين جاء كل نص وتسجيل', 'Where every text and recording comes from'))}
   ${LICENCE()}${DRAFT()}</div>`;
@@ -425,7 +425,7 @@ const PATH = [
  { t: L('٦. الإجازة والسند', '6. Ijazah and isnad'), d: L('القراءات تُتلقّى مشافهةً: اقرأ ختمتك كاملة على شيخ متصل السند ليجيزك. لا يغني التطبيق عن الشيخ.', 'Qiraʾat are received by mouth: read your whole khatmah to a teacher with a connected chain to receive an ijazah. No app replaces the teacher.'), items: [] }];
 const ALL_RAWIS = IMAMS.flatMap(im => im.rawis);
 SCREENS.qpath = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('طلب العلم', 'Seeking knowledge'), L('منهج مقترح لدراسة القراءات', 'A suggested path for studying the qiraʾat'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('منهج دراسة القراءات', 'Qiraʾat study path'), L('طلب العلم · منهج مقترح لدراسة القراءات العشر (مسودة — ليست إجازة)', 'Seeking knowledge · suggested path for studying the ten qiraʾat (Draft — not an ijaza)'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
   const studyBox = $('[data-qstudy]', el);
   const drawStudy = () => {
     const stMap = Q.study;
