@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 134)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 135)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,10 +11,10 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `10cd44035bdf1c0b1c38a38e911c916e57d4bfb6` (base of Brief 134) | Brief 133 (`Merge branch 'antigravity/133-urid-xl'`) |
-| **App Version** | `3.38.0` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 134) |
-| **SW Caches** | `athar-v4-shell-v109`, `athar-v4-runtime-v109` | `web/sw.js` (bumped in Brief 134) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.37.1` / `v108` (updates to `3.38.0` / `v109` on deploy of Brief 134) |
+| **Canonical `main` SHA** | `ab1b9f02228f881df72fb4f3f58d4c7a2759231f` (base of Brief 135) | Brief 134 (`Merge branch 'antigravity/134-sharia-study'`) |
+| **App Version** | `3.38.1` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 135) |
+| **SW Caches** | `athar-v4-shell-v110`, `athar-v4-runtime-v110` | `web/sw.js` (bumped in Brief 135) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.38.0` / `v109` (updates to `3.38.1` / `v110` on deploy of Brief 135) |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`171` unique** | `web/app.js` (150) + `web/qiraat.js` (22, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`181` unique** | Above 171 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
@@ -43,6 +43,8 @@
 > **Brief 133 Update — `ur`/`id` XL UI-Chrome Drafts**: Added **+640** builder-draft `ur` and **+640** builder-draft `id` UI-chrome-only entries to `XL` in `web/app.js` (`XL.ur` / `XL.id`: `685 -> 1,325`, 0 asymmetry). Missing static `L(ar, en)` keys dropped: `web/app.js` `2,244 -> 1,615` (`-629` each + `11` dynamic `SANAD` `NAV` replies = `640`); 5 non-qira'at web modules `2,930 -> 2,301` (`-629`); all 6 web modules incl. `qiraat.js` `3,272 -> 2,643` (`-629`); `STR_V2` remains `332/332` (`0` missing). No sacred text, no Hisn/hadith/tafsir/fiqh citations, no qira'at labels changed, English fallback kept, existing draft/native-review-pending notices retained (**`ur`/`id` native-speaker review remains gated**).
 >
 > **Brief 134 Update — Sharia-Student Qira'at Study Checklist (`#qpath`)**: Added a local-only (`S.qr.study` in `localStorage['athar.v2']`) 20-riwayat study checklist on `#qpath` in `web/qiraat.js` without duplicating `#qiraat`/`#qmutoon`/`#qbm` or adding new routes (`171` app+qiraat / `181` all `web/*.js` unchanged). Per reader/riwayah: Read / Listened / Reviewed toggles (`aria-pressed`), `x/20` touched progress summary with Read/Listened/Reviewed counts, reset with in-app confirmation sheet (cancel preserves marks, confirm clears), honest non-certification wording (personal study tracking only — NOT ijaza/certification/qualification/grading), direct links into existing routes (`qread`/`qdiff` for the 7 digital riwayat, `qmushafs` for the other 13 printed PDFs, `qlisten` for the 15 riwayat with mp3quran audio, `qmutoon`, `qimam`, `qsrc`), draft + licence labels retained on `#qiraat` and `#qpath`, AR+EN dynamic UI (`ur`/`id` fallback to English). No scholar content invented, no sacred text changed, no `docs/gated-manifest.json` change.
+>
+> **Brief 135 Update — `ur`/`id` XL Chunk 2, Residual Nav/Qira'at Labels & `id` Pill Fix (`3.38.1` / `v110`)**: Added **+714** builder-draft `ur` and **+714** builder-draft `id` UI-chrome-only entries to `XL` in `web/app.js` (`XL.ur` / `XL.id`: `1,325 -> 2,039`, `0` asymmetry, `0` empty values, `0` placeholder mismatches) plus `tab_qibla`/`tab_cards` in late `STR`. Missing static `L(ar, en)` keys dropped: `web/app.js` `1,615 -> 1,071` (`-544`); `web/qiraat.js` `368 -> 222` (`-146`); 5 non-qira'at web modules `2,301 -> 1,757` (`-544`); all 6 web modules `2,660 -> 1,973` (`-687`); `STR_V2` remains `332/332` (`0` missing). Fixed residual English nav labels (`Quran`, `Memorise`, `Calendar`), all `#qiraat` hub headings, tiles, draft/licence notices, and dynamic Imam/Rawi names (`28`) in `ur`/`id`, plus `#qpath` study checklist chrome. Fixed `id` now-prayer pill (`Sekarang Zuhur`) truncation by removing inline `nowrap`/`ellipsis` on `.fs-period` (`web/app.js`) and adding responsive wrap/clamp rules in `web/v2.css` across narrow widths (`320px`/`360px`/`390px`) without breaking `ar`/`en`/`ur`. No sacred text changed, no `docs/gated-manifest.json` change (`53` items unchanged), **`ur`/`id` native-speaker review remains gated**.
 
 ---
 
@@ -68,14 +70,14 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 
 ---
 
-## 4. Coordinator Branch Audit (vs `main` @ `10cd44035bdf1c0b1c38a38e911c916e57d4bfb6`)
+## 4. Coordinator Branch Audit (vs `main` @ `ab1b9f02228f881df72fb4f3f58d4c7a2759231f`)
 
-**Total remote branches on `origin`**: **`101`** (incl. `antigravity/131-orchestration-lock`, `antigravity/132-sanad-p1`, `antigravity/133-urid-xl`, and `antigravity/134-sharia-study` once pushed)
+**Total remote branches on `origin`**: **`102`** (incl. `antigravity/131-orchestration-lock`, `antigravity/132-sanad-p1`, `antigravity/133-urid-xl`, `antigravity/134-sharia-study`, and `antigravity/135-urid-xl2` once pushed)
 
 | Prefix / Group | Remote Count | Ancestor of `main`? |
 |---|---:|---|
-| `main` | 1 | Base (`10cd440`) |
-| `antigravity/*` | 81 | **81 / 81 YES** (after Brief 134 merge) |
+| `main` | 1 | Base (`ab1b9f0`) |
+| `antigravity/*` | 82 | **82 / 82 YES** (after Brief 135 merge) |
 | `claude/*` | 1 (`claude/3.32.0-qiraat-on` @ `fa30007f`) | **1 / 1 YES** |
 | `feat/*` | 10 | **9 / 10 YES** (1 classified exception below) |
 | `feature/*` | 3 | **3 / 3 YES** |
@@ -83,7 +85,7 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 | `merge/*` | 1 | **1 / 1 YES** |
 | `preview/*` | 1 | **0 / 1** (classified exception below) |
 | `qul-data` | 1 | **0 / 1** (classified orphan data branch below) |
-| **Total Remote** | **101** | **98 ancestors, 3 classified non-ancestors** |
+| **Total Remote** | **102** | **99 ancestors, 3 classified non-ancestors** |
 | **Local Branches** | All checked | **0 non-ancestors** (all local branches are ancestors of `main`) |
 
 ### 3 Remote Branches Ahead / Not Ancestors of `main` (ALL Classified)
@@ -118,6 +120,6 @@ Every functional change in commit `3f7937438d1cb7d600839cfb66dfb4a727a01473` (`w
 
 **NONE** outside the 3 classified remote branches in Section 4:
 - Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` is an ancestor of `main`).
-- Zero unmerged Antigravity-only features missing from `main` (all `81/81` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 134 merge).
+- Zero unmerged Antigravity-only features missing from `main` (all `82/82` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 135 merge).
 - Zero missing items from `origin/feat/3.7.0-074-091` (all 8 functional items verified line-by-line in Section 5).
 - Classified branches held intentionally out of `main`: `origin/qul-data` (data), `origin/preview/awaiting-certification` (gated riwayat), `origin/feat/3.7.0-074-091` (superseded preview).

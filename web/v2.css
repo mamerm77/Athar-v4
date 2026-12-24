@@ -784,7 +784,7 @@ body.hc .fs-ptbl .pt-next {
 @media (max-width:360px){
   .hero.living.full .in{padding-inline:4px!important}
   .hero.living.full .fs-hero-top{gap:4px 6px;flex-wrap:wrap}
-  .hero.living.full .fs-period{font-size:16px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}
+  .hero.living.full .fs-period{font-size:15.5px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}
   .hero.living.full .fs-hero-acts{gap:4px!important}
   .hero.living.full .tdock .card{padding:8px 2px!important}
   .fs-ptbl{grid-template-columns:38px repeat(6,minmax(0,1fr))!important;font-size:10px!important;gap:0!important}
@@ -1153,7 +1153,9 @@ body.envt:not(.envday) .tstrip>button.done{background:linear-gradient(168deg,rgb
 .rysi{display:grid;gap:10px}.rysi label{display:block;font-size:13.5px;margin:8px 0 6px}.rysi .row{gap:8px}.rysi .field{min-width:0;font-size:16px}.rylink{color:var(--accent);text-decoration:underline;min-height:44px}.rylink.in{min-height:0;font:inherit;color:var(--accent)}.ryok{display:block;line-height:1.7;margin:10px 0}.ryul{padding-inline-start:20px;line-height:1.7;margin:6px 0 16px}
 .rypv{position:relative}.rypv img{width:100%;max-height:260px;object-fit:contain;border-radius:14px}.rypv .ib{position:absolute;top:8px;inset-inline-end:8px}.ryac{display:grid;margin-top:8px}.ryac button{display:flex;gap:10px;align-items:center;min-height:48px;text-align:start;color:var(--ink);border-top:1px solid var(--line)}.rydg{color:#b3261e!important}body.envt:not(.envday) .rydg{color:#ffb4ab!important}
 .tmini{position:relative;width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0;flex:none;border-radius:50%;background:color-mix(in srgb,var(--e-btn,rgba(10,18,30,.4)) 60%,transparent)}.tmini img{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.fs-hero-top{position:relative;gap:6px}.tminis{position:absolute;top:calc(100% + 8px);inset-inline-end:0;display:flex;gap:8px;z-index:3}
+.fs-hero-top{position:relative;gap:6px;align-items:center;flex-wrap:wrap}
+.fs-period{flex:1 1 88px;min-width:0;font-family:var(--display);font-size:clamp(15.5px,4.4vw,21px);line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.tminis{position:absolute;top:calc(100% + 8px);inset-inline-end:0;display:flex;gap:8px;z-index:3}
 .featrow button{min-width:44px;min-height:44px}
 button.pill,.pill[data-goto],.wxmini{min-height:44px;min-width:44px}
 .dtouch-tap{width:100%;min-height:152px;border-radius:22px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--card));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s ease,background-color .18s ease}
