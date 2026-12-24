@@ -3,7 +3,7 @@
   const isAr = () => (document.documentElement.lang === 'ar' || (window.__athar2 && window.__athar2.S && window.__athar2.S.lang === 'ar'));
   const t = (ar, en) => isAr() ? ar : en;
   const icoHtml = (icon, icn) => icon
-    ? `<img class="ico3d" src="icons3d/${icon}" alt="" loading="lazy" decoding="async" data-fb="${icn || ''}" onerror="this.outerHTML=this.dataset.fb">`
+    ? `<img class="ico3d" src="icons3d/${icon}" alt="" loading="lazy" decoding="async" data-fb="${icn || ''}">`
     : (icn || '');
 
   function routeName() {
