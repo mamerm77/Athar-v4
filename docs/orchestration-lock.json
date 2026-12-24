@@ -9,20 +9,20 @@
   "role": null,
   "brief": null,
   "branch": null,
-  "baseCommit": "3e76a6a8998feebb03d02f192ea90fb21a7d869a",
+  "baseCommit": "eabe85e2c8e2439cdfc1ae104916a599ffebb964",
   "acquiredAt": null,
-  "releasedAt": "2026-12-24T12:08:30+04:00",
+  "releasedAt": "2026-12-24T12:27:33+04:00",
   "expiresAt": null,
-  "notes": "Lock FREE after Brief 131 (docs/tooling only). Next writer must follow docs/ORCHESTRATION-LOCK.md and run node tools/orchestration-check.mjs.",
+  "notes": "Lock FREE after Brief 132 (SANAD P1 deterministic intents expansion, 3.37.0 / v107). Next writer must follow docs/ORCHESTRATION-LOCK.md and run node tools/orchestration-check.mjs.",
   "lastCompleted": {
-    "brief": "131",
-    "title": "Orchestration lock: merge all without loss, Claude+Antigravity always aligned",
+    "brief": "132",
+    "title": "SANAD P1 deterministic intents expansion (offline, honest, no AI claims)",
     "holder": "antigravity",
-    "branch": "antigravity/131-orchestration-lock",
-    "baseCommit": "3e76a6a8998feebb03d02f192ea90fb21a7d869a",
-    "appVersion": "3.36.1",
-    "swCache": "v106",
-    "completedAt": "2026-12-24T12:08:30+04:00",
-    "docsToolingOnly": true
+    "branch": "antigravity/132-sanad-p1",
+    "baseCommit": "eabe85e2c8e2439cdfc1ae104916a599ffebb964",
+    "appVersion": "3.37.0",
+    "swCache": "v107",
+    "completedAt": "2026-12-24T12:27:33+04:00",
+    "docsToolingOnly": false
   }
 }

@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 131)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 132)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,10 +11,10 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `3e76a6a8998feebb03d02f192ea90fb21a7d869a` | Brief 130 (`Guard #qbook cold/invalid entry against undefined fetch`) |
-| **App Version** | `3.36.1` | `APP_VER` in `web/app.js` (unchanged by Brief 131) |
-| **SW Caches** | `athar-v4-shell-v106`, `athar-v4-runtime-v106` | `web/sw.js` (unchanged by Brief 131) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Verified HTTP 200: `APP_VER=3.36.1`, `shell-v106`, `runtime-v106` |
+| **Canonical `main` SHA** | `eabe85e2c8e2439cdfc1ae104916a599ffebb964` (base of Brief 132) | Brief 131 (`Merge branch 'antigravity/131-orchestration-lock'`) |
+| **App Version** | `3.37.0` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 132) |
+| **SW Caches** | `athar-v4-shell-v107`, `athar-v4-runtime-v107` | `web/sw.js` (bumped in Brief 132) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.36.1` / `v106` (updates to `3.37.0` / `v107` on deploy of Brief 132) |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`171` unique** | `web/app.js` (150) + `web/qiraat.js` (22, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`181` unique** | Above 171 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
@@ -32,11 +32,13 @@
 | 5 | **Prayer, Qibla, Mosques, Ramadan & Zakat** | 24 | `prayers`, `salah`, `salahdua`, `timetable`, `daytimes`, `qibla`, `place`, `mosques`, `masjid`, `tracker`, `qada`, `qadasalah`, `nafl`, `rakah`, `forbidden`, `sacred`, `fajrmap`, `bless`, `ramadan`, `fasting`, `fastcd`, `zakat`, `fitr`, `gsadaqa` | `web/app.js`, `web/adhan.esm.min.js`, `web/prayer-rules.json`, `web/muslim-tools.js`, `web/muslim-plus.js` |
 | 6 | **Du'as, Adhkar, Tasbih, Library & Journal** | 28 | `dhikr`, `tasbih`, `gbeads`, `adhkar`, `dualist`, `heartdua`, `moods`, `rabbana`, `ruqyah`, `takbir`, `names`, `sunnahs`, `madhab`, `library`, `glib`, `journal`, `reflect`, `heart`, `letter`, `inspire`, `notes`, `seerah`, `hajj`, `halal`, `nightly`, `dayinsp`, `prayfor`, `hcal` | `web/app.js`, `web/hisn-data.js`, `web/misbaha-shapes.js`, `web/muslim-tools.js`, `web/muslim-plus.js`, `web/lib-worker.js` |
 | 7 | **Kids, Family, Learning & Media** | 13 | `kids`, `gkids`, `qaida`, `stories`, `trace`, `learnq`, `quests`, `badges`, `gbadges`, `race`, `grove`, `watch`, `courses` | `web/app.js`, `web/kids-stories.js`, `web/muslim-tools.js`, `web/muslim-plus.js` |
-| 8 | **Riyad R1, SANAD, Ask & Community Foundations** | 14 | `riyad`, `profile`, `dawah`, `studio`, `sanad`, `askq`, `tguide`, `coach`, `gtools`, `gdash`, `gapp`, `gw2q`, `boards`, `stats` | `web/app.js`, `web/riyad-social.js`, `web/riyad-core.js`, `web/riyad-demo.js`, `web/muslim-plus.js` |
+| 8 | **Riyad R1, SANAD P1, Ask & Community Foundations** | 14 | `riyad`, `profile`, `dawah`, `studio`, `sanad`, `askq`, `tguide`, `coach`, `gtools`, `gdash`, `gapp`, `gw2q`, `boards`, `stats` | `web/app.js`, `web/riyad-social.js`, `web/riyad-core.js`, `web/riyad-demo.js`, `web/muslim-plus.js` |
 | 9 | **Settings, Diagnostics, Widgets & Privacy** | 14 | `settings`, `account`, `privacy`, `reports`, `feedback`, `reminders`, `galerts`, `gstats`, `widgets`, `setupcheck`, `hconv`, `greet`, `legacy`, `athar` | `web/app.js`, `web/riyad-social.js`, `web/widget-contract.js` |
 | 10 | **Ten Qira'at Uncertified Drafts** | 21 | `qiraat`, `qimam`, `qread`, `qcmp`, `qdiff`, `qlisten`, `qmutoon`, `qmatn`, `qpath`, `qlib`, `qbinfo`, `qbook`, `qsrc`, `qconv`, `qsim`, `qbm`, `qfind`, `qtimed`, `qsci`, `qpages`, `qmushafs` | `web/qiraat.js`, `web/qiraat/**` |
 
 *(Sum check: 11 + 32 + 12 + 12 + 24 + 28 + 13 + 14 + 14 + 21 = **181** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
+
+> **Brief 132 Update — SANAD P1 (`#sanad`)**: Expanded offline deterministic intents (no AI/LLM, no scholar/fatwa/ijaza/scoring/dream/medical/legal rulings, tap-only mic) with AR+EN triggers and honest UR/ID fallback: prayer times, live next prayer (`pstate()`), adhkar (`m`/`e` fix), tasbih/counter (Arabic `الإعدادات` collision-free), qibla, zakat calculator, khatmah plan & live/empty wird progress, downloads, settings, ayah reference (`18:10`, `surah 18 ayah 10`, `١٨:١٠`, named surah+ayah), surah by number/name, istighfar (`dhikr {t:'ist'}` fix), library/hadith (`library` fix). Expanded honest refusal guard to fatwa, ijaza, recitation scoring, dream interpretation, medical, and legal requests.
 
 ---
 
@@ -62,14 +64,14 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 
 ---
 
-## 4. Coordinator Branch Audit (vs `main` @ `3e76a6a8998feebb03d02f192ea90fb21a7d869a`)
+## 4. Coordinator Branch Audit (vs `main` @ `eabe85e2c8e2439cdfc1ae104916a599ffebb964`)
 
-**Total remote branches on `origin`**: **`97`**
+**Total remote branches on `origin`**: **`99`** (incl. `antigravity/131-orchestration-lock` and `antigravity/132-sanad-p1` once pushed)
 
 | Prefix / Group | Remote Count | Ancestor of `main`? |
 |---|---:|---|
-| `main` | 1 | Base (`3e76a6a`) |
-| `antigravity/*` | 77 | **77 / 77 YES** |
+| `main` | 1 | Base (`eabe85e`) |
+| `antigravity/*` | 79 | **79 / 79 YES** (after Brief 132 merge) |
 | `claude/*` | 1 (`claude/3.32.0-qiraat-on` @ `fa30007f`) | **1 / 1 YES** |
 | `feat/*` | 10 | **9 / 10 YES** (1 classified exception below) |
 | `feature/*` | 3 | **3 / 3 YES** |
@@ -77,7 +79,7 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 | `merge/*` | 1 | **1 / 1 YES** |
 | `preview/*` | 1 | **0 / 1** (classified exception below) |
 | `qul-data` | 1 | **0 / 1** (classified orphan data branch below) |
-| **Total Remote** | **97** | **94 ancestors, 3 classified non-ancestors** |
+| **Total Remote** | **99** | **96 ancestors, 3 classified non-ancestors** |
 | **Local Branches** | All checked | **0 non-ancestors** (all local branches are ancestors of `main`) |
 
 ### 3 Remote Branches Ahead / Not Ancestors of `main` (ALL Classified)
@@ -112,6 +114,6 @@ Every functional change in commit `3f7937438d1cb7d600839cfb66dfb4a727a01473` (`w
 
 **NONE** outside the 3 classified remote branches in Section 4:
 - Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` is an ancestor of `main`).
-- Zero unmerged Antigravity-only features missing from `main` (all `77/77` `antigravity/*` remote branches and all local branches are ancestors of `main`).
+- Zero unmerged Antigravity-only features missing from `main` (all `79/79` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 132 merge).
 - Zero missing items from `origin/feat/3.7.0-074-091` (all 8 functional items verified line-by-line in Section 5).
 - Classified branches held intentionally out of `main`: `origin/qul-data` (data), `origin/preview/awaiting-certification` (gated riwayat), `origin/feat/3.7.0-074-091` (superseded preview).
