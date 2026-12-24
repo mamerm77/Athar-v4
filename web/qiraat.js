@@ -138,6 +138,7 @@ SCREENS.qiraat = el => {
   ${tile('qread', { r: Q.r }, 'book', L('اقرأ برواية', 'Read in a riwayah'), L('سبع روايات مطبوعة كلمةً كلمة: حفص، شعبة، ورش، قالون، البزي، الدوري، السوسي', 'Seven printed riwayat word by word: Hafs, Shuʿbah, Warsh, Qalun, al-Bazzi, ad-Duri, as-Susi'))}
   ${tile('qcmp', { s: Q.s || 1, a: 1 }, 'layers', L('قارن الآية بين الروايات', 'Compare an ayah across riwayat'), L('الكلمات المختلفة مظلّلة مع بيان من قرأ بكل وجه', 'Differing words are highlighted, with who reads each form'))}
   ${tile('qdiff', { s: 1 }, 'list', L('مواضع الاختلاف', 'Where the riwayat differ'), L('فهرس الاختلافات سورةً سورة', 'An index of differences, surah by surah'))}
+  ${tile('qdrill', {}, 'sparkle', L('تدريب على أوجه القراءة', 'Qiraʾat practice'), L('اختبر نفسك: كيف يقرأ كل راوٍ الكلمة؟', 'Test yourself: how does each rawi read the word?'))}
   ${tile('qsim', {}, 'copy', L('المتشابهات', 'Mutashabihat'), L('كل مواضع العبارة، والآيات المتشابهة مع تسطير المختلف', 'Every place a phrase occurs, and look-alike ayahs with the differing words underlined'))}
   ${tile('qconv', { r: Q.r }, 'grid', L('مطابقة عدّ الآي', 'Match ayah numbers'), L('رقم الآية في عدّ الكوفي والمدني والمكي والبصري', 'An ayah’s number in the Kufan, Madinan, Makkan and Basran counts'))}
   ${tile('qbm', {}, 'bookmark', L('علاماتي في الروايات', 'My riwayah bookmarks'), L('علامات ملوّنة وملاحظات لكل رواية، مع التصدير', 'Coloured bookmarks and notes for each riwayah, with export'))}
@@ -150,7 +151,6 @@ SCREENS.qiraat = el => {
   ${tile('qpath', {}, 'sparkle', L('طلب العلم: منهج القراءات', 'Seeking knowledge: a qiraʾat path'), L('من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين', 'From tajweed to the major ten, with a local study checklist for the twenty riwayat'))}
   ${tile('qlib', {}, 'book', L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة: النشر، التيسير، إبراز المعاني، غاية النهاية وغيرها', 'Classical books: an-Nashr, at-Taysir, Ibraz al-Maʿani, Ghayat an-Nihayah and more'))}
   ${tile('qsrc', {}, 'flag', L('المصادر والتراخيص', 'Sources and licences'), L('من أين جاء كل نص وتسجيل', 'Where every text and recording comes from'))}
-  ${tile('gw2q', { f: 'qiraat' }, 'download', L('مصاحف القراءات (PDF)', 'Qiraʾat mushafs (PDF)'), L('مصاحف مطبوعة للروايات الأخرى من Way2Quran', 'Printed mushafs for the other riwayat, from Way2Quran'))}
   ${LICENCE()}${DRAFT()}</div>`;
 };
 
@@ -286,6 +286,60 @@ SCREENS.qdiff = (el, p) => {
     const ays = Object.keys(A[s] || {}).map(Number).sort((a, b) => a - b);
     $('[data-qbody]', el).innerHTML = `<div class="card"><b>${esc(SNM(s))}</b><p class="note">${L(`${num(ays.length)} آية فيها اختلاف`, `${ays.length} ayahs with differences`)}</p></div><div class="chips" style="flex-wrap:wrap">${ays.map(a => `<button type="button" class="chip" data-goto="qcmp" data-p='{"s":${s},"a":${a}}'>${num(a)} · ${num(A[s][a])}</button>`).join('')}</div><p class="note">${L('الرقم الأول رقم الآية، والثاني عدد الكلمات المختلفة.', 'The first number is the ayah, the second how many words differ.')}</p>`;
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
+};
+
+/* ── 3.38.3 practice drill: how does each riwayah read a word that differs? Built from the same word data as Compare.
+   Score, streak and missed words stay on this device (S.qr.drill). The differences are computed, so they are drafts. ── */
+SCREENS.qdrill = (el, p) => {
+  const D0 = { n: 0, ok: 0, streak: 0, best: 0, kind: 'f', miss: [] };
+  const DR = Q.drill = Object.assign({}, D0, (Q.drill && typeof Q.drill === 'object') ? Q.drill : {}); if (!Array.isArray(DR.miss)) DR.miss = [];
+  const review = !!p.miss && DR.miss.length > 0;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('تدريب على أوجه القراءة', 'Qiraʾat practice'), L('كيف يقرأ كل راوٍ الكلمة المظللة؟', 'How does each rawi read the highlighted word?'))}
+   <div class="seg" style="margin-bottom:8px"><button type="button" data-qdk="f" class="${DR.kind === 'f' ? 'on' : ''}">${L('الفرش', 'Farsh')}</button><button type="button" data-qdk="all" class="${DR.kind === 'all' ? 'on' : ''}">${L('الفرش والهمز', 'Farsh and hamzah')}</button></div>
+   <div class="between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap"><span class="tag" data-qds></span>${DR.miss.length ? `<button type="button" class="chip ${review ? 'on' : ''}" data-goto="qdrill" data-p='${review ? '{}' : '{"miss":1}'}'>${review ? L('كل الكلمات', 'All words') : L(`أخطائي (${num(DR.miss.length)})`, `My misses (${DR.miss.length})`)}</button>` : ''}</div>
+   <div data-qbody>${loading()}</div>${DRAFT()}</div>`;
+  const stat = () => { const b = $('[data-qds]', el); if (b) b.textContent = L(`${num(DR.ok)} من ${num(DR.n)} · متتالية ${num(DR.streak)} · أفضل ${num(DR.best)}`, `${DR.ok} of ${DR.n} right · streak ${DR.streak} · best ${DR.best}`); };
+  stat();
+  el.querySelectorAll('[data-qdk]').forEach(b => b.onclick = () => { DR.kind = b.dataset.qdk; save(); go('qdrill', p.miss ? { miss: 1 } : {}, false); });
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const ok = (C, o) => { const c = C.d[o]; if (!c) return false; return DR.kind === 'all' ? /[fh]/.test(c) : c.includes('f'); };
+  const groupsOf = (C, o) => { const f = C.f[o], G = new Map(); R7.forEach((r, k) => { const c = f[1][k]; const t = c === '-' ? null : f[0][+c]; const key = t == null ? '∅' : skey(t); if (!G.has(key)) G.set(key, { key, t, rs: [] }); G.get(key).rs.push(r); }); return [...G.values()]; };
+  async function next() {
+    const B = $('[data-qbody]', el); if (!B) return;
+    let s, o, C, tries = 0;
+    if (review) { const k = pick(DR.miss).split(':'); s = +k[0]; o = +k[1]; C = await chunk(s); if (!C.d[o]) { DR.miss = DR.miss.filter(x => x !== s + ':' + o); save(); return go('qdrill', DR.miss.length ? { miss: 1 } : {}, false); } }
+    else {
+      const I = await J('diff-index.json'), A = I.ayahs || {}, ss = Object.keys(A).map(Number);
+      while (tries++ < 12) { s = pick(ss); C = await chunk(s); const offs = Object.keys(C.d || {}).map(Number).filter(i => ok(C, i) && groupsOf(C, i).length > 1); if (offs.length) { o = pick(offs); break; } }
+      if (o == null) { B.innerHTML = `<div class="card"><p>${L('لم أجد كلمة مناسبة الآن. جرّب مرة أخرى.', 'No suitable word turned up. Try again.')}</p></div>`; return; }
+    }
+    if (!el.isConnected) return;
+    const G = groupsOf(C, o), ay = C.h[o], target = pick(G.flatMap(g => g.rs)), right = G.find(g => g.rs.includes(target));
+    let opts = G.length > 4 ? [right, ...G.filter(g => g !== right).sort(() => Math.random() - .5).slice(0, 3)] : G.slice();
+    opts.sort(() => Math.random() - .5);
+    const offs = []; C.h.forEach((x, i) => { if (x === ay) offs.push(i); });
+    const H = riwWords(C, 'hafs').filter(w => offs.includes(w.o));
+    const ayah = H.map(w => `<span style="${w.o === o ? 'background:rgba(217,72,78,.22);border-radius:6px;padding:0 3px;outline:2px solid var(--accent)' : ''}">${esc(w.t)}</span>`).join(' ');
+    const form = g => g.t == null ? `<span class="note">${L('لا تُقرأ', 'Not read')}</span>` : `<span dir="rtl" lang="ar" style="${qfont(g.rs[0])};font-size:28px">${esc(g.t)}</span>`;
+    B.innerHTML = `<div class="card"><div class="between"><span class="tag">${esc(SNM(s))} ${num(s)}:${num(ay)}</span><span class="tag">${L('بعدّ حفص', 'Hafs count')}</span></div>
+      <div dir="rtl" lang="ar" style="${qfont('hafs')};font-size:${Math.max(22, (Q.size || 26) - 2)}px;line-height:2.1;margin-top:8px">${ayah}</div></div>
+      <p style="margin:12px 4px 8px"><b>${L(`كيف يقرأ ${RNAME(target)} الكلمة المظللة؟`, `How does ${RNAME(target)} read the highlighted word?`)}</b></p>
+      <div data-qdo style="display:grid;gap:8px">${opts.map((g, i) => `<button type="button" class="card tap" data-qdi="${i}" style="width:100%;text-align:center;margin:0;min-height:64px">${form(g)}</button>`).join('')}</div><div data-qdr></div>`;
+    B.querySelector('[data-qdo]').onclick = e => {
+      const b = e.target.closest('[data-qdi]'); if (!b || B.dataset.done) return; B.dataset.done = '1';
+      const g = opts[+b.dataset.qdi], good = g === right, key = s + ':' + o;
+      DR.n++; if (good) { DR.ok++; DR.streak++; DR.best = Math.max(DR.best, DR.streak); DR.miss = DR.miss.filter(x => x !== key); } else { DR.streak = 0; if (!DR.miss.includes(key)) DR.miss = [key, ...DR.miss].slice(0, 60); }
+      save(); stat();
+      B.querySelectorAll('[data-qdi]').forEach(x => { const gg = opts[+x.dataset.qdi]; x.style.outline = gg === right ? '3px solid var(--good,#2e9d5b)' : x === b ? '3px solid var(--bad,#d9484e)' : ''; x.disabled = true; });
+      const code = C.d[o] || '', kinds = [...new Set(code.replace(/\./g, ''))].map(KIND).join(' · ');
+      $('[data-qdr]', B).innerHTML = `<div class="card" style="margin-top:10px" role="status"><b>${good ? L('أحسنت، صحيح.', 'Right.') : L('ليس هذا الوجه.', 'Not this one.')}</b> ${L(`يقرأ ${RNAME(target)}:`, `${RNAME(target)} reads:`)} ${form(right)}
+        <p class="note" style="margin-top:6px">${esc(kinds)}</p>${G.map(gg => `<p class="note" style="margin-top:4px">${form(gg).replace('font-size:28px', 'font-size:20px')} · ${gg.rs.map(RSHORT).join('، ')}</p>`).join('')}</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn" data-qdn style="flex:1 1 140px">${L('التالي', 'Next')}</button><button type="button" class="btn s2" data-goto="qcmp" data-p='{"s":${s},"a":${ay}}' style="flex:1 1 140px">${L('قارن الآية', 'Compare the ayah')}</button><button type="button" class="btn s2" data-qdw style="flex:1 1 140px">${L('أوجه الكلمة والمتون', 'Forms and mutoon')}</button></div>`;
+      $('[data-qdn]', B).onclick = () => { delete B.dataset.done; B.innerHTML = loading(); (review && !DR.miss.length) ? go('qdrill', {}, false) : next().catch(err => { B.innerHTML = fail(err); }); };
+      $('[data-qdw]', B).onclick = () => wordSheet(C, o);
+    };
+  }
+  ensureQ().catch(() => {}).then(() => next()).catch(e => { const B = $('[data-qbody]', el); if (B) B.innerHTML = fail(e); });
 };
 
 /* ── listening ── */

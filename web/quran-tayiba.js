@@ -119,7 +119,7 @@ const CSS=`
 #qtsheet .qts{min-height:44px;padding:0 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--t-ink) 25%,transparent);background:var(--t-chrome);max-width:100%}
 #qtsheet header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--t-chrome);border-bottom:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent);position:relative;z-index:6}
 #qtsheet header h2{margin:0 6px 0 0;font-size:17px;font-weight:800;color:var(--t-accent);white-space:nowrap}
-#qtsheet header h2 small{display:block;font-size:11.5px;font-weight:500;color:var(--t-muted)}
+#qtsheet header h2 small{display:block;font-size:12px;font-weight:500;color:var(--t-muted)}
 #qtsheet .qtctl{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 320px;justify-content:flex-end}
 #qtsheet .qtctl .qts{flex:1 1 92px}
 #qtsheet main{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
@@ -147,7 +147,7 @@ const CSS=`
 #qtsheet footer.qtplayer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--t-chrome);border-top:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent);position:relative;z-index:6}
 #qtsheet footer .qts{flex:0 1 auto;min-width:0}
 #qtsheet .qtnow{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--t-muted);min-height:18px}
-#qtsheet .qtsrc{flex-basis:100%;text-align:center;font-size:10.5px;color:var(--t-muted);margin:0}
+#qtsheet .qtsrc{flex-basis:100%;text-align:center;font-size:12px;color:var(--t-muted);margin:0}
 #qtsheet .qtlist{position:absolute;inset:0;overflow:auto;padding:12px 12px 80px}
 #qtsheet .qtcard{max-width:820px;margin:0 auto 10px;padding:12px 14px;border-radius:16px;background:var(--t-page);border:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent)}
 #qtsheet .qtcard.qt-playing{border-color:var(--t-hl);box-shadow:0 0 0 2px var(--t-hl)}
@@ -170,7 +170,7 @@ const CSS=`
   #qtsheet .qtctl,#qtsheet footer.qtplayer{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   #qtsheet .qtctl{flex-basis:100%} #qtsheet .qtctl .qts,#qtsheet footer .qts{flex:0 0 auto;max-width:none}
   #qtsheet footer.qtplayer{flex-wrap:wrap;row-gap:4px} #qtsheet footer .qtrow{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
-  #qtsheet .qtsrc{font-size:9.5px;line-height:1.3} #qtsheet .qtpill .qtpg{min-width:0;padding:0 6px}
+  #qtsheet .qtsrc{font-size:12px;line-height:1.3} #qtsheet .qtpill .qtpg{min-width:0;padding:0 6px}
   #qtsheet .qtcard .qtar{font-size:24px} #qtsheet .qtflow{font-size:24px} }
 @media (min-width:561px){ #qtsheet footer .qtrow{display:contents} }
 @media (prefers-reduced-motion:reduce){ #qtsheet *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
