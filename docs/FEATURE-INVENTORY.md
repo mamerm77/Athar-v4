@@ -12,13 +12,13 @@
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
 | **Canonical `main` SHA** | `527d3077af90eddeb0dec05603bcbdec66df768f` (base of Brief 143) | Brief 142d (`Merge branch 'antigravity/142d-disable-autodeploy'`) |
-| **App Version** | `3.39.17` | `APP_VER` / `window.ATHAR_VER` in `web/app.js` (Brief 153, `APP_BUILD='153+758bfd5'`) |
-| **SW Caches** | `athar-v4-shell-v131`, `athar-v4-runtime-v131` | `web/sw.js` (bumped in Brief 153) |
+| **App Version** | `3.39.18` | `APP_VER` / `window.ATHAR_VER` in `web/app.js` (Brief 154, `APP_BUILD='154+fa30143'`) |
+| **SW Caches** | `athar-v4-shell-v132`, `athar-v4-runtime-v132` | `web/sw.js` (bumped in Brief 154) |
 | **Live Production URL** | `https://athar-v4-main.vercel.app/` | Observed at Brief 142b: `LIVE_VER=3.39.2` / `LIVE_CACHE=v116` (auto-deploy only; NO manual promote/deploy performed) |
 | **ur/id Residual (Brief 142c)** | `+290` symmetric `ui_chrome` drafts | `web/app.js` (**398→108 excluded**; `97 dorar_hadith_src` + `11 sacred_or_dua` stay excluded); `0` placeholder issues; `onlyUr=5`, `onlyId=0`; native review pending |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
-| **Route Count (`app.js` + `qiraat.js`)** | **`175` unique** | `web/app.js` (153) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 153 added `atrace` |
-| **Route Count (all `web/*.js`)** | **`185` unique** | Above 175 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
+| **Route Count (`app.js` + `qiraat.js`)** | **`176` unique** | `web/app.js` (154) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 154 added `qalign` |
+| **Route Count (all `web/*.js`)** | **`186` unique** | Above 176 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
 
 ---
 
@@ -38,6 +38,8 @@
 | 10 | **Ten Qira'at Uncertified Drafts** | 22 | `qiraat`, `qimam`, `qread`, `qcmp`, `qdiff`, `qdrill`, `qlisten`, `qmutoon`, `qmatn`, `qpath`, `qlib`, `qbinfo`, `qbook`, `qsrc`, `qconv`, `qsim`, `qbm`, `qfind`, `qtimed`, `qsci`, `qpages`, `qmushafs` | `web/qiraat.js`, `web/qiraat/**` |
 
 *(Sum check: 11 + 32 + 12 + 13 + 24 + 28 + 15 + 14 + 14 + 22 = **185** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
+
+> **Brief 154 Update — N6 Qur'an Text-Alignment (`#qalign`) & N7 Riyad R1 AR-first Ayah-Card Creator (`3.39.18` / `v132`)**: Added 1 route (`175 -> 176` `app.js`+`qiraat.js` / `185 -> 186` all `web/*.js`). `#qalign`: OCR-adjacent paste + local-only image preview (`URL.createObjectURL`, never uploaded), Arabic folding via `qfAyahs`/`qfWords` with overlap-estimate percentage badge, tap candidate opens `#reader` or `#wbw`; on-device OCR engine explicitly gated (licence/size/accuracy). `#riyad`: R2 community/public gated banner added alongside AR-first Ayah-Card Creator picking `s:v` from bundled `D` with locked source line, style picker (`teal`/`gold`/`night`/`minimal`), private-by-default badge, local draft save in `R.mine`, PNG download, and `shareCard`. Symmetric `ur`/`id` draft keys added.
 
 > **Brief 153 Update — N4 Athar Trace (`#atrace`, Draft) & N5 Prayer-Phase Journey Web/PWA Card (`3.39.17` / `v131`)**: Added 1 route (`174 -> 175` `app.js`+`qiraat.js` / `184 -> 185` all `web/*.js`). `#atrace`: tracing practice using existing bundled Tanzil ayah text only (`surah:ayah` sourced, zero new sacred text), 3-pass flow (trace → copy beside → recall with Peek), undo/clear strokes, kids large mode, printable worksheet (`window.print()`), explicitly labelled draft practice only (no scoring/AI; printed mushaf proofreading/rights gated). N5 `[data-n5-phase-card]` on Today: live prayer-phase journey (`wudu → prepare → prayer → quran → tasbih`) derived from `pstate()`, city/method source labelled, per-prayer local check-offs resetting on next prayer, links to existing screens; native widgets/Live Activity explicitly labelled gated (native/signing). Symmetric `ur`/`id` draft keys added.
 
