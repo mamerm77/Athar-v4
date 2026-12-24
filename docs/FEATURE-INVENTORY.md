@@ -12,13 +12,13 @@
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
 | **Canonical `main` SHA** | `527d3077af90eddeb0dec05603bcbdec66df768f` (base of Brief 143) | Brief 142d (`Merge branch 'antigravity/142d-disable-autodeploy'`) |
-| **App Version** | `3.39.16` | `APP_VER` / `window.ATHAR_VER` in `web/app.js` (Brief 152, `APP_BUILD='152+d90c9cd'`) |
-| **SW Caches** | `athar-v4-shell-v130`, `athar-v4-runtime-v130` | `web/sw.js` (bumped in Brief 152) |
+| **App Version** | `3.39.17` | `APP_VER` / `window.ATHAR_VER` in `web/app.js` (Brief 153, `APP_BUILD='153+758bfd5'`) |
+| **SW Caches** | `athar-v4-shell-v131`, `athar-v4-runtime-v131` | `web/sw.js` (bumped in Brief 153) |
 | **Live Production URL** | `https://athar-v4-main.vercel.app/` | Observed at Brief 142b: `LIVE_VER=3.39.2` / `LIVE_CACHE=v116` (auto-deploy only; NO manual promote/deploy performed) |
 | **ur/id Residual (Brief 142c)** | `+290` symmetric `ui_chrome` drafts | `web/app.js` (**398→108 excluded**; `97 dorar_hadith_src` + `11 sacred_or_dua` stay excluded); `0` placeholder issues; `onlyUr=5`, `onlyId=0`; native review pending |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
-| **Route Count (`app.js` + `qiraat.js`)** | **`174` unique** | `web/app.js` (152) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 152 added `gkhatmah` & `family` |
-| **Route Count (all `web/*.js`)** | **`184` unique** | Above 174 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
+| **Route Count (`app.js` + `qiraat.js`)** | **`175` unique** | `web/app.js` (153) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 153 added `atrace` |
+| **Route Count (all `web/*.js`)** | **`185` unique** | Above 175 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
 
 ---
 
@@ -32,12 +32,14 @@
 | 4 | **Hifz, Tasmee', SRS & Khatmah** | 13 | `review`, `mistakes`, `hifzstudio`, `khatmah`, `gkhatmah`, `khplans`, `plan`, `planner`, `recall`, `tinygoal`, `goals`, `levels`, `gift` | `web/app.js`, `web/hifz-studio.js` |
 | 5 | **Prayer, Qibla, Mosques, Ramadan & Zakat** | 24 | `prayers`, `salah`, `salahdua`, `timetable`, `daytimes`, `qibla`, `place`, `mosques`, `masjid`, `tracker`, `qada`, `qadasalah`, `nafl`, `rakah`, `forbidden`, `sacred`, `fajrmap`, `bless`, `ramadan`, `fasting`, `fastcd`, `zakat`, `fitr`, `gsadaqa` | `web/app.js`, `web/adhan.esm.min.js`, `web/prayer-rules.json`, `web/muslim-tools.js`, `web/muslim-plus.js` |
 | 6 | **Du'as, Adhkar, Tasbih, Library & Journal** | 28 | `dhikr`, `tasbih`, `gbeads`, `adhkar`, `dualist`, `heartdua`, `moods`, `rabbana`, `ruqyah`, `takbir`, `names`, `sunnahs`, `madhab`, `library`, `glib`, `journal`, `reflect`, `heart`, `letter`, `inspire`, `notes`, `seerah`, `hajj`, `halal`, `nightly`, `dayinsp`, `prayfor`, `hcal` | `web/app.js`, `web/hisn-data.js`, `web/misbaha-shapes.js`, `web/muslim-tools.js`, `web/muslim-plus.js`, `web/lib-worker.js` |
-| 7 | **Kids, Family, Learning & Media** | 14 | `kids`, `gkids`, `family`, `qaida`, `stories`, `trace`, `learnq`, `quests`, `badges`, `gbadges`, `race`, `grove`, `watch`, `courses` | `web/app.js`, `web/kids-stories.js`, `web/muslim-tools.js`, `web/muslim-plus.js` |
+| 7 | **Kids, Family, Learning & Media** | 15 | `kids`, `gkids`, `family`, `qaida`, `stories`, `trace`, `atrace`, `learnq`, `quests`, `badges`, `gbadges`, `race`, `grove`, `watch`, `courses` | `web/app.js`, `web/kids-stories.js`, `web/muslim-tools.js`, `web/muslim-plus.js` |
 | 8 | **Riyad R1, SANAD P1, Ask & Community Foundations** | 14 | `riyad`, `profile`, `dawah`, `studio`, `sanad`, `askq`, `tguide`, `coach`, `gtools`, `gdash`, `gapp`, `gw2q`, `boards`, `stats` | `web/app.js`, `web/riyad-social.js`, `web/riyad-core.js`, `web/riyad-demo.js`, `web/muslim-plus.js` |
 | 9 | **Settings, Diagnostics, Widgets & Privacy** | 14 | `settings`, `account`, `privacy`, `reports`, `feedback`, `reminders`, `galerts`, `gstats`, `widgets`, `setupcheck`, `hconv`, `greet`, `legacy`, `athar` | `web/app.js`, `web/riyad-social.js`, `web/widget-contract.js` |
 | 10 | **Ten Qira'at Uncertified Drafts** | 22 | `qiraat`, `qimam`, `qread`, `qcmp`, `qdiff`, `qdrill`, `qlisten`, `qmutoon`, `qmatn`, `qpath`, `qlib`, `qbinfo`, `qbook`, `qsrc`, `qconv`, `qsim`, `qbm`, `qfind`, `qtimed`, `qsci`, `qpages`, `qmushafs` | `web/qiraat.js`, `web/qiraat/**` |
 
-*(Sum check: 11 + 32 + 12 + 13 + 24 + 28 + 14 + 14 + 14 + 22 = **184** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
+*(Sum check: 11 + 32 + 12 + 13 + 24 + 28 + 15 + 14 + 14 + 22 = **185** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
+
+> **Brief 153 Update — N4 Athar Trace (`#atrace`, Draft) & N5 Prayer-Phase Journey Web/PWA Card (`3.39.17` / `v131`)**: Added 1 route (`174 -> 175` `app.js`+`qiraat.js` / `184 -> 185` all `web/*.js`). `#atrace`: tracing practice using existing bundled Tanzil ayah text only (`surah:ayah` sourced, zero new sacred text), 3-pass flow (trace → copy beside → recall with Peek), undo/clear strokes, kids large mode, printable worksheet (`window.print()`), explicitly labelled draft practice only (no scoring/AI; printed mushaf proofreading/rights gated). N5 `[data-n5-phase-card]` on Today: live prayer-phase journey (`wudu → prepare → prayer → quran → tasbih`) derived from `pstate()`, city/method source labelled, per-prayer local check-offs resetting on next prayer, links to existing screens; native widgets/Live Activity explicitly labelled gated (native/signing). Symmetric `ur`/`id` draft keys added.
 
 > **Brief 152 Update — N2 Local Group Khatmah Board (`#gkhatmah`) & N3 Local Family/Elder Mode (`#family`) (`3.39.16` / `v130`)**: Added 2 local-only, no-account routes (`172 -> 174` `app.js`+`qiraat.js` / `182 -> 184` all `web/*.js`). `#gkhatmah`: private on-device board with create/intention/30-juz(or 60-hizb/120-quarter), claim/release, mark done/undo, fair division helper (names or N), rotation +1, gentle rescue (no shame), copyable update + WhatsApp prefilled link-out only, sanitized JSON export/import, auto-delete date + delete with undo; multi-device live sync explicitly labelled gated. `#family`: global Elder Mode (`html.elder-on`, 124% base, enlarged Arabic/buttons, simplified Today card), one-tap wird + Undo, voice-first SANAD link (honest SR support check), separate local proxy marking with explicit `marked by` anti-impersonation label, and printable progress view (`window.print()`). Symmetric `ur`/`id` draft keys added.
 
