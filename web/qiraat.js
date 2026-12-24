@@ -224,6 +224,7 @@ SCREENS.qcmp = (el, p) => {
    <div data-qsel>${surahSelect(s, 'data-qs')}</div><div class="between" style="margin-bottom:10px"><button type="button" class="chip" data-qnav="-1"><span class="flip">${ic('back', 14)}</span> ${L('السابقة', 'Previous')}</button><span class="tag" data-qan></span><button type="button" class="chip" data-qnav="1">${L('التالية', 'Next')} <span class="flip">${ic('chev', 14)}</span></button></div>
    <button type="button" class="btn s2" data-qhearall style="width:100%;margin-bottom:10px">${ic('headphones', 16)} ${L('استمع إلى الآية بكل رواية', 'Hear this ayah in every riwayah')}</button>
    <button type="button" class="btn s2" data-qscib style="width:100%;margin-bottom:10px">${ic('library', 16)} ${L('علوم الآية: النزول والغريب والتوجيه', 'This ayah: revelation, word meanings, reasons')}</button>
+   <button type="button" class="btn s2" data-qdrs style="width:100%;margin-bottom:10px">${ic('sparkle', 16)} ${L('تدرّب على أوجه هذه السورة', 'Practise this surah’s differences')}</button>
    <div data-qbody>${loading()}</div>${nowBar()}
    <div class="card"><b>${L('دليل الألوان', 'Colour key')}</b><p class="note" style="margin-top:6px"><span style="background:rgba(217,72,78,.22);border-radius:6px;padding:0 6px">${L('فرش', 'Farsh')}</span> ${L('اختلاف في الكلمة نفسها', 'a difference in the word itself')} · <span style="background:rgba(201,162,39,.28);border-radius:6px;padding:0 6px">${L('همز', 'Hamzah')}</span> ${L('همز أو تسهيل أو إبدال', 'hamzah, easing or substitution')}</p><p class="note">${L('تُستخرج الفروق آليًّا من نصوص مجمع الملك فهد، ولا تشمل كل الأصول (كالمدود والإمالة والإدغام)، وتلك تظهر في نص كل رواية.', 'The differences are found automatically from the King Fahd Complex texts. They leave out most usul (madd, imalah, idgham), which show in each riwayah’s own text.')}</p>${DRAFT()}</div></div>`;
   ensureQ().then(() => { $('[data-qsel]', el).innerHTML = surahSelect(s, 'data-qs'); $('[data-qs]', el).onchange = e => go('qcmp', { s: +e.target.value, a: 1 }, false); }).catch(() => {});
@@ -247,6 +248,7 @@ SCREENS.qcmp = (el, p) => {
     draw();
     $('[data-qhearall]', el).onclick = () => hearAll(s, a);
     $('[data-qscib]', el).onclick = () => go('qsci', { s, a });
+    $('[data-qdrs]', el).onclick = () => { Q.drill = Object.assign({}, Q.drill || {}, { su: s }); save(); go('qdrill', {}); };
     el.querySelectorAll('[data-qnav]').forEach(b => b.onclick = () => { const n = a + +b.dataset.qnav; if (n < 1) return s > 1 ? go('qcmp', { s: s - 1, a: 999 }, false) : 0; if (n > maxA) return s < 114 ? go('qcmp', { s: s + 1, a: 1 }, false) : 0; a = n; draw(); });
     $('[data-qbody]', el).addEventListener('click', e => {
       const w = e.target.closest('[data-qw]'); if (w) return wordSheet(C, +w.dataset.qw);
@@ -291,30 +293,35 @@ SCREENS.qdiff = (el, p) => {
 /* ── 3.38.3 practice drill: how does each riwayah read a word that differs? Built from the same word data as Compare.
    Score, streak and missed words stay on this device (S.qr.drill). The differences are computed, so they are drafts. ── */
 SCREENS.qdrill = (el, p) => {
-  const D0 = { n: 0, ok: 0, streak: 0, best: 0, kind: 'f', miss: [] };
+  const D0 = { n: 0, ok: 0, streak: 0, best: 0, kind: 'f', miss: [], su: 0, rw: '' };
   const DR = Q.drill = Object.assign({}, D0, (Q.drill && typeof Q.drill === 'object') ? Q.drill : {}); if (!Array.isArray(DR.miss)) DR.miss = [];
   const review = !!p.miss && DR.miss.length > 0;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('تدريب على أوجه القراءة', 'Qiraʾat practice'), L('كيف يقرأ كل راوٍ الكلمة المظللة؟', 'How does each rawi read the highlighted word?'))}
    <div class="seg" style="margin-bottom:8px"><button type="button" data-qdk="f" class="${DR.kind === 'f' ? 'on' : ''}">${L('الفرش', 'Farsh')}</button><button type="button" data-qdk="all" class="${DR.kind === 'all' ? 'on' : ''}">${L('الفرش والهمز', 'Farsh and hamzah')}</button></div>
+   <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap"${review ? ' hidden' : ''}><select class="field" data-qdsu aria-label="${L('السورة', 'Surah')}" style="flex:1 1 150px"></select><select class="field" data-qdrw aria-label="${L('الراوي', 'Rawi')}" style="flex:1 1 150px"><option value="">${L('كل الرواة', 'Every rawi')}</option>${R7.map(r => `<option value="${r}" ${DR.rw === r ? 'selected' : ''}>${esc(RNAME(r))}</option>`).join('')}</select></div>
    <div class="between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap"><span class="tag" data-qds></span>${DR.miss.length ? `<button type="button" class="chip ${review ? 'on' : ''}" data-goto="qdrill" data-p='${review ? '{}' : '{"miss":1}'}'>${review ? L('كل الكلمات', 'All words') : L(`أخطائي (${num(DR.miss.length)})`, `My misses (${DR.miss.length})`)}</button>` : ''}</div>
-   <div data-qbody>${loading()}</div>${DRAFT()}</div>`;
+   <div data-qbody>${loading()}</div><div data-qdby></div>${DRAFT()}</div>`;
+  const byRawi = () => { const box = $('[data-qdby]', el), by = DR.by || {}, ks = R7.filter(r => Array.isArray(by[r]) && by[r][1]); if (!box) return; box.innerHTML = ks.length ? `<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:6px">${L('نتيجتك لكل راوٍ', 'Your score by rawi')}</div>${ks.map(r => `<div class="between" style="padding:4px 0"><span>${esc(RNAME(r))}</span><span class="tag">${L(`${num(by[r][0])} من ${num(by[r][1])}`, `${by[r][0]} of ${by[r][1]}`)}</span></div>`).join('')}</div>` : ''; };
+  byRawi();
   const stat = () => { const b = $('[data-qds]', el); if (b) b.textContent = L(`${num(DR.ok)} من ${num(DR.n)} · متتالية ${num(DR.streak)} · أفضل ${num(DR.best)}`, `${DR.ok} of ${DR.n} right · streak ${DR.streak} · best ${DR.best}`); };
   stat();
   el.querySelectorAll('[data-qdk]').forEach(b => b.onclick = () => { DR.kind = b.dataset.qdk; save(); go('qdrill', p.miss ? { miss: 1 } : {}, false); });
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  const ok = (C, o) => { const c = C.d[o]; if (!c) return false; return DR.kind === 'all' ? /[fh]/.test(c) : c.includes('f'); };
+  /* 3.39.1: practise one surah or one rawi. With a rawi other than Hafs, only words where that rawi differs from Hafs are asked */
+  if (DR.rw && !R7.includes(DR.rw)) DR.rw = ''; DR.su = Math.max(0, Math.min(114, +DR.su || 0));
+  const ok = (C, o) => { const c = C.d[o]; if (!c) return false; const ri = DR.rw && DR.rw !== 'hafs' && !review ? R7.indexOf(DR.rw) : -1; const cc = ri >= 0 ? c[ri] : c; return DR.kind === 'all' ? /[fh]/.test(cc) : cc.includes('f'); };
   const groupsOf = (C, o) => { const f = C.f[o], G = new Map(); R7.forEach((r, k) => { const c = f[1][k]; const t = c === '-' ? null : f[0][+c]; const key = t == null ? '∅' : skey(t); if (!G.has(key)) G.set(key, { key, t, rs: [] }); G.get(key).rs.push(r); }); return [...G.values()]; };
   async function next() {
     const B = $('[data-qbody]', el); if (!B) return;
     let s, o, C, tries = 0;
     if (review) { const k = pick(DR.miss).split(':'); s = +k[0]; o = +k[1]; C = await chunk(s); if (!C.d[o]) { DR.miss = DR.miss.filter(x => x !== s + ':' + o); save(); return go('qdrill', DR.miss.length ? { miss: 1 } : {}, false); } }
     else {
-      const I = await J('diff-index.json'), A = I.ayahs || {}, ss = Object.keys(A).map(Number);
-      while (tries++ < 12) { s = pick(ss); C = await chunk(s); const offs = Object.keys(C.d || {}).map(Number).filter(i => ok(C, i) && groupsOf(C, i).length > 1); if (offs.length) { o = pick(offs); break; } }
-      if (o == null) { B.innerHTML = `<div class="card"><p>${L('لم أجد كلمة مناسبة الآن. جرّب مرة أخرى.', 'No suitable word turned up. Try again.')}</p></div>`; return; }
+      const I = await J('diff-index.json'), A = I.ayahs || {}, all = Object.keys(A).map(Number), ss = DR.su && all.includes(DR.su) ? [DR.su] : all;
+      while (tries++ < (ss.length === 1 ? 1 : 16)) { s = pick(ss); C = await chunk(s); const offs = Object.keys(C.d || {}).map(Number).filter(i => ok(C, i) && groupsOf(C, i).length > 1); if (offs.length) { o = pick(offs); break; } }
+      if (o == null) { B.innerHTML = `<div class="card"><p>${ss.length === 1 ? L('لا توجد في هذه السورة كلمة بهذا الاختيار. جرّب الفرش والهمز، أو راويًا آخر، أو سورة أخرى.', 'This surah has no word for this choice. Try Farsh and hamzah, another rawi or another surah.') : L('لم أجد كلمة مناسبة الآن. جرّب مرة أخرى.', 'No suitable word turned up. Try again.')}</p></div>`; return; }
     }
     if (!el.isConnected) return;
-    const G = groupsOf(C, o), ay = C.h[o], target = pick(G.flatMap(g => g.rs)), right = G.find(g => g.rs.includes(target));
+    const G = groupsOf(C, o), ay = C.h[o], target = (!review && DR.rw) ? DR.rw : pick(G.flatMap(g => g.rs)), right = G.find(g => g.rs.includes(target));
     let opts = G.length > 4 ? [right, ...G.filter(g => g !== right).sort(() => Math.random() - .5).slice(0, 3)] : G.slice();
     opts.sort(() => Math.random() - .5);
     const offs = []; C.h.forEach((x, i) => { if (x === ay) offs.push(i); });
@@ -328,8 +335,9 @@ SCREENS.qdrill = (el, p) => {
     B.querySelector('[data-qdo]').onclick = e => {
       const b = e.target.closest('[data-qdi]'); if (!b || B.dataset.done) return; B.dataset.done = '1';
       const g = opts[+b.dataset.qdi], good = g === right, key = s + ':' + o;
+      DR.by = (DR.by && typeof DR.by === 'object') ? DR.by : {}; const br = DR.by[target] = Array.isArray(DR.by[target]) ? DR.by[target] : [0, 0]; br[1]++; if (good) br[0]++;
       DR.n++; if (good) { DR.ok++; DR.streak++; DR.best = Math.max(DR.best, DR.streak); DR.miss = DR.miss.filter(x => x !== key); } else { DR.streak = 0; if (!DR.miss.includes(key)) DR.miss = [key, ...DR.miss].slice(0, 60); }
-      save(); stat();
+      save(); stat(); byRawi();
       B.querySelectorAll('[data-qdi]').forEach(x => { const gg = opts[+x.dataset.qdi]; x.style.outline = gg === right ? '3px solid var(--good,#2e9d5b)' : x === b ? '3px solid var(--bad,#d9484e)' : ''; x.disabled = true; });
       const code = C.d[o] || '', kinds = [...new Set(code.replace(/\./g, ''))].map(KIND).join(' · ');
       $('[data-qdr]', B).innerHTML = `<div class="card" style="margin-top:10px" role="status"><b>${good ? L('أحسنت، صحيح.', 'Right.') : L('ليس هذا الوجه.', 'Not this one.')}</b> ${L(`يقرأ ${RNAME(target)}:`, `${RNAME(target)} reads:`)} ${form(right)}
@@ -339,7 +347,10 @@ SCREENS.qdrill = (el, p) => {
       $('[data-qdw]', B).onclick = () => wordSheet(C, o);
     };
   }
-  ensureQ().catch(() => {}).then(() => next()).catch(e => { const B = $('[data-qbody]', el); if (B) B.innerHTML = fail(e); });
+  const fillSu = () => J('diff-index.json').then(I => { const sel = $('[data-qdsu]', el); if (!sel) return; const A = I.ayahs || {}; sel.innerHTML = `<option value="0">${L('كل السور', 'Every surah')}</option>` + Array.from({ length: 114 }, (_, i) => i + 1).filter(x => A[x]).map(x => `<option value="${x}" ${DR.su === x ? 'selected' : ''}>${num(x)}. ${esc(SNM(x))}</option>`).join(''); }).catch(() => {});
+  const refilter = () => { const a = $('[data-qdsu]', el), b = $('[data-qdrw]', el); DR.su = +(a && a.value) || 0; DR.rw = (b && b.value) || ''; save(); go('qdrill', {}, false); };
+  el.onchange = e => { if (e.target.matches('[data-qdsu],[data-qdrw]')) refilter(); }; /* one handler per render, so an old screen's state never overwrites the new one */
+  ensureQ().catch(() => {}).then(() => fillSu()).then(() => next()).catch(e => { const B = $('[data-qbody]', el); if (B) B.innerHTML = fail(e); });
 };
 
 /* ── listening ── */
