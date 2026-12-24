@@ -25,7 +25,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.27', APP_BUILD='162+7e78e46', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.28', APP_BUILD='162c+2ed72de', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -19167,6 +19167,30 @@ SCREENS.hadith=(el,p={})=>{
   if(typeof SCREENS.library==='function') return SCREENS.library(el,{...p,tab:'hadith'});
   go('library',{tab:'hadith'});
 };
+
+/* ───────── Brief 162c: Top-level EN+AR Library search box with live counts ───────── */
+{
+  const _lib162c=SCREENS.library;
+  if(typeof _lib162c==='function') SCREENS.library=(el,p={})=>{
+    _lib162c(el,p);
+    const scr=el.querySelector('.scr');
+    if(!scr||scr.querySelector('[data-lib-q]')) return;
+    const t=scr.querySelector('.title')||scr.firstElementChild;
+    const bar=`<div data-lib-sbar style="margin:0 0 10px"><input class="field" type="search" data-lib-q placeholder="${L('ابحث في المكتبة والحديث…','Search library & hadith…')}" aria-label="${L('ابحث في المكتبة','Search library')}"><div class="note" data-lib-cnt style="margin:4px 4px 0;font-size:12px"></div></div>`;
+    if(t) t.insertAdjacentHTML('afterend',bar); else scr.insertAdjacentHTML('afterbegin',bar);
+    const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىئ]/g,'ي');
+    const inp=scr.querySelector('[data-lib-q]'), cnt=scr.querySelector('[data-lib-cnt]');
+    const run=()=>{
+      const q=norm(inp.value.trim());
+      const rows=[...scr.querySelectorAll('.li, .set-row, .card')].filter(n=>!n.closest('[data-lib-sbar]'));
+      let shown=0;
+      rows.forEach(n=>{ const ok=!q||norm(n.textContent).includes(q); n.style.display=ok?'':'none'; if(ok) shown++; });
+      if(cnt) cnt.textContent=q?`${num(shown)} / ${num(rows.length)}`:`${num(rows.length)}`;
+    };
+    inp.oninput=run;
+    setTimeout(run,200);
+  };
+}
 
 /* ───────── Brief 154 N6: Qur'an Text-Alignment (OCR-adjacent) LOCAL (#qalign) ───────── */
 SCREENS.qalign=async(el,p={})=>{
