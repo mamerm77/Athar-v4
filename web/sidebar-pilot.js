@@ -331,13 +331,20 @@
       }
     }
 
-    // Long-press header toggles icon-minimal (80px) vs labelled mode (max 380px)
+    // Long-press header toggles icon-minimal (80px) vs labelled mode (42vw cap 380px)
+    // Brief 170b: works anywhere on header including × area; suppresses close click after long-press
     const hd = panel.querySelector('[data-sb-head]');
+    let suppressClose = false;
     if (hd) {
       let lp = null;
-      hd.onpointerdown = e => {
-        if (e.target.closest('[data-sb-close]')) return;
-        lp = setTimeout(() => { setLabeled(!isLabeled()); renderPanel(); }, 450);
+      hd.onpointerdown = () => {
+        suppressClose = false;
+        lp = setTimeout(() => {
+          suppressClose = true;
+          panel.dataset.sbLpAt = String(Date.now());
+          setLabeled(!isLabeled());
+          renderPanel();
+        }, 450);
       };
       const clr = () => { if (lp) { clearTimeout(lp); lp = null; } };
       hd.onpointerup = clr; hd.onpointercancel = clr; hd.onpointerleave = clr;
@@ -363,7 +370,15 @@
     });
 
     const cl = panel.querySelector('[data-sb-close]');
-    if (cl) cl.onclick = () => closePanel(true);
+    if (cl) cl.onclick = e => {
+      const lpAt = Number(panel.dataset.sbLpAt || 0);
+      if (suppressClose || (lpAt && Date.now() - lpAt < 600)) {
+        e.preventDefault(); e.stopPropagation();
+        suppressClose = false;
+        return;
+      }
+      closePanel(true);
+    };
   }
 
   // ===== FULL-SCREEN QUICK TOOLS DASHBOARD =====
