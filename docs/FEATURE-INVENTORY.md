@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 141)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 142)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,10 +11,11 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `4f2a8edc652e651ccf12d55e1fd48de6bdd0e7c9` (base of Brief 141) | Brief 140 (`Merge branch 'antigravity/140-ember-remaining'`) |
-| **App Version** | `3.39.2` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 141) |
-| **SW Caches** | `athar-v4-shell-v116`, `athar-v4-runtime-v116` | `web/sw.js` (bumped in Brief 141) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Confirmed at Brief 141 Gate 0: `ATHAR_VER='3.38.2'` / `v111` (NOT promoted; live lags `main` by 5 versions / 5 cache bumps) |
+| **Canonical `main` SHA** | `6468b9afbdd8722d656eb0d4463729084a4834b3` (base of Brief 142) | Brief 141 (`Merge branch 'antigravity/141-urid-residual'`) |
+| **App Version** | `3.39.3` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 142) |
+| **SW Caches** | `athar-v4-shell-v117`, `athar-v4-runtime-v117` | `web/sw.js` (bumped in Brief 142) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Checked at Brief 142 Gate 0: `SW cache=v116` (auto-deployed from `main` prior to Brief 142; NO manual promote/deploy performed) |
+| **ur/id Residual (Brief 142)** | `+428` symmetric UI-chrome drafts | `web/riyad-social.js` (257→0), `web/riyad-demo.js` (14→0), `web/app.js` (555→398; 157 pure UI-chrome translated; remaining 398 primarily Dorar/hadith refs & niche strings); `0` placeholder issues; native review pending |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`172` unique** | `web/app.js` (150) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`182` unique** | Above 172 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
