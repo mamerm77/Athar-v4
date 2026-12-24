@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 132)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 133)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,10 +11,10 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `eabe85e2c8e2439cdfc1ae104916a599ffebb964` (base of Brief 132) | Brief 131 (`Merge branch 'antigravity/131-orchestration-lock'`) |
-| **App Version** | `3.37.0` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 132) |
-| **SW Caches** | `athar-v4-shell-v107`, `athar-v4-runtime-v107` | `web/sw.js` (bumped in Brief 132) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.36.1` / `v106` (updates to `3.37.0` / `v107` on deploy of Brief 132) |
+| **Canonical `main` SHA** | `0a3ada7bf899a23c88c83c8e26b69726d2d06fae` (base of Brief 133) | Brief 132 (`Merge branch 'antigravity/132-sanad-p1'`) |
+| **App Version** | `3.37.1` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 133) |
+| **SW Caches** | `athar-v4-shell-v108`, `athar-v4-runtime-v108` | `web/sw.js` (bumped in Brief 133) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.37.0` / `v107` (updates to `3.37.1` / `v108` on deploy of Brief 133) |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`171` unique** | `web/app.js` (150) + `web/qiraat.js` (22, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`181` unique** | Above 171 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
@@ -39,6 +39,8 @@
 *(Sum check: 11 + 32 + 12 + 12 + 24 + 28 + 13 + 14 + 14 + 21 = **181** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
 
 > **Brief 132 Update — SANAD P1 (`#sanad`)**: Expanded offline deterministic intents (no AI/LLM, no scholar/fatwa/ijaza/scoring/dream/medical/legal rulings, tap-only mic) with AR+EN triggers and honest UR/ID fallback: prayer times, live next prayer (`pstate()`), adhkar (`m`/`e` fix), tasbih/counter (Arabic `الإعدادات` collision-free), qibla, zakat calculator, khatmah plan & live/empty wird progress, downloads, settings, ayah reference (`18:10`, `surah 18 ayah 10`, `١٨:١٠`, named surah+ayah), surah by number/name, istighfar (`dhikr {t:'ist'}` fix), library/hadith (`library` fix). Expanded honest refusal guard to fatwa, ijaza, recitation scoring, dream interpretation, medical, and legal requests.
+>
+> **Brief 133 Update — `ur`/`id` XL UI-Chrome Drafts**: Added **+640** builder-draft `ur` and **+640** builder-draft `id` UI-chrome-only entries to `XL` in `web/app.js` (`XL.ur` / `XL.id`: `685 -> 1,325`, 0 asymmetry). Missing static `L(ar, en)` keys dropped: `web/app.js` `2,244 -> 1,615` (`-629` each + `11` dynamic `SANAD` `NAV` replies = `640`); 5 non-qira'at web modules `2,930 -> 2,301` (`-629`); all 6 web modules incl. `qiraat.js` `3,272 -> 2,643` (`-629`); `STR_V2` remains `332/332` (`0` missing). No sacred text, no Hisn/hadith/tafsir/fiqh citations, no qira'at labels changed, English fallback kept, existing draft/native-review-pending notices retained (**`ur`/`id` native-speaker review remains gated**).
 
 ---
 
@@ -64,14 +66,14 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 
 ---
 
-## 4. Coordinator Branch Audit (vs `main` @ `eabe85e2c8e2439cdfc1ae104916a599ffebb964`)
+## 4. Coordinator Branch Audit (vs `main` @ `0a3ada7bf899a23c88c83c8e26b69726d2d06fae`)
 
-**Total remote branches on `origin`**: **`99`** (incl. `antigravity/131-orchestration-lock` and `antigravity/132-sanad-p1` once pushed)
+**Total remote branches on `origin`**: **`100`** (incl. `antigravity/131-orchestration-lock`, `antigravity/132-sanad-p1`, and `antigravity/133-urid-xl` once pushed)
 
 | Prefix / Group | Remote Count | Ancestor of `main`? |
 |---|---:|---|
-| `main` | 1 | Base (`eabe85e`) |
-| `antigravity/*` | 79 | **79 / 79 YES** (after Brief 132 merge) |
+| `main` | 1 | Base (`0a3ada7`) |
+| `antigravity/*` | 80 | **80 / 80 YES** (after Brief 133 merge) |
 | `claude/*` | 1 (`claude/3.32.0-qiraat-on` @ `fa30007f`) | **1 / 1 YES** |
 | `feat/*` | 10 | **9 / 10 YES** (1 classified exception below) |
 | `feature/*` | 3 | **3 / 3 YES** |
@@ -79,7 +81,7 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 | `merge/*` | 1 | **1 / 1 YES** |
 | `preview/*` | 1 | **0 / 1** (classified exception below) |
 | `qul-data` | 1 | **0 / 1** (classified orphan data branch below) |
-| **Total Remote** | **99** | **96 ancestors, 3 classified non-ancestors** |
+| **Total Remote** | **100** | **97 ancestors, 3 classified non-ancestors** |
 | **Local Branches** | All checked | **0 non-ancestors** (all local branches are ancestors of `main`) |
 
 ### 3 Remote Branches Ahead / Not Ancestors of `main` (ALL Classified)
@@ -114,6 +116,6 @@ Every functional change in commit `3f7937438d1cb7d600839cfb66dfb4a727a01473` (`w
 
 **NONE** outside the 3 classified remote branches in Section 4:
 - Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` is an ancestor of `main`).
-- Zero unmerged Antigravity-only features missing from `main` (all `79/79` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 132 merge).
+- Zero unmerged Antigravity-only features missing from `main` (all `80/80` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 133 merge).
 - Zero missing items from `origin/feat/3.7.0-074-091` (all 8 functional items verified line-by-line in Section 5).
 - Classified branches held intentionally out of `main`: `origin/qul-data` (data), `origin/preview/awaiting-certification` (gated riwayat), `origin/feat/3.7.0-074-091` (superseded preview).
