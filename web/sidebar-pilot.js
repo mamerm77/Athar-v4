@@ -1,4 +1,4 @@
-/* Brief 168: Corner-bar glass rules, Quran decongestion, per-page tailored glass groups — ALL pages, hidden by default */
+/* Brief 169: Canonical 1-20 Order + Scrolling Glass Rail + Full-Screen Quick Tools Dashboard (43-icon inventory) */
 (function () {
   const isAr = () => (document.documentElement.lang === 'ar' || (window.__athar2 && window.__athar2.S && window.__athar2.S.lang === 'ar'));
   const t = (ar, en) => isAr() ? ar : en;
@@ -14,7 +14,99 @@
     try { localStorage.setItem('athar.sb.labeled', on ? '1' : '0'); } catch (_) {}
   }
 
+  // ===== SINGLE SOURCE OF TRUTH: CANONICAL ORDER 1-20 =====
+  const CANONICAL_20 = [
+    { order: 1,  id: 'quran',    route: 'quran',      ar: 'القرآن',           en: 'Quran',             icn: '📖', icon: 'icon-quran-3d.webp',            cat: 'quran',     syn: 'quran koran المصحف القرآن السور' },
+    { order: 2,  id: 'prayers',  route: 'prayers',    ar: 'الصلاة',           en: 'Prayers',           icn: '🕌', icon: 'icon-prayers-3d.webp',          cat: 'prayer',    syn: 'prayer salah adhan times صلاة أذان مواقيت' },
+    { order: 3,  id: 'adhkar',   route: 'adhkar',     ar: 'الأذكار',          en: 'Adhkar',            icn: '🌙', icon: 'icon-adhkar-3d.webp',           cat: 'daily',     syn: 'adhkar azkar morning evening أذكار صباح مساء', p: { c: 0 } },
+    { order: 4,  id: 'qibla',    route: 'qibla',      ar: 'القبلة',           en: 'Qibla',             icn: '🧭', icon: 'icon-qibla-3d.webp',            cat: 'prayer',    syn: 'qibla compass kaaba قبلة بوصلة كعبة' },
+    { order: 5,  id: 'tasbih',   route: 'athar',      ar: 'التسبيح',          en: 'Tasbih',            icn: '📿', icon: 'icon-tasbih-3d.webp',           cat: 'daily',     syn: 'tasbih misbaha counter beads تسبيح مسبحة عداد' },
+    { order: 6,  id: 'dua',      route: 'dua',        ar: 'الدعاء والحصن',    en: 'Dua / Hisn',        icn: '🤲', icon: 'icon-dua-hisn-3d.webp',         cat: 'daily',     syn: 'dua hisn fortress supplication دعاء حصن المسلم' },
+    { order: 7,  id: 'khatmah',  route: 'khatmah',    ar: 'الختمة والورد',    en: 'Khatmah / Wird',    icn: '✓',  icon: 'icon-khatmah-3d.webp',          cat: 'quran',     syn: 'khatmah wird plan ختمة ورد خطة' },
+    { order: 8,  id: 'hifz',     route: 'hifzstudio', ar: 'الحفظ والتسميع',   en: 'Hifz',              icn: '🧠', icon: 'icon-hifz-3d.webp',             cat: 'quran',     syn: 'hifz memorize tasmee حفظ تسميع مراجعة' },
+    { order: 9,  id: 'listen',   route: 'audio',      ar: 'الاستماع',         en: 'Listen',            icn: '🎧', icon: 'icon-listen-3d.webp',           cat: 'quran',     syn: 'listen audio reciter mp3 استماع صوت قارئ' },
+    { order: 10, id: 'mushaf',   route: 'reader',     ar: 'المصحف',           en: 'Mushaf',            icn: '🕮', icon: 'icon-mushaf-3d.webp',           cat: 'quran',     syn: 'mushaf reader page مصحف قراءة صفحة' },
+    { order: 11, id: 'calendar', route: 'timetable',  ar: 'التقويم الهجري',   en: 'Calendar / Hijri',  icn: '📅', icon: 'icon-calendar-hijri-3d.webp',   cat: 'prayer',    syn: 'calendar hijri timetable تقويم هجري جدول' },
+    { order: 12, id: 'mosques',  route: 'masjids',    ar: 'المساجد',          en: 'Mosques',           icn: '📍', icon: 'icon-mosques-3d.webp',          cat: 'prayer',    syn: 'mosque masjid nearby مساجد مسجد قريب' },
+    { order: 13, id: 'ramadan',  route: 'ramadan',    ar: 'رمضان',            en: 'Ramadan',           icn: '☪',  icon: 'icon-ramadan-3d.webp',          cat: 'prayer',    syn: 'ramadan fasting suhoor iftar رمضان صيام' },
+    { order: 14, id: 'zakat',    route: 'zakat',      ar: 'الزكاة والعطاء',   en: 'Zakat / Giving',    icn: '💠', icon: 'icon-zakat-3d.webp',            cat: 'prayer',    syn: 'zakat giving charity sadaqah زكاة صدقة عطاء' },
+    { order: 15, id: 'library',  route: 'library',    ar: 'المكتبة',          en: 'Library',           icn: '📚', icon: 'icon-library-3d.webp',          cat: 'learn',     syn: 'library books مكتبة كتب' },
+    { order: 16, id: 'hadith',   route: 'hadith',     ar: 'الحديث',           en: 'Hadith',            icn: '📜', icon: 'icon-hadith-3d.webp',           cat: 'learn',     syn: 'hadith sunnah bukhari حديث سنة بخاري' },
+    { order: 17, id: 'riyad',    route: 'riyad',      ar: 'رياض المسلم',      en: 'Riyad',             icn: '🌿', icon: 'icon-riyad-3d.webp',            cat: 'community', syn: 'riyad community social رياض المسلم مجتمع', badge: 'gated' },
+    { order: 18, id: 'sanad',    route: 'sanad',      ar: 'سند والدليل',      en: 'SANAD / Guide',     icn: '✦',  icon: 'icon-guide-sanad-3d.webp',      cat: 'learn',     syn: 'sanad guide assistant help سند دليل مساعد' },
+    { order: 19, id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-widgets-3d.webp',        cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
+    { order: 20, id: 'settings', route: 'settings',   ar: 'الإعدادات',        en: 'Settings',          icn: '⚙',  icon: 'icon-settings-3d.webp',         cat: 'tools',     syn: 'settings language theme إعدادات لغة مظهر' }
+  ];
+
+  // Additional tools completing the 36-tool + 1-entry + 6-UI = 43 distinct data-icon inventory
+  const EXTRA_TOOLS = [
+    // Quran & Hifz extras (4 -> total 10 with quran,mushaf,khatmah,hifz,listen,tafsir,translation,qiraat,fawasil,ocr-align)
+    { id: 'tafsir',      route: 'qtafsir',   ar: 'التفسير',           en: 'Tafsir',           icn: '📜', icon: 'icon-tafsir-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'tafsir meaning تفسير معنى' },
+    { id: 'translation', route: 'wbw',       ar: 'الترجمة والكلمات',   en: 'Translation',      icn: '🌐', icon: 'icon-translation-3d.webp',       cat: 'quran',     sec: 'quran',     syn: 'translation word by word ترجمة كلمة' },
+    { id: 'qiraat',      route: 'qiraat',    ar: 'القراءات (مسودة)',  en: 'Qira’at (Draft)',  icn: '📚', icon: 'icon-qiraat-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش', badge: 'draft' },
+    { id: 'fawasil',     route: 'fawasil',   ar: 'الفواصل والعلامات', en: 'Fawasil',          icn: '🔖', icon: 'icon-fawasil-3d.webp',           cat: 'quran',     sec: 'quran',     syn: 'fawasil bookmark ribbon فواصل علامة' },
+    { id: 'ocr-align',   route: 'ocr',       ar: 'المسح الضوئي OCR',  en: 'OCR Align',        icn: '⌁',  icon: 'icon-ocr-align-3d.webp',         cat: 'tools',     sec: 'quran',     syn: 'ocr scan align مسح ضوئي' },
+    // Prayer & Daily extra (1 -> giving)
+    { id: 'giving',      route: 'zakat',     ar: 'العطاء والصدقة',    en: 'Giving',           icn: '💚', icon: 'icon-giving-3d.webp',            cat: 'prayer',    sec: 'prayer',    syn: 'giving charity sadaqah عطاء صدقة', p: { tab: 'giving' } },
+    // Learn extras (5 -> seerah,tajweed,arabic,kids,trace-writing)
+    { id: 'seerah',        route: 'library', ar: 'السيرة النبوية',    en: 'Seerah',           icn: '🌙', icon: 'icon-seerah-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'seerah biography سيرة نبوية', p: { tab: 'seerah' } },
+    { id: 'tajweed',       route: 'learn',   ar: 'التجويد',           en: 'Tajweed',          icn: '🎶', icon: 'icon-tajweed-3d.webp',           cat: 'learn',     sec: 'learn',     syn: 'tajweed rules تجويد أحكام' },
+    { id: 'arabic',        route: 'learn',   ar: 'العربية',           en: 'Arabic',           icn: 'ع',  icon: 'icon-arabic-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'arabic language عربية', p: { tab: 'arabic' } },
+    { id: 'kids',          route: 'kids',    ar: 'الأطفال',           en: 'Kids',             icn: '☆',  icon: 'icon-kids-3d.webp',              cat: 'learn',     sec: 'learn',     syn: 'kids children qaida أطفال قاعدة' },
+    { id: 'trace-writing', route: 'trace',   ar: 'التتبّع والخط',     en: 'Trace Writing',    icn: '✎',  icon: 'icon-trace-writing-3d.webp',     cat: 'learn',     sec: 'learn',     syn: 'trace writing calligraphy تتبع خط' },
+    // Life & Community extras (5 -> dawah,channels,family-elder,group-khatmah,downloads-storage)
+    { id: 'dawah',             route: 'dawah',     ar: 'الدعوة (مقيّد)',      en: 'Dawah (Gated)',      icn: '✦',  icon: 'icon-dawah-3d.webp',             cat: 'community', sec: 'community', syn: 'dawah share دعوة', badge: 'gated' },
+    { id: 'channels',          route: 'riyad',     ar: 'القنوات (مقيّد)',     en: 'Channels (Gated)',   icn: '📺', icon: 'icon-channels-3d.webp',          cat: 'community', sec: 'community', syn: 'channels video قنوات', badge: 'gated', p: { tab: 'channels' } },
+    { id: 'family-elder',      route: 'family',    ar: 'الأسرة وكبار السن',   en: 'Family / Elder',     icn: '♥',  icon: 'icon-family-elder-3d.webp',      cat: 'community', sec: 'community', syn: 'family elder large أسرة كبار السن' },
+    { id: 'group-khatmah',     route: 'gkhatmah',  ar: 'ختمة جماعية (مقيّد)', en: 'Group Khatmah',      icn: '👥', icon: 'icon-group-khatmah-3d.webp',     cat: 'community', sec: 'community', syn: 'group khatmah circles ختمة جماعية', badge: 'gated' },
+    { id: 'downloads-storage', route: 'downloads', ar: 'التنزيلات والتخزين',  en: 'Downloads',          icn: '⬇',  icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     sec: 'tools',     syn: 'downloads storage offline تنزيلات تخزين' }
+  ];
+
+  const UI_ICONS = [
+    { id: 'ui-search',    icon: 'icon-search-3d.webp',         ar: 'بحث',     en: 'Search',    icn: '🔎' },
+    { id: 'ui-favourite', icon: 'icon-favourite-star-3d.webp', ar: 'مفضّلة',  en: 'Favourite', icn: '★' },
+    { id: 'ui-recent',    icon: 'icon-recent-clock-3d.webp',   ar: 'الأخيرة', en: 'Recent',    icn: '↺' },
+    { id: 'ui-pin',       icon: 'icon-pin-3d.webp',            ar: 'تثبيت',   en: 'Pin',       icn: '📌' },
+    { id: 'ui-3dot',      icon: 'icon-3dot-menu-3d.webp',      ar: 'قائمة',   en: 'Menu',      icn: '⋮' },
+    { id: 'ui-back',      icon: 'icon-back-3d.webp',           ar: 'رجوع',    en: 'Back',      icn: '←' }
+  ];
+
+  const ALL_TOOLS = CANONICAL_20.concat(EXTRA_TOOLS);
+  window.__atharCanonical20 = CANONICAL_20;
+
+  // Favourites & Recent persistence
+  const FAV_KEY = 'athar.qt.favs';
+  const REC_KEY = 'athar.qt.recent';
+  const DEFAULT_FAVS = ['quran', 'adhkar', 'tasbih', 'qibla', 'mushaf', 'khatmah'];
+  function getFavs() {
+    try {
+      const v = JSON.parse(localStorage.getItem(FAV_KEY) || 'null');
+      return Array.isArray(v) && v.length ? v : DEFAULT_FAVS.slice();
+    } catch (_) { return DEFAULT_FAVS.slice(); }
+  }
+  function toggleFav(id) {
+    const f = getFavs();
+    const idx = f.indexOf(id);
+    if (idx >= 0) f.splice(idx, 1); else f.unshift(id);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(f.slice(0, 12))); } catch (_) {}
+  }
+  function getRecent() {
+    try {
+      const v = JSON.parse(localStorage.getItem(REC_KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (_) { return []; }
+  }
+  function pushRecent(id) {
+    const r = getRecent().filter(x => x !== id);
+    r.unshift(id);
+    try { localStorage.setItem(REC_KEY, JSON.stringify(r.slice(0, 8))); } catch (_) {}
+  }
+
   let panelOpen = false;
+  let qtOpen = false;
+  let qtCat = 'all';
+  let qtQuery = '';
+  let railQuery = '';
   let lastTrigger = null;
 
   const scrim = document.createElement('div');
@@ -35,19 +127,41 @@
   trig.type = 'button';
   trig.className = 'sb-trigger';
   trig.setAttribute('data-sb-trigger', '');
+  trig.setAttribute('data-icon', 'icon-3dot-menu-3d.webp');
   trig.setAttribute('aria-haspopup', 'dialog');
   trig.setAttribute('aria-controls', 'athar-sb-pilot');
   trig.setAttribute('aria-expanded', 'false');
   trig.textContent = '⋮';
 
+  const qtOverlay = document.createElement('section');
+  qtOverlay.id = 'athar-qt-dashboard';
+  qtOverlay.className = 'qt-overlay';
+  qtOverlay.setAttribute('data-qt-dashboard', '');
+  qtOverlay.setAttribute('role', 'dialog');
+  qtOverlay.setAttribute('aria-modal', 'true');
+  qtOverlay.setAttribute('aria-hidden', 'true');
+  qtOverlay.inert = true;
+
   document.body.appendChild(scrim);
   document.body.appendChild(panel);
   document.body.appendChild(trig);
+  document.body.appendChild(qtOverlay);
 
-  function goSafe(r, p) {
+  function goSafe(r, p, toolId) {
+    if (toolId) pushRecent(toolId);
     closePanel(false);
+    closeQT(false);
     if (window.__athar2 && typeof window.__athar2.go === 'function') window.__athar2.go(r, p || {});
     else location.hash = '#' + r;
+  }
+
+  function showToast(msg) {
+    const tip = document.getElementById('toast');
+    if (tip && msg) {
+      tip.textContent = msg;
+      tip.classList.add('on');
+      setTimeout(() => tip.classList.remove('on'), 1800);
+    }
   }
 
   function titleForRoute(r) {
@@ -68,34 +182,8 @@
     return r;
   }
 
+  // Preserved per-page tailored groups from Brief 168
   function groupsFor(r) {
-    if (r === 'today') {
-      return {
-        title: titleForRoute(r),
-        sub: t('مختصرات اليوم', 'Today actions'),
-        groups: [
-          { id: 'now', lbl: t('الآن', 'Do now'), items: [
-            ['prayers', t('الصلاة', 'Prayer'), '🕌'],
-            ['reader', t('الورد والقرآن', 'Wird & Qur’an'), '📖'],
-            ['adhkar', t('الأذكار', 'Adhkar'), '🌙', { c: 0 }],
-            ['more', t('المزيد', 'More'), '⋯']
-          ]},
-          { id: 'deeper', lbl: t('أعمق', 'Go deeper'), items: [
-            ['khatmah', t('الختمة', 'Khatmah'), '✓'],
-            ['gkhatmah', t('ختمة جماعية', 'Group Khatmah'), '👥'],
-            ['ramadan', t('رمضان (N1)', 'Ramadan (N1)'), '☪'],
-            ['family', t('كبار السن', 'Elder mode'), '♥'],
-            ['sanad', t('سند', 'SANAD'), '✦']
-          ]},
-          { id: 'settings', lbl: t('إعدادات الصفحة', 'This page'), items: [
-            ['settings', t('المدينة والصلاة', 'City & prayer'), '⚙', { sec: 'read' }],
-            ['reminders', t('تذكير الورد', 'Wird reminder'), '🔔'],
-            ['settings', t('كل الإعدادات', 'All settings'), '→', {}]
-          ]}
-        ],
-        foot: t('المحتوى الشرعي مسودة. الطقس: Open-Meteo.', 'Religious content draft. Weather: Open-Meteo.')
-      };
-    }
     if (r === 'quran') {
       return {
         title: titleForRoute(r),
@@ -111,8 +199,6 @@
             ['fawasil', t('العلامات والفواصل', 'Bookmarks · Fawasil'), '🔖'],
             ['khatmah', t('الختمة', 'Khatmah'), '✓'],
             ['hifzstudio', t('التسميع والحفظ', 'Tasmee’ · Hifz'), '🧠'],
-            ['review', t('المراجعة', 'Review'), '↺'],
-            ['mistakes', t('الأخطاء', 'Mistakes'), '⚑'],
             ['qtafsir', t('التفسير والترجمة', 'Tafsir · Translation'), '📜']
           ]},
           { id: 'audio', lbl: t('الصوت والمزيد', 'AUDIO + MORE'), items: [
@@ -152,167 +238,11 @@
         foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. القراءات مسودة.', 'Hold header for labels. Qira’at draft.')
       };
     }
-    if (/^(prayers|salah|qibla|ramadan|zakat|timetable)$/.test(r)) {
-      return {
-        title: titleForRoute(r),
-        sub: t('مواقيت · قبلة · رمضان', 'Times · Qibla · Ramadan'),
-        groups: [
-          { id: 'core', lbl: t('الصلاة', 'PRAYER'), items: [
-            ['prayers', t('المواقيت', 'Times'), '🕌'],
-            ['qibla', t('القبلة', 'Qibla'), '🧭'],
-            ['timetable', t('الجدول الشهري', 'Method · Timetable'), '📅'],
-            ['reminders', t('التنبيهات', 'Notifications'), '🔔']
-          ]},
-          { id: 'more', lbl: t('عبادة ومرافق', 'PRACTICE'), items: [
-            ['wudu', t('الوضوء', 'Wudu'), '💧'],
-            ['masjids', t('المساجد', 'Masjid'), '📍'],
-            ['ramadan', t('رمضان (N1)', 'Ramadan (N1)'), '☪'],
-            ['settings', t('إعدادات الصلاة', 'Settings'), '⚙', { sec: 'read' }]
-          ]}
-        ],
-        foot: t('المواقيت محلية. الموقع يُستخدم عند الطلب فقط.', 'Local calculation. Location used on request.')
-      };
-    }
-    if (/^(athar|dhikr|tasbih|gbeads)$/.test(r)) {
-      return {
-        title: titleForRoute(r),
-        sub: t('تسبيح · ذكر · دعاء', 'Tasbih · Dhikr · Dua'),
-        groups: [
-          { id: 'counter', lbl: t('المسبحة', 'MISBAHA'), items: [
-            ['athar', t('المسبحة', 'Type · Shape'), '📿'],
-            ['tasbih', t('الهدف', 'Target'), '◎'],
-            ['settings', t('الصوت والاهتزاز', 'Sound · Vibration'), '🔊', { sec: 'look' }],
-            ['gbeads', t('تسبيح جماعي (مقيّد)', 'Group beads (gated)'), '👥']
-          ]},
-          { id: 'dhikr', lbl: t('الأذكار والسجل', 'DHIKR + HISTORY'), items: [
-            ['dhikr', t('اختيار الذكر', 'Dhikr'), '🌙'],
-            ['adhkar', t('الأذكار', 'Adhkar'), '📖', { c: 0 }],
-            ['dua', t('الأدعية', 'Dua'), '🤲'],
-            ['history', t('السجل والتراجع', 'History · Reset/Undo'), '↺']
-          ]}
-        ],
-        foot: t('العدّ محلي بالكامل مع حفظ تلقائي.', 'Counting is local-first and auto-saved.')
-      };
-    }
-    if (/^(riyad|profile|studio|dawah)$/.test(r)) {
-      return {
-        title: titleForRoute(r),
-        sub: t('مجتمع (المشاركة العامة مقيّدة)', 'Community (public gated)'),
-        groups: [
-          { id: 'feed', lbl: t('الرياض', 'FEED'), items: [
-            ['riyad', t('الخلاصة', 'Feed'), '🌿'],
-            ['studio', t('إنشاء بطاقة', 'Create'), '✎'],
-            ['riyad', t('القنوات (مقيّد)', 'Channels (gated)'), '📺', { tab: 'channels' }],
-            ['dawah', t('الدعوة (مقيّد)', 'Dawah (gated)'), '✦']
-          ]},
-          { id: 'social', lbl: t('الحلقات والمحفوظات', 'CIRCLES + SAVED'), items: [
-            ['gkhatmah', t('حلقات (مقيّد)', 'Circles (gated)'), '👥'],
-            ['studio', t('مشاركة', 'Share'), '↗'],
-            ['profile', t('المحفوظات', 'Saved'), '🔖'],
-            ['settings', t('إعدادات الرياض', 'Settings'), '⚙', {}]
-          ]}
-        ],
-        foot: t('النشر العام والوسائط مقيّدة حتى تفعيل الخادم.', 'Public posting gated; no fake counts.')
-      };
-    }
-    if (/^(more|hadith|library)$/.test(r)) {
-      return {
-        title: titleForRoute(r),
-        sub: t('المكتبة · التعلّم · الأدوات', 'Library · Learn · Tools'),
-        groups: [
-          { id: 'lib', lbl: t('المكتبة والتعلّم', 'LIBRARY + LEARN'), items: [
-            ['library', t('المكتبة', 'Library'), '📚'],
-            ['hadith', t('الحديث', 'Hadith'), '📜'],
-            ['learn', t('التعلّم', 'Learn'), '🎓'],
-            ['kids', t('الأطفال', 'Kids'), '☆'],
-            ['family', t('الأسرة وكبار السن', 'Family'), '♥']
-          ]},
-          { id: 'tools', lbl: t('الأدوات والنظام', 'TOOLS + SYSTEM'), items: [
-            ['widgets', t('الودجات', 'Widgets'), '▣'],
-            ['ocr', t('المسح الضوئي (OCR)', 'OCR'), '⌁'],
-            ['trace', t('التتبّع والخط', 'Trace'), '✎'],
-            ['settings', t('اللغة', 'Language'), '🌐', { sec: 'lang' }],
-            ['about', t('حول ومساعدة', 'About · Help'), 'ℹ']
-          ]}
-        ],
-        foot: t('المحتوى الشرعي مسودة. لا توجد إعلانات أو اشتراكات.', 'Sacred content free. No ads/paywalls.')
-      };
-    }
-    if (r === 'adhkar') {
-      return {
-        title: titleForRoute(r),
-        sub: t('صباح · مساء · حصن المسلم', 'Morning · Evening · Hisn'),
-        groups: [
-          { id: 'sets', lbl: t('الأذكار', 'ADHKAR'), items: [
-            ['adhkar', t('أذكار الصباح', 'Morning'), '☀', { c: 0 }],
-            ['adhkar', t('أذكار المساء', 'Evening'), '🌙', { c: 1 }],
-            ['adhkar', t('حصن المسلم', 'Hisn'), '📖', { c: 2 }],
-            ['dua', t('الأدعية', 'Dua'), '🤲']
-          ]},
-          { id: 'tools', lbl: t('أدوات', 'TOOLS'), items: [
-            ['athar', t('المسبحة', 'Counter'), '📿'],
-            ['settings', t('إعدادات الأذكار', 'Settings'), '⚙', {}]
-          ]}
-        ],
-        foot: t('الأذكار محلية بالكامل. القراءات مسودة.', 'Local-first adhkar.')
-      };
-    }
-    if (/^(khatmah|gkhatmah|khplans)$/.test(r)) {
-      return {
-        title: titleForRoute(r),
-        sub: t('تقدّم · متابعة · خطة', 'Progress · Continue · Plan'),
-        groups: [
-          { id: 'main', lbl: t('الختمة', 'KHATMAH'), items: [
-            ['khatmah', t('التقدّم', 'Progress'), '✓'],
-            ['reader', t('متابعة الورد', 'Continue'), '📖'],
-            ['khplans', t('الخطة', 'Plan'), '📅']
-          ]},
-          { id: 'hist', lbl: t('السجل والمجموعة', 'HISTORY + GROUP'), items: [
-            ['khatmah', t('تراجع', 'Undo'), '↺', { act: 'undo' }],
-            ['history', t('السجل', 'History'), '🗂'],
-            ['gkhatmah', t('ختمة جماعية (مقيّد)', 'Group (gated)'), '👥']
-          ]}
-        ],
-        foot: t('حفظ محلي مع حماية من النقر المزدوج.', 'Local progress with double-tap guard.')
-      };
-    }
-    if (r === 'sanad') {
-      return {
-        title: titleForRoute(r),
-        sub: t('مساعد ملاحة محلي (لا فتوى)', 'Local navigation helper (no fatwa)'),
-        groups: [
-          { id: 'sanad', lbl: t('سند', 'SANAD'), items: [
-            ['sanad', t('اسأل سند', 'Ask'), '✦'],
-            ['sanad', t('النيات والأوامر', 'Intents'), '⌘', { tab: 'intents' }],
-            ['search', t('بحث الآيات', 'Ayah lookup'), '🔎'],
-            ['settings', t('الإعدادات', 'Settings'), '⚙', {}]
-          ]}
-        ],
-        foot: t('لا فتوى، لا إجازة، لا تقييم، لا استماع دائم.', 'No fatwa, no ijaza, no scoring, no always-listening.')
-      };
-    }
     return {
       title: titleForRoute(r),
-      sub: t('تنقّل سريع', 'Quick navigation'),
-      groups: [
-        { id: 'now', lbl: t('الآن', 'Do now'), items: [
-          ['today', t('اليوم', 'Today'), '🏠'],
-          ['quran', t('القرآن', 'Qur’an'), '📖'],
-          ['prayers', t('الصلاة', 'Prayers'), '🕌'],
-          ['adhkar', t('الأذكار', 'Adhkar'), '🌙', { c: 0 }],
-          ['more', t('المزيد', 'More'), '⋯']
-        ]},
-        { id: 'deeper', lbl: t('أعمق', 'Go deeper'), items: [
-          ['khatmah', t('الختمة', 'Khatmah'), '✓'],
-          ['hadith', t('الحديث', 'Hadith'), '📚'],
-          ['riyad', t('رياض المسلم', 'Riyad'), '🌿'],
-          ['sanad', t('سند', 'SANAD'), '✦']
-        ]},
-        { id: 'settings', lbl: t('الإعدادات', 'Settings'), items: [
-          ['settings', t('الإعدادات', 'Settings'), '⚙', {}]
-        ]}
-      ],
-      foot: t('محلي بالكامل. القراءات مسودة.', 'Local-first. Qira’at draft awaiting review.')
+      sub: t('ترتيب قياسي ١–٢٠', 'Canonical order 1–20'),
+      groups: [],
+      foot: t('محلي بالكامل. القراءات مسودة.', 'Local-first. Qira’at draft.')
     };
   }
 
@@ -329,8 +259,23 @@
     panel.classList.toggle('sb-icon-min', !labeled);
     scrim.classList.toggle('open', panelOpen);
 
-    const mkBtn = ([rt, lbl, icn, p]) =>
-      `<button type="button" class="sb-item" data-sb-go="${rt}" data-sb-p='${p ? JSON.stringify(p) : ''}' title="${lbl}" aria-label="${lbl}"><span class="sb-item-lbl">${lbl}</span><span aria-hidden="true">${icn}</span></button>`;
+    const q = railQuery.trim().toLowerCase();
+    const filtered20 = q
+      ? CANONICAL_20.filter(it => (it.ar + ' ' + it.en + ' ' + it.syn).toLowerCase().includes(q))
+      : CANONICAL_20;
+
+    const mkTailored = ([rt, lbl, icn, p]) =>
+      `<button type="button" class="sb-item" data-sb-go="${rt}" data-sb-p='${p ? JSON.stringify(p) : ''}' title="${lbl}" aria-label="${lbl}"><span class="sb-item-ico" aria-hidden="true">${icn}</span><span class="sb-item-lbl">${lbl}</span></button>`;
+
+    const mkCanon = (it) => {
+      const lbl = isAr() ? it.ar : it.en;
+      const isAct = (it.route === r || (it.id === 'mushaf' && /^(reader|printed|spread)$/.test(r)));
+      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${it.order}. ${lbl}"><span class="sb-item-ico" aria-hidden="true">${it.icn}</span><span class="sb-item-lbl">${it.order}. ${lbl}</span></button>`;
+    };
+
+    const tailoredHtml = cfg.groups.map(g =>
+      `<div data-sb-group="${g.id}"><div class="sb-group-lbl">${g.lbl} (<span class="sb-num">${g.items.length}</span>)</div><div class="sb-list">${g.items.map(mkTailored).join('')}</div></div><div class="sb-sep" aria-hidden="true"></div>`
+    ).join('');
 
     panel.innerHTML = `
       <div class="sb-head" data-sb-head title="${t('اضغط مطوّلًا لتبديل الأسماء', 'Hold header for labels')}">
@@ -338,13 +283,46 @@
         <button type="button" class="sb-x" data-sb-close aria-label="${t('إغلاق القائمة', 'Close menu')}">×</button>
       </div>
       <div class="sb-hint">${t('اضغط مطوّلًا على العنوان لإظهار/إخفاء الأسماء', 'Hold header for labels')}</div>
-      <div class="sb-body">
-        ${cfg.groups.map(g => `<div data-sb-group="${g.id}"><div class="sb-group-lbl">${g.lbl} (<span class="sb-num">${g.items.length}</span>)</div><div class="sb-list">${g.items.map(mkBtn).join('')}</div></div>`).join('')}
+      <button type="button" class="sb-qt-btn" data-sb-open-qt data-icon="icon-quick-tools-3d.webp" aria-label="${t('أدوات سريعة', 'Quick Tools')}">
+        <span class="sb-qt-ico" aria-hidden="true">✦</span>
+        <span class="sb-qt-lbl">${t('أدوات سريعة', 'Quick Tools')}</span>
+      </button>
+      <div class="sb-search-wrap">
+        <input type="search" class="sb-search" data-sb-search value="${railQuery.replace(/"/g, '&quot;')}" placeholder="${t('ابحث في الأدوات...', 'Search tools...')}" aria-label="${t('ابحث في الأدوات', 'Search tools')}">
       </div>
+      <button type="button" class="sb-scroll-hint" data-sb-scroll="up" aria-label="${t('تمرير لأعلى', 'Scroll up')}">▲</button>
+      <div class="sb-body" data-sb-body>
+        ${tailoredHtml}
+        <div data-sb-canonical="1">
+          <div class="sb-group-lbl">${t('الترتيب القياسي (١–٢٠)', 'Canonical 1–20')}</div>
+          <div class="sb-list">${filtered20.map(mkCanon).join('')}</div>
+        </div>
+      </div>
+      <button type="button" class="sb-scroll-hint" data-sb-scroll="down" aria-label="${t('تمرير لأسفل', 'Scroll down')}">▼</button>
       <div class="sb-foot">${cfg.foot}</div>
     `;
 
-    // Long-press header toggles icon-minimal vs labelled mode
+    const qtBtn = panel.querySelector('[data-sb-open-qt]');
+    if (qtBtn) qtBtn.onclick = () => { closePanel(false); openQT(); };
+
+    const sInp = panel.querySelector('[data-sb-search]');
+    if (sInp) sInp.oninput = () => { railQuery = sInp.value; renderPanel(); };
+
+    const bodyEl = panel.querySelector('[data-sb-body]');
+    const upBtn = panel.querySelector('[data-sb-scroll="up"]');
+    const dnBtn = panel.querySelector('[data-sb-scroll="down"]');
+    if (upBtn && bodyEl) upBtn.onclick = () => bodyEl.scrollBy({ top: -180, behavior: 'smooth' });
+    if (dnBtn && bodyEl) dnBtn.onclick = () => bodyEl.scrollBy({ top: 180, behavior: 'smooth' });
+
+    // Auto-scroll active item into view
+    if (bodyEl) {
+      const act = bodyEl.querySelector('.sb-item.active');
+      if (act && typeof act.scrollIntoView === 'function') {
+        try { act.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      }
+    }
+
+    // Long-press header toggles icon-minimal (80px) vs labelled mode (max 380px)
     const hd = panel.querySelector('[data-sb-head]');
     if (hd) {
       let lp = null;
@@ -353,9 +331,7 @@
         lp = setTimeout(() => { setLabeled(!isLabeled()); renderPanel(); }, 450);
       };
       const clr = () => { if (lp) { clearTimeout(lp); lp = null; } };
-      hd.onpointerup = clr;
-      hd.onpointercancel = clr;
-      hd.onpointerleave = clr;
+      hd.onpointerup = clr; hd.onpointercancel = clr; hd.onpointerleave = clr;
     }
 
     panel.querySelectorAll('[data-sb-go]').forEach(b => {
@@ -364,24 +340,176 @@
         suppressClick = false;
         lp = setTimeout(() => {
           suppressClick = true;
-          const lbl = b.getAttribute('aria-label') || b.getAttribute('title') || '';
-          const tip = document.getElementById('toast');
-          if (tip && lbl) { tip.textContent = lbl; tip.classList.add('on'); setTimeout(() => tip.classList.remove('on'), 1800); }
+          showToast(b.getAttribute('aria-label') || b.getAttribute('title') || '');
         }, 420);
       };
       const clr = () => { if (lp) { clearTimeout(lp); lp = null; } };
-      b.onpointerup = clr;
-      b.onpointercancel = clr;
-      b.onpointerleave = clr;
+      b.onpointerup = clr; b.onpointercancel = clr; b.onpointerleave = clr;
       b.onclick = e => {
         if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; return; }
         let pp = {};
         try { pp = b.dataset.sbP ? JSON.parse(b.dataset.sbP) : {}; } catch (_) {}
-        goSafe(b.dataset.sbGo, pp);
+        goSafe(b.dataset.sbGo, pp, b.dataset.sbId || '');
       };
     });
+
     const cl = panel.querySelector('[data-sb-close]');
     if (cl) cl.onclick = () => closePanel(true);
+  }
+
+  // ===== FULL-SCREEN QUICK TOOLS DASHBOARD =====
+  function readLocalStats() {
+    const s = (window.__athar2 && window.__athar2.S) || {};
+    const nextPrayer = s.nextPrayerName || t('—', '—');
+    const wird = (s.khatmah && typeof s.khatmah.page === 'number') ? `${s.khatmah.page}/604` : '—';
+    const adhkarDone = (typeof s.adhkarDone === 'number') ? String(s.adhkarDone) : '0';
+    return { nextPrayer, wird, adhkarDone };
+  }
+
+  function renderQT() {
+    qtOverlay.classList.toggle('open', qtOpen);
+    qtOverlay.setAttribute('aria-hidden', String(!qtOpen));
+    qtOverlay.inert = !qtOpen;
+    if (!qtOpen) return;
+
+    const favs = getFavs();
+    const rec = getRecent();
+    const q = qtQuery.trim().toLowerCase();
+    const stats = readLocalStats();
+
+    const matchTool = (it) => {
+      if (qtCat !== 'all' && it.cat !== qtCat) return false;
+      if (!q) return true;
+      return (it.ar + ' ' + it.en + ' ' + (it.syn || '')).toLowerCase().includes(q);
+    };
+
+    const mkTile = (it, opts) => {
+      const lbl = isAr() ? it.ar : it.en;
+      const isFav = favs.includes(it.id);
+      const badgeHtml = it.badge === 'draft'
+        ? `<span class="qt-badge">${t('مسودة', 'Draft')}</span>`
+        : it.badge === 'gated'
+          ? `<span class="qt-badge gated">${t('مقيّد', 'Gated')}</span>`
+          : '';
+      const pinHtml = (opts && opts.showPin && isFav) ? `<span class="qt-pin-dot" aria-hidden="true">★</span>` : '';
+      const ordAttr = (opts && opts.includeOrder && it.order) ? ` data-order="${it.order}"` : '';
+      return `<button type="button" class="qt-tile" data-qt-go="${it.route}" data-qt-id="${it.id}" data-qt-p='${it.p ? JSON.stringify(it.p) : ''}' data-icon="${it.icon}"${ordAttr} aria-label="${lbl}">
+        ${pinHtml}${badgeHtml}
+        <span class="qt-ico" aria-hidden="true">${it.icn}</span>
+        <span class="qt-lbl">${lbl}</span>
+      </button>`;
+    };
+
+    const cats = [
+      ['all', t('الكل', 'All')],
+      ['quran', t('القرآن', 'Quran')],
+      ['prayer', t('الصلاة', 'Prayer')],
+      ['daily', t('يومي', 'Daily')],
+      ['learn', t('تعلّم', 'Learn')],
+      ['community', t('مجتمع', 'Community')],
+      ['tools', t('أدوات', 'Tools')]
+    ];
+
+    const canonFiltered = CANONICAL_20.filter(matchTool);
+    const favTools = favs.map(id => ALL_TOOLS.find(x => x.id === id)).filter(Boolean).filter(matchTool);
+    const recTools = rec.map(id => ALL_TOOLS.find(x => x.id === id)).filter(Boolean).filter(matchTool);
+
+    const extraBySec = (sec) => EXTRA_TOOLS.filter(x => x.sec === sec && matchTool(x));
+
+    qtOverlay.innerHTML = `
+      <header class="qt-head">
+        <button type="button" class="qt-icon-btn" data-qt-menu data-icon="icon-3dot-menu-3d.webp" aria-label="${t('القائمة', 'Menu')}">⋮</button>
+        <h2 class="qt-title">${t('أدوات سريعة', 'Quick Tools')}</h2>
+        <button type="button" class="qt-icon-btn" data-qt-close data-icon="icon-back-3d.webp" aria-label="${t('رجوع', 'Back')}">${isAr() ? '→' : '←'}</button>
+      </header>
+      <div class="qt-search-row">
+        <input type="search" class="qt-search" data-qt-search data-icon="icon-search-3d.webp" value="${qtQuery.replace(/"/g, '&quot;')}" placeholder="${t('ابحث: قرآن، قبلة، تسبيح، خطة...', 'Search: Quran, Qibla, Tasbih...')}" aria-label="${t('ابحث في الأدوات', 'Search tools')}">
+      </div>
+      <div class="qt-chips" role="tablist">
+        ${cats.map(([cid, clbl]) => `<button type="button" class="qt-chip${qtCat === cid ? ' active' : ''}" data-qt-cat="${cid}" role="tab" aria-selected="${qtCat === cid}">${clbl}</button>`).join('')}
+      </div>
+      <div class="qt-scroll">
+        <div class="qt-stats">
+          <div class="qt-stat"><span class="qt-stat-k">${t('الصلاة القادمة', 'Next prayer')}</span><span class="qt-stat-v">${stats.nextPrayer}</span></div>
+          <div class="qt-stat"><span class="qt-stat-k">${t('الورد والختمة', 'Wird / Khatmah')}</span><span class="qt-stat-v">${stats.wird}</span></div>
+          <div class="qt-stat"><span class="qt-stat-k">${t('أذكار اليوم', 'Adhkar done')}</span><span class="qt-stat-v">${stats.adhkarDone}</span></div>
+        </div>
+
+        <section data-qt-sec="canonical">
+          <div class="qt-sec-head"><h3 class="qt-sec-title">${t('الأدوات الرئيسية (١–٢٠)', 'Canonical Tools (1–20)')}</h3></div>
+          <div class="qt-grid" data-qt-canonical="1">
+            ${canonFiltered.map(it => mkTile(it, { showPin: true, includeOrder: true })).join('')}
+          </div>
+        </section>
+
+        ${favTools.length ? `<section data-qt-sec="favs">
+          <div class="qt-sec-head"><h3 class="qt-sec-title"><span data-icon="icon-favourite-star-3d.webp">★</span> ${t('المفضّلة', 'Favourites')}</h3></div>
+          <div class="qt-grid">${favTools.map(it => mkTile(it, { showPin: false })).join('')}</div>
+        </section>` : ''}
+
+        ${recTools.length ? `<section data-qt-sec="recent">
+          <div class="qt-sec-head"><h3 class="qt-sec-title"><span data-icon="icon-recent-clock-3d.webp">↺</span> ${t('الأخيرة', 'Recent')}</h3></div>
+          <div class="qt-grid">${recTools.map(it => mkTile(it, { showPin: false })).join('')}</div>
+        </section>` : ''}
+
+        ${['quran', 'prayer', 'learn', 'community', 'tools'].map(sec => {
+          const list = extraBySec(sec);
+          if (!list.length) return '';
+          const names = {
+            quran: t('القرآن والحفظ', 'Quran & Hifz'),
+            prayer: t('الصلاة واليوم', 'Prayer & Daily'),
+            learn: t('التعلّم', 'Learn'),
+            community: t('رياض المسلم والمجتمع', 'Life & Community'),
+            tools: t('أدوات وتنزيلات', 'Tools & Storage')
+          };
+          return `<section data-qt-sec="${sec}">
+            <div class="qt-sec-head"><h3 class="qt-sec-title">${names[sec]}</h3></div>
+            <div class="qt-grid">${list.map(it => mkTile(it, { showPin: true })).join('')}</div>
+          </section>`;
+        }).join('')}
+
+        <div class="qt-ui-strip" aria-hidden="true">
+          ${UI_ICONS.map(u => `<span class="qt-ui-pill" data-icon="${u.icon}">${u.icn} ${isAr() ? u.ar : u.en}</span>`).join('')}
+          <span class="qt-ui-pill" data-icon="icon-quick-tools-3d.webp">✦ ${t('أدوات سريعة', 'Quick Tools')}</span>
+        </div>
+
+        <div class="qt-foot">${t('اضغط مطوّلًا على أي أداة لتثبيتها في المفضّلة. القراءات مسودة. المشاركة العامة مقيّدة. لا إعلانات أو اشتراكات.', 'Long-press any tool to pin/unpin Favourite. Qira’at draft. Public sharing gated. No ads or paywalls.')}</div>
+      </div>
+    `;
+
+    const cl = qtOverlay.querySelector('[data-qt-close]');
+    if (cl) cl.onclick = () => closeQT(true);
+
+    const mn = qtOverlay.querySelector('[data-qt-menu]');
+    if (mn) mn.onclick = () => { closeQT(false); openPanel(); };
+
+    const si = qtOverlay.querySelector('[data-qt-search]');
+    if (si) si.oninput = () => { qtQuery = si.value; renderQT(); };
+
+    qtOverlay.querySelectorAll('[data-qt-cat]').forEach(c => {
+      c.onclick = () => { qtCat = c.dataset.qtCat; renderQT(); };
+    });
+
+    qtOverlay.querySelectorAll('[data-qt-go]').forEach(b => {
+      let lp = null, suppressClick = false;
+      b.onpointerdown = () => {
+        suppressClick = false;
+        lp = setTimeout(() => {
+          suppressClick = true;
+          toggleFav(b.dataset.qtId);
+          showToast(t('تم تحديث المفضّلة', 'Updated favourites'));
+          renderQT();
+        }, 460);
+      };
+      const clr = () => { if (lp) { clearTimeout(lp); lp = null; } };
+      b.onpointerup = clr; b.onpointercancel = clr; b.onpointerleave = clr;
+      b.onclick = e => {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; return; }
+        let pp = {};
+        try { pp = b.dataset.qtP ? JSON.parse(b.dataset.qtP) : {}; } catch (_) {}
+        goSafe(b.dataset.qtGo, pp, b.dataset.qtId);
+      };
+    });
   }
 
   function openPanel() {
@@ -391,7 +519,6 @@
     const first = panel.querySelector('button');
     if (first) first.focus({ preventScroll: true });
   }
-
   function closePanel(restoreFocus = true) {
     if (!panelOpen) return;
     panelOpen = false;
@@ -399,6 +526,18 @@
     if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus({ preventScroll: true });
     }
+  }
+  function openQT() {
+    qtOpen = true;
+    renderQT();
+    const s = qtOverlay.querySelector('[data-qt-search]');
+    if (s) s.focus({ preventScroll: true });
+  }
+  function closeQT(restoreFocus = true) {
+    if (!qtOpen) return;
+    qtOpen = false;
+    renderQT();
+    if (restoreFocus && trig && typeof trig.focus === 'function') trig.focus({ preventScroll: true });
   }
 
   trig.onclick = e => {
@@ -417,10 +556,12 @@
   scrim.addEventListener('click', swallowOutside);
 
   window.addEventListener('keydown', e => {
-    if (!panelOpen) return;
-    if (e.key === 'Escape') { e.preventDefault(); closePanel(true); return; }
-    if (e.key === 'Tab') {
-      const f = [...panel.querySelectorAll('button:not([disabled]), a[href]')].filter(n => n.offsetParent !== null);
+    if (e.key === 'Escape') {
+      if (qtOpen) { e.preventDefault(); closeQT(true); return; }
+      if (panelOpen) { e.preventDefault(); closePanel(true); return; }
+    }
+    if (panelOpen && e.key === 'Tab') {
+      const f = [...panel.querySelectorAll('button:not([disabled]), a[href], input')].filter(n => n.offsetParent !== null);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -430,9 +571,11 @@
 
   window.addEventListener('hashchange', () => {
     if (panelOpen) closePanel(false);
+    if (qtOpen) closeQT(false);
     renderPanel();
   });
 
   window.__atharSidebar = { sync: renderPanel, open: openPanel, close: closePanel, isOpen: () => panelOpen };
+  window.__atharQuickTools = { open: openQT, close: closeQT, isOpen: () => qtOpen, tools: ALL_TOOLS, canonical20: CANONICAL_20 };
   setTimeout(renderPanel, 200);
 })();
