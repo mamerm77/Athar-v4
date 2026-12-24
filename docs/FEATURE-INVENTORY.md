@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 136)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 137)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -21,7 +21,7 @@
 
 ---
 
-## 2. Feature Groups on `main` (All `181` Unique `SCREENS.*` Routes)
+## 2. Feature Groups on `main` (All `182` Unique `SCREENS.*` Routes)
 
 | # | Feature Group | Count | Routes (`SCREENS.*`) | Primary Module(s) |
 |---:|---|---:|---|---|
@@ -34,9 +34,9 @@
 | 7 | **Kids, Family, Learning & Media** | 13 | `kids`, `gkids`, `qaida`, `stories`, `trace`, `learnq`, `quests`, `badges`, `gbadges`, `race`, `grove`, `watch`, `courses` | `web/app.js`, `web/kids-stories.js`, `web/muslim-tools.js`, `web/muslim-plus.js` |
 | 8 | **Riyad R1, SANAD P1, Ask & Community Foundations** | 14 | `riyad`, `profile`, `dawah`, `studio`, `sanad`, `askq`, `tguide`, `coach`, `gtools`, `gdash`, `gapp`, `gw2q`, `boards`, `stats` | `web/app.js`, `web/riyad-social.js`, `web/riyad-core.js`, `web/riyad-demo.js`, `web/muslim-plus.js` |
 | 9 | **Settings, Diagnostics, Widgets & Privacy** | 14 | `settings`, `account`, `privacy`, `reports`, `feedback`, `reminders`, `galerts`, `gstats`, `widgets`, `setupcheck`, `hconv`, `greet`, `legacy`, `athar` | `web/app.js`, `web/riyad-social.js`, `web/widget-contract.js` |
-| 10 | **Ten Qira'at Uncertified Drafts** | 21 | `qiraat`, `qimam`, `qread`, `qcmp`, `qdiff`, `qlisten`, `qmutoon`, `qmatn`, `qpath`, `qlib`, `qbinfo`, `qbook`, `qsrc`, `qconv`, `qsim`, `qbm`, `qfind`, `qtimed`, `qsci`, `qpages`, `qmushafs` | `web/qiraat.js`, `web/qiraat/**` |
+| 10 | **Ten Qira'at Uncertified Drafts** | 22 | `qiraat`, `qimam`, `qread`, `qcmp`, `qdiff`, `qdrill`, `qlisten`, `qmutoon`, `qmatn`, `qpath`, `qlib`, `qbinfo`, `qbook`, `qsrc`, `qconv`, `qsim`, `qbm`, `qfind`, `qtimed`, `qsci`, `qpages`, `qmushafs` | `web/qiraat.js`, `web/qiraat/**` |
 
-*(Sum check: 11 + 32 + 12 + 12 + 24 + 28 + 13 + 14 + 14 + 21 = **181** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
+*(Sum check: 11 + 32 + 12 + 12 + 24 + 28 + 13 + 14 + 14 + 22 = **182** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
 
 > **Brief 132 Update — SANAD P1 (`#sanad`)**: Expanded offline deterministic intents (no AI/LLM, no scholar/fatwa/ijaza/scoring/dream/medical/legal rulings, tap-only mic) with AR+EN triggers and honest UR/ID fallback: prayer times, live next prayer (`pstate()`), adhkar (`m`/`e` fix), tasbih/counter (Arabic `الإعدادات` collision-free), qibla, zakat calculator, khatmah plan & live/empty wird progress, downloads, settings, ayah reference (`18:10`, `surah 18 ayah 10`, `١٨:١٠`, named surah+ayah), surah by number/name, istighfar (`dhikr {t:'ist'}` fix), library/hadith (`library` fix). Expanded honest refusal guard to fatwa, ijaza, recitation scoring, dream interpretation, medical, and legal requests.
 >
@@ -46,8 +46,6 @@
 >
 > **Brief 135 Update — `ur`/`id` XL Chunk 2, Residual Nav/Qira'at Labels & `id` Pill Fix (`3.38.1` / `v110`)**: Added **+714** builder-draft `ur` and **+714** builder-draft `id` UI-chrome-only entries to `XL` in `web/app.js` (`XL.ur` / `XL.id`: `1,325 -> 2,039`, `0` asymmetry, `0` empty values, `0` placeholder mismatches) plus `tab_qibla`/`tab_cards` in late `STR`. Missing static `L(ar, en)` keys dropped: `web/app.js` `1,615 -> 1,071` (`-544`); `web/qiraat.js` `368 -> 222` (`-146`); 5 non-qira'at web modules `2,301 -> 1,757` (`-544`); all 6 web modules `2,660 -> 1,973` (`-687`); `STR_V2` remains `332/332` (`0` missing). Fixed residual English nav labels (`Quran`, `Memorise`, `Calendar`), all `#qiraat` hub headings, tiles, draft/licence notices, and dynamic Imam/Rawi names (`28`) in `ur`/`id`, plus `#qpath` study checklist chrome. Fixed `id` now-prayer pill (`Sekarang Zuhur`) truncation by removing inline `nowrap`/`ellipsis` on `.fs-period` (`web/app.js`) and adding responsive wrap/clamp rules in `web/v2.css` across narrow widths (`320px`/`360px`/`390px`) without breaking `ar`/`en`/`ur`. No sacred text changed, no `docs/gated-manifest.json` change (`53` items unchanged), **`ur`/`id` native-speaker review remains gated**.
 >
-> **Brief 137 Update — Deep-test fixes (`3.38.3` / `v112`, Claude)**: From a full 181-route sweep (en/ar, 390x844, night theme) and live checks of 3.38.1. One new route, `#qdrill` (`172` app+qiraat / `182` all): a qira'at practice drill in `web/qiraat.js` that asks how a given rawi reads a highlighted word that differs between the seven printed riwayat (Farsh, or Farsh and hamzah), using `w/NNN.json` and `diff-index.json`; score, streak, best and up to 60 missed words in `S.qr.drill`, with a My misses review, Compare the ayah and Forms and mutoon links; tile on the `#qiraat` hub. Fixes: `#fasting` and `#hconv` crashed in Arabic with default digits (invalid locale `ar-EG-u-nu-latn-u-ca-islamic-umalqura`; now `HLOC()`); a language change now reloads the app so lists built at start (sunnahs, du'a categories, labels) follow the new language (`langReload()` in Settings, quick setup and the Golden cover); sheets are near-solid on glass themes (`--sheetBg` 92%); every CSS/inline font size under 12px raised to 12px (screens with findings 97 -> 22, the rest are horizontal carousels and SVG chart labels); `#topics` shows Arabic names only in Arabic; plurals ("1 ayah", "1 page", Arabic دقائق/آيات/صفحات); `#sanad` opens "al-kahf 10" at ayah 10, keeps the newest reply in view, no stray share icons (also on `#riyad`); bottom "Show menu" handle no longer prints a clipped label; duplicate Way2Quran tile removed from the `#qiraat` hub (still inside `#qmushafs`); Ask ATHAR waits at most 4 s for `/api/ask`, shows its form without waiting for the Qur'an text, and text boxes use the app font; SVG chart labels (blessed-times dial, prayer and stats charts) at 12px or more; Riyad audience chips say "soon" instead of the internal "R2".
->
 > **Brief 136 Update — Ember Defect Fixes (`3.38.2` / `v111`)**: Reproduced and fixed confirmed defects across `#adhkar` evening, `#search`/`#qsearch` `2:255`, fresh deep-link welcome sheet, `#qpath`, `#sanad`, and `#khatmah` (`XL.ur` / `XL.id`: `+22` each, `0` asymmetry). No new routes (`171` app+qiraat / `181` all `web/*.js` unchanged), no Qur'an/Hisn/hadith/tafsir data changes, no `docs/gated-manifest.json` changes (`53` items unchanged), `QIRAAT_DRAFTS_ENABLED = true` (draft-labelled, not certified).
 > - **CRITICAL 1 (`#adhkar` evening)**: Added `type="button"`/`aria-pressed` on `ME_TABS`, `noshx` on `adhkarTtsBar()` and chapter note card (removed spurious `Share Device TTS for Adhkar (Non-Qur’an)` button), guarded `[data-ry-share],.shx` from incrementing counter, preserved focus on toggle/TTS/fav, and added honest unavailable/error handling + retry cap + watchdog to `dlVoice()`/`dlRead()`/`dlBar()` with `reciteListener` `onErr`.
 > - **CRITICAL 2 (`#search` / `#qsearch` `2:255`)**: Shared `parseAyahRef()` (supports ASCII + Arabic-Indic digits); `#reader` aligns target ayah directly below sticky `.mp-top` via `appEl.scrollTop` (no `scrollIntoView` center overshoot on tall ayat) and re-aligns during `CHUNK` prepend; `#search` supports Enter to jump on exact ayah refs; `#qsearch` handles `2:255` lookup + Enter navigation + honest out-of-scope/invalid-ref states + mode-toggle focus restore.
@@ -55,6 +53,10 @@
 > - **MAJOR 4 (`#qpath`)**: Added `noshx` on study/imam/curriculum cards (removed 17 spurious `.shx` share buttons), WCAG label-in-name `aria-label` on toggles, and focus preservation on Read/Listened/Reviewed/Reset/curriculum toggles. Kept NOT-ijaza and draft wording intact.
 > - **MAJOR 5 (`#sanad`)**: Added `noshx` on all 3 cards, replaced emoji-only mic with SVG + `Voice`/`Stop` label (always rendered, disabled+explained when `!SR`), tap-only listening with 10s safety timeout + honest `[data-sanad-status]` feedback for unavailable/permission/no-speech/timeout/empty-Send, and focus preservation across submit & chips. No fatwa/ijaza/scoring/AI.
 > - **MINOR (`#khatmah`)**: Added `type="button"`/`aria-pressed` on duration chips and `noshx` on active khatmah summary card.
+>
+> **Brief 137 Update — Deep-test fixes & `#qdrill` (`3.38.3` / `v112`, authored by Claude `origin/claude/137-deep-test-fixes` @ `dd33875cad9a5bc12721ea1e008914478e71cdaf`, reviewed/verified/merged by Antigravity `antigravity/137-merge-claude-fixes`)**: From a full 181-route sweep (en/ar, 390x844, night theme) and live checks of 3.38.1. One new route, `#qdrill` (`172` app+qiraat / `182` all): a local-only qira'at practice drill in `web/qiraat.js` (`S.qr.drill`, draft-labelled via `DRAFT()`, excluded from `shxScan`) that asks how a given rawi reads a highlighted word that differs between the seven printed riwayat (Farsh, or Farsh and hamzah), using `w/NNN.json` and `diff-index.json`; score, streak, best and up to 60 missed words, with My misses review, Compare the ayah and Forms and mutoon links; tile on `#qiraat` hub. Fixes: `#fasting` and `#hconv` crashed in Arabic with default digits (invalid locale `ar-EG-u-nu-latn-u-ca-islamic-umalqura`; now `HLOC()`); a language change now reloads the app so lists built at start follow the new language (`langReload()` in Settings, quick setup and the Golden cover); sheets are near-solid on glass themes (`--sheetBg` 92% / 96%); every CSS/inline font size under 12px raised to 12px (plus SVG chart labels in blessed-times dial, prayer and stats charts); `#topics` shows Arabic names only in Arabic; plurals ("1 ayah", "1 page", Arabic دقائق/آيات/صفحات); `#sanad` opens "al-kahf 10" at ayah 10, keeps newest reply in view, no stray share icons (also on `#riyad`); bottom "Show menu" handle hides clipped label; duplicate Way2Quran tile removed from `#qiraat` hub (still inside `#qmushafs`); Ask ATHAR waits at most 4 s for `/api/ask` and shows its form without waiting for Qur'an text; text boxes inherit app font; Riyad audience chips say "soon" instead of internal "R2" (still disabled/local-only). No sacred data or `docs/gated-manifest.json` changes (`53` items unchanged).
+>
+> **Sync & Renumbering Rule (after Brief 137 merge)**: **Both Claude and Antigravity MUST sync from the new `main` before any writing.** Next `ur`/`id` XL chunk 3 is renumbered to **Brief 138** (`3.38.4` / `v113`). Next SANAD brief is renumbered to **Brief 139**.
 
 ---
 
@@ -80,22 +82,22 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 
 ---
 
-## 4. Coordinator Branch Audit (vs `main` @ `ab1b9f02228f881df72fb4f3f58d4c7a2759231f`)
+## 4. Coordinator Branch Audit (vs `main` @ `93b2104537c66fcd87531b1a582201c0679f6ead` -> Brief 137 merge)
 
-**Total remote branches on `origin`**: **`102`** (incl. `antigravity/131-orchestration-lock`, `antigravity/132-sanad-p1`, `antigravity/133-urid-xl`, `antigravity/134-sharia-study`, and `antigravity/135-urid-xl2` once pushed)
+**Total named remote branches on `origin`**: **`105`** (after pushing `antigravity/137-merge-claude-fixes`; incl. `antigravity/136-ember-defects` and `claude/137-deep-test-fixes`)
 
 | Prefix / Group | Remote Count | Ancestor of `main`? |
 |---|---:|---|
-| `main` | 1 | Base (`ab1b9f0`) |
-| `antigravity/*` | 82 | **82 / 82 YES** (after Brief 135 merge) |
-| `claude/*` | 1 (`claude/3.32.0-qiraat-on` @ `fa30007f`) | **1 / 1 YES** |
+| `main` | 1 | Base (`93b2104`) |
+| `antigravity/*` | 84 | **84 / 84 YES** (after Brief 137 merge) |
+| `claude/*` | 2 (`claude/3.32.0-qiraat-on` @ `fa30007f`, `claude/137-deep-test-fixes` @ `dd33875c`) | **2 / 2 YES** (after Brief 137 merge) |
 | `feat/*` | 10 | **9 / 10 YES** (1 classified exception below) |
 | `feature/*` | 3 | **3 / 3 YES** |
 | `fix/*` | 2 | **2 / 2 YES** |
 | `merge/*` | 1 | **1 / 1 YES** |
 | `preview/*` | 1 | **0 / 1** (classified exception below) |
 | `qul-data` | 1 | **0 / 1** (classified orphan data branch below) |
-| **Total Remote** | **102** | **99 ancestors, 3 classified non-ancestors** |
+| **Total Remote** | **105** | **102 ancestors, 3 classified non-ancestors** |
 | **Local Branches** | All checked | **0 non-ancestors** (all local branches are ancestors of `main`) |
 
 ### 3 Remote Branches Ahead / Not Ancestors of `main` (ALL Classified)
@@ -129,7 +131,7 @@ Every functional change in commit `3f7937438d1cb7d600839cfb66dfb4a727a01473` (`w
 ## 6. One-Side Features Report
 
 **NONE** outside the 3 classified remote branches in Section 4:
-- Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` is an ancestor of `main`).
-- Zero unmerged Antigravity-only features missing from `main` (all `82/82` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 135 merge).
+- Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` and `claude/137-deep-test-fixes` @ `dd33875c` are both ancestors of `main` after Brief 137 merge).
+- Zero unmerged Antigravity-only features missing from `main` (all `84/84` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 137 merge).
 - Zero missing items from `origin/feat/3.7.0-074-091` (all 8 functional items verified line-by-line in Section 5).
 - Classified branches held intentionally out of `main`: `origin/qul-data` (data), `origin/preview/awaiting-certification` (gated riwayat), `origin/feat/3.7.0-074-091` (superseded preview).
