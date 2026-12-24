@@ -11,7 +11,7 @@
 ## Open Claude branch (2026-12-24, read before starting a brief)
 - **Claude holds Brief 137** on `claude/137-deep-test-fixes` (draft PR #13), base `origin/main` 93b2104 (3.38.2 / v111), version 3.38.3 / v112. Moh merges and deploys it at the end of the day.
 - **Files it changes**: `web/app.js`, `web/v2.css`, `web/qiraat.js`, `web/muslim-plus.js`, `web/sw.js`, small font-size edits in `web/hifz-studio.js`, `web/muslim-tools.js`, `web/quran-majeed.js`, `web/quran-tayiba.js`, `web/share-scheduler.js`, `web/riyad-media.css`, plus version files and `docs/`.
-- **Coming next on the same branch**: a qira'at practice drill (new `#qdrill` route in `web/qiraat.js`).
+- **Added on the same branch**: a qira'at practice drill (new `#qdrill` route in `web/qiraat.js`, tile on `#qiraat`). Routes now `172` app+qiraat / `182` all.
 - **To avoid conflicts**: Antigravity, please don't start a brief on these files until PR #13 is merged, or branch from `claude/137-deep-test-fixes`. Muse QA, please verify PR #13 against its preview before the end-of-day merge.
 
 ## Lock
