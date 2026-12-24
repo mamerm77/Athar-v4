@@ -1,0 +1,117 @@
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 131)
+
+> **Snapshot date**: 2026-12-24 (`+04:00`)
+> **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
+> **Protocol**: `docs/ORCHESTRATION-LOCK.md` · Lock state: `docs/orchestration-lock.json`
+
+---
+
+## 1. Canonical `main` Baseline
+
+| Property | Value | Source / Evidence |
+|---|---|---|
+| **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
+| **Canonical `main` SHA** | `3e76a6a8998feebb03d02f192ea90fb21a7d869a` | Brief 130 (`Guard #qbook cold/invalid entry against undefined fetch`) |
+| **App Version** | `3.36.1` | `APP_VER` in `web/app.js` (unchanged by Brief 131) |
+| **SW Caches** | `athar-v4-shell-v106`, `athar-v4-runtime-v106` | `web/sw.js` (unchanged by Brief 131) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Verified HTTP 200: `APP_VER=3.36.1`, `shell-v106`, `runtime-v106` |
+| **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
+| **Route Count (`app.js` + `qiraat.js`)** | **`171` unique** | `web/app.js` (150) + `web/qiraat.js` (22, 1 overlap: `quran`) — Brief 129/130 convention |
+| **Route Count (all `web/*.js`)** | **`181` unique** | Above 171 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
+
+---
+
+## 2. Feature Groups on `main` (All `181` Unique `SCREENS.*` Routes)
+
+| # | Feature Group | Count | Routes (`SCREENS.*`) | Primary Module(s) |
+|---:|---|---:|---|---|
+| 1 | **Today, Living Sky, Flow & Core Shell** | 11 | `today`, `more`, `notfound`, `envsim`, `flow`, `rhythm`, `pause`, `calm`, `walk`, `car`, `batt` | `web/app.js`, `web/skies-layer.js`, `web/env-sky.js` |
+| 2 | **Qur'an Mushafs, Reader, Search & Study** | 32 | `quran`, `printed`, `spread`, `reader`, `majeed`, `tayiba`, `wbw`, `root`, `roots`, `topics`, `qullib`, `qtafsir`, `sinfo`, `qpage`, `qlex`, `qsearch`, `compare`, `search`, `find`, `readprefs`, `tajweed`, `itafsir`, `fawasil`, `wordbank`, `fonts`, `gallery`, `golden`, `goldenr`, `goldenOld`, `gqmap`, `gbook`, `gcat` | `web/app.js`, `web/quran-majeed.js`, `web/quran-tayiba.js`, `web/tajweed-data.js`, `web/qul/*` |
+| 3 | **Audio, Reciters, Offline & Stream** | 12 | `audio`, `gaudio`, `greciter`, `gmedia`, `gplayer`, `gvideo`, `playlist`, `stream`, `downloads`, `packs`, `history`, `reels` | `web/app.js`, `web/sw.js` |
+| 4 | **Hifz, Tasmee', SRS & Khatmah** | 12 | `review`, `mistakes`, `hifzstudio`, `khatmah`, `khplans`, `plan`, `planner`, `recall`, `tinygoal`, `goals`, `levels`, `gift` | `web/app.js`, `web/hifz-studio.js` |
+| 5 | **Prayer, Qibla, Mosques, Ramadan & Zakat** | 24 | `prayers`, `salah`, `salahdua`, `timetable`, `daytimes`, `qibla`, `place`, `mosques`, `masjid`, `tracker`, `qada`, `qadasalah`, `nafl`, `rakah`, `forbidden`, `sacred`, `fajrmap`, `bless`, `ramadan`, `fasting`, `fastcd`, `zakat`, `fitr`, `gsadaqa` | `web/app.js`, `web/adhan.esm.min.js`, `web/prayer-rules.json`, `web/muslim-tools.js`, `web/muslim-plus.js` |
+| 6 | **Du'as, Adhkar, Tasbih, Library & Journal** | 28 | `dhikr`, `tasbih`, `gbeads`, `adhkar`, `dualist`, `heartdua`, `moods`, `rabbana`, `ruqyah`, `takbir`, `names`, `sunnahs`, `madhab`, `library`, `glib`, `journal`, `reflect`, `heart`, `letter`, `inspire`, `notes`, `seerah`, `hajj`, `halal`, `nightly`, `dayinsp`, `prayfor`, `hcal` | `web/app.js`, `web/hisn-data.js`, `web/misbaha-shapes.js`, `web/muslim-tools.js`, `web/muslim-plus.js`, `web/lib-worker.js` |
+| 7 | **Kids, Family, Learning & Media** | 13 | `kids`, `gkids`, `qaida`, `stories`, `trace`, `learnq`, `quests`, `badges`, `gbadges`, `race`, `grove`, `watch`, `courses` | `web/app.js`, `web/kids-stories.js`, `web/muslim-tools.js`, `web/muslim-plus.js` |
+| 8 | **Riyad R1, SANAD, Ask & Community Foundations** | 14 | `riyad`, `profile`, `dawah`, `studio`, `sanad`, `askq`, `tguide`, `coach`, `gtools`, `gdash`, `gapp`, `gw2q`, `boards`, `stats` | `web/app.js`, `web/riyad-social.js`, `web/riyad-core.js`, `web/riyad-demo.js`, `web/muslim-plus.js` |
+| 9 | **Settings, Diagnostics, Widgets & Privacy** | 14 | `settings`, `account`, `privacy`, `reports`, `feedback`, `reminders`, `galerts`, `gstats`, `widgets`, `setupcheck`, `hconv`, `greet`, `legacy`, `athar` | `web/app.js`, `web/riyad-social.js`, `web/widget-contract.js` |
+| 10 | **Ten Qira'at Uncertified Drafts** | 21 | `qiraat`, `qimam`, `qread`, `qcmp`, `qdiff`, `qlisten`, `qmutoon`, `qmatn`, `qpath`, `qlib`, `qbinfo`, `qbook`, `qsrc`, `qconv`, `qsim`, `qbm`, `qfind`, `qtimed`, `qsci`, `qpages`, `qmushafs` | `web/qiraat.js`, `web/qiraat/**` |
+
+*(Sum check: 11 + 32 + 12 + 12 + 24 + 28 + 13 + 14 + 14 + 21 = **181** unique routes across all `web/*.js` modules, zero duplicates, zero omissions.)*
+
+---
+
+## 3. Gated & Rights Registry Summary (`docs/gated-manifest.json`)
+
+Validated via `node tools/check-gated-manifest.mjs` (`ok: true`, 0 errors):
+
+| Metric | Count | Details |
+|---|---:|---|
+| **Total registered items** | **53** | Tracked in `docs/gated-manifest.json` |
+| **Scholar-certified (`visible: true`)** | **0** | Pending formal scholar certification workflow |
+| **Visible uncertified-draft-labelled** | **33** | Non-empty source + licence required; Ten Qira'at visible as drafts per owner approval (Arwa, 2026-12-24, `QIRAAT_DRAFTS_ENABLED = true`) + `khatmah-gift-dedication-copy` |
+| **Hidden / gated (`visible: false`)** | **20** | Not enabled or unbundled in app |
+| **CC BY-NC-SA 4.0 NON-COMMERCIAL** | **9** | `mutoon-durra`, `mutoon-jazariyya`, `mutoon-tayyiba`, `mutoon-tuhfa`, `qiraat-books-34`, `qiraat-sci-asbab-wahidi`, `qiraat-sci-gharib-ibnqutaybah`, `qiraat-sci-hujjat-index`, `qiraat-sci-shatibiyya-links` (**NO commercial use** without relicensing/replacement) |
+| **Unstated / unverified external terms** | **18** | 15 `qiraat-riwayah-*` mp3quran.net entries, `qiraat-diff-13-overlay`, `mutoon-shatibiyya`, `tafsir-expansion-extra` |
+
+### Key Gated / Off Capabilities (`visible: false` or local-only)
+- **AI & Scholarly Gates**: AI tajweed scoring, AI fatwa chat, 13-riwayah CSV overlays (`qiraat-diff-13-overlay`), extra tafsir expansion (`tafsir-expansion-extra`).
+- **Public Social & Backend Gates**: Public Riyad UGC, profiles/DM, public leaderboards, dawah external embeds, social auto-post, Firebase/backend accounts.
+- **Native, Payments & Media Gates**: Native iOS/Android widgets/watch/CarPlay/app-blocking, charity giving payments, unbundled calligraphic/IndoPak fonts (`font-mushaf-kufi`, `font-vocalized-ruqah`, `font-thuluth`, `font-diwani`, `font-maghrebi`, `font-indopak-nastaliq`), isolated per-word audio.
+
+See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
+
+---
+
+## 4. Coordinator Branch Audit (vs `main` @ `3e76a6a8998feebb03d02f192ea90fb21a7d869a`)
+
+**Total remote branches on `origin`**: **`97`**
+
+| Prefix / Group | Remote Count | Ancestor of `main`? |
+|---|---:|---|
+| `main` | 1 | Base (`3e76a6a`) |
+| `antigravity/*` | 77 | **77 / 77 YES** |
+| `claude/*` | 1 (`claude/3.32.0-qiraat-on` @ `fa30007f`) | **1 / 1 YES** |
+| `feat/*` | 10 | **9 / 10 YES** (1 classified exception below) |
+| `feature/*` | 3 | **3 / 3 YES** |
+| `fix/*` | 2 | **2 / 2 YES** |
+| `merge/*` | 1 | **1 / 1 YES** |
+| `preview/*` | 1 | **0 / 1** (classified exception below) |
+| `qul-data` | 1 | **0 / 1** (classified orphan data branch below) |
+| **Total Remote** | **97** | **94 ancestors, 3 classified non-ancestors** |
+| **Local Branches** | All checked | **0 non-ancestors** (all local branches are ancestors of `main`) |
+
+### 3 Remote Branches Ahead / Not Ancestors of `main` (ALL Classified)
+
+| Branch | Head SHA | Ahead / Behind `main` | Merge-Base | Classification | Policy / Action |
+|---|---|---|---|---|---|
+| `origin/qul-data` | `262cfdf9427e907e82734d36507b75413fe5adc1` | 39 / N/A | None (orphan) | Intentional static data branch (QUL study data: lemmas, stems, mutashabihat, Mushaf v4 fonts) | **DO NOT MERGE · DO NOT DELETE** |
+| `origin/preview/awaiting-certification` | `0858408474c9509ab757c9e6a3080ad98f1d9323` | +1 / -248 | `f1ca05c8` | Gated riwayat preview awaiting scholar certification (`docs/CERTIFICATION.md`, `web/riwayat/*`, `tools/build-riwayat.py`) | **DO NOT MERGE · DO NOT DELETE** |
+| `origin/feat/3.7.0-074-091` | `3f7937438d1cb7d600839cfb66dfb4a727a01473` | +1 / -242 | `b3028dea` | Superseded Claude 3.7.0 preview — all functional items ported in Brief 313 (`ed26228`) and verified present in `main` (`3e76a6a`) | **DO NOT MERGE OLD PREVIEW · DO NOT DELETE** |
+
+---
+
+## 5. Line-Level Verification Evidence: `origin/feat/3.7.0-074-091` in `main` (`3e76a6a`)
+
+Every functional change in commit `3f7937438d1cb7d600839cfb66dfb4a727a01473` (`web/app.js`, `web/lib-worker.js`) was verified directly on `main` (`3e76a6a`):
+
+| Preview Item | Evidence on `main` (`3e76a6a`) | Status |
+|---|---|---|
+| **Brief 080** — Side-by-side translation compare (`S.trPair`) | `web/app.js:4186` (`[data-atc]` chip in `ayahSheet()`), `web/app.js:4831-4837` (`trCmpSheet()`, `[data-tcs]`, `[data-tct]`, global click listener) | **PRESENT** |
+| **Brief 075** — Stepped reveal & peek count on `#review` | `web/app.js:3003-3012` (`S.hz.peek`, `[data-part]`, `[data-steps]`, `[data-w="1"]` Next word, `[data-w="3"]` Three words) | **PRESENT** |
+| **Brief 085** — Hadith search operators (`"phrase"`, `-word`, `\|`, `OR`, `wor*`) + UI hint | `web/lib-worker.js:10-17` (`matcher(q)`, extended in Brief 094 to also support `AND`), `web/app.js:4871` (`#library` hint line) | **PRESENT** |
+| **Brief 086** — Sun-over-Kaaba dates card on `#qibla` | `web/app.js:4840-4843` (`shadowTimes()`, `shadowCard()`, `[data-shadow]` inserted after `.qibla-card`) | **PRESENT** |
+| **Brief 082** — Du'a repeat counter & Wake Lock on `#moods` | `web/app.js:7232-7233` (`[data-mrep]`, `[data-mzero]`, `[data-mn]`, `navigator.wakeLock`, `[data-awake]`; plus Brief 101 `[data-msay]`) | **PRESENT** |
+| **Cold `#review` fix** (load `quran-data.js` before reading `D`) | `web/app.js:2996-2997` (`if(k&&!(D&&D.length))` + `ensureQuran().then(...)`) | **PRESENT** |
+| **Cold `#timetable` / `#daytimes` fix** (re-render when `adhan.js` / rules load) | `web/app.js:716` (`import(ADH_URL)` includes `'timetable','daytimes'`), `web/app.js:727` (`timesChanged()` includes `'timetable','daytimes'`) | **PRESENT** |
+| **3.7.0 `XL` `ur` / `id` strings** | `web/app.js:4827-4829` (both dictionaries present for 075/080/082/085/086) | **PRESENT** |
+| *Stale `3.7.0` version string & `v59` cache* (`web/app.js`, `web/sw.js`) | Intentionally superseded by `3.36.1` / `v106` | **SUPERSEDED (INTENTIONAL)** |
+
+---
+
+## 6. One-Side Features Report
+
+**NONE** outside the 3 classified remote branches in Section 4:
+- Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` is an ancestor of `main`).
+- Zero unmerged Antigravity-only features missing from `main` (all `77/77` `antigravity/*` remote branches and all local branches are ancestors of `main`).
+- Zero missing items from `origin/feat/3.7.0-074-091` (all 8 functional items verified line-by-line in Section 5).
+- Classified branches held intentionally out of `main`: `origin/qul-data` (data), `origin/preview/awaiting-certification` (gated riwayat), `origin/feat/3.7.0-074-091` (superseded preview).
