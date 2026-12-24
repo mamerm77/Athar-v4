@@ -1,7 +1,7 @@
 /* ATHAR v2: mobile-first glass UI. Theme tokens are set as CSS variables by app.js. */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body,'Manrope'),system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;background:var(--bg,#0B2A22)}
+body{background:var(--bg,#0B2A22);color:var(--ink,#f8fafc);font-family:var(--body,'Manrope'),system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select{font:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -15,7 +15,7 @@ img{display:block;max-width:100%}
 html[dir=rtl] .flip{transform:scaleX(-1)}
 
 /* backdrop */
-#bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--bgTop),var(--bg) 320px);overflow:hidden}
+#bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--bgTop,#0B2A22),var(--bg,#0B2A22) 320px);overflow:hidden}
 #bg .mesh{position:absolute;inset:0;background:var(--mesh)}
 #bg .orb{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
 #bg .pat{position:absolute;inset:0;opacity:var(--patOp,.06)}
@@ -1120,13 +1120,14 @@ body.envt:not(.envday){--done:#3fb487}
 .rystory i{width:64px;height:64px;border-radius:50%;padding:7px;border:2px solid var(--accent);background:color-mix(in srgb,var(--cardSolid) 80%,transparent);display:grid;place-items:center}.rystory img{width:46px;height:46px;object-fit:contain}
 .rynew textarea{width:100%;min-height:64px;padding:12px 14px;line-height:1.6;resize:none;font-size:16px}.rynew .chips{margin:10px 0 0;flex-wrap:wrap}.rynew .between{align-items:flex-end;gap:8px}.rynew [data-ryqx]{min-width:32px;min-height:32px;color:inherit}
 .rysea{width:100%;text-align:start}.rysea .note{display:block}.rytab{margin:4px 0 12px}
-.rypost header{display:flex;align-items:center;gap:11px;margin-bottom:10px}.rypost header img{object-fit:contain;border-radius:12px}.rypost header b{display:block;font-size:15.5px}.rypost header span{font-size:12px;color:var(--ink2)}
+.ryquick{display:flex;gap:8px;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 10px;margin:0 -16px 4px;padding-inline:16px;scrollbar-width:none}.ryquick::-webkit-scrollbar{display:none}.ryquick>.btn{flex:none;white-space:nowrap}
+.rypost header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}.rypost header .grow{flex:1 1 150px;min-width:0}.rypost header .chip{white-space:normal;height:auto;min-height:32px;line-height:1.3;padding:5px 10px;max-width:100%;text-align:start;font-size:12px}.rypost header img{object-fit:contain;border-radius:12px}.rypost header b{display:block;font-size:15.5px}.rypost header span{font-size:12px;color:var(--ink2)}
 .rypost .ayah,.rypost .ar{font-size:23px;line-height:2;margin:6px 0 10px;text-align:start}.rypost .rytx{font-size:16px;line-height:1.7;margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}.rypost .rytx.mut{font-size:14.5px}
 .ryimg{display:block;width:calc(100% + 36px);margin:0 -18px 10px;aspect-ratio:1/1;object-fit:cover}
 .rymeta{gap:10px}.rymeta button{font-size:12.5px;font-weight:700;color:var(--accent);min-height:44px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 .ryact{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin:4px -6px -8px;padding-top:2px}.ryact button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}.ryact button.on{color:var(--accent)}.ryact button.on svg{fill:currentColor}
 .mshp span{display:block;line-height:1.4}.msb.tight>.chips:first-child{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none}.msb.tight>.chips:first-child .chip{flex:none}
-.rynew textarea{font-family:inherit}.rynew .chips{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.rynew .chips .chip{padding:0 4px;justify-content:center;font-size:12.5px;min-width:0}.rynew .between{align-items:center}
+.rynew textarea{font-family:inherit}.rynew .chips{display:flex!important;flex-wrap:wrap;gap:6px;margin:10px 0;overflow-x:visible}.rynew .chips .chip{flex:1 1 auto;min-width:max-content;padding:6px 10px;justify-content:center;font-size:12.5px;white-space:nowrap}.rynew .between{align-items:center}
 .rypost header .chip{color:inherit;text-decoration:none}.rystory{margin-inline:-16px;padding-inline:16px;max-width:none}.rypost{overflow:hidden}.ryimg{max-width:none!important}.riyad{overflow-x:clip}
 
 /* prayed = clear green glass */
@@ -1136,7 +1137,7 @@ body.envt:not(.envday) .tstrip>button.done{background:linear-gradient(168deg,rgb
 .tstrip>button.done span,.tstrip>button.done b{color:inherit}
 
 /* Riyad community */
-.rybar{display:flex;align-items:center;gap:8px;margin:0 0 14px}.rybar .seg{flex:1;margin:0;min-width:0}.rybar .seg button{padding:0 4px;font-size:13px;white-space:nowrap}.ryic{display:flex;gap:4px}.ryic .ib{width:42px;height:42px;min-width:42px;position:relative;padding:0}.ryic i,.ryr i{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c23b3b;color:#fff;font:700 11px/18px var(--ui,sans-serif);text-align:center}.ryr i{position:static;display:inline-block;margin-top:4px}
+.rybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}.rybar .seg{flex:1 1 220px;margin:0;min-width:0}.rybar .seg button{padding:0 4px;font-size:13px;white-space:nowrap}.ryic{display:flex;gap:4px}.ryic .ib{width:42px;height:42px;min-width:42px;position:relative;padding:0}.ryic i,.ryr i{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c23b3b;color:#fff;font:700 11px/18px var(--ui,sans-serif);text-align:center}.ryr i{position:static;display:inline-block;margin-top:4px}
 .ryav{display:inline-grid;place-items:center;flex:none;border-radius:50%;object-fit:cover;background:linear-gradient(150deg,hsl(var(--h,158) 42% 42%),hsl(var(--h,158) 48% 26%));color:#fff!important;font-weight:700;line-height:1}.ryav.sq{border-radius:14px}
 .rywho{display:flex;align-items:center;gap:10px;min-height:48px;text-align:start;color:var(--ink);min-width:0;flex:1}.rywho .grow{min-width:0}.rywho b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rywho .grow span{font-size:12.5px;color:var(--ink2);unicode-bidi:plaintext}
 .ryc header{gap:6px}.rymo{width:40px;height:40px;min-width:40px;font-size:20px;background:none!important;border:0!important;box-shadow:none!important}.rytags{display:flex;gap:6px;flex-wrap:wrap}.ryc .rytx a{color:var(--accent);text-decoration:underline}.ryat{color:var(--accent);font-weight:600;font-size:inherit}

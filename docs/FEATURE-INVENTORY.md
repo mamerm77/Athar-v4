@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 139)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 140)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,10 +11,10 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `67ff9dc2ecb3437eddf98d648aae326e4916852e` (base of Brief 139) | Brief 138 (`Merge branch 'antigravity/138-urid-xl3'`) |
-| **App Version** | `3.39.0` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 139) |
-| **SW Caches** | `athar-v4-shell-v114`, `athar-v4-runtime-v114` | `web/sw.js` (bumped in Brief 139) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline at Brief 139 Gate 0: `APP_VER=3.38.2` / `v111` (auto-deploy pending from Brief 137/138/139; no manual redeploy) |
+| **Canonical `main` SHA** | `18a796a75857a4070b740e841c9842deb554071e` (base of Brief 140) | Brief 139 (`Merge branch 'antigravity/139-sanad-intents'`) |
+| **App Version** | `3.39.1` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 140) |
+| **SW Caches** | `athar-v4-shell-v115`, `athar-v4-runtime-v115` | `web/sw.js` (bumped in Brief 140) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline at Brief 140 Gate 0: `ATHAR_VER='3.38.2'` / `v111` (auto-deploy pending from Brief 137/138/139/140; no manual redeploy) |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`172` unique** | `web/app.js` (150) + `web/qiraat.js` (23, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`182` unique** | Above 172 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
@@ -65,7 +65,12 @@
 > - **Symmetric `XL.ur`/`XL.id` drafts**: `+49` `ur` / `+49` `id` UI-chrome-only entries (`2,728` unique merged keys each, `0` asymmetry, `0` empty values, `0` placeholder mismatches; native-speaker review pending).
 > - **Verification**: Fresh headless Chromium (`390x844`, CDP) `179/179 PASS` (cold deep-link `#sanad` no welcome sheet, Ember control states + mocked tap-only `SR` + persistence + Settings sync + Qur'an non-overlap, EN/AR new & prior regression intents incl. `المظهر`/`الظهر`/`العصر`/`الإعدادات`, refusal set incl. always-listening & 3D/AI scholar, UI nav/refusal landing, UR/ID spots, full `182`-route sweep `0` pageerrors / `0` empty). `docs/gated-manifest.json` unchanged (`53` items, `ok: true`, `0` certified).
 >
-> **Sync Rule (after Brief 139 merge)**: **Claude and Antigravity must both sync from new `main` before any writing.** Next `ur`/`id` chunk (remaining `hifz-studio.js`, `muslim-tools.js`, `riyad-social.js`, `widgets`, `profile` UI chrome) must branch from the merged Brief 139 `main`.
+> **Brief 140 Update — Ember Remaining Items Audit & Fixes (`3.39.1` / `v115`, UI chrome only, zero sacred data changes)**: Re-verified all 12 items fresh headless on `main` (`18a796a` / `3.39.0` / `v114`) before editing; fixed the 7 remaining defects (plus cold `#qdrill` load via Item 8), kept `172` app+qiraat / `182` all routes unchanged (`191` rendered incl. 9 `ry*` social sub-routes), `docs/gated-manifest.json` unchanged (`53` items, `ok: true`, `0` certified):
+> - **Fixed now (7 items)**: (1) Hisn morning/evening UI chrome (`web/app.js`): explicit `Morning (23)` / `Evening (21)` tab counts, clarified evening substitution note, clean footer (`bundled text, unchanged`), share/copy uses `meText()` with evening label (no raw bracket leak), `#gtools` uses `meAuto()`; `web/hisn-data.js` untouched, audible TTS untested. (2) `#khatmah` `khWird(K)` math bug fixed so marking wirds advances same-session (`Wird 1→2→3→4`, `0%→3%→7%→10%`, `pos 0→20→40→60`) and persists on reload; `#khatmah` guards `D`; `#khplans` ensures `meta()`. (3) `qpath` renamed `"Qiraʾat study path"` / `"منهج دراسة القراءات"`, added to `#more` (`Learn` + search), dedicated `FIND_ALIASES` entry ahead of `qlib` (`qpath`/`study path`/`seeking knowledge`/`طلب العلم`), linked from `studentHubCard()`, draft + NOT-ijaza retained. (5) `#library` hadith search adds Search/Clear buttons, honest operator hint (`"exact phrase"`, `AND`, `OR`, `|`, `-word`, `*`), `<2` char guidance, and helpful empty-state card + reset (`web/lib-worker.js` verified untouched). (8) Added `drill` to post-`import('./qiraat.js')` re-render regex (fixes cold `#qdrill` stuck on `"Loading…"`) and added `#0B2A22` fallback background in `web/index.html` + `web/v2.css` (prevents pale/transparent first paint). (9) Added `wxStatusText()` across `todayWx()` `title`/`aria-label`, `skySheet()`, and `liveSkyCard()` honestly labelling `Open-Meteo (~10 km)`, staleness (`>3h`), offline/no-cache, unavailable, off, and preview (no fake live claim). (10) `#riyad` layout fixed in `web/v2.css` + `.ryquick` horizontal strip: zero overflow, zero truncated `.rynew .chips`, zero crushed `.rypost header .grow` across `320/360/390` in `en`/`ar`/`ur`/`id`; local/gated honesty retained.
+> - **Already fixed & re-verified (5 items)**: (4) SANAD `faceless`/`voice-only`/`off` + persistence + `#settings` sync. (6) `ur`/`id` bidi at `320/360/390` (`0` overflow/truncation/raw tokens; `+26` symmetric `XL.ur`/`XL.id` entries -> `2,754` each, `0` asymmetry, native review pending). (7) Printed folio (`MP_SURAH` 0/114 diffs vs `MUSHAF_META.vpage`, `001/042/604.webp` verified, go-to updates with 0 off-by-one). (11) `#search`/`#qsearch` `2:255` + `٢:٢٥٥` + reader top alignment. (12) Cold deep-link welcome suppression (`seenWelcome: false`) + `22/22` qira'at draft labels incl. cold `#qdrill`.
+> - **Verification**: `node --check` 4/4 exit 0; `check-gated-manifest.mjs` `ok: true` (`53` items); headless Chromium CDP `191/191` routes (`0` pageerrors, `0` empty, `0` error boxes, `22/22` qira'at draft labels).
+>
+> **Sync Rule (after Brief 140 merge)**: **Claude and Antigravity must both sync from new `main` before any writing.**
 
 ---
 
@@ -91,14 +96,14 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 
 ---
 
-## 4. Coordinator Branch Audit (vs `main` @ `67ff9dc2ecb3437eddf98d648aae326e4916852e` -> Brief 139 merge)
+## 4. Coordinator Branch Audit (vs `main` @ `18a796a75857a4070b740e841c9842deb554071e` -> Brief 140 merge)
 
-**Total named remote branches on `origin`**: **`107`** (after pushing `antigravity/139-sanad-intents`)
+**Total named remote branches on `origin`**: **`108`** (after pushing `antigravity/140-ember-remaining`)
 
 | Prefix / Group | Remote Count | Ancestor of `main`? |
 |---|---:|---|
-| `main` | 1 | Base (`67ff9dc`) |
-| `antigravity/*` | 86 | **86 / 86 YES** (after Brief 139 merge) |
+| `main` | 1 | Base (`18a796a`) |
+| `antigravity/*` | 87 | **87 / 87 YES** (after Brief 140 merge) |
 | `claude/*` | 2 (`claude/3.32.0-qiraat-on` @ `fa30007f`, `claude/137-deep-test-fixes` @ `dd33875c`) | **2 / 2 YES** |
 | `feat/*` | 10 | **9 / 10 YES** (1 classified exception below) |
 | `feature/*` | 3 | **3 / 3 YES** |
@@ -106,7 +111,7 @@ See `docs/GATED-FOUNDATIONS.md` for full unblock criteria and owners.
 | `merge/*` | 1 | **1 / 1 YES** |
 | `preview/*` | 1 | **0 / 1** (classified exception below) |
 | `qul-data` | 1 | **0 / 1** (classified orphan data branch below) |
-| **Total Remote** | **107** | **104 ancestors, 3 classified non-ancestors** |
+| **Total Remote** | **108** | **105 ancestors, 3 classified non-ancestors** |
 | **Local Branches** | All checked | **0 non-ancestors** (all local branches are ancestors of `main`) |
 
 ### 3 Remote Branches Ahead / Not Ancestors of `main` (ALL Classified)
@@ -141,6 +146,6 @@ Every functional change in commit `3f7937438d1cb7d600839cfb66dfb4a727a01473` (`w
 
 **NONE** outside the 3 classified remote branches in Section 4:
 - Zero unmerged Claude-only features missing from `main` (`claude/3.32.0-qiraat-on` and `claude/137-deep-test-fixes` @ `dd33875c` are both ancestors of `main` after Brief 137 merge).
-- Zero unmerged Antigravity-only features missing from `main` (all `86/86` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 139 merge).
+- Zero unmerged Antigravity-only features missing from `main` (all `87/87` `antigravity/*` remote branches and all local branches are ancestors of `main` after Brief 140 merge).
 - Zero missing items from `origin/feat/3.7.0-074-091` (all 8 functional items verified line-by-line in Section 5).
 - Classified branches held intentionally out of `main`: `origin/qul-data` (data), `origin/preview/awaiting-certification` (gated riwayat), `origin/feat/3.7.0-074-091` (superseded preview).
