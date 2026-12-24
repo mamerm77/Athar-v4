@@ -34,7 +34,7 @@ const askCard = (x, i) => `<div class="card"><div class="between"><b dir="auto" 
 SCREENS.askq = async (el, p = {}) => {
   const H = S.askH = S.askH || [];
   el.innerHTML = `<div class="scr">${title(L('اسأل أثر', 'Ask ATHAR'))}<p class="note">${T('loading')}</p></div>`;
-  const st = await askState(); try { await ensureQuran(); } catch (e) {} if (cur().r !== 'askq') return;
+  const qReady = Promise.resolve().then(() => ensureQuran()).catch(() => {}); const st = await askState(); if (cur().r !== 'askq') return; /* 3.38.3: the form shows without waiting for the Qur'an text */
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('اسأل أثر', 'Ask ATHAR'), st.on ? L('إجابات بالذكاء الاصطناعي مع مصادرها، وليست فتوى', 'AI answers with their sources. Not a fatwa') : L('يدلّك على الآيات والأدعية والسنن بمصادرها', 'Points you to ayahs, du‘as and sunnahs with their sources'))}
    <form data-af class="card"><label class="note" for="askin">${L('سؤالك', 'Your question')}</label><textarea id="askin" class="field" data-aq rows="3" maxlength="500" dir="auto" style="margin:6px 0 10px;width:100%" placeholder="${L('مثلًا: كيف أصبر عند البلاء؟', 'For example: how do I stay patient in hardship?')}">${esc(p.q || '')}</textarea><button class="btn w" data-ago>${ic('sparkle', 16)} ${st.on ? L('اسأل', 'Ask') : L('اعرض المصادر', 'Show sources')}</button>
    <p class="note" style="margin-top:8px">${st.on ? L('يُرسَل سؤالك وحده إلى خادم أثر ليكتب الإجابة، ولا يُحفظ هناك. تُحفظ أسئلتك على جهازك فقط.', 'Only your question is sent to ATHAR’s server to write the answer, and it is not kept there. Your questions are saved on this device only.') : L('إجابات الذكاء الاصطناعي غير مفعّلة في هذه النسخة، فتظهر لك المصادر نفسها. لا يكتب التطبيق فتوى.', 'AI-written answers are switched off in this version, so you get the sources themselves. The app never writes a fatwa.')}</p></form>
@@ -45,6 +45,7 @@ SCREENS.askq = async (el, p = {}) => {
     e.preventDefault(); const q = $('[data-aq]', el).value.trim().slice(0, 500); if (q.length < 3) { toast(L('اكتب سؤالًا أوضح', 'Type a fuller question')); return; }
     if (CRISIS.test(q)) { R.innerHTML = safetyCard(); return; }
     if (!st.on) return go('tguide', { q });
+    await qReady;
     const b = $('[data-ago]', el); b.disabled = true; R.innerHTML = `<p class="note">${L('يكتب الإجابة…', 'Writing the answer…')}</p>`;
     let r = null; try { const x = await fetch(BASE + '/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, lang: S.lang }) }); r = await x.json().catch(() => null); if (!x.ok) r = { error: (r && r.error) || 'server' }; } catch (e2) { r = { error: 'offline' }; }
     b.disabled = false; if (cur().r !== 'askq') return;
