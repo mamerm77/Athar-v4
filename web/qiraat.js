@@ -10,6 +10,7 @@ const BASE = 'qiraat/';
 const R7 = ['hafs', 'shubah', 'warsh', 'qalun', 'bazzi', 'duri', 'susi'];
 const FONTS = { hafs: 'UthmanicHafs-v-3.0.ttf', shubah: 'UthmanicShubah-v-3.0.ttf', warsh: 'UthmanicWarsh-v-3.0.ttf', qalun: 'UthmanicQaloun-v-3.0.ttf', bazzi: 'UthmanicBazzi-v-3.0.ttf', duri: 'UthmanicDouri-V20.ttf', susi: 'UthmanicSousi-v-3.0.ttf' };
 const DRAFT = () => `<p class="note" style="margin-top:6px">${ic('flag', 13)} ${L('مسودة بانتظار مراجعة عالم مختص', 'Draft awaiting review by a qualified scholar')}</p>`;
+const LICENCE = () => `<p class="note" style="margin-top:6px">${L('المصادر والتراخيص: نصوص الروايات السبع عبر quran-ws/quran-text (شروط مجمع الملك فهد؛ البيانات المشتقة CC BY 4.0)، والمتون والكتب من OpenITI (CC BY-NC-SA 4.0 — غير تجارية) وme7me7/shatibiya، والتلاوات تُبث من mp3quran.net وEveryAyah.', 'Sources & licences: seven printed riwayat texts via quran-ws/quran-text (KFGQPC terms; derived data CC BY 4.0), mutoon and books from OpenITI (CC BY-NC-SA 4.0 — non-commercial) and me7me7/shatibiya, recitations streamed from mp3quran.net & EveryAyah.')} <button type="button" class="chip" data-goto="qsrc" style="margin-inline-start:4px">${L('المصادر والتراخيص', 'Sources and licences')}</button></p>`;
 const SNM = s => { const D = window.QURAN_DATA; const r = D && D[s - 1]; return r ? (S.lang === 'ar' ? r[0] : r[1]) : String(s); };
 const AYN = s => { const D = window.QURAN_DATA; return D && D[s - 1] ? D[s - 1][4].length : 0; };
 
@@ -125,7 +126,7 @@ const MPQ = new Map();
 function mp3q(rw) { if (!MPQ.has(rw)) MPQ.set(rw, fetch(`https://www.mp3quran.net/api/v3/reciters?language=${S.lang === 'ar' ? 'ar' : 'eng'}&rewaya=${rw}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (j.reciters || []).map(x => ({ id: x.id, name: x.name, ms: (x.moshaf || []).filter(m => m.rewaya_id == null || +m.rewaya_id === +rw).map(m => ({ name: m.name, server: m.server, list: String(m.surah_list || '').split(',').map(Number).filter(Boolean) })) })).filter(x => x.ms.length)).catch(e => { MPQ.delete(rw); throw e; })); return MPQ.get(rw); }
 
 /* ── state ── */
-S.qr = S.qr || { r: 'warsh', s: 1, size: 26, bk: {}, mt: {}, path: {}, lib: {} }; const Q = S.qr; ['bk', 'mt', 'path', 'lib'].forEach(k => Q[k] = Q[k] || {});
+S.qr = S.qr || { r: 'warsh', s: 1, size: 26, bk: {}, mt: {}, path: {}, lib: {}, study: {} }; const Q = S.qr; ['bk', 'mt', 'path', 'lib', 'study'].forEach(k => Q[k] = (Q[k] && typeof Q[k] === 'object' && !Array.isArray(Q[k])) ? Q[k] : {});
 
 /* ── hub ── */
 const tile = (goto, p, icon, t, sub) => `<button type="button" class="card tap row" data-goto="${goto}" data-p='${esc(JSON.stringify(p || {}))}' style="width:100%;text-align:start;margin-bottom:10px">${ic(icon, 22)}<div class="grow"><b>${t}</b><div class="note">${sub}</div></div><span class="flip">${ic('chev', 18)}</span></button>`;
@@ -146,11 +147,11 @@ SCREENS.qiraat = el => {
   ${tile('qtimed', {}, 'play', L('التلاوات الموقوتة', 'Timed recitations'), L('الآية وحدها بكل رواية، والمتابعة، والحفظ دون اتصال', 'One ayah in every riwayah, follow-along and offline saving'))}
   ${tile('qlisten', {}, 'headphones', L('استمع بالروايات والقراءات', 'Listen by riwayah'), L('قرّاء متقنون لكل رواية متاحة', 'Expert reciters for every riwayah available'))}
   ${tile('qmutoon', {}, 'library', L('متون القراءات والتجويد', 'Mutoon of qiraʾat and tajweed'), L('الشاطبية، الدرة، الطيبة، الجزرية، التحفة · مع وضع الحفظ', 'ash-Shatibiyyah, ad-Durrah, at-Tayyibah, al-Jazariyyah, at-Tuhfah · with a memorising mode'))}
-  ${tile('qpath', {}, 'sparkle', L('طلب العلم: منهج القراءات', 'Seeking knowledge: a qiraʾat path'), L('من التجويد إلى العشر الكبرى، خطوة خطوة', 'From tajweed to the major ten, step by step'))}
+  ${tile('qpath', {}, 'sparkle', L('طلب العلم: منهج القراءات', 'Seeking knowledge: a qiraʾat path'), L('من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين', 'From tajweed to the major ten, with a local study checklist for the twenty riwayat'))}
   ${tile('qlib', {}, 'book', L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة: النشر، التيسير، إبراز المعاني، غاية النهاية وغيرها', 'Classical books: an-Nashr, at-Taysir, Ibraz al-Maʿani, Ghayat an-Nihayah and more'))}
   ${tile('qsrc', {}, 'flag', L('المصادر والتراخيص', 'Sources and licences'), L('من أين جاء كل نص وتسجيل', 'Where every text and recording comes from'))}
   ${tile('gw2q', { f: 'qiraat' }, 'download', L('مصاحف القراءات (PDF)', 'Qiraʾat mushafs (PDF)'), L('مصاحف مطبوعة للروايات الأخرى من Way2Quran', 'Printed mushafs for the other riwayat, from Way2Quran'))}
-  ${DRAFT()}</div>`;
+  ${LICENCE()}${DRAFT()}</div>`;
 };
 
 /* ── imam page ── */
@@ -368,12 +369,113 @@ const PATH = [
  { t: L('٤. العشر الكبرى من الطيبة', '4. The major ten from at-Tayyibah'), d: L('طرق النشر كاملة: احفظ الطيبة وادرس النشر وشروحه.', 'All the routes of an-Nashr: memorise at-Tayyibah and study an-Nashr and its commentaries.'), items: [['tayyiba', 'matn'], ['nashr'], ['sharhtayyiba'], ['ithaf'], ['kanz'], ['mabsut'], ['kamil']] },
  { t: L('٥. علوم مساندة', '5. Supporting sciences'), d: L('الرسم، والوقف والابتداء، وعدّ الآي، وتوجيه القراءات، وتراجم القرّاء.', 'Rasm, pausing and starting, counting the ayahs, the reasons behind the readings, and the lives of the readers.'), items: [['muqnic'], ['muktafi'], ['idahwaqf'], ['bayanadd'], ['hujjaz'], ['hujjakh'], ['macani'], ['macrifa'], ['ghaya'], ['jamal']] },
  { t: L('٦. الإجازة والسند', '6. Ijazah and isnad'), d: L('القراءات تُتلقّى مشافهةً: اقرأ ختمتك كاملة على شيخ متصل السند ليجيزك. لا يغني التطبيق عن الشيخ.', 'Qiraʾat are received by mouth: read your whole khatmah to a teacher with a connected chain to receive an ijazah. No app replaces the teacher.'), items: [] }];
+const ALL_RAWIS = IMAMS.flatMap(im => im.rawis);
 SCREENS.qpath = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('طلب العلم', 'Seeking knowledge'), L('منهج مقترح لدراسة القراءات', 'A suggested path for studying the qiraʾat'))}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('طلب العلم', 'Seeking knowledge'), L('منهج مقترح لدراسة القراءات', 'A suggested path for studying the qiraʾat'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
+  const studyBox = $('[data-qstudy]', el);
+  const drawStudy = () => {
+    const stMap = Q.study;
+    let touched = 0, rdN = 0, lsN = 0, rvN = 0;
+    ALL_RAWIS.forEach(r => {
+      const st = stMap[r.k];
+      if (!st || typeof st !== 'object') return;
+      if (st.rd) rdN++;
+      if (st.ls) lsN++;
+      if (st.rv) rvN++;
+      if (st.rd || st.ls || st.rv) touched++;
+    });
+    const pct = Math.round(touched * 100 / ALL_RAWIS.length);
+    const tog = (k, f, label, on) => `<button type="button" class="chip ${on ? 'on' : ''}" data-qst="${k}" data-qsf="${f}" aria-pressed="${on}" style="min-height:44px">${ic('check', 13)} ${label}</button>`;
+    studyBox.innerHTML = `<div class="card" data-qstudy-card>
+        <div class="eyebrow" style="margin-bottom:6px">${L('قائمة دراسة طالب العلم · الروايات العشرون (مسودة)', 'Sharia Student Study Checklist · 20 Riwayat (Draft)')}</div>
+        <p class="note" style="margin:0 0 10px">${L('تتبّع شخصي للدراسة على هذا الجهاز فقط (التخزين المحلي) — ليس إجازةً ولا شهادةً ولا تأهيلاً ولا تقييمًا للتلاوة، ولا يغني عن التلقي والمشافهة على شيخٍ مُجاز متصل السند.', 'Personal study tracking on this device only (localStorage) — NOT an ijaza, certification, qualification, or recitation grading, and does not replace learning directly from a qualified teacher with a connected chain.')}</p>
+        <div data-qstudy-summary>
+          <div class="between" style="gap:8px;flex-wrap:wrap">
+            <b data-qstudy-touched>${L(`${num(touched)} / ${num(ALL_RAWIS.length)} روايةً تم التعلّم فيها`, `${touched}/${ALL_RAWIS.length} riwayat touched`)}</b>
+            <span class="note" data-qstudy-counts>${L(`قراءة ${num(rdN)} · استماع ${num(lsN)} · مراجعة ${num(rvN)}`, `Read ${rdN} · Listened ${lsN} · Reviewed ${rvN}`)}</span>
+          </div>
+          <div style="height:6px;border-radius:9px;background:var(--soft);margin:8px 0 10px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--accent)"></i></div>
+        </div>
+        <div class="chips" data-qstudy-links style="flex-wrap:wrap;gap:6px;margin-bottom:10px">
+          <button type="button" class="chip" data-goto="qread" data-p='${esc(JSON.stringify({ r: Q.r || 'warsh' }))}' style="min-height:44px">${ic('book', 13)} ${L('اقرأ برواية', 'Read')}</button>
+          <button type="button" class="chip" data-goto="qlisten" style="min-height:44px">${ic('headphones', 13)} ${L('استمع', 'Listen')}</button>
+          <button type="button" class="chip" data-goto="qdiff" data-p='{"s":1}' style="min-height:44px">${ic('list', 13)} ${L('مواضع الاختلاف', 'Differences')}</button>
+          <button type="button" class="chip" data-goto="qmutoon" style="min-height:44px">${ic('library', 13)} ${L('المتون', 'Mutoon')}</button>
+        </div>
+        <button type="button" class="btn s2 sm" data-qstudy-reset style="min-height:44px" ${touched ? '' : 'disabled'}>${L('إعادة ضبط القائمة', 'Reset checklist')}</button>
+      </div>` +
+      IMAMS.map((im, i) => `<div class="card">
+        <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <b>${num(i + 1)}. ${esc(L(im.ar, im.en))}</b>
+          <span class="row" style="gap:6px">
+            <span class="tag">${im.set === 7 ? L('من السبعة', 'Seven') : L('المتممة للعشرة', 'Completing 3')}</span>
+            <button type="button" class="chip" data-goto="qimam" data-p='{"id":"${im.id}"}' style="min-height:44px">${L('الترجمة', 'Reader')}</button>
+          </span>
+        </div>
+        ${im.rawis.map(r => {
+          const st = (stMap[r.k] && typeof stMap[r.k] === 'object') ? stMap[r.k] : {};
+          const hasText = R7.includes(r.k);
+          const hasMp3 = Array.isArray(r.mp3) && r.mp3.length > 0;
+          return `<div data-qstudy-rawi="${r.k}" style="padding:8px 0;border-top:1px solid var(--line)">
+            <div style="margin-bottom:6px"><b>${esc(L(r.ar, r.en))}</b></div>
+            <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:6px">
+              ${tog(r.k, 'rd', L('قرأت', 'Read'), !!st.rd)}
+              ${tog(r.k, 'ls', L('استمعت', 'Listened'), !!st.ls)}
+              ${tog(r.k, 'rv', L('راجعت', 'Reviewed'), !!st.rv)}
+            </div>
+            <div class="row" style="flex-wrap:wrap;gap:6px">
+              ${hasText
+                ? `<button type="button" class="chip" data-goto="qread" data-p='{"r":"${r.k}"}' style="min-height:44px">${ic('book', 13)} ${L('اقرأ', 'Read text')}</button><button type="button" class="chip" data-goto="qdiff" data-p='{"s":1}' style="min-height:44px">${ic('list', 13)} ${L('الاختلافات', 'Diffs')}</button>`
+                : `<button type="button" class="chip" data-goto="qmushafs" style="min-height:44px">${ic('book', 13)} ${L('مصحف PDF', 'Printed PDF')}</button>`}
+              ${hasMp3 ? `<button type="button" class="chip" data-goto="qlisten" data-p='{"rw":${r.mp3[0]}}' style="min-height:44px">${ic('headphones', 13)} ${L('استمع', 'Listen')}</button>` : ''}
+              <button type="button" class="chip" data-goto="qmutoon" style="min-height:44px">${ic('library', 13)} ${L('المتون', 'Mutoon')}</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`).join('');
+  };
+  studyBox.addEventListener('click', e => {
+    const t = e.target.closest('[data-qst][data-qsf]');
+    if (t) {
+      const k = t.dataset.qst, f = t.dataset.qsf;
+      if (!RAWI[k] || !['rd', 'ls', 'rv'].includes(f)) return;
+      const cur = (Q.study[k] && typeof Q.study[k] === 'object') ? Object.assign({}, Q.study[k]) : {};
+      if (cur[f]) delete cur[f]; else cur[f] = 1;
+      if (cur.rd || cur.ls || cur.rv) Q.study[k] = cur; else delete Q.study[k];
+      save();
+      drawStudy();
+      return;
+    }
+    if (e.target.closest('[data-qstudy-reset]')) {
+      const w = sheet(
+        L('إعادة ضبط قائمة الدراسة؟', 'Reset study checklist?'),
+        `<p class="note" style="margin:0 0 12px">${L('سيُمسح تعليم القراءة والاستماع والمراجعة للروايات العشرين المحفوظ محليًا على هذا الجهاز فقط. لن تتأثر علاماتك أو حفظ المتون أو المنهج.', 'This clears your Read, Listened, and Reviewed marks for all 20 riwayat saved locally on this device only. Your bookmarks, mutoon memorisation, and book checklist are not affected.')}</p>
+         <div class="grid2" style="gap:8px">
+           <button type="button" class="btn s2" data-qstudy-reset-cancel style="min-height:44px">${L('إلغاء', 'Cancel')}</button>
+           <button type="button" class="btn" data-qstudy-reset-ok style="min-height:44px">${L('نعم، امسح التتبع', 'Yes, clear checklist')}</button>
+         </div>`
+      );
+      w.addEventListener('click', ev => {
+        if (ev.target.closest('[data-qstudy-reset-cancel]')) { w.close(); return; }
+        if (ev.target.closest('[data-qstudy-reset-ok]')) {
+          Q.study = {};
+          save();
+          w.close();
+          drawStudy();
+          toast(L('تم مسح تتبع دراسة الروايات', 'Study checklist cleared'));
+        }
+      });
+    }
+  });
+  drawStudy();
+  const body = $('[data-qbody]', el);
+  const drawCurr = C => {
+    body.innerHTML = `<div class="eyebrow" style="margin:14px 0 8px">${L('منهج الكتب والمتون (مسودة)', 'Books & mutoon curriculum (draft)')}</div>` + PATH.map((lv, li) => `<div class="card"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${L('أنجزتُه', 'Done')}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
+  };
   cat().then(C => {
-    $('[data-qbody]', el).innerHTML = PATH.map((lv, li) => `<div class="card"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${L('أنجزتُه', 'Done')}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
-    $('[data-qbody]', el).addEventListener('click', e => { const k = e.target.closest('[data-qpk]'); if (!k) return; const id = k.dataset.qpk; if (Q.path[id]) delete Q.path[id]; else Q.path[id] = Date.now(); save(); SCREENS.qpath(el); });
-  }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
+    drawCurr(C);
+    body.addEventListener('click', e => { const k = e.target.closest('[data-qpk]'); if (!k) return; const id = k.dataset.qpk; if (Q.path[id]) delete Q.path[id]; else Q.path[id] = Date.now(); save(); drawCurr(C); });
+  }).catch(e => { body.innerHTML = fail(e); });
 };
 
 /* ── library ── */
