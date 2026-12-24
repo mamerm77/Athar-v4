@@ -1252,3 +1252,8 @@ body:has(#athar-mp:not([hidden])) .spread{padding-bottom:calc(160px + env(safe-a
 @media (prefers-reduced-motion:reduce){.dw-scr *{animation:none!important;transition:none!important}}
 /* 3.38.3: text boxes use the app font, not the browser's typewriter font */
 textarea{font-family:inherit}textarea.field{border-radius:18px;padding:12px 16px;line-height:1.5;min-height:88px}
+
+/* Brief 165d: scoped bidi isolation for hadith/library refs & counts */
+.h-ref, .hadith-ref, .lib-ref, [data-hadith-ref], [data-lib-cnt], .rymeta .note {
+  unicode-bidi: isolate;
+}
