@@ -25,7 +25,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.28', APP_BUILD='162c+2ed72de', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.29', APP_BUILD='162e+d47299a', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -10533,6 +10533,7 @@ SCREENS.printed=(el,p)=>{
       </div>
       <input type="range" min="1" max="604" value="${pg}" data-r aria-label="${esc(T('page',{n:num(pg)}))}">
     </div>
+    <div data-folio data-folio-side="${pg%2===1?'right':'left'}" style="position:fixed;z-index:11;bottom:calc(64px + env(safe-area-inset-bottom));${pg%2===1?'right:14px;left:auto':'left:14px;right:auto'};font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cardSolid,var(--bg)) 82%,transparent);border:1px solid var(--line);pointer-events:none">${num(pg)}</div>
     <div data-hzb class="card g" style="position:fixed;z-index:13;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom));margin:0;padding:10px;display:none"></div>
     <div class="mp-bot mp-dock6" role="toolbar" aria-label="${esc(L('أدوات القارئ','Reader controls'))}">
       <button type="button" class="mp-db" data-play aria-label="${esc(L('استماع','Play'))}">${ic('play',18)}<span>${L('استماع','Play')}</span></button>
