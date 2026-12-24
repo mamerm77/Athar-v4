@@ -25,7 +25,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.39', APP_CACHE=window.ATHAR_CACHE='v153', APP_BUILD='170b+b04e07a', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.40', APP_CACHE=window.ATHAR_CACHE='v154', APP_BUILD='171+c8e6a4f', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -9507,11 +9507,11 @@ const SCENE_PAGES=[['today','today'],['quran','quran'],['athar','athar'],['praye
 if(!S.pageArt){ S.pageArt={today:S.art}; (S.sceneOn||[]).forEach(r=>{ if(r==='all') SCENE_PAGES.forEach(([p])=>S.pageArt[p]=S.art); else S.pageArt[r]=S.art; }); }
 const MM=()=>S.masjidMain!=='off';
 const pageArt=r=>{ if(r==='salah') r='prayers'; if(r==='dhikr') r={ist:'athar',tas:'tasbih',msb:'tasbih',adh:'adhkar'}[S.dhTab]||'athar'; const v=(S.pageArt||{})[r]; if(v==='none') return null; return v||(MM()?((S.pageArt||{}).today||S.art||null):null); };
-const sceneOn=r=>{ const _t=th(); if(_t.id==='noor_contrast'||!(_t.dark||_t.envOn)) return false; return (r==='dhikr'||r==='salah'||!FULL.has(r))&&!['majeed','tayiba','printed','reader'].includes(r)&&!!pageArt(r); };
+const sceneOn=r=>{ const _t=th(); if(_t.id==='noor_contrast'||!(_t.dark||_t.envOn)) return false; if((S.pageArt||{})[r]==='none') return false; return !!(pageArt(r)||(_t.envOn&&(S.art||'dusk02'))); };
 function applyCardStyle(on){ const b=document.body, st=S.cardStyle||'glass'; b.classList.toggle('scenebg',!!on); b.dataset.cards=on?st:'';
   b.style.setProperty('--cop',(S.cardOp??(st==='clear'?38:st==='glass'?70:100))+'%'); b.style.setProperty('--cblur',(st==='solid'?0:(S.cardBlur??14))+'px'); }
 function bgScene(r){ let d=document.getElementById('bgscene'); const _t=th(); const want=_t.id!=='noor_contrast'&&(_t.dark||_t.envOn)&&r!=='today'&&S.scene!=='still'&&sceneOn(r);
-  if(!want){ d&&d.remove(); return false; } if(!d){ d=document.createElement('div'); d.id='bgscene'; document.body.insertBefore(d,document.getElementById('app')); } if(d.dataset.k!==pageArt(r)+S.scene||!d.innerHTML){ d.innerHTML=sceneHTML(pageArt(r)); d.dataset.k=pageArt(r)+S.scene; } return true; }
+  if(!want){ d&&d.remove(); return false; } const art=pageArt(r)||(_t.envOn?(S.art||'dusk02'):null); if(!art){ d&&d.remove(); return false; } if(!d){ d=document.createElement('div'); d.id='bgscene'; document.body.insertBefore(d,document.getElementById('app')); } if(d.dataset.k!==art+S.scene||!d.innerHTML){ d.innerHTML=sceneHTML(art); d.dataset.k=art+S.scene; } return true; }
 
 
 /* ───────── Motion, ambient sound, full-screen Today, auto-hiding bars, live preview ───────── */

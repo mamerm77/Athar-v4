@@ -273,10 +273,12 @@ body.nomotion .scene .walkers,body.nomotion .scene .birds{display:none}
 .scene.is-night .walk{color:#0a0c1c}
 .scene .moonw,.scene .sun,.scene .stars,.scene .cloud,.scene .birds,.scene .walkers{z-index:2}
 /* Mosque scene behind any page + card styles */
-#bgscene{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bgscene{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .35s ease}
 #bgscene .scene{position:absolute;inset:0}
 #bgscene .scene .img.art,#bgscene .scene .grade{bottom:0}
 #bgscene .scene .walkers{bottom:96px}
+@media (prefers-reduced-motion: reduce){#bgscene{transition:none}}
+@media (prefers-reduced-transparency: reduce){#bgscene{display:none}body.scenebg .card,body.scenebg .g{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--cardSolid)!important}}
 body.scenebg #app{background:transparent!important}
 body.scenebg #bgscene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 60%,rgba(0,0,0,.25))}
 body.scenebg .card,body.scenebg .li,body.scenebg .tile,body.scenebg .set-tabs{background:color-mix(in srgb,var(--cardSolid) var(--cop),transparent)!important;-webkit-backdrop-filter:blur(var(--cblur)) saturate(1.2);backdrop-filter:blur(var(--cblur)) saturate(1.2)}
