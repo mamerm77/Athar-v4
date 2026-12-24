@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.6', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.7', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -13379,6 +13379,7 @@ SCREENS.sanad=(el)=>{
   const log=el._slog=el._slog||[{role:'bot',kind:'info',msg:L('أهلًا بك. أساعدك في التنقل وفتح الآيات والمواقيت والتذكيرات محليًا.','Welcome. I can help you navigate, open ayahs, check prayer times, and start a calm timer offline.')}];
   let tmrLeft=0, tmrId=el._stmr||0, activeRec=null, micListening=false, micTimer=0, sanadStatus='';
   const getMode=()=>['faceless','voice-only','off'].includes(S.sanadMode)?S.sanadMode:'faceless';
+  const getSize=()=>S.sanadSize==='small'?'small':'medium';
   const paintTimer=()=>{ const tEl=$('[data-sanad-tmr]',el); if(!tEl) return; if(tmrLeft<=0){ tEl.style.display='none'; tEl.textContent=''; return; } tEl.style.display='block'; const mm=Math.floor(tmrLeft/60), ss=tmrLeft%60; tEl.textContent=`${L('المؤقت','Timer')}: ${num(mm)}:${String(ss).padStart(2,'0')}`; };
   const startTimer=mins=>{ clearInterval(el._stmr); tmrLeft=mins*60; paintTimer(); el._stmr=setInterval(()=>{ tmrLeft=Math.max(0,tmrLeft-1); if(!el.isConnected){ clearInterval(el._stmr); return; } paintTimer(); if(tmrLeft===0){ clearInterval(el._stmr); atharAnnounce(L('انتهى المؤقت','Timer finished'),'polite'); toast(L('انتهى المؤقت','Timer finished')); } },1000); };
   const setStatus=msg=>{ sanadStatus=msg||''; const st=$('[data-sanad-status]',el); if(st) st.textContent=sanadStatus||(getMode()==='off'?L('سند متوقف: الصوت والرمز معطّلان. اختر «بلا وجه» أو «صوت فقط» أعلاه للتفعيل.','SANAD is off: voice and avatar are disabled. Choose Faceless or Voice-only above to enable.'):(!SR?L('الإدخال الصوتي غير متاح في هذا المتصفح. اكتب أمرك أو اختر اقتراحًا.','Voice input is unavailable in this browser. Type a command or pick a suggestion.'):'')); };
@@ -13405,6 +13406,7 @@ SCREENS.sanad=(el)=>{
   };
   const draw=(focusSel)=>{
     const mode=getMode();
+    const sz=getSize();
     const isOff=mode==='off';
     const showAvatar=mode==='faceless';
     const sugs=S.lang==='ar'?SANAD_SUGS_AR:SANAD_SUGS_EN;
@@ -13426,10 +13428,14 @@ SCREENS.sanad=(el)=>{
           <button type="button" class="chip ${mode==='voice-only'?'on':''}" data-sanad-mode="voice-only" aria-pressed="${mode==='voice-only'?'true':'false'}" style="min-height:44px">${L('صوت فقط','Voice-only')}</button>
           <button type="button" class="chip ${mode==='off'?'on':''}" data-sanad-mode="off" aria-pressed="${mode==='off'?'true':'false'}" style="min-height:44px">${L('إيقاف','Off')}</button>
         </div>
+        <div class="chips" role="group" aria-label="${L('حجم سند','SANAD size')}" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+          <button type="button" class="chip ${sz==='small'?'on':''}" data-sanad-size="small" aria-pressed="${sz==='small'?'true':'false'}" style="min-height:44px">${L('صغير','Small')}</button>
+          <button type="button" class="chip ${sz==='medium'?'on':''}" data-sanad-size="medium" aria-pressed="${sz==='medium'?'true':'false'}" style="min-height:44px">${L('متوسط','Medium')}</button>
+        </div>
         <p class="note" data-sanad-mode-note style="margin:8px 0 0">${modeNote}</p>
       </div>
       <div class="card noshx" style="display:flex;gap:12px;align-items:center">
-        ${showAvatar?`<div class="sanad-av" data-sanad-av-mode="faceless" aria-hidden="true" style="width:56px;height:56px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)">
+        ${showAvatar?`<div class="sanad-av" data-sanad-av-mode="faceless" data-sanad-av-size="${sz}" aria-hidden="true" style="width:${sz==='small'?44:56}px;height:${sz==='small'?44:56}px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="SANAD geometric lantern">
             <rect x="12" y="11" width="12" height="16" rx="4" stroke="var(--accent)" stroke-width="2" fill="var(--accent)" fill-opacity="0.15"/>
             <path d="M15 11V8a3 3 0 0 1 6 0v3M14 27h8M18 16v6M15 19h6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
@@ -13460,6 +13466,12 @@ SCREENS.sanad=(el)=>{
     </div>`;
     paintTimer();
     { const lg=$('[data-sanad-log]',el); if(lg) lg.scrollTop=lg.scrollHeight; } /* 3.38.3: newest reply in view */
+    el.querySelectorAll('[data-sanad-size]').forEach(b=>b.onclick=()=>{
+      const next=b.dataset.sanadSize==='small'?'small':'medium';
+      if(getSize()===next) return;
+      S.sanadSize=next; save();
+      draw('[data-sanad-size="'+next+'"]');
+    });
     el.querySelectorAll('[data-sanad-mode]').forEach(b=>b.onclick=()=>{
       const next=b.dataset.sanadMode;
       if(!['faceless','voice-only','off'].includes(next)||getMode()===next) return;
