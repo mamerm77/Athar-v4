@@ -9,11 +9,22 @@
   "role": null,
   "brief": null,
   "branch": null,
-  "baseCommit": "b38991b5ee2d9cc344cd4543811ea8b82910f2bb",
+  "baseCommit": "46ff5c42cac6a931ae698ac9d0ce7b54186a2f80",
   "acquiredAt": null,
-  "releasedAt": "2026-12-24T21:04:00+04:00",
+  "releasedAt": "2026-12-24T21:33:00+04:00",
   "expiresAt": null,
-  "notes": "Lock FREE after Brief 165d (Scoped unicode-bidi:isolate for hadith/library refs; 3.39.33/v147). Pushed main only; auto-deploy paused, NO deploy.",
+  "notes": "Lock FREE after Brief 166 (Sidebar Phase 1 Pilot: Today + Quran/Reader/Printed; 3.39.34/v148). Merged, pushed, and deployed once; auto-deploy paused.",
+  "lastCompleted": {
+    "brief": "166",
+    "title": "Sidebar Phase 1 Pilot — Today + Quran/Reader/Printed (3.39.34/v148)",
+    "holder": "antigravity",
+    "branch": "antigravity/166-sidebar-pilot",
+    "baseCommit": "46ff5c42cac6a931ae698ac9d0ce7b54186a2f80",
+    "appVersion": "3.39.34",
+    "swCache": "v148",
+    "completedAt": "2026-12-24T21:33:00+04:00",
+    "docsToolingOnly": false
+  }
   "lastCompleted": {
     "brief": "165d",
     "title": "Scoped unicode-bidi:isolate for hadith/library refs (3.39.33/v147)",
