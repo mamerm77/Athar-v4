@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER='3.35.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER='3.36.0', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -410,7 +410,9 @@ Object.assign(XL.ur,{
   "Search settings…": "ترتیبات تلاش کریں…",
   "Advanced customisation": "اعلیٰ حسبِ منشا ترتیب",
   "Account and backup": "اکاؤنٹ اور بیک اپ",
-  "Downloadable content (mushafs & library)": "ڈاؤن لوڈ کے قابل مواد (مصاحف اور کتب خانہ)"
+  "Downloadable content (mushafs & library)": "ڈاؤن لوڈ کے قابل مواد (مصاحف اور کتب خانہ)",
+  "SANAD — Offline Helper": "سند — آف لائن معاون",
+  "Offline navigation helper — not a scholar. No fatwa, no ijaza, no recitation scoring or judgement. Consult a qualified scholar for religious rulings.": "آف لائن نیویگیشن معاون — عالم نہیں۔ کوئی فتویٰ، اجازہ یا تلاوت کی جانچ/اسکورنگ نہیں۔ دینی احکام کے لیے مستند عالم سے رجوع کریں۔"
 });
 Object.assign(XL.id,{
   "Madinah Mushaf · ": "Mushaf Madinah · ",
@@ -614,7 +616,9 @@ Object.assign(XL.id,{
   "Search settings…": "Cari pengaturan…",
   "Advanced customisation": "Kustomisasi lanjutan",
   "Account and backup": "Akun dan cadangan",
-  "Downloadable content (mushafs & library)": "Konten unduhan (mushaf & pustaka)"
+  "Downloadable content (mushafs & library)": "Konten unduhan (mushaf & pustaka)",
+  "SANAD — Offline Helper": "SANAD — Asisten Offline",
+  "Offline navigation helper — not a scholar. No fatwa, no ijaza, no recitation scoring or judgement. Consult a qualified scholar for religious rulings.": "Asisten navigasi offline — bukan ulama. Tidak ada fatwa, ijazah, penilaian, atau skor bacaan. Konsultasikan hukum agama kepada ulama yang berkompeten."
 });
 const num=n=>S.lang==='ar'&&S.arDigits?arN(n):(isNaN(+n)?String(n):Number(n).toLocaleString('en-GB'));
 const PN=k=>T(k);
@@ -687,7 +691,7 @@ function ensureHisn(){
   _hdP=loadScript('hisn-data.js').then(()=>{ if(!window.HISN_DATA||!window.HISN_DATA.length) throw new Error('HISN_DATA missing'); _syncHisn(); return H; }).catch(e=>{ _hdP=null; throw e; });
   return _hdP;
 }
-const _Q_ROUTES=new Set(['hifzstudio','heart','rabbana','ruqyah','coach','gdash','stories','gmedia','gplayer','playlist','gvideo','greciter','quran','reader','search','find','prayfor','fitr','notes','compare','history','topics','qpage','majeed','tayiba','golden','goldenr','printed','khatmah','khplans','fawasil']);
+const _Q_ROUTES=new Set(['hifzstudio','heart','rabbana','ruqyah','coach','gdash','stories','gmedia','gplayer','playlist','gvideo','greciter','quran','reader','search','find','prayfor','fitr','notes','compare','history','topics','qpage','majeed','tayiba','golden','goldenr','printed','khatmah','khplans','fawasil','sanad']);
 const _H_ROUTES=new Set(['adhkar','dhikr']);
 function _dataFail(app,kind){
   const isQ=kind==='quran';
@@ -1495,7 +1499,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.35.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.36.0'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -4915,7 +4919,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.35.0';
+  const APP_VER=window.ATHAR_VER='3.36.0';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -5777,8 +5781,8 @@ function atharAnnounce(msg,politeness='polite'){
   }catch(_){}
 }
 async function atharDiagText(){
-  const ver=(window.atharDesktop&&window.atharDesktop.version)||window.ATHAR_VER||'3.35.0';
-  const swCache='athar-v4-shell-v104';
+  const ver=(window.atharDesktop&&window.atharDesktop.version)||window.ATHAR_VER||'3.36.0';
+  const swCache='athar-v4-shell-v105';
   let atharCaches=[], cacheEntries=0, cacheBytes=0;
   try{
     if(typeof caches!=='undefined'){
@@ -5819,7 +5823,184 @@ async function atharDiagText(){
     `Qiraat drafts flag: ${typeof QIRAAT_DRAFTS_ENABLED!=='undefined'?QIRAAT_DRAFTS_ENABLED:'unknown'}`
   ].join('\n');
 }
-window.__athar2={S,go,render,setPreset,importV61,reciteSheet,alignRecite,scheduleAlerts,announce:atharAnnounce,diagReport:atharDiagText,getWidgetState};
+/* ───────── SANAD P0 — Offline deterministic navigation helper (no AI/LLM, no scholar/fatwa/ijaza/scoring) ───────── */
+const SANAD_REFUSE_RE=/\b(fatwa|halal|haram|permissible|forbidden|ruling|verdict|hukm|ijaza|ijazah|certify|score my|grade my|judge my|evaluate my|correct my recitation|rate my recitation|am i right|is it allowed|is this allowed|is it sinful)\b|فتوى|فتوي|حلال|حرام|حكم|يجوز|لا يجوز|إجازة|اجازة|تقييم تلاوت|صحح تلاوت|قيّم تلاوت|فتویٰ|حکم|bolehkah|hukumnya|nilai bacaan/i;
+function sanadFindSurah(text){
+  const list=(typeof D!=='undefined'&&Array.isArray(D)&&D.length)?D:[];
+  const low=text.toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'');
+  for(let i=0;i<list.length;i++){
+    const ar=String(list[i][0]||'').replace(/[\u064B-\u065F\u0670]/g,'');
+    const en=String(list[i][1]||'').toLowerCase();
+    const enBare=en.replace(/^(al|an|ar|as|at|az|ad|ash)-/,'');
+    if(ar&&ar.length>=2&&low.includes(ar)) return i+1;
+    if(en&&en.length>=3&&(low.includes(en)||(enBare.length>=4&&low.includes(enBare)))) return i+1;
+  }
+  return 0;
+}
+function sanadParse(raw){
+  const q=String(raw||'').trim();
+  const low=q.toLowerCase();
+  if(!q) return {kind:'unknown',msg:L('اكتب طلبًا قصيرًا مثل: افتح 2:255 أو مواقيت الصلاة أو أذكار الصباح.','Type a short command like: open 2:255, prayer times, or morning adhkar.')};
+  // Hard refusal guard ALWAYS runs first
+  if(SANAD_REFUSE_RE.test(q)){
+    return {
+      kind:'refuse',
+      msg:L('سند مساعد تنقل محلي فقط، وليس عالمًا ولا يفتي ولا يمنح إجازة ولا يقيّم التلاوة. يرجى مراجعة عالم مؤهل أو إمام مسجد موثوق لهذه المسائل.','SANAD is a local navigation helper only — not a scholar. I cannot issue fatwas, grant ijaza, or score/judge recitation. Please consult a qualified scholar or trusted local masjid.')
+    };
+  }
+  // Recitation pause/stop
+  if(/\b(pause|stop)\b|أوقف|إيقاف|توقف/i.test(low)){
+    return {kind:'recitation',action:'pause',msg:L('تم إيقاف التلاوة مؤقتًا.','Paused recitation.')};
+  }
+  // Recitation play/listen
+  if(/\b(play|recite|listen)\b|شغل|شغّل|تلاوة|استمع/i.test(low)){
+    const sv=q.match(/(\d{1,3})\s*[:：]\s*(\d{1,3})/);
+    const sn=q.match(/(?:surah|سورة)\s*(\d{1,3})/i);
+    let s=sv?+sv[1]:sn?+sn[1]:sanadFindSurah(q);
+    let v=sv?+sv[2]:1;
+    if(!(s>=1&&s<=114)) s=1;
+    if(!(v>=1&&v<=286)) v=1;
+    return {kind:'recitation',action:'play',s,v,msg:L(`تشغيل سورة ${num(s)} آية ${num(v)}.`,`Playing Surah ${s}:${v}.`)};
+  }
+  // Direct ayah reference s:v
+  const sv=q.match(/(\d{1,3})\s*[:：]\s*(\d{1,3})/);
+  if(sv){
+    const s=+sv[1], v=+sv[2];
+    if(s>=1&&s<=114&&v>=1&&v<=286) return {kind:'open_ayah',s,v,msg:L(`فتح سورة ${num(s)} آية ${num(v)}.`,`Opening ${s}:${v}.`)};
+  }
+  // Mushaf page N
+  const pg=q.match(/(?:page|صفحة|ص)\s*(\d{1,3})/i);
+  if(pg){
+    const page=Math.max(1,Math.min(604,+pg[1]));
+    return {kind:'open_page',page,msg:L(`فتح الصفحة ${num(page)}.`,`Opening page ${page}.`)};
+  }
+  // Surah N or name
+  const sn=q.match(/(?:surah|سورة)\s*(\d{1,3})/i);
+  if(sn){
+    const s=Math.max(1,Math.min(114,+sn[1]));
+    return {kind:'open_ayah',s,v:1,msg:L(`فتح سورة ${num(s)}.`,`Opening Surah ${s}.`)};
+  }
+  // Search intent
+  const srch=q.match(/^(?:search|find|ابحث عن|بحث عن|بحث)\s+(.+)/i);
+  if(srch){
+    const query=srch[1].trim();
+    return {kind:'search',q:query,msg:L(`البحث عن: ${query}`,`Searching for: ${query}`)};
+  }
+  // Prayer / Qibla / Today
+  if(/\b(prayer|salah|salat|next prayer|fajr|dhuhr|asr|maghrib|isha|adhan)\b|صلاة|مواقيت|فجر|ظهر|عصر|مغرب|عشاء|أذان/i.test(low)){
+    const st=typeof pstate==='function'?pstate():null;
+    const nxt=st&&st.next?`${T(st.next[0])} · ${hm(st.next[1])}`:'';
+    return {kind:'prayer_today',route:'prayers',msg:nxt?L(`الصلاة القادمة: ${nxt}. فتح المواقيت.`,`Next prayer: ${nxt}. Opening prayer times.`):L('فتح مواقيت الصلاة.','Opening prayer times.')};
+  }
+  if(/\bqibla\b|قبلة|القبلة/i.test(low)) return {kind:'navigate',route:'qibla',msg:L('فتح القبلة.','Opening Qibla.')};
+  if(/\btoday\b|اليوم/i.test(low)) return {kind:'navigate',route:'today',msg:L('فتح شاشة اليوم.','Opening Today.')};
+  // Dhikr / timer
+  const tmr=q.match(/(\d{1,3})\s*(?:min|mins|minute|minutes|دقيقة|دقائق|د)\b/i);
+  if(/\btimer\b|مؤقت/i.test(low)||tmr){
+    const mins=tmr?Math.max(1,Math.min(120,+tmr[1])):5;
+    return {kind:'dhikr_timer',mins,msg:L(`تم بدء مؤقت هادئ لمدة ${num(mins)} دقيقة (للعرض فقط على هذا الجهاز).`,`Started a calm ${mins}-minute display timer (local only).`)};
+  }
+  if(/\bmorning\b|الصباح|صباح/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',p:{c:0,tod:'morning'},msg:L('فتح أذكار الصباح.','Opening morning adhkar.')};
+  if(/\bevening\b|المساء|مساء/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',p:{c:0,tod:'evening'},msg:L('فتح أذكار المساء.','Opening evening adhkar.')};
+  if(/\b(adhkar|dhikr)\b|أذكار|ذكر/i.test(low)) return {kind:'dhikr_timer',route:'adhkar',msg:L('فتح الأذكار.','Opening adhkar.')};
+  if(/\btasbih\b|تسبيح|مسبحة/i.test(low)) return {kind:'dhikr_timer',route:'tasbih',msg:L('فتح التسبيح.','Opening tasbih.')};
+  if(/\bistighfar\b|استغفار/i.test(low)) return {kind:'dhikr_timer',route:'istighfar',msg:L('فتح الاستغفار.','Opening istighfar.')};
+  if(/\bflow\b|تدفق/i.test(low)) return {kind:'dhikr_timer',route:'flow',msg:L('فتح أثر فلو.','Opening ATHAR Flow.')};
+  // Named routes
+  const NAV=[
+    [/\b(khatmah|khatm|wird)\b|ختمة|ورد/i,'khatmah','Khatmah'],
+    [/\b(fawasil|ribbon|ribbons)\b|فواصل|فاصل/i,'fawasil','Fawasil'],
+    [/\bramadan\b|رمضان/i,'ramadan','Ramadan'],
+    [/\b(downloads|storage)\b|تنزيلات|تخزين/i,'downloads','Downloads'],
+    [/\b(settings|preferences)\b|إعدادات|ترتيبات/i,'settings','Settings'],
+    [/\babout\b|حول|عن/i,'settings','About',{sec:'about'}],
+    [/\bwidgets\b|ويدجت/i,'widgets','Widgets'],
+    [/\bfonts\b|خطوط/i,'fonts','Fonts'],
+    [/\bqiraat\b|قراءات/i,'qiraat','Qira’at (Draft)'],
+    [/\bhadith\b|حديث/i,'hadith','Hadith'],
+    [/\bzakat\b|زكاة/i,'zakat','Zakat']
+  ];
+  for(const [re,route,lbl,pp] of NAV){ if(re.test(low)) return {kind:'navigate',route,p:pp||{},msg:L(`فتح ${lbl}.`,`Opening ${lbl}.`)}; }
+  // Bare surah name fallback
+  const byName=sanadFindSurah(q);
+  if(byName) return {kind:'open_ayah',s:byName,v:1,msg:L(`فتح سورة ${num(byName)}.`,`Opening Surah ${byName}.`)};
+  return {
+    kind:'unknown',
+    msg:L('لم أتعرف على هذا الأمر بعد. أنا مساعد تنقل حتمي يعمل دون اتصال — جرّب أحد الاقتراحات أدناه.','I did not recognise that command. I am an offline deterministic navigation helper — try one of the suggestions below.')
+  };
+}
+const SANAD_SUGS=['open 2:255','prayer times','morning adhkar','5 min timer','play surah 1','search mercy'];
+SCREENS.sanad=(el)=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const log=el._slog=el._slog||[{role:'bot',kind:'info',msg:L('أهلًا بك. أساعدك في التنقل وفتح الآيات والمواقيت والتذكيرات محليًا.','Welcome. I can help you navigate, open ayahs, check prayer times, and start a calm timer offline.')}];
+  let tmrLeft=0, tmrId=el._stmr||0;
+  const paintTimer=()=>{ const tEl=$('[data-sanad-tmr]',el); if(!tEl) return; if(tmrLeft<=0){ tEl.style.display='none'; tEl.textContent=''; return; } tEl.style.display='block'; const mm=Math.floor(tmrLeft/60), ss=tmrLeft%60; tEl.textContent=`${L('المؤقت','Timer')}: ${num(mm)}:${String(ss).padStart(2,'0')}`; };
+  const startTimer=mins=>{ clearInterval(el._stmr); tmrLeft=mins*60; paintTimer(); el._stmr=setInterval(()=>{ tmrLeft=Math.max(0,tmrLeft-1); if(!el.isConnected){ clearInterval(el._stmr); return; } paintTimer(); if(tmrLeft===0){ clearInterval(el._stmr); atharAnnounce(L('انتهى المؤقت','Timer finished'),'polite'); toast(L('انتهى المؤقت','Timer finished')); } },1000); };
+  const run=raw=>{
+    const r=sanadParse(raw);
+    log.push({role:'user',msg:String(raw||'').trim()});
+    log.push({role:'bot',kind:r.kind,msg:r.msg,act:r});
+    atharAnnounce(r.msg,r.kind==='refuse'?'assertive':'polite');
+    if(r.kind==='dhikr_timer'&&r.mins) startTimer(r.mins);
+    else if(r.kind==='recitation'&&r.action==='pause'){ try{ if(MP&&MP.playing) mpToggle(); if(window.__streamAu&&!window.__streamAu.paused) window.__streamAu.pause(); }catch(_){} }
+    else if(r.kind==='recitation'&&r.action==='play'){ try{ mpStartFrom(r.s||1,r.v||1); }catch(_){} }
+    draw();
+  };
+  const draw=()=>{
+    el.innerHTML=`<div class="scr" style="padding-bottom:110px">
+      ${title(L('سند — مساعد التنقل','SANAD — Offline Helper'),L('حتمي ومحلي بالكامل · دون اتصال أو خادم','Deterministic & local · no server or AI'))}
+      <div class="card" style="display:flex;gap:12px;align-items:center">
+        <div class="sanad-av" aria-hidden="true" style="width:56px;height:56px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="SANAD geometric lantern">
+            <rect x="12" y="11" width="12" height="16" rx="4" stroke="var(--accent)" stroke-width="2" fill="var(--accent)" fill-opacity="0.15"/>
+            <path d="M15 11V8a3 3 0 0 1 6 0v3M14 27h8M18 16v6M15 19h6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            ${reduced?'':'<circle cx="18" cy="19" r="9" stroke="var(--accent)" stroke-opacity="0.3" stroke-width="1"/>'}
+          </svg>
+        </div>
+        <div class="grow">
+          <b>${L('سند (مسودة محلية)','SANAD (Local helper)')}</b>
+          <p class="note" data-sanad-honest style="margin:4px 0 0">${L('مساعد تنقل دون اتصال — ليس عالمًا. لا فتوى، لا إجازة، لا تقييم أو حكم على التلاوة. استشر عالمًا مؤهلًا للأحكام الشرعية.','Offline navigation helper — not a scholar. No fatwa, no ijaza, no recitation scoring or judgement. Consult a qualified scholar for religious rulings.')}</p>
+        </div>
+      </div>
+      <div class="card" data-sanad-tmr style="display:none;text-align:center;font-weight:700;font-size:20px" aria-live="polite"></div>
+      <div class="card" data-sanad-log aria-live="polite" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto">
+        ${log.slice(-12).map(m=>`<div style="align-self:${m.role==='user'?'flex-end':'flex-start'};max-width:90%;padding:8px 12px;border-radius:12px;background:${m.role==='user'?'var(--accent)':'var(--soft)'};color:${m.role==='user'?'#fff':'inherit'};border:1px solid var(--line)">
+          <div>${esc(m.msg)}</div>
+          ${m.act&&m.act.kind==='open_ayah'?`<button type="button" class="chip" data-sanad-open='${JSON.stringify({r:'reader',p:{s:m.act.s,v:m.act.v}})}' style="margin-top:6px">${L('افتح الآن','Open now')}</button>`:''}
+          ${m.act&&m.act.kind==='open_page'?`<button type="button" class="chip" data-sanad-open='${JSON.stringify({r:'printed',p:{page:m.act.page,copy:'new'}})}' style="margin-top:6px">${L('افتح الصفحة','Open page')}</button>`:''}
+          ${m.act&&m.act.kind==='search'?`<button type="button" class="chip" data-sanad-open='${JSON.stringify({r:'search',p:{q:m.act.q}})}' style="margin-top:6px">${L('افتح البحث','Open search')}</button>`:''}
+          ${m.act&&m.act.route?`<button type="button" class="chip" data-sanad-open='${JSON.stringify({r:m.act.route,p:m.act.p||{}})}' style="margin-top:6px">${L('انتقل الآن','Go now')}</button>`:''}
+        </div>`).join('')}
+      </div>
+      <div class="chips" style="flex-wrap:wrap;margin:8px 0">${SANAD_SUGS.map(s=>`<button type="button" class="chip" data-sanad-sug="${esc(s)}" style="min-height:40px">${esc(s)}</button>`).join('')}</div>
+      <form class="row" data-sanad-form style="gap:8px;margin-top:6px">
+        <input class="field grow" data-sanad-in type="text" placeholder="${L('اكتب أمرًا مثل: افتح 2:255…','Type a command like: open 2:255…')}" aria-label="${L('أمر سند','SANAD command')}" style="min-height:44px">
+        ${SR?`<button type="button" class="btn s2" data-sanad-mic aria-label="${L('ميكروفون (عند الضغط فقط)','Microphone (tap only)')}" style="min-height:44px;min-width:44px">🎤</button>`:''}
+        <button type="submit" class="btn" data-sanad-go style="min-height:44px">${L('إرسال','Send')}</button>
+      </form>
+    </div>`;
+    paintTimer();
+    const form=$('[data-sanad-form]',el), inp=$('[data-sanad-in]',el);
+    form.onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; inp.value=''; run(v); };
+    el.querySelectorAll('[data-sanad-sug]').forEach(b=>b.onclick=()=>run(b.dataset.sanadSug));
+    el.querySelectorAll('[data-sanad-open]').forEach(b=>b.onclick=()=>{ try{ const x=JSON.parse(b.dataset.sanadOpen); go(x.r,x.p||{}); }catch(_){} });
+    const mic=$('[data-sanad-mic]',el);
+    if(mic&&SR) mic.onclick=()=>{
+      try{
+        const rec=new SR(); rec.continuous=false; rec.interimResults=false;
+        rec.lang=S.lang==='ar'?'ar-SA':S.lang==='ur'?'ur-PK':S.lang==='id'?'id-ID':'en-US';
+        mic.disabled=true; mic.textContent='…';
+        rec.onresult=ev=>{ const txt=ev.results&&ev.results[0]&&ev.results[0][0]?ev.results[0][0].transcript:''; if(txt) run(txt); };
+        rec.onerror=()=>toast(L('تعذّر استخدام الميكروفون','Microphone unavailable'));
+        rec.onend=()=>{ mic.disabled=false; mic.textContent='🎤'; };
+        rec.start();
+      }catch(_){ mic.disabled=false; mic.textContent='🎤'; toast(L('الميكروفون غير متاح','Microphone unavailable')); }
+    };
+  };
+  draw();
+};
+window.__athar2={S,go,render,setPreset,importV61,reciteSheet,alignRecite,scheduleAlerts,announce:atharAnnounce,diagReport:atharDiagText,getWidgetState,sanadParse};
 
 /* Numbers: English digits by default; Arabic-Indic digits only when chosen in Settings → Language → Numbers.
    Converts any Arabic-Indic digits left in fixed text (labels, dates) so the whole app follows the setting.
@@ -6592,7 +6773,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.35.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.36.0'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -6605,6 +6786,7 @@ document.addEventListener('change',e=>{ const x=e.target.closest&&e.target.close
 let FIND_SCR=null, FIND_SET=null;
 function findNz(x){ return String(x||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-_]+/g,' '); }
 const FIND_ALIASES=[
+  {k:'sanad assistant helper voice mic navigate offline سند مساعد صوتي تنقل',t:()=>L('سند — مساعد التنقل','SANAD — Offline Helper'),r:'sanad',cat:'scr'},
   {k:'new madinah المدينة الجديد مصحف المدينة الجديد hafs printed مصحف حفص المطبوع premium default جديد مطبوع',t:()=>L('مصحف المدينة الجديد','New Madinah Mushaf'),qver:'hafs-printed',cat:'ed'},
   {k:'green hafs حفص الأخضر حفص الاخضر madinah mushaf مصحف المدينة hafs حفص printed',t:()=>L('حفص الأخضر — مصحف المدينة','Green Hafs — Madinah Mushaf'),qver:'printed',cat:'ed'},
   {k:'warsh ورش مصحف ورش نافع qiraah edition',t:()=>L('مصحف ورش عن نافع','Warsh Mushaf'),qver:'warsh',cat:'ed'},
@@ -7020,6 +7202,7 @@ SCREENS.sunnahs=el=>{ const d=S.sunDone=S.sunDone||{}, k=dayKey(), td=d[k]=d[k]|
    <p class="note">${L('المصدر: الدرر السنية (موسوعة الآداب الشرعية، الموسوعة الفقهية، الموسوعة الحديثية). كل سنة مرتبطة بصفحة دليلها. مسودة بانتظار مراجعة عالم. علامة «فعلتها اليوم» خاصة بجهازك.','Source: Dorar al-Saniyya (Encyclopedia of Islamic Etiquette, Fiqh Encyclopedia, Hadith Encyclopedia). Each sunnah links to its evidence page. Draft pending scholar review. “Done today” stays on your device.')}</p></div>`;
   el.querySelectorAll('[data-sd]').forEach(c=>c.onchange=()=>{ td[c.dataset.sd]=c.checked?1:0; save(); }); };
 P280.unshift(['sunnahs','star',L('السنن (الدرر السنية)','Sunnahs (Dorar al-Saniyya)')]);
+P280.unshift(['sanad','sparkle',L('سند — مساعد التنقل','SANAD — Offline Helper')]);
 
 /* ═════════ v2.86 — more Dorar-sourced sunnahs + du'as by mood (texts copied from Dorar pages, each linked) ═════════ */
 SUNNAHS.push(
