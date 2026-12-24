@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.5', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.6', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -12059,7 +12059,8 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT
   const isStudent=(S.uiMode||'simple')==='student';
   const SIMPLE_ORDER=['flow','fonts','quran','printed','prayers','adhkar','library','qibla','tasbih','athar','khatmah','review','mistakes','audio','plan','timetable','reminders','hcal','ramadan','tracker','salah','salahdua','names','rabbana','dualist','heartdua','calm','tajweed','roots','seerah','stories','profile','dawah','studio','kids','qaida','zakat','gsadaqa','journal','settings','account'];
   const sections=simple?[['core',L('الأساسيات','Essentials')]]:[...G.map(g=>[g[0],g[1]]),...MG.filter(g=>g[0]!=='m_prog').map(g=>[g[0],g[1]]),['m_prog',MG[0][1]],['tools',L('أدوات أخرى','Other tools')]];
-  const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]).includes(w)));
+  const MORE_SYN={qpath:'sharia student study path qiraat path seeking knowledge checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات شرعي شريعة مسودة',qiraat:'ten readings riwayat qiraah sharia القراءات العشر روايات رواية مسودة'};
+  const draw=q=>{ const ql=(q||'').trim().toLowerCase(); const nz=s=>String(s).toLowerCase().replace(/[\u2018\u2019\u02bc\u2032`]/g,"'").replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(/\s+/).map(w=>w.replace(/^(وال|بال|فال|كال|لل|ال)(?=..)/,'')).join(' '); const qw=nz(ql).split(' ').filter(Boolean); const list=items.filter(x=>!qw.length||qw.every(w=>nz(x[2]+' '+x[0]+' '+(MORE_SYN[x[0]]||'')).includes(w)));
     const tile=([r,i,n])=>`<button class="tile" data-goto="${r}">${ic(i,26)}<span>${esc(n)}</span></button>`;
     if(simple&&!qw.length){ const byR=new Map(list.map(x=>[x[0],x])); const core=SIMPLE_ORDER.map(r=>byR.get(r)).filter(Boolean); $('[data-ml]',el).innerHTML=core.length?`<div class="eyebrow" style="margin:16px 4px 8px">${L('الأساسيات','Essentials')}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${core.map(tile).join('')}</div>`:''; return; }
     if(qw.length){ $('[data-ml]',el).innerHTML=list.length?`<div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">${list.map(tile).join('')}</div>`:`<div class="card note">${L('لا توجد نتيجة. جرّب كلمة أخرى.','Nothing matched. Try another word.')}</div>`; return; }
@@ -12309,6 +12310,7 @@ SCREENS.khatmah=el=>{ const K=S.kh;
    <button class="btn w" data-cont>${ic('book',18)} ${L('متابعة التلاوة','Continue reciting')}</button>
    <button type="button" class="btn s2 w" data-ry-share data-ry-type="milestone" data-ry-ms="1" data-ry-ref="${esc(K.name+' · '+num(K.pos||0)+'/604 ('+num(pct)+'%)')}" data-ry-lbl="${esc(L('تقدم الختمة','Khatmah progress'))}" data-ry-tx="${esc(K.name+' — '+L('الصفحة','Page')+' '+num(K.pos||0)+'/604 ('+num(pct)+'%)')}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}" style="margin-top:8px;min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')} (${L('الدائرة/المتابعون كحد أقصى في R2','Circle/Followers max in R2')})</button>
    <div class="grid2" style="margin-top:8px">${w?`<button class="btn s2" data-mark>${ic('check',16)} ${L('تم هذا الورد','Mark this wird done')}</button>`:''}<button class="btn s2" data-add>+ ${L('أضف صفحات قرأتها','Add pages I’ve read')}</button></div>
+   ${el._lastPos!=null?`<button type="button" class="btn s2 w" data-undo-wird style="margin-top:8px;min-height:44px">${ic('undo',16)} ${L('تراجع عن آخر ورد','Undo last wird')}</button>`:''}
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-kh-paper>${L('ورقي / الموضع','Paper / position')}</button><button class="btn s2" data-kh-mercy>${L('تعديل الوتيرة','Adjust pace')}</button></div>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-goto="fawasil">${ic('bookmark',16)} ${L('الفواصل الملوّنة','Fawasil')}</button><button class="btn s2" data-goto="khplans">${L('خطط الختمة','Khatmah plans')}</button></div>
    ${list?`<div class="eyebrow" style="margin:14px 4px 6px">${L('الورد اليومي','Daily wird')}</div><div class="card" style="padding:4px 0">${list}</div>`:''}
@@ -12317,7 +12319,8 @@ SCREENS.khatmah=el=>{ const K=S.kh;
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if('cont' in b.dataset) return go('goldenr',{page:Math.min(604,(K.pos||0)+1)});
     if(b.dataset.w) return go('goldenr',{page:+b.dataset.w});
-    if('mark' in b.dataset){ K.pos=Math.max(K.pos||0,w.b); fin(); }
+    if('mark' in b.dataset){ el._lastPos=K.pos||0; K.pos=Math.max(K.pos||0,w.b); fin(); }
+    if('undoWird' in b.dataset&&el._lastPos!=null){ K.pos=el._lastPos; el._lastPos=null; save(); render(); }
     if('khPaper' in b.dataset&&typeof khPaperSheet==='function') return khPaperSheet(khWrapLegacy(K),()=>render());
     if('khMercy' in b.dataset&&typeof khMercySheet==='function') return khMercySheet(khWrapLegacy(K),()=>render());
     if('add' in b.dataset){ const ws=sheet(L('أضف صفحات','Add pages'),`<input class="field" type="number" min="1" max="604" data-x inputmode="numeric" placeholder="${L('عدد الصفحات','Number of pages')}"><button class="btn w" data-ok style="margin-top:10px">${L('إضافة','Add')}</button>`);
