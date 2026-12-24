@@ -25,7 +25,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.35', APP_CACHE=window.ATHAR_CACHE='v149', APP_BUILD='167+f035ffe', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.36', APP_CACHE=window.ATHAR_CACHE='v150', APP_BUILD='168+4635760', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -9972,11 +9972,10 @@ SCREENS.today=(el)=>{ if(S.home==='living'||MM()) return todayLiving(el); if(['t
 const stripA=s=>String(s).normalize('NFKC').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x6F0)).replace(/[\u064B-\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 const JUZP=j=>j===1?1:j===7?121:j===11?201:22+20*(j-2);
 SCREENS.quran=(el,p)=>{ const tab=p.tab||'surah';
-  el.innerHTML=`<div class="scr">${title(T('quran'),L('كل المصاحف في مكان واحد','Every mushaf in one place'),'',false)}${typeof studentModeBar==='function'?studentModeBar():''}${typeof studentHubCard==='function'&&(S.uiMode||'simple')==='student'?studentHubCard():''}<div data-msh-slot>${quranMushafCard()}</div>
+  el.innerHTML=`<div class="scr" data-quran-decongested="1">${title(T('quran'),L('كل المصاحف في مكان واحد','Every mushaf in one place'),'',false)}<div data-msh-slot>${quranMushafCard()}</div>
     <input class="field" type="search" data-q placeholder="${T('search')}" aria-label="${T('search')}" style="margin-bottom:10px">
     <div class="seg" style="margin-bottom:10px">${['surah','juz','bookmarks'].map(k=>`<button class="${tab===k?'on':''}" data-t="${k}">${T(k)}</button>`).join('')}</div>
-    ${qverStrip()}<div data-l></div>
-    <button class="card tap row" data-goto="hifzstudio" style="width:100%;text-align:start;margin-top:10px;border-color:var(--accent)">${ic('mic',22)}<div class="grow"><b>${L('التسميع والحفظ','Tasmee’ and hifz')}</b><div class="note">${L('سمّع من حفظك وثبّته: تسميع حيّ، خطة يومية، اختبارات، خريطة الحفظ','Recite from memory and keep it: live tasmee’, a daily plan, quizzes, a hifz map')}</div></div><span class="flip">${ic('chev',18)}</span></button><button class="card tap row" data-goto="review" style="width:100%;text-align:start;margin-top:10px">${ic('layers',22)}<div class="grow"><b>${T('review')}</b><div class="note">${T('rv_due',{n:num(hzDue().length)})} · ${num(Object.keys(S.hz.mem).length)} ${L('آية محفوظة','verses memorised')}</div></div><span class="flip">${ic('chev',18)}</span></button><button class="card tap row" data-goto="mistakes" style="width:100%;text-align:start;color:#d9484e">⚑<div class="grow" style="color:var(--ink)"><b>${T('mistakes')}</b><div class="note">${T('mk_sub',{n:num(Object.values(S.hz.mist).reduce((a,b)=>a+b.length,0)),v:num(Object.keys(S.hz.mist).length)})}</div></div><span class="flip">${ic('chev',18)}</span></button></div>`;
+    <div data-l></div></div>`;
   const mshSlot=$('[data-msh-slot]',el);
   const wireMshCard=()=>{
     if(!mshSlot) return;

@@ -1,4 +1,4 @@
-/* Brief 167 v2 + Addendum 167b: Mohammed top-3-dots (⋮) glass bar — ALL pages, hidden by default */
+/* Brief 168: Corner-bar glass rules, Quran decongestion, per-page tailored glass groups — ALL pages, hidden by default */
 (function () {
   const isAr = () => (document.documentElement.lang === 'ar' || (window.__athar2 && window.__athar2.S && window.__athar2.S.lang === 'ar'));
   const t = (ar, en) => isAr() ? ar : en;
@@ -110,7 +110,9 @@
           { id: 'study', lbl: t('الدراسة', 'STUDY'), items: [
             ['fawasil', t('العلامات والفواصل', 'Bookmarks · Fawasil'), '🔖'],
             ['khatmah', t('الختمة', 'Khatmah'), '✓'],
-            ['hifzcomp', t('الحفظ', 'Hifz'), '🧠'],
+            ['hifzstudio', t('التسميع والحفظ', 'Tasmee’ · Hifz'), '🧠'],
+            ['review', t('المراجعة', 'Review'), '↺'],
+            ['mistakes', t('الأخطاء', 'Mistakes'), '⚑'],
             ['qtafsir', t('التفسير والترجمة', 'Tafsir · Translation'), '📜']
           ]},
           { id: 'audio', lbl: t('الصوت والمزيد', 'AUDIO + MORE'), items: [
@@ -148,6 +150,145 @@
           ]}
         ],
         foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. القراءات مسودة.', 'Hold header for labels. Qira’at draft.')
+      };
+    }
+    if (/^(prayers|salah|qibla|ramadan|zakat|timetable)$/.test(r)) {
+      return {
+        title: titleForRoute(r),
+        sub: t('مواقيت · قبلة · رمضان', 'Times · Qibla · Ramadan'),
+        groups: [
+          { id: 'core', lbl: t('الصلاة', 'PRAYER'), items: [
+            ['prayers', t('المواقيت', 'Times'), '🕌'],
+            ['qibla', t('القبلة', 'Qibla'), '🧭'],
+            ['timetable', t('الجدول الشهري', 'Method · Timetable'), '📅'],
+            ['reminders', t('التنبيهات', 'Notifications'), '🔔']
+          ]},
+          { id: 'more', lbl: t('عبادة ومرافق', 'PRACTICE'), items: [
+            ['wudu', t('الوضوء', 'Wudu'), '💧'],
+            ['masjids', t('المساجد', 'Masjid'), '📍'],
+            ['ramadan', t('رمضان (N1)', 'Ramadan (N1)'), '☪'],
+            ['settings', t('إعدادات الصلاة', 'Settings'), '⚙', { sec: 'read' }]
+          ]}
+        ],
+        foot: t('المواقيت محلية. الموقع يُستخدم عند الطلب فقط.', 'Local calculation. Location used on request.')
+      };
+    }
+    if (/^(athar|dhikr|tasbih|gbeads)$/.test(r)) {
+      return {
+        title: titleForRoute(r),
+        sub: t('تسبيح · ذكر · دعاء', 'Tasbih · Dhikr · Dua'),
+        groups: [
+          { id: 'counter', lbl: t('المسبحة', 'MISBAHA'), items: [
+            ['athar', t('المسبحة', 'Type · Shape'), '📿'],
+            ['tasbih', t('الهدف', 'Target'), '◎'],
+            ['settings', t('الصوت والاهتزاز', 'Sound · Vibration'), '🔊', { sec: 'look' }],
+            ['gbeads', t('تسبيح جماعي (مقيّد)', 'Group beads (gated)'), '👥']
+          ]},
+          { id: 'dhikr', lbl: t('الأذكار والسجل', 'DHIKR + HISTORY'), items: [
+            ['dhikr', t('اختيار الذكر', 'Dhikr'), '🌙'],
+            ['adhkar', t('الأذكار', 'Adhkar'), '📖', { c: 0 }],
+            ['dua', t('الأدعية', 'Dua'), '🤲'],
+            ['history', t('السجل والتراجع', 'History · Reset/Undo'), '↺']
+          ]}
+        ],
+        foot: t('العدّ محلي بالكامل مع حفظ تلقائي.', 'Counting is local-first and auto-saved.')
+      };
+    }
+    if (/^(riyad|profile|studio|dawah)$/.test(r)) {
+      return {
+        title: titleForRoute(r),
+        sub: t('مجتمع (المشاركة العامة مقيّدة)', 'Community (public gated)'),
+        groups: [
+          { id: 'feed', lbl: t('الرياض', 'FEED'), items: [
+            ['riyad', t('الخلاصة', 'Feed'), '🌿'],
+            ['studio', t('إنشاء بطاقة', 'Create'), '✎'],
+            ['riyad', t('القنوات (مقيّد)', 'Channels (gated)'), '📺', { tab: 'channels' }],
+            ['dawah', t('الدعوة (مقيّد)', 'Dawah (gated)'), '✦']
+          ]},
+          { id: 'social', lbl: t('الحلقات والمحفوظات', 'CIRCLES + SAVED'), items: [
+            ['gkhatmah', t('حلقات (مقيّد)', 'Circles (gated)'), '👥'],
+            ['studio', t('مشاركة', 'Share'), '↗'],
+            ['profile', t('المحفوظات', 'Saved'), '🔖'],
+            ['settings', t('إعدادات الرياض', 'Settings'), '⚙', {}]
+          ]}
+        ],
+        foot: t('النشر العام والوسائط مقيّدة حتى تفعيل الخادم.', 'Public posting gated; no fake counts.')
+      };
+    }
+    if (/^(more|hadith|library)$/.test(r)) {
+      return {
+        title: titleForRoute(r),
+        sub: t('المكتبة · التعلّم · الأدوات', 'Library · Learn · Tools'),
+        groups: [
+          { id: 'lib', lbl: t('المكتبة والتعلّم', 'LIBRARY + LEARN'), items: [
+            ['library', t('المكتبة', 'Library'), '📚'],
+            ['hadith', t('الحديث', 'Hadith'), '📜'],
+            ['learn', t('التعلّم', 'Learn'), '🎓'],
+            ['kids', t('الأطفال', 'Kids'), '☆'],
+            ['family', t('الأسرة وكبار السن', 'Family'), '♥']
+          ]},
+          { id: 'tools', lbl: t('الأدوات والنظام', 'TOOLS + SYSTEM'), items: [
+            ['widgets', t('الودجات', 'Widgets'), '▣'],
+            ['ocr', t('المسح الضوئي (OCR)', 'OCR'), '⌁'],
+            ['trace', t('التتبّع والخط', 'Trace'), '✎'],
+            ['settings', t('اللغة', 'Language'), '🌐', { sec: 'lang' }],
+            ['about', t('حول ومساعدة', 'About · Help'), 'ℹ']
+          ]}
+        ],
+        foot: t('المحتوى الشرعي مسودة. لا توجد إعلانات أو اشتراكات.', 'Sacred content free. No ads/paywalls.')
+      };
+    }
+    if (r === 'adhkar') {
+      return {
+        title: titleForRoute(r),
+        sub: t('صباح · مساء · حصن المسلم', 'Morning · Evening · Hisn'),
+        groups: [
+          { id: 'sets', lbl: t('الأذكار', 'ADHKAR'), items: [
+            ['adhkar', t('أذكار الصباح', 'Morning'), '☀', { c: 0 }],
+            ['adhkar', t('أذكار المساء', 'Evening'), '🌙', { c: 1 }],
+            ['adhkar', t('حصن المسلم', 'Hisn'), '📖', { c: 2 }],
+            ['dua', t('الأدعية', 'Dua'), '🤲']
+          ]},
+          { id: 'tools', lbl: t('أدوات', 'TOOLS'), items: [
+            ['athar', t('المسبحة', 'Counter'), '📿'],
+            ['settings', t('إعدادات الأذكار', 'Settings'), '⚙', {}]
+          ]}
+        ],
+        foot: t('الأذكار محلية بالكامل. القراءات مسودة.', 'Local-first adhkar.')
+      };
+    }
+    if (/^(khatmah|gkhatmah|khplans)$/.test(r)) {
+      return {
+        title: titleForRoute(r),
+        sub: t('تقدّم · متابعة · خطة', 'Progress · Continue · Plan'),
+        groups: [
+          { id: 'main', lbl: t('الختمة', 'KHATMAH'), items: [
+            ['khatmah', t('التقدّم', 'Progress'), '✓'],
+            ['reader', t('متابعة الورد', 'Continue'), '📖'],
+            ['khplans', t('الخطة', 'Plan'), '📅']
+          ]},
+          { id: 'hist', lbl: t('السجل والمجموعة', 'HISTORY + GROUP'), items: [
+            ['khatmah', t('تراجع', 'Undo'), '↺', { act: 'undo' }],
+            ['history', t('السجل', 'History'), '🗂'],
+            ['gkhatmah', t('ختمة جماعية (مقيّد)', 'Group (gated)'), '👥']
+          ]}
+        ],
+        foot: t('حفظ محلي مع حماية من النقر المزدوج.', 'Local progress with double-tap guard.')
+      };
+    }
+    if (r === 'sanad') {
+      return {
+        title: titleForRoute(r),
+        sub: t('مساعد ملاحة محلي (لا فتوى)', 'Local navigation helper (no fatwa)'),
+        groups: [
+          { id: 'sanad', lbl: t('سند', 'SANAD'), items: [
+            ['sanad', t('اسأل سند', 'Ask'), '✦'],
+            ['sanad', t('النيات والأوامر', 'Intents'), '⌘', { tab: 'intents' }],
+            ['search', t('بحث الآيات', 'Ayah lookup'), '🔎'],
+            ['settings', t('الإعدادات', 'Settings'), '⚙', {}]
+          ]}
+        ],
+        foot: t('لا فتوى، لا إجازة، لا تقييم، لا استماع دائم.', 'No fatwa, no ijaza, no scoring, no always-listening.')
       };
     }
     return {
