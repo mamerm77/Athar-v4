@@ -88,11 +88,11 @@ html[dir="rtl"] .sb-panel {
   width: 80px;
   max-width: 84px;
 }
-/* Labelled mode: 1/3 - 1/2 viewport, max 380px */
+/* Brief 170: Name-next labelled mode default = 42vw capped at 380px */
 .sb-panel:not(.sb-icon-min) {
-  min-width: min(33vw, 380px);
-  width: clamp(220px, 46vw, 380px);
-  max-width: min(50vw, 380px);
+  width: min(42vw, 380px);
+  min-width: min(42vw, 380px);
+  max-width: min(42vw, 380px);
 }
 .sb-panel.sb-icon-min .sb-item-lbl,
 .sb-panel.sb-icon-min .sb-group-lbl,
@@ -300,11 +300,17 @@ html[dir="rtl"] .sb-panel {
   border: 1px solid rgba(212,166,74,.28);
   flex: none;
 }
+.sb-panel:not(.sb-icon-min) .sb-item {
+  min-height: 56px;
+  padding: 6px;
+  gap: 6px;
+  justify-content: flex-start;
+}
 .sb-panel:not(.sb-icon-min) .sb-item-ico {
-  width: 36px;
-  height: 36px;
-  font-size: 18px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  border-radius: 12px;
 }
 .sb-item-lbl {
   overflow: hidden;

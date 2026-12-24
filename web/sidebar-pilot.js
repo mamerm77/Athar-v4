@@ -7,11 +7,20 @@
     const h = (location.hash || '').replace(/^#/, '').split('?')[0].split('/')[0].trim();
     return h || 'today';
   }
+  const SB_MODE_KEY = 'athar.sb.labeled.v2';
   function isLabeled() {
-    try { return localStorage.getItem('athar.sb.labeled') === '1'; } catch (_) { return false; }
+    try {
+      const v = localStorage.getItem(SB_MODE_KEY);
+      if (v === '0') return false;
+      if (v === '1') return true;
+      return true; // Brief 170: default name-next labelled mode (42vw, cap 380px), supersedes icon-default
+    } catch (_) { return true; }
   }
   function setLabeled(on) {
-    try { localStorage.setItem('athar.sb.labeled', on ? '1' : '0'); } catch (_) {}
+    try {
+      localStorage.setItem(SB_MODE_KEY, on ? '1' : '0');
+      localStorage.setItem('athar.sb.labeled', on ? '1' : '0');
+    } catch (_) {}
   }
 
   // ===== SINGLE SOURCE OF TRUTH: CANONICAL ORDER 1-20 =====
