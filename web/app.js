@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.38.1', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.38.2', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -3344,6 +3344,54 @@ Object.assign(XL.id,{
   "Create a named session with your target (33 / 100 / custom) and sound/haptic preferences.": "Buat sesi bernama dengan target Anda (33 / 100 / kustom) serta preferensi suara/getar.",
   "Personal text on this device": "Teks pribadi di perangkat ini"
 });
+Object.assign(XL.ur,{
+  "Morning and evening adhkar": "صبح اور شام کے اذکار",
+  "Microphone is unavailable or permission was denied.": "مائیکروفون دستیاب نہیں یا اجازت مسترد کر دی گئی ہے۔",
+  "Voice counting is unavailable in this browser right now.": "اس براؤزر میں اس وقت آواز سے گنتی دستیاب نہیں ہے۔",
+  "Device speech is unavailable on this browser or device.": "اس براؤزر یا آلے پر ڈیوائس آواز دستیاب نہیں ہے۔",
+  "No speech detected for voice counting. Try again when ready.": "آواز سے گنتی کے لیے کوئی آواز نہیں سنی گئی۔ تیار ہونے پر دوبارہ کوشش کریں۔",
+  "Device speech is not available in this browser.": "اس براؤزر میں ڈیوائس آواز دستیاب نہیں ہے۔",
+  "No ayah found for this reference. Check the surah and ayah numbers.": "اس حوالے سے کوئی آیت نہیں ملی۔ سورہ اور آیت نمبر چیک کریں۔",
+  "This ayah is outside the selected surah filter.": "یہ آیت منتخب کردہ سورہ فلٹر سے باہر ہے۔",
+  "Voice": "آواز",
+  "Stop": "روکیں",
+  "Voice input (tap only)": "آواز سے اندراج (صرف ٹیپ پر)",
+  "Stop voice listening": "آواز سننا روکیں",
+  "Voice input unavailable in this browser": "اس براؤزر میں آواز سے اندراج دستیاب نہیں",
+  "Voice input is unavailable in this browser. Type a command or pick a suggestion.": "اس براؤزر میں آواز سے اندراج دستیاب نہیں۔ کمانڈ لکھیں یا تجویز چنیں۔",
+  "Stopped listening.": "سننا بند کر دیا گیا۔",
+  "Listening (tap only — tap again to stop)…": "سن رہا ہے (صرف ٹیپ پر — روکنے کے لیے دوبارہ ٹیپ کریں)…",
+  "Listening timed out with no speech detected. Try again or type your command.": "کوئی آواز نہ ملنے پر سننے کا وقت ختم ہو گیا۔ دوبارہ کوشش کریں یا کمانڈ لکھیں۔",
+  "Microphone permission was denied. Allow access or type your command.": "مائیکروفون کی اجازت نہیں ملی۔ رسائی دیں یا کمانڈ لکھیں۔",
+  "No speech detected. Tap Voice to try again, or type your command.": "کوئی آواز نہیں سنی گئی۔ دوبارہ کوشش کے لیے آواز دبائیں یا کمانڈ لکھیں۔",
+  "Microphone unavailable. Type your command or pick a suggestion.": "مائیکروفون دستیاب نہیں۔ کمانڈ لکھیں یا تجویز چنیں۔",
+  "Type a command first, or choose a suggestion above.": "پہلے کوئی کمانڈ لکھیں یا اوپر سے کوئی تجویز چنیں۔",
+  "Advanced Qur’an search": "قرآن میں جدید تلاش"
+});
+Object.assign(XL.id,{
+  "Morning and evening adhkar": "Zikir pagi dan petang",
+  "Microphone is unavailable or permission was denied.": "Mikrofon tidak tersedia atau izin ditolak.",
+  "Voice counting is unavailable in this browser right now.": "Hitung lewat suara tidak tersedia di peramban ini saat ini.",
+  "Device speech is unavailable on this browser or device.": "Suara perangkat tidak tersedia di peramban atau perangkat ini.",
+  "No speech detected for voice counting. Try again when ready.": "Tidak ada suara terdeteksi untuk hitung suara. Coba lagi saat siap.",
+  "Device speech is not available in this browser.": "Suara perangkat tidak tersedia di peramban ini.",
+  "No ayah found for this reference. Check the surah and ayah numbers.": "Tidak ada ayat untuk rujukan ini. Periksa nomor surah dan ayat.",
+  "This ayah is outside the selected surah filter.": "Ayat ini di luar filter surah yang dipilih.",
+  "Voice": "Suara",
+  "Stop": "Henti",
+  "Voice input (tap only)": "Input suara (hanya saat diketuk)",
+  "Stop voice listening": "Hentikan dengar suara",
+  "Voice input unavailable in this browser": "Input suara tidak tersedia di peramban ini",
+  "Voice input is unavailable in this browser. Type a command or pick a suggestion.": "Input suara tidak tersedia di peramban ini. Ketik perintah atau pilih saran.",
+  "Stopped listening.": "Berhenti mendengarkan.",
+  "Listening (tap only — tap again to stop)…": "Mendengarkan (ketuk saja — ketuk lagi untuk berhenti)…",
+  "Listening timed out with no speech detected. Try again or type your command.": "Waktu dengar habis tanpa suara terdeteksi. Coba lagi atau ketik perintah Anda.",
+  "Microphone permission was denied. Allow access or type your command.": "Izin mikrofon ditolak. Izinkan akses atau ketik perintah Anda.",
+  "No speech detected. Tap Voice to try again, or type your command.": "Tidak ada suara terdeteksi. Ketuk Suara untuk coba lagi atau ketik perintah.",
+  "Microphone unavailable. Type your command or pick a suggestion.": "Mikrofon tidak tersedia. Ketik perintah atau pilih saran.",
+  "Type a command first, or choose a suggestion above.": "Ketik perintah dulu, atau pilih saran di atas.",
+  "Advanced Qur’an search": "Pencarian Al-Qur’an lanjutan"
+});
 const num=n=>S.lang==='ar'&&S.arDigits?arN(n):(isNaN(+n)?String(n):Number(n).toLocaleString('en-GB'));
 const PN=k=>T(k);
 
@@ -3735,15 +3783,24 @@ SCREENS.roots=(el,p)=>{ el.innerHTML=`<div class="scr">${title(TV('gx_title'))}<
     const inp=$('[data-q]',el); inp.onkeydown=e=>{ if(e.key==='Enter'){ cur.p={q:inp.value}; render(); } }; meta(); }).catch(()=>{ el.innerHTML=`<div class="scr">${title(TV('gx_title'))}<p class="note">${T('err')}</p></div>`; }); };
 
 /* ───────── SEARCH EVERYTHING (from v67) ───────── */
+function parseAyahRef(raw){
+  const s0=String(raw||'').trim().replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660));
+  const m=s0.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/);
+  if(!m) return null;
+  const s=+m[1], v=+m[2];
+  if(D&&D[s-1]&&D[s-1][4]&&D[s-1][4][v-1]) return {s,v,ok:true};
+  return {s,v,ok:false};
+}
 SCREENS.search=(el,p)=>{ const q=(p.q||'').trim();
-  el.innerHTML=`<div class="scr">${title(T('sx_title'))}<input class="field" type="search" data-q placeholder="${T('sx_ph')}" value="${esc(q)}" dir="auto" style="margin-bottom:12px" autofocus><div data-r></div></div>`;
+  el.innerHTML=`<div class="scr">${title(T('sx_title'))}<input class="field" type="search" data-q placeholder="${T('sx_ph')}" aria-label="${esc(T('sx_title'))}" value="${esc(q)}" dir="auto" style="margin-bottom:12px" autofocus><div data-r></div></div>`;
   const inp=$('[data-q]',el), R=$('[data-r]',el); let tm=0;
   const draw=()=>{ const q=inp.value.trim(); if(!q){ R.innerHTML=`<p class="note">${T('sx_hint')}</p>`; return; } const ql=q.toLowerCase(), qa=stripA(q), out=[];
     const pages=DEST.filter(([r,l])=>T(l).toLowerCase().includes(ql)); if(pages.length) out.push(`<div class="eyebrow" style="margin:6px 4px">${T('sx_pages')}</div><div class="chips" style="flex-wrap:wrap">${pages.map(([r,l,i])=>`<button class="chip" data-goto="${r}">${ic(i,14)} ${T(l)}</button>`).join('')}</div>`);
-    const m=q.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/); if(m&&D[m[1]-1]&&D[m[1]-1][4][m[2]-1]) out.push(`<div class="card list"><button class="li" data-goto="reader" data-p='{"s":${+m[1]},"v":${+m[2]}}'><b>${esc(SNM(D[m[1]-1]))} ${m[1]}:${m[2]}</b></button></div>`);
+    const ref=parseAyahRef(q); if(ref&&ref.ok) out.push(`<div class="card list"><button class="li" data-goto="reader" data-p='{"s":${ref.s},"v":${ref.v}}'><b>${esc(SNM(D[ref.s-1]))} ${ref.s}:${ref.v}</b></button></div>`);
     const sur=qfSurahs(q); if(sur.length) out.push(`<div class="eyebrow" style="margin:10px 4px 6px">${T('surah')}</div><div class="chips" style="flex-wrap:wrap">${sur.slice(0,12).map(i=>`<button class="chip" data-goto="reader" data-p='{"s":${i+1}}'>${i+1}. ${esc(SNM(D[i]))}</button>`).join('')}</div>`);
-    if(q.length>=2){ const hits=m?[]:qfAyahs(q,40);
+    if(q.length>=2){ const hits=ref?[]:qfAyahs(q,40);
       if(hits.length) out.push(`<div class="eyebrow" style="margin:10px 4px 6px">${T('quran')} · ${qfNote(hits)}</div><div class="card list" style="padding:4px 14px">${hits.map(h=>`<button class="li" data-goto="reader" data-p='{"s":${h.s},"v":${h.v}}'><div class="grow"><span class="tag">${esc(D[h.s-1][rtl()?0:1])} ${num(h.s)}:${num(h.v)}</span><p class="ayah" style="font-size:17px;line-height:1.85">${h.html}</p><p class="note">${h.tr||esc(String(trT(h.s,h.v)).slice(0,120))}</p></div></button>`).join('')}</div>`);
+      else if(ref&&!ref.ok) out.push(`<div class="card note">${L('لم يُعثر على هذه الآية. تحقّق من رقم السورة والآية.','No ayah found for this reference. Check the surah and ayah numbers.')}</div>`);
       else if(q.includes(' ')) out.push(`<button class="btn s2 w" style="margin-top:8px" data-goto="find" data-p='${esc(JSON.stringify({q}))}'>${L('ابحث في الآيات عن','Search ayahs for')} “${esc(q)}”</button>`);
       const hz=[]; H.forEach((c,i)=>{ if(c.en.toLowerCase().includes(ql)||stripA(c.ar).includes(qa)) hz.push([i,null]); else c.i.forEach((it,j)=>{ if(hz.length<20&&stripA(it[0]).includes(qa)) hz.push([i,j]); }); });
       if(hz.length) out.push(`<div class="eyebrow" style="margin:10px 4px 6px">${T('adhkar')} · ${num(hz.length)}</div><div class="card list" style="padding:4px 14px">${hz.slice(0,20).map(([i,j])=>`<button class="li" data-goto="adhkar" data-p='{"c":${i}}'><div class="grow"><b>${esc(rtl()?H[i].ar:H[i].en)}</b>${j!=null?`<p class="ar note" style="text-align:start">${esc(H[i].i[j][0].slice(0,110))}…</p>`:''}</div></button>`).join('')}</div>`);
@@ -3751,6 +3808,7 @@ SCREENS.search=(el,p)=>{ const q=(p.q||'').trim();
       out.push(`<button class="btn s2 w" style="margin-top:10px" data-goto="roots" data-p='${esc(JSON.stringify({q}))}'>${TV('gx_title')}: ${esc(q)}</button>`); }
     R.innerHTML=out.join('')||`<div class="card note">${T('results',{n:num(0)})}</div>`; };
   inp.oninput=()=>{ clearTimeout(tm); tm=setTimeout(draw,250); };
+  inp.onkeydown=e=>{ if(e.key==='Enter'){ clearTimeout(tm); draw(); const ref=parseAyahRef(inp.value); if(ref&&ref.ok) go('reader',{s:ref.s,v:ref.v}); } };
   R.onclick=e=>{ const b=e.target.closest('[data-hs]'); if(!b) return; const col=b.dataset.hs, box=$('[data-hr]',R); box.innerHTML=`<p class="note">${T('loading')}</p>`;
     libIdx().then(I=>libAsk({op:'search',col,n:Math.max(...I.hd[col].secs.map(x=>x[3]))+1,q:inp.value.trim()})).then(o=>{ box.innerHTML=`<p class="note">${T('results',{n:num(o.length)})}</p>`+o.slice(0,20).map(([,r])=>hdCard(r)).join(''); }).catch(()=>box.innerHTML=`<p class="note">${T('err')}</p>`); };
   draw(); setTimeout(()=>inp.focus(),50); };
@@ -4223,7 +4281,7 @@ SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), h
     if(e.target.closest('[data-save]')){ const la=parseFloat($('[data-la]',el).value), lo=parseFloat($('[data-lo]',el).value); if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)) return toast(TV('pl_bad')); use($('[data-nm]',el).value.trim()||TV('pl_custom'),+la.toFixed(4),+lo.toFixed(4)); } }; };
 /* Report a content error: kept on this device until shared */
 const RP_CAT=['text','source','grade','tr','other'];
-const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.38.1'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
+const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.38.2'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 function reportSheet(ref){ const w=sheet(TV('tb_rep_t'),`<p class="note" style="margin-bottom:8px">${TV('tb_rep_s')}</p>${ref?`<p class="note" style="margin-bottom:8px">${esc(ref)}</p>`:''}<div class="eyebrow" style="margin-bottom:6px">${TV('tb_what')}</div><div class="chips" style="flex-wrap:wrap">${RP_CAT.map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${TV('tbc_'+c)}</button>`).join('')}</div><textarea class="field" data-note rows="3" dir="auto" maxlength="500" placeholder="${esc(TV('tb_note'))}" style="margin-top:8px"></textarea><button class="btn w" data-sv style="margin-top:10px">${TV('tb_save')}</button>`);
   let cat='text'; w.addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(c){ cat=c.dataset.cat; $$('[data-cat]',w).forEach(x=>x.classList.toggle('on',x===c)); }
     if(e.target.closest('[data-sv]')){ (S.reports=S.reports||[]).unshift({where:cur.r,ref:ref||'',cat,note:$('[data-note]',w).value.trim(),at:new Date().toISOString()}); save(); w.close(); toast(TV('tb_saved')); } }); }
@@ -5186,27 +5244,40 @@ function meText(t,tod){ const B=String(t).match(/\[\s*وإذا أمسى قال:?
   const notes=B.map(b=>b.replace(/^\[\s*وإذا أمسى قال:?\s*/,'').replace(/\]$/,'').trim());
   if(notes.length===1&&!/\.\.\.$|…$/.test(notes[0])&&notes[0].length>60) return {main:notes[0],note:''};
   return {main:plain,note:notes.join(' — ')}; }
-const ME_TABS=tod=>`<div class="seg" style="margin-bottom:12px"><button class="${tod!=='e'?'on':''}" data-tod="m">${ic('sun',16)} ${L('الصباح','Morning')}</button><button class="${tod==='e'?'on':''}" data-tod="e">${ic('moon',16)} ${L('المساء','Evening')}</button></div><p class="note" style="margin:-4px 4px 10px">${tod==='e'?L('أذكار المساء من بعد العصر. حيث يختلف اللفظ في المساء، يظهر لفظ المساء كما ورد في حصن المسلم.','Evening adhkar, from after Asr. Where the wording differs in the evening, the evening wording is shown as Hisn al-Muslim gives it.'):L('أذكار الصباح من بعد الفجر.','Morning adhkar, from after Fajr.')}</p>`;
+const ME_TABS=tod=>`<div class="seg" role="group" aria-label="${esc(L('أذكار الصباح والمساء','Morning and evening adhkar'))}" style="margin-bottom:12px"><button type="button" class="${tod!=='e'?'on':''}" data-tod="m" aria-pressed="${tod!=='e'}">${ic('sun',16)} ${L('الصباح','Morning')}</button><button type="button" class="${tod==='e'?'on':''}" data-tod="e" aria-pressed="${tod==='e'}">${ic('moon',16)} ${L('المساء','Evening')}</button></div><p class="note" style="margin:-4px 4px 10px">${tod==='e'?L('أذكار المساء من بعد العصر. حيث يختلف اللفظ في المساء، يظهر لفظ المساء كما ورد في حصن المسلم.','Evening adhkar, from after Asr. Where the wording differs in the evening, the evening wording is shown as Hisn al-Muslim gives it.'):L('أذكار الصباح من بعد الفجر.','Morning adhkar, from after Fajr.')}</p>`;
 
 
 /* Listen: the app hears you say the dhikr (voice counting), or reads it aloud for you to repeat; each one heard adds to that dhikr's counter */
-const DL={mode:null,L:null,counts:{},key:'',base:0,tts:0}; window.__DL=DL;
-const adCur=()=>{ if(cur.r!=='adhkar'||cur.p.c==null) return null; const c=H[cur.p.c], done=cur.p.done||{}, tod=cur.p.c===0?(cur.p.tod||meAuto()):null; for(let i=0;i<c.i.length;i++){ if(cur.p.c===0&&!meKeep(i,tod)) continue; const n=+c.i[i][1]||1; if((done[i]||0)<n) return {i,t:cur.p.c===0?meText(c.i[i][0],tod).main:c.i[i][0]}; } return null; };
+const DL={mode:null,L:null,counts:{},key:'',base:0,tts:0,wd:0,msg:'',empty:0}; window.__DL=DL;
+const adCur=()=>{ if(cur.r!=='adhkar'||cur.p.c==null) return null; const c=H[cur.p.c], done=cur.p.done||{}, tod=cur.p.c===0?(p_tod()):null; function p_tod(){ return cur.p.tod||meAuto(); } for(let i=0;i<c.i.length;i++){ if(cur.p.c===0&&!meKeep(i,tod)) continue; const n=+c.i[i][1]||1; if((done[i]||0)<n) return {i,t:cur.p.c===0?meText(c.i[i][0],tod).main:c.i[i][0]}; } return null; };
 const dhPhrase=()=>{ if(cur.r==='adhkar'){ const a=adCur(); return a?String(a.t).replace(/^[\s(﴿«]*(أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ|بسم الله الرحمن الرحيم)\s*/,'').replace(/[()﴿﴾«»]/g,''):''; } if(S.dhTab==='ist') return phNow().ar; if(S.dhTab==='msb') return msbCur().ar; if(typeof dtActive==='function'){ const ds=dtActive(); if(ds&&ds.ar) return ds.ar; } const RS=allRout(), R=RS[S.tas.chain]||RS[0]; return (R.steps[S.tas.step]||R.steps[0])[0]; };
 const dhKey=t=>{ let n=normQ(t); for(const pre of ['اعوذباللهمنالشيطانالرجيم','بسماللهالرحمنالرحيم']) if(n.startsWith(pre)&&n.length>pre.length+4) n=n.slice(pre.length); return n.slice(0,9); };
 function dhBump(){ if(cur.r==='adhkar'){ const a=adCur(); if(a){ const card=document.querySelector(`[data-i="${a.i}"]`); card&&card.click(); } else { toast(L('اكتملت الأذكار','All adhkar complete')); dlStop(); } } else if(S.dhTab==='ist'){ const r=document.querySelector('.dh-sub [data-ring]'); r&&r.click(); } else if(S.dhTab==='msb'){ const st=document.querySelector('[data-stage]'); if(st){ st.dispatchEvent(new PointerEvent('pointerdown',{clientX:0,bubbles:true})); st.dispatchEvent(new PointerEvent('pointerup',{clientX:0,bubbles:true})); } } else { const dt=document.querySelector('[data-dtouch-tap]'); if(dt) dt.click(); else { const r=document.querySelector('.dh-sub [data-ring]'); r&&r.click(); } } const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('سُمع','Heard')+' ✓'; }
-function dlStop(){ DL.mode=null; try{ DL.L&&DL.L.stop(); }catch(e){} DL.L=null; clearTimeout(DL.tts); try{ speechSynthesis.cancel(); }catch(e){} const b=document.querySelector('[data-dlbar]'); b&&dlBar(b); }
-function dlVoice(){ DL.mode='voice'; let acc=''; DL.key=dhKey(dhPhrase()); DL.base=0;
-  DL.lastN=''; const start=()=>{ if(DL.mode!=='voice') return; DL.L=reciteListener(t=>{ if(DL.mode!=='voice') return; acc=String(t); const n=normQ(acc); let guard=0; for(;;){ const k=dhKey(dhPhrase()); if(k!==DL.key){ DL.key=k; DL.base=k?(DL.lastN||'').split(k).length-1:0; } const c=k?n.split(k).length-1:0; if(c>DL.base&&guard++<200){ DL.base++; dhBump(); DL.lastN=n.slice(0,(function(){ let idx=-1,m=0; while(m<DL.base){ idx=n.indexOf(k,idx+1); if(idx<0) break; m++; } return idx<0?n.length:idx+k.length; })()); continue; } break; } DL.lastN=n; const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('أسمع','Hearing')+': '+acc.split(/\s+/).slice(-6).join(' '); },()=>{ DL.base=0; DL.lastN=''; acc=''; if(DL.mode==='voice') setTimeout(start,250); });
-    if(!DL.L){ toast(TV('car_na')); return dlStop(); } DL.L.start().catch(()=>{ dlStop(); }); };
+function dlStop(keepMsg=false){ DL.mode=null; try{ DL.L&&DL.L.stop(); }catch(e){} DL.L=null; clearTimeout(DL.tts); clearTimeout(DL.wd); DL.wd=0; try{ speechSynthesis.cancel(); }catch(e){} if(!keepMsg) DL.msg=''; DL.empty=0; const b=document.querySelector('[data-dlbar]'); b&&dlBar(b); }
+function dlVoice(){ DL.mode='voice'; DL.msg=''; DL.empty=0; let acc='', sawResult=false, failed=false; DL.key=dhKey(dhPhrase()); DL.base=0;
+  DL.lastN=''; const failMsg=code=>/not-allowed|service-not-allowed|audio-capture|not_granted/i.test(String(code||''))?L('الميكروفون غير متاح أو تم رفض الإذن.','Microphone is unavailable or permission was denied.'):L('العدّ بالصوت غير متاح في هذا المتصفح حاليًا.','Voice counting is unavailable in this browser right now.');
+  const start=()=>{ if(DL.mode!=='voice'||failed) return; sawResult=false;
+    DL.L=reciteListener(t=>{ if(DL.mode!=='voice') return; sawResult=true; DL.empty=0; acc=String(t); const n=normQ(acc); let guard=0; for(;;){ const k=dhKey(dhPhrase()); if(k!==DL.key){ DL.key=k; DL.base=k?(DL.lastN||'').split(k).length-1:0; } const c=k?n.split(k).length-1:0; if(c>DL.base&&guard++<200){ DL.base++; dhBump(); DL.lastN=n.slice(0,(function(){ let idx=-1,m=0; while(m<DL.base){ idx=n.indexOf(k,idx+1); if(idx<0) break; m++; } return idx<0?n.length:idx+k.length; })()); continue; } break; } DL.lastN=n; const h=document.querySelector('[data-dlh]'); if(h) h.textContent=L('أسمع','Hearing')+': '+acc.split(/\s+/).slice(-6).join(' '); },
+      ()=>{ if(failed||DL.mode!=='voice') return; DL.base=0; DL.lastN=''; acc=''; if(!sawResult&&++DL.empty>=2){ failed=true; DL.msg=L('لم تُلتقط أي صوتيات للعدّ بالصوت. حاول مجددًا عندما تكون جاهزًا.','No speech detected for voice counting. Try again when ready.'); toast(DL.msg); dlStop(true); return; } setTimeout(start,250); },
+      code=>{ if(failed) return; failed=true; DL.msg=failMsg(code); toast(DL.msg); dlStop(true); });
+    if(!DL.L){ failed=true; DL.msg=L('العدّ بالصوت غير متاح في هذا المتصفح','Voice counting is not available in this browser'); toast(DL.msg); dlStop(true); return; }
+    DL.L.start().catch(err=>{ if(failed) return; failed=true; DL.msg=failMsg(err&&(err.code||err.message)||err); toast(DL.msg); dlStop(true); }); };
   start(); }
-function dlRead(){ if(!adhTtsOn()){ toast(L('الصوت الآلي للأذكار معطّل في الإعدادات','Adhkar device TTS is disabled')); return; } if(!window.speechSynthesis){ toast(L('القراءة الصوتية غير متاحة على هذا الجهاز','Read-aloud is not available on this device')); return; } DL.mode='read';
-  const one=()=>{ if(DL.mode!=='read') return; if(S.masjid){ toast(TV('mm_on_t')); return dlStop(); } const u=new SpeechSynthesisUtterance(dhPhrase()); u.lang='ar-SA'; u.rate=S.dlRate||.85; u.onend=()=>{ if(DL.mode!=='read') return; dhBump(); DL.tts=setTimeout(one,S.dlGap??700); }; u.onerror=()=>{ dlStop(); }; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+function dlRead(){ if(!adhTtsOn()){ DL.msg=L('الصوت الآلي للأذكار معطّل في الإعدادات','Adhkar device TTS is disabled'); toast(DL.msg); dlStop(true); return; } if(typeof window.speechSynthesis==='undefined'||!window.speechSynthesis){ DL.msg=L('القراءة الصوتية غير متاحة على هذا الجهاز','Read-aloud is not available on this device'); toast(DL.msg); dlStop(true); return; } DL.mode='read'; DL.msg='';
+  const fail=()=>{ if(DL.mode!=='read') return; DL.msg=L('صوت الجهاز غير متاح على هذا المتصفح أو الجهاز.','Device speech is unavailable on this browser or device.'); toast(DL.msg); dlStop(true); };
+  const one=()=>{ if(DL.mode!=='read') return; if(S.masjid){ toast(TV('mm_on_t')); return dlStop(); } let started=false; clearTimeout(DL.wd);
+    try{ const u=new SpeechSynthesisUtterance(dhPhrase()); u.lang='ar-SA'; u.rate=S.dlRate||.85;
+      u.onstart=()=>{ started=true; clearTimeout(DL.wd); };
+      u.onend=()=>{ clearTimeout(DL.wd); if(DL.mode!=='read') return; if(!started){ fail(); return; } dhBump(); DL.tts=setTimeout(one,S.dlGap??700); };
+      u.onerror=()=>{ clearTimeout(DL.wd); fail(); };
+      DL.wd=setTimeout(()=>{ if(DL.mode==='read'&&!started) fail(); },2000);
+      speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ fail(); } };
   one(); }
-function dlBar(box){ const can=micSupported(), ttsOk=adhTtsOn();
-  box.innerHTML=`<div class="dlbar"><button class="dlb ${DL.mode==='voice'?'on':''}" data-dlv ${can?'':'disabled'}>${ic('mic',16)} <span>${DL.mode==='voice'?L('إيقاف الاستماع','Stop listening'):L('عُدّ بصوتي','Count by voice')}</span></button><button class="dlb ${DL.mode==='read'?'on':''}" data-dlr ${ttsOk?'':'disabled aria-disabled="true"'}>${ic('speaker',16)} <span>${DL.mode==='read'?L('إيقاف','Stop'):L('استمع وردّد (صوت الجهاز — غير قرآني)','Listen & repeat (device TTS — non-Qur’an)')}</span></button></div>
-   <p class="note" data-dlh style="text-align:center;min-height:1.3em;margin:4px 0 0">${DL.mode==='voice'?L('قل الذكر بصوت مسموع، وكل مرة أسمعها تُضاف إلى العدّاد.','Say the dhikr aloud; each time it is heard is added to the counter.'):DL.mode==='read'?L('يُقرأ الذكر بصوت الجهاز، ويُضاف إلى العدّاد بعد كل مرة. ردّده معه.','Your device reads the dhikr aloud and adds to the counter after each one. Repeat it along.'):can?'':L('العدّ بالصوت غير متاح في هذا المتصفح','Voice counting is not available in this browser')}</p>`;
-  box.onclick=e=>{ if(e.target.closest('[data-dlv]')){ if(DL.mode==='voice') dlStop(); else { dlStop(); dlVoice(); dlBar(box); } } if(e.target.closest('[data-dlr]')){ if(DL.mode==='read') dlStop(); else { dlStop(); dlRead(); dlBar(box); } } }; }
+function dlBar(box){ const can=micSupported(), hasSS=typeof window.speechSynthesis!=='undefined'&&!!window.speechSynthesis, ttsOk=adhTtsOn()&&hasSS;
+  const note=DL.mode==='voice'?L('قل الذكر بصوت مسموع، وكل مرة أسمعها تُضاف إلى العدّاد.','Say the dhikr aloud; each time it is heard is added to the counter.'):DL.mode==='read'?L('يُقرأ الذكر بصوت الجهاز، ويُضاف إلى العدّاد بعد كل مرة. ردّده معه.','Your device reads the dhikr aloud and adds to the counter after each one. Repeat it along.'):(DL.msg||(!can?L('العدّ بالصوت غير متاح في هذا المتصفح','Voice counting is not available in this browser'):!hasSS?L('صوت الجهاز غير متاح في هذا المتصفح.','Device speech is not available in this browser.'):''));
+  box.innerHTML=`<div class="dlbar"><button type="button" class="dlb ${DL.mode==='voice'?'on':''}" data-dlv aria-pressed="${DL.mode==='voice'}" ${can?'':'disabled aria-disabled="true"'}>${ic('mic',16)} <span>${DL.mode==='voice'?L('إيقاف الاستماع','Stop listening'):L('عُدّ بصوتي','Count by voice')}</span></button><button type="button" class="dlb ${DL.mode==='read'?'on':''}" data-dlr aria-pressed="${DL.mode==='read'}" ${ttsOk?'':'disabled aria-disabled="true"'}>${ic('speaker',16)} <span>${DL.mode==='read'?L('إيقاف','Stop'):L('استمع وردّد (صوت الجهاز — غير قرآني)','Listen & repeat (device TTS — non-Qur’an)')}</span></button></div>
+   <p class="note" data-dlh role="status" aria-live="polite" style="text-align:center;min-height:1.3em;margin:4px 0 0">${esc(note)}</p>`;
+  box.onclick=e=>{ if(e.target.closest('[data-dlv]')){ if(DL.mode==='voice') dlStop(); else { dlStop(); dlVoice(); if(DL.mode) dlBar(box); } } if(e.target.closest('[data-dlr]')){ if(DL.mode==='read') dlStop(); else { dlStop(); dlRead(); if(DL.mode) dlBar(box); } } }; }
 
 
 /* Misbaha phrases: every repeatable dhikr ATHAR holds, each taken word for word from its verified data (Hisn al-Muslim, the istighfar phrases, the takbir). Nothing typed here is dhikr text except the search keys. */
@@ -6739,7 +6810,7 @@ SCREENS.reader=(el,p)=>{ const s=Math.max(1,Math.min(114,p.s||1)), su=D[s-1];
   const curPgInit=posPageFor(s,tv);
   const dockBmOn=bmOn(tv);
   el.innerHTML=`<div class="scr fs" style="background:var(--bg);min-height:100%"><div class="mp-top" style="position:sticky;top:0;z-index:6"><button type="button" class="ib" data-back aria-label="${T('back')}"><span class="flip">${ic('back',20)}</span></button><div class="grow" style="text-align:center;min-width:0"><div class="ar" style="font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${su[0]}</div><div class="mut" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(SNM(su))} · ${mode==='tr'?L('الترجمة','Translation'):L('النص','Text')} · ${T('ayahs',{n:num(totalAy)})}${p.v?`<span data-rd-pos> · ${L('الجزء','Juz')} ${num(pageJuz(curPgInit))} · ${L('ص','p.')}${num(curPgInit)}</span>`:''}</div></div><button type="button" class="ib" data-aa aria-label="${esc(L('العرض','View'))}" style="font-weight:700">Aa</button></div>
-    <div style="padding:12px 16px calc(190px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto">${gotoBarHTML(curPgInit,s,pageJuz(curPgInit))}<div class="seg" style="margin:4px 0 12px"><button type="button" data-md="mushaf" class="${mode==='mushaf'?'on':''}" style="min-height:44px">${L('النص','Text')}</button><button type="button" data-md="text" class="${mode==='tr'?'on':''}" style="min-height:44px">${T('tr')}</button></div>
+    <div style="padding:12px 16px calc(190px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto">${gotoBarHTML(curPgInit,s,pageJuz(curPgInit))}<div class="seg" style="margin:4px 0 12px"><button type="button" data-md="mushaf" aria-pressed="${mode==='mushaf'}" class="${mode==='mushaf'?'on':''}" style="min-height:44px">${L('النص','Text')}</button><button type="button" data-md="text" aria-pressed="${mode==='tr'}" class="${mode==='tr'?'on':''}" style="min-height:44px">${T('tr')}</button></div>
     <div class="cartouche">سورة ${su[0]}</div>${s!==1&&s!==9?`<div class="basmala">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:''}
     ${mode==='mushaf'?`<div class="card ${['#060606','#1D2433'].includes(pageCol().bg)?'':'pagelight'}" style="background:var(--pageBg);border-color:var(--frame);--quranInk:var(--pageInk)"><p class="ayah" style="font-size:${S.fs}px">${preTag}${ay}${postTag}</p></div>`:preTag+ay+postTag}
     <div class="grid2" style="margin-top:8px">${s<114?`<button type="button" class="btn s2" data-goto="reader" data-p='{"s":${s+1},"v":1,"view":"${curView}","copy":"${copyId}"}'>${esc(SNM(D[s]))} ›</button>`:'<span></span>'}${s>1?`<button type="button" class="btn s2" data-goto="reader" data-p='{"s":${s-1},"v":1,"view":"${curView}","copy":"${copyId}"}'>‹ ${esc(SNM(D[s-2]))}</button>`:''}</div></div>
@@ -6751,10 +6822,11 @@ SCREENS.reader=(el,p)=>{ const s=Math.max(1,Math.min(114,p.s||1)), su=D[s-1];
       <button type="button" class="mp-db" data-aa aria-label="${esc(L('العرض','View'))}">${ic('sun',18)}<span>${L('العرض','View')}</span></button>
       <button type="button" class="mp-db" data-rd-more aria-label="${esc(T('more'))}">${ic('more',18)}<span>${T('more')}</span></button>
     </div></div>`;
+  let rdUserMoved=false, rdScrollAy=null;
   if(CHUNK){ const rPre=$('#rPre',el), rPost=$('#rPost',el), appEl=$('#app'); let nextPost=w1, nextPre=w0; const STEP=30;
     const alive=()=>cur.r==='reader'&&(cur.p&&cur.p.s||1)===s&&el.isConnected;
     const pump=()=>{ if(!alive()) return; if(nextPost<totalAy&&rPost){ const end=Math.min(totalAy,nextPost+STEP); rPost.insertAdjacentHTML('beforebegin',rangeHTML(nextPost,end)); nextPost=end; }
-      else if(nextPre>0&&rPre){ const start=Math.max(0,nextPre-STEP), h0=appEl?appEl.scrollHeight:0, st0=appEl?appEl.scrollTop:0; rPre.insertAdjacentHTML('afterend',rangeHTML(start,nextPre)); nextPre=start; if(appEl&&st0>0) appEl.scrollTop=st0+(appEl.scrollHeight-h0); }
+      else if(nextPre>0&&rPre){ const start=Math.max(0,nextPre-STEP), h0=appEl?appEl.scrollHeight:0, st0=appEl?appEl.scrollTop:0; rPre.insertAdjacentHTML('afterend',rangeHTML(start,nextPre)); nextPre=start; if(p.v&&!rdUserMoved&&rdScrollAy) rdScrollAy(); else if(appEl&&st0>0) appEl.scrollTop=st0+(appEl.scrollHeight-h0); }
       else{ rPre&&rPre.remove(); rPost&&rPost.remove(); return; } requestAnimationFrame(()=>setTimeout(pump,0)); };
     requestAnimationFrame(()=>setTimeout(pump,0)); }
   const syncPos=(vNum)=>{
@@ -6774,12 +6846,15 @@ SCREENS.reader=(el,p)=>{ const s=Math.max(1,Math.min(114,p.s||1)), su=D[s-1];
   if(rgtj) rgtj.onchange=e=>meta().then(()=>{ const a=posAyahFor(JUZP(+e.target.value)); switchReadingView(curView,{s:a.s,v:a.v,copyId}); });
   if(rgtp) rgtp.onchange=e=>meta().then(()=>{ const a=posAyahFor(+e.target.value); switchReadingView(curView,{s:a.s,v:a.v,pg:+e.target.value,copyId}); });
   if(!window.MUSHAF_META) meta().then(()=>{ if(cur.r==='reader'&&(cur.p&&cur.p.s||1)===s&&el.isConnected){ const pg=posPageFor(s,activeV), j=pageJuz(pg); if(rgtj) rgtj.value=j; if(rgtp) rgtp.value=pg; const rdp=$('[data-rd-pos]',el); if(rdp) rdp.textContent=` · ${L('الجزء','Juz')} ${num(j)} · ${L('ص','p.')}${num(pg)}`; S.last=Object.assign({},S.last,{page:pg}); save(); } });
-  if(p.v){ const pv=+p.v; let userMoved=false; const timers=[]; const appEl=$('#app'); const stop=()=>{ userMoved=true; timers.forEach(clearTimeout); timers.length=0; ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.removeEventListener(ev,stop)); };
-    ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,stop,{passive:true,once:true}));
-    const scrollAy=()=>{ if(MP.active&&MP.playing&&MP.s===s&&MP.v!==pv) return stop(); if(userMoved||!el.isConnected||cur.r!=='reader'||!(cur.p&&+cur.p.v===pv)) return stop(); const a=$('#a'+pv,el); if(!a) return; a.classList.add('sel'); a.setAttribute('aria-current','true'); a.style.outline='2px solid var(--accent)'; a.style.outlineOffset='3px'; a.style.borderRadius='10px'; a.style.background='color-mix(in srgb,var(--accent) 16%,transparent)';
-      const r=a.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
-      if(r.top<72||r.bottom>vh-72){ if(appEl){ const top=r.top-appEl.getBoundingClientRect().top+appEl.scrollTop-(appEl.clientHeight/2)+(a.offsetHeight/2); appEl.scrollTop=Math.max(0,top); } try{ a.scrollIntoView({block:'center',behavior:'instant'}); }catch(e){ a.scrollIntoView({block:'center'}); } } };
-    requestAnimationFrame(scrollAy); [60,180,360,650,1000,1500,2000].forEach(ms=>timers.push(setTimeout(scrollAy,ms))); timers.push(setTimeout(stop,2200)); }
+  if(p.v){ const pv=+p.v; const timers=[]; const appEl=$('#app'); const stop=()=>{ rdUserMoved=true; timers.forEach(clearTimeout); timers.length=0; ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.removeEventListener(ev,stop)); };
+    setTimeout(()=>{ if(!rdUserMoved&&el.isConnected) ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,stop,{passive:true,once:true})); },0);
+    const scrollAy=()=>{ if(MP.active&&MP.playing&&MP.s===s&&MP.v!==pv) return stop(); if(rdUserMoved||!el.isConnected||cur.r!=='reader'||!(cur.p&&+cur.p.v===pv)) return stop(); const a=$('#a'+pv,el); if(!a) return; a.classList.add('sel'); a.setAttribute('aria-current','true'); a.style.outline='2px solid var(--accent)'; a.style.outlineOffset='3px'; a.style.borderRadius='10px'; a.style.background='color-mix(in srgb,var(--accent) 16%,transparent)';
+      if(!appEl) return; const hdr=($('.mp-top',el)?.offsetHeight||56)+12, appRect=appEl.getBoundingClientRect(), vh=appEl.clientHeight||window.innerHeight||document.documentElement.clientHeight;
+      const desiredTop=a.offsetHeight>=(vh-hdr-88)?hdr:Math.max(hdr,Math.min(Math.round(vh*0.22),Math.round((vh-a.offsetHeight)/2)));
+      const delta=a.getBoundingClientRect().top-appRect.top-desiredTop;
+      if(Math.abs(delta)>2) appEl.scrollTop=Math.max(0,appEl.scrollTop+delta); };
+    rdScrollAy=scrollAy;
+    scrollAy(); requestAnimationFrame(scrollAy); [60,180,360,700,1200].forEach(ms=>timers.push(setTimeout(scrollAy,ms))); timers.push(setTimeout(stop,2200)); }
   el.onclick=e=>{ const m=e.target.closest('[data-md]'); if(m){ const nextVw=m.dataset.md==='text'?'translation':'text'; switchReadingView(nextVw,{s,v:activeV,copyId}); return; }
     const bm=e.target.closest('[data-bm]'); if(bm){ e.stopPropagation(); hapt(8); const v=+bm.dataset.bm; const on=bmToggleUnified({s,v,pg:posPageFor(s,v),riw:printedMeta(copyId).riw}); toast(on?L('تم حفظ العلامة','Bookmark added'):L('أُزيلت العلامة','Bookmark removed')); return; }
     const a=e.target.closest('[data-ay]'); if(a){ hapt(8); const v=+a.dataset.ay; $$('.sel',el).forEach(x=>x.classList.remove('sel')); const targetEl=$('#a'+v,el)||a; targetEl.classList.add('sel'); syncPos(v); ayahSheet(s,v,{copyId,pg:posPageFor(s,v)}); } };
@@ -7313,7 +7388,7 @@ function routineSheet(idx){ const C=S.tas.custom=S.tas.custom||[]; const r=idx>=
 /* ───────── ADHKAR (Hisn al-Muslim) ───────── */
 function adhkarTtsBar(){
   const on=adhTtsOn();
-  return `<div class="card between" data-adhkar-tts-card style="gap:10px;padding:10px 14px;margin:0 0 12px;flex-wrap:wrap">
+  return `<div class="card between noshx" data-adhkar-tts-card style="gap:10px;padding:10px 14px;margin:0 0 12px;flex-wrap:wrap">
     <div class="grow" style="min-width:180px">
       <b style="font-size:13.5px">${L('صوت الجهاز الآلي للأذكار (غير قرآني)','Device TTS for Adhkar (Non-Qur’an)')}</b>
       <div class="note" style="font-size:11.5px">${L('صوت آلي مساعد للأذكار فقط — لا يُستخدم لتلاوة القرآن أبداً وليس مرجعاً في النطق أو الإجازة.','Automated device voice for adhkar only — never used as Qur’an recitation authority or ijaza.')}</div>
@@ -7327,14 +7402,16 @@ document.addEventListener('click',e=>{
   S.adhkarTTS=!adhTtsOn();
   if(!S.adhkarTTS){ try{ speechSynthesis.cancel(); window.__adSay=''; }catch(_){} if(typeof DL!=='undefined'&&DL.mode==='read') dlStop(); }
   save(); hapt(8); render();
+  const nb=document.querySelector('[data-adhkar-tts]'); nb&&nb.focus({preventScroll:true});
 });
 SCREENS.adhkar=(el,p)=>{ if(p.c!=null){ const c=H[p.c]; const tod=p.c===0?(p.tod||meAuto()):null; const done=p.done||{...(((S.adDone||{})[dayKey()]||{})[p.c+(tod?':'+tod:'')]||{})}; const ttsOk=adhTtsOn();
-    el.innerHTML=`<div class="scr">${title(p.c===0?(tod==='e'?L('أذكار المساء','Evening adhkar'):L('أذكار الصباح','Morning adhkar')):(rtl()?c.ar:c.en),p.c===0?L('حصن المسلم','Hisn al-Muslim'):S.lang==='ar'?L('حصن المسلم','Hisn al-Muslim'):(rtl()?c.en:c.ar),`<button class="ib ${(S.hfav||[]).includes(p.c)?'on':''}" data-fav aria-label="${T('fav')}">★</button>`)}${(p.c===0?ME_TABS(tod):'')}${adhkarTtsBar()}${c.note?`<p class="card note" style="margin:0 0 12px;padding:10px 14px">${esc(rtl()?c.note.ar:c.note.en)}</p>`:''}${c.i.map((it,i)=>[it,i]).filter(([it,i])=>p.c!==0||meKeep(i,tod)).map(([it,i])=>{ const n=+it[1]||1, left=n-(done[i]||0), tx=p.c===0?meText(it[0],tod):{main:it[0],note:''}; return `<div class="card tap" data-i="${i}" style="opacity:${left<=0?.55:1}">${tx.note?`<div class="menote"><b>${L('في المساء يقول','In the evening say')}</b><span class="ar">${esc(tx.note)}</span></div>`:''}<p class="ar" style="font-size:21px;line-height:2;white-space:pre-line">${esc(tx.main)}</p><p class="note" data-adsrc style="font-size:12px;margin:4px 0 8px">${L('المصدر: حصن المسلم','Source: Hisn al-Muslim')} · ${esc(rtl()?c.ar:c.en)}</p><div class="adfoot"><span class="adcnt ${left<=0?'done':''}" aria-label="${L('المتبقي','Remaining')} ${left} / ${n}"><b>${left<=0?'✓':num(left)}</b></span><span class="adreq">${n===1?L('مرة واحدة','Once'):L('العدد المطلوب','Repeat')+' <b>'+num(n)+'</b>'+L(' مرات',' times')}${n>1&&left>0&&left<n?`<br><small>${L('تبقّى','left')} ${num(left)}</small>`:''}</span><span class="row adact" style="gap:6px"><button type="button" class="ib" style="width:44px;height:44px;${ttsOk?'':'opacity:.4'}" data-sayz="${i}" ${ttsOk?'':'disabled aria-disabled="true"'} aria-label="${L('صوت الجهاز الآلي (غير قرآني)','Device TTS (non-Qur’an)')}">${ic('headphones',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-shz="${i}" aria-label="${T('share')}">${ic('image',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-ry-share data-ry-type="dua" data-ry-ref="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-lbl="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-tx="${esc(tx.main)}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}">${ic('flower',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-cpz="${i}" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div></div>`; }).join('')}<p class="note">${L('المصدر: حصن المسلم (نصوص موثّقة في المشروع).','Source: Hisn al-Muslim (texts verified in the project notes).')} ${T('draft')}</p></div>`;
-    el.onclick=e=>{ const mt=e.target.closest('[data-tod]'); if(mt){ cur.p={c:0,tod:mt.dataset.tod}; hapt(8); render(); $('#app').scrollTop=0; return; } const sh=e.target.closest('[data-shz]'), cp=e.target.closest('[data-cpz]'), sy=e.target.closest('[data-sayz]');
+    el.innerHTML=`<div class="scr">${title(p.c===0?(tod==='e'?L('أذكار المساء','Evening adhkar'):L('أذكار الصباح','Morning adhkar')):(rtl()?c.ar:c.en),p.c===0?L('حصن المسلم','Hisn al-Muslim'):S.lang==='ar'?L('حصن المسلم','Hisn al-Muslim'):(rtl()?c.en:c.ar),`<button type="button" class="ib ${(S.hfav||[]).includes(p.c)?'on':''}" data-fav aria-pressed="${(S.hfav||[]).includes(p.c)}" aria-label="${T('fav')}">★</button>`)}${(p.c===0?ME_TABS(tod):'')}${adhkarTtsBar()}${c.note?`<p class="card note noshx" style="margin:0 0 12px;padding:10px 14px">${esc(rtl()?c.note.ar:c.note.en)}</p>`:''}${c.i.map((it,i)=>[it,i]).filter(([it,i])=>p.c!==0||meKeep(i,tod)).map(([it,i])=>{ const n=+it[1]||1, left=n-(done[i]||0), tx=p.c===0?meText(it[0],tod):{main:it[0],note:''}; return `<div class="card tap" data-i="${i}" style="opacity:${left<=0?.55:1}">${tx.note?`<div class="menote"><b>${L('في المساء يقول','In the evening say')}</b><span class="ar">${esc(tx.note)}</span></div>`:''}<p class="ar" style="font-size:21px;line-height:2;white-space:pre-line">${esc(tx.main)}</p><p class="note" data-adsrc style="font-size:12px;margin:4px 0 8px">${L('المصدر: حصن المسلم','Source: Hisn al-Muslim')} · ${esc(rtl()?c.ar:c.en)}</p><div class="adfoot"><span class="adcnt ${left<=0?'done':''}" aria-label="${L('المتبقي','Remaining')} ${left} / ${n}"><b>${left<=0?'✓':num(left)}</b></span><span class="adreq">${n===1?L('مرة واحدة','Once'):L('العدد المطلوب','Repeat')+' <b>'+num(n)+'</b>'+L(' مرات',' times')}${n>1&&left>0&&left<n?`<br><small>${L('تبقّى','left')} ${num(left)}</small>`:''}</span><span class="row adact" style="gap:6px"><button type="button" class="ib" style="width:44px;height:44px;${ttsOk?'':'opacity:.4'}" data-sayz="${i}" ${ttsOk?'':'disabled aria-disabled="true"'} aria-label="${L('صوت الجهاز الآلي (غير قرآني)','Device TTS (non-Qur’an)')}">${ic('headphones',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-shz="${i}" aria-label="${T('share')}">${ic('image',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-ry-share data-ry-type="dua" data-ry-ref="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-lbl="${esc(L('حصن المسلم','Hisn al-Muslim')+' · '+(rtl()?c.ar:c.en))}" data-ry-tx="${esc(tx.main)}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}">${ic('flower',16)}</button><button type="button" class="ib" style="width:44px;height:44px" data-cpz="${i}" aria-label="${T('copy')}">${ic('copy',16)}</button></span></div></div>`; }).join('')}<p class="note">${L('المصدر: حصن المسلم (نصوص موثّقة في المشروع).','Source: Hisn al-Muslim (texts verified in the project notes).')} ${T('draft')}</p></div>`;
+    el.onclick=e=>{ const mt=e.target.closest('[data-tod]'); if(mt){ const nt=mt.dataset.tod; cur.p={c:0,tod:nt}; hapt(8); render(); $('#app').scrollTop=0; const nb=$('[data-tod="'+nt+'"]',el); nb&&nb.focus({preventScroll:true}); return; } const sh=e.target.closest('[data-shz]'), cp=e.target.closest('[data-cpz]'), sy=e.target.closest('[data-sayz]');
       if(sy){ if(!adhTtsOn()){ toast(L('الصوت الآلي للأذكار معطّل','Adhkar device TTS is disabled')); return; } if(quiet()||!window.speechSynthesis){ toast(L('لا يوجد صوت على هذا الجهاز.','Device voice not available.')); return; } const t=p.c===0?meText(c.i[+sy.dataset.sayz][0],tod).main:c.i[+sy.dataset.sayz][0]; if(window.__adSay===t){ speechSynthesis.cancel(); window.__adSay=''; return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.onend=()=>{ window.__adSay=''; }; window.__adSay=t; speechSynthesis.speak(u); toast(L('صوت الجهاز الآلي (للأذكار فقط — غير قرآني)','Device TTS (adhkar only — non-Qur’an)')); }catch(_){} return; }
-      if(e.target.closest('[data-fav]')){ S.hfav=S.hfav||[]; const k=S.hfav.indexOf(p.c); k<0?S.hfav.unshift(p.c):S.hfav.splice(k,1); save(); hapt(10); toast(k<0?T('saved'):'—'); const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; return; }
+      if(e.target.closest('[data-fav]')){ S.hfav=S.hfav||[]; const k=S.hfav.indexOf(p.c); k<0?S.hfav.unshift(p.c):S.hfav.splice(k,1); save(); hapt(10); toast(k<0?T('saved'):'—'); const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; const fb=$('[data-fav]',el); fb&&fb.focus({preventScroll:true}); return; }
       if(sh){ const t=c.i[+sh.dataset.shz][0]; shareCard({ar:t.length>500?t.slice(0,500)+'…':t,en:'',ref:(rtl()?c.ar:c.en)+' · '+L('حصن المسلم','Hisn al-Muslim')}); return; }
       if(cp){ copy(c.i[+cp.dataset.cpz][0]+'\n— '+c.ar); return; }
+      if(e.target.closest('[data-ry-share],.shx')) return;
       const b=e.target.closest('[data-i]'); if(!b) return; const i=+b.dataset.i, n=+c.i[i][1]||1; if((done[i]||0)<n){ tallyAdd(p.c===0?meText(c.i[i][0],tod).main:c.i[i][0],1); const dk=dayKey(); (S.adDay=S.adDay||{})[dk]=(S.adDay[dk]||0)+1; S.adTotal=(S.adTotal||0)+1; } done[i]=Math.min(n,(done[i]||0)+1); { const dk=dayKey(); const g=(S.adDone=S.adDone||{}); Object.keys(g).forEach(x=>{ if(x!==dk) delete g[x]; }); (g[dk]=g[dk]||{})[p.c+(tod?':'+tod:'')]=done; } save(); hapt(done[i]===n?[20,40,20]:8); cur.p={c:p.c,done,tod}; const y=$('#app').scrollTop; render(); $('#app').scrollTop=y; }; return; }
   el.innerHTML=`<div class="scr">${title(T('adhkar'),L('حصن المسلم','Hisn al-Muslim'),'',false)}${adhkarTtsBar()}<div class="grid2" style="margin-bottom:12px"><button class="btn" data-goto="adhkar" data-p='{"c":0,"tod":"m"}'>${ic('sun',18)} ${T('morning')}</button><button class="btn s2" data-goto="adhkar" data-p='{"c":0,"tod":"e"}'>${ic('moon',18)} ${T('evening')}</button></div>
     ${(S.hfav||[]).length?`<div class="eyebrow" style="margin:4px 4px 8px">★ ${T('fav')}</div><div class="chips" style="flex-wrap:wrap">${S.hfav.map(i=>`<button class="chip" data-goto="adhkar" data-p='{"c":${i}}'>${esc(rtl()?H[i].ar:H[i].en)}</button>`).join('')}</div>`:''}<input class="field" type="search" data-q placeholder="${L('ابحث في الأذكار','Search adhkar')}" style="margin-bottom:12px"><div class="card list" style="padding:4px 14px" data-l></div></div>`;
@@ -7358,23 +7435,23 @@ function alignRecite(ref,heard,partial){ const R=ref.filter(w=>normQ(w)), H=hear
   if(partial){ let cut=m, run=0; for(let k=0;k<m;k++){ if(res[k]==='missed'){ if(++run>=3){ cut=k-2; break; } } else run=0; } let last=-1; for(let k=0;k<cut;k++) if(res[k]!=='missed') last=k; for(let k=last+1;k<m;k++) res[k]='pending'; }
   return {words:R,res,extra:extra.reverse(),score:m?res.filter(r=>r==='ok').length/m:0}; }
 /* Arabic listener: native plugin on mobile, Web Speech in browsers, else the app's dictation. */
-function reciteListener(onText,onEnd){ const Pl=window.Capacitor?.Plugins?.SpeechRecognition; let stopped=false, acc='';
-  if(Pl){ let h1,h2; const go=async()=>{ const av=await Pl.available(); if(!av.available){ micErr('unavailable'); throw new Error('unavailable'); } let p=await Pl.checkPermissions(); if(p.speechRecognition!=='granted') p=await Pl.requestPermissions(); if(p.speechRecognition!=='granted'){ micErr('not_granted'); throw new Error('not_granted'); }
+function reciteListener(onText,onEnd,onErr){ const Pl=window.Capacitor?.Plugins?.SpeechRecognition; let stopped=false, acc='';
+  if(Pl){ let h1,h2; const go=async()=>{ const av=await Pl.available(); if(!av.available){ micErr('unavailable'); onErr&&onErr('unavailable'); throw new Error('unavailable'); } let p=await Pl.checkPermissions(); if(p.speechRecognition!=='granted') p=await Pl.requestPermissions(); if(p.speechRecognition!=='granted'){ micErr('not_granted'); onErr&&onErr('not_granted'); throw new Error('not_granted'); }
       h1=await Pl.addListener('partialResults',d=>{ const x=(d.matches&&d.matches[0])||''; if(x) onText(x,true); }); h2=await Pl.addListener('listeningState',d=>{ if(d.status==='stopped'&&!stopped){ stopped=true; onEnd(); } });
       await Pl.start({language:'ar-SA',partialResults:true,popup:false,maxResults:1}); };
     return {start:go, stop(){ stopped=true; Pl.stop().catch(()=>{}); try{ h1&&h1.remove(); h2&&h2.remove(); }catch(e){} onEnd(); }}; }
   const DS=window.atharDesktop&&window.atharDesktop.speech;
-  if(DS){ let fin=''; DS.onEvent(e=>{ if(stopped) return; if(e.type==='final'){ fin=(fin+' '+e.text).trim(); onText(fin,false); } else if(e.type==='partial') onText((fin+' '+e.text).trim(),true); else if(e.type==='error'){ toast(T('rc_nosupport')); } });
+  if(DS){ let fin=''; DS.onEvent(e=>{ if(stopped) return; if(e.type==='final'){ fin=(fin+' '+e.text).trim(); onText(fin,false); } else if(e.type==='partial') onText((fin+' '+e.text).trim(),true); else if(e.type==='error'){ stopped=true; toast(T('rc_nosupport')); onErr&&onErr('unavailable'); } });
     return {start:()=>DS.start('ar-SA').then(r=>{ if(!r.ok) throw new Error(r.code); }), stop(){ stopped=true; DS.stop(); onEnd(); }}; }
   const DC=window.__dict;
   if(DC){ let fin='', live=true; const offs=[]; const sub=(f,h)=>{ try{ const u=f(h); if(typeof u==='function') offs.push(u); }catch(e){} };
     sub(DC.onPartial.bind(DC),({text})=>{ if(!stopped) onText((fin+' '+(text||'')).trim(),true); }); sub(DC.onFinal.bind(DC),({text})=>{ if(stopped) return; fin=(fin+' '+(text||'')).trim(); onText(fin,false); });
-    sub(DC.onState.bind(DC),({state,reason})=>{ if(state==='idle'&&live&&!stopped){ live=false; stopped=true; if(reason&&!/stopped/.test(reason)) micErr(reason); onEnd(); } });
+    sub(DC.onState.bind(DC),({state,reason})=>{ if(state==='idle'&&live&&!stopped){ live=false; stopped=true; if(reason&&!/stopped/.test(reason)){ micErr(reason); onErr&&onErr(reason); } else onEnd(); } });
     return {start:()=>{ let p; try{ p=DC.start(); }catch(e){ return Promise.reject(e); } return Promise.resolve(p).catch(e=>{ micErr(String(e&&(e.code||e.message)||e)); throw e; }); }, stop(){ stopped=true; live=false; DC.stop().catch(()=>{}); offs.forEach(f=>{ try{ f(); }catch(e){} }); onEnd(); }}; }
   const W=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(W){ const r=new W(); r.lang='ar-SA'; r.interimResults=true; r.continuous=true;
     r.onresult=e=>{ let t=''; for(let k=0;k<e.results.length;k++) t+=e.results[k][0].transcript+' '; onText(t.trim(),!e.results[e.results.length-1].isFinal); };
-    r.onend=()=>{ if(!stopped){ stopped=true; onEnd(); } }; r.onerror=e=>{ if(e.error!=='no-speech'&&e.error!=='aborted') micErr(e.error); };
+    r.onend=()=>{ if(!stopped){ stopped=true; onEnd(); } }; r.onerror=e=>{ if(e.error!=='no-speech'&&e.error!=='aborted'){ stopped=true; micErr(e.error); onErr&&onErr(e.error); } };
     return {start:()=>{ try{ r.start(); return Promise.resolve(); }catch(e){ return /already|InvalidState/i.test(String(e))?Promise.resolve():Promise.reject(e); } }, stop(){ stopped=true; try{ r.stop(); }catch(e){} onEnd(); }}; }
   return null; }
 
@@ -7643,7 +7720,7 @@ SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===
 SCREENS.settings=(el,p={})=>{ const a=artOf(S.art), sec=el._sec||p.sec||'look'; const chipsSet=(key,opts)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="chip ${(S[key]??(key==='scene'?'art':undefined))===v?'on':''}">${l}</button>`).join('')}</div>`; const segs=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${(key==='arDigits'?!!S[key]:S[key])===v?'on':''}">${l}</button>`).join('')}</div>`;
   const row=(route,icon,label,sub)=>`<button class="set-row" data-goto="${route}"><span style="color:var(--accent)">${ic(icon,20)}</span><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><span class="flip">${ic('chev',18)}</span></button>`;
   const tog=(attr,on,label,sub)=>`<label class="set-row" style="cursor:pointer"><span class="grow"><b>${label}</b>${sub?`<span class="note">${sub}</span>`:''}</span><input type="checkbox" ${attr} ${on?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>`;
-  const APP_VER=window.ATHAR_VER='3.38.1';
+  const APP_VER=window.ATHAR_VER='3.38.2';
   const SEC=[['look',L('المظهر','Appearance'),'image'],['read',L('القرآن والصلاة','Qur’an & prayer'),'book'],['rem',L('التذكيرات','Reminders'),'bell'],['lang',T('lang'),'type'],['data',L('البيانات والخصوصية','Data & privacy'),'lock'],['about',T('about'),'sparkle']];
   let h='';
   if(sec==='look'){ requestAnimationFrame(fontPreview); } if(sec==='look') h=uiModeCard()+fontsCard()+liveSkyCard()+`<div class="card"><div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['fiveskies','noor_emerald','noor_mushaf','noor_midnight'].filter(k=>PRESETS[k]).map(k=>`<button class="card tap ${S.preset===k?'on':''}" data-pre="${k}" style="text-align:start;padding:12px;${S.preset===k?'outline:2px solid var(--accent)':''}"><b>${esc(pLabel(PRESETS[k].label))}</b><span class="note" style="display:block">${{fiveskies:L('السماء الحية فوق المسجد (الافتراضي)','Living sky over the mosque (default)'),noor_emerald:L('هادئ كلاسيكي','Calm, classic'),noor_mushaf:L('ورق المصحف للقراءة','Mushaf paper for reading'),noor_midnight:L('لليل والقيام','For night and qiyam')}[k]}</span></button>`).join('')}</div>
@@ -7734,7 +7811,16 @@ if(!S.v278){ S.v278=true; if(!S.presetPicked) setPreset('fiveskies'); save(); }
 if(!S.v203){ S.v203=true; if(S.nav==='drawer'||S.preset==='golden') setPreset('noor_emerald'); save(); }
 queueMicrotask(()=>{ if(!syncHash()) render(); }); /* after the whole module (incl. live sky and packs) is defined */
 if(!S.locSet&&navigator.geolocation){ try{ navigator.geolocation.getCurrentPosition(p=>{ const c=nearCity(p.coords.latitude,p.coords.longitude); S.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),city:c}; S.locSet=true; save(); try{ wxFetch&&wxFetch(true); }catch(e){} if(cur.r==='today') render(); },()=>{},{timeout:8000}); }catch(e){} }
-if(!S.seenWelcome){ S.seenWelcome=true; save(); setTimeout(()=>{ const w=sheet(T('welcome'),`<p class="mut" style="line-height:1.6;margin-bottom:14px">${T('welcome_b')}</p><button class="btn w" data-qs>${T('qs_title')}</button><button class="btn s2 w" data-x style="margin-top:8px">${T('qs_skip')}</button>`); w.addEventListener('click',e=>{ if(e.target.closest('[data-qs]')){ w.close(); quickSetup(); } }); },400); }
+const _isDeepHash=()=>{ const h=(location.hash||'').trim(); return !!h&&!/^#\/?(today)?$/i.test(h); };
+const _initialDeep=_isDeepHash();
+if(!S.seenWelcome&&!_initialDeep){
+  setTimeout(()=>{
+    if(S.seenWelcome||_isDeepHash()||cur.r!==ROOT()||$('#layer .sheet')) return;
+    S.seenWelcome=true; save();
+    const w=sheet(T('welcome'),`<p class="mut" style="line-height:1.6;margin-bottom:14px">${T('welcome_b')}</p><button class="btn w" data-qs>${T('qs_title')}</button><button class="btn s2 w" data-x style="margin-top:8px">${T('qs_skip')}</button>`);
+    w.addEventListener('click',e=>{ if(e.target.closest('[data-qs]')){ w.close(); quickSetup(); } });
+  },400);
+}
 
 /* ═════════ ATHAR GOLDEN — merged from the Ather-Golden repo (github.com/mamerm77/Ather-Golden).
    Additions only: no existing screen is changed. Original art and wording; Qur'an text comes from the app's verified data. ═════════ */
@@ -7845,16 +7931,16 @@ const khWird=K=>{ if(!K||!K.days) return null; const per=604/K.days, i=Math.min(
 SCREENS.khatmah=el=>{ const K=S.kh;
   if(!K||!K.on){ const h=hp(new Date()), hm=(()=>{ try{ return new Intl.DateTimeFormat(HLOC(),{month:'long',year:'numeric'}).format(new Date()); }catch(e){ return ''; } })();
     el.innerHTML=`<div class="scr">${title(L('ختمة جديدة','New khatmah'))}<div class="card"><label class="eyebrow">${L('الاسم','Name')}</label><input class="field" data-n value="${esc(L('ختمة','Khatmah')+' – '+hm)}" style="margin:6px 0 12px">
-     <div class="eyebrow" style="margin-bottom:6px">${L('المدة','Duration')}</div><div class="chips" style="flex-wrap:wrap">${[0,3,6,7,10,14,15,21,29,30,60].map(d=>`<button class="chip ${d===30?'on':''}" data-d="${d}">${d?num(d)+' '+L('أيام','days'):L('بلا مدة محددة','No set days')}</button>`).join('')}</div>
+     <div class="eyebrow" style="margin-bottom:6px">${L('المدة','Duration')}</div><div class="chips" style="flex-wrap:wrap">${[0,3,6,7,10,14,15,21,29,30,60].map(d=>`<button type="button" class="chip ${d===30?'on':''}" data-d="${d}" aria-pressed="${d===30}">${d?num(d)+' '+L('أيام','days'):L('بلا مدة محددة','No set days')}</button>`).join('')}</div>
      <label class="set-row" style="margin-top:8px"><span class="grow"><b>${L('ختمة متصلة','Continuous khatmah')}</b><span class="note">${L('عند الانتهاء تبدأ ختمة جديدة بنفس المدة تلقائيًا.','When you finish, a new one with the same duration starts by itself.')}</span></span><input type="checkbox" data-co></label>
      <button class="btn w" data-ok style="margin-top:10px">${L('ابدأ الختمة','Start the khatmah')}</button></div>${(S.khHist||[]).length?`<div class="card note">${L('ختمات مكتملة','Completed khatmahs')}: ${num(S.khHist.length)}</div>`:''}</div>`;
-    let d=30; el.onclick=e=>{ const b=e.target.closest('[data-d]'); if(b){ d=+b.dataset.d; $$('[data-d]',el).forEach(z=>z.classList.toggle('on',z===b)); }
+    let d=30; el.onclick=e=>{ const b=e.target.closest('[data-d]'); if(b){ d=+b.dataset.d; $$('[data-d]',el).forEach(z=>{ z.classList.toggle('on',z===b); z.setAttribute('aria-pressed',z===b); }); }
       if(e.target.closest('[data-ok]')){ S.kh={on:1,name:$('[data-n]',el).value.trim()||L('ختمة','Khatmah'),days:d,start:Date.now(),pos:0,cont:$('[data-co]',el).checked}; save(); render(); } }; return; }
   const pct=Math.round((K.pos||0)/604*100), w=khWird(K), sn=p=>esc(SNM(D[gqSurah(p)-1]));
   const list=K.days?[...Array(K.days)].map((_,i)=>{ const per=604/K.days, a=Math.floor(i*per)+1, b=Math.min(604,Math.floor((i+1)*per)), d=new Date(K.start+i*864e5), done=(K.pos||0)>=b, curr=w&&w.i===i+1;
     return `<button class="set-row" data-w="${a}" style="${curr?'background:var(--accent)18':''}"><span class="tag">${num(i+1)}</span><span class="grow"><b>${sn(a)} – ${sn(b)}</b><span class="note">${d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})} · ${L('ص','p.')} ${num(a)}–${num(b)}</span></span><span>${done?ic('check',18):curr?L('الحالي','Current'):''}</span></button>`; }).join(''):'';
   el.innerHTML=`<div class="scr">${title(esc(K.name),K.days?L(`${num(K.days)} يومًا`,`${K.days} days`):L('بلا مدة محددة','No set days'))}
-   <div class="card" style="display:flex;gap:16px;align-items:center"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) ${pct}%,#8882 0);display:grid;place-items:center"><div style="width:66px;height:66px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-weight:700">${num(pct)}%</div></div>
+   <div class="card noshx" style="display:flex;gap:16px;align-items:center"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) ${pct}%,#8882 0);display:grid;place-items:center"><div style="width:66px;height:66px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-weight:700">${num(pct)}%</div></div>
     <div class="grow">${w?`<div class="eyebrow">${L('الورد رقم','Wird no.')} ${num(w.i)}</div><b>${sn(w.a)} – ${sn(w.b)}</b><div class="note">${L('الصفحات','Pages')} ${num(w.a)}–${num(w.b)}</div>`:`<div class="note">${L('وصلت إلى صفحة','Reached page')} ${num(K.pos||0)}</div>`}</div></div>
    <button class="btn w" data-cont>${ic('book',18)} ${L('متابعة التلاوة','Continue reciting')}</button>
    <button type="button" class="btn s2 w" data-ry-share data-ry-type="milestone" data-ry-ms="1" data-ry-ref="${esc(K.name+' · '+num(K.pos||0)+'/604 ('+num(pct)+'%)')}" data-ry-lbl="${esc(L('تقدم الختمة','Khatmah progress'))}" data-ry-tx="${esc(K.name+' — '+L('الصفحة','Page')+' '+num(K.pos||0)+'/604 ('+num(pct)+'%)')}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}" style="margin-top:8px;min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')} (${L('الدائرة/المتابعون كحد أقصى في R2','Circle/Followers max in R2')})</button>
@@ -8505,8 +8591,8 @@ function atharAnnounce(msg,politeness='polite'){
   }catch(_){}
 }
 async function atharDiagText(){
-  const ver=(window.atharDesktop&&window.atharDesktop.version)||window.ATHAR_VER||'3.38.1';
-  const swCache='athar-v4-shell-v110';
+  const ver=(window.atharDesktop&&window.atharDesktop.version)||window.ATHAR_VER||'3.38.2';
+  const swCache='athar-v4-shell-v111';
   let atharCaches=[], cacheEntries=0, cacheBytes=0;
   try{
     if(typeof caches!=='undefined'){
@@ -8762,10 +8848,13 @@ SCREENS.sanad=(el)=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const log=el._slog=el._slog||[{role:'bot',kind:'info',msg:L('أهلًا بك. أساعدك في التنقل وفتح الآيات والمواقيت والتذكيرات محليًا.','Welcome. I can help you navigate, open ayahs, check prayer times, and start a calm timer offline.')}];
-  let tmrLeft=0, tmrId=el._stmr||0;
+  let tmrLeft=0, tmrId=el._stmr||0, activeRec=null, micListening=false, micTimer=0, sanadStatus='';
   const paintTimer=()=>{ const tEl=$('[data-sanad-tmr]',el); if(!tEl) return; if(tmrLeft<=0){ tEl.style.display='none'; tEl.textContent=''; return; } tEl.style.display='block'; const mm=Math.floor(tmrLeft/60), ss=tmrLeft%60; tEl.textContent=`${L('المؤقت','Timer')}: ${num(mm)}:${String(ss).padStart(2,'0')}`; };
   const startTimer=mins=>{ clearInterval(el._stmr); tmrLeft=mins*60; paintTimer(); el._stmr=setInterval(()=>{ tmrLeft=Math.max(0,tmrLeft-1); if(!el.isConnected){ clearInterval(el._stmr); return; } paintTimer(); if(tmrLeft===0){ clearInterval(el._stmr); atharAnnounce(L('انتهى المؤقت','Timer finished'),'polite'); toast(L('انتهى المؤقت','Timer finished')); } },1000); };
-  const run=raw=>{
+  const setStatus=msg=>{ sanadStatus=msg||''; const st=$('[data-sanad-status]',el); if(st) st.textContent=sanadStatus||(!SR?L('الإدخال الصوتي غير متاح في هذا المتصفح. اكتب أمرك أو اختر اقتراحًا.','Voice input is unavailable in this browser. Type a command or pick a suggestion.'):''); };
+  const paintMic=()=>{ const mic=$('[data-sanad-mic]',el); if(!mic||!SR) return; mic.classList.toggle('on',micListening); mic.setAttribute('aria-pressed',micListening?'true':'false'); mic.setAttribute('aria-label',micListening?L('إيقاف الاستماع الصوتي','Stop voice listening'):L('إدخال صوتي (عند الضغط فقط)','Voice input (tap only)')); mic.innerHTML=`${ic(micListening?'pause':'mic',16)} <span>${micListening?L('إيقاف','Stop'):L('صوت','Voice')}</span>`; };
+  const stopMic=(msg)=>{ clearTimeout(micTimer); micTimer=0; const r=activeRec; activeRec=null; micListening=false; if(r){ try{ r.stop(); }catch(_){} } if(msg!==undefined) setStatus(msg); paintMic(); };
+  const run=(raw,focusSel)=>{
     const r=sanadParse(raw);
     log.push({role:'user',msg:String(raw||'').trim()});
     log.push({role:'bot',kind:r.kind,msg:r.msg,act:r});
@@ -8773,7 +8862,7 @@ SCREENS.sanad=(el)=>{
     if(r.kind==='dhikr_timer'&&r.mins) startTimer(r.mins);
     else if(r.kind==='recitation'&&r.action==='pause'){ try{ if(MP&&MP.playing) mpToggle(); if(window.__streamAu&&!window.__streamAu.paused) window.__streamAu.pause(); }catch(_){} }
     else if(r.kind==='recitation'&&r.action==='play'){ try{ mpStartFrom(r.s||1,r.v||1); }catch(_){} }
-    draw();
+    draw(focusSel);
   };
   const actBtn=(m)=>{
     const a=m&&m.act; if(!a||a.kind==='refuse'||a.kind==='unknown') return '';
@@ -8783,12 +8872,13 @@ SCREENS.sanad=(el)=>{
     if(a.route) return `<button type="button" class="chip" data-sanad-open='${esc(JSON.stringify({r:a.route,p:a.p||{}}))}' style="margin-top:6px">${L('انتقل الآن','Go now')}</button>`;
     return '';
   };
-  const draw=()=>{
+  const draw=(focusSel)=>{
     const sugs=S.lang==='ar'?SANAD_SUGS_AR:SANAD_SUGS_EN;
     const langNote=(S.lang==='ur'||S.lang==='id')?`<p class="note" data-sanad-lang-note style="margin:4px 0 0;opacity:.85">${L('الأوامر مدعومة بالعربية والإنجليزية (دعم أساسي للأردية والإندونيسية).','Commands work in Arabic and English (basic Urdu/Indonesian fallback).')}</p>`:'';
+    const statusTxt=sanadStatus||(!SR?L('الإدخال الصوتي غير متاح في هذا المتصفح. اكتب أمرك أو اختر اقتراحًا.','Voice input is unavailable in this browser. Type a command or pick a suggestion.'):'');
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">
       ${title(L('سند — مساعد التنقل','SANAD — Offline Helper'),L('حتمي ومحلي بالكامل · دون اتصال أو خادم','Deterministic & local · no server or AI'))}
-      <div class="card" style="display:flex;gap:12px;align-items:center">
+      <div class="card noshx" style="display:flex;gap:12px;align-items:center">
         <div class="sanad-av" aria-hidden="true" style="width:56px;height:56px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="SANAD geometric lantern">
             <rect x="12" y="11" width="12" height="16" rx="4" stroke="var(--accent)" stroke-width="2" fill="var(--accent)" fill-opacity="0.15"/>
@@ -8802,37 +8892,44 @@ SCREENS.sanad=(el)=>{
           ${langNote}
         </div>
       </div>
-      <div class="card" data-sanad-tmr style="display:none;text-align:center;font-weight:700;font-size:20px" aria-live="polite"></div>
-      <div class="card" data-sanad-log aria-live="polite" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto">
+      <div class="card noshx" data-sanad-tmr style="display:none;text-align:center;font-weight:700;font-size:20px" aria-live="polite"></div>
+      <div class="card noshx" data-sanad-log aria-live="polite" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto">
         ${log.slice(-12).map(m=>`<div style="align-self:${m.role==='user'?'flex-end':'flex-start'};max-width:90%;padding:8px 12px;border-radius:12px;background:${m.role==='user'?'var(--accent)':'var(--soft)'};color:${m.role==='user'?'#fff':'inherit'};border:1px solid var(--line)">
           <div>${esc(m.msg)}</div>
           ${actBtn(m)}
         </div>`).join('')}
       </div>
-      <div class="chips" style="flex-wrap:wrap;margin:8px 0">${sugs.map(s=>`<button type="button" class="chip" data-sanad-sug="${esc(s)}" style="min-height:40px">${esc(s)}</button>`).join('')}</div>
+      <div class="chips" style="flex-wrap:wrap;margin:8px 0">${sugs.map((s,i)=>`<button type="button" class="chip" data-sanad-sug="${esc(s)}" data-sanad-si="${i}" style="min-height:40px">${esc(s)}</button>`).join('')}</div>
       <form class="row" data-sanad-form style="gap:8px;margin-top:6px">
         <input class="field grow" data-sanad-in type="text" placeholder="${L('اكتب أمرًا مثل: افتح 18:10…','Type a command like: open 18:10…')}" aria-label="${L('أمر سند','SANAD command')}" style="min-height:44px">
-        ${SR?`<button type="button" class="btn s2" data-sanad-mic aria-label="${L('ميكروفون (عند الضغط فقط)','Microphone (tap only)')}" style="min-height:44px;min-width:44px">🎤</button>`:''}
+        ${SR?`<button type="button" class="btn s2 ${micListening?'on':''}" data-sanad-mic aria-pressed="${micListening?'true':'false'}" aria-label="${micListening?L('إيقاف الاستماع الصوتي','Stop voice listening'):L('إدخال صوتي (عند الضغط فقط)','Voice input (tap only)')}" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px">${ic(micListening?'pause':'mic',16)} <span>${micListening?L('إيقاف','Stop'):L('صوت','Voice')}</span></button>`:`<button type="button" class="btn s2" data-sanad-mic disabled aria-disabled="true" aria-label="${L('الإدخال الصوتي غير متاح في هذا المتصفح','Voice input unavailable in this browser')}" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;opacity:.55">${ic('mic',16)} <span>${L('صوت','Voice')}</span></button>`}
         <button type="submit" class="btn" data-sanad-go style="min-height:44px">${L('إرسال','Send')}</button>
       </form>
+      <p class="note" data-sanad-status role="status" aria-live="polite" style="margin:6px 2px 0;min-height:1.3em">${esc(statusTxt)}</p>
     </div>`;
     paintTimer();
     const form=$('[data-sanad-form]',el), inp=$('[data-sanad-in]',el);
-    form.onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; inp.value=''; run(v); };
-    el.querySelectorAll('[data-sanad-sug]').forEach(b=>b.onclick=()=>run(b.dataset.sanadSug));
+    form.onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v){ const msg=L('اكتب أمرًا أولًا، أو اختر أحد الاقتراحات أعلاه.','Type a command first, or choose a suggestion above.'); setStatus(msg); atharAnnounce(msg,'polite'); inp.focus(); return; } setStatus(''); inp.value=''; run(v,'[data-sanad-in]'); };
+    el.querySelectorAll('[data-sanad-sug]').forEach(b=>b.onclick=()=>{ setStatus(''); run(b.dataset.sanadSug,'[data-sanad-si="'+b.dataset.sanadSi+'"]'); });
     el.querySelectorAll('[data-sanad-open]').forEach(b=>b.onclick=()=>{ try{ const x=JSON.parse(b.dataset.sanadOpen); go(x.r,x.p||{}); }catch(_){} });
     const mic=$('[data-sanad-mic]',el);
     if(mic&&SR) mic.onclick=()=>{
+      if(micListening){ stopMic(L('توقف الاستماع.','Stopped listening.')); return; }
       try{
         const rec=new SR(); rec.continuous=false; rec.interimResults=false;
         rec.lang=S.lang==='ar'?'ar-SA':S.lang==='ur'?'ur-PK':S.lang==='id'?'id-ID':'en-US';
-        mic.disabled=true; mic.textContent='…';
-        rec.onresult=ev=>{ const txt=ev.results&&ev.results[0]&&ev.results[0][0]?ev.results[0][0].transcript:''; if(txt) run(txt); };
-        rec.onerror=()=>toast(L('تعذّر استخدام الميكروفون','Microphone unavailable'));
-        rec.onend=()=>{ mic.disabled=false; mic.textContent='🎤'; };
+        activeRec=rec; micListening=true;
+        setStatus(L('أستمع الآن (عند الضغط فقط — اضغط مجددًا للإيقاف)…','Listening (tap only — tap again to stop)…'));
+        paintMic();
+        clearTimeout(micTimer);
+        micTimer=setTimeout(()=>{ if(activeRec===rec&&micListening){ const msg=L('انتهت مهلة الاستماع دون صوت. حاول مرة أخرى أو اكتب أمرك.','Listening timed out with no speech detected. Try again or type your command.'); stopMic(msg); atharAnnounce(msg,'polite'); toast(msg); } },10000);
+        rec.onresult=ev=>{ if(activeRec!==rec) return; clearTimeout(micTimer); micTimer=0; activeRec=null; micListening=false; const txt=ev.results&&ev.results[0]&&ev.results[0][0]?ev.results[0][0].transcript:''; setStatus(''); paintMic(); if(txt) run(txt,'[data-sanad-in]'); };
+        rec.onerror=ev=>{ if(activeRec!==rec) return; clearTimeout(micTimer); micTimer=0; activeRec=null; micListening=false; const code=ev&&ev.error||''; const msg=/not-allowed|service-not-allowed/i.test(code)?L('لم يُسمح باستخدام الميكروفون. اسمح بالوصول أو اكتب أمرك.','Microphone permission was denied. Allow access or type your command.'):code==='no-speech'?L('لم يُلتقط صوت. اضغط زر الصوت للمحاولة مجددًا أو اكتب أمرك.','No speech detected. Tap Voice to try again, or type your command.'):L('الميكروفون غير متاح. اكتب أمرك أو اختر اقتراحًا.','Microphone unavailable. Type your command or pick a suggestion.'); setStatus(msg); paintMic(); atharAnnounce(msg,'polite'); toast(msg); };
+        rec.onend=()=>{ if(activeRec!==rec) return; clearTimeout(micTimer); micTimer=0; activeRec=null; micListening=false; paintMic(); };
         rec.start();
-      }catch(_){ mic.disabled=false; mic.textContent='🎤'; toast(L('الميكروفون غير متاح','Microphone unavailable')); }
+      }catch(_){ const msg=L('الميكروفون غير متاح. اكتب أمرك أو اختر اقتراحًا.','Microphone unavailable. Type your command or pick a suggestion.'); stopMic(msg); atharAnnounce(msg,'polite'); toast(msg); }
     };
+    if(focusSel){ const fe=$(focusSel,el); fe&&fe.focus({preventScroll:true}); }
   };
   draw();
 };
@@ -9609,7 +9706,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
-  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.38.1'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
+  let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.38.2'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
   const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
@@ -11237,14 +11334,18 @@ SCREENS.inspire=async(el,p={})=>{ await ensureQuran(); if(cur.r!=='inspire') ret
 
 /* ── Qur'an search by exact words, word forms, or root; choose where to look ── */
 SCREENS.qsearch=async(el,p={})=>{ const st=el._q=el._q||{m:'exact',w:'ar',s:0,q:p.q||''}; await ensureQuran(); if(cur.r!=='qsearch') return;
-  el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('بحث متقدم في القرآن','Advanced Qur’an search'))}<div class="seg" style="margin-bottom:10px">${[['exact',L('مطابق','Exact')],['form',L('تصريفات الكلمة','Word forms')],['root',L('الجذر','Root')],['taf',L('التفسير','Tafsir')]].map(([k,n])=>`<button data-qm="${k}" class="${st.m===k?'on':''}" aria-pressed="${st.m===k}">${n}</button>`).join('')}</div><input class="field" type="search" data-qq dir="auto" value="${esc(st.q)}" placeholder="${st.m==='taf'?L('ابحث في التفسير الميسر','Search al-Muyassar (in Arabic)'):st.m==='root'?L('مثال: رحم','Example: رحم'):st.m==='form'?L('كلمة عربية واحدة','One Arabic word'):L('كلمة أو عبارة','A word or phrase')}"><div class="grid2" style="margin:10px 0"><label class="note">${L('ابحث في','Look in')}<select class="field" data-qw ${st.m!=='exact'?'disabled':''}><option value="ar">${L('نص القرآن','Qur’an text')}</option><option value="tr" ${st.w==='tr'?'selected':''}>${L('الترجمة','Translation')}</option></select></label><label class="note">${L('النطاق','Scope')}<select class="field" data-qs><option value="0">${L('كل القرآن','Whole Qur’an')}</option>${D.map((x,i)=>`<option value="${i+1}" ${st.s===i+1?'selected':''}>${i+1}. ${esc(x[rtl()?0:1])}</option>`).join('')}</select></label></div><div data-qr aria-live="polite"></div></div>`;
+  el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('بحث متقدم في القرآن','Advanced Qur’an search'))}<div class="seg" style="margin-bottom:10px">${[['exact',L('مطابق','Exact')],['form',L('تصريفات الكلمة','Word forms')],['root',L('الجذر','Root')],['taf',L('التفسير','Tafsir')]].map(([k,n])=>`<button type="button" data-qm="${k}" class="${st.m===k?'on':''}" aria-pressed="${st.m===k}">${n}</button>`).join('')}</div><input class="field" type="search" data-qq dir="auto" aria-label="${esc(L('بحث متقدم في القرآن','Advanced Qur’an search'))}" value="${esc(st.q)}" placeholder="${st.m==='taf'?L('ابحث في التفسير الميسر','Search al-Muyassar (in Arabic)'):st.m==='root'?L('مثال: رحم','Example: رحم'):st.m==='form'?L('كلمة عربية واحدة','One Arabic word'):L('كلمة أو عبارة','A word or phrase')}"><div class="grid2" style="margin:10px 0"><label class="note">${L('ابحث في','Look in')}<select class="field" data-qw ${st.m!=='exact'?'disabled':''}><option value="ar">${L('نص القرآن','Qur’an text')}</option><option value="tr" ${st.w==='tr'?'selected':''}>${L('الترجمة','Translation')}</option></select></label><label class="note">${L('النطاق','Scope')}<select class="field" data-qs><option value="0">${L('كل القرآن','Whole Qur’an')}</option>${D.map((x,i)=>`<option value="${i+1}" ${st.s===i+1?'selected':''}>${i+1}. ${esc(x[rtl()?0:1])}</option>`).join('')}</select></label></div><div data-qr aria-live="polite"></div></div>`;
   const R=$('[data-qr]',el); let tk=0; const fold=t=>stripA(String(t||'')).replace(/[أإآٱ]/g,'ا').replace(/\s+/g,' ');
-  const snip=(s,v)=>{ const t=String(window.TAFSIR.muyassar[s-1][v-1]||''), w=t.split(/\s+/), k=fold(st.q.trim()).split(' ')[0], i=Math.max(0,w.findIndex(x=>fold(x).includes(k))), a=Math.max(0,i-12); return (a?'… ':'')+w.slice(a,a+28).join(' ')+(a+28<w.length?' …':''); }; const run=async()=>{ const my=++tk, q=st.q.trim(), n=stripA(q).replace(/ٱ/g,'ا').replace(/\s+/g,' '); if(n.length<2){ R.innerHTML=`<p class="note">${L('اكتب حرفين على الأقل.','Type at least two letters.')}</p>`; return; } let keys=[], head='';
+  const snip=(s,v)=>{ const t=String(window.TAFSIR.muyassar[s-1][v-1]||''), w=t.split(/\s+/), k=fold(st.q.trim()).split(' ')[0], i=Math.max(0,w.findIndex(x=>fold(x).includes(k))), a=Math.max(0,i-12); return (a?'… ':'')+w.slice(a,a+28).join(' ')+(a+28<w.length?' …':''); }; const run=async()=>{ const my=++tk, q=st.q.trim(), ref=parseAyahRef(q);
+    if(ref){ if(!ref.ok){ R.innerHTML=`<div class="card note">${L('لم يُعثر على هذه الآية. تحقّق من رقم السورة والآية.','No ayah found for this reference. Check the surah and ayah numbers.')}</div>`; return; }
+      const s=ref.s, v=ref.v, outside=st.s&&st.s!==s;
+      R.innerHTML=(outside?`<div class="card note" style="margin-bottom:8px">${L('هذه الآية خارج نطاق السورة المختارة.','This ayah is outside the selected surah filter.')}</div>`:`<p class="note" style="margin:0 4px 8px">${L(`${num(1)} آية`,'1 ayah')}</p>`)+`<button type="button" class="card" data-goto="reader" data-p='{"s":${s},"v":${v}}' style="width:100%;text-align:start"><span class="tag">${esc(D[s-1][rtl()?0:1])} ${num(s)}:${num(v)}</span><p class="ar" style="font-size:19px;line-height:1.9;margin-top:4px">${esc(ayT(`${s}:${v}`))}</p>${S.lang==='ar'?'':`<p class="note">${esc(trT(s,v))}</p>`}</button>`; return; }
+    const n=stripA(q).replace(/ٱ/g,'ا').replace(/\s+/g,' '); if(n.length<2){ R.innerHTML=`<p class="note">${L('اكتب حرفين على الأقل.','Type at least two letters.')}</p>`; return; } let keys=[], head='';
     try{ if(st.m==='exact') D.forEach((x,s)=>x[4].forEach((a,v)=>{ if(st.w==='tr'?String(S.lang==='ar'?a[1]:trT(s+1,v+1)).toLowerCase().includes(q.toLowerCase()):arForms(a[0]).some(z=>z.includes(n))) keys.push(`${s+1}:${v+1}`); }));
       if(st.m==='exact'){ if(st.w==='ar'&&!keys.length&&noAlif(n).replace(/ /g,'').length>2){ const na=noAlif(n); D.forEach((x,s)=>x[4].forEach((a,v)=>{ if((' '+noAlif(arForms(a[0])[0])+' ').includes(' '+na+' ')) keys.push(`${s+1}:${v+1}`); })); } }
       else { R.innerHTML=`<p class="note">${T('loading')}</p>`; if(st.m==='taf'){ await loadScript('tafsir-muyassar.js'); const F=window.__tfFold||(window.__tfFold=window.TAFSIR.muyassar.map(x=>x.map(t=>fold(t)))), k=fold(n); F.forEach((x,s)=>x.forEach((t,v)=>{ if(t.includes(k)) keys.push(`${s+1}:${v+1}`); })); head=''; } else if(st.m==='form'){ const X=await qget('study/lemmas.json'), al=n.replace(/^ال(?=..)/,''), hit=Object.keys(X).filter(k=>arForms(k).some(c=>c===n||c===al)); head=hit.join(' · '); keys=[...new Set(hit.flatMap(k=>X[k]))]; } else { const X=await (window.__qroots||(window.__qroots=fetch('qul/roots.json').then(r=>r.json()))), k=stripA(n.replace(/[\s-]/g,'')), hit=Object.keys(X).filter(r=>stripA(r.replace(/[\s-]/g,''))===k); head=hit.join(' · '); keys=[...new Set(hit.flatMap(r=>X[r]))]; } } }catch(e){ if(my===tk) R.innerHTML=`<div class="card note">${L('تعذّر تحميل بيانات البحث. تحقق من الاتصال.','Could not load the search data. Check your connection.')}</div>`; return; }
     if(my!==tk) return; if(st.m==='exact'&&!keys.length){ const near=qfAyahs(q,40); if(near.length){ keys=near.map(h=>h.s+':'+h.v); head=''; toast(L('لا تطابق حرفيًّا؛ هذه أقرب النتائج','No exact match; these are the closest')); } } if(st.s) keys=keys.filter(k=>+k.split(':')[0]===st.s); keys.sort((a,b)=>{ const x=a.split(':'), y=b.split(':'); return x[0]-y[0]||x[1]-y[1]; }); let sh=30; const draw=()=>{ R.innerHTML=(head?`<p class="ar" style="font-size:20px;text-align:center">${esc(head)}</p>`:'')+`<p class="note" style="margin:0 4px 8px">${L(`${num(keys.length)} آية`,`${keys.length} ayahs`)}</p>`+(keys.length?keys.slice(0,sh).map(k=>{ const [s,v]=k.split(':'); return `<button class="card" data-goto="reader" data-p='{"s":${s},"v":${v}}' style="width:100%;text-align:start"><span class="tag">${esc(D[s-1][rtl()?0:1])} ${num(s)}:${num(v)}</span><p class="ar" style="font-size:19px;line-height:1.9;margin-top:4px">${esc(ayT(k))}</p>${st.m==='taf'?`<p class="note ar" dir="rtl" style="line-height:1.9"><b>التفسير الميسر:</b> ${esc(snip(+s,+v))}</p>`:''}${st.w==='tr'&&st.m==='exact'?`<p class="note">${esc(S.lang==='ar'?D[s-1][4][v-1][1]:trT(+s,+v))}</p>`:''}</button>`; }).join('')+(keys.length>sh?`<button class="btn s2 w" data-qmore>${L('المزيد','More')}</button>`:''):`<div class="card note">${st.m==='form'?L('لا أصل بهذا اللفظ. جرّب صيغة المفرد أو البحث بالجذر.','No word with this base form. Try the singular, or search by root.'):L('لا نتيجة. جرّب نطاقًا أوسع.','No result. Try a wider scope.')}</div>`); const m=$('[data-qmore]',R); m&&(m.onclick=()=>{ sh+=30; draw(); }); }; draw(); };
-  let tm; $('[data-qq]',el).oninput=e=>{ st.q=e.target.value; clearTimeout(tm); tm=setTimeout(run,250); }; el.onchange=e=>{ if('qw' in e.target.dataset) st.w=e.target.value; else if('qs' in e.target.dataset) st.s=+e.target.value; else return; run(); }; el.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{ st.m=b.dataset.qm; if(st.m!=='exact') st.w='ar'; SCREENS.qsearch(el,p); }); if(st.q) run(); };
+  let tm; const qq=$('[data-qq]',el); qq.oninput=e=>{ st.q=e.target.value; clearTimeout(tm); tm=setTimeout(run,250); }; qq.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); clearTimeout(tm); st.q=e.target.value; const ref=parseAyahRef(st.q); if(ref&&ref.ok){ go('reader',{s:ref.s,v:ref.v}); return; } run(); } }; el.onchange=e=>{ if('qw' in e.target.dataset) st.w=e.target.value; else if('qs' in e.target.dataset) st.s=+e.target.value; else return; run(); }; el.querySelectorAll('[data-qm]').forEach(b=>b.onclick=async()=>{ st.m=b.dataset.qm; if(st.m!=='exact') st.w='ar'; const mk=st.m; await SCREENS.qsearch(el,p); const nb=$('[data-qm="'+mk+'"]',el); nb&&nb.focus({preventScroll:true}); }); if(st.q) run(); };
 const _sx97=SCREENS.search; SCREENS.search=(el,p)=>{ _sx97(el,p); const q=$('[data-q]',el); q&&q.insertAdjacentHTML('afterend',`<button class="btn s2 w" data-goto="qsearch" style="margin-bottom:12px">${ic('search',16)} ${L('بحث متقدم: مطابق أو بالتصريف أو بالجذر','Advanced: exact, word forms or root')}</button>`); };
 
 /* ── journal: mood, a goal for the Hijri month, calendar, and what the tracker already knows ── */
