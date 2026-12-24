@@ -1,7 +1,5 @@
-/* Brief 166: ATHAR Sidebar Phase 1 Pilot — Today & Quran/Reader/Printed ONLY */
+/* Brief 167 v2 + Addendum 167b: Mohammed top-3-dots (⋮) glass bar — ALL pages, hidden by default */
 (function () {
-  const PILOT_TODAY = new Set(['today']);
-  const PILOT_QURAN = new Set(['quran', 'reader', 'printed']);
   const isAr = () => (document.documentElement.lang === 'ar' || (window.__athar2 && window.__athar2.S && window.__athar2.S.lang === 'ar'));
   const t = (ar, en) => isAr() ? ar : en;
 
@@ -9,251 +7,291 @@
     const h = (location.hash || '').replace(/^#/, '').split('?')[0].split('/')[0].trim();
     return h || 'today';
   }
-  function pilotKey(r) {
-    if (PILOT_TODAY.has(r)) return 'today';
-    if (PILOT_QURAN.has(r)) return 'quran';
-    return null;
+  function isLabeled() {
+    try { return localStorage.getItem('athar.sb.labeled') === '1'; } catch (_) { return false; }
   }
-  function isDesktop() { return window.innerWidth >= 1024; }
-  function getRail(pk) {
-    try { return localStorage.getItem('athar.sb.' + pk) === 'rail'; } catch (_) { return false; }
-  }
-  function setRail(pk, on) {
-    try { localStorage.setItem('athar.sb.' + pk, on ? 'rail' : 'open'); } catch (_) {}
+  function setLabeled(on) {
+    try { localStorage.setItem('athar.sb.labeled', on ? '1' : '0'); } catch (_) {}
   }
 
   let panelOpen = false;
-  let snapIdx = 1; // 0: peek, 1: half, 2: full
-  const SNAPS = ['peek', 'half', 'full'];
   let lastTrigger = null;
 
   const scrim = document.createElement('div');
   scrim.className = 'sb-scrim';
+  scrim.setAttribute('data-sb-scrim', '');
   scrim.setAttribute('aria-hidden', 'true');
 
   const panel = document.createElement('aside');
   panel.id = 'athar-sb-pilot';
   panel.className = 'sb-panel';
   panel.setAttribute('data-sb-pilot', '');
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
+  panel.setAttribute('aria-hidden', 'true');
+  panel.inert = true;
 
   const trig = document.createElement('button');
   trig.type = 'button';
   trig.className = 'sb-trigger';
   trig.setAttribute('data-sb-trigger', '');
+  trig.setAttribute('aria-haspopup', 'dialog');
   trig.setAttribute('aria-controls', 'athar-sb-pilot');
   trig.setAttribute('aria-expanded', 'false');
+  trig.textContent = '⋮';
 
   document.body.appendChild(scrim);
   document.body.appendChild(panel);
   document.body.appendChild(trig);
 
   function goSafe(r, p) {
+    closePanel(false);
     if (window.__athar2 && typeof window.__athar2.go === 'function') window.__athar2.go(r, p || {});
     else location.hash = '#' + r;
-    if (!isDesktop()) closePanel();
   }
 
-  function itemsFor(pk) {
-    if (pk === 'today') {
+  function titleForRoute(r) {
+    if (r === 'today') return t('اليوم', 'Today');
+    if (r === 'quran') return t('القرآن الكريم', 'Qur’an');
+    if (/^(reader|printed|spread|majeed|tayiba)$/.test(r)) return t('المصحف', 'Mushaf');
+    if (/^(prayers|salah|qibla|ramadan|zakat|timetable)$/.test(r)) return t('الصلاة', 'Prayers');
+    if (r === 'athar') return t('أثر', 'Athar');
+    if (r === 'adhkar') return t('الأذكار', 'Adhkar');
+    if (/^(dhikr|tasbih|gbeads)$/.test(r)) return t('المسبحة', 'Misbaha');
+    if (/^(khatmah|gkhatmah|khplans)$/.test(r)) return t('الختمة', 'Khatmah');
+    if (r === 'sanad') return t('سند', 'SANAD');
+    if (/^(riyad|profile|studio|dawah)$/.test(r)) return t('رياض المسلم', 'Riyad al-Muslim');
+    if (r === 'more') return t('المزيد', 'More');
+    if (/^(hadith|library)$/.test(r)) return t('الحديث والمكتبة', 'Hadith & Library');
+    if (r === 'qiraat') return t('القراءات (مسودة)', 'Qira’at (Draft)');
+    if (r === 'settings') return t('الإعدادات', 'Settings');
+    return r;
+  }
+
+  function groupsFor(r) {
+    if (r === 'today') {
       return {
-        title: t('اليوم', 'Today'),
-        sub: t('مختصرات اليوم وإعداداته', 'Daily actions & page settings'),
-        now: [
-          ['prayers', t('الصلاة', 'Prayer'), '🕌'],
-          ['reader', t('الورد والقرآن', 'Wird & Qur’an'), '📖'],
-          ['adhkar', t('الأذكار', 'Adhkar'), '🌙', { c: 0 }],
-          ['more', t('المزيد', 'More'), '⋯']
+        title: titleForRoute(r),
+        sub: t('مختصرات اليوم', 'Today actions'),
+        groups: [
+          { id: 'now', lbl: t('الآن', 'Do now'), items: [
+            ['prayers', t('الصلاة', 'Prayer'), '🕌'],
+            ['reader', t('الورد والقرآن', 'Wird & Qur’an'), '📖'],
+            ['adhkar', t('الأذكار', 'Adhkar'), '🌙', { c: 0 }],
+            ['more', t('المزيد', 'More'), '⋯']
+          ]},
+          { id: 'deeper', lbl: t('أعمق', 'Go deeper'), items: [
+            ['khatmah', t('الختمة', 'Khatmah'), '✓'],
+            ['gkhatmah', t('ختمة جماعية', 'Group Khatmah'), '👥'],
+            ['ramadan', t('رمضان (N1)', 'Ramadan (N1)'), '☪'],
+            ['family', t('كبار السن', 'Elder mode'), '♥'],
+            ['sanad', t('سند', 'SANAD'), '✦']
+          ]},
+          { id: 'settings', lbl: t('إعدادات الصفحة', 'This page'), items: [
+            ['settings', t('المدينة والصلاة', 'City & prayer'), '⚙', { sec: 'read' }],
+            ['reminders', t('تذكير الورد', 'Wird reminder'), '🔔'],
+            ['settings', t('كل الإعدادات', 'All settings'), '→', {}]
+          ]}
         ],
-        deeper: [
-          ['khplans', t('خطط الختمة', 'Khatmah plans'), '📅'],
-          ['gkhatmah', t('ختمة جماعية محلية', 'Local group khatmah'), '👥'],
-          ['ramadan', t('رمضان (N1)', 'Ramadan (N1)'), '☪'],
-          ['widgets', t('الأدوات المصغّرة (ويب)', 'Widgets preview'), '▦'],
-          ['family', t('العائلة وكبار السن', 'Family & elder mode'), '♥']
+        foot: t('المحتوى الشرعي مسودة. الطقس: Open-Meteo.', 'Religious content draft. Weather: Open-Meteo.')
+      };
+    }
+    if (r === 'quran') {
+      return {
+        title: titleForRoute(r),
+        sub: t('قراءة · دراسة · صوت', 'Read · Study · Audio'),
+        groups: [
+          { id: 'read', lbl: t('القراءة', 'READ'), items: [
+            ['reader', t('متابعة القراءة', 'Continue reading'), '📖'],
+            ['quran', t('فهرس السور', 'Surah index'), '📑', { tab: 'surah' }],
+            ['quran', t('الأجزاء والأحزاب', 'Juz / Hizb'), '🗂', { tab: 'juz' }],
+            ['search', t('بحث القرآن', 'Search Qur’an'), '🔎']
+          ]},
+          { id: 'study', lbl: t('الدراسة', 'STUDY'), items: [
+            ['fawasil', t('العلامات والفواصل', 'Bookmarks · Fawasil'), '🔖'],
+            ['khatmah', t('الختمة', 'Khatmah'), '✓'],
+            ['hifzcomp', t('الحفظ', 'Hifz'), '🧠'],
+            ['qtafsir', t('التفسير والترجمة', 'Tafsir · Translation'), '📜']
+          ]},
+          { id: 'audio', lbl: t('الصوت والمزيد', 'AUDIO + MORE'), items: [
+            ['audio', t('القرّاء والصوت', 'Reciters · Audio'), '🎧'],
+            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚'],
+            ['downloads', t('التنزيلات', 'Downloads'), '⬇'],
+            ['readprefs', t('إعدادات القرآن', 'Qur’an settings'), '⚙']
+          ]}
         ],
-        settings: [
-          ['settings', t('المدينة وطريقة الصلاة', 'City & prayer method'), '⚙', { sec: 'read' }],
-          ['reminders', t('تذكير الورد', 'Wird reminder'), '🔔'],
-          ['settings', t('كل الإعدادات', 'All settings'), '→', {}]
+        foot: t('نص القرآن: تنزيل (CC BY 3.0). القراءات مسودة.', 'Qur’an: Tanzil (CC BY 3.0). Qira’at draft.')
+      };
+    }
+    if (/^(reader|printed|spread|majeed|tayiba)$/.test(r)) {
+      return {
+        title: titleForRoute(r),
+        sub: t('صفحة · آية · استماع', 'Page · Ayah · Listen'),
+        groups: [
+          { id: 'page', lbl: t('الصفحة', 'PAGE'), items: [
+            ['search', t('انتقال لصفحة/آية', 'Go to page / ayah'), '🔎'],
+            ['spread', t('مفرد · مزدوج', 'Single · Spread'), '🕮'],
+            ['readprefs', t('تكبير · ملاءمة', 'Zoom · Fit page'), '⤢'],
+            ['settings', t('ليلي · المظهر', 'Night · Theme'), '☾', { sec: 'look' }]
+          ]},
+          { id: 'ayah', lbl: t('الآية', 'AYAH'), items: [
+            ['fawasil', t('فاصل الآية', 'Bookmark ribbon'), '🔖'],
+            ['notes', t('تظليل وملاحظة', 'Highlight'), '✎'],
+            ['qtafsir', t('تفسير الآية', 'Tafsir of ayah'), '📜'],
+            ['wbw', t('ترجمة وكلمة بكلمة', 'Translation · Word tap'), 'Aa']
+          ]},
+          { id: 'listen', lbl: t('استماع ومشاركة', 'LISTEN + SHARE'), items: [
+            ['audio', t('تشغيل وتكرار', 'Play · Repeat ayah'), '▶'],
+            ['audio', t('القارئ', 'Reciter'), '🎧'],
+            ['studio', t('مشاركة ونسخ', 'Share · Copy ayah'), '▣'],
+            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚']
+          ]}
         ],
-        foot: t('المحتوى الشرعي مسودة بانتظار المراجعة. الطقس عند التفعيل: Open-Meteo.', 'Religious content draft awaiting scholar review. Weather when enabled: Open-Meteo.')
+        foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. القراءات مسودة.', 'Hold header for labels. Qira’at draft.')
       };
     }
     return {
-      title: t('القرآن والقارئ', 'Qur’an & Reader'),
-      sub: t('أدوات القراءة والحفظ والتجويد', 'Reading, Hifz & study tools'),
-      now: [
-        ['fawasil', t('الفواصل والعلامات', 'Fawasil & bookmarks'), '🔖'],
-        ['audio', t('استماع وتكرار', 'Listen & repeat'), '🎧'],
-        ['qtafsir', t('التفسير', 'Tafsir'), '📜'],
-        ['search', t('بحث (يشمل ٢:٢٥٥)', 'Search (incl. 2:255)'), '🔎'],
-        ['studio', t('بطاقة مشاركة', 'Share ayah card'), '▣']
+      title: titleForRoute(r),
+      sub: t('تنقّل سريع', 'Quick navigation'),
+      groups: [
+        { id: 'now', lbl: t('الآن', 'Do now'), items: [
+          ['today', t('اليوم', 'Today'), '🏠'],
+          ['quran', t('القرآن', 'Qur’an'), '📖'],
+          ['prayers', t('الصلاة', 'Prayers'), '🕌'],
+          ['adhkar', t('الأذكار', 'Adhkar'), '🌙', { c: 0 }],
+          ['more', t('المزيد', 'More'), '⋯']
+        ]},
+        { id: 'deeper', lbl: t('أعمق', 'Go deeper'), items: [
+          ['khatmah', t('الختمة', 'Khatmah'), '✓'],
+          ['hadith', t('الحديث', 'Hadith'), '📚'],
+          ['riyad', t('رياض المسلم', 'Riyad'), '🌿'],
+          ['sanad', t('سند', 'SANAD'), '✦']
+        ]},
+        { id: 'settings', lbl: t('الإعدادات', 'Settings'), items: [
+          ['settings', t('الإعدادات', 'Settings'), '⚙', {}]
+        ]}
       ],
-      deeper: [
-        ['qiraat', t('القراءات العشر (مسودة)', 'Ten Qira’at (Draft)'), '📚'],
-        ['hifzcomp', t('رفيق الحفظ (محلي)', 'Hifz companion'), '🧠'],
-        ['atrace', t('أثر الخط (مسودة)', 'Athar Trace (Draft)'), '✎'],
-        ['qalign', t('مطابقة نص OCR محلي', 'OCR text alignment'), '⧉'],
-        ['downloads', t('التنزيلات دون اتصال', 'Offline downloads'), '⬇']
-      ],
-      settings: [
-        ['readprefs', t('عرض القراءة والخط', 'Reading display & font'), 'Aa'],
-        ['settings', t('المظهر واللغة', 'Theme & language'), '⚙', { sec: 'look' }],
-        ['settings', t('كل الإعدادات', 'All settings'), '→', {}]
-      ],
-      foot: t('نص القرآن: تنزيل (CC BY 3.0). القراءات مسودة بانتظار مراجعة عالم مختص.', 'Qur’an text: Tanzil (CC BY 3.0). Qira’at shown as draft awaiting scholar review.')
+      foot: t('محلي بالكامل. القراءات مسودة.', 'Local-first. Qira’at draft awaiting review.')
     };
   }
 
-  function renderPanel(pk) {
-    const cfg = itemsFor(pk);
-    const desk = isDesktop();
-    const rail = desk && getRail(pk);
-    panel.setAttribute('role', desk ? 'complementary' : 'dialog');
+  function renderPanel() {
+    const r = routeName();
+    const cfg = groupsFor(r);
+    const labeled = isLabeled();
+    trig.setAttribute('aria-label', t('فتح القائمة', 'Open menu'));
+    trig.setAttribute('aria-expanded', String(panelOpen));
     panel.setAttribute('aria-label', cfg.title);
-    panel.classList.toggle('rail', rail);
-    panel.classList.toggle('open', desk ? true : panelOpen);
-    panel.classList.remove('snap-peek', 'snap-half', 'snap-full');
-    if (!desk && panelOpen) panel.classList.add('snap-' + SNAPS[snapIdx]);
+    panel.setAttribute('aria-hidden', String(!panelOpen));
+    panel.inert = !panelOpen;
+    panel.classList.toggle('open', panelOpen);
+    panel.classList.toggle('sb-icon-min', !labeled);
+    scrim.classList.toggle('open', panelOpen);
 
-    document.body.classList.add('sb-pilot-active');
-    document.body.classList.toggle('sb-open', desk && !rail);
-    document.body.classList.toggle('sb-rail', desk && rail);
-    scrim.classList.toggle('open', !desk && panelOpen);
-    trig.setAttribute('aria-expanded', String(!desk && panelOpen));
-    trig.innerHTML = `<span aria-hidden="true">☰</span> <span>${t('إعدادات الصفحة', 'This page')}</span>`;
-
-    const mkBtn = ([r, lbl, icn, p]) =>
-      `<button type="button" class="sb-item" data-sb-go="${r}" data-sb-p='${p ? JSON.stringify(p) : ''}' aria-label="${lbl}"><span class="sb-hide-rail">${lbl}</span><span aria-hidden="true">${icn}</span></button>`;
+    const mkBtn = ([rt, lbl, icn, p]) =>
+      `<button type="button" class="sb-item" data-sb-go="${rt}" data-sb-p='${p ? JSON.stringify(p) : ''}' title="${lbl}" aria-label="${lbl}"><span class="sb-item-lbl">${lbl}</span><span aria-hidden="true">${icn}</span></button>`;
 
     panel.innerHTML = `
-      <button type="button" class="sb-handle" data-sb-snap aria-label="${t('تغيير ارتفاع اللوحة', 'Cycle sheet height')}"></button>
-      <div class="sb-head">
-        <div class="sb-hide-rail"><b>${cfg.title}</b><span class="sb-sub">${cfg.sub}</span></div>
-        <button type="button" class="sb-x" data-sb-close aria-label="${desk ? t('طي أو فتح اللوحة', 'Collapse or expand sidebar') : t('إغلاق اللوحة', 'Close panel')}">${desk ? (rail ? '⇄' : '×') : '×'}</button>
+      <div class="sb-head" data-sb-head title="${t('اضغط مطوّلًا لتبديل الأسماء', 'Hold header for labels')}">
+        <div style="min-width:0"><b>${cfg.title}</b><span class="sb-sub">${cfg.sub}</span></div>
+        <button type="button" class="sb-x" data-sb-close aria-label="${t('إغلاق القائمة', 'Close menu')}">×</button>
       </div>
+      <div class="sb-hint">${t('اضغط مطوّلًا على العنوان لإظهار/إخفاء الأسماء', 'Hold header for labels')}</div>
       <div class="sb-body">
-        <div data-sb-group="now">
-          <div class="sb-group-lbl sb-hide-rail">${t('الآن', 'Do now')} (<span class="sb-num">${cfg.now.length}</span>)</div>
-          <div class="sb-list">${cfg.now.map(mkBtn).join('')}</div>
-        </div>
-        <div data-sb-group="deeper">
-          <div class="sb-group-lbl sb-hide-rail">${t('أعمق', 'Go deeper')}</div>
-          <div class="sb-list">${cfg.deeper.map(mkBtn).join('')}</div>
-        </div>
-        <div data-sb-group="settings">
-          <div class="sb-group-lbl sb-hide-rail">${t('إعدادات هذه الصفحة', 'This page settings')}</div>
-          ${pk === 'quran' ? `<div class="sb-hide-rail" style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="sb-item" data-sb-fs="-1" aria-label="${t('تصغير الخط', 'Decrease font size')}" style="justify-content:center">A−</button><button type="button" class="sb-item" data-sb-fs="1" aria-label="${t('تكبير الخط', 'Increase font size')}" style="justify-content:center">A+</button><button type="button" class="sb-item" data-sb-elder aria-label="${t('وضع كبار السن', 'Elder mode')}" style="justify-content:center">${t('كبير', 'Elder')}</button></div>` : ''}
-          <div class="sb-list">${cfg.settings.map(mkBtn).join('')}</div>
-        </div>
+        ${cfg.groups.map(g => `<div data-sb-group="${g.id}"><div class="sb-group-lbl">${g.lbl} (<span class="sb-num">${g.items.length}</span>)</div><div class="sb-list">${g.items.map(mkBtn).join('')}</div></div>`).join('')}
       </div>
-      <div class="sb-foot sb-hide-rail">${cfg.foot}</div>
+      <div class="sb-foot">${cfg.foot}</div>
     `;
 
+    // Long-press header toggles icon-minimal vs labelled mode
+    const hd = panel.querySelector('[data-sb-head]');
+    if (hd) {
+      let lp = null;
+      hd.onpointerdown = e => {
+        if (e.target.closest('[data-sb-close]')) return;
+        lp = setTimeout(() => { setLabeled(!isLabeled()); renderPanel(); }, 450);
+      };
+      const clr = () => { if (lp) { clearTimeout(lp); lp = null; } };
+      hd.onpointerup = clr;
+      hd.onpointercancel = clr;
+      hd.onpointerleave = clr;
+    }
+
     panel.querySelectorAll('[data-sb-go]').forEach(b => {
-      b.onclick = () => {
+      let lp = null, suppressClick = false;
+      b.onpointerdown = () => {
+        suppressClick = false;
+        lp = setTimeout(() => {
+          suppressClick = true;
+          const lbl = b.getAttribute('aria-label') || b.getAttribute('title') || '';
+          const tip = document.getElementById('toast');
+          if (tip && lbl) { tip.textContent = lbl; tip.classList.add('on'); setTimeout(() => tip.classList.remove('on'), 1800); }
+        }, 420);
+      };
+      const clr = () => { if (lp) { clearTimeout(lp); lp = null; } };
+      b.onpointerup = clr;
+      b.onpointercancel = clr;
+      b.onpointerleave = clr;
+      b.onclick = e => {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; return; }
         let pp = {};
         try { pp = b.dataset.sbP ? JSON.parse(b.dataset.sbP) : {}; } catch (_) {}
         goSafe(b.dataset.sbGo, pp);
       };
     });
     const cl = panel.querySelector('[data-sb-close]');
-    if (cl) cl.onclick = () => {
-      if (desk) { setRail(pk, !getRail(pk)); sync(); }
-      else closePanel();
-    };
-    const hd = panel.querySelector('[data-sb-snap]');
-    if (hd) {
-      let startY = null;
-      hd.onclick = () => { snapIdx = (snapIdx + 1) % SNAPS.length; sync(); };
-      hd.onpointerdown = e => { startY = e.clientY; hd.setPointerCapture?.(e.pointerId); };
-      hd.onpointerup = e => {
-        if (startY == null) return;
-        const dy = e.clientY - startY;
-        startY = null;
-        if (Math.abs(dy) < 28) return;
-        if (dy < 0 && snapIdx < 2) { snapIdx++; sync(); }
-        else if (dy > 0 && snapIdx > 0) { snapIdx--; sync(); }
-      };
-    }
-    panel.querySelectorAll('[data-sb-fs]').forEach(b => {
-      b.onclick = () => {
-        const d = +b.dataset.sbFs;
-        const cur = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-        const next = Math.max(13, Math.min(22, cur + d));
-        document.documentElement.style.fontSize = next + 'px';
-      };
-    });
-    const elB = panel.querySelector('[data-sb-elder]');
-    if (elB) elB.onclick = () => {
-      document.documentElement.classList.toggle('elder-on');
-      if (window.__athar2 && window.__athar2.S) {
-        window.__athar2.S.elderMode = document.documentElement.classList.contains('elder-on');
-        window.__athar2.save && window.__athar2.save();
-      }
-    };
+    if (cl) cl.onclick = () => closePanel(true);
   }
 
-  function closePanel() {
-    panelOpen = false;
-    sync();
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
-  }
-
-  function sync() {
-    const r = routeName();
-    const pk = pilotKey(r);
-    if (!pk) {
-      panel.style.display = 'none';
-      trig.style.display = 'none';
-      scrim.classList.remove('open');
-      document.body.classList.remove('sb-pilot-active', 'sb-open', 'sb-rail');
-      return;
-    }
-    panel.style.display = 'flex';
-    trig.style.display = 'inline-flex';
-    renderPanel(pk);
-  }
-
-  trig.onclick = () => {
+  function openPanel() {
     lastTrigger = trig;
-    panelOpen = !panelOpen;
-    if (panelOpen) snapIdx = 1;
-    sync();
+    panelOpen = true;
+    renderPanel();
+    const first = panel.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closePanel(restoreFocus = true) {
+    if (!panelOpen) return;
+    panelOpen = false;
+    renderPanel();
+    if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus({ preventScroll: true });
+    }
+  }
+
+  trig.onclick = e => {
+    e.stopPropagation();
+    if (panelOpen) closePanel(true);
+    else openPanel();
   };
-  scrim.onclick = closePanel;
+
+  const swallowOutside = e => {
+    if (!panelOpen) return;
+    e.preventDefault();
+    e.stopPropagation();
+    closePanel(true);
+  };
+  scrim.addEventListener('pointerdown', swallowOutside);
+  scrim.addEventListener('click', swallowOutside);
+
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && panelOpen && !isDesktop()) { closePanel(); return; }
-    if (e.key === 'Tab' && panelOpen && !isDesktop()) {
-      const f = [...panel.querySelectorAll('button:not([disabled]), a[href], input, select')].filter(n => n.offsetParent !== null);
+    if (!panelOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePanel(true); return; }
+    if (e.key === 'Tab') {
+      const f = [...panel.querySelectorAll('button:not([disabled]), a[href]')].filter(n => n.offsetParent !== null);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener('resize', sync);
+
   window.addEventListener('hashchange', () => {
-    const m = location.hash.match(/\bpanel=(open|settings|deeper|now)\b/i);
-    if (m) {
-      panelOpen = true;
-      sync();
-      const target = m[1].toLowerCase();
-      if (target !== 'open') {
-        const g = panel.querySelector('[data-sb-group="' + target + '"]');
-        if (g) { g.scrollIntoView({ block: 'start' }); const fb = g.querySelector('button'); fb && fb.focus(); }
-      }
-      return;
-    }
-    if (!isDesktop()) panelOpen = false;
-    sync();
+    if (panelOpen) closePanel(false);
+    renderPanel();
   });
 
-  window.__atharSidebar = { sync, open: () => { panelOpen = true; sync(); }, close: closePanel };
-  setTimeout(sync, 250);
-  setInterval(() => {
-    const r = routeName(), pk = pilotKey(r);
-    const active = document.body.classList.contains('sb-pilot-active');
-    if (!!pk !== active) sync();
-  }, 500);
+  window.__atharSidebar = { sync: renderPanel, open: openPanel, close: closePanel, isOpen: () => panelOpen };
+  setTimeout(renderPanel, 200);
 })();
