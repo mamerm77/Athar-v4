@@ -394,9 +394,25 @@ SCREENS.qbinfo = (el, p) => {
   cat().then(C => { const b = C.byId[p.id]; if (!b) return go('qlib', {}); $('[data-qbody]', el).innerHTML = `<div class="card"><b>${esc(b.ar)}</b><p class="note">${esc(b.en)}</p><p style="margin-top:8px">${[L(b.author_ar, b.author_en), b.died ? yr(b.died) + L(' هـ', ' AH') : ''].filter(Boolean).map(esc).join(' · ') || L('المؤلف غير مذكور', 'Author not listed')}</p><p class="note" style="margin-top:8px">${esc(b.note || '')}</p><p class="note">${esc(b.licence || '')}</p>${b.status === 'saved' ? `<button type="button" class="btn w" data-goto="qbook" data-p='{"id":"${b.id}"}' style="margin-top:8px">${L('افتح الكتاب', 'Open the book')}</button>` : `<p class="note">${L('لم نضع نسخة منه في التطبيق.', 'No copy is included in the app.')}</p>`}</div>`; }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 SCREENS.qbook = (el, p) => {
-  const id = p.id; let hi = p.h != null ? +p.h : -1, page = +(p.pg || 0), q = ''; const pi = p.pi != null ? +p.pi : -1;
+  p = p || {};
+  const id = typeof p.id === 'string' ? p.id.trim() : '';
+  const qbookEmpty = invalid => `<div class="scr" style="padding-bottom:110px">${title(L('الكتاب', 'Book'), L('لم يُحدَّد كتاب', 'No book selected'))}<div class="card" data-qbook-empty><p class="note" style="margin:0">${invalid ? L('هذا الكتاب غير متاح في مكتبة القراءات أو لم يُعثر عليه. اختر كتابًا من مكتبة القراءات لعرض نصّه ومصدره.', 'That book is not available in the Qiraʾat library or was not found. Choose a book from the Qiraʾat library to read its text and view its source.') : L('اختر كتابًا من مكتبة القراءات لعرض نصّه ومصدره.', 'Choose a book from the Qiraʾat library to read its text and view its source.')}</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn sm" data-goto="qlib" style="min-height:44px">${L('مكتبة القراءات', 'Qiraʾat library')}</button><button type="button" class="btn s2 sm" data-goto="qiraat" style="min-height:44px">${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</button></div></div><p class="note" style="margin-top:8px">${L('المصدر: مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية)، دون الحواشي والمقدمات الحديثة.', 'Source: OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial), without modern footnotes and introductions.')}</p>${DRAFT()}</div>`;
+  if (!id || !/^[a-z0-9_-]+$/i.test(id) || id === 'undefined' || id === 'null') {
+    el.innerHTML = qbookEmpty(Boolean(id));
+    return;
+  }
+  let hi = p.h != null ? +p.h : -1, page = +(p.pg || 0), q = ''; const pi = p.pi != null ? +p.pi : -1;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('الكتاب', 'Book'), L('جارٍ تنزيل الكتاب…', 'Downloading the book…'))}<div data-qbody>${loading()}</div><p class="note" style="margin-top:8px">${L('المصدر: مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية)، دون الحواشي والمقدمات الحديثة.', 'Source: OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial), without modern footnotes and introductions.')}</p>${DRAFT()}</div>`;
-  J('books/' + id + '.json.gz').then(D => {
+  cat().then(C => {
+    if (!$('[data-qbody]', el)) return null;
+    const meta = C && C.byId && C.byId[id];
+    if (!meta || !meta.book || meta.status !== 'saved') {
+      el.innerHTML = qbookEmpty(true);
+      return null;
+    }
+    return J('books/' + id + '.json.gz');
+  }).then(D => {
+    if (!D || !$('[data-qbody]', el)) return;
     $('.title h1', el).textContent = L(D.t, D.te || D.t); const sub = $('.title p', el); if (sub) sub.textContent = `${L(D.a, D.ae || D.a)} · ${yr(D.d)}${L(' هـ', ' AH')}`;
     const H = D.h.length ? D.h : [[1, D.t, 0]], PER = 40;
     const rangeOf = i => [H[i][2], i + 1 < H.length ? H[i + 1][2] : D.p.length];
@@ -421,7 +437,7 @@ SCREENS.qbook = (el, p) => {
       if (e.target.closest('[data-qpv]')) { if (page > 0) page--; else if (hi > 0) { hi--; const [a, z] = rangeOf(hi); page = Math.max(0, Math.ceil((z - a) / PER) - 1); } return read(); }
     });
     if (hi >= 0 && hi < H.length) read(); else showToc();
-  }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
+  }).catch(e => { const B = $('[data-qbody]', el); if (B) B.innerHTML = fail(e); });
 };
 
 /* ── sources ── */
