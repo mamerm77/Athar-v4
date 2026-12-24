@@ -385,8 +385,8 @@ SCREENS.qpath = el => {
       if (st.rd || st.ls || st.rv) touched++;
     });
     const pct = Math.round(touched * 100 / ALL_RAWIS.length);
-    const tog = (k, f, label, on) => `<button type="button" class="chip ${on ? 'on' : ''}" data-qst="${k}" data-qsf="${f}" aria-pressed="${on}" style="min-height:44px">${ic('check', 13)} ${label}</button>`;
-    studyBox.innerHTML = `<div class="card" data-qstudy-card>
+    const tog = (k, f, label, on, rLabel) => `<button type="button" class="chip ${on ? 'on' : ''}" data-qst="${k}" data-qsf="${f}" aria-pressed="${on}" aria-label="${esc(label + ' — ' + rLabel)}" style="min-height:44px">${ic('check', 13)} ${label}</button>`;
+    studyBox.innerHTML = `<div class="card noshx" data-qstudy-card>
         <div class="eyebrow" style="margin-bottom:6px">${L('قائمة دراسة طالب العلم · الروايات العشرون (مسودة)', 'Sharia Student Study Checklist · 20 Riwayat (Draft)')}</div>
         <p class="note" style="margin:0 0 10px">${L('تتبّع شخصي للدراسة على هذا الجهاز فقط (التخزين المحلي) — ليس إجازةً ولا شهادةً ولا تأهيلاً ولا تقييمًا للتلاوة، ولا يغني عن التلقي والمشافهة على شيخٍ مُجاز متصل السند.', 'Personal study tracking on this device only (localStorage) — NOT an ijaza, certification, qualification, or recitation grading, and does not replace learning directly from a qualified teacher with a connected chain.')}</p>
         <div data-qstudy-summary>
@@ -404,7 +404,7 @@ SCREENS.qpath = el => {
         </div>
         <button type="button" class="btn s2 sm" data-qstudy-reset style="min-height:44px" ${touched ? '' : 'disabled'}>${L('إعادة ضبط القائمة', 'Reset checklist')}</button>
       </div>` +
-      IMAMS.map((im, i) => `<div class="card">
+      IMAMS.map((im, i) => `<div class="card noshx">
         <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <b>${num(i + 1)}. ${esc(L(im.ar, im.en))}</b>
           <span class="row" style="gap:6px">
@@ -416,12 +416,13 @@ SCREENS.qpath = el => {
           const st = (stMap[r.k] && typeof stMap[r.k] === 'object') ? stMap[r.k] : {};
           const hasText = R7.includes(r.k);
           const hasMp3 = Array.isArray(r.mp3) && r.mp3.length > 0;
+          const rLabel = L(r.ar, r.en);
           return `<div data-qstudy-rawi="${r.k}" style="padding:8px 0;border-top:1px solid var(--line)">
-            <div style="margin-bottom:6px"><b>${esc(L(r.ar, r.en))}</b></div>
+            <div style="margin-bottom:6px"><b>${esc(rLabel)}</b></div>
             <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:6px">
-              ${tog(r.k, 'rd', L('قرأت', 'Read'), !!st.rd)}
-              ${tog(r.k, 'ls', L('استمعت', 'Listened'), !!st.ls)}
-              ${tog(r.k, 'rv', L('راجعت', 'Reviewed'), !!st.rv)}
+              ${tog(r.k, 'rd', L('قرأت', 'Read'), !!st.rd, rLabel)}
+              ${tog(r.k, 'ls', L('استمعت', 'Listened'), !!st.ls, rLabel)}
+              ${tog(r.k, 'rv', L('راجعت', 'Reviewed'), !!st.rv, rLabel)}
             </div>
             <div class="row" style="flex-wrap:wrap;gap:6px">
               ${hasText
@@ -444,6 +445,8 @@ SCREENS.qpath = el => {
       if (cur.rd || cur.ls || cur.rv) Q.study[k] = cur; else delete Q.study[k];
       save();
       drawStudy();
+      const nb = $(`[data-qst="${k}"][data-qsf="${f}"]`, studyBox);
+      nb && nb.focus({ preventScroll: true });
       return;
     }
     if (e.target.closest('[data-qstudy-reset]')) {
@@ -456,12 +459,19 @@ SCREENS.qpath = el => {
          </div>`
       );
       w.addEventListener('click', ev => {
-        if (ev.target.closest('[data-qstudy-reset-cancel]')) { w.close(); return; }
+        if (ev.target.closest('[data-qstudy-reset-cancel]')) {
+          w.close();
+          const rb = $('[data-qstudy-reset]', studyBox);
+          rb && rb.focus({ preventScroll: true });
+          return;
+        }
         if (ev.target.closest('[data-qstudy-reset-ok]')) {
           Q.study = {};
           save();
           w.close();
           drawStudy();
+          const fb = $('[data-qst][data-qsf]', studyBox);
+          fb && fb.focus({ preventScroll: true });
           toast(L('تم مسح تتبع دراسة الروايات', 'Study checklist cleared'));
         }
       });
@@ -470,11 +480,11 @@ SCREENS.qpath = el => {
   drawStudy();
   const body = $('[data-qbody]', el);
   const drawCurr = C => {
-    body.innerHTML = `<div class="eyebrow" style="margin:14px 0 8px">${L('منهج الكتب والمتون (مسودة)', 'Books & mutoon curriculum (draft)')}</div>` + PATH.map((lv, li) => `<div class="card"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${L('أنجزتُه', 'Done')}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
+    body.innerHTML = `<div class="eyebrow" style="margin:14px 0 8px">${L('منهج الكتب والمتون (مسودة)', 'Books & mutoon curriculum (draft)')}</div>` + PATH.map((lv, li) => `<div class="card noshx"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${esc(L('أنجزتُه', 'Done') + ' — ' + L(b.ar, b.en))}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
   };
   cat().then(C => {
     drawCurr(C);
-    body.addEventListener('click', e => { const k = e.target.closest('[data-qpk]'); if (!k) return; const id = k.dataset.qpk; if (Q.path[id]) delete Q.path[id]; else Q.path[id] = Date.now(); save(); drawCurr(C); });
+    body.addEventListener('click', e => { const k = e.target.closest('[data-qpk]'); if (!k) return; const id = k.dataset.qpk; if (Q.path[id]) delete Q.path[id]; else Q.path[id] = Date.now(); save(); drawCurr(C); const nb = $(`[data-qpk="${id}"]`, body); nb && nb.focus({ preventScroll: true }); });
   }).catch(e => { body.innerHTML = fail(e); });
 };
 

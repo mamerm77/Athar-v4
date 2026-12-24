@@ -1,4 +1,4 @@
-# ATHAR Canonical Feature Inventory & Branch Audit (Brief 135)
+# ATHAR Canonical Feature Inventory & Branch Audit (Brief 136)
 
 > **Snapshot date**: 2026-12-24 (`+04:00`)
 > **Supersedes**: `docs/FEATURE-INVENTORY-3.13.md` (retained on disk for history)
@@ -11,10 +11,10 @@
 | Property | Value | Source / Evidence |
 |---|---|---|
 | **Repository** | `mamerm77/Athar-v4` | `git remote -v` |
-| **Canonical `main` SHA** | `ab1b9f02228f881df72fb4f3f58d4c7a2759231f` (base of Brief 135) | Brief 134 (`Merge branch 'antigravity/134-sharia-study'`) |
-| **App Version** | `3.38.1` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 135) |
-| **SW Caches** | `athar-v4-shell-v110`, `athar-v4-runtime-v110` | `web/sw.js` (bumped in Brief 135) |
-| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.38.0` / `v109` (updates to `3.38.1` / `v110` on deploy of Brief 135) |
+| **Canonical `main` SHA** | `50898f4ee715b185ea181e2a12713fe35a091fd3` (base of Brief 136) | Brief 135 (`Merge branch 'antigravity/135-urid-xl2'`) |
+| **App Version** | `3.38.2` | `APP_VER` / `window.ATHAR_VER` in `web/app.js`, `desktop/package.json`, `mobile/package.json` (bumped in Brief 136) |
+| **SW Caches** | `athar-v4-shell-v111`, `athar-v4-runtime-v111` | `web/sw.js` (bumped in Brief 136) |
+| **Live Production URL** | `https://athar-v4-main.vercel.app/` | Prior baseline `APP_VER=3.38.1` / `v110` (updates to `3.38.2` / `v111` on deploy of Brief 136) |
 | **Qira'at Draft Flag** | `QIRAAT_DRAFTS_ENABLED = true` | `web/app.js` (owner-approved uncertified drafts; see `docs/gated-manifest.json`) |
 | **Route Count (`app.js` + `qiraat.js`)** | **`171` unique** | `web/app.js` (150) + `web/qiraat.js` (22, 1 overlap: `quran`) — Brief 129/130 convention |
 | **Route Count (all `web/*.js`)** | **`181` unique** | Above 171 + `web/muslim-tools.js` (7) + `web/muslim-plus.js` (5, 2 overrides: `fasting`, `journal`) + `web/riyad-social.js` (2 overrides: `riyad`, `account`) |
@@ -45,6 +45,14 @@
 > **Brief 134 Update — Sharia-Student Qira'at Study Checklist (`#qpath`)**: Added a local-only (`S.qr.study` in `localStorage['athar.v2']`) 20-riwayat study checklist on `#qpath` in `web/qiraat.js` without duplicating `#qiraat`/`#qmutoon`/`#qbm` or adding new routes (`171` app+qiraat / `181` all `web/*.js` unchanged). Per reader/riwayah: Read / Listened / Reviewed toggles (`aria-pressed`), `x/20` touched progress summary with Read/Listened/Reviewed counts, reset with in-app confirmation sheet (cancel preserves marks, confirm clears), honest non-certification wording (personal study tracking only — NOT ijaza/certification/qualification/grading), direct links into existing routes (`qread`/`qdiff` for the 7 digital riwayat, `qmushafs` for the other 13 printed PDFs, `qlisten` for the 15 riwayat with mp3quran audio, `qmutoon`, `qimam`, `qsrc`), draft + licence labels retained on `#qiraat` and `#qpath`, AR+EN dynamic UI (`ur`/`id` fallback to English). No scholar content invented, no sacred text changed, no `docs/gated-manifest.json` change.
 >
 > **Brief 135 Update — `ur`/`id` XL Chunk 2, Residual Nav/Qira'at Labels & `id` Pill Fix (`3.38.1` / `v110`)**: Added **+714** builder-draft `ur` and **+714** builder-draft `id` UI-chrome-only entries to `XL` in `web/app.js` (`XL.ur` / `XL.id`: `1,325 -> 2,039`, `0` asymmetry, `0` empty values, `0` placeholder mismatches) plus `tab_qibla`/`tab_cards` in late `STR`. Missing static `L(ar, en)` keys dropped: `web/app.js` `1,615 -> 1,071` (`-544`); `web/qiraat.js` `368 -> 222` (`-146`); 5 non-qira'at web modules `2,301 -> 1,757` (`-544`); all 6 web modules `2,660 -> 1,973` (`-687`); `STR_V2` remains `332/332` (`0` missing). Fixed residual English nav labels (`Quran`, `Memorise`, `Calendar`), all `#qiraat` hub headings, tiles, draft/licence notices, and dynamic Imam/Rawi names (`28`) in `ur`/`id`, plus `#qpath` study checklist chrome. Fixed `id` now-prayer pill (`Sekarang Zuhur`) truncation by removing inline `nowrap`/`ellipsis` on `.fs-period` (`web/app.js`) and adding responsive wrap/clamp rules in `web/v2.css` across narrow widths (`320px`/`360px`/`390px`) without breaking `ar`/`en`/`ur`. No sacred text changed, no `docs/gated-manifest.json` change (`53` items unchanged), **`ur`/`id` native-speaker review remains gated**.
+>
+> **Brief 136 Update — Ember Defect Fixes (`3.38.2` / `v111`)**: Reproduced and fixed confirmed defects across `#adhkar` evening, `#search`/`#qsearch` `2:255`, fresh deep-link welcome sheet, `#qpath`, `#sanad`, and `#khatmah` (`XL.ur` / `XL.id`: `+22` each, `0` asymmetry). No new routes (`171` app+qiraat / `181` all `web/*.js` unchanged), no Qur'an/Hisn/hadith/tafsir data changes, no `docs/gated-manifest.json` changes (`53` items unchanged), `QIRAAT_DRAFTS_ENABLED = true` (draft-labelled, not certified).
+> - **CRITICAL 1 (`#adhkar` evening)**: Added `type="button"`/`aria-pressed` on `ME_TABS`, `noshx` on `adhkarTtsBar()` and chapter note card (removed spurious `Share Device TTS for Adhkar (Non-Qur’an)` button), guarded `[data-ry-share],.shx` from incrementing counter, preserved focus on toggle/TTS/fav, and added honest unavailable/error handling + retry cap + watchdog to `dlVoice()`/`dlRead()`/`dlBar()` with `reciteListener` `onErr`.
+> - **CRITICAL 2 (`#search` / `#qsearch` `2:255`)**: Shared `parseAyahRef()` (supports ASCII + Arabic-Indic digits); `#reader` aligns target ayah directly below sticky `.mp-top` via `appEl.scrollTop` (no `scrollIntoView` center overshoot on tall ayat) and re-aligns during `CHUNK` prepend; `#search` supports Enter to jump on exact ayah refs; `#qsearch` handles `2:255` lookup + Enter navigation + honest out-of-scope/invalid-ref states + mode-toggle focus restore.
+> - **MAJOR 3 (fresh deep links)**: Deferred welcome setup sheet when opening any deep hash (`#khatmah`, `#qpath`, `#sanad`, `#search`, `#adhkar`, etc.) without marking `S.seenWelcome`, so deep links are immediately interactive while plain first entry (`/`) still offers setup.
+> - **MAJOR 4 (`#qpath`)**: Added `noshx` on study/imam/curriculum cards (removed 17 spurious `.shx` share buttons), WCAG label-in-name `aria-label` on toggles, and focus preservation on Read/Listened/Reviewed/Reset/curriculum toggles. Kept NOT-ijaza and draft wording intact.
+> - **MAJOR 5 (`#sanad`)**: Added `noshx` on all 3 cards, replaced emoji-only mic with SVG + `Voice`/`Stop` label (always rendered, disabled+explained when `!SR`), tap-only listening with 10s safety timeout + honest `[data-sanad-status]` feedback for unavailable/permission/no-speech/timeout/empty-Send, and focus preservation across submit & chips. No fatwa/ijaza/scoring/AI.
+> - **MINOR (`#khatmah`)**: Added `type="button"`/`aria-pressed` on duration chips and `noshx` on active khatmah summary card.
 
 ---
 
