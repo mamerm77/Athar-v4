@@ -18,7 +18,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.10', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.11', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -210,6 +210,8 @@ Object.assign(XL.ur,{'Adhan':'اذان','Chime':'ہلکی آواز','Silent':'خ
 Object.assign(XL.id,{'Adhan':'Azan','Chime':'Nada lembut','Silent':'Senyap','Alert sound (default)':'Suara pengingat (bawaan)','Notifications are allowed. In-app alerts also show while this page is open.':'Notifikasi diizinkan. Pengingat dalam aplikasi juga muncul saat halaman ini terbuka.','Notifications are blocked in browser settings — alerts cannot show until you enable them there. In-app alerts still appear while this page is open.':'Notifikasi diblokir di pengaturan peramban — pengingat tidak dapat tampil sampai Anda mengaktifkannya di sana. Pengingat dalam aplikasi tetap muncul saat halaman ini terbuka.','Notifications permission has not been requested yet.':'Izin notifikasi belum diminta.','This browser does not support system notifications. In-app alerts appear while this page is open.':'Peramban ini tidak mendukung notifikasi sistem. Pengingat dalam aplikasi muncul saat halaman ini terbuka.','Notifications are managed by your phone settings.':'Notifikasi dikelola melalui pengaturan ponsel Anda.','Desktop notifications are allowed.':'Notifikasi desktop diizinkan.','Desktop notifications are blocked in system settings. In-app alerts still appear while ATHAR is open.':'Notifikasi desktop diblokir di pengaturan sistem. Pengingat dalam aplikasi tetap muncul saat ATHAR terbuka.','Silent test alert (no sound).':'Uji pengingat senyap (tanpa suara).','A silent test alert will arrive in 10 seconds (no sound).':'Uji pengingat senyap akan muncul dalam 10 detik (tanpa suara).'});
 Object.assign(XL.ur,{'Greeting cards':'تہنیتی کارڈز','Ramadan Mubarak':'رمضان مبارک','Laylat al-Qadr':'لیلۃ القدر','Eid al-Fitr Mubarak':'عید الفطر مبارک','Day of Arafah':'یومِ عرفہ','Eid al-Adha Mubarak':'عید الاضحیٰ مبارک','Happy Hijri New Year':'نیا ہجری سال مبارک','Day of Ashura':'یومِ عاشوراء','Mawlid an-Nabi':'میلاد النبی','Al-Isra wal-Miraj':'اسراء اور معراج','Mid-Shaban night':'شبِ برات','Jumuah Mubarak':'جمعہ مبارک','Another wish':'ایک اور دعا','Mosque picture behind':'پس منظر میں مسجد کی تصویر','To: their name (optional)':'بنام: ان کا نام (اختیاری)','From: your name (optional)':'از طرف: آپ کا نام (اختیاری)','All dhikr':'تمام اذکار','Share as a card':'کارڈ کے طور پر شیئر کریں','My media library':'میری میڈیا لائبریری','My favourite reciters':'میرے پسندیدہ قاری','All recitations':'تمام تلاوتیں','{n} hadith':'{n} احادیث'});
 Object.assign(XL.id,{'Greeting cards':'Kartu ucapan','Ramadan Mubarak':'Ramadan Mubarak','Laylat al-Qadr':'Lailatul Qadar','Eid al-Fitr Mubarak':'Idul Fitri Mubarak','Day of Arafah':'Hari Arafah','Eid al-Adha Mubarak':'Idul Adha Mubarak','Happy Hijri New Year':'Selamat Tahun Baru Hijriah','Day of Ashura':'Hari Asyura','Mawlid an-Nabi':'Maulid Nabi','Al-Isra wal-Miraj':'Isra Mikraj','Mid-Shaban night':'Malam Nisfu Syaban','Jumuah Mubarak':'Jumat Mubarak','Another wish':'Doa lainnya','Mosque picture behind':'Gambar masjid di belakang','To: their name (optional)':'Kepada: nama penerima (opsional)','From: your name (optional)':'Dari: nama Anda (opsional)','All dhikr':'Semua zikir','Share as a card':'Bagikan sebagai kartu','My media library':'Perpustakaan media saya','My favourite reciters':'Qari favorit saya','All recitations':'Semua tilawah','{n} hadith':'{n} hadis'});
+Object.assign(XL.ur,{'Boundary-aware portions (optional)':'حدود پر ختم ہونے والا ورد (اختیاری)','Ruku':'رکوع/ربع','Snaps upcoming portion ends only; never alters your existing progress.':'صرف آئندہ ورد کی حد ایڈجسٹ کرتا ہے؛ موجودہ پیش رفت نہیں بدلتا۔','Week-shaping & prayer-session split (optional)':'ہفتہ وار ترتیب اور نمازوں میں تقسیم (اختیاری)','Even daily':'روزانہ برابر','Friday-heavier (same finish date)':'جمعہ زیادہ (ختم کی تاریخ وہی)','Split across 5 prayers':'5 نمازوں میں تقسیم','Finish date held':'ختم کی تاریخ برقرار','Friday 2× weight, other days 1×':'جمعہ دوگنا، باقی دن عام','Khatmah stats (honest local data)':'ختمہ اعداد و شمار (مقامی ڈیٹا)','Days present':'حاضری کے دن','Weekly report':'ہفتہ وار رپورٹ','30-Juz map':'30 پاروں کا نقشہ','12-week calendar (84 days)':'12 ہفتوں کا کیلنڈر (84 دن)','Sittings by prayer':'نماز کے مطابق نشستیں','No prayer sittings logged yet — enable “Split across 5 prayers” above to track locally.':'ابھی کوئی نشست درج نہیں — مقامی ریکارڈ کے لیے اوپر "5 نمازوں میں تقسیم" آن کریں۔'});
+Object.assign(XL.id,{'Boundary-aware portions (optional)':'Porsi sesuai batas (opsional)','Ruku':'Ruku/Seperempat','Snaps upcoming portion ends only; never alters your existing progress.':'Hanya menyesuaikan akhir porsi berikutnya; tidak mengubah progres Anda.','Week-shaping & prayer-session split (optional)':'Pola pekan & bagi per salat (opsional)','Even daily':'Rata tiap hari','Friday-heavier (same finish date)':'Jumat lebih banyak (tanggal khatam tetap)','Split across 5 prayers':'Bagi ke 5 waktu salat','Finish date held':'Tanggal khatam tetap','Friday 2× weight, other days 1×':'Bobot Jumat 2×, hari lain 1×','Khatmah stats (honest local data)':'Statistik khatam (data lokal jujur)','Days present':'Hari hadir','Weekly report':'Laporan mingguan','30-Juz map':'Peta 30 Juz','12-week calendar (84 days)':'Kalender 12 pekan (84 hari)','Sittings by prayer':'Sesi per salat','No prayer sittings logged yet — enable “Split across 5 prayers” above to track locally.':'Belum ada sesi salat tercatat — aktifkan “Bagi ke 5 waktu salat” di atas untuk mencatat secara lokal.'});
 Object.assign(XL.ur,{'In the same currency as your amounts. A jeweller or bank can tell you today’s price.':'اسی کرنسی میں جس میں آپ نے اپنی رقم لکھی ہے۔ آج کا بھاؤ کسی جوہری یا بینک سے معلوم کریں۔','Enter today’s price above':'اوپر آج کا بھاؤ درج کریں','Zakat al-Fitr and Fidya':'زکوٰۃ الفطر اور فدیہ','Zakat al-Fitr':'زکوٰۃ الفطر','Given for each person you support, before the Eid prayer. Scholars differ on giving food or its value in money; follow what your local religious authority announces.':'ہر اس فرد کی طرف سے جن کی کفالت آپ کے ذمے ہے، عید کی نماز سے پہلے ادا کریں۔ اناج یا اس کی قیمت دینے میں علماء کا اختلاف ہے؛ اپنے مقامی دینی ادارے کے اعلان پر عمل کریں۔','People':'افراد','Amount per person':'فی فرد رقم','local amount':'مقامی رقم','Currency':'کرنسی','Written by ATHAR':'اثر کی تحریر','Fidya':'فدیہ','For someone who cannot fast because of old age or a lasting illness: feeding one person in need for each day. Ask a scholar about your own situation.':'اس شخص کے لیے جو بڑھاپے یا دائمی بیماری کی وجہ سے روزہ نہیں رکھ سکتا: ہر دن ایک مسکین کو کھانا کھلانا۔ اپنی صورت حال کے بارے میں کسی عالم سے پوچھیں۔','Al-Baqarah 2:184':'البقرہ 2:184','Days':'دن','Cost of one day’s meal':'ایک دن کے کھانے کی قیمت','Zakat calculator':'زکوٰۃ کیلکولیٹر','Sadaqa ledger':'صدقہ کا رجسٹر','Private, on this device':'نجی، اسی آلے پر','For whom or what (optional)':'کس کے لیے یا کس مقصد کے لیے (اختیاری)','Amount (optional)':'رقم (اختیاری)','Log it':'درج کریں','gifts':'عطیات','Sadaqa':'صدقہ','Nothing yet. This ledger stays with you alone.':'ابھی کچھ نہیں۔ یہ رجسٹر صرف آپ کے پاس رہتا ہے۔','Nothing in this ledger is uploaded or shared.':'اس رجسٹر کی کوئی چیز اپ لوڈ یا شیئر نہیں کی جاتی۔'});
 Object.assign(XL.id,{'In the same currency as your amounts. A jeweller or bank can tell you today’s price.':'Dalam mata uang yang sama dengan jumlah Anda. Toko emas atau bank dapat memberi tahu harga hari ini.','Enter today’s price above':'Masukkan harga hari ini di atas','Zakat al-Fitr and Fidya':'Zakat Fitrah dan Fidyah','Zakat al-Fitr':'Zakat Fitrah','Given for each person you support, before the Eid prayer. Scholars differ on giving food or its value in money; follow what your local religious authority announces.':'Diberikan untuk setiap orang yang Anda tanggung, sebelum salat Id. Ulama berbeda pendapat antara makanan pokok atau nilainya dalam uang; ikuti ketetapan lembaga agama setempat.','People':'Jumlah orang','Amount per person':'Jumlah per orang','local amount':'nominal setempat','Currency':'Mata uang','Written by ATHAR':'Ditulis oleh ATHAR','Fidya':'Fidyah','For someone who cannot fast because of old age or a lasting illness: feeding one person in need for each day. Ask a scholar about your own situation.':'Bagi yang tidak mampu berpuasa karena usia lanjut atau sakit menahun: memberi makan satu orang miskin untuk setiap hari. Tanyakan kepada ulama tentang kondisi Anda.','Al-Baqarah 2:184':'Al-Baqarah 2:184','Days':'Jumlah hari','Cost of one day’s meal':'Biaya makan satu hari','Zakat calculator':'Kalkulator zakat','Sadaqa ledger':'Catatan sedekah','Private, on this device':'Pribadi, di perangkat ini','For whom or what (optional)':'Untuk siapa atau apa (opsional)','Amount (optional)':'Jumlah (opsional)','Log it':'Catat','gifts':'pemberian','Sadaqa':'Sedekah','Nothing yet. This ledger stays with you alone.':'Belum ada catatan. Buku ini hanya tersimpan untuk Anda sendiri.','Nothing in this ledger is uploaded or shared.':'Tidak ada isi catatan ini yang diunggah atau dibagikan.'});
 /* Brief 128 XL core drafts — builder-generated, pending native-speaker review (no sacred text translation). */
@@ -12300,19 +12302,27 @@ SCREENS.khatmah=el=>{ const K=S.kh;
      <button class="btn w" data-ok style="margin-top:10px">${L('ابدأ الختمة','Start the khatmah')}</button></div>${(S.khHist||[]).length?`<div class="card note">${L('ختمات مكتملة','Completed khatmahs')}: ${num(S.khHist.length)}</div>`:''}</div>`;
     let d=30; el.onclick=e=>{ const b=e.target.closest('[data-d]'); if(b){ d=+b.dataset.d; $$('[data-d]',el).forEach(z=>{ z.classList.toggle('on',z===b); z.setAttribute('aria-pressed',z===b); }); }
       if(e.target.closest('[data-ok]')){ S.kh={on:1,name:$('[data-n]',el).value.trim()||L('ختمة','Khatmah'),days:d,start:Date.now(),pos:0,cont:$('[data-co]',el).checked}; save(); render(); } }; return; }
-  const pct=Math.round((K.pos||0)/604*100), w=khWird(K), sn=p=>(D&&D[gqSurah(p)-1])?esc(SNM(D[gqSurah(p)-1])):(L('سورة ','Surah ')+num(gqSurah(p)));
+  const pct=Math.round((K.pos||0)/604*100), w=khWird(K), wk=typeof khWrapLegacy==='function'?khWrapLegacy(K):null, wi=wk&&typeof khWirdInfo==='function'?khWirdInfo(wk):null, sn=p=>(D&&D[gqSurah(p)-1])?esc(SNM(D[gqSurah(p)-1])):(L('سورة ','Surah ')+num(gqSurah(p)));
   if(!(D&&D.length)) ensureQuran().then(()=>{ if(cur.r==='khatmah') render(); }).catch(()=>{});
   const list=K.days?[...Array(K.days)].map((_,i)=>{ const per=604/K.days, a=Math.floor(i*per)+1, b=i===K.days-1?604:Math.min(604,Math.floor((i+1)*per)), d=new Date(K.start+i*864e5), done=(K.pos||0)>=b, curr=w&&w.i===i+1;
     return `<button class="set-row" data-w="${a}" style="${curr?'background:var(--accent)18':''}"><span class="tag">${num(i+1)}</span><span class="grow"><b>${sn(a)} – ${sn(b)}</b><span class="note">${d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})} · ${L('ص','p.')} ${num(a)}–${num(b)}</span></span><span>${done?ic('check',18):curr?L('الحالي','Current'):''}</span></button>`; }).join(''):'';
+  const tKey=dayKey(), curBound=K.bound||'none', curShape=K.weekShape||'even', sessOn=!!K.sessSplit, todaySess=(K.sessions&&K.sessions[tKey])||{};
+  const sessList=[['fajr',L('الفجر','Fajr')],['dhuhr',L('الظهر','Dhuhr')],['asr',L('العصر','Asr')],['maghrib',L('المغرب','Maghrib')],['isha',L('العشاء','Isha')]];
+  const sessPages=wi?Math.max(1,Math.ceil(wi.pages/5)):4;
+  const heldEndMs=K.days?(K.start+K.days*864e5):null;
+  const statsHtml=typeof khStatsHTML==='function'?khStatsHTML(K,wi):'';
   el.innerHTML=`<div class="scr">${title(esc(K.name),K.days?L(`${num(K.days)} يومًا`,`${K.days} days`):L('بلا مدة محددة','No set days'))}
-   <div class="card noshx" style="display:flex;gap:16px;align-items:center"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) ${pct}%,#8882 0);display:grid;place-items:center"><div style="width:66px;height:66px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-weight:700">${num(pct)}%</div></div>
-    <div class="grow">${w?`<div class="eyebrow">${L('الورد رقم','Wird no.')} ${num(w.i)}</div><b>${sn(w.a)} – ${sn(w.b)}</b><div class="note">${L('الصفحات','Pages')} ${num(w.a)}–${num(w.b)}</div>`:`<div class="note">${L('وصلت إلى صفحة','Reached page')} ${num(K.pos||0)}</div>`}</div></div>
+   <div class="card noshx" data-kh-wird-card style="display:flex;gap:14px;align-items:center"><div style="width:78px;height:78px;flex:none;border-radius:50%;background:conic-gradient(var(--accent) ${pct}%,#8882 0);display:grid;place-items:center"><div style="width:60px;height:60px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-weight:700">${num(pct)}%</div></div>
+    <div class="grow" style="min-width:0">${wi?`<div class="eyebrow">${w?L('الورد رقم','Wird no.')+' '+num(w.i)+' · ':''}${L('الجزء','Juz')} ${num(wi.juzStart)}${wi.juzEnd!==wi.juzStart?'–'+num(wi.juzEnd):''}${wi.boundaryLbl?' · '+esc(wi.boundaryLbl):''}</div><b style="display:block;word-break:break-word">${esc(wi.startLbl)} → ${esc(wi.endLbl)}</b><div class="note">${L('الصفحات','Pages')} ${num(wi.startPg)}–${num(wi.endPg)} (${num(wi.pages)} ${L('صفحة','p.')})</div>`:(w?`<div class="eyebrow">${L('الورد رقم','Wird no.')} ${num(w.i)}</div><b>${sn(w.a)} – ${sn(w.b)}</b><div class="note">${L('الصفحات','Pages')} ${num(w.a)}–${num(w.b)}</div>`:`<div class="note">${L('وصلت إلى صفحة','Reached page')} ${num(K.pos||0)}</div>`)}</div></div>
    <button class="btn w" data-cont>${ic('book',18)} ${L('متابعة التلاوة','Continue reciting')}</button>
    <button type="button" class="btn s2 w" data-ry-share data-ry-type="milestone" data-ry-ms="1" data-ry-ref="${esc(K.name+' · '+num(K.pos||0)+'/604 ('+num(pct)+'%)')}" data-ry-lbl="${esc(L('تقدم الختمة','Khatmah progress'))}" data-ry-tx="${esc(K.name+' — '+L('الصفحة','Page')+' '+num(K.pos||0)+'/604 ('+num(pct)+'%)')}" aria-label="${L('مشاركة إلى رياض المسلم','Share to Riyad')}" style="margin-top:8px;min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')} (${L('الدائرة/المتابعون كحد أقصى في R2','Circle/Followers max in R2')})</button>
    <div class="grid2" style="margin-top:8px">${w?`<button class="btn s2" data-mark>${ic('check',16)} ${L('تم هذا الورد','Mark this wird done')}</button>`:''}<button class="btn s2" data-add>+ ${L('أضف صفحات قرأتها','Add pages I’ve read')}</button></div>
    ${el._lastPos!=null?`<button type="button" class="btn s2 w" data-undo-wird style="margin-top:8px;min-height:44px">${ic('undo',16)} ${L('تراجع عن آخر ورد','Undo last wird')}</button>`:''}
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-kh-paper>${L('ورقي / الموضع','Paper / position')}</button><button class="btn s2" data-kh-mercy>${L('تعديل الوتيرة','Adjust pace')}</button></div>
+   <div class="card" style="margin-top:8px" data-kh-w03><div class="eyebrow" style="margin-bottom:6px">${L('نهاية الورد عند فاصل (اختياري)','Boundary-aware portions (optional)')}</div><div class="chips" style="flex-wrap:wrap;gap:6px">${[['none',L('بلا فاصل','Off')],['juz',L('الجزء','Juz')],['hizb',L('الحزب','Hizb')],['ruku',L('الربع/الركوع','Ruku')],['surah',L('السورة','Surah')]].map(([id,lb])=>`<button type="button" class="chip ${curBound===id?'on':''}" data-kh-bound="${id}" aria-pressed="${curBound===id}" style="min-height:40px">${lb}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">${L('يضبط نهاية الورد القادم فقط دون تغيير تقدمك الحالي.','Snaps upcoming portion ends only; never alters your existing progress.')}</p></div>
+   <div class="card" style="margin-top:8px" data-kh-shape><div class="eyebrow" style="margin-bottom:6px">${L('تشكيل الأسبوع وتقسيم الصلوات (اختياري)','Week-shaping & prayer-session split (optional)')}</div><div class="chips" style="flex-wrap:wrap;gap:6px"><button type="button" class="chip ${curShape==='even'?'on':''}" data-kh-wshape="even" aria-pressed="${curShape==='even'}" style="min-height:40px">${L('متوازن يوميًا','Even daily')}</button><button type="button" class="chip ${curShape==='friday_heavy'?'on':''}" data-kh-wshape="friday_heavy" aria-pressed="${curShape==='friday_heavy'}" style="min-height:40px">${L('الجمعة أثقل (نفس تاريخ الختم)','Friday-heavier (same finish date)')}</button><button type="button" class="chip ${sessOn?'on':''}" data-kh-sess-toggle aria-pressed="${sessOn}" style="min-height:40px">${L('تقسيم على الصلوات الخمس','Split across 5 prayers')}</button></div>${heldEndMs?`<p class="note" data-kh-held-end style="margin:6px 0 0">${L('تاريخ الختم المحفوظ','Finish date held')}: <b>${khFmtDate(heldEndMs)}</b>${curShape==='friday_heavy'?' · '+L('وزن الجمعة ×2 والأيام الأخرى ×1','Friday 2× weight, other days 1×'):''}</p>`:''}${sessOn?`<div style="margin-top:8px" data-kh-sess-box><div class="note" style="margin-bottom:6px">${L(`نحو ${num(sessPages)} ص بعد كل صلاة (محلي فقط)`,`~${sessPages} p. per prayer session (local only)`)} · ${num(sessList.filter(([id])=>todaySess[id]).length)}/5</div><div class="chips" style="flex-wrap:wrap;gap:6px">${sessList.map(([id,lb])=>`<button type="button" class="chip ${todaySess[id]?'on':''}" data-kh-sess="${id}" aria-pressed="${!!todaySess[id]}" style="min-height:40px">${todaySess[id]?'✓ ':''}${lb}</button>`).join('')}</div></div>`:''}</div>
    <div class="card" style="margin-top:8px" data-kh-niyyah-card><div class="eyebrow" style="margin-bottom:4px">${L('نية خاصة (على هذا الجهاز فقط — لا تُشارك أبدًا)','Private intention (this device only — never shared)')}</div><div class="row" style="gap:6px"><input class="field grow" data-kh-niyyah value="${esc(K.niyyah||'')}" placeholder="${L('اكتب نيتك الخاصة لهذه الختمة…','Write your private intention for this khatmah…')}" aria-label="${L('نية خاصة','Private intention')}"><button type="button" class="btn s2 sm" data-kh-niyyah-save style="min-height:44px">${L('حفظ','Save')}</button></div></div>
+   ${statsHtml}
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-goto="fawasil">${ic('bookmark',16)} ${L('الفواصل الملوّنة','Fawasil')}</button><button class="btn s2" data-goto="khplans">${L('خطط الختمة','Khatmah plans')}</button></div>
    ${list?`<div class="eyebrow" style="margin:14px 4px 6px">${L('الورد اليومي','Daily wird')}</div><div class="card" style="padding:4px 0">${list}</div>`:''}
    <button class="btn s2 w" data-rst style="margin-top:10px">${ic('undo',16)} ${L('إعادة الختمة','Restart khatmah')}</button><button class="btn s2 w" data-end style="margin-top:8px">${L('إنهاء الختمة','End khatmah')}</button></div>`;
@@ -12320,8 +12330,12 @@ SCREENS.khatmah=el=>{ const K=S.kh;
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if('cont' in b.dataset) return go('goldenr',{page:Math.min(604,(K.pos||0)+1)});
     if(b.dataset.w) return go('goldenr',{page:+b.dataset.w});
-    if('mark' in b.dataset){ el._lastPos=K.pos||0; K.pos=Math.max(K.pos||0,w.b); fin(); }
-    if('undoWird' in b.dataset&&el._lastPos!=null){ K.pos=el._lastPos; el._lastPos=null; save(); render(); }
+    if('mark' in b.dataset){ const prev=K.pos||0, nextPos=wi?Math.min(604,wi.endPg):w.b; el._lastPos=prev; el._lastLogT=(K.log||{})[tKey]||0; K.pos=Math.max(prev,nextPos); K.log=K.log||{}; K.log[tKey]=(K.log[tKey]||0)+Math.max(0,K.pos-prev); fin(); }
+    if('undoWird' in b.dataset&&el._lastPos!=null){ K.pos=el._lastPos; if(K.log){ if(el._lastLogT) K.log[tKey]=el._lastLogT; else delete K.log[tKey]; } el._lastPos=null; save(); render(); }
+    if(b.dataset.khBound){ K.bound=b.dataset.khBound; save(); render(); return; }
+    if(b.dataset.khWshape){ K.weekShape=b.dataset.khWshape; save(); render(); return; }
+    if('khSessToggle' in b.dataset){ K.sessSplit=!K.sessSplit; save(); render(); return; }
+    if(b.dataset.khSess){ const pId=b.dataset.khSess; K.sessions=K.sessions||{}; K.sessions[tKey]=K.sessions[tKey]||{}; K.sessions[tKey][pId]=!K.sessions[tKey][pId]; save(); render(); return; }
     if('khPaper' in b.dataset&&typeof khPaperSheet==='function') return khPaperSheet(khWrapLegacy(K),()=>render());
     if('khMercy' in b.dataset&&typeof khMercySheet==='function') return khMercySheet(khWrapLegacy(K),()=>render());
     if('khNiyyahSave' in b.dataset){ const inp=$('[data-kh-niyyah]',el); K.niyyah=(inp?inp.value:'').trim().slice(0,240); save(); toast(L('تم حفظ النية محليًا','Private intention saved locally')); return; }
@@ -15511,6 +15525,7 @@ function khOpeningAyahs(pg,max=2){
 function khBoundaryEnds(kind){
   if(kind==='juz'){ const o=[]; for(let j=2;j<=30;j++) o.push(JUZP(j)-1); o.push(604); return o; }
   if(kind==='hizb'){ const hs=khHizbStarts(), o=[]; for(let i=1;i<hs.length;i++) o.push(hs[i]-1); o.push(604); return o; }
+  if(kind==='ruku'){ const o=[]; for(let r=1;r<240;r++){ const p=Math.min(603,Math.max(1,Math.round(r*604/240))); if(!o.length||o[o.length-1]!==p) o.push(p); } o.push(604); return o; }
   if(kind==='surah'){ const o=[...new Set(MP_SURAH.slice(1).map(p=>p-1).filter(p=>p>=1))]; o.push(604); return o.sort((a,b)=>a-b); }
   return [];
 }
@@ -15542,7 +15557,61 @@ function kpRawPortion(k){
   if(k.ramadan&&k.ramPace==='strict') return Math.min(Math.max(20,Math.ceil(left/Math.max(1,Math.ceil(((k.end||khDayStart()+30*864e5)-khDayStart())/864e5)))),left);
   if(k.per) return Math.min(k.per,left);
   const d=Math.max(1,Math.ceil(((k.end||khDayStart()+30*864e5)-khDayStart())/864e5));
+  if(k.weekShape==='friday_heavy'){
+    let fri=0, oth=0;
+    const baseMs=khDayStart();
+    for(let i=0;i<d;i++){ if(new Date(baseMs+i*864e5).getDay()===5) fri++; else oth++; }
+    const totalW=Math.max(1,fri*2+oth);
+    const todayW=new Date(baseMs).getDay()===5?2:1;
+    return Math.min(left,Math.max(1,Math.round(left*todayW/totalW)));
+  }
   return Math.ceil(left/d);
+}
+function khStatsHTML(K,wi){
+  const log=K.log||{}, sess=K.sessions||{}, pos=Math.min(604,K.pos||0);
+  const startMs=K.start?new Date(dayKey(new Date(K.start))+'T00:00:00').getTime():khDayStart();
+  const daysElapsed=Math.max(1,Math.floor((khDayStart()-startMs)/864e5)+1);
+  const daysPresent=Object.keys(log).filter(d=>(log[d]||0)>0).length;
+  // 30-Juz map from real K.pos
+  let juzDone=0;
+  const juzCells=[...Array(30)].map((_,i)=>{
+    const jStart=JUZP(i+1), jEnd=i<29?JUZP(i+2)-1:604;
+    const st=pos>=jEnd?'done':(pos>=jStart-1&&pos>0?'cur':'rem');
+    if(st==='done') juzDone++;
+    const bg=st==='done'?'var(--accent)':st==='cur'?'var(--accent)44':'var(--soft)';
+    const fg=st==='done'?'#fff':'inherit';
+    return `<span title="${L('الجزء','Juz')} ${i+1}" style="display:grid;place-items:center;height:22px;border-radius:6px;font-size:11px;font-weight:600;background:${bg};color:${fg};border:1px solid var(--line)">${num(i+1)}</span>`;
+  }).join('');
+  // 12-week calendar (84 local days)
+  const calDays=[]; let calActive=0;
+  for(let i=83;i>=0;i--){
+    const dk=dayKey(new Date(khDayStart()-i*864e5)), pg=log[dk]||0;
+    if(pg>0) calActive++;
+    const op=pg>=20?1:pg>=10?0.72:pg>0?0.42:0.12;
+    calDays.push(`<span title="${dk}: ${pg} p." style="display:block;height:8px;border-radius:2px;background:var(--accent);opacity:${op}"></span>`);
+  }
+  // Sittings by prayer (from W04 sessions)
+  const pKeys=[['fajr',L('الفجر','Fajr')],['dhuhr',L('الظهر','Dhuhr')],['asr',L('العصر','Asr')],['maghrib',L('المغرب','Maghrib')],['isha',L('العشاء','Isha')]];
+  const pCounts={fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0};
+  let totalSittings=0;
+  Object.values(sess).forEach(dayObj=>{ if(!dayObj) return; for(const [k] of pKeys){ if(dayObj[k]){ pCounts[k]++; totalSittings++; } } });
+  // Weekly report (last 7 days vs planned)
+  let pagesWk=0, wirdsWk=0;
+  for(let i=0;i<7;i++){ const pg=log[dayKey(new Date(khDayStart()-i*864e5))]||0; pagesWk+=pg; if(pg>0) wirdsWk++; }
+  const plannedWk=K.days?Math.min(604,Math.round(604/K.days*7)):(wi?wi.pages*7:28);
+  return `<div class="card" style="margin-top:8px" data-kh-stats>
+    <div class="eyebrow" style="margin-bottom:8px">${L('إحصاءات الختمة (بيانات محلية صادقة)','Khatmah stats (honest local data)')}</div>
+    <div class="grid2" style="gap:8px;margin-bottom:10px">
+      <div style="padding:8px;border-radius:10px;background:var(--soft);border:1px solid var(--line)"><div class="note">${L('أيام الحضور','Days present')}</div><b data-kh-st-pres>${num(daysPresent)} / ${num(daysElapsed)}</b></div>
+      <div style="padding:8px;border-radius:10px;background:var(--soft);border:1px solid var(--line)"><div class="note">${L('التقرير الأسبوعي','Weekly report')}</div><b data-kh-st-wk>${num(pagesWk)} / ${num(plannedWk)} ${L('ص','p.')}</b><div class="note">${num(wirdsWk)} / 7 ${L('أيام','days')}</div></div>
+    </div>
+    <div class="note" style="margin-bottom:4px">${L('خريطة الأجزاء (30 جزءًا)','30-Juz map')}: <b data-kh-st-juz>${num(juzDone)} / 30</b></div>
+    <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:10px">${juzCells}</div>
+    <div class="note" style="margin-bottom:4px">${L('تقويم 12 أسبوعًا (84 يومًا)','12-week calendar (84 days)')}: <b>${num(calActive)} / 84</b></div>
+    <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-bottom:10px">${calDays.join('')}</div>
+    <div class="note" style="margin-bottom:4px">${L('الجلسات حسب الصلاة','Sittings by prayer')}: <b data-kh-st-sit>${num(totalSittings)}</b></div>
+    ${totalSittings?`<div class="chips" style="flex-wrap:wrap;gap:6px">${pKeys.map(([k,lb])=>`<span class="tag">${lb}: ${num(pCounts[k])}</span>`).join('')}</div>`:`<p class="note" data-kh-st-sit-empty style="margin:0">${L('لا توجد جلسات مسجّلة بعد — فعّل «تقسيم على الصلوات الخمس» أعلاه لتسجيل جلساتك محليًا.','No prayer sittings logged yet — enable “Split across 5 prayers” above to track locally.')}</p>`}
+  </div>`;
 }
 function kpPortion(k){
   const raw=kpRawPortion(k); if(raw<=0) return 0;
@@ -15553,10 +15622,10 @@ function khWrapLegacy(K){
   const t=dayKey();
   return {
     _legacy:true, id:'legacy', t:'read', a:1, b:604, done:Math.min(604,K.pos||0),
-    end:K.days?K.start+K.days*864e5:null, per:K.days?null:4, bound:K.bound||'none',
+    end:K.days?K.start+K.days*864e5:null, per:K.days?null:4, bound:K.bound||'none', weekShape:K.weekShape||'even',
     ramadan:!!K.ramadan, ramPace:K.ramPace||null, off:!!K.off, doneDay:K.doneDay||'',
-    log:K.log||{}, mix:K.mix||{}, exc:K.exc||{}, lastAt:K.lastAt||K.start||Date.now(),
-    sync(){ K.pos=Math.min(604,this.done); K.bound=this.bound; K.off=this.off; K.doneDay=this.doneDay; K.log=this.log; K.mix=this.mix; K.exc=this.exc; K.lastAt=this.lastAt; K.posAdj=this.posAdj; if(this.end&&K.days) K.days=Math.max(1,Math.round((this.end-K.start)/864e5)); K.ramPace=this.ramPace; K.catchup=this.catchup; }
+    log:K.log||{}, mix:K.mix||{}, exc:K.exc||{}, skip:K.skip||{}, lastAt:K.lastAt||K.start||Date.now(),
+    sync(){ K.pos=Math.min(604,this.done); K.bound=this.bound; K.weekShape=this.weekShape; K.off=this.off; K.doneDay=this.doneDay; K.log=this.log; K.mix=this.mix; K.exc=this.exc; K.skip=this.skip; K.lastAt=this.lastAt; K.posAdj=this.posAdj; if(this.end&&K.days) K.days=Math.max(1,Math.round((this.end-K.start)/864e5)); K.ramPace=this.ramPace; K.catchup=this.catchup; }
   };
 }
 function khSavePlan(k){ if(k&&k._legacy) k.sync(); save(); try{ scheduleAlerts(); }catch(_){} }
