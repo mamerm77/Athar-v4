@@ -46,7 +46,7 @@
     { order: 16, id: 'hadith',   route: 'hadith',     ar: 'الحديث',           en: 'Hadith',            icn: '📜', icon: 'icon-hadith-3d.webp',           cat: 'learn',     syn: 'hadith sunnah bukhari حديث سنة بخاري' },
     { order: 17, id: 'riyad',    route: 'riyad',      ar: 'رياض المسلم',      en: 'Riyad',             icn: '🌿', icon: 'icon-riyad-3d.webp',            cat: 'community', syn: 'riyad community social رياض المسلم مجتمع', badge: 'gated' },
     { order: 18, id: 'sanad',    route: 'sanad',      ar: 'سند والدليل',      en: 'SANAD / Guide',     icn: '✦',  icon: 'icon-guide-sanad-3d.webp',      cat: 'learn',     syn: 'sanad guide assistant help سند دليل مساعد' },
-    { order: 19, id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-widgets-3d.webp',        cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
+    { order: 19, id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
     { order: 20, id: 'settings', route: 'settings',   ar: 'الإعدادات',        en: 'Settings',          icn: '⚙',  icon: 'icon-settings-3d.webp',         cat: 'tools',     syn: 'settings language theme إعدادات لغة مظهر' }
   ];
 
@@ -191,7 +191,10 @@
     if (/^(hadith|library)$/.test(r)) return t('الحديث والمكتبة', 'Hadith & Library');
     if (r === 'qiraat') return t('القراءات (مسودة)', 'Qira’at (Draft)');
     if (r === 'settings') return t('الإعدادات', 'Settings');
-    return r;
+    // never show a raw route name: use the page's own heading, or a plain word
+    const h = document.querySelector('#app .title h1, #app h1');
+    const ht = h && h.textContent ? h.textContent.trim() : '';
+    return ht && ht.length <= 40 ? ht : t('القائمة', 'Menu');
   }
 
   // Preserved per-page tailored groups from Brief 168
@@ -252,9 +255,9 @@
     }
     return {
       title: titleForRoute(r),
-      sub: t('ترتيب قياسي ١–٢٠', 'Canonical order 1–20'),
+      sub: t('كل الأدوات', 'All tools'),
       groups: [],
-      foot: t('محلي بالكامل. القراءات مسودة.', 'Local-first. Qira’at draft.')
+      foot: ''
     };
   }
 
@@ -268,6 +271,7 @@
     panel.setAttribute('aria-hidden', String(!panelOpen));
     panel.inert = !panelOpen;
     panel.classList.toggle('open', panelOpen);
+    document.documentElement.classList.toggle('sb-lock', panelOpen);
     panel.classList.toggle('sb-icon-min', !labeled);
     scrim.classList.toggle('open', panelOpen);
 
@@ -282,7 +286,7 @@
     const mkCanon = (it) => {
       const lbl = isAr() ? it.ar : it.en;
       const isAct = (it.route === r || (it.id === 'mushaf' && /^(reader|printed|spread)$/.test(r)));
-      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${it.order}. ${lbl}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(it.icon, it.icn)}</span><span class="sb-item-lbl">${it.order}. ${lbl}</span></button>`;
+      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${lbl}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(it.icon, it.icn)}</span><span class="sb-item-lbl">${lbl}</span></button>`;
     };
 
     const tailoredHtml = cfg.groups.map(g =>
@@ -306,12 +310,12 @@
       <div class="sb-body" data-sb-body>
         ${tailoredHtml}
         <div data-sb-canonical="1">
-          <div class="sb-group-lbl">${t('الترتيب القياسي (١–٢٠)', 'Canonical 1–20')}</div>
+          <div class="sb-group-lbl">${t('الأدوات الرئيسية', 'Main tools')}</div>
           <div class="sb-list">${filtered20.map(mkCanon).join('')}</div>
         </div>
       </div>
       <button type="button" class="sb-scroll-hint" data-sb-scroll="down" aria-label="${t('تمرير لأسفل', 'Scroll down')}">▼</button>
-      <div class="sb-foot">${cfg.foot}</div>
+      ${cfg.foot ? `<div class="sb-foot">${cfg.foot}</div>` : ""}
     `;
 
     const qtBtn = panel.querySelector('[data-sb-open-qt]');

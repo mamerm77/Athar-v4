@@ -25,7 +25,9 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 
 /* ───────── state ───────── */
 const KEY='athar.v2';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.44', APP_CACHE=window.ATHAR_CACHE='v158', APP_BUILD='174', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+/* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
+const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.45', APP_CACHE=window.ATHAR_CACHE='v159', APP_BUILD='174', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -8661,7 +8663,9 @@ SCREENS.rhythm=el=>{ const days=[...Array(14)].map((_,i)=>{ const d=new Date(); 
   el.innerHTML=`<div class="scr">${title(TV('rh_title'))}${rows.map(([k,f])=>{ const v=days.map(f), mx=Math.max(1,...v); return `<div class="card"><div class="between"><b>${k==='tas'?T('tasbih')||'Tasbih':TV(k)}</b><span class="note">${num(v.reduce((a,b)=>a+b,0))}</span></div><div dir="ltr" role="img" aria-label="${esc(v.join(', '))}" style="display:flex;align-items:flex-end;gap:4px;height:80px;margin-top:8px">${v.map((x,i)=>`<div style="flex:1;height:${x?Math.max(6,x/mx*100):3}%;border-radius:6px 6px 2px 2px;background:${x?'var(--accent)':'var(--line)'};opacity:${i===13?1:.75}"></div>`).join('')}</div></div>`; }).join('')}
    <div dir="ltr" class="between note"><span>${new Date(days[0]).toLocaleDateString(LOC(),{day:'numeric',month:'short'})}</span><span>${new Date(days[13]).toLocaleDateString(LOC(),{day:'numeric',month:'short'})}</span></div><p class="note" style="margin-top:10px">${TV('rh_note')}</p></div>`; };
 /* Find a place (offline city list or coordinates) */
-SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), all=allPlaces(), hits=q?all.filter(c=>(c[1]+' '+c[2]+' '+c[0]).toLowerCase().includes(q)).slice(0,30):[];
+/* city search forgives spaces, hamza forms, taa marbuta, alef maqsura and harakat (أبو ظبي finds أبوظبي) */
+const plNorm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\s\-'’.,]+/g,'');
+SCREENS.place=el=>{ const q=(el._q||'').trim().toLowerCase(), qn=plNorm(q), all=allPlaces(), hits=q?all.filter(c=>{ const h=c[1]+' '+c[2]+' '+c[0]; return h.toLowerCase().includes(q)||(qn&&plNorm(h).includes(qn)); }).slice(0,30):[];
   el.innerHTML=`<div class="scr">${title(TV('pl_title'))}<input class="field" data-q dir="auto" value="${esc(el._q||'')}" placeholder="${esc(TV('pl_search'))}" autocomplete="off">
    <div data-res style="margin-top:8px">${q?(hits.length?hits.map(c=>`<button class="card between w" data-c="${c[0]}" style="min-height:52px;text-align:start;margin:0 0 6px"><span>${esc(S.lang==='ar'?c[2]:c[1])}</span><span class="note" dir="ltr">${c[3].toFixed(2)}, ${c[4].toFixed(2)}</span></button>`).join(''):`<p class="note">${TV('pl_none')}</p>`):''}</div>
    <details class="card" style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">${TV('pl_coords')}</summary><input class="field" data-nm placeholder="${esc(TV('pl_name'))}" style="margin-top:8px"><div class="grid2" style="margin-top:8px"><input class="field" data-la inputmode="decimal" placeholder="${esc(TV('pl_lat'))}" dir="ltr"><input class="field" data-lo inputmode="decimal" placeholder="${esc(TV('pl_lng'))}" dir="ltr"></div><button class="btn w" data-save style="margin-top:8px">${TV('pl_save')}</button></details></div>`;
@@ -13529,7 +13533,7 @@ SCREENS.sanad=(el)=>{
       ?L('سند متوقف: الصوت والرمز معطّلان. اختر «بلا وجه» أو «صوت فقط» أعلاه للتفعيل.','SANAD is off: voice and avatar are disabled. Choose Faceless or Voice-only above to enable.')
       :(sanadStatus||(!SR?L('الإدخال الصوتي غير متاح في هذا المتصفح. اكتب أمرك أو اختر اقتراحًا.','Voice input is unavailable in this browser. Type a command or pick a suggestion.'):''));
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">
-      ${title(L('سند — مساعد التنقل','SANAD — Offline Helper'),L('حتمي ومحلي بالكامل · دون اتصال أو خادم','Deterministic & local · no server or AI'))}
+      ${title(L('سند — مساعد التنقل','SANAD — Offline Helper'),L('يعمل على جهازك دون اتصال','Works on your device, even offline'))}
       <div class="card noshx" data-sanad-controls>
         <div class="eyebrow" style="margin-bottom:8px">${L('عرض سند والصوت','SANAD display & voice')}</div>
         <div class="chips" role="group" aria-label="${L('عرض سند والصوت','SANAD display & voice')}" style="flex-wrap:wrap;gap:6px">
@@ -13697,7 +13701,7 @@ function fontsCard(){ const F=FD||(FD={...S.fonts,fs:S.fs}), ch=(k,list)=>`<div 
    ${rng('qs',L('سُمك خط القرآن','Qur’an text weight'),0,6,1,v=>num(v))}
    <div class="grid2" style="margin-top:10px"><button class="btn" data-fapply ${changed?'':'disabled style="opacity:.5"'}>${L('تطبيق','Apply')}</button><button class="btn s2" data-fcancel>${changed?L('تراجع','Undo'):L('الافتراضي','Defaults')}</button></div>
    ${qbSettingsHTML()}
-   <button type="button" class="btn s2 w" data-goto="fonts" style="margin-top:10px;min-height:44px">${ic('type',16)} ${L('فتح استوديو الخطوط والنطق الكامل (#fonts)','Open full Fonts & Pronunciation Studio (#fonts)')}</button>
+   <button type="button" class="btn s2 w" data-goto="fonts" style="margin-top:10px;min-height:44px">${ic('type',16)} ${L('فتح استوديو الخطوط والنطق','Open Fonts & Pronunciation Studio')}</button>
    <p class="note" style="margin-top:8px">${L('خطوط القرآن KFGQPC Hafs وDigitalKhatt وme_quran من حزمة QUL.','Qur’an fonts KFGQPC Hafs, DigitalKhatt and me_quran come from the QUL bundle.')}</p></div>`; }
 function fontPreview(){ const F=FD, c=document.querySelector('[data-fpv]'); if(!F||!c) return; const u=c.querySelector('[data-pv-ui]'), r=c.querySelector('[data-pv-ar]'), q=c.querySelector('[data-pv-q]');
   u.style.fontFamily=F.ui?`'${F.ui}',system-ui`:''; u.style.fontWeight=F.w; u.style.fontSize=(15*F.z/100)+'px';
@@ -15635,7 +15639,7 @@ function khOpeningAyahs(pg,max=2){
   if(!(D&&D.length)) return '';
   const vs=(window.MUSHAF_META&&typeof pageVerses==='function')?pageVerses(pg):[];
   const list=vs.length?vs.slice(0,max):(()=>{ const a=khPageBounds(pg); return [[a.s,a.v]]; })();
-  const txt=list.map(([s,v])=>D[s-1]&&D[s-1][4]&&D[s-1][4][v-1]?D[s-1][4][v-1][0]:'').filter(Boolean).join(' ۝ ');
+  const txt=list.map(([s,v])=>D[s-1]&&D[s-1][4]&&D[s-1][4][v-1]?D[s-1][4][v-1][0]+AYEND(v):'').filter(Boolean).join(' ');
   return txt.length>150?txt.slice(0,148).trim()+'…':txt;
 }
 function khBoundaryEnds(kind){
@@ -16117,12 +16121,12 @@ SCREENS.itafsir=async(el,p={})=>{ await ensureQuran(); if(cur.r!=='itafsir') ret
 
 /* ── inspiration: a calm deck of ayahs by theme (same reviewed references as "How do you feel?") ── */
 SCREENS.inspire=async(el,p={})=>{ await ensureQuran(); if(cur.r!=='inspire') return; const V=S.insp=S.insp||[], f=p.f||'all', refs=f==='saved'?V.slice():FEEL.filter(x=>f==='all'||x.id===f).flatMap(x=>x.v), seen=new Set(), list=refs.filter(r=>!seen.has(r)&&seen.add(r)), A=(window.ART||[]).filter(a=>a.src); if(f==='all'){ const o=new Date().getDate()%Math.max(1,list.length); list.push(...list.splice(0,o)); }
-  const card=(r,i)=>{ const ps=parseRef(r), [s,v]=ps[0], a=A.length?A[(i*5+new Date().getDate())%A.length]:null, on=V.includes(r); return `<section class="insc" style="${a?`background-image:linear-gradient(rgba(5,10,24,.45),rgba(5,10,24,.72)),url('${a.src}')`:'background:var(--cardSolid)'}"><p class="ar">${ps.map(([x,y])=>esc(D[x-1][4][y-1][0])).join(' ۝ ')}</p>${S.lang==='ar'?'':`<p class="intr" ${trAttr()}>${ps.map(([x,y])=>esc(trT(x,y))).join(' ')}</p>`}<b>${esc(D[s-1][rtl()?0:1])} ${esc(r)}</b><div class="row"><button class="ib ${on?'on':''}" data-isv="${r}" aria-pressed="${on}" aria-label="${L('حفظ','Save')}">${ic('heart',20)}</button><button class="ib" data-ish="${r}" aria-label="${T('share')}">${ic('share',20)}</button><button class="btn sm" data-goto="reader" data-p='{"s":${s},"v":${v}}'>${L('افتح في القرآن','Open in the Qur’an')}</button></div></section>`; };
+  const card=(r,i)=>{ const ps=parseRef(r), [s,v]=ps[0], a=A.length?A[(i*5+new Date().getDate())%A.length]:null, on=V.includes(r); return `<section class="insc" style="${a?`background-image:linear-gradient(rgba(5,10,24,.45),rgba(5,10,24,.72)),url('${a.src}')`:'background:var(--cardSolid)'}"><p class="ar">${ps.map(([x,y])=>esc(D[x-1][4][y-1][0])+AYEND(y)).join(' ')}</p>${S.lang==='ar'?'':`<p class="intr" ${trAttr()}>${ps.map(([x,y])=>esc(trT(x,y))).join(' ')}</p>`}<b>${esc(D[s-1][rtl()?0:1])} ${esc(r)}</b><div class="row"><button class="ib ${on?'on':''}" data-isv="${r}" aria-pressed="${on}" aria-label="${L('حفظ','Save')}">${ic('heart',20)}</button><button class="ib" data-ish="${r}" aria-label="${T('share')}">${ic('share',20)}</button><button class="btn sm" data-goto="reader" data-p='{"s":${s},"v":${v}}'>${L('افتح في القرآن','Open in the Qur’an')}</button></div></section>`; };
   el.innerHTML=`<div class="insw"><div class="insh"><button class="ib" data-iback aria-label="${L('رجوع','Back')}"><span class="flip">${ic('back',20)}</span></button><div class="chips" style="flex-wrap:nowrap;overflow-x:auto">${[['all',L('الكل','All')],['saved',L('المحفوظ','Saved')],...FEEL.map(x=>[x.id,TV('f_'+x.id)])].map(([k,n])=>`<button class="chip ${f===k?'on':''}" data-goto="inspire" data-p='{"f":"${k}"}'>${esc(n)}</button>`).join('')}</div></div><div class="insd">${list.map(card).join('')}<section class="insc end"><p>${list.length?L('هذا كل ما هنا. عد إلى وردك متى شئت.','That is everything here. Return to your reading whenever you like.'):L('لم تحفظ آيات بعد.','You have not saved any ayahs yet.')}</p><button class="btn" data-goto="quran">${T('quran')}</button></section></div></div>`;
   /* long verses: shrink the text until Save, Share and Open sit above the tab bar; still too long, the card scrolls */
   const fit=()=>{ const d=$('.insd',el); if(!d||!d.isConnected) return; const nav=$('#nav'), lim=(nav&&nav.offsetHeight?nav.getBoundingClientRect().top:innerHeight)-d.getBoundingClientRect().top-16; d.style.scrollSnapType='y proximity'; d.querySelectorAll('.insc:not(.end)').forEach(c=>{ c.style.paddingBottom='96px'; const ps=[...c.querySelectorAll('p')], base=ps.map(x=>{ x.style.fontSize=''; return parseFloat(getComputedStyle(x).fontSize); }), row=c.querySelector('.row'); for(let k=.95;k>=.6&&row.getBoundingClientRect().bottom-c.getBoundingClientRect().top>lim;k-=.05) ps.forEach((x,i)=>x.style.fontSize=Math.max(i?13:18,base[i]*k)+'px'); }); };
   fit(); document.fonts&&document.fonts.ready.then(fit);
-  $('[data-iback]',el).onclick=()=>back(); el.onclick=e=>{ const a=e.target.closest('[data-isv]'), h=e.target.closest('[data-ish]'); if(a){ const r=a.dataset.isv, i=V.indexOf(r); i<0?V.unshift(r):V.splice(i,1); save(); hapt(10); a.classList.toggle('on',i<0); a.setAttribute('aria-pressed',i<0); toast(i<0?T('saved'):L('أُزيلت من المحفوظ','Removed from saved')); } if(h){ const ps=parseRef(h.dataset.ish); shareCard({ar:ps.map(([x,y])=>D[x-1][4][y-1][0]).join(' ۝ '),en:S.lang==='ar'?'':ps.map(([x,y])=>trT(x,y)).join(' '),ref:`${D[ps[0][0]-1][1]} ${h.dataset.ish}`}); } }; };
+  $('[data-iback]',el).onclick=()=>back(); el.onclick=e=>{ const a=e.target.closest('[data-isv]'), h=e.target.closest('[data-ish]'); if(a){ const r=a.dataset.isv, i=V.indexOf(r); i<0?V.unshift(r):V.splice(i,1); save(); hapt(10); a.classList.toggle('on',i<0); a.setAttribute('aria-pressed',i<0); toast(i<0?T('saved'):L('أُزيلت من المحفوظ','Removed from saved')); } if(h){ const ps=parseRef(h.dataset.ish); shareCard({ar:ps.map(([x,y])=>D[x-1][4][y-1][0]+AYEND(y)).join(' '),en:S.lang==='ar'?'':ps.map(([x,y])=>trT(x,y)).join(' '),ref:`${D[ps[0][0]-1][1]} ${h.dataset.ish}`}); } }; };
 
 /* ── Qur'an search by exact words, word forms, or root; choose where to look ── */
 SCREENS.qsearch=async(el,p={})=>{ const st=el._q=el._q||{m:'exact',w:'ar',s:0,q:p.q||''}; await ensureQuran(); if(cur.r!=='qsearch') return;
@@ -16339,7 +16343,7 @@ function mshFit(el){ if(!window.MSB||el.querySelector('.mshb')) return; const st
   else if(gb){ gb.insertAdjacentHTML('afterend',`<div class="mshr">${mshBtn()}</div>`); if(mshOn()){ const f=()=>{ if(gb.isConnected) mshDraw(gb,'g'+S.gb.i,S.gb.n,(GB_PH[S.gb.i]||GB_PH[0])[2],S.gb.total); }; f(); el.addEventListener('click',e=>{ if(e.target.closest('[data-gtap]')) f(); }); } } }
 
 /* ── 3.1.0: Riyad al-Muslim (رياض المسلم) — ATHAR's social page. Daily posts come from the app's own sourced content; what the user writes stays on the device until they share it. No invented people, likes or counts. ── */
-Object.assign(STR.en,{tab_riyad:'Riyad'}); Object.assign(STR.ar,{tab_riyad:'رياض المسلم'}); if(STR.ur) STR.ur.tab_riyad='ریاض'; if(STR.id) STR.id.tab_riyad='Riyad';
+Object.assign(STR.en,{tab_riyad:'Riyad'}); Object.assign(STR.ar,{tab_riyad:'رياض'}); if(STR.ur) STR.ur.tab_riyad='ریاض'; if(STR.id) STR.id.tab_riyad='Riyad';
 const RIYAD_LINKS=[]; /* official ATHAR accounts, e.g. ['Instagram','https://…']; the row stays hidden while this is empty */
 const ryS=()=>S.riyad=S.riyad||{sv:{},mine:[]}, RY_K=()=>({kh:L('خاطرة','Reflection'),du:L('دعاء','Du‘a'),sh:L('شكر','Gratitude'),fa:L('فائدة','Benefit')});
 const ryDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -16369,7 +16373,7 @@ SCREENS.riyad=(el,q)=>{ const R=ryS(), f=q.f||'all', P=ryPosts(), K=RY_K(), mine
   const L1=f==='mine'?mine:f==='saved'?Object.values(R.sv):P; const story=(g,i,l,pp)=>`<button data-goto="${g}" ${pp?`data-p='${pp}'`:''}><i><img src="art/env/i-${i}.webp" alt=""></i><span>${l}</span></button>`;
   el.innerHTML=`<div class="scr riyad" style="padding-bottom:120px">${title(L('رياض المسلم','Riyad al-Muslim'),L('خير كل يوم، تقرؤه وتشاركه','Something good each day, to read and pass on'))}
    <div class="card note" data-ry-priv style="padding:10px 14px;margin:0 0 10px">${L('على هذا الجهاز حتى تتوفر الحسابات والإشراف.','On this device until accounts + moderation live.')}</div>
-   <div class="card note" data-ry-r2-gate style="padding:10px 14px;margin:0 0 10px;background:var(--soft)">${L('رياض R1 حديقة منتقاة محلية وخاصة من محتوى التطبيق الموثّق فقط (بلا قنوات مخترعة ولا عدّادات وهمية). المجتمع العام R2 مقفل بانتظار الإشراف وسلامة الأطفال وFirebase.','Riyad R1 is a local, private curated garden from existing in-app sourced content only (no invented channels or fake counts). R2 community/public feeds remain gated (moderation, child-safety & Firebase).')}</div>
+   <div class="card note" data-ry-r2-gate style="padding:10px 14px;margin:0 0 10px;background:var(--soft)">${L('يعرض رياض اليوم محتوى موثّقًا من داخل التطبيق فقط، ويبقى ما تكتبه على جهازك.','Riyad shows sourced content from inside ATHAR only, and what you write stays on your device.')}</div>
    <div class="ryquick" role="navigation" aria-label="${L('أقسام رياض المسلم','Riyad sections')}"><button type="button" class="btn s2 sm" data-goto="profile" style="min-height:44px">${L('الملف الشخصي','Profile')}</button><button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات والفيديو','Cards & Video Studio')}</button><button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button><button type="button" class="btn s2 sm" data-goto="widgets" style="min-height:44px">${L('الأدوات المصغّرة','Widgets')}</button><button type="button" class="btn s2 sm" data-goto="reels" style="min-height:44px">${L('بطاقات هادئة (ريلز)','Calm Reels')}</button><button type="button" class="btn s2 sm" data-goto="stream" style="min-height:44px">${L('بث التلاوة','Recitation Stream')}</button><button type="button" class="btn s2 sm" data-goto="boards" style="min-height:44px">${L('لوحتي الخاصة','Private Boards')}</button></div>
    <div class="rystory">${story('moods','dua',L('دعاء','Du‘a'))}${story('gcat','hadith',L('حديث','Hadith'),'{"c":"hadith"}')}${story('sunnahs','sunnah',L('سنة','Sunnah'))}${story('prayfor','prayer',L('ادعُ لغيرك','Pray for others'))}${story('race','tasbih',L('تحديات','Challenges'))}${story('greet','calendar',L('بطاقات','Cards'))}${story('gift','zakat',L('إهداء','Gift'))}</div>
    <div class="card rynew noshx">
@@ -16845,12 +16849,12 @@ SCREENS.widgets=(el)=>{
     const wContract=getWidgetState(new Date(),(S.loc&&S.locSet)?{lat:S.loc.lat,lng:S.loc.lng,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}:null,{method:S.method,asrHanafi:!!S.asrHanafi,highLat:S.highLat||'',iqamahOffsets:S.iqamahOff||{},hijriOff:S.hijriOff||0});
     const wContractLine=wContract.locationSet&&wContract.nextPrayer?`${L('الصلاة القادمة','Next prayer')}: ${T(wContract.nextPrayer.id)} · ${num(wContract.nextPrayer.countdownMin)} ${L('د','min')} (${L('آية اليوم','Ayah of day')} ${num(wContract.ayahOfDay.s)}:${num(wContract.ayahOfDay.v)})`:`${L('الموقع غير محدّد — لا أوقات صلاة وهمية','Location not set — no simulated prayer times')} · ${L('آية اليوم','Ayah of day')} ${num(wContract.ayahOfDay.s)}:${num(wContract.ayahOfDay.v)}`;
     el.innerHTML=`<div class="scr wg-scr" style="padding-bottom:120px">
-      ${title(L('الأدوات المصغّرة (معاينة ويب/PWA)','Widgets (Web/PWA preview)'),L('بديل ويب محلي — ليست أدوات iOS/Android/Watch أصلية','Local web fallback — NOT native iOS/Android/Watch widgets'))}
+      ${title(L('الأدوات المصغّرة','Widgets'),L('بطاقات سريعة لما تحتاجه الآن','Quick cards for what you need now'))}
       <div class="card note" data-wg-contract style="margin-bottom:8px">${esc(wContractLine)}</div>
       <div class="card wg-honest">
-        <b>${L('حالة التطوير الصريحة','Honest status')}</b>
-        <p class="note" style="margin:6px 0">${L('الأدوات الأصلية للشاشة الرئيسية والقفل والساعة لا تزال مقفلة (توقيع/متاجر/موافقة المالك).','Native home, lock-screen & watch widgets remain gated (signing/stores/owner approval).')}</p>
-        <p class="note" style="margin:0">${L('الخصوصية: كل البيانات محلية على جهازك فقط — لا إعلانات، لا اشتراك، لا تتبّع.','Privacy: local on this device only — no ads, no paywall, no tracking.')} · <code style="font-size:12px">docs/WIDGETS-NATIVE-GATED.md</code></p>
+        <b>${L('على شاشة هاتفك','On your home screen')}</b>
+        <p class="note" style="margin:6px 0">${L('أضف أثر إلى الشاشة الرئيسية (في آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وفي أندرويد: القائمة ثم «تثبيت») لتفتح هذه البطاقات بلمسة. أدوات الشاشة الرئيسية الحقيقية تأتي مع تطبيق الهاتف.','Add ATHAR to your home screen (iPhone: Share, then Add to Home Screen; Android: menu, then Install) to open these cards in one tap. Real home-screen widgets come with the phone app.')}</p>
+        <p class="note" style="margin:0">${L('كل شيء يبقى على جهازك، بلا إعلانات ولا تتبّع.','Everything stays on your device, with no ads or tracking.')}</p>
       </div>
 
       <div class="card">
@@ -17402,7 +17406,7 @@ SCREENS.studio=(el,q)=>{
   const SIZES={'1:1':{w:1080,h:1080,ar:'1/1'},'4:5':{w:1080,h:1350,ar:'4/5'},'9:16':{w:1080,h:1920,ar:'9/16'}};
 
   const AYAHS=[
-    {ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'For indeed, with hardship will be ease. Indeed, with hardship will be ease.',src:'Qur’an 94:5–6',s:94,v:5},
+    {ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٦﴾',en:'For indeed, with hardship will be ease. Indeed, with hardship will be ease.',src:'Qur’an 94:5–6',s:94,v:5},
     {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',en:'So remember Me; I will remember you. And be grateful to Me and do not deny Me.',src:'Qur’an 2:152',s:2,v:152},
     {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Unquestionably, by the remembrance of Allah hearts are assured.',src:'Qur’an 13:28',s:13,v:28},
     {ar:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',en:'And whoever relies upon Allah — then He is sufficient for him.',src:'Qur’an 65:3',s:65,v:3},
@@ -17421,7 +17425,7 @@ SCREENS.studio=(el,q)=>{
   ];
 
   const defCfg={
-    tab:(q&&q.tab)||'queue',
+    tab:(q&&q.tab)||'card',
     autoGen:true,
     lang:'auto',
     defaultTpl:'night',
@@ -17556,11 +17560,10 @@ SCREENS.studio=(el,q)=>{
   };
 
   const TABS=[
-    ['queue',L('قائمة اليوم','Today’s Queue')],
     ['card',L('البطاقة','Card Studio')],
     ['video',L('الفيديو','Video Studio')],
+    ['queue',L('قائمة اليوم','Today’s Queue')],
     ['drafts',L('المسودات','Drafts')],
-    ['autopost',L('النشر التلقائي (مقفول)','Auto-post (Gated)')],
     ['settings',L('الإعدادات','Settings')]
   ];
 
@@ -17601,7 +17604,7 @@ SCREENS.studio=(el,q)=>{
       </div>
       ${rows||`<div class="card note" style="text-align:center;padding:24px">${L('لا توجد عناصر اليوم. فعّل التوليد التلقائي من الإعدادات.','No items for today. Enable auto-generation in Settings.')}</div>`}
       <div class="card" style="margin-top:12px">
-        <div class="eyebrow">${L('سجل التدقيق المحلي (طوابع زمنية فقط)','Local audit log (timestamps only)')}</div>
+        <div class="eyebrow">${L('السجل','History')}</div>
         <div style="margin-top:6px">${auditRows||`<p class="note">${L('لا توجد أحداث بعد.','No events yet.')}</p>`}</div>
       </div>`;
   };
@@ -19162,7 +19165,7 @@ function n5PhaseCardHTML(){
         </div>`;
       }).join('')}
     </div>
-    <p class="note" data-n5-gate style="margin:8px 0 0;font-size:12px">${L('بطاقة ويب محلية — أدوات القفل والأنشطة الحية الأصلية مقفلة (التغليف الأصلي وتوقيع المتاجر).','Web/PWA live card — native lock-screen widgets & Live Activities remain gated (native packaging & store signing).')}</p>
+    <p class="note" data-n5-gate style="margin:8px 0 0;font-size:12px">${L('تُحدَّث هذه البطاقة داخل التطبيق. أدوات شاشة القفل تأتي مع تطبيق الهاتف.','This card updates inside the app. Lock-screen widgets come with the phone app.')}</p>
     <p class="note" data-wx-src-vis style="margin:4px 0 0;font-size:12px">${L('مصدر الطقس عند التفعيل: Open-Meteo (~10 كم، ليس قياسًا دقيقًا للموقع).','Weather source when enabled: Open-Meteo (~10 km approximate).')}</p>
   </div>`;
 }
@@ -19300,7 +19303,7 @@ function ryCreatorHTML(el){
   const ref=`${sName} ${num(st.s)}:${num(st.v)} · Tanzil`;
   return `<div class="card noshx" data-ry-card-creator style="margin:0 0 12px">
     <div class="between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">
-      <b>${L('صانع بطاقات الآيات (عربي أولًا)','AR-first Ayah Card Creator')}</b>
+      <b>${L('صانع بطاقات الآيات','Ayah card maker')}</b>
       <span class="chip" data-ry-card-priv style="min-height:28px;font-size:12px">🔒 ${L('خاص افتراضيًا','Private by default')}</span>
     </div>
     <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${RY_CREATOR_PRESETS.map(([ps,pv])=>`<button type="button" class="chip ${st.s===ps&&st.v===pv?'on':''}" data-ryc-pre="${ps}:${pv}" style="min-height:38px">${num(ps)}:${num(pv)}</button>`).join('')}</div>

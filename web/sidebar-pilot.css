@@ -662,3 +662,6 @@ html.elder-on .sb-item{min-height:64px}html.elder-on .sb-item-ico{width:52px;hei
 body.envt .fs-today .hero .fs-hero-acts .sb-trigger.sb-inline{color:var(--ink);background:color-mix(in srgb,var(--e-btn) 82%,transparent);border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
 @media (prefers-reduced-transparency:reduce){.sb-panel,html[dir="rtl"] .sb-panel,.qt-overlay{background:var(--sg)!important}}
 body.hc .sb-panel,body.hc .qt-overlay,body.hc .sb-item,body.hc .qt-tile{background:var(--sg);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 3.39.45: the page behind the open menu stays still (test finding M12) */
+html.sb-lock,html.sb-lock body,html.sb-lock #app{overflow:hidden!important;overscroll-behavior:none}
