@@ -1310,3 +1310,14 @@ html[dir="rtl"] .wg-szchips{-webkit-mask-image:linear-gradient(270deg,#000 88%,t
   .trk-week>.ib:first-child{order:1}.trk-range{display:block;order:2;align-self:center}.trk-week>.ib:last-of-type{order:3}
   .trk-days{order:4;flex:1 0 100%}
 }
+
+/* 3.39.45: Today in five blocks; the prayer row keeps only the times, the full table is in More for today */
+.scr.today5 > .tmore.t5-row .fs-ptbl > :nth-child(n+15){display:none}
+.today-more{padding:0;overflow:hidden}
+.today-more>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;min-height:44px}
+.today-more>summary::-webkit-details-marker{display:none}
+.today-more>summary::after{content:'▾';position:absolute;inset-inline-end:16px;margin-top:2px;opacity:.6}
+.today-more{position:relative}
+.today-more[open]>summary::after{content:'▴'}
+.today-more .t5-body{padding:0 10px 10px}
+.today-more .t5-body>.card,.today-more .t5-body>.tmore,.today-more .t5-body>.grid2{margin-left:0;margin-right:0}
