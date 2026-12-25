@@ -55,7 +55,7 @@
     // Quran & Hifz extras (4 -> total 10 with quran,mushaf,khatmah,hifz,listen,tafsir,translation,qiraat,fawasil,ocr-align)
     { id: 'tafsir',      route: 'qtafsir',   ar: 'التفسير',           en: 'Tafsir',           icn: '📜', icon: 'icon-tafsir-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'tafsir meaning تفسير معنى' },
     { id: 'translation', route: 'wbw',       ar: 'الترجمة والكلمات',   en: 'Translation',      icn: '🌐', icon: 'icon-translation-3d.webp',       cat: 'quran',     sec: 'quran',     syn: 'translation word by word ترجمة كلمة' },
-    { id: 'qiraat',      route: 'qiraat',    ar: 'القراءات (مسودة)',  en: 'Qira’at (Draft)',  icn: '📚', icon: 'icon-qiraat-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش', badge: 'draft' },
+    { id: 'qiraat',      route: 'qiraat',    ar: 'القراءات',  en: 'Qira’at',  icn: '📚', icon: 'icon-qiraat-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش', badge: null },
     { id: 'fawasil',     route: 'fawasil',   ar: 'الفواصل والعلامات', en: 'Fawasil',          icn: '🔖', icon: 'icon-fawasil-3d.webp',           cat: 'quran',     sec: 'quran',     syn: 'fawasil bookmark ribbon فواصل علامة' },
     { id: 'ocr-align',   route: 'qalign',    ar: 'المسح الضوئي OCR',  en: 'OCR Align',        icn: '⌁',  icon: 'icon-ocr-align-3d.webp',         cat: 'tools',     sec: 'quran',     syn: 'ocr scan align مسح ضوئي' },
     // Prayer & Daily extra (1 -> giving)
@@ -340,7 +340,7 @@
     if (/^(riyad|profile|studio|dawah)$/.test(r)) return t('رياض المسلم', 'Riyad al-Muslim');
     if (r === 'more') return t('المزيد', 'More');
     if (/^(hadith|library)$/.test(r)) return t('الحديث والمكتبة', 'Hadith & Library');
-    if (r === 'qiraat') return t('القراءات (مسودة)', 'Qira’at (Draft)');
+    if (r === 'qiraat') return t('القراءات', 'Qira’at');
     if (r === 'settings') return t('الإعدادات', 'Settings');
     // never show a raw route name: use the page's own heading, or a plain word
     const h = document.querySelector('#app .title h1, #app h1');
@@ -369,12 +369,12 @@
           ]},
           { id: 'audio', lbl: t('الصوت والمزيد', 'AUDIO + MORE'), items: [
             ['audio', t('القرّاء والصوت', 'Reciters · Audio'), '🎧', null, 'icon-reciters.webp'],
-            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚', null, 'icon-qiraat.webp'],
+            ['qiraat', t('القراءات', 'Qira’at'), '📚', null, 'icon-qiraat.webp'],
             ['downloads', t('التنزيلات', 'Downloads'), '⬇', null, 'icon-downloads.webp'],
             ['readprefs', t('إعدادات القرآن', 'Qur’an settings'), '⚙', null, 'icon-quran-settings.webp']
           ]}
         ],
-        foot: t('نص القرآن: تنزيل (CC BY 3.0). القراءات مسودة.', 'Qur’an: Tanzil (CC BY 3.0). Qira’at draft.')
+        foot: t('نص القرآن: تنزيل (CC BY 3.0). ', 'Qur’an: Tanzil (CC BY 3.0). ')
       };
     }
     if (/^(reader|printed|spread|majeed|tayiba)$/.test(r)) {
@@ -398,10 +398,10 @@
             ['audio', t('تشغيل وتكرار', 'Play · Repeat ayah'), '▶', null, 'icon-repeat-ayah.webp'],
             ['audio', t('القارئ', 'Reciter'), '🎧', null, 'icon-reciter.webp'],
             ['studio', t('مشاركة ونسخ', 'Share · Copy ayah'), '▣', null, 'icon-share-ayah.webp'],
-            ['qiraat', t('القراءات (مسودة)', 'Qira’at (Draft)'), '📚', null, 'icon-qiraat.webp']
+            ['qiraat', t('القراءات', 'Qira’at'), '📚', null, 'icon-qiraat.webp']
           ]}
         ],
-        foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. القراءات مسودة.', 'Hold header for labels. Qira’at draft.')
+        foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. ', 'Hold header for labels. ')
       };
     }
     return {
@@ -687,7 +687,7 @@
           <span class="qt-ui-pill" data-icon="icon-quick-tools-3d.webp"><span class="ico3d-sm">${icoHtml('icon-quick-tools-3d.webp', '✦')}</span> ${t('أدوات سريعة', 'Quick Tools')}</span>
         </div>
 
-        <div class="qt-foot">${t('اضغط مطوّلًا على أي أداة لتثبيتها في المفضّلة. القراءات مسودة. المشاركة العامة مقيّدة. لا إعلانات أو اشتراكات.', 'Long-press any tool to pin/unpin Favourite. Qira’at draft. Public sharing gated. No ads or paywalls.')}</div>
+        <div class="qt-foot">${t('اضغط مطوّلًا على أي أداة لتثبيتها في المفضّلة.  المشاركة العامة مقيّدة. لا إعلانات أو اشتراكات.', 'Long-press any tool to pin/unpin Favourite.  Public sharing gated. No ads or paywalls.')}</div>
       </div>
     `;
 

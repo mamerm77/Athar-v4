@@ -148,7 +148,7 @@ SCREENS.qiraat = el => {
   ${tile('qtimed', {}, 'play', L('التلاوات الموقوتة', 'Timed recitations'), L('الآية وحدها بكل رواية، والمتابعة، والحفظ دون اتصال', 'One ayah in every riwayah, follow-along and offline saving'))}
   ${tile('qlisten', {}, 'headphones', L('استمع بالروايات والقراءات', 'Listen by riwayah'), L('قرّاء متقنون لكل رواية متاحة', 'Expert reciters for every riwayah available'))}
   ${tile('qmutoon', {}, 'library', L('متون القراءات والتجويد', 'Mutoon of qiraʾat and tajweed'), L('الشاطبية، الدرة، الطيبة، الجزرية، التحفة · مع وضع الحفظ', 'ash-Shatibiyyah, ad-Durrah, at-Tayyibah, al-Jazariyyah, at-Tuhfah · with a memorising mode'))}
-  ${tile('qpath', {}, 'sparkle', L('منهج دراسة القراءات (مسودة)', 'Qiraʾat study path (Draft)'), L('طلب العلم: من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين (ليست إجازة)', 'Seeking knowledge: from tajweed to the major ten, with a local 20-riwayat study checklist (not an ijaza)'))}
+  ${tile('qpath', {}, 'sparkle', L('منهج دراسة القراءات', 'Qiraʾat study path (Draft)'), L('طلب العلم: من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين (ليست إجازة)', 'Seeking knowledge: from tajweed to the major ten, with a local 20-riwayat study checklist (not an ijaza)'))}
   ${tile('qlib', {}, 'book', L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة: النشر، التيسير، إبراز المعاني، غاية النهاية وغيرها', 'Classical books: an-Nashr, at-Taysir, Ibraz al-Maʿani, Ghayat an-Nihayah and more'))}
   ${tile('qsrc', {}, 'flag', L('المصادر والتراخيص', 'Sources and licences'), L('من أين جاء كل نص وتسجيل', 'Where every text and recording comes from'))}
   ${LICENCE()}${DRAFT()}</div>`;
