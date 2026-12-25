@@ -7386,7 +7386,7 @@ SCREENS.riyad=(el,q)=>{ const R=ryS(), f=q.f||'all', P=ryPosts(), K=RY_K(), mine
    if(b=g('data-ryre')){ const p=[...P,...Object.values(R.sv)].find(z=>z.id===b.dataset.ryre); if(p){ R.re=p.t+(p.ref&&p.ref.length<60?' · '+p.ref:''); save(); render(); $('#app').scrollTop=0; $('[data-ryt]',el).focus(); } return; }
    if(b=g('data-rydel')){ const i=R.mine.findIndex(z=>z.id===b.dataset.rydel); if(i<0) return; const [x]=R.mine.splice(i,1); const wasSv=R.sv[x.id]; delete R.sv[x.id]; save(); keep(); undoBar(L('حُذفت','Deleted'),()=>{ R.mine.splice(i,0,x); if(wasSv) R.sv[x.id]=wasSv; save(); if(cur.r==='riyad') render(); }); } }; };
 P280.unshift((()=>{ const a=['riyad','flower']; Object.defineProperty(a,2,{get:()=>L('رياض المسلم','Riyad al-Muslim'),enumerable:true}); return a; })());
-Object.assign(window.__athar2,{mshPicker,ryPosts}); if(['riyad','dhikr','tasbih','gbeads','today'].includes(cur.r)) render(); else renderNav();
+Object.assign(window.__athar2,{mshPicker,ryPosts}); window.__athar2.toolTree=(...a)=>toolTree(...a); if(['riyad','dhikr','tasbih','gbeads','today'].includes(cur.r)) render(); else renderNav();
 
 /* 3.39.45: Riyad shows its daily feed first; the composer, the card maker and the note move below it */
 { const a=SCREENS.riyad; SCREENS.riyad=(el,q)=>{ const x=a(el,q); const sc=el.querySelector('.scr.riyad'); if(sc&&(!q||!q.f||q.f==='all')) ['.rynew','[data-ry-card-creator]','[data-ry-r2-gate]'].forEach(sel=>{ const n=sc.querySelector(':scope > '+sel); if(n) sc.appendChild(n); }); return x; }; }
@@ -7727,12 +7727,27 @@ function ryCreatorHTML(el){
 /* ───────── Brief 155 N8: Hifz Companion LOCAL (#hifzcomp) ───────── */
 SCREENS["hifzcomp"]=lazyScreen("chunk-plans.js","hifzcomp");
 
+/* 3.39.45: the Living Tree sidebar reads the same grouped tool list the More page shows ("Show all tools"),
+   plus every other screen, so no screen is left without a way in */
+function toolTree(){ const d=document.createElement('div'); d._all=true; const prev=cur; let groups=[];
+  try{ SCREENS.more(d,{}); const ml=d.querySelector('[data-ml]'); let g=null;
+    (ml?[...ml.querySelectorAll('.eyebrow,[data-goto]')]:[]).forEach(n=>{ if(n.classList.contains('eyebrow')&&!n.hasAttribute('data-goto')){ g={id:'g'+groups.length,label:n.textContent.trim(),items:[]}; groups.push(g); return; } if(!g){ g={id:'g0',label:L('الأدوات','Tools'),items:[]}; groups.push(g); } const r=n.dataset.goto; let p={}; try{ p=n.dataset.p?JSON.parse(n.dataset.p):{}; }catch(_){ } const lbl=(n.getAttribute('aria-label')||n.innerText||r).trim().split('\n')[0]; if(r&&!g.items.some(x=>x.r===r)) g.items.push({r,p,label:lbl}); });
+  }catch(e){ console.warn('toolTree',e); } cur=prev;
+  const seen=new Set(groups.flatMap(g=>g.items.map(x=>x.r))); const C20=(window.__atharCanonical20||[]).map(x=>x.route); C20.forEach(r=>seen.add(r));
+  const skip=new Set(['notfound','home','today','onboard','welcome','more']);
+  const rest=Object.keys(SCREENS).filter(r=>!seen.has(r)&&!skip.has(r)&&!CHILD_PAGES.test(r));
+  if(rest.length) groups.push({id:'gx',label:L('صفحات أخرى','Other pages'),items:rest.map(r=>({r,p:{},label:routeLabel(r)}))});
+  return groups.filter(g=>g.items.length); }
+function routeLabel(r){ const D0=(typeof DEST!=='undefined'?DEST:[]).find(d=>d[0]===r); if(D0) return T(D0[1]); return (ROUTE_NAMES[r]?L(ROUTE_NAMES[r][0],ROUTE_NAMES[r][1]):r); }
+const ROUTE_NAMES={'mosques': ['المساجد والفن','Mosques & art'], 'dhikr': ['أثر: الذكر في مكان واحد','Athar dhikr hub'], 'ruqyah': ['الرقية','Ruqyah'], 'forbidden': ['أوقات النهي','Forbidden prayer times'], 'packs': ['حزم المحتوى','Content packs'], 'batt': ['البطارية والأداء','Battery and performance'], 'trace': ['تتبّع الحروف','Letter tracing'], 'glib': ['المكتبة الذهبية','Golden library'], 'gcat': ['أقسام المكتبة','Library sections'], 'gbadges': ['الأوسمة الذهبية','Golden badges'], 'qdrill': ['تدريب القراءات','Qiraʾat practice'], 'mushaf': ['المصحف','Mushaf']};
+/* pages opened from inside another page with a chosen item (a book, a verse, a qira'a, a Riyad post); they are not listed on their own */
+const CHILD_PAGES=/^(ry[a-z]+|me|gbook|gplayer|gvideo|greciter|goldenr|goldenOld|gx|wbw|root|qlex|sinfo|qtafsir|find|spread|q(imam|read|cmp|diff|listen|mutoon|matn|lib|binfo|book|src|conv|sim|bm|find|timed|sci|pages|mushafs))$/;
 /* 3.39.45: More shows its tools first; the Sakinah, wudu and du'a-by-moment cards follow below them */
 { const a=SCREENS.more; SCREENS.more=(el,p)=>{ const x=a(el,p); try{ const sc=el.querySelector('.scr'), pin=sc&&sc.querySelector('[data-mpin]'); if(pin&&!pin.dataset.moved){ pin.dataset.moved='1'; const head=document.createElement('div'); head.className='eyebrow'; head.style.margin='18px 4px 6px'; head.textContent=L('بطاقات سريعة','Quick cards'); pin.prepend(head); (pin.parentNode===sc?sc:pin.parentNode).appendChild(pin); } }catch(e){} return x; }; }
 /* 3.39.45: the Prayer tab's Times page shows the times, marking and the week; alerts and the calculation method
    move into one "Prayer settings" section that opens in place (alerts also have their own tab) */
 { const a=SCREENS.prayers; SCREENS.prayers=(el,p)=>{ const x=a(el,p); try{ prayerSettingsFold(el); }catch(e){ console.warn('prset',e); } return x; }; }
-Object.assign(XL.ur,{'Quick cards':'فوری کارڈ','Prayer settings':'نماز کی ترتیبات','Alerts, calculation method, adjustments and high latitudes':'اطلاعات، حساب کا طریقہ، منٹوں کی تبدیلی اور بلند عرض البلد'}); Object.assign(XL.id,{'Quick cards':'Kartu cepat','Prayer settings':'Pengaturan salat','Alerts, calculation method, adjustments and high latitudes':'Pengingat, metode hitung, penyesuaian dan lintang tinggi'});
+Object.assign(XL.ur,{'Other pages':'دیگر صفحات','Quick cards':'فوری کارڈ','Prayer settings':'نماز کی ترتیبات','Alerts, calculation method, adjustments and high latitudes':'اطلاعات، حساب کا طریقہ، منٹوں کی تبدیلی اور بلند عرض البلد'}); Object.assign(XL.id,{'Other pages':'Halaman lain','Quick cards':'Kartu cepat','Prayer settings':'Pengaturan salat','Alerts, calculation method, adjustments and high latitudes':'Pengingat, metode hitung, penyesuaian dan lintang tinggi'});
 function prayerSettingsFold(el){ const sc=el.querySelector('.scr')||el; if(sc.querySelector('[data-prset]')) return;
   const want=[T('al_title'),T('method')]; const cards=[...sc.children].filter(n=>{ const e=n.querySelector&&n.querySelector(':scope > .eyebrow, :scope > .between > .eyebrow'); return e&&want.includes(e.textContent.trim()); });
   if(!cards.length) return; const first=cards[0];

@@ -67,10 +67,10 @@
     { id: 'kids',          route: 'kids',    ar: 'الأطفال',           en: 'Kids',             icn: '☆',  icon: 'icon-kids-3d.webp',              cat: 'learn',     sec: 'learn',     syn: 'kids children qaida أطفال قاعدة' },
     { id: 'trace-writing', route: 'trace',   ar: 'التتبّع والخط',     en: 'Trace Writing',    icn: '✎',  icon: 'icon-trace-writing-3d.webp',     cat: 'learn',     sec: 'learn',     syn: 'trace writing calligraphy تتبع خط' },
     // Life & Community extras (5 -> dawah,channels,family-elder,group-khatmah,downloads-storage)
-    { id: 'dawah',             route: 'dawah',     ar: 'الدعوة (مقيّد)',      en: 'Dawah (Gated)',      icn: '✦',  icon: 'icon-dawah-3d.webp',             cat: 'community', sec: 'community', syn: 'dawah share دعوة', badge: 'gated' },
-    { id: 'channels',          route: 'riyad',     ar: 'القنوات (مقيّد)',     en: 'Channels (Gated)',   icn: '📺', icon: 'icon-channels-3d.webp',          cat: 'community', sec: 'community', syn: 'channels video قنوات', badge: 'gated', p: { tab: 'channels' } },
+    { id: 'dawah',             route: 'dawah',     ar: 'الدعوة والتعريف',      en: 'Dawah',      icn: '✦',  icon: 'icon-dawah-3d.webp',             cat: 'community', sec: 'community', syn: 'dawah share دعوة', badge: 'gated' },
+    { id: 'channels',          route: 'riyad',     ar: 'القنوات (قريبًا)',     en: 'Channels (soon)',   icn: '📺', icon: 'icon-channels-3d.webp',          cat: 'community', sec: 'community', syn: 'channels video قنوات', badge: 'gated', p: { tab: 'channels' } },
     { id: 'family-elder',      route: 'family',    ar: 'الأسرة وكبار السن',   en: 'Family / Elder',     icn: '♥',  icon: 'icon-family-elder-3d.webp',      cat: 'community', sec: 'community', syn: 'family elder large أسرة كبار السن' },
-    { id: 'group-khatmah',     route: 'gkhatmah',  ar: 'ختمة جماعية (مقيّد)', en: 'Group Khatmah',      icn: '👥', icon: 'icon-group-khatmah-3d.webp',     cat: 'community', sec: 'community', syn: 'group khatmah circles ختمة جماعية', badge: 'gated' },
+    { id: 'group-khatmah',     route: 'gkhatmah',  ar: 'ختمة جماعية', en: 'Group Khatmah',      icn: '👥', icon: 'icon-group-khatmah-3d.webp',     cat: 'community', sec: 'community', syn: 'group khatmah circles ختمة جماعية', badge: 'gated' },
     { id: 'downloads-storage', route: 'downloads', ar: 'التنزيلات والتخزين',  en: 'Downloads',          icn: '⬇',  icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     sec: 'tools',     syn: 'downloads storage offline تنزيلات تخزين' }
   ];
 
@@ -261,6 +261,30 @@
     };
   }
 
+  /* 3.39.45 Living Tree: every other screen as a leaf on a branch (the same groups as More > Show all tools),
+     so no screen is left without a way in. Branches open and close, remember their state, and open by themselves
+     when a search finds something in them. */
+  let treeCache = null, treeLang = '';
+  const TREE_KEY = 'athar.sb.tree';
+  function treeOpen() { try { return JSON.parse(localStorage.getItem(TREE_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function setTreeOpen(id, on) { const o = treeOpen(); o[id] = on ? 1 : 0; try { localStorage.setItem(TREE_KEY, JSON.stringify(o)); } catch (_) {} }
+  function getTree() {
+    const lang = (window.__athar2 && window.__athar2.S && window.__athar2.S.lang) || 'en';
+    if (treeCache && treeLang === lang) return treeCache;
+    try { treeCache = (window.__athar2 && window.__athar2.toolTree) ? window.__athar2.toolTree() : []; } catch (_) { treeCache = []; }
+    treeLang = lang; return treeCache;
+  }
+  const escT = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function treeHtml(q, r) {
+    const canon = new Set(CANONICAL_20.map(x => x.route)); const open = treeOpen();
+    const groups = getTree().map(g => ({ ...g, items: g.items.filter(x => !canon.has(x.r) && (!q || (x.label + ' ' + x.r).toLowerCase().includes(q))) })).filter(g => g.items.length);
+    if (!groups.length) return '';
+    return `<div class="sb-tree" data-sb-tree><div class="sb-group-lbl">${t('كل الصفحات', 'Every page')}</div>${groups.map(g => {
+      const isOpen = q ? true : (open[g.id] === 1 || g.items.some(x => x.r === r));
+      return `<details class="sb-branch" data-sb-branch="${g.id}" ${isOpen ? 'open' : ''}><summary><span class="sb-branch-lbl">${escT(g.label)}</span><span class="sb-num">${g.items.length}</span></summary><div class="sb-leaves">${g.items.map(x => `<button type="button" class="sb-leaf${x.r === r ? ' active' : ''}" data-sb-go="${escT(x.r)}" data-sb-p='${escT(JSON.stringify(x.p || {}))}' aria-label="${escT(x.label)}"${x.r === r ? ' aria-current="page"' : ''}>${escT(x.label)}</button>`).join('')}</div></details>`;
+    }).join('')}</div>`;
+  }
+
   function renderPanel() {
     const r = routeName();
     const cfg = groupsFor(r);
@@ -313,6 +337,7 @@
           <div class="sb-group-lbl">${t('الأدوات الرئيسية', 'Main tools')}</div>
           <div class="sb-list">${filtered20.map(mkCanon).join('')}</div>
         </div>
+        ${treeHtml(q, r)}
       </div>
       <button type="button" class="sb-scroll-hint" data-sb-scroll="down" aria-label="${t('تمرير لأسفل', 'Scroll down')}">▼</button>
       ${cfg.foot ? `<div class="sb-foot">${cfg.foot}</div>` : ""}
@@ -357,6 +382,7 @@
       hd.onpointerup = clr; hd.onpointercancel = clr; hd.onpointerleave = clr;
     }
 
+    panel.querySelectorAll('[data-sb-branch]').forEach(d => d.addEventListener('toggle', () => { if (!railQuery.trim()) setTreeOpen(d.dataset.sbBranch, d.open); }));
     panel.querySelectorAll('[data-sb-go]').forEach(b => {
       let lp = null, suppressClick = false;
       b.onpointerdown = () => {

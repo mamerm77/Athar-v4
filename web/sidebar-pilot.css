@@ -671,3 +671,23 @@ html.sb-lock,html.sb-lock body,html.sb-lock #app{overflow:hidden!important;overs
 
 /* 3.39.45: quick-tools stat labels were 10.5 px and 4.47:1 on Night; now 12 px and a little closer to the main text colour */
 .qt-stat-k{font-size:12px;color:color-mix(in srgb,var(--ink) 35%,var(--ink2))}
+
+/* 3.39.45 Living Tree: branches of every page, and a lighter crystal glass (more of the page shows through) */
+.sb-tree{margin-top:10px}
+.sb-branch{border-radius:14px;margin:4px 0;background:color-mix(in srgb,var(--ink,#fff) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink,#fff) 10%,transparent)}
+.sb-branch>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;cursor:pointer;font-weight:700;font-size:14px}
+.sb-branch>summary::-webkit-details-marker{display:none}
+.sb-branch>summary::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--qt-gold,var(--accent));box-shadow:0 0 0 3px color-mix(in srgb,var(--qt-gold,var(--accent)) 25%,transparent);flex:none;transition:transform .2s}
+.sb-branch[open]>summary::before{transform:scale(1.25)}
+.sb-branch-lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-branch .sb-num{font-size:12px;opacity:.75;font-weight:600}
+.sb-leaves{display:flex;flex-direction:column;padding:0 6px 6px;margin-inline-start:14px;border-inline-start:2px solid color-mix(in srgb,var(--qt-gold,var(--accent)) 45%,transparent)}
+.sb-leaf{all:unset;box-sizing:border-box;display:block;min-height:44px;padding:11px 12px;border-radius:10px;font-size:14px;line-height:1.35;color:inherit;cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sb-leaf:hover,.sb-leaf:focus-visible{background:color-mix(in srgb,var(--ink,#fff) 10%,transparent)}
+.sb-leaf:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sb-leaf.active{background:color-mix(in srgb,var(--qt-gold,var(--accent)) 26%,transparent);font-weight:700}
+.sb-panel.sb-icon-min .sb-tree{display:none}
+.sb-panel,html[dir="rtl"] .sb-panel{background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 32%),color-mix(in srgb,var(--sg) 58%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7)}
+.sb-panel .sb-item-lbl,.sb-panel .sb-branch-lbl,.sb-panel .sb-leaf{text-shadow:0 1px 2px color-mix(in srgb,var(--sg) 70%,transparent)}
+@media (prefers-reduced-transparency:reduce){.sb-panel,html[dir="rtl"] .sb-panel{background:var(--sg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+body.hc .sb-panel{background:var(--sg)}
