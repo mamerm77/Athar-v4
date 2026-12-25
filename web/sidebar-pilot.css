@@ -633,3 +633,32 @@ html.elder-on .sb-item{min-height:64px}html.elder-on .sb-item-ico{width:52px;hei
 .sb-trigger.sb-inline{position:static;inset:auto;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;font-size:20px;border-radius:50%;color:var(--ink,#f4f2ec);background:var(--card,rgba(255,255,255,.08));border:1px solid var(--line,rgba(255,255,255,.18));box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .fs-hero-acts .sb-trigger.sb-inline{color:#fff;background:rgba(10,18,30,.56);border-color:rgba(255,255,255,.22)}
 .sb-trigger[hidden]{display:none!important}
+
+/* 3.39.44: side menu, quick tools and ⋮ take every colour from the page theme (--cardSolid, --ink, --ink2, --accent), like the
+   crystal bar, so they follow the sky and the chosen theme. White is used only for reflections. */
+:root{--sg:var(--cardSolid,var(--bg,#0d1f1b));--sg-edge:color-mix(in srgb,var(--ink,#f4f2ec) 16%,transparent);--sg-sheen:linear-gradient(165deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 48%,rgba(255,255,255,.11));--sg-hi:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.07);--glass-edge:var(--sg-edge)}
+.sb-panel,html[dir="rtl"] .sb-panel{color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 30%),color-mix(in srgb,var(--sg) 74%,transparent);border-inline-start-color:var(--sg-edge);box-shadow:0 0 44px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+.sb-scrim{background:color-mix(in srgb,var(--bg,#000) 46%,transparent)}
+.qt-overlay{color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 24%),linear-gradient(180deg,color-mix(in srgb,var(--bgTop,var(--bg)) 84%,transparent),color-mix(in srgb,var(--bg) 90%,transparent))}
+.sb-head,.qt-head{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent);border-bottom-color:var(--sg-edge)}
+.sb-foot,.qt-foot{border-top-color:var(--sg-edge)}
+.sb-item,.qt-tile,.qt-stat,.qt-chip,.qt-ui-pill,.qt-icon-btn,.sb-qt-btn,.sb-x{color:var(--ink);background:var(--sg-sheen),color-mix(in srgb,var(--sg) 58%,transparent);border-color:var(--sg-edge);box-shadow:var(--sg-hi),0 4px 12px -5px rgba(0,0,0,.28)}
+/* the panel behind is already blurred: no second blur on each of its many buttons */
+.sb-item,.qt-tile,.qt-stat,.qt-chip,.qt-ui-pill{-webkit-backdrop-filter:none;backdrop-filter:none}
+.sb-qt-btn,.sb-item.active,.qt-chip.active{background:var(--sg-sheen),color-mix(in srgb,var(--accent) 24%,var(--sg));border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.sb-item-ico,.qt-ico,.sb-qt-ico{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.06)),color-mix(in srgb,var(--ink) 7%,transparent);border-color:var(--sg-edge)}
+.qt-ico{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 10px -4px rgba(0,0,0,.25)}
+.sb-search,.qt-search{color:var(--ink);background:color-mix(in srgb,var(--sg) 80%,transparent);border-color:color-mix(in srgb,var(--ink) 24%,transparent)}
+.sb-search::placeholder,.qt-search::placeholder{color:var(--ink2);opacity:1}
+.sb-hint,.sb-head .sb-sub,.sb-group-lbl,.sb-foot,.qt-stat-k,.qt-foot,.qt-ui-pill{color:var(--ink2);opacity:1}
+.qt-stat-v,.qt-sec-title{color:var(--ink)}
+.sb-scroll-hint,.qt-pin-dot{color:var(--accent)}
+.sb-sep{background:linear-gradient(to right,transparent,var(--sg-edge),transparent)}
+.sb-body{scrollbar-color:color-mix(in srgb,var(--accent) 50%,transparent) transparent}.sb-body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 50%,transparent)}
+.qt-badge,.qt-badge.gated{color:var(--ink);background:color-mix(in srgb,var(--accent) 26%,var(--sg));border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.sb-item:hover,.sb-item:focus-visible,.qt-tile:hover,.qt-tile:focus-visible{border-color:var(--accent)}
+.sb-panel button:focus-visible,.qt-overlay button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sb-trigger{background:var(--sg-sheen),color-mix(in srgb,var(--sg) 74%,transparent);border-color:var(--sg-edge)}
+body.envt .fs-today .hero .fs-hero-acts .sb-trigger.sb-inline{color:var(--ink);background:color-mix(in srgb,var(--e-btn) 82%,transparent);border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
+@media (prefers-reduced-transparency:reduce){.sb-panel,html[dir="rtl"] .sb-panel,.qt-overlay{background:var(--sg)!important}}
+body.hc .sb-panel,body.hc .qt-overlay,body.hc .sb-item,body.hc .qt-tile{background:var(--sg);-webkit-backdrop-filter:none;backdrop-filter:none}
