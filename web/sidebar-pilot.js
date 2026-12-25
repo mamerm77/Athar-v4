@@ -53,6 +53,8 @@
   // Additional tools completing the 36-tool + 1-entry + 6-UI = 43 distinct data-icon inventory
   const EXTRA_TOOLS = [
     // Quran & Hifz extras (4 -> total 10 with quran,mushaf,khatmah,hifz,listen,tafsir,translation,qiraat,fawasil,ocr-align)
+    { id: 'majeed',      route: 'majeed',  ar: 'القرآن المجيد',     en: 'Quran Majeed',      icn: '📖', icon: 'icon-mushaf-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'majeed mushaf مجيد مصحف' },
+    { id: 'tayiba',      route: 'tayiba',  ar: 'قرآن طيبة',        en: 'Quran Tayiba',      icn: '📖', icon: 'icon-continue-quran.webp',       cat: 'quran',     sec: 'quran',     syn: 'tayiba mushaf طيبة مصحف' },
     { id: 'tafsir',      route: 'qtafsir',   ar: 'التفسير',           en: 'Tafsir',           icn: '📜', icon: 'icon-tafsir-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'tafsir meaning تفسير معنى' },
     { id: 'translation', route: 'wbw',       ar: 'الترجمة والكلمات',   en: 'Translation',      icn: '🌐', icon: 'icon-translation-3d.webp',       cat: 'quran',     sec: 'quran',     syn: 'translation word by word ترجمة كلمة' },
     { id: 'qiraat',      route: 'qiraat',    ar: 'القراءات',  en: 'Qira’at',  icn: '📚', icon: 'icon-qiraat-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش', badge: null },
@@ -359,7 +361,9 @@
             ['reader', t('متابعة القراءة', 'Continue reading'), '📖', null, 'icon-q-continue.webp'],
             ['quran', t('فهرس السور', 'Surah index'), '📑', { tab: 'surah' }, 'icon-surah-index.webp'],
             ['quran', t('الأجزاء والأحزاب', 'Juz / Hizb'), '🗂', { tab: 'juz' }, 'icon-juz.webp'],
-            ['search', t('بحث القرآن', 'Search Qur’an'), '🔎', null, 'icon-quran-search.webp']
+            ['search', t('بحث القرآن', 'Search Qur’an'), '🔎', null, 'icon-quran-search.webp'],
+            ['majeed', t('القرآن المجيد', 'Quran Majeed'), '📖', null, 'icon-mushaf-3d.webp'],
+            ['tayiba', t('قرآن طيبة', 'Quran Tayiba'), '📖', null, 'icon-continue-quran.webp']
           ]},
           { id: 'study', lbl: t('الدراسة', 'STUDY'), items: [
             ['fawasil', t('العلامات والفواصل', 'Bookmarks · Fawasil'), '🔖', null, 'icon-fawasil.webp'],
@@ -386,7 +390,9 @@
             ['search', t('انتقال لصفحة/آية', 'Go to page / ayah'), '🔎', null, 'icon-goto-page.webp'],
             ['spread', t('مفرد · مزدوج', 'Single · Spread'), '🕮', null, 'icon-spread.webp'],
             ['readprefs', t('تكبير · ملاءمة', 'Zoom · Fit page'), '⤢', null, 'icon-zoom.webp'],
-            ['settings', t('ليلي · المظهر', 'Night · Theme'), '☾', { sec: 'look' }, 'icon-night-theme.webp']
+            ['settings', t('ليلي · المظهر', 'Night · Theme'), '☾', { sec: 'look' }, 'icon-night-theme.webp'],
+            ['majeed', t('القرآن المجيد', 'Quran Majeed'), '📖', null, 'icon-mushaf-3d.webp'],
+            ['tayiba', t('قرآن طيبة', 'Quran Tayiba'), '📖', null, 'icon-continue-quran.webp']
           ]},
           { id: 'ayah', lbl: t('الآية', 'AYAH'), items: [
             ['fawasil', t('فاصل الآية', 'Bookmark ribbon'), '🔖', null, 'icon-ribbon.webp'],
@@ -443,6 +449,50 @@
     }).join('')}</div>`;
   }
 
+
+  /* 3.39.64: page-related tools for easy reach. Every main page family gets its
+     own organised set of 24 icon tools at the top of the sidebar body, above
+     the canonical Main tools 1-20 and the Every-page tree, all in the one
+     continuous sb-body scroll (no paging, no nested scroller). Majeed and
+     Tayiba sit with the mushafs on Today/Qur'an/Mushaf/Learn/Tools pages. */
+  const PT_ICON = { today:'icon-today.webp', quran:'icon-quran-3d.webp', majeed:'icon-mushaf-3d.webp', tayiba:'icon-continue-quran.webp', printed:'icon-mushaf-3d.webp', reader:'icon-q-continue.webp', spread:'icon-spread.webp', readprefs:'icon-quran-settings.webp', search:'icon-search-3d.webp', prayers:'icon-prayers-3d.webp', salah:'icon-prayers.webp', qibla:'icon-qibla-3d.webp', timetable:'icon-prayer-times.webp', tracker:'icon-target.webp', daytimes:'icon-next-prayer.webp', nafl:'icon-night-theme.webp', sunnahs:'icon-hadith.webp', reminders:'icon-notifications.webp', hcal:'icon-calendar-hijri-3d.webp', mosques:'icon-mosques-3d.webp', halal:'icon-masjid.webp', ramadan:'icon-ramadan-3d.webp', zakat:'icon-zakat-3d.webp', forbidden:'icon-recent-clock-3d.webp', hajj:'icon-masjid.webp', fasting:'icon-ramadan.webp', qada:'icon-calendar.webp', adhkar:'icon-adhkar-3d.webp', moods:'icon-dua-hisn-3d.webp', athar:'icon-tasbih-3d.webp', dhikr:'icon-dhikr.webp', gbeads:'icon-misbaha.webp', rabbana:'icon-dua.webp', dualist:'icon-dua-list.webp', heartdua:'icon-dua.webp', ruqyah:'icon-hisn.webp', names:'icon-favourite-star-3d.webp', calm:'icon-night-theme.webp', walk:'icon-athar.webp', car:'icon-listen-3d.webp', bless:'icon-giving-3d.webp', journal:'icon-trace.webp', reflect:'icon-highlight.webp', khatmah:'icon-khatmah-3d.webp', khplans:'icon-wird.webp', gkhatmah:'icon-group-khatmah-3d.webp', hifzstudio:'icon-hifz-3d.webp', recall:'icon-q-hifz.webp', audio:'icon-reciters.webp', playlist:'icon-listen-3d.webp', fawasil:'icon-fawasil-3d.webp', notes:'icon-highlight.webp', topics:'icon-surah-index.webp', askq:'icon-quran-search.webp', compare:'icon-translation.webp', roots:'icon-arabic-3d.webp', tajweed:'icon-tajweed-3d.webp', downloads:'icon-downloads.webp', qalign:'icon-ocr-align-3d.webp', qtafsir:'icon-tafsir-3d.webp', wbw:'icon-word-tap.webp', qiraat:'icon-qiraat-3d.webp', qpath:'icon-reader-qiraat.webp', library:'icon-library-3d.webp', hadith:'icon-hadith-3d.webp', sanad:'icon-guide-sanad-3d.webp', qaida:'icon-arabic-3d.webp', kids:'icon-kids-3d.webp', trace:'icon-trace-writing-3d.webp', stories:'icon-seerah-3d.webp', courses:'icon-learn.webp', watch:'icon-channels.webp', riyad:'icon-riyad-3d.webp', profile:'icon-circles.webp', studio:'icon-create-card.webp', dawah:'icon-dawah-3d.webp', boards:'icon-target.webp', reels:'icon-share-post.webp', stream:'icon-channels-3d.webp', family:'icon-family-elder-3d.webp', greet:'icon-create-card.webp', gift:'icon-giving-3d.webp', prayfor:'icon-dua.webp', race:'icon-target.webp', badges:'icon-favourite-star-3d.webp', levels:'icon-target.webp', stats:'icon-target.webp', widgets:'icon-widgets-3d.webp', settings:'icon-settings-3d.webp', more:'icon-more.webp', packs:'icon-downloads-storage-3d.webp', gallery:'icon-riyad-feed.webp', fonts:'icon-language.webp', place:'icon-qibla-compass.webp', planner:'icon-calendar.webp', privacy:'icon-help.webp', feedback:'icon-share-post.webp', reports:'icon-dhikr-history.webp', history:'icon-recent-clock-3d.webp', account:'icon-circles.webp' };
+  const PT_LABEL = { today:['اليوم','Today'], more:['المزيد','More'], search:['البحث','Search'], reader:['متابعة القراءة','Continue reading'], printed:['المصحف المطبوع','Printed Mushaf'], spread:['مفرد · مزدوج','Single · Spread'], readprefs:['إعدادات القرآن','Qur’an settings'], mosques:['المساجد','Mosques'], audio:['الاستماع','Listen'], hifzstudio:['الحفظ والتسميع','Hifz'], athar:['التسبيح','Tasbih'], dhikr:['الذكر','Dhikr'], moods:['الدعاء والحصن','Dua / Hisn'], gbeads:['المسبحة','Misbaha'], bless:['البركات','Blessings'], journal:['المذكّرات','Journal'], reflect:['التفكّر','Reflection'], watch:['المشاهدة','Watch'], majeed:['القرآن المجيد','Quran Majeed'], tayiba:['قرآن طيبة','Quran Tayiba'] };
+  const PAGE_TOOLS = {
+    today:   ['quran','majeed','tayiba','prayers','adhkar','qibla','athar','moods','khatmah','hifzstudio','audio','reader','timetable','mosques','ramadan','zakat','library','hadith','riyad','sanad','widgets','settings','search','more'],
+    quran:   ['reader','quran','majeed','tayiba','printed','search','khatmah','hifzstudio','recall','qtafsir','wbw','audio','playlist','qiraat','qpath','fawasil','notes','topics','askq','compare','roots','tajweed','downloads','qalign'],
+    mushaf:  ['reader','printed','majeed','tayiba','quran','search','spread','fawasil','notes','qtafsir','wbw','audio','studio','qiraat','khatmah','hifzstudio','recall','topics','askq','downloads','settings','readprefs','tajweed','roots'],
+    prayer:  ['prayers','salah','qibla','timetable','tracker','daytimes','nafl','sunnahs','reminders','hcal','mosques','ramadan','zakat','forbidden','hajj','fasting','qada','adhkar','moods','settings','search','widgets','sanad','more'],
+    tasbih:  ['athar','dhikr','gbeads','adhkar','moods','rabbana','dualist','heartdua','ruqyah','names','sunnahs','calm','walk','car','quran','prayers','qibla','khatmah','stats','reminders','settings','search','riyad','library','more'],
+    daily:   ['adhkar','moods','athar','dhikr','rabbana','dualist','heartdua','ruqyah','names','sunnahs','calm','walk','car','bless','journal','reflect','quran','prayers','khatmah','stats','reminders','settings','search','more'],
+    khatmah: ['khatmah','khplans','gkhatmah','quran','reader','majeed','tayiba','printed','hifzstudio','recall','audio','playlist','fawasil','notes','topics','stats','reminders','ramadan','adhkar','moods','settings','search','riyad','more'],
+    learn:   ['library','hadith','sanad','qiraat','qpath','tajweed','qaida','kids','trace','names','stories','courses','watch','qtafsir','wbw','roots','topics','askq','compare','quran','majeed','tayiba','search','settings'],
+    riyad:   ['riyad','profile','studio','dawah','boards','reels','stream','family','gkhatmah','greet','gift','prayfor','race','badges','levels','stats','widgets','quran','adhkar','moods','khatmah','search','settings','more'],
+    tools:   ['more','search','settings','widgets','downloads','packs','gallery','fonts','place','planner','privacy','feedback','reports','history','account','quran','majeed','tayiba','prayers','adhkar','athar','library','riyad','sanad']
+  };
+  function pageFamily(r) {
+    if (r === 'quran') return 'quran';
+    if (/^(reader|printed|spread|majeed|tayiba|goldenr|golden)$/.test(r)) return 'mushaf';
+    if (/^(prayers|salah|qibla|timetable|tracker|ramadan|zakat|hcal|daytimes|nafl|reminders|mosques|halal|masjid|forbidden|hajj|fasting|qada|qadasalah|sunnahs)$/.test(r)) return 'prayer';
+    if (/^(athar|dhikr|tasbih|gbeads)$/.test(r)) return 'tasbih';
+    if (/^(adhkar|moods|ruqyah|rabbana|dualist|heartdua|calm|walk|car|bless|journal|reflect)$/.test(r)) return 'daily';
+    if (/^(khatmah|gkhatmah|khplans)$/.test(r)) return 'khatmah';
+    if (/^(library|hadith|tajweed|qaida|kids|trace|stories|courses|sanad|qiraat|qpath|names|watch)$/.test(r)) return 'learn';
+    if (/^(riyad|profile|studio|dawah|boards|reels|stream|family|greet|gift|prayfor|race|badges|levels|stats)$/.test(r)) return 'riyad';
+    if (r === 'today' || r === 'home' || !r) return 'today';
+    return 'tools';
+  }
+  function pageToolsHtml(r, q) {
+    const fam = pageFamily(r);
+    const items = (PAGE_TOOLS[fam] || PAGE_TOOLS.tools).map(rt => {
+      const m = ALL_TOOLS.find(x => x.route === rt);
+      const lbl = PT_LABEL[rt] ? t(PT_LABEL[rt][0], PT_LABEL[rt][1]) : (m ? (isAr() ? m.ar : m.en) : rt);
+      return { rt, lbl, icon: PT_ICON[rt] || (m && m.icon) || 'icon-quick-tools-3d.webp' };
+    }).filter(x => !q || (x.lbl + ' ' + x.rt).toLowerCase().includes(q));
+    if (!items.length) return '';
+    return `<div data-sb-page-tools="${fam}"><div class="sb-group-lbl">${t('أدوات الصفحة', 'Page tools')} (<span class="sb-num">${items.length}</span>)</div><div class="sb-list">${items.map(x =>
+      `<button type="button" class="sb-item${x.rt === r ? ' active' : ''}" data-sb-go="${x.rt}" data-sb-page="1" data-icon="${x.icon}" title="${x.lbl}" aria-label="${x.lbl}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(x.icon, '✦')}</span><span class="sb-item-lbl">${x.lbl}</span></button>`).join('')}</div></div><div class="sb-sep" aria-hidden="true"></div>`;
+  }
+
   function renderPanel() {
     const r = routeName();
     const cfg = groupsFor(r);
@@ -491,6 +541,7 @@
       <button type="button" class="sb-scroll-hint" data-sb-scroll="up" aria-label="${t('تمرير لأعلى', 'Scroll up')}">▲</button>
       <div class="sb-body" data-sb-body>
         ${tailoredHtml}
+        ${pageToolsHtml(r, q)}
         <div data-sb-canonical="1">
           <div class="sb-group-lbl">${t('الأدوات الرئيسية', 'Main tools')}</div>
           <div class="sb-list">${filtered20.map(mkCanon).join('')}</div>

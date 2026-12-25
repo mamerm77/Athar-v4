@@ -1115,7 +1115,11 @@ body.envt:not(.envday){--done:#3fb487}
 .mshg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mshg button,.mshm button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:16px;border:2px solid transparent;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font-size:12px;font-weight:600;min-width:0}
 .mshg canvas{width:100%;aspect-ratio:360/340}.mshg [aria-pressed=true],.mshm [aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .mshm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mshm canvas{width:40px;height:40px}.mshm button{font-size:12px;text-align:center}
-.tkeys.sheetk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 2px}.tkeys.sheetk img{width:60px;height:60px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.3))}.tkeys.sheetk span{font-size:12px;text-align:center}.tkeys.sheetk button{gap:4px}
+.tkeys.sheetk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 2px}
+/* 3.39.64: Quick Tools expanded at the bottom of Today */
+.tqx{scroll-margin-top:12px}.tqx [data-tqx-h]:focus{outline:none}
+.tqx-grid button{min-width:0}.tqx-grid span{overflow-wrap:anywhere}
+@media (min-width:620px){.tqx-grid{grid-template-columns:repeat(5,1fr)}}.tkeys.sheetk img{width:60px;height:60px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.3))}.tkeys.sheetk span{font-size:12px;text-align:center}.tkeys.sheetk button{gap:4px}
 .dock button span{white-space:nowrap}
 /* Riyad al-Muslim */
 .rystory{display:flex;gap:10px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px 4px;scrollbar-width:none}.rystory::-webkit-scrollbar{display:none}.rystory button{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);line-height:1.2;text-align:center}

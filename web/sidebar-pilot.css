@@ -225,7 +225,9 @@ html[dir="rtl"] .sb-panel {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: none;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   padding: 6px 8px 18px;
   display: flex;
   flex-direction: column;
@@ -275,7 +277,7 @@ html[dir="rtl"] .sb-panel {
   gap: 8px;
   text-align: start;
   cursor: pointer;
-  scroll-snap-align: nearest;
+  scroll-snap-align: none;
   transition: transform .14s ease, border-color .14s ease, background .14s ease;
 }
 .sb-item:active { transform: scale(.94); }
