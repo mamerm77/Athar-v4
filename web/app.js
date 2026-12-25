@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.51', APP_CACHE=window.ATHAR_CACHE='v165', APP_BUILD='180', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.52', APP_CACHE=window.ATHAR_CACHE='v166', APP_BUILD='181', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -2665,7 +2665,7 @@ SCREENS.printed=(el,p)=>{
   const applyZ=(anim)=>{ const r=st.getBoundingClientRect(), mx=Math.max(0,(Z.s-1)*r.width/2), my=Math.max(0,(Z.s-1)*r.height/2); Z.x=Math.max(-mx,Math.min(mx,Z.x)); Z.y=Math.max(-my,Math.min(my,Z.y));
     box.style.transition=anim?'transform .2s':'none'; box.style.transform=Z.s!==1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:''; if(Z.s<=1){ Z.x=0; Z.y=0; }
     let zc=document.getElementById('mp-zpct'); if(!zc){ zc=document.createElement('div'); zc.id='mp-zpct'; zc.setAttribute('aria-live','polite'); zc.style.cssText='position:fixed;z-index:19;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:rgba(15,35,28,.88);color:#f3e6c4;font:700 12px system-ui;pointer-events:none;transition:opacity .25s'; document.body.appendChild(zc); } zc.textContent=Math.round(Z.s*100)+'%'; zc.style.opacity='1'; clearTimeout(window.__zpctT); window.__zpctT=setTimeout(()=>{ if(zc.isConnected) zc.style.opacity='0'; },1100);
-    if(HP||W){ const fn=HP?hafsPackURL:warshPackURL, wantHi=Z.s>1.15||!!S.mushafWordsMax, backDef=Z.s<=1.05&&!S.mushafWordsMax; if(wantHi&&!img._hpHi){ img._hpHi=true; fn(pg,true).then(u=>{ if((W?S.pageW:S.page)===pg&&(Z.s>1.15||S.mushafWordsMax)) img.src=u; }).catch(()=>{ img._hpHi=false; }); } else if(backDef&&img._hpHi){ img._hpHi=false; fn(pg,false).then(u=>{ if((W?S.pageW:S.page)===pg&&Z.s<=1.05&&!S.mushafWordsMax) img.src=u; }).catch(()=>{}); } } };
+    if(HP||W){ const fn=HP?hafsPackURL:warshPackURL, wantHi=Z.s>1.15||!!S.mushafWordsMax||getZoomMode()===2, backDef=Z.s<=1.05&&!S.mushafWordsMax&&getZoomMode()!==2; if(wantHi&&!img._hpHi){ img._hpHi=true; fn(pg,true).then(u=>{ if((W?S.pageW:S.page)===pg&&(Z.s>1.15||S.mushafWordsMax||getZoomMode()===2)) img.src=u; }).catch(()=>{ img._hpHi=false; }); } else if(backDef&&img._hpHi){ img._hpHi=false; fn(pg,false).then(u=>{ if((W?S.pageW:S.page)===pg&&Z.s<=1.05&&!S.mushafWordsMax&&getZoomMode()!==2) img.src=u; }).catch(()=>{}); } } };
   const WORDS_MAX_Z=1.32;
   const getZoomMode=()=>[0,1,2].includes(S.mushafZoomMode)?S.mushafZoomMode:(S.mushafWordsMax?2:0);
   const applyZoomMode=(mode,anim)=>{
@@ -2677,6 +2677,7 @@ SCREENS.printed=(el,p)=>{
     else if(mode===1){ root.classList.remove('mp-words-max'); root.classList.add('mp-full-frame'); chrome(false); Z.s=1; Z.x=0; Z.y=0; applyZ(anim); ensureExitZoom(); setTimeout(()=>{ hzDraw(); printedReciteDraw(); },240); }
     else { root.classList.remove('mp-full-frame'); root.classList.add('mp-words-max'); chrome(false); Z.s=WORDS_MAX_Z; Z.x=0; Z.y=0; applyZ(anim); ensureExitZoom(); setTimeout(()=>{ hzDraw(); printedReciteDraw(); },260); }
   };
+  const ensureZoomCycle=()=>{ if(root.querySelector('[data-zoom-cycle]')) return; const zlbl=m=>m===2?L('كلمات ١٣٢٪','Words 132%'):m===1?L('كامل ١٠٠٪','Full 100%'):L('إطار ٩٠٪','Framed 90%'); const zb=document.createElement('button'); zb.type='button'; zb.setAttribute('data-zoom-cycle',''); zb.style.cssText='position:fixed;z-index:20;inset-inline-start:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;background:rgba(15,35,28,.86);color:#f3e6c4;border:1px solid rgba(255,255,255,.22);font:700 12px system-ui'; const sync=()=>{ const m=getZoomMode(), t=zlbl(m); zb.textContent=t; zb.setAttribute('aria-label',L(`تكبير الصفحة: ${t}`,`Zoom page: ${t}, tap for next`)); }; zb.onclick=e=>{ e.stopPropagation(); applyZoomMode((getZoomMode()+1)%3,true); sync(); }; sync(); root.appendChild(zb); }; ensureZoomCycle();
   const ensureExitZoom=()=>{ if(root.querySelector('[data-exit-zoom]')) return; const b=document.createElement('button'); b.type='button'; b.className='chip on'; b.setAttribute('data-exit-zoom','1'); b.style.cssText='position:fixed;z-index:25;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);min-height:44px;padding:0 16px;box-shadow:0 6px 18px rgba(0,0,0,.3)'; b.textContent=L('إظهار الأزرار / إنهاء التكبير','Show controls / Exit zoom'); b.onclick=ev=>{ ev.stopPropagation(); applyZoomMode(0,true); }; root.appendChild(b); };
   const applyWordsMax=(on,anim)=>applyZoomMode(on?2:0,anim);
   const resetZ=()=>{ applyZoomMode(0,false); };
@@ -5758,7 +5759,7 @@ function studentHubCard(){
   const tools=[
     ['library','library',L('المكتبة والحديث','Library & Hadith'),L('كتب التفسير والحديث المعتمدة','Sourced tafsir & hadith collections'),{}],
     ['glib','book',L('مكتبة المصحف الذهبي','Golden Library'),L('مصنفات العلوم والطبعات','Classical sciences & mushaf prints'),{}],
-    ['wbw','layers',L('كلمة بكلمة والمتشابهات','Word-by-Word & Mutashabihat'),L('إعراب، جذور، وآيات متشابهة (QUL)','Word gloss, grammar & similar ayahs (QUL)'),{s:ct.s||1,v:ct.v||1}],
+    ['wbw','layers',L('كلمة بكلمة والمتشابهات','Word-by-Word & Mutashabihat'),L('معاني الكلمات، جذور، وآيات متشابهة (QUL)','Word gloss, roots & similar ayahs (QUL)'),{s:ct.s||1,v:ct.v||1}],
     ['tajweed','sparkle',L('أحكام التجويد','Tajweed Rules'),L('الأحكام الملوّنة وشرحها المبدئي','Colour rules & study overview'),{}],
     ['roots','search',L('جذور الكلمات','Word Roots'),L('البحث بالجذر والمشتقات في القرآن','Triliteral root & lexicon search'),{}],
     ['wordbank','book',L('بنك الكلمات','Word Bank'),L('مفردات السورة ونسبة التغطية','Surah vocabulary & coverage'),{s:ct.s||1}],
