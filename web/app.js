@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.65', APP_CACHE=window.ATHAR_CACHE='v179', APP_BUILD='194', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.66', APP_CACHE=window.ATHAR_CACHE='v180', APP_BUILD='195', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -4989,11 +4989,15 @@ setTimeout(()=>{ try{ const ro=sessionStorage.getItem('athar.reopen'); if(ro){ s
 
 
 /* ───────── FONTS: size, weight and typeface for the app, Arabic text and the Qur'an ───────── */
-const FONT_UI=[['','افتراضي النمط','Style default'],['Manrope','Manrope','Manrope'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Atkinson Hyperlegible','واضح جدًا','Atkinson Hyperlegible']];
-const FONT_AR=[['Amiri','أميري','Amiri'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Scheherazade New','شهرزاد','Scheherazade'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi']];
+const FONT_UI=[['','افتراضي النمط','Style default'],['Manrope','Manrope','Manrope'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Atkinson Hyperlegible','واضح جدًا','Atkinson Hyperlegible'],['Readex Pro','ريدكس برو','Readex Pro'],['Cairo','القاهرة','Cairo'],['Alexandria','الإسكندرية','Alexandria'],['Tajawal','تجوال','Tajawal'],['Almarai','المراعي','Almarai'],['Rubik','روبيك','Rubik'],['Mada','مدى','Mada'],['Zain','زين','Zain']];
+const FONT_AR=[['Amiri','أميري','Amiri'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Scheherazade New','شهرزاد','Scheherazade'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi'],['Markazi Text','مركزي','Markazi Text'],['Lateef','لطيف','Lateef'],['Harmattan','هرمتان','Harmattan'],['Alkalami','القلم','Alkalami'],['Ruwudu','روودو','Ruwudu']];
+const FONT_H=[['','افتراضي السمة','Theme default'],['Cairo','القاهرة','Cairo'],['Alexandria','الإسكندرية','Alexandria'],['Readex Pro','ريدكس برو','Readex Pro'],['Tajawal','تجوال','Tajawal'],['Almarai','المراعي','Almarai'],['IBM Plex Sans Arabic','IBM Plex عربي','IBM Plex Arabic'],['Amiri','أميري','Amiri'],['Aref Ruqaa','رقعة عارف','Aref Ruqaa'],['Rakkas','رقّاص','Rakkas'],['Katibeh','كاتبة','Katibeh'],['El Messiri','المسيري','El Messiri'],['Mirza','ميرزا','Mirza'],['Jomhuria','جمهورية','Jomhuria'],['Lalezar','لاله‌زار','Lalezar'],['Marhey','مرحي','Marhey'],['Vibes','فايبس','Vibes'],['Blaka','بلاكا','Blaka'],['Badeen Display','بدين','Badeen Display'],['Qahiri','قاهري','Qahiri'],['Kufam','كوفام','Kufam'],['Reem Kufi','ريم كوفي','Reem Kufi'],['Noto Kufi Arabic','نوتو كوفي','Noto Kufi'],['Bouazzi Maghribi','المغربي البوعزي','Bouazzi Maghribi'],['LaylaThuluth','الثلث','LaylaThuluth'],['LaylaDiwani','الديواني','LaylaDiwani'],['LaylaRuqaa','رقعة ليلى','LaylaRuqaa'],['LaylaKoufi','كوفي ليلى','LaylaKoufi']];
+const FONT_CARD=[['','يتبع الأذكار','Follow adhkar'],...FONT_H.slice(1),['Scheherazade New','شهرزاد','Scheherazade'],['Noto Naskh Arabic','نوتو نسخ','Noto Naskh'],['Markazi Text','مركزي','Markazi Text'],['Lateef','لطيف','Lateef']];
 const FONT_Q=[['Amiri Quran','أميري قرآن','Amiri Quran'],['KFGQPC Hafs','مجمع الملك فهد – حفص (QPC)','KFGQPC Hafs (QPC)'],['DigitalKhatt','الخط الرقمي (DigitalKhatt)','DigitalKhatt'],['me_quran','ME Quran','ME Quran'],['Scheherazade New','شهرزاد','Scheherazade']];
 const FONT_BOLD_WEIGHT={'Amiri':700,'Scheherazade New':700,'Noto Naskh Arabic':700,'IBM Plex Sans Arabic':600,'Noto Kufi Arabic':600,'Reem Kufi':600,'Aref Ruqaa':700,'Noto Nastaliq Urdu':600,'Manrope':700,'Atkinson Hyperlegible':700};
 function applyFonts(){ const r=document.documentElement.style, F=S.fonts=Object.assign({ui:'',ar:'Amiri',q:'Amiri Quran',h:'',card:'',z:100,w:500,as:2,qs:2,qlh:2.1,arlh:1.85,qb:false,arb:false},S.fonts||{});
+  const ok=(list,val,def)=>list.some(x=>x[0]===val)?val:def;
+  F.q=ok(FONT_Q,F.q,'Amiri Quran'); F.ar=ok(FONT_AR,F.ar,'Amiri'); F.ui=ok(FONT_UI,F.ui,''); F.h=ok(FONT_H,F.h,''); F.card=ok(FONT_CARD,F.card,'');
   F.ui?r.setProperty('--uifont',`'${F.ui}'`):r.removeProperty('--uifont');
   r.setProperty('--arfont',`'${F.ar}'`);
   r.setProperty('--qfont',`'${F.q}'`);
@@ -5006,32 +5010,21 @@ function applyFonts(){ const r=document.documentElement.style, F=S.fonts=Object.
   r.setProperty('--qlh',String(F.qlh||2.1));
   r.setProperty('--arlh',String(F.arlh||1.85));
   r.setProperty('--qw',String((F.qb&&FONT_BOLD_WEIGHT[F.q])?FONT_BOLD_WEIGHT[F.q]:400));
-  r.setProperty('--arw',String((F.arb&&FONT_BOLD_WEIGHT[F.ar])?FONT_BOLD_WEIGHT[F.ar]:400)); }
+  r.setProperty('--arw',String((F.arb&&FONT_BOLD_WEIGHT[F.ar])?FONT_BOLD_WEIGHT[F.ar]:400));
+  if(document.fonts&&document.fonts.load){ [F.ui,F.ar,F.q,F.h,F.card].filter(Boolean).forEach(fam=>{ try{ document.fonts.load(`400 20px '${fam}'`,'بسم الله').catch(()=>{}); }catch(_){} }); } }
 applyFonts();
 let FD=null; /* draft font settings: shown in the preview only until Apply */
 const FW=v=>({400:L('عادي','Regular'),500:L('متوسط','Medium'),600:L('سميك','Semi-bold'),700:L('عريض','Bold')})[v];
-function fontsCard(){ const F=FD||(FD={...S.fonts,fs:S.fs}), ch=(k,list)=>`<div class="chips" style="flex-wrap:wrap">${list.map(([v,a,e])=>`<button class="chip ${F[k]===v?'on':''}" data-fk="${k}" data-fv="${esc(v)}" style="${v?`font-family:'${v}'`:''}">${L(a,e)}</button>`).join('')}</div>`,
-  rng=(k,lab,min,max,step,show)=>`<label style="display:block;margin:10px 0"><div class="between"><span>${lab}</span><b>${show(F[k])}</b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${F[k]}" data-fr="${k}" aria-label="${esc(lab)}" style="width:100%"></label>`;
-  const changed=JSON.stringify(F)!==JSON.stringify({...S.fonts,fs:S.fs});
+function fontsCard(){ const F=S.fonts||{};
+  const def=L('الافتراضي','Default');
   return `<div class="card" data-fonts><div class="eyebrow" style="margin-bottom:8px">${L('الخطوط','Fonts')}</div>
-   <div data-fpv style="position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5;border:1px solid var(--accent);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--bg);max-height:42vh;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)">
-     <div class="eyebrow" style="margin-bottom:6px">${L('معاينة — لا تتغير الشاشات حتى تضغط «تطبيق»','Preview — nothing changes until you tap Apply')}</div>
-     <div data-pv-ui style="margin-bottom:8px"><b>${L('الاستغفار اليوم','Istighfar today')} 120 / 300</b><br><span>${L('الفجر 05:24 · الظهر 12:15 · العصر 15:30','Fajr 05:24 · Dhuhr 12:15 · Asr 15:30')}</span></div>
-     <p data-pv-ar style="direction:rtl;margin-bottom:8px">أستغفر الله وأتوب إليه</p>
-     <p data-pv-q style="direction:rtl;text-align:center;line-height:2.1">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ۝١ ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ۝٢</p></div>
-   ${rng('z',L('حجم خط التطبيق','App text size'),85,140,5,v=>num(v)+'%')}
-   ${rng('w',L('سُمك خط التطبيق','App text weight'),400,700,100,FW)}
-   <div class="eyebrow" style="margin:12px 0 6px">${L('خط التطبيق','App font')}</div>${ch('ui',FONT_UI)}
-   <div class="eyebrow" style="margin:12px 0 6px">${L('خط النصوص العربية والأذكار','Arabic & adhkar font')}</div>${ch('ar',FONT_AR)}
-   ${rng('as',L('سُمك الخط العربي','Arabic text weight'),0,6,1,v=>num(v))}
-   <div class="eyebrow" style="margin:14px 0 6px">${L('خط القرآن','Qur’an font')}</div>${ch('q',FONT_Q)}
-   ${rng('fs',L('حجم خط القرآن','Qur’an text size'),20,44,1,v=>num(v)+'px')}
-   ${rng('qs',L('سُمك خط القرآن','Qur’an text weight'),0,6,1,v=>num(v))}
-   <div class="grid2" style="margin-top:10px"><button class="btn" data-fapply ${changed?'':'disabled style="opacity:.5"'}>${L('تطبيق','Apply')}</button><button class="btn s2" data-fcancel>${changed?L('تراجع','Undo'):L('الافتراضي','Defaults')}</button></div>
+   <p class="note" style="margin:0 0 8px">${L('القرآن','Qur’an')}: <b>${esc(F.q||'Amiri Quran')}</b> · ${L('الأذكار','Adhkar')}: <b>${esc(F.ar||'Amiri')}</b><br>${L('الواجهة','UI')}: <b>${esc(F.ui||def)}</b> · ${L('العناوين','Headings')}: <b>${esc(F.h||def)}</b> · ${L('البطاقات','Cards')}: <b>${esc(F.card||L('يتبع الأذكار','Follow adhkar'))}</b></p>
+   <button type="button" class="btn w" data-goto="fonts" style="min-height:44px;margin-bottom:10px">${ic('type',16)} ${L('فتح صفحة الخطوط','Open Fonts page')}</button>
    ${qbSettingsHTML()}
-   <button type="button" class="btn s2 w" data-goto="fonts" style="margin-top:10px;min-height:44px">${ic('type',16)} ${L('فتح استوديو الخطوط والنطق','Open Fonts & Pronunciation Studio')}</button>
-   <p class="note" style="margin-top:8px">${L('خطوط القرآن KFGQPC Hafs وDigitalKhatt وme_quran من حزمة QUL.','Qur’an fonts KFGQPC Hafs, DigitalKhatt and me_quran come from the QUL bundle.')}</p></div>`; }
-function fontPreview(){ const F=FD, c=document.querySelector('[data-fpv]'); if(!F||!c) return; const u=c.querySelector('[data-pv-ui]'), r=c.querySelector('[data-pv-ar]'), q=c.querySelector('[data-pv-q]');
+   <p class="note" style="margin-top:8px">${L('جميع خيارات الخطوط والأحجام والأوزان في صفحة واحدة. خطوط القرآن KFGQPC Hafs وDigitalKhatt وme_quran من حزمة QUL.','All font, size, and weight options live on one page. Qur’an fonts KFGQPC Hafs, DigitalKhatt and me_quran come from the QUL bundle.')}</p></div>`; }
+function fontPreview(){ const F=FD, c=document.querySelector('[data-fpv]'); if(!F||!c) return; const u=c.querySelector('[data-pv-ui]'), r=c.querySelector('[data-pv-ar]'), q=c.querySelector('[data-pv-q]'), hh=c.querySelector('[data-pv-h]'), cc=c.querySelector('[data-pv-card]');
+  if(hh) hh.style.fontFamily=F.h?`'${F.h}',serif`:'';
+  if(cc) cc.style.fontFamily=F.card?`'${F.card}',serif`:'';
   u.style.fontFamily=F.ui?`'${F.ui}',system-ui`:''; u.style.fontWeight=F.w; u.style.fontSize=(15*F.z/100)+'px';
   r.style.fontFamily=`'${F.ar}',serif`; r.style.webkitTextStroke=(F.as*.125)+'px currentColor'; r.style.fontSize=(20*F.z/100)+'px';
   q.style.fontFamily=`'${F.q}','Amiri Quran',serif`; q.style.webkitTextStroke=(F.qs*.1)+'px currentColor'; q.style.fontSize=F.fs+'px';

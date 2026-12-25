@@ -1,0 +1,33 @@
+/* Brief 3.39.66: Lazy SIL OFL 1.1 Arabic fonts (no preload; loaded on demand) */
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/readex-pro.woff2') format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/cairo.woff2') format('woff2')}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/alexandria.woff2') format('woff2')}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/tajawal.woff2') format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/almarai.woff2') format('woff2')}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/rubik.woff2') format('woff2')}
+@font-face{font-family:'Mada';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/mada.woff2') format('woff2')}
+@font-face{font-family:'Zain';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/zain.woff2') format('woff2')}
+@font-face{font-family:'Markazi Text';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/markazi-text.woff2') format('woff2')}
+@font-face{font-family:'Lateef';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/lateef.woff2') format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/harmattan.woff2') format('woff2')}
+@font-face{font-family:'Alkalami';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/alkalami.woff2') format('woff2')}
+@font-face{font-family:'Ruwudu';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/ruwudu.woff2') format('woff2')}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/aref-ruqaa.woff2') format('woff2')}
+@font-face{font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/rakkas.woff2') format('woff2')}
+@font-face{font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/katibeh.woff2') format('woff2')}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/el-messiri.woff2') format('woff2')}
+@font-face{font-family:'Mirza';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/mirza.woff2') format('woff2')}
+@font-face{font-family:'Jomhuria';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/jomhuria.woff2') format('woff2')}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/lalezar.woff2') format('woff2')}
+@font-face{font-family:'Marhey';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/marhey.woff2') format('woff2')}
+@font-face{font-family:'Vibes';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/vibes.woff2') format('woff2')}
+@font-face{font-family:'Blaka';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/blaka.woff2') format('woff2')}
+@font-face{font-family:'Badeen Display';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/badeen-display.woff2') format('woff2')}
+@font-face{font-family:'Qahiri';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/qahiri.woff2') format('woff2')}
+@font-face{font-family:'Kufam';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/kufam.woff2') format('woff2')}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/reem-kufi.woff2') format('woff2')}
+@font-face{font-family:'Bouazzi Maghribi';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/bouazzi-maghribi.woff2') format('woff2')}
+@font-face{font-family:'LaylaThuluth';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/layla-thuluth.ttf') format('truetype')}
+@font-face{font-family:'LaylaDiwani';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/layla-diwani.ttf') format('truetype')}
+@font-face{font-family:'LaylaRuqaa';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/layla-ruqaa.ttf') format('truetype')}
+@font-face{font-family:'LaylaKoufi';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ar/layla-koufi.ttf') format('truetype')}
