@@ -145,6 +145,7 @@ const SHELL_ASSETS = [
   './art/mosque-silhouette.webp',
   './art/ramadan-moon.webp',
   './lang-v2.js',
+  './lang-xl.js',
   './themes.js',
   './themes-noor.js',
   './themes-x.js',
