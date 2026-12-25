@@ -19,3 +19,15 @@
 - **Living Tree Orphan Recount**: **`188 SCREENS` | `207 refs` | `0 orphans`**.
 - **Untested**: audible, touch, screen-reader. Not Ember-confirmed.
 - **State**: Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 194B — Remaining `Qiraʾat` Unicode Draft Labels Removed (`3.39.60 / v174 / build 189`)
+- `web/app.js`: **19** replacements (including `Qiraʾat (Draft)`, `Ten Qira’at & Mutoon — Draft Awaiting Certification`, `Qiraat drafts flag:` → `Qiraat flag:`).
+- `web/qiraat.js`: **4** replacements.
+- `web/lang-xl.js`: **28** replacements (keys updated to match new EN strings).
+- Total additional removals: **51** (combined with Brief 194: **82**).
+- Re-grep hits across `web/*.js`: **`0`**.
+- Licence preserved: `web/sidebar-pilot.js:377` → `Tanzil (CC BY 3.0)`.
+- `node --check`: PASS on `app.js`, `qiraat.js`, `lang-xl.js`, `sidebar-pilot.js`, `sw.js`.
+- Orphans: **`0`** (`188/188`).
+- Untested: audible, touch, screen-reader. Not Ember-confirmed.
+- State: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.

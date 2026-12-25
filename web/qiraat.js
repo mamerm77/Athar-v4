@@ -148,7 +148,7 @@ SCREENS.qiraat = el => {
   ${tile('qtimed', {}, 'play', L('التلاوات الموقوتة', 'Timed recitations'), L('الآية وحدها بكل رواية، والمتابعة، والحفظ دون اتصال', 'One ayah in every riwayah, follow-along and offline saving'))}
   ${tile('qlisten', {}, 'headphones', L('استمع بالروايات والقراءات', 'Listen by riwayah'), L('قرّاء متقنون لكل رواية متاحة', 'Expert reciters for every riwayah available'))}
   ${tile('qmutoon', {}, 'library', L('متون القراءات والتجويد', 'Mutoon of qiraʾat and tajweed'), L('الشاطبية، الدرة، الطيبة، الجزرية، التحفة · مع وضع الحفظ', 'ash-Shatibiyyah, ad-Durrah, at-Tayyibah, al-Jazariyyah, at-Tuhfah · with a memorising mode'))}
-  ${tile('qpath', {}, 'sparkle', L('منهج دراسة القراءات', 'Qiraʾat study path (Draft)'), L('طلب العلم: من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين (ليست إجازة)', 'Seeking knowledge: from tajweed to the major ten, with a local 20-riwayat study checklist (not an ijaza)'))}
+  ${tile('qpath', {}, 'sparkle', L('منهج دراسة القراءات', 'Qira’at study path'), L('طلب العلم: من التجويد إلى العشر الكبرى، مع قائمة تتبّع محلية للروايات العشرين (ليست إجازة)', 'Seeking knowledge: from tajweed to the major ten, with a local 20-riwayat study checklist (not an ijaza)'))}
   ${tile('qlib', {}, 'book', L('مكتبة القراءات', 'Qiraʾat library'), L('كتب الأئمة: النشر، التيسير، إبراز المعاني، غاية النهاية وغيرها', 'Classical books: an-Nashr, at-Taysir, Ibraz al-Maʿani, Ghayat an-Nihayah and more'))}
   ${tile('qsrc', {}, 'flag', L('المصادر والتراخيص', 'Sources and licences'), L('من أين جاء كل نص وتسجيل', 'Where every text and recording comes from'))}
   ${LICENCE()}${DRAFT()}</div>`;
@@ -436,7 +436,7 @@ const PATH = [
  { t: L('٦. الإجازة والسند', '6. Ijazah and isnad'), d: L('القراءات تُتلقّى مشافهةً: اقرأ ختمتك كاملة على شيخ متصل السند ليجيزك. لا يغني التطبيق عن الشيخ.', 'Qiraʾat are received by mouth: read your whole khatmah to a teacher with a connected chain to receive an ijazah. No app replaces the teacher.'), items: [] }];
 const ALL_RAWIS = IMAMS.flatMap(im => im.rawis);
 SCREENS.qpath = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('منهج دراسة القراءات', 'Qiraʾat study path'), L('طلب العلم · منهج مقترح لدراسة القراءات العشر (مسودة — ليست إجازة)', 'Seeking knowledge · suggested path for studying the ten qiraʾat (Draft — not an ijaza)'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('منهج دراسة القراءات', 'Qiraʾat study path'), L('طلب العلم · منهج مقترح لدراسة القراءات العشر (ليست إجازة)', 'Seeking knowledge · suggested path for studying the ten qiraʾat (Draft — not an ijaza)'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
   const studyBox = $('[data-qstudy]', el);
   const drawStudy = () => {
     const stMap = Q.study;
@@ -452,7 +452,7 @@ SCREENS.qpath = el => {
     const pct = Math.round(touched * 100 / ALL_RAWIS.length);
     const tog = (k, f, label, on, rLabel) => `<button type="button" class="chip ${on ? 'on' : ''}" data-qst="${k}" data-qsf="${f}" aria-pressed="${on}" aria-label="${esc(label + ' — ' + rLabel)}" style="min-height:44px">${ic('check', 13)} ${label}</button>`;
     studyBox.innerHTML = `<div class="card noshx" data-qstudy-card>
-        <div class="eyebrow" style="margin-bottom:6px">${L('قائمة دراسة طالب العلم · الروايات العشرون (مسودة)', 'Sharia Student Study Checklist · 20 Riwayat (Draft)')}</div>
+        <div class="eyebrow" style="margin-bottom:6px">${L('قائمة دراسة طالب العلم · الروايات العشرون (مسودة)', 'Sharia Student Study Checklist · 20 Riwayat')}</div>
         <p class="note" style="margin:0 0 10px">${L('تتبّع شخصي للدراسة على هذا الجهاز فقط (التخزين المحلي) — ليس إجازةً ولا شهادةً ولا تأهيلاً ولا تقييمًا للتلاوة، ولا يغني عن التلقي والمشافهة على شيخٍ مُجاز متصل السند.', 'Personal study tracking on this device only (localStorage) — NOT an ijaza, certification, qualification, or recitation grading, and does not replace learning directly from a qualified teacher with a connected chain.')}</p>
         <div data-qstudy-summary>
           <div class="between" style="gap:8px;flex-wrap:wrap">
@@ -1030,7 +1030,7 @@ const _q = SCREENS.quran;
 if (_q && !_q.__qiraat) {
   SCREENS.quran = (el, p) => { _q(el, p); const l = el.querySelector('[data-l]'); if (!l || el.querySelector('[data-qhub]')) return;
     /* 3.39.45: Qira'at has a fixed home as the fourth tab beside Surah, Juz and Bookmarks (was a card above the surah list) */
-    const seg = el.querySelector('.seg'); if (seg) { seg.insertAdjacentHTML('beforeend', `<button type="button" data-qhub data-goto="qiraat" aria-label="${L('القراءات العشر (مسودة)', 'The Ten Qiraʾat (draft)')}">${L('القراءات', 'Qiraʾat')} <span class="tag" style="font-size:10px;padding:0 5px;margin-inline-start:2px">${L('مسودة', 'Draft')}</span></button>`); return; }
+    const seg = el.querySelector('.seg'); if (seg) { seg.insertAdjacentHTML('beforeend', `<button type="button" data-qhub data-goto="qiraat" aria-label="${L('القراءات العشر', 'The Ten Qiraʾat (draft)')}">${L('القراءات', 'Qiraʾat')} <span class="tag" style="font-size:10px;padding:0 5px;margin-inline-start:2px">${L('مسودة', 'Draft')}</span></button>`); return; }
     const b = document.createElement('div'); b.setAttribute('data-qhub', ''); b.innerHTML = `<button type="button" class="card tap row" data-goto="qiraat" style="width:100%;text-align:start;margin:4px 0 10px">${ic('layers', 22)}<div class="grow"><div class="between" style="gap:8px"><b>${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</b><span class="tag">${L('مسودة', 'Draft')}</span></div><div class="note">${L('مسودة بانتظار المراجعة العلمية · الروايات، المقارنة، التلاوات، المتون والكتب', 'Draft awaiting scholar review · riwayat, comparison, recitations, mutoon and books')}</div></div><span class="flip">${ic('chev', 18)}</span></button>`; l.parentNode.insertBefore(b, l); };
   SCREENS.quran.__qiraat = 1;
 }

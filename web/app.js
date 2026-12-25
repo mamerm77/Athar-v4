@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.59', APP_CACHE=window.ATHAR_CACHE='v173', APP_BUILD='188', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.60', APP_CACHE=window.ATHAR_CACHE='v174', APP_BUILD='189', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -3365,7 +3365,7 @@ function ayahSheet(s,v,opts={}){
         <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">
           <button type="button" class="chip" data-aqt="${curS}:${curV}" style="min-height:44px">${ic('book',15)} ${L('تفاسير وترجمات QUL','QUL tafsirs & translations')}</button><button type="button" class="chip" data-anote="${curS}:${curV}" style="min-height:44px">${ic('pen',15)} ${L('ملاحظة','Note')}</button>
           <button type="button" class="chip" data-atc="${curS}:${curV}" style="min-height:44px">${ic('type',15)} ${L('قارِن الترجمات','Compare translations')}</button>
-          <button type="button" class="chip" data-ahw="${curS}:${curV}" style="min-height:44px">${ic('headphones',15)} ${L('حفص وورش','Hafs and Warsh')}</button><button type="button" class="chip" data-ry-share data-ry-type="quran" data-ry-ref="Quran ${curS}:${curV}" data-ry-lbl="Quran ${curS}:${curV}" data-ry-tx="${esc((D&&D[curS-1]&&D[curS-1][4][curV-1]?D[curS-1][4][curV-1][0]:'')+' — Quran '+curS+':'+curV)}" style="min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')}</button>${QIRAAT_DRAFTS_ENABLED?`<button type="button" class="chip" data-aqr="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('القراءات','Qiraʾat (Draft)')}</button>`:''}
+          <button type="button" class="chip" data-ahw="${curS}:${curV}" style="min-height:44px">${ic('headphones',15)} ${L('حفص وورش','Hafs and Warsh')}</button><button type="button" class="chip" data-ry-share data-ry-type="quran" data-ry-ref="Quran ${curS}:${curV}" data-ry-lbl="Quran ${curS}:${curV}" data-ry-tx="${esc((D&&D[curS-1]&&D[curS-1][4][curV-1]?D[curS-1][4][curV-1][0]:'')+' — Quran '+curS+':'+curV)}" style="min-height:44px">${L('مشاركة إلى رياض المسلم','Share to Riyad')}</button>${QIRAAT_DRAFTS_ENABLED?`<button type="button" class="chip" data-aqr="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('القراءات','Qira’at')}</button>`:''}
           <button type="button" class="chip" data-apin="${curS}:${curV}" style="min-height:44px">${ic('layers',15)} ${L('قارِن الآية','Compare ayah')}</button>
           <button type="button" class="chip" data-awbw="${curS}:${curV}" style="min-height:44px">${ic('book',15)} ${L('كلمة بكلمة','Word by word')}</button>
           <button type="button" class="chip" data-rc style="min-height:44px">${ic('mic',15)} ${T('rc_title')}</button>
@@ -4056,7 +4056,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]');
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" data-cpcard aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
 
 /* ───────── MORE / GALLERY / SETTINGS / ZAKAT ───────── */
-SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT_DRAFTS_ENABLED?[['qiraat','library',L('الجامع للقراءات العشر (مسودة)','Ten Qiraʾat Hub (Draft)')],['qpath','sparkle',L('منهج دراسة القراءات','Qiraʾat Study Path (Draft)')]]:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['gkhatmah','users',L('ختمة جماعية','Group Khatmah')],['family','heart',L('وضع العائلة وكبار السن','Family & Elder Mode')],['atrace','type',L('أثر الخط: تتبّع الآيات (مسودة)','Athar Trace: Ayahs (Draft)')],['qalign','search',L('مطابقة نص القرآن','Match Qur’an text')],['hifzcomp','book',L('رفيق الحفظ','Hifz Companion')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
+SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT_DRAFTS_ENABLED?[['qiraat','library',L('الجامع للقراءات العشر','Ten Qira’at Hub')],['qpath','sparkle',L('منهج دراسة القراءات','Qira’at Study Path')]]:[]),['fonts','type',L('استوديو الخطوط والنطق','Fonts & Pronunciation Studio')],['flow','sparkle',L('أثر فلو: جلسة هادئة (٢–٢٠ د)','ATHAR Flow: Calm Session (2–20 min)')],['profile','user',L('الملف الشخصي والدوائر','Profile & Circles')],['dawah','heart',L('الدعوة والتعريف بالإسلام','Dawah & Learning')],['studio','image',L('استوديو البطاقات والفيديو','Cards & Video Studio')],['widgets','grid',L('الأدوات المصغّرة (ويب)','Widgets (Web)')],['reels','image',L('بطاقات هادئة (ريلز)','Calm Reels')],['stream','headphones',L('بث التلاوة','Recitation Stream')],['boards','layers',L('لوحة التقدم الخاصة','Private Boards')],['gkhatmah','users',L('ختمة جماعية','Group Khatmah')],['family','heart',L('وضع العائلة وكبار السن','Family & Elder Mode')],['atrace','type',L('أثر الخط: تتبّع الآيات (مسودة)','Athar Trace: Ayahs')],['qalign','search',L('مطابقة نص القرآن','Match Qur’an text')],['hifzcomp','book',L('رفيق الحفظ','Hifz Companion')],['feedback','flag',L('أبلغ عن مشكلة أو اقترح ميزة','Report a problem or suggest a feature')],['timetable','calendar',L('جدول مواقيت الشهر','Month prayer timetable')],['gapp','grid',L('أدوات المسلم (المصحف الذهبي)','Muslim tools (Golden)')],['gbeads','beads',L('المسبحة','Prayer beads')],['gaudio','headphones',L('المكتبة الصوتية','Audio library')],['gqmap','compass',L('القبلة والمساجد على الخريطة','Qibla & mosques map')],['qada','moon',L('قضاء رمضان','Ramadan make-up')],['golden','sparkle',L('القرآن الذهبي','Golden Quran')],['gtools','grid',L('أدوات المسلم','Muslim tools')],['gdash','grid',L('لوحة اليوم','Dashboard')],['glib','library',L('المكتبة','Library')],['gmedia','headphones',L('مكتبة الصوتيات','Media library')],['galerts','bell',L('الإشعارات','Notifications')],['gw2q','download',L('تنزيل المصاحف','Download Mushafs')],['gstats','layers',L('الإحصاءات','Statistics')],['gbadges','sparkle',L('الأوسمة','Badges')],['gkids','sun',L('القرآن للأطفال','Quran for kids')],['gsadaqa','gift',L('سجل الصدقة','Sadaqa ledger')],['khatmah','calendar',L('الختمة','Khatmah')],['playlist','headphones',L('قوائم التلاوة','Playlists')],['qaida','type',L('القاعدة النورانية','Qaida Nooraniyah')],['levels','sparkle',L('مستويات التقدم','Progress levels')],['greet','image',L('بطاقات التهنئة','Greeting cards')],['hcal','calendar',L('التقويم الهجري','Hijri calendar')],['rabbana','heart',L('أدعية ربنا','Rabbana duas')]];
   /* U12: one list, no duplicates, grouped by intent, with search */
   const seen=new Set(), names=new Set(), items=[];
   DEST.filter(d=>d[0]!=='more').forEach(([r,l,i])=>{ const n=T(l); if(seen.has(r)||names.has(n)) return; seen.add(r); names.add(n); items.push([r,i,n]); });
@@ -4561,7 +4561,7 @@ async function atharDiagText(){
     `Audio: source=${audioSrc}, state=${audioState}, reciter=${audioRec}`,
     `Notifications: ${notif}`,
     `Storage: estimate=${estTxt} | downloads tracked=${dlStates.length} (ready=${dlReady}, failed=${dlFail})`,
-    `Qiraat drafts flag: ${typeof QIRAAT_DRAFTS_ENABLED!=='undefined'?QIRAAT_DRAFTS_ENABLED:'unknown'}`
+    `Qiraat flag: ${typeof QIRAAT_DRAFTS_ENABLED!=='undefined'?QIRAAT_DRAFTS_ENABLED:'unknown'}`
   ].join('\n');
 }
 /* ───────── SANAD P1+ (Brief 139) — Offline deterministic navigation helper (no AI/LLM, no scholar/fatwa/ijaza/scoring/dream/medical/legal/always-listening/3D) ───────── */
@@ -4912,7 +4912,7 @@ function sanadParse(raw){
   }
   // 26. Named routes
   const NAV=[
-    [/\b(athar trace|ayah trace|trace ayah|writing worksheet)\b|أثر الخط|اثر الخط|تتبع الآيات|تتبّع الآيات/i,'atrace','فتح أثر الخط لتتبّع الآيات (مسودة تدريبية).','Opening Athar Trace ayah practice (Draft).'],
+    [/\b(athar trace|ayah trace|trace ayah|writing worksheet)\b|أثر الخط|اثر الخط|تتبع الآيات|تتبّع الآيات/i,'atrace','فتح أثر الخط لتتبّع الآيات (مسودة تدريبية).','Opening Athar Trace ayah practice.'],
     [/\b(text alignment|ocr|match ayah|align ayah)\b|مطابقة نص|مطابقة آية|مطابقة اية|تعرف نص/i,'qalign','فتح مطابقة نص القرآن المحلية (دون رفع الصور).','Opening local Qur’an text-alignment (no image uploads).'],
     [/\b(hifz companion|hide verse|teacher card)\b|رفيق الحفظ|إخفاء الآية|اخفاء الاية|بطاقة المعلم/i,'hifzcomp','فتح رفيق الحفظ المحلي.','Opening local Hifz Companion.'],
     [/\b(prayer phase|prayer journey)\b|رحلة الصلاة|مراحل الصلاة/i,'today','فتح رحلة مراحل الصلاة في شاشة اليوم.','Opening Prayer-Phase Journey on Today.'],
@@ -5687,12 +5687,12 @@ const FIND_ALIASES=[
   {k:'tajweed تجويد مصحف التجويد',t:()=>L('مصحف التجويد','Tajweed Mushaf'),qver:'tajweed',cat:'ed'},
   {k:'shubah شعبة مصحف شعبة عاصم',t:()=>L('مصحف شعبة','Shubah Mushaf'),qver:'shubah',cat:'ed'},
   ...(QIRAAT_DRAFTS_ENABLED?[
-    {k:'qiraat qiraah القراءات العشر الجامع للقراءات روايات رواية قالون البزي قنبل الدوري السوسي هشام ابن ذكوان حمزة الكسائي خلف ابو جعفر يعقوب ten readings',t:()=>L('الجامع للقراءات العشر (مسودة)','The Ten Qiraʾat (Draft)'),r:'qiraat',cat:'ed'},
-    {k:'mutashabihat look-alike similar ayahs متشابهات متشابه الآيات المتشابهة',t:()=>L('المتشابهات (مسودة)','Mutashabihat (Draft)'),r:'qsim',cat:'ed'},
-    {k:'ayah count number kufan madani basri makki عد الآي عدد الآيات العد الكوفي المدني',t:()=>L('مطابقة عدّ الآي (مسودة)','Match ayah numbers (Draft)'),r:'qconv',cat:'ed'},
-    {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد (مسودة)','Mutoon of qiraʾat and tajweed (Draft)'),r:'qmutoon',cat:'ed'},
-    {k:'qpath study path qiraat path seeking knowledge sharia student checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات',t:()=>L('منهج دراسة القراءات','Qiraʾat study path (Draft)'),r:'qpath',cat:'ed'},
-    {k:'library qiraat books كتب القراءات النشر التيسير ابراز المعاني غاية النهاية classical books',t:()=>L('مكتبة القراءات الكلاسيكية (مسودة)','Qiraʾat classical library (Draft)'),r:'qlib',cat:'ed'}
+    {k:'qiraat qiraah القراءات العشر الجامع للقراءات روايات رواية قالون البزي قنبل الدوري السوسي هشام ابن ذكوان حمزة الكسائي خلف ابو جعفر يعقوب ten readings',t:()=>L('الجامع للقراءات العشر','The Ten Qira’at'),r:'qiraat',cat:'ed'},
+    {k:'mutashabihat look-alike similar ayahs متشابهات متشابه الآيات المتشابهة',t:()=>L('المتشابهات (مسودة)','Mutashabihat'),r:'qsim',cat:'ed'},
+    {k:'ayah count number kufan madani basri makki عد الآي عدد الآيات العد الكوفي المدني',t:()=>L('مطابقة عدّ الآي (مسودة)','Match ayah numbers'),r:'qconv',cat:'ed'},
+    {k:'mutoon matn متون متن الشاطبية الدرة الطيبة الجزرية تحفة الاطفال shatibiyyah durrah tayyibah jazariyyah tuhfa',t:()=>L('متون القراءات والتجويد','Mutoon of qiraʾat and tajweed'),r:'qmutoon',cat:'ed'},
+    {k:'qpath study path qiraat path seeking knowledge sharia student checklist 20 riwayat منهج القراءات دراسة القراءات طلب العلم قائمة دراسة الروايات',t:()=>L('منهج دراسة القراءات','Qira’at study path'),r:'qpath',cat:'ed'},
+    {k:'library qiraat books كتب القراءات النشر التيسير ابراز المعاني غاية النهاية classical books',t:()=>L('مكتبة القراءات الكلاسيكية','Qiraʾat classical library'),r:'qlib',cat:'ed'}
   ]:[]),
   {k:'fawasil fasil ribbon فواصل فاصل bookmarks شريط علامات',t:()=>L('الفواصل الملوّنة','Fawasil (Ribbons)'),r:'fawasil',cat:'scr'},
   {k:'widgets widget ودجت أدوات مصغرة شاشة القفل lock screen watch smart stack',t:()=>L('الأدوات المصغّرة (معاينة ويب)','Widgets (Web Preview)'),r:'widgets',cat:'scr'},
@@ -5783,7 +5783,7 @@ function studentHubCard(){
 
     <div class="card" data-student-qiraat-gated style="margin:12px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
       <div class="between" style="gap:8px;flex-wrap:wrap">
-        <b>${L('القراءات العشر والمتون — مسودة بانتظار التدقيق','Ten Qira’at & Mutoon — Draft Awaiting Certification')}</b>
+        <b>${L('القراءات العشر والمتون','Ten Qira’at & Mutoon')}</b>
         <span class="chip" style="min-height:28px;font-size:12px;opacity:.8">${L('مسودة ظاهرة','Shown as draft')}</span>
       </div>
       <p class="note" style="margin:6px 0">${L('هذا القسم ظاهر كمسودة لم يعتمدها عالم مختص بعد. لا تعتمد عليه في الأداء، وما زال ينقصه:','This section is shown as a draft that no qualified scholar has certified yet. Do not rely on it for recitation. Still needed:')}</p>
@@ -5794,7 +5794,7 @@ function studentHubCard(){
         <li>${L('توقيت صوتي دقيق للآيات وفق عدّ الآي الخاص بكل رواية لمقرئين متقنين.','Verified ayah-level audio timings matching each riwayah’s verse numbering.')}</li>
       </ul>
       <button type="button" class="btn s2 w" data-goto="qiraat" style="margin-top:10px;min-height:44px">${L('افتح قسم القراءات','Open the Qira’at section')}</button>
-      <button type="button" class="btn s2 w" data-goto="qpath" style="margin-top:8px;min-height:44px">${L('منهج دراسة القراءات','Qiraʾat study path (Draft)')}</button>
+      <button type="button" class="btn s2 w" data-goto="qpath" style="margin-top:8px;min-height:44px">${L('منهج دراسة القراءات','Qira’at study path')}</button>
     </div>
 
     <div class="card" data-student-packs style="margin:10px 0 0;background:color-mix(in srgb,var(--ink) 4%,var(--card))">
