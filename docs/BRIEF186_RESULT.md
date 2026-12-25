@@ -62,3 +62,12 @@
 - **Warsh**: Decoded `web/mushaf-warsh/w00.json[0]` → **`WEBP 620×1005`, `96,244` bytes** (`< 1100w`; separate follow-up brief needed for JSON/base64 chunk upgrade from `warsh-standalone.pdf`).
 - **Green Mushaf**: TRUE VECTOR SVG (`<path>` only, no `<image>`) — no re-render needed.
 - **Residuals**: Hosting/LFS/rights gate for Arwa before pushing the `114 MB` default pack or hosting `194 MB` `hi/` pack. Headless screenshots unavailable (no Chrome/Edge/Playwright on this PC). Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 186c — `hi/` Fetch, Zoom Swap, Manifest Guard, Byte Verify, `decoding="async"`
+- `web/app.js`:
+  - `hafsPackManifest()` (line 6371): network-first with `?v=2` (`cache: 'no-store'`), falls back to cache only if `j.version >= 2`.
+  - `hafsPackURL(pg, hi=false)` (line 6390): fetches `packs/hafs-printed/hi/NNN.webp` when `hi=true`, separate `_hpURLs` key (`H`/`N`), silent fallback to `hafsPackURL(pg, false)` on failure.
+  - `hafsPackDownload()` (line 6424): default tier only; checks `b.size === exp` against `mf.tiers.default.files[fname].bytes`, refetches once on mismatch; resume skip-existing unchanged.
+  - Printed screen (line 2660): `img.decoding='async'`, loads `hi` when `S.mushafWordsMax` is on; preloads `pg-1`/`pg+1` default only.
+  - `applyZ` (line 2667): swaps to `hi` at `Z.s > 1.15 || S.mushafWordsMax`, back to default at `Z.s <= 1.05 && !S.mushafWordsMax`.
+- Version kept at `3.39.48 / v162` | `node --check web/app.js web/sw.js`: PASS | Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.

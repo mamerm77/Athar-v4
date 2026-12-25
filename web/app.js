@@ -2657,14 +2657,15 @@ SCREENS.printed=(el,p)=>{
     const prEd=mMeta.riw, prOn=bmHasPage(pg,prEd)||bmHasAyah(pa.s,pa.v);
     $('[data-bm]',el).classList.toggle('on',prOn); $('[data-bm]',el).setAttribute('aria-pressed',String(prOn)); hzl.innerHTML='';
     if(dir&&!prefersReducedMotion()){ const zs=S.mushafWordsMax?` scale(${typeof WORDS_MAX_Z==='number'?WORDS_MAX_Z:1.32})`:''; const axis=S.pageSwipeDir==='v'?'Y':'X'; box.style.transition='none'; box.style.transform=`translate${axis}(${-dir*45}%)${zs}`; box.style.opacity='0'; requestAnimationFrame(()=>{ box.style.transition=''; box.style.transform=zs?`translate(0px,0px)${zs}`:''; box.style.opacity='1'; setTimeout(hzDraw,260); }); }
-    (HP?hafsPackURL(pg):W?wURL(pg).then(u=>cropURL('w'+pg,u)):mpURL(pg)).then(u=>{ if((W?S.pageW:S.page)===pg){ img.src=u; try{ let sn=1; MP_SURAH.forEach((st,i)=>{ if(st<=pg) sn=i+1; }); img.alt=L(`صفحة المصحف ${num(pg)}، سورة ${D[sn-1][0]}`,`Mushaf page ${pg}, ${SNM(D[sn-1])}`); }catch(e){ img.alt=L(`صفحة المصحف ${num(pg)}`,`Mushaf page ${pg}`); } } }).catch(()=>{ if((W?S.pageW:S.page)!==pg) return; img.removeAttribute('src'); if(HP&&cur.r==='printed') pageMissing(pg,()=>show(pg,0,curAyah,true)); else toast(T('err')); });
+    (HP?hafsPackURL(pg,!!S.mushafWordsMax):W?wURL(pg).then(u=>cropURL('w'+pg,u)):mpURL(pg)).then(u=>{ if((W?S.pageW:S.page)===pg){ img.decoding='async'; img.src=u; try{ let sn=1; MP_SURAH.forEach((st,i)=>{ if(st<=pg) sn=i+1; }); img.alt=L(`صفحة المصحف ${num(pg)}، سورة ${D[sn-1][0]}`,`Mushaf page ${pg}, ${SNM(D[sn-1])}`); }catch(e){ img.alt=L(`صفحة المصحف ${num(pg)}`,`Mushaf page ${pg}`); } } }).catch(()=>{ if((W?S.pageW:S.page)!==pg) return; img.removeAttribute('src'); if(HP&&cur.r==='printed') pageMissing(pg,()=>show(pg,0,curAyah,true)); else toast(T('err')); });
     if(HP) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) hafsPackURL(x).catch(()=>{}); }); else if(!W) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) mpChunk(Math.floor((x-1)/20)).catch(()=>{}); }); else [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) wChunk(Math.floor((x-1)/20)).catch(()=>{}); }); };
   meta().then(()=>{ if(cur.r==='printed'&&el.isConnected){ const pa=resolvePageAyah(pg,curAyah); curAyah=pa; posSet(pa.s,pa.v,mMeta.riw,pg); S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save(); updateAyahBtn(); bmSyncDOM(pa.s,pa.v,pg,mMeta.riw); hzDraw(); } }); show(pg,0,curAyah,true);
   /* gestures: swipe = turn page (RTL), tap = toggle bars, pinch / double-tap = zoom, drag = pan when zoomed */
   const Z={s:1,x:0,y:0}, pts=new Map(); let g=null, lastTap=0;
   const applyZ=(anim)=>{ const r=st.getBoundingClientRect(), mx=Math.max(0,(Z.s-1)*r.width/2), my=Math.max(0,(Z.s-1)*r.height/2); Z.x=Math.max(-mx,Math.min(mx,Z.x)); Z.y=Math.max(-my,Math.min(my,Z.y));
     box.style.transition=anim?'transform .2s':'none'; box.style.transform=Z.s!==1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:''; if(Z.s<=1){ Z.x=0; Z.y=0; }
-    let zc=document.getElementById('mp-zpct'); if(!zc){ zc=document.createElement('div'); zc.id='mp-zpct'; zc.setAttribute('aria-live','polite'); zc.style.cssText='position:fixed;z-index:19;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:rgba(15,35,28,.88);color:#f3e6c4;font:700 12px system-ui;pointer-events:none;transition:opacity .25s'; document.body.appendChild(zc); } zc.textContent=Math.round(Z.s*100)+'%'; zc.style.opacity='1'; clearTimeout(window.__zpctT); window.__zpctT=setTimeout(()=>{ if(zc.isConnected) zc.style.opacity='0'; },1100); };
+    let zc=document.getElementById('mp-zpct'); if(!zc){ zc=document.createElement('div'); zc.id='mp-zpct'; zc.setAttribute('aria-live','polite'); zc.style.cssText='position:fixed;z-index:19;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:rgba(15,35,28,.88);color:#f3e6c4;font:700 12px system-ui;pointer-events:none;transition:opacity .25s'; document.body.appendChild(zc); } zc.textContent=Math.round(Z.s*100)+'%'; zc.style.opacity='1'; clearTimeout(window.__zpctT); window.__zpctT=setTimeout(()=>{ if(zc.isConnected) zc.style.opacity='0'; },1100);
+    if(HP){ const wantHi=Z.s>1.15||!!S.mushafWordsMax, backDef=Z.s<=1.05&&!S.mushafWordsMax; if(wantHi&&!img._hpHi){ img._hpHi=true; hafsPackURL(pg,true).then(u=>{ if((W?S.pageW:S.page)===pg&&(Z.s>1.15||S.mushafWordsMax)) img.src=u; }).catch(()=>{ img._hpHi=false; }); } else if(backDef&&img._hpHi){ img._hpHi=false; hafsPackURL(pg,false).then(u=>{ if((W?S.pageW:S.page)===pg&&Z.s<=1.05&&!S.mushafWordsMax) img.src=u; }).catch(()=>{}); } } };
   const WORDS_MAX_Z=1.32;
   const getZoomMode=()=>[0,1,2].includes(S.mushafZoomMode)?S.mushafZoomMode:(S.mushafWordsMax?2:0);
   const applyZoomMode=(mode,anim)=>{
@@ -6369,20 +6370,29 @@ async function mushafPackRemove(packId){
 const HAFS_PACK_ID='hafs-printed', HAFS_PACK_URL='packs/hafs-printed/', HAFS_PACK_CACHE='athar-mushaf-hafs-printed-v2';
 let _hpManifest=null;
 async function hafsPackManifest(){
-  if(_hpManifest) return _hpManifest;
+  if(_hpManifest&&_hpManifest.version>=2) return _hpManifest;
   const cache=typeof caches!=='undefined'?await caches.open(HAFS_PACK_CACHE).catch(()=>null):null;
-  if(cache){ const cr=await cache.match(HAFS_PACK_URL+'manifest.json'); if(cr){ _hpManifest=await cr.json(); return _hpManifest; } }
-  const r=await fetch(HAFS_PACK_URL+'manifest.json'); if(!r.ok) throw new Error('Manifest unavailable (local pack missing)');
-  const j=await r.json(); _hpManifest=j;
-  if(cache) cache.put(HAFS_PACK_URL+'manifest.json',new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})).catch(()=>{});
-  return j;
+  const murl=HAFS_PACK_URL+'manifest.json';
+  try{
+    const r=await fetch(murl+'?v=2',{cache:'no-store'});
+    if(r.ok){
+      const j=await r.json(); _hpManifest=j;
+      if(cache) cache.put(murl,new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})).catch(()=>{});
+      return j;
+    }
+  }catch(_){}
+  if(cache){
+    const cr=await cache.match(murl);
+    if(cr){ const j=await cr.json(); if(j&&j.version>=2){ _hpManifest=j; return j; } }
+  }
+  throw new Error('Manifest unavailable (local pack missing)');
 }
 const _hpURLs=new Map();
-async function hafsPackURL(pg){
-  const key='N'+pg;
+async function hafsPackURL(pg,hi=false){
+  const key=(hi?'H':'N')+pg;
   if(_hpURLs.has(key)){ const u=_hpURLs.get(key); _hpURLs.delete(key); _hpURLs.set(key,u); return u; }
-  const fname=String(pg).padStart(3,'0')+'.webp', url=HAFS_PACK_URL+fname;
-  const keep=blob=>{ const obj=URL.createObjectURL(blob); _hpURLs.set(key,obj); if(_hpURLs.size>12){ const old=_hpURLs.keys().next().value; try{ URL.revokeObjectURL(_hpURLs.get(old)); }catch(_){} _hpURLs.delete(old); } return obj; };
+  const fname=String(pg).padStart(3,'0')+'.webp', url=HAFS_PACK_URL+(hi?'hi/':'')+fname;
+  const keep=blob=>{ const obj=URL.createObjectURL(blob); _hpURLs.set(key,obj); if(_hpURLs.size>16){ const old=_hpURLs.keys().next().value; try{ URL.revokeObjectURL(_hpURLs.get(old)); }catch(_){} _hpURLs.delete(old); } return obj; };
   const okResp=r=>r&&r.ok&&!/text\/html/i.test(r.headers.get('content-type')||'');
   const cache=typeof caches!=='undefined'?await caches.open(HAFS_PACK_CACHE).catch(()=>null):null;
   if(cache){ const cr=await cache.match(url).catch(()=>null); if(cr){ const blob=await cr.blob(); if(blob&&blob.size>100) return keep(blob); } }
@@ -6409,6 +6419,7 @@ async function hafsPackURL(pg){
       if(a+1<tries) await new Promise(res=>setTimeout(res,250*(a+1)));
     }
   }
+  if(hi) return hafsPackURL(pg,false);
   throw lastErr||new Error('Page not available');
 }
 async function hafsPackDownload(onp){
@@ -6420,18 +6431,26 @@ async function hafsPackDownload(onp){
   try{
     const mf=await hafsPackManifest();
     totalBytes=mf.totalBytes||119541846;
+    const fmeta=(mf.tiers&&mf.tiers.default&&mf.tiers.default.files)||{};
     const cache=await caches.open(HAFS_PACK_CACHE);
     dlSetState(key,{status:'downloading',done:0,total:604,bytes:totalBytes,err:''});
     emit('downloading',0);
     for(let i=1;i<=604;i++){
       if(ac.signal.aborted) throw new DOMException('Cancelled','AbortError');
       const fname=String(i).padStart(3,'0')+'.webp', url=HAFS_PACK_URL+fname;
+      const exp=fmeta[fname]&&fmeta[fname].bytes|0;
       try{
         const existing=await cache.match(url);
         if(existing){ ok++; }
         else {
-          const r=await fetch(url,{signal:ac.signal});
-          if(r.ok){ await cache.put(url,r.clone()); ok++; }
+          let stored=false;
+          for(let attempt=0;attempt<2&&!stored;attempt++){
+            const r=await fetch(url,{signal:ac.signal});
+            if(r.ok){
+              const b=await r.clone().blob();
+              if(!exp||b.size===exp){ await cache.put(url,r.clone()); ok++; stored=true; }
+            }
+          }
         }
       }catch(e){ if(e&&e.name==='AbortError') throw e; }
       if(i%8===0||i===604){ dlSetState(key,{status:'downloading',done:ok,total:604,bytes:totalBytes,err:''}); emit('downloading',ok); }
