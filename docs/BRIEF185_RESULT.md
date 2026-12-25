@@ -56,3 +56,17 @@
 - **Headless browser suite & screenshots** (EN+AR 320/390/desktop overflow, pageerrors, live clicks for Hisn/SANAD/search/Khatmah/Evening): **BLOCKED locally** (Playwright not installed; Muse verifies headless separately).
 - **Audible / touch / screen-reader / native installer / native widgets**: untested / gated as honest.
 - **No push, no PR, no deploy**. Version kept at `3.39.47 / v161` (no runtime code modified in Brief 185).
+
+## Brief 185b — Follow-Up Code Evidence (`file:line`)
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | Cards / orphan share row | **PASS (static)** | No `share-row` / `shareRow` / `data-share-row` found across `web/*.js`; Card Studio in `web/chunk-create.js:59`. |
+| 2 | Rail/tree label wrap @390 EN+AR | **PASS (CSS)** | `web/sidebar-pilot.css:670`: `.sb-item-lbl` uses `white-space:normal; text-overflow:clip; -webkit-line-clamp:2`. |
+| 3 | Living-sky tag contrast & 320 chip fade | **PASS (CSS)** | Contrast scrims in `web/v2.css:393-397` (`.pill` `rgba(10,18,30,.62)`, `.tdock .btn` `rgba(10,18,30,.66)`); chip fade LTR/RTL in `web/v2.css:1264-1265`. |
+| 4 | `#fajrmap` / lazy screens | **PASS (static)** | `web/app.js:810` lazy-loads `web/chunk-misc.js:99` (`SCREENS.fajrmap`). |
+| 5 | Targets `>=44px` | **PASS (CSS)** | `web/v2.css:55,64,393,402,445` enforce `min-height:44px` on `.btn.sm`, `.seg button`, `.ib`, `.pt-tick`, `.chip`. |
+| 6 | Speed (`defer` / `font-display`) | **PASS (static)** | `web/index.html:33-34` loads `sidebar-pilot.js` & `crystal-nav.js` with `defer`; `web/v2.css:405-407` uses `font-display:swap` for `KFGQPC Hafs`, `DigitalKhatt`, `me_quran`. |
+| 7 | Headless Chrome / Edge screenshot | **UNAVAILABLE** | Neither `C:\Program Files\Google\Chrome\Application\chrome.exe` nor `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` exists; Playwright not installed. |
+
+- **Version**: Kept at `3.39.47 / v161` (no runtime code changed in Brief 185b).
+- **State**: Local commit only | Nothing pushed or deployed | Hayah untouched | Lock: FREE.
