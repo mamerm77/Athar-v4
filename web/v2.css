@@ -1259,3 +1259,65 @@ textarea{font-family:inherit}textarea.field{border-radius:18px;padding:12px 16px
 .h-ref, .hadith-ref, .lib-ref, [data-hadith-ref], [data-lib-cnt], .rymeta .note {
   unicode-bidi: isolate;
 }
+
+/* 3.39.45 Widgets: home-screen preview at real widget sizes (fixed dark sky so text contrast never depends on the theme) */
+.wg-szchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 12px;padding:0 4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+html[dir="rtl"] .wg-szchips{-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
+.wg-szchips::-webkit-scrollbar{display:none}.wg-szchips .chip{flex:none;min-height:44px}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;border-radius:28px;background:radial-gradient(120% 80% at 20% 0%,#3b5f8a 0%,#1d3150 45%,#0f1a30 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.hw{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px;border-radius:22px;color:#f7f4ec;background:rgba(9,16,30,.52);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px -8px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);text-align:start}
+.hw:focus-visible{outline:2px solid #f1cf7a;outline-offset:3px}
+.hw-s{aspect-ratio:1/1}.hw-m{grid-column:1/-1;aspect-ratio:2.15/1;flex-direction:row;gap:14px}.hw-l{grid-column:1/-1;aspect-ratio:1/1.02}
+.hw-col{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.hw-col-ar{border-inline-start:1px solid rgba(255,255,255,.16);padding-inline-start:12px}
+.hw-k{font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(247,244,236,.78);display:flex;align-items:center;gap:4px}
+.hw-big{font-size:22px;font-weight:700;line-height:1.15}.hw-big small{font-size:15px;font-weight:600;opacity:.85}
+.hw-t{font-size:16px;font-weight:600}.hw-sub{font-size:12px;color:rgba(247,244,236,.74);margin-top:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw-ar{font-size:16px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;direction:rtl;text-align:right}
+.hw-ar-l{-webkit-line-clamp:2;margin-top:auto}
+.hw-dial{width:58px;height:58px;border-radius:50%;margin:4px auto;border:2px solid rgba(241,207,122,.7);position:relative}
+.hw-dial i{position:absolute;left:50%;top:6px;width:3px;height:23px;margin-left:-1.5px;background:#f1cf7a;border-radius:2px;transform-origin:50% 23px}
+.hw-ring{width:62px;height:62px;border-radius:50%;margin:4px auto;display:grid;place-items:center;background:conic-gradient(#f1cf7a calc(var(--p)*1%),rgba(255,255,255,.14) 0)}
+.hw-ring b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#13213a;font-size:13px}
+.hw-dots{display:flex;gap:6px;margin:6px 0}.hw-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}.hw-dots i.on{background:#7fd49b;border-color:#7fd49b}
+.hw-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:2px}.hw-list li{display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-size:14px}.hw-list li.nx{background:rgba(241,207,122,.2);font-weight:700}
+.wg-steps{margin:0 0 8px;padding-inline-start:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.wg-shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wg-sc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;text-align:center;min-height:44px;padding:4px 2px;border-radius:12px}
+.wg-sc:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:340px){.hs{padding:12px;gap:10px}.hw{padding:11px;border-radius:18px}.hw-big{font-size:19px}.hw-m{aspect-ratio:auto;min-height:130px}}
+@media (prefers-reduced-transparency:reduce){.hw{background:#111c31;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* 3.39.45 card tiers (report P1-7): content cards keep the full card; status notes go flat and quiet; lists go dense,
+   so a screen reads as main content first. Hero cards (sky, prayer, reader) keep their own look. */
+.card.note,.card[data-wg-contract]{background:color-mix(in srgb,var(--card) 45%,transparent);box-shadow:none;border-color:color-mix(in srgb,var(--line) 70%,transparent);padding:12px 14px;border-radius:calc(var(--r) - 4px);-webkit-backdrop-filter:none;backdrop-filter:none}
+.card.list{padding:4px 14px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.card .shxrow{display:flex;justify-content:flex-end;margin:6px -4px -6px 0}
+/* 3.39.45 desktop (web, 1024 px and wider): the bottom bar sits under the content column instead of stretching
+   across the whole window, and the Widgets home-screen preview keeps phone proportions */
+@media (min-width:1024px){
+ body:not(.desk):not(.fullr) #nav{left:max(0px,calc(50vw - 360px));right:max(0px,calc(50vw - 360px))}
+ .hs{max-width:520px;margin-inline:auto}
+ .wg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wg-grid>.card{margin-bottom:0}
+}
+/* 3.39.45 tap targets: every chip at least 44 px tall, checkboxes 24 px (their labels stay tappable too) */
+#app .chip,.sheet .chip{min-height:44px!important}
+#app input[type=checkbox],.sheet input[type=checkbox]{width:24px;height:24px;flex:none}
+
+/* 3.39.45: on phones the week arrows sit on a row above the days, so each day is a full 44 px wide target */
+.trk-range{display:none}
+@media (max-width:520px){
+  .trk-week{flex-wrap:wrap;justify-content:space-between;row-gap:4px}
+  .trk-week>.ib:first-child{order:1}.trk-range{display:block;order:2;align-self:center}.trk-week>.ib:last-of-type{order:3}
+  .trk-days{order:4;flex:1 0 100%}
+}
+
+/* 3.39.45: Today in five blocks; the prayer row keeps only the times, the full table is in More for today */
+.scr.today5 > .tmore.t5-row .fs-ptbl > :nth-child(n+15){display:none}
+.today-more{padding:0;overflow:hidden}
+.today-more>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;min-height:44px}
+.today-more>summary::-webkit-details-marker{display:none}
+.today-more>summary::after{content:'▾';position:absolute;inset-inline-end:16px;margin-top:2px;opacity:.6}
+.today-more{position:relative}
+.today-more[open]>summary::after{content:'▴'}
+.today-more .t5-body{padding:0 10px 10px}
+.today-more .t5-body>.card,.today-more .t5-body>.tmore,.today-more .t5-body>.grid2{margin-left:0;margin-right:0}

@@ -46,7 +46,7 @@
     { order: 16, id: 'hadith',   route: 'hadith',     ar: 'الحديث',           en: 'Hadith',            icn: '📜', icon: 'icon-hadith-3d.webp',           cat: 'learn',     syn: 'hadith sunnah bukhari حديث سنة بخاري' },
     { order: 17, id: 'riyad',    route: 'riyad',      ar: 'رياض المسلم',      en: 'Riyad',             icn: '🌿', icon: 'icon-riyad-3d.webp',            cat: 'community', syn: 'riyad community social رياض المسلم مجتمع', badge: 'gated' },
     { order: 18, id: 'sanad',    route: 'sanad',      ar: 'سند والدليل',      en: 'SANAD / Guide',     icn: '✦',  icon: 'icon-guide-sanad-3d.webp',      cat: 'learn',     syn: 'sanad guide assistant help سند دليل مساعد' },
-    { order: 19, id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-widgets-3d.webp',        cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
+    { order: 19, id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
     { order: 20, id: 'settings', route: 'settings',   ar: 'الإعدادات',        en: 'Settings',          icn: '⚙',  icon: 'icon-settings-3d.webp',         cat: 'tools',     syn: 'settings language theme إعدادات لغة مظهر' }
   ];
 
@@ -67,10 +67,10 @@
     { id: 'kids',          route: 'kids',    ar: 'الأطفال',           en: 'Kids',             icn: '☆',  icon: 'icon-kids-3d.webp',              cat: 'learn',     sec: 'learn',     syn: 'kids children qaida أطفال قاعدة' },
     { id: 'trace-writing', route: 'trace',   ar: 'التتبّع والخط',     en: 'Trace Writing',    icn: '✎',  icon: 'icon-trace-writing-3d.webp',     cat: 'learn',     sec: 'learn',     syn: 'trace writing calligraphy تتبع خط' },
     // Life & Community extras (5 -> dawah,channels,family-elder,group-khatmah,downloads-storage)
-    { id: 'dawah',             route: 'dawah',     ar: 'الدعوة (مقيّد)',      en: 'Dawah (Gated)',      icn: '✦',  icon: 'icon-dawah-3d.webp',             cat: 'community', sec: 'community', syn: 'dawah share دعوة', badge: 'gated' },
-    { id: 'channels',          route: 'riyad',     ar: 'القنوات (مقيّد)',     en: 'Channels (Gated)',   icn: '📺', icon: 'icon-channels-3d.webp',          cat: 'community', sec: 'community', syn: 'channels video قنوات', badge: 'gated', p: { tab: 'channels' } },
+    { id: 'dawah',             route: 'dawah',     ar: 'الدعوة والتعريف',      en: 'Dawah',      icn: '✦',  icon: 'icon-dawah-3d.webp',             cat: 'community', sec: 'community', syn: 'dawah share دعوة', badge: 'gated' },
+    { id: 'channels',          route: 'riyad',     ar: 'القنوات (قريبًا)',     en: 'Channels (soon)',   icn: '📺', icon: 'icon-channels-3d.webp',          cat: 'community', sec: 'community', syn: 'channels video قنوات', badge: 'gated', p: { tab: 'channels' } },
     { id: 'family-elder',      route: 'family',    ar: 'الأسرة وكبار السن',   en: 'Family / Elder',     icn: '♥',  icon: 'icon-family-elder-3d.webp',      cat: 'community', sec: 'community', syn: 'family elder large أسرة كبار السن' },
-    { id: 'group-khatmah',     route: 'gkhatmah',  ar: 'ختمة جماعية (مقيّد)', en: 'Group Khatmah',      icn: '👥', icon: 'icon-group-khatmah-3d.webp',     cat: 'community', sec: 'community', syn: 'group khatmah circles ختمة جماعية', badge: 'gated' },
+    { id: 'group-khatmah',     route: 'gkhatmah',  ar: 'ختمة جماعية', en: 'Group Khatmah',      icn: '👥', icon: 'icon-group-khatmah-3d.webp',     cat: 'community', sec: 'community', syn: 'group khatmah circles ختمة جماعية', badge: 'gated' },
     { id: 'downloads-storage', route: 'downloads', ar: 'التنزيلات والتخزين',  en: 'Downloads',          icn: '⬇',  icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     sec: 'tools',     syn: 'downloads storage offline تنزيلات تخزين' }
   ];
 
@@ -191,7 +191,10 @@
     if (/^(hadith|library)$/.test(r)) return t('الحديث والمكتبة', 'Hadith & Library');
     if (r === 'qiraat') return t('القراءات (مسودة)', 'Qira’at (Draft)');
     if (r === 'settings') return t('الإعدادات', 'Settings');
-    return r;
+    // never show a raw route name: use the page's own heading, or a plain word
+    const h = document.querySelector('#app .title h1, #app h1');
+    const ht = h && h.textContent ? h.textContent.trim() : '';
+    return ht && ht.length <= 40 ? ht : t('القائمة', 'Menu');
   }
 
   // Preserved per-page tailored groups from Brief 168
@@ -252,10 +255,34 @@
     }
     return {
       title: titleForRoute(r),
-      sub: t('ترتيب قياسي ١–٢٠', 'Canonical order 1–20'),
+      sub: t('كل الأدوات', 'All tools'),
       groups: [],
-      foot: t('محلي بالكامل. القراءات مسودة.', 'Local-first. Qira’at draft.')
+      foot: ''
     };
+  }
+
+  /* 3.39.45 Living Tree: every other screen as a leaf on a branch (the same groups as More > Show all tools),
+     so no screen is left without a way in. Branches open and close, remember their state, and open by themselves
+     when a search finds something in them. */
+  let treeCache = null, treeLang = '';
+  const TREE_KEY = 'athar.sb.tree';
+  function treeOpen() { try { return JSON.parse(localStorage.getItem(TREE_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function setTreeOpen(id, on) { const o = treeOpen(); o[id] = on ? 1 : 0; try { localStorage.setItem(TREE_KEY, JSON.stringify(o)); } catch (_) {} }
+  function getTree() {
+    const lang = (window.__athar2 && window.__athar2.S && window.__athar2.S.lang) || 'en';
+    if (treeCache && treeLang === lang) return treeCache;
+    try { treeCache = (window.__athar2 && window.__athar2.toolTree) ? window.__athar2.toolTree() : []; } catch (_) { treeCache = []; }
+    treeLang = lang; return treeCache;
+  }
+  const escT = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function treeHtml(q, r) {
+    const canon = new Set(CANONICAL_20.map(x => x.route)); const open = treeOpen();
+    const groups = getTree().map(g => ({ ...g, items: g.items.filter(x => !canon.has(x.r) && (!q || (x.label + ' ' + x.r).toLowerCase().includes(q))) })).filter(g => g.items.length);
+    if (!groups.length) return '';
+    return `<div class="sb-tree" data-sb-tree><div class="sb-group-lbl">${t('كل الصفحات', 'Every page')}</div>${groups.map(g => {
+      const isOpen = q ? true : (open[g.id] === 1 || g.items.some(x => x.r === r));
+      return `<details class="sb-branch" data-sb-branch="${g.id}" ${isOpen ? 'open' : ''}><summary><span class="sb-branch-lbl">${escT(g.label)}</span><span class="sb-num">${g.items.length}</span></summary><div class="sb-leaves">${g.items.map(x => `<button type="button" class="sb-leaf${x.r === r ? ' active' : ''}" data-sb-go="${escT(x.r)}" data-sb-p='${escT(JSON.stringify(x.p || {}))}' aria-label="${escT(x.label)}"${x.r === r ? ' aria-current="page"' : ''}>${escT(x.label)}</button>`).join('')}</div></details>`;
+    }).join('')}</div>`;
   }
 
   function renderPanel() {
@@ -268,6 +295,7 @@
     panel.setAttribute('aria-hidden', String(!panelOpen));
     panel.inert = !panelOpen;
     panel.classList.toggle('open', panelOpen);
+    document.documentElement.classList.toggle('sb-lock', panelOpen);
     panel.classList.toggle('sb-icon-min', !labeled);
     scrim.classList.toggle('open', panelOpen);
 
@@ -282,7 +310,7 @@
     const mkCanon = (it) => {
       const lbl = isAr() ? it.ar : it.en;
       const isAct = (it.route === r || (it.id === 'mushaf' && /^(reader|printed|spread)$/.test(r)));
-      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${it.order}. ${lbl}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(it.icon, it.icn)}</span><span class="sb-item-lbl">${it.order}. ${lbl}</span></button>`;
+      return `<button type="button" class="sb-item${isAct ? ' active' : ''}" data-sb-go="${it.route}" data-sb-id="${it.id}" data-sb-p='${it.p ? JSON.stringify(it.p) : ''}' data-order="${it.order}" data-icon="${it.icon}" title="${lbl}" aria-label="${lbl}"><span class="sb-item-ico" aria-hidden="true">${icoHtml(it.icon, it.icn)}</span><span class="sb-item-lbl">${lbl}</span></button>`;
     };
 
     const tailoredHtml = cfg.groups.map(g =>
@@ -306,12 +334,13 @@
       <div class="sb-body" data-sb-body>
         ${tailoredHtml}
         <div data-sb-canonical="1">
-          <div class="sb-group-lbl">${t('الترتيب القياسي (١–٢٠)', 'Canonical 1–20')}</div>
+          <div class="sb-group-lbl">${t('الأدوات الرئيسية', 'Main tools')}</div>
           <div class="sb-list">${filtered20.map(mkCanon).join('')}</div>
         </div>
+        ${treeHtml(q, r)}
       </div>
       <button type="button" class="sb-scroll-hint" data-sb-scroll="down" aria-label="${t('تمرير لأسفل', 'Scroll down')}">▼</button>
-      <div class="sb-foot">${cfg.foot}</div>
+      ${cfg.foot ? `<div class="sb-foot">${cfg.foot}</div>` : ""}
     `;
 
     const qtBtn = panel.querySelector('[data-sb-open-qt]');
@@ -353,6 +382,7 @@
       hd.onpointerup = clr; hd.onpointercancel = clr; hd.onpointerleave = clr;
     }
 
+    panel.querySelectorAll('[data-sb-branch]').forEach(d => d.addEventListener('toggle', () => { if (!railQuery.trim()) setTreeOpen(d.dataset.sbBranch, d.open); }));
     panel.querySelectorAll('[data-sb-go]').forEach(b => {
       let lp = null, suppressClick = false;
       b.onpointerdown = () => {
@@ -543,8 +573,9 @@
     lastTrigger = trig;
     panelOpen = true;
     renderPanel();
-    const first = panel.querySelector('button');
-    if (first) first.focus({ preventScroll: true });
+    // the panel is visibility:hidden until its slide-in ends, so focus it once it can take focus
+    const focusFirst = () => { const first = panel.querySelector('.sb-item, button'); if (panelOpen && first && !panel.contains(document.activeElement)) first.focus({ preventScroll: true }); };
+    focusFirst(); setTimeout(focusFirst, 60); setTimeout(focusFirst, 260);
   }
   function closePanel(restoreFocus = true) {
     if (!panelOpen) return;
@@ -591,6 +622,7 @@
       const f = [...panel.querySelectorAll('button:not([disabled]), a[href], input')].filter(n => n.offsetParent !== null);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
+      if (!panel.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }

@@ -4,8 +4,8 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v158';
-const RUNTIME_CACHE = 'athar-v4-runtime-v158';
+const CACHE_NAME = 'athar-v4-shell-v159';
+const RUNTIME_CACHE = 'athar-v4-runtime-v159';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-'];
 
@@ -145,6 +145,13 @@ const SHELL_ASSETS = [
   './art/mosque-silhouette.webp',
   './art/ramadan-moon.webp',
   './lang-v2.js',
+  './lang-xl.js',
+  './chunk-create.js',
+  './chunk-people.js',
+  './chunk-plans.js',
+  './chunk-golden.js',
+  './chunk-qtools.js',
+  './chunk-misc.js',
   './themes.js',
   './themes-noor.js',
   './themes-x.js',

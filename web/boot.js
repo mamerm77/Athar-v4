@@ -9,5 +9,7 @@
     var d = document.documentElement;
     d.lang = l;
     d.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
+    /* 3.39.45: Urdu and Indonesian strings load only for those languages (about 630 KB that English and Arabic users skip) */
+    if (l === 'ur' || l === 'id') document.write('<script src="lang-xl.js"><\/script>');
   } catch (e) {}
 })();
