@@ -20,3 +20,13 @@
 - **Living Tree Orphan Recount**: `188 SCREENS / 207 refs / 0 orphans`.
 - **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
 - **Nothing pushed or deployed** | Hayah untouched | Lock: FREE.
+
+## Brief 191B — Residual Status & Code Evidence (`3.39.54 / v168 / build 183`)
+- **0. Barcode synonym (`FIXED`)**: `web/sidebar-pilot.js:42` adds `halal barcode حلال باركود` to the `mosques/halal` entry (already flagged gated; no fake halal verdict). Orphan count: **`0`** (`188/188`).
+- **1. Library / Bukhari search (`LOCATED`)**: `web/app.js:4030` (`SCREENS.library`) + wrapper `web/app.js:7739` (`_lib162c`); no new external dataset/licence added.
+- **2. Zakat (`GATED FEED / EXISTING PRINT`)**: Print helper exists at `web/app.js:945` (`contentWindow.print()`); live nisab feed gated (no approved API in CSP, no invented prices).
+- **3. Ramadan (`EXISTING COMPUTED COUNTDOWNS`)**: `web/chunk-plans.js:35,50` computes suhoor/imsak/iftar from `ramSt(now)` and `ramDays(now)` (no hardcoded times).
+- **4. Map / Du’a counts (`LOCATED`)**: No `tile.openstreetmap` reference found in `web/app.js` (so no infinite tile spinner there).
+- **Syntax**: `node --check web/sidebar-pilot.js web/app.js web/sw.js` PASS.
+- **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
+- **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
