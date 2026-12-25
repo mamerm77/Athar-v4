@@ -19,3 +19,6 @@ web/.vercel/
 
 # Brief 186b: on-demand hi-res printed Mushaf tier (regenerable via tools/render-hafs-printed.py)
 web/packs/hafs-printed/hi/
+
+# Brief 188e: on-demand hi-res Warsh printed Mushaf tier (regenerable via tools/render-warsh-printed.py)
+web/packs/warsh-printed/hi/

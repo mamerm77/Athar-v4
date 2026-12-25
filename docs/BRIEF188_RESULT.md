@@ -34,3 +34,19 @@
 - **Conclusion**: PDF is image-only (no text layer). Determining the exact `604`-page offset out of `640` and verifying surah:ayah start/end requires visual inspection or OCR, which is unavailable in this shell.
 - Per Brief 188c Rule 3, **STOPPED, replaced nothing**. Version remains **`3.39.49 / v163 / build 178`**.
 - Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 188e — Warsh Two-Tier Pack COMPLETE (`offset +3`, Visually Verified by Muse)
+- **Source PDF**: `C:\projects\Quran Majeed\Authnticated  Mushaf\مصحف-ورش-عن-نافع.pdf` (`234,021,291` B, `640` pages, `382.7×547.1` pts)
+- **Verified Offset**: `+3` (`PDF p004 = mushaf 1` Al-Fatihah, `p005 = mushaf 2`, `p045 = mushaf 42` 2:253–255, `p606 = mushaf 603`, `p607 = mushaf 604` Ikhlas/Falaq/Nas, `p608+` appendix).
+- **Artwork Change Note**: Pink Madinah edition vs current yellow/dark — **Arwa approval required before any deploy**.
+- **Default tier (`web/packs/warsh-printed/NNN.webp`)**: **604/604** files, `1190×1702`, WebP q52 method 6, **`105,015,930` B (`100.15 MB`)**, avg **`169.8 KB/page`**.
+- **Hi tier (`web/packs/warsh-printed/hi/NNN.webp`, `.gitignore`d)**: **604/604** files, `1785×2552`, WebP q52 method 6, **`163,594,034` B (`156.02 MB`)**, avg **`264.5 KB/page`**.
+- **Samples**:
+  - `p001 (PDF p004)`: def `1190×1702` `303,588B` | hi `1785×2552` `488,480B`
+  - `p002 (PDF p005)`: def `1190×1702` `305,094B` | hi `1785×2552` `491,404B`
+  - `p042 (PDF p045)`: def `1190×1702` `174,702B` | hi `1785×2552` `270,188B`
+  - `p603 (PDF p606)`: def `1190×1702` `171,208B` | hi `1785×2552` `270,024B`
+  - `p604 (PDF p607)`: def `1190×1702` `165,002B` | hi `1785×2552` `259,046B`
+- **Old `web/mushaf-warsh/` w-chunks**: **RETAINED** (grep proved still referenced by `chunk-create.js`, `chunk-golden.js`, and `sw.js`).
+- **Version**: **`3.39.50 / v164 / build 179`** (`web/app.js:30`, `web/sw.js:7`).
+- **Residuals**: Hosting/LFS/rights gate for Arwa before pushing the `100.15 MB` default pack or hosting the `156.02 MB` `hi/` pack. Nothing pushed or deployed | Hayah untouched | Lock: FREE.
