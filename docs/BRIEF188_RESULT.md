@@ -27,3 +27,10 @@
 
 - Per Brief 188b rule, **no Warsh files were replaced**, no `packs/warsh-printed/` pack was generated, and version stays **`3.39.49 / v163 / build 178`**.
 - Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 188c — 640-Page Warsh PDF Text-Layer & Offset Check (**STOPPED**)
+- Checked `مصحف-ورش-عن-نافع.pdf` (`234,021,291` B, `640` pages, `382.7×547.1` pts) via `pypdfium2`.
+- Sampled 38 pages (`p001–p012`, `p041–p046`, `p601–p612`, `p633–p640`): **`Non-empty text pages: 0`**.
+- **Conclusion**: PDF is image-only (no text layer). Determining the exact `604`-page offset out of `640` and verifying surah:ayah start/end requires visual inspection or OCR, which is unavailable in this shell.
+- Per Brief 188c Rule 3, **STOPPED, replaced nothing**. Version remains **`3.39.49 / v163 / build 178`**.
+- Nothing pushed or deployed | Hayah untouched | Lock: FREE.
