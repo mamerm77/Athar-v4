@@ -12,18 +12,18 @@
   };
   const ix = () => Math.max(0, ['ar', 'en', 'ur', 'id'].indexOf(S().lang || 'ar')), t = k => LX[k][ix()];
   const rtl = () => document.documentElement.dir === 'rtl';
-  /* route, [ar,en,ur,id], icon path */
+  /* route, [ar,en,ur,id], 3D icon file */
   const TOOLS = [
-    ['printed', ['المصحف', 'Mushaf', 'مصحف', 'Mushaf'], 'M12 6.500C10 5 7 4.600 4 5v13c3-.4 6 0 8 1.500M12 6.500C14 5 17 4.600 20 5v13c-3-.4-6 0-8 1.500M12 6.500v13'],
-    ['qibla', ['القبلة', 'Qibla', 'قبلہ', 'Kiblat'], 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.500 8.500l-2 5-5 2 2-5z'],
-    ['tasbih', ['المسبحة', 'Tasbih', 'تسبیح', 'Tasbih'], 'M10.85 3.30a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M14.55 4.50a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M16.84 7.65a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M16.84 11.55a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M14.55 14.70a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M10.85 15.90a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M7.15 14.70a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M4.86 11.55a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M4.86 7.65a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M7.15 4.50a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0M12 17.200v2M10.200 21.500l1.800-2.300 1.800 2.300'],
-    ['adhkar', ['الأذكار', 'Adhkar', 'اذکار', 'Zikir'], 'M19.500 14A8 8 0 1 1 10 4.500a6.500 6.500 0 0 0 9.500 9.500z'],
-    ['gaudio', ['الاستماع', 'Listen', 'سماعت', 'Dengarkan'], 'M4 15v-2a8 8 0 0 1 16 0v2M4 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0zM16 15a2 2 0 0 1 4 0v3a2 2 0 0 1-4 0z'],
-    ['tracker', ['سجل الصلاة', 'Prayer log', 'نماز ریکارڈ', 'Catatan salat'], 'M5 5h14v15H5zM5 9.500h14M9 3v4M15 3v4M9 14.500l2 2 4-4'],
-    ['hifzstudio', ['الحفظ', 'Hifz', 'حفظ', 'Hafalan'], 'M7 4h10v16l-5-4-5 4zM10 9h4'],
-    ['search', ['البحث', 'Search', 'تلاش', 'Cari'], 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 20 20']
+    ['printed', ['المصحف', 'Mushaf', 'مصحف', 'Mushaf'], 'icon-mushaf-3d.webp'],
+    ['qibla', ['القبلة', 'Qibla', 'قبلہ', 'Kiblat'], 'icon-qibla.webp'],
+    ['tasbih', ['المسبحة', 'Tasbih', 'تسبیح', 'Tasbih'], 'icon-misbaha.webp'],
+    ['adhkar', ['الأذكار', 'Adhkar', 'اذکار', 'Zikir'], 'icon-adhkar.webp'],
+    ['gaudio', ['الاستماع', 'Listen', 'سماعت', 'Dengarkan'], 'icon-reciters.webp'],
+    ['tracker', ['سجل الصلاة', 'Prayer log', 'نماز ریکارڈ', 'Catatan salat'], 'icon-prayers-3d.webp'],
+    ['hifzstudio', ['الحفظ', 'Hifz', 'حفظ', 'Hafalan'], 'icon-hifz.webp'],
+    ['search', ['البحث', 'Search', 'تلاش', 'Cari'], 'icon-search-3d.webp']
   ];
-  const N = TOOLS.length, STEP = 360 / N, svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const N = TOOLS.length, STEP = 360 / N, pic = f => `<img src="icons3d/${f}" alt="" draggable="false">`;
   /* no blur where it would stutter or where the person asked for less: weak device, reduced transparency, high contrast, calm mode */
   const lite = () => (navigator.deviceMemory && navigator.deviceMemory <= 3) || matchMedia('(prefers-reduced-transparency: reduce)').matches || B.classList.contains('hc') || !!S().sakinah;
   const still = () => B.classList.contains('nomotion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,7 +48,7 @@
   }
   function face() {
     const x = TOOLS[k], n = x[1][ix()], d = !!S().arDigits, f = v => d ? String(v).replace(/\d/g, c => '٠١٢٣٤٥٦٧٨٩'[c]) : v;
-    $('.cd-lens').innerHTML = svg(x[2]); $('.cd-lens').setAttribute('aria-label', `${t('open')} ${n}`);
+    $('.cd-lens').innerHTML = pic(x[2]); $('.cd-lens').setAttribute('aria-label', `${t('open')} ${n}`);
     $('.cd-core').innerHTML = `<b>${n}</b><small dir="ltr">${f(k + 1)} / ${f(N)}</small>`;
     $('.cd-say').textContent = n;
   }
@@ -60,7 +60,7 @@
     if (ov) return; back = document.activeElement; rot = goal = -k * STEP * dir();
     ov = document.createElement('div'); ov.id = 'cdial'; ov.dir = rtl() ? 'rtl' : 'ltr'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t('dial'));
     const ticks = Array.from({ length: 72 }, (_, i) => { const a = i * 5 * Math.PI / 180, l = i % 9 ? 4 : 9, s = Math.sin(a), c = Math.cos(a); return `<path stroke-opacity="${i % 9 ? .45 : .95}" d="M${154 + 134 * s} ${154 - 134 * c}L${154 + (134 - l) * s} ${154 - (134 - l) * c}"/>`; }).join('');
-    ov.innerHTML = `<div class="cd-box"><div class="cd-dial"><div class="cd-disc"></div><svg class="cd-t" viewBox="0 0 308 308" aria-hidden="true">${ticks}</svg>${TOOLS.map((x, i) => `<button type="button" class="cd-it" tabindex="-1" data-i="${i}" aria-label="${x[1][ix()]}">${svg(x[2])}</button>`).join('')}<button type="button" class="cd-core" tabindex="-1" aria-hidden="true"></button><button type="button" class="cd-st a" data-n="${-dir()}" aria-label="${t(rtl() ? 'next' : 'prev')}">‹</button><button type="button" class="cd-st b" data-n="${dir()}" aria-label="${t(rtl() ? 'prev' : 'next')}">›</button><button type="button" class="cd-lens"></button></div>
+    ov.innerHTML = `<div class="cd-box"><div class="cd-dial"><div class="cd-disc"></div><svg class="cd-t" viewBox="0 0 308 308" aria-hidden="true">${ticks}</svg>${TOOLS.map((x, i) => `<button type="button" class="cd-it" tabindex="-1" data-i="${i}" aria-label="${x[1][ix()]}">${pic(x[2])}</button>`).join('')}<button type="button" class="cd-core" tabindex="-1" aria-hidden="true"></button><button type="button" class="cd-st a" data-n="${-dir()}" aria-label="${t(rtl() ? 'next' : 'prev')}">‹</button><button type="button" class="cd-st b" data-n="${dir()}" aria-label="${t(rtl() ? 'prev' : 'next')}">›</button><button type="button" class="cd-lens"></button></div>
       <div class="cd-row"><button type="button" class="cd-full">${t('menu')}</button><button type="button" class="cd-x">${t('close')}</button></div><div class="cd-say" role="status"></div></div>`;
     B.classList.toggle('cn-lite', !!lite()); B.appendChild(ov); face(); lay(); void ov.offsetWidth; ov.classList.add('on'); $('.cd-lens').focus({ preventScroll: true });
     const dl = $('.cd-dial'), ang = e => { const r = dl.getBoundingClientRect(); return Math.atan2(e.clientX - r.x - r.width / 2, -(e.clientY - r.y - r.height / 2)) * 180 / Math.PI; };
@@ -82,6 +82,8 @@
     e.preventDefault(); e.stopImmediatePropagation(); open();
   }, true);
   document.addEventListener('keydown', e => {
+    const sb = window.__atharSidebar; /* on mushaf pages the page itself catches Escape first */
+    if (!ov && e.key === 'Escape' && sb && sb.isOpen() && !document.querySelector('.qt-overlay.open')) { e.preventDefault(); e.stopImmediatePropagation(); sb.close(true); return; }
     if (!ov) return; const f = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (e.key === 'Escape') { f(); close(); } else if (e.key === 'ArrowRight') { f(); turn(dir()); } else if (e.key === 'ArrowLeft') { f(); turn(-dir()); }
     else if (e.key === 'Tab') { const l = [...ov.querySelectorAll('button:not([tabindex="-1"])')], i = l.indexOf(document.activeElement); f(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus(); }

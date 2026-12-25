@@ -604,7 +604,7 @@
 
   // Brief 174 fix: dock the menu button inside the current page header (next to its own buttons),
   // so it never covers search/settings; hide it on the Mushaf reader, which has its own toolbar.
-  const READER_RE = /^(reader|printed|spread|majeed|tayiba)$/;
+  const READER_RE = /^(reader|printed)$/; /* these two open the page menu from their toolbar's More */
   function headerHost() {
     const app = document.getElementById('app');
     if (!app) return null;
