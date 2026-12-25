@@ -22,3 +22,12 @@
 - **Orphans**: `0` (`188/188`).
 - **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
 - **State**: Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 192B — Completed Residuals (`3.39.57 / v171 / build 186`, Local Only)
+- **1. Per-prayer reminders (`web/app.js:1439`)**: Added `data-pre-reminder` per-prayer select (`0,5,10,15,20,30` min, `S.preRem`), `data-takbir-only` toggle (`S.takbirOnly`), and honest EN+AR web-limit note (browser open / notification permission; no native background guarantee).
+- **2. Mosque (`web/app.js:710`)**: Added `data-mosque-filter="all|pinned"` chips, `data-home-mosque` local pin button (`M.home`), and honest partner-gated iqama/Jumu‘ah explainer EN+AR (no fake times).
+- **3. Hadith (`web/chunk-misc.js:424`)**: `SCREENS.hadith` located; no new dataset/licence added, no invented grades/graders.
+- **4. Kids persistence (`web/chunk-misc.js:209-215`)**: `data-kids-profile` (`K.curProfile`, persisted via `save()`) and `data-juz-quest` (`K.juzDone[K.curProfile||'c1']`).
+- **Syntax**: `node --check web/app.js web/sw.js` PASS | Orphans: `0` (`188/188`).
+- **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
+- **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
