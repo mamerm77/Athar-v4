@@ -7727,6 +7727,21 @@ function ryCreatorHTML(el){
 /* ───────── Brief 155 N8: Hifz Companion LOCAL (#hifzcomp) ───────── */
 SCREENS["hifzcomp"]=lazyScreen("chunk-plans.js","hifzcomp");
 
+/* 3.39.45: More shows its tools first; the Sakinah, wudu and du'a-by-moment cards follow below them */
+{ const a=SCREENS.more; SCREENS.more=(el,p)=>{ const x=a(el,p); try{ const sc=el.querySelector('.scr'), pin=sc&&sc.querySelector('[data-mpin]'); if(pin&&!pin.dataset.moved){ pin.dataset.moved='1'; const head=document.createElement('div'); head.className='eyebrow'; head.style.margin='18px 4px 6px'; head.textContent=L('بطاقات سريعة','Quick cards'); pin.prepend(head); (pin.parentNode===sc?sc:pin.parentNode).appendChild(pin); } }catch(e){} return x; }; }
+/* 3.39.45: the Prayer tab's Times page shows the times, marking and the week; alerts and the calculation method
+   move into one "Prayer settings" section that opens in place (alerts also have their own tab) */
+{ const a=SCREENS.prayers; SCREENS.prayers=(el,p)=>{ const x=a(el,p); try{ prayerSettingsFold(el); }catch(e){ console.warn('prset',e); } return x; }; }
+Object.assign(XL.ur,{'Quick cards':'فوری کارڈ','Prayer settings':'نماز کی ترتیبات','Alerts, calculation method, adjustments and high latitudes':'اطلاعات، حساب کا طریقہ، منٹوں کی تبدیلی اور بلند عرض البلد'}); Object.assign(XL.id,{'Quick cards':'Kartu cepat','Prayer settings':'Pengaturan salat','Alerts, calculation method, adjustments and high latitudes':'Pengingat, metode hitung, penyesuaian dan lintang tinggi'});
+function prayerSettingsFold(el){ const sc=el.querySelector('.scr')||el; if(sc.querySelector('[data-prset]')) return;
+  const want=[T('al_title'),T('method')]; const cards=[...sc.children].filter(n=>{ const e=n.querySelector&&n.querySelector(':scope > .eyebrow, :scope > .between > .eyebrow'); return e&&want.includes(e.textContent.trim()); });
+  if(!cards.length) return; const first=cards[0];
+  const d=document.createElement('details'); d.className='card today-more'; d.setAttribute('data-prset',''); if(S.prSetOpen) d.open=true;
+  d.innerHTML=`<summary><b>${L('إعدادات الصلاة','Prayer settings')}</b><span class="note">${L('التنبيهات وطريقة الحساب وتعديل الدقائق وخطوط العرض العالية','Alerts, calculation method, adjustments and high latitudes')}</span></summary><div class="t5-body"></div>`;
+  first.parentNode.insertBefore(d,first); const body=d.querySelector('.t5-body');
+  let n=first; const stop=null; while(n&&n!==stop){ const nx=n.nextElementSibling; body.appendChild(n); n=nx; }
+  d.addEventListener('toggle',()=>{ S.prSetOpen=d.open; save(); });
+}
 /* 3.39.45: Today in five blocks. The next prayer with one row of times, the shortcuts, one Continue block
    (Qur'an resume and today's wird), What to do now (with istighfar) and the ayah of the day. Every other Today card
    stays one tap away in "More for today", which remembers whether it was left open. */
