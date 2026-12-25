@@ -433,7 +433,8 @@
     const base = getTree().map(g => ({ ...g, items: g.items.slice() }));
     const seen = new Set(canon); base.forEach(g => g.items.forEach(x => seen.add(x.r)));
     const byId = new Map(base.map(g => [g.id, g]));
-    LIVING_TREE_EXTRAS.forEach(e => { if (seen.has(e.route)) return; seen.add(e.route); const bid = e.sec || e.cat || 'tools'; let g = byId.get(bid); if (!g) { const sl = SEC_LBL[bid] || [bid, bid]; g = { id: bid, label: t(sl[0], sl[1]), items: [] }; base.push(g); byId.set(bid, g); } g.items.push({ r: e.route, label: isAr() ? e.ar : e.en, syn: e.syn || '' }); });
+    const itemByR = new Map(); base.forEach(g => g.items.forEach(x => { if (!itemByR.has(x.r)) itemByR.set(x.r, x); }));
+    LIVING_TREE_EXTRAS.forEach(e => { if (seen.has(e.route)) { const ex = itemByR.get(e.route); if (ex) ex.syn = [ex.syn, e.syn, e.ar, e.en].filter(Boolean).join(' '); return; } seen.add(e.route); const bid = e.sec || e.cat || 'tools'; let g = byId.get(bid); if (!g) { const sl = SEC_LBL[bid] || [bid, bid]; g = { id: bid, label: t(sl[0], sl[1]), items: [] }; base.push(g); byId.set(bid, g); } const it = { r: e.route, label: isAr() ? e.ar : e.en, syn: [e.syn, e.ar, e.en].filter(Boolean).join(' ') }; g.items.push(it); itemByR.set(e.route, it); });
     const groups = base.map(g => ({ ...g, items: g.items.filter(x => !canon.has(x.r) && (!q || (x.label + ' ' + x.r + ' ' + (x.syn || '')).toLowerCase().includes(q))) })).filter(g => g.items.length);
     if (!groups.length) return '';
     return `<div class="sb-tree" data-sb-tree><div class="sb-group-lbl">${t('كل الصفحات', 'Every page')}</div>${groups.map(g => {
