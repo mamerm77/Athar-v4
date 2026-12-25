@@ -29,7 +29,7 @@
   // ===== SINGLE SOURCE OF TRUTH: CANONICAL ORDER 1-20 =====
   const CANONICAL_20 = [
     { order: 1,  id: 'quran',    route: 'quran',      ar: 'القرآن',           en: 'Quran',             icn: '📖', icon: 'icon-quran-3d.webp',            cat: 'quran',     syn: 'quran koran المصحف القرآن السور' },
-    { order: 2,  id: 'prayers',  route: 'prayers',    ar: 'الصلاة',           en: 'Prayers',           icn: '🕌', icon: 'icon-prayers-3d.webp',          cat: 'prayer',    syn: 'prayer salah adhan times صلاة أذان مواقيت' },
+    { order: 2,  id: 'prayers',  route: 'prayers',    ar: 'الصلاة',           en: 'Prayers',           icn: '🕌', icon: 'icon-prayers-3d.webp',          cat: 'prayer',    syn: 'prayer salah adhan iqama iqamah times صلاة أذان إقامة مواقيت in-flight flight airplane' },
     { order: 3,  id: 'adhkar',   route: 'adhkar',     ar: 'الأذكار',          en: 'Adhkar',            icn: '🌙', icon: 'icon-adhkar-3d.webp',           cat: 'daily',     syn: 'adhkar azkar morning evening أذكار صباح مساء', p: { c: 0 } },
     { order: 4,  id: 'qibla',    route: 'qibla',      ar: 'القبلة',           en: 'Qibla',             icn: '🧭', icon: 'icon-qibla-3d.webp',            cat: 'prayer',    syn: 'qibla compass kaaba قبلة بوصلة كعبة' },
     { order: 5,  id: 'tasbih',   route: 'athar',      ar: 'التسبيح',          en: 'Tasbih',            icn: '📿', icon: 'icon-tasbih-3d.webp',           cat: 'daily',     syn: 'tasbih misbaha counter beads تسبيح مسبحة عداد' },
@@ -41,7 +41,7 @@
     { order: 11, id: 'calendar', route: 'timetable',  ar: 'التقويم الهجري',   en: 'Calendar / Hijri',  icn: '📅', icon: 'icon-calendar-hijri-3d.webp',   cat: 'prayer',    syn: 'calendar hijri timetable تقويم هجري جدول' },
     { order: 12, id: 'mosques',  route: 'halal',      p: { kind: 'mosque' }, ar: 'المساجد',          en: 'Mosques',           icn: '📍', icon: 'icon-mosques-3d.webp',          cat: 'prayer',    syn: 'mosque masjid nearby مساجد مسجد قريب' },
     { order: 13, id: 'ramadan',  route: 'ramadan',    ar: 'رمضان',            en: 'Ramadan',           icn: '☪',  icon: 'icon-ramadan-3d.webp',          cat: 'prayer',    syn: 'ramadan fasting suhoor iftar رمضان صيام' },
-    { order: 14, id: 'zakat',    route: 'zakat',      ar: 'الزكاة والعطاء',   en: 'Zakat / Giving',    icn: '💠', icon: 'icon-zakat-3d.webp',            cat: 'prayer',    syn: 'zakat giving charity sadaqah زكاة صدقة عطاء' },
+    { order: 14, id: 'zakat',    route: 'zakat',      ar: 'الزكاة والعطاء',   en: 'Zakat / Giving',    icn: '💠', icon: 'icon-zakat-3d.webp',            cat: 'prayer',    syn: 'zakat giving charity sadaqah aaoifi nisab زكاة صدقة عطاء نصاب' },
     { order: 15, id: 'library',  route: 'library',    ar: 'المكتبة',          en: 'Library',           icn: '📚', icon: 'icon-library-3d.webp',          cat: 'learn',     syn: 'library books مكتبة كتب' },
     { order: 16, id: 'hadith',   route: 'hadith',     ar: 'الحديث',           en: 'Hadith',            icn: '📜', icon: 'icon-hadith-3d.webp',           cat: 'learn',     syn: 'hadith sunnah bukhari حديث سنة بخاري' },
     { order: 17, id: 'riyad',    route: 'riyad',      ar: 'رياض المسلم',      en: 'Riyad',             icn: '🌿', icon: 'icon-riyad-3d.webp',            cat: 'community', syn: 'riyad community social رياض المسلم مجتمع', badge: 'gated' },
@@ -144,7 +144,7 @@
     { id: 'masjid', route: 'masjid', ar: 'المسجد', en: 'Masjid', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'masjid masjid المسجد', treeOnly: true },
     { id: 'nafl', route: 'nafl', ar: 'النوافل', en: 'Voluntary Prayers', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'nafl voluntary prayers النوافل', treeOnly: true },
     { id: 'nightly', route: 'nightly', ar: 'قيام الليل', en: 'Night Prayer', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'nightly night prayer قيام الليل', treeOnly: true },
-    { id: 'qada', route: 'qada', ar: 'القضاء', en: 'Makeup Days', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'qada makeup days القضاء', treeOnly: true },
+    { id: 'qada', route: 'qada', ar: 'القضاء', en: 'Makeup Days', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'qada makeup days menstrual period hayd حيض دورة عذر قضاء', treeOnly: true },
     { id: 'qadasalah', route: 'qadasalah', ar: 'قضاء الصلاة', en: 'Makeup Prayers', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'qadasalah makeup prayers قضاء الصلاة', treeOnly: true },
     { id: 'rakah', route: 'rakah', ar: 'دليل الركعات', en: 'Rakah Guide', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'rakah rakah guide دليل الركعات', treeOnly: true },
     { id: 'reminders', route: 'reminders', ar: 'التذكيرات', en: 'Reminders', icn: '•', cat: 'prayer', sec: 'prayer', syn: 'reminders reminders التذكيرات', treeOnly: true },
