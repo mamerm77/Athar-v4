@@ -391,7 +391,7 @@ SCREENS.reels=(el)=>{ const R=typeof ryS==='function'?ryS():{mine:[]};
   (R.mine||[]).slice(0,10).forEach(p=>deck.push({id:p.id,t:L('مسودة خاصة','Private draft'),ar:'',tx:p.tx||'',ref:p.ref||'',priv:true}));
   const total=deck.length;
   let paused=false;
-  el.innerHTML=`<div class="scr" style="padding-bottom:96px">${title(L('بطاقات هادئة (ريلز)','Calm Reels'),L('مجموعة محدودة ومنتقاه · لا تمرير لانهائي','Finite curated deck · no infinite scroll'))}
+  el.innerHTML=`<div class="scr" style="padding-bottom:96px">${title(L('بطاقات هادئة (ريلز)','Calm Reels'),L('مجموعة قصيرة مختارة · تنتهي حين تنتهي','A short chosen set · it ends when it ends'))}
     <div class="row" style="margin-bottom:8px;justify-content:flex-end"><button type="button" class="chip" data-rl-pause aria-pressed="false" style="min-height:44px">${L('إيقاف مؤقت','Pause')}</button></div>
     <div data-rl-deck style="scroll-snap-type:y mandatory;overflow-y:auto;max-height:72dvh;display:flex;flex-direction:column;gap:12px;padding:4px 0" tabindex="0" aria-label="${esc(L('مجموعة البطاقات الهادئة','Calm reels deck'))}">
       ${deck.map((c,i)=>`<article class="card" data-rl-card="${i}" style="scroll-snap-align:start;min-height:60dvh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;text-align:center">

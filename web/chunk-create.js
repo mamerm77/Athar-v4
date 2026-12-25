@@ -625,7 +625,7 @@ SCREENS.dawah=(el,q)=>{
     }
     if(t==='stories'){
       return `<div class="card">
-        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('قصص الهداية','Convert Stories')}</h3><span class="dw-badge pending">${L('مؤجّل · بانتظار الموافقة والإشراف','Gated · Consent & moderation required')}</span></div>
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('قصص الهداية','Convert Stories')}</h3><span class="dw-badge pending">${L('غير متاح بعد · يحتاج موافقة وإشرافًا','Not available yet · needs consent and moderation')}</span></div>
         <p>${L('لا توجد قصص بعد. ستظهر القصص هنا فقط بموافقة أصحابها، ويمكنهم سحبها متى شاؤوا.','No stories yet. Stories will appear here only with their owners’ consent, and they can withdraw them at any time.')}</p>
       </div>`;
     }
@@ -653,7 +653,7 @@ SCREENS.dawah=(el,q)=>{
     }
     if(t==='media'){
       return `<div class="card">
-        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('الصوت والمرئيات القصيرة','Short Audio & Video')}</h3><span class="dw-badge pending">${L('تضمين خارجي مقفول','External embeds gated')}</span></div>
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('الصوت والمرئيات القصيرة','Short Audio & Video')}</h3><span class="dw-badge pending">${L('المقاطع الخارجية غير متاحة بعد','Outside videos not available yet')}</span></div>
         <p>${L('لا نضمّن أي مقاطع فيديو خارجية غير مراجعة. يمكنك الاستماع الآن إلى بث التلاوة الموثّق داخل التطبيق.','No unreviewed external video embeds are loaded. Listen to the existing in-app recitation stream below.')}</p>
         <div class="row" style="gap:8px;flex-wrap:wrap">
           <button type="button" class="btn sm" data-goto="stream" style="min-height:44px">${L('فتح بث التلاوة','Open Recitation Stream')}</button>
@@ -674,7 +674,7 @@ SCREENS.dawah=(el,q)=>{
     }
     if(t==='orgs'){
       return `<div class="card">
-        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('جهات موثوقة وإرشاد بشري','Trusted Orgs & Mentor Handoff')}</h3><span class="dw-badge pending">${L('قيد التحقق','Gated criteria')}</span></div>
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('جهات موثوقة وإرشاد بشري','Trusted Orgs & Mentor Handoff')}</h3><span class="dw-badge pending">${L('قيد التحقق','Being checked')}</span></div>
         <p>${L('لا نُدرج أسماء جهات أو روابط لم يتم التحقق منها داخل التطبيق بعد. الإرشاد البشري يكون عبر مسجدك المحلي أو جهة موثوقة — لا توجد دردشة أو مطابقة داخل التطبيق.','No unverified organizations or external URLs are seeded yet. Human mentorship happens through your local masjid or a trusted organization — no in-app matching or chat.')}</p>
         <ul class="note" style="margin:8px 0;padding-inline-start:20px">
           <li>${L('معايير الاعتماد: ترخيص رسمي، شفافية مالية، مراجعة شرعية، سياسة خصوصية وأمان.','Criteria: registered entity, transparency, scholar oversight, privacy & safeguarding policy.')}</li>
@@ -698,7 +698,7 @@ SCREENS.dawah=(el,q)=>{
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">${L('القنوات المنتقاة (قائمة سماح، وليست خلاصة)','Curated Channels (Allowlist, NOT a feed)')}</h3><span class="dw-badge pending">${L('قائمة فارغة قيد المراجعة','Empty · Under review')}</span></div>
       <p class="note">${L('لا توصيات خوارزمية، لا إعلانات، لا تضمين تلقائي. كل قناة تُراجع وفق ضوابط الاحتشام والمصدر والموسيقى (إعداد مستخدم).','No algorithmic recommendations, no ads, no auto-embeds. Every channel requires modesty, source verification, and music-label review.')}</p>
       <div class="dw-card" style="margin:8px 0">
-        <b>${L('معيار الاحتشام والفلترة (محلي)','Modesty & Filter Standard (local)')}</b>
+        <b>${L('معيار الاحتشام والفلترة','Modesty and filter standard')}</b>
         <div class="chips" style="margin:6px 0">
           ${[['strict',L('صارم','Strict')],['family',L('عائلي','Family')],['seeker',L('باحث','Seeker')]].map(([k,l])=>`<button type="button" class="chip ${cfg.modesty===k?'on':''}" data-dw-mod="${k}" aria-pressed="${cfg.modesty===k}" style="min-height:44px">${l}</button>`).join('')}
         </div>
@@ -719,7 +719,7 @@ SCREENS.dawah=(el,q)=>{
 
   const draw=()=>{
     el.innerHTML=`<div class="scr dw-scr" style="padding-bottom:120px">
-      ${title(L('الدعوة والتعريف بالإسلام','Dawah & Learning'),L('محتوى منتقى وآمن، بلا فتاوى آلية','Curated safe foundation, no AI fatwa'))}
+      ${title(L('الدعوة والتعريف بالإسلام','Dawah & Learning'),L('محتوى منتقى من مصادر موثوقة، بلا فتاوى آلية','Chosen from trusted sources, no AI fatwas'))}
       <div class="card note" style="padding:10px 14px;margin:0 0 10px">${L('يعمل دون إنترنت · خصوصية كاملة: كل التفضيلات والملاحظات محفوظة محلياً فقط على جهازك.','Works offline · Privacy-first: all ticks, filters, and notes stay local on your device.')}</div>
       <div class="row" style="gap:8px;margin-bottom:8px;flex-wrap:wrap">
         <input class="field grow" type="search" data-dw-q value="${esc(cfg.query||'')}" aria-label="${L('ابحث في الدعوة','Search inside Dawah')}" placeholder="${L('ابحث بالعربية أو الإنجليزية...','Search in Arabic or English...')}" style="min-height:44px">
@@ -821,12 +821,12 @@ SCREENS.studio=(el,q)=>{
   ];
 
   const PLATFORMS=[
-    {id:'whatsapp',n:'WhatsApp',note:L('غير متصل — مقفول','Not connected — gated')},
-    {id:'telegram',n:'Telegram',note:L('غير متصل — مقفول','Not connected — gated')},
-    {id:'instagram',n:'Instagram',note:L('غير متصل — مقفول','Not connected — gated')},
-    {id:'tiktok',n:'TikTok',note:L('غير متصل — مقفول','Not connected — gated')},
-    {id:'youtube',n:'YouTube',note:L('غير متصل — مقفول','Not connected — gated')},
-    {id:'x',n:'X',note:L('غير متصل — مقفول','Not connected — gated')}
+    {id:'whatsapp',n:'WhatsApp',note:L('غير متاح بعد','Not available yet')},
+    {id:'telegram',n:'Telegram',note:L('غير متاح بعد','Not available yet')},
+    {id:'instagram',n:'Instagram',note:L('غير متاح بعد','Not available yet')},
+    {id:'tiktok',n:'TikTok',note:L('غير متاح بعد','Not available yet')},
+    {id:'youtube',n:'YouTube',note:L('غير متاح بعد','Not available yet')},
+    {id:'x',n:'X',note:L('غير متاح بعد','Not available yet')}
   ];
 
   const defCfg={
@@ -1102,8 +1102,8 @@ SCREENS.studio=(el,q)=>{
         </div>
         <label class="note">${L('المدة (ثانية):','Duration (seconds):')} <b>${cfg.videoDur}s</b></label>
         <input type="range" min="5" max="15" value="${cfg.videoDur}" data-st-vdur style="width:100%;margin:6px 0">
-        <p class="note" style="font-size:12px;margin:4px 0">🔇 ${L('الصوت غير مدمج / الحقوق مقيدة — افتح التلاوة في','Audio not included / rights gated — open recitation in')}: <button type="button" class="chip" data-goto="stream">${L('بث التلاوة','Stream')}</button> <button type="button" class="chip" data-goto="reader" ${it.go==='reader'&&it.goP?`data-p='${esc(JSON.stringify(it.goP))}'`:''}>${L('المصحف','Reader')}</button></p>
-        <p class="note" style="font-size:12px;margin:4px 0">🎵 ${L('بدون موسيقى افتراضياً. خيار الأناشيد مقفول بدون ملفات.','Music-free by default. Nasheed option gated (no audio files bundled).')}</p>
+        <p class="note" style="font-size:12px;margin:4px 0">🔇 ${L('الصوت غير مضمّن — افتح التلاوة في','Audio isn’t included — open the recitation in')}: <button type="button" class="chip" data-goto="stream">${L('بث التلاوة','Stream')}</button> <button type="button" class="chip" data-goto="reader" ${it.go==='reader'&&it.goP?`data-p='${esc(JSON.stringify(it.goP))}'`:''}>${L('المصحف','Reader')}</button></p>
+        <p class="note" style="font-size:12px;margin:4px 0">🎵 ${L('بلا موسيقى. لا تتوفر أناشيد بعد.','No music. Nasheeds aren’t available yet.')}</p>
         ${warnEmpty?`<p class="note" style="color:#b45309;font-size:12px;margin:6px 0">⚠️ ${L('التعليق أو النص البديل فارغ — يفضّل تعبئته قبل التصدير.','Caption or Alt text is empty — please fill before exporting.')}</p>`:''}
         <p class="note" style="font-size:12px;margin:6px 0">${canRec?L('تصدير WebM مدعوم في هذا المتصفح.','WebM export is supported in this browser.'):L('تصدير WebM غير مدعوم هنا — استخدم تنزيل PNG كبديل.','WebM export is unsupported in this browser — use PNG fallback.')}</p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
@@ -1177,7 +1177,7 @@ SCREENS.studio=(el,q)=>{
 
   const draw=()=>{
     el.innerHTML=`<div class="scr studio" style="padding-bottom:120px">
-      ${title(L('استوديو البطاقات والفيديو','Cards & Video Studio'),L('محلي وخاص · محتوى موثق فقط · بلا نشر تلقائي','Local & private · curated sourced only · no auto-post'))}
+      ${title(L('استوديو البطاقات والفيديو','Cards & Video Studio'),L('نصوص موثّقة فقط · يبقى ما تصنعه على جهازك حتى تشاركه','Sourced texts only · what you make stays on your device until you share it'))}
       <div class="chips" style="margin-bottom:10px;flex-wrap:wrap">
         ${TABS.map(([k,l])=>`<button type="button" class="chip ${cfg.tab===k?'on':''}" data-st-tab="${k}" aria-pressed="${cfg.tab===k}" style="min-height:44px">${l}</button>`).join('')}
       </div>
@@ -1439,13 +1439,13 @@ SCREENS.fonts=(el)=>{
       </div>
 
       <div class="card" data-fn-gated>
-        <div class="eyebrow">${L('٢) خطوط معلّقة بانتظار الترخيص والتدقيق (مغلقة — بلا معاينة بديلة)','2) Licence-Pending & Scholar-Gated Scripts (Disabled — No Substitute Preview)')}</div>
+        <div class="eyebrow">${L('٢) خطوط قادمة (غير متاحة بعد)','2) Coming later (not available yet)')}</div>
         <p class="note" style="margin:6px 0 10px">${L('لا نعرض أبداً خطاً بديلاً وهمياً باسم خط آخر، ولا نحمّل خطوطاً من خوادم خارجية.','We never render a fake fallback pretending to be another calligraphic script, and we never load fonts from external hosts.')}</p>
         <div style="display:grid;gap:8px">
           ${GATED_FONTS.map(([id,ar,en,whyAr,whyEn])=>`<div class="card" data-fn-gated-item="${id}" style="margin:0;padding:10px 12px;opacity:.72">
             <div class="between" style="gap:8px;flex-wrap:wrap">
               <b>${esc(L(ar,en))}</b>
-              <button type="button" class="chip" disabled aria-disabled="true" style="min-height:44px;opacity:.65">${L('مغلق · بانتظار الترخيص/التدقيق','Gated · Licence/QA pending')}</button>
+              <button type="button" class="chip" disabled aria-disabled="true" style="min-height:44px;opacity:.65">${L('غير متاح بعد','Not available yet')}</button>
             </div>
             <div class="note" style="font-size:12px;margin-top:4px">${esc(L(whyAr,whyEn))}</div>
           </div>`).join('')}

@@ -583,14 +583,14 @@ SCREENS.gkhatmah=(el)=>{
     const visible=[];
     if(b){ for(let i=1;i<=total;i++){ const sl=slots[i]; if(flt==='open'&&sl) continue; if(flt==='claimed'&&(!sl||sl.done)) continue; if(flt==='done'&&(!sl||!sl.done)) continue; visible.push(i); } }
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">
-      ${title(L('ختمة جماعية محلية (بلا حساب)','Local Group Khatmah (No Account)'),L('خاصة على هذا الجهاز · بلا خادم أو مزامنة حية','Private on this device · no server or live sync'))}
+      ${title(L('ختمة جماعية','Group Khatmah'),L('خاصة على هذا الجهاز','Private on this device'))}
       <div class="card noshx" data-gk-honest style="border-color:var(--line);background:var(--soft)">
-        <p class="note" style="margin:0">${L('محلية وخاصة على هذا الجهاز — بلا حساب ولا خادم ولا مزامنة حية. شارك التحديثات يدويًا بنسخ الرسالة أو رمز اللوحة. المزامنة الحية بين الأجهزة مقفلة (الخادم والخصوصية والحماية من الإساءة).','Local & private on this device — no account, no server, no live sync. Share updates manually via copied text or board code. Multi-device live sync remains gated (backend, privacy & abuse protection).')}</p>
+        <p class="note" style="margin:0">${L('هذه اللوحة على جهازك فقط ولا تحتاج حسابًا. شارك التقدّم مع المجموعة بنسخ الرسالة أو رمز اللوحة.','This board lives on your device and needs no account. Share progress with your group by copying the message or the board code.')}</p>
       </div>
       <div class="card" data-gk-create-card>
         <div class="eyebrow" style="margin-bottom:6px">${L('إنشاء لوحة محلية جديدة','Create local board')}</div>
         <input class="field" data-gk-new-name placeholder="${L('اسم اللوحة (مثال: ختمة العائلة)','Board name (e.g. Family Khatmah)')}" aria-label="${L('اسم اللوحة','Board name')}" style="margin-bottom:8px;min-height:44px">
-        <input class="field" data-gk-new-niy placeholder="${L('نية خاصة (محلية فقط)','Private intention (local only)')}" aria-label="${L('نية خاصة','Private intention')}" style="margin-bottom:8px;min-height:44px">
+        <input class="field" data-gk-new-niy placeholder="${L('نية خاصة','Private intention')}" aria-label="${L('نية خاصة','Private intention')}" style="margin-bottom:8px;min-height:44px">
         <div class="grid2" style="gap:8px;margin-bottom:8px">
           <select class="field" data-gk-new-unit aria-label="${L('التقسيم','Subdivision')}" style="min-height:44px"><option value="juz">${L('30 جزءًا','30 Juz')}</option><option value="hizb">${L('60 حزبًا','60 Hizb')}</option><option value="quarter">${L('120 ربعًا','120 Quarter-Juz')}</option></select>
           <input class="field" type="date" data-gk-new-del aria-label="${L('تاريخ الحذف التلقائي (اختياري)','Auto-delete date (optional)')}" style="min-height:44px">
@@ -737,7 +737,7 @@ SCREENS.atrace=async(el,p={})=>{
     const maxV=su&&Array.isArray(su[4])?su[4].length:1;
     if(st.v>maxV) st.v=1;
     const ayText=(su&&su[4]&&su[4][st.v-1])?su[4][st.v-1][0]:'';
-    const sName=su?SNM(su):(L('سورة ','Surah ')+num(st.s));
+    const sName=su?SNM(su):sfb(st.s);
     const kids=!!S.atrKids;
     const cvH=kids?300:220;
     const showRef=st.pass===2||(st.pass===3&&st.peek);
@@ -745,7 +745,7 @@ SCREENS.atrace=async(el,p={})=>{
       ${title(L('أثر الخط: تتبّع الآيات (مسودة)','Athar Trace: Ayah practice (Draft)'),L('تدريب كتابي محلي · بلا نقاط أو تقييم','Local handwriting practice · no score or AI'))}
       <div class="card noshx" data-atr-honest data-no-print style="background:var(--soft);border-color:var(--line)">
         <div class="eyebrow" data-atr-src style="margin-bottom:4px">${esc(sName)} ${num(st.s)}:${num(st.v)} · ${L('المصدر: نص القرآن المضمّن في التطبيق (تنزيل)','Source: existing in-app Tanzil Qur’an text')}</div>
-        <p class="note" style="margin:0">${L('مسودة للتدريب الشخصي فقط — ليست مصحفًا معتمدًا، وبلا تقييم للخط أو ذكاء اصطناعي. أي ادعاء لمصحف مطبوع مقفل (التدقيق الشرعي والحقوق).','Draft practice only — NOT a certified mushaf, no handwriting scoring or AI. Any printed mushaf claim remains gated (scholarly proofreading & rights).')}</p>
+        <p class="note" style="margin:0">${L('للتدريب الشخصي فقط، وليس مصحفًا معتمدًا. لا يقيّم خطك.','For your own practice only. It is not a certified mushaf and doesn’t score your handwriting.')}</p>
       </div>
       <div class="card" data-no-print>
         <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${ATRACE_PRESETS.map(([ps,pv])=>`<button type="button" class="chip ${st.s===ps&&st.v===pv?'on':''}" data-atr-pre="${ps}:${pv}" style="min-height:40px">${num(ps)}:${num(pv)}</button>`).join('')}</div>
@@ -837,7 +837,7 @@ SCREENS.atrace=async(el,p={})=>{
 };
 SCREENS.qalign=async(el,p={})=>{
   const st=el._qa=el._qa||{q:p.q||'',imgUrl:'',imgName:''};
-  el.innerHTML=`<div class="scr">${title(L('مطابقة نص القرآن (OCR محلي)','Qur’an Text-Alignment (Local OCR)'))}<p class="note">${T('loading')}</p></div>`;
+  el.innerHTML=`<div class="scr">${title(L('مطابقة نص القرآن','Match Qur’an text'))}<p class="note">${T('loading')}</p></div>`;
   try{ await ensureQuran(); }catch(_){}
   if(cur.r!=='qalign'||!el.isConnected) return;
   const revImg=()=>{ if(st.imgUrl){ try{ URL.revokeObjectURL(st.imgUrl); }catch(_){} st.imgUrl=''; st.imgName=''; } };
@@ -873,9 +873,9 @@ SCREENS.qalign=async(el,p={})=>{
     </div>`).join('');
   };
   el.innerHTML=`<div class="scr" style="padding-bottom:110px">
-    ${title(L('مطابقة نص القرآن (OCR محلي)','Qur’an Text-Alignment (Local OCR)'),L('محلي فقط · لا تُرفع الصور أبدًا','Local only · images never leave device'))}
+    ${title(L('مطابقة نص القرآن','Match Qur’an text'),L('الصور تبقى على جهازك','Images stay on your device'))}
     <div class="card noshx" data-qa-honest style="background:var(--soft);border-color:var(--line)">
-      <p class="note" style="margin:0">${L('محرّك OCR المدمج على الجهاز مقفل (الترخيص والحجم والدقة). لا يوجد OCR سحابي، والصورة تبقى على جهازك فقط. النتائج اقتراحات تقديرية وليست اعتمادًا.','On-device OCR engine is gated (licence, size & accuracy). No cloud OCR is used, and images never leave your device. Results are overlap estimates, not certification.')}</p>
+      <p class="note" style="margin:0">${L('لا يقرأ أثر النص من الصور بعد. الصق النص من تطبيق آخر، والصورة تبقى على جهازك. النتائج تقديرية وليست اعتمادًا.','ATHAR can’t read text from photos yet. Paste the text from another app; your photo stays on your device. Results are estimates, not certification.')}</p>
     </div>
     <div class="card">
       <label class="eyebrow" for="qa-in" style="display:block;margin-bottom:6px">${L('الصق النص المتعرَّف عليه أو جزء الآية','Paste recognized text or ayah fragment')}</label>
@@ -895,7 +895,7 @@ SCREENS.qalign=async(el,p={})=>{
   const drawPrev=()=>{
     const pv=$('[data-qa-prev]',el); if(!pv) return;
     if(!st.imgUrl){ pv.innerHTML=`<p class="note" style="margin:0">${L('لا توجد صورة محددة. يمكنك اختيار لقطة شاشة لمعاينتها بجانب مربع النص دون رفعها.','No image selected. Pick a screenshot to preview it beside the text box with zero uploads.')}</p>`; return; }
-    pv.innerHTML=`<div style="text-align:center"><img src="${st.imgUrl}" alt="${esc(st.imgName||'local preview')}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--line)"><div class="between" style="margin-top:6px;gap:6px"><span class="note">${esc(st.imgName)} · ${L('محلي فقط','Local only')}</span><button type="button" class="chip" data-qa-rmimg style="min-height:36px">${L('إزالة','Clear preview')}</button></div></div>`;
+    pv.innerHTML=`<div style="text-align:center"><img src="${st.imgUrl}" alt="${esc(st.imgName||'local preview')}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--line)"><div class="between" style="margin-top:6px;gap:6px"><span class="note">${esc(st.imgName)} · ${L('على جهازك فقط','On your device only')}</span><button type="button" class="chip" data-qa-rmimg style="min-height:36px">${L('إزالة','Clear preview')}</button></div></div>`;
   };
   drawPrev(); drawRes();
   const inp=$('[data-qa-in]',el);
@@ -915,14 +915,14 @@ SCREENS.qalign=async(el,p={})=>{
 };
 SCREENS.hifzcomp=async(el,p={})=>{
   const st=el._hc=el._hc||{s:+(p.s||112),v:+(p.v||1),hidden:false,preset:'hide'};
-  el.innerHTML=`<div class="scr">${title(L('رفيق الحفظ (محلي)','Hifz Companion (Local)'))}<p class="note">${T('loading')}</p></div>`;
+  el.innerHTML=`<div class="scr">${title(L('رفيق الحفظ','Hifz Companion'))}<p class="note">${T('loading')}</p></div>`;
   try{ await ensureQuran(); }catch(_){}
   if(cur.r!=='hifzcomp'||!el.isConnected) return;
   const draw=()=>{
     S.hz=S.hz||{mem:{},rev:{},mist:{}};
     const due=typeof hzDue==='function'?hzDue():[];
     const su=(D&&D[st.s-1])||null, ayAr=(su&&su[4]&&su[4][st.v-1])?su[4][st.v-1][0]:'';
-    const sName=su?SNM(su):(L('سورة ','Surah ')+num(st.s));
+    const sName=su?SNM(su):sfb(st.s);
     const presets=[
       ['listen',L('تكرار واستماع','Repeat & Listen'),'reader',{s:st.s,v:st.v}],
       ['hide',L('إخفاء الآية واستذكار','Hide-verse recall'),'',{}],
@@ -930,9 +930,9 @@ SCREENS.hifzcomp=async(el,p={})=>{
       ['small',L('جزء صغير يومي','Small portion'),'tinygoal',{}]
     ];
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">
-      ${title(L('رفيق الحفظ (محلي)','Hifz Companion (Local)'),L('تقييم ذاتي محلي · بلا إجازة أو ذكاء اصطناعي','Self-rated local SRS · no AI scoring or ijaza'))}
+      ${title(L('رفيق الحفظ','Hifz Companion'),L('تقييم ذاتي محلي · بلا إجازة أو ذكاء اصطناعي','Self-rated local SRS · no AI scoring or ijaza'))}
       <div class="card noshx" data-hc-gate style="background:var(--soft);border-color:var(--line)">
-        <p class="note" style="margin:0">${L('التسميع بالذكاء الاصطناعي وتصحيح التجويد والإجازة مقفلة (الترخيص والمراجع الشرعي المؤهل). لا تصدر إجازة آلية أبدًا.','AI tasmee‘, tajweed grading & ijaza remain gated (licence & qualified scholar reviewer). Never ijaza by AI.')}</p>
+        <p class="note" style="margin:0">${L('لا يصحّح أثر التسميع أو التجويد آليًا. الإجازة تكون من شيخ مؤهل فقط.','ATHAR doesn’t grade recitation or tajweed by machine. An ijaza only comes from a qualified teacher.')}</p>
       </div>
       <div class="card" data-hc-presets>
         <div class="eyebrow" style="margin-bottom:6px">${L('قوالب طرق الحفظ','Method presets')}</div>
@@ -956,7 +956,7 @@ SCREENS.hifzcomp=async(el,p={})=>{
         <div class="between" style="gap:6px;margin-bottom:6px"><b>${L('قائمة المراجعة الذاتية المستحقة (SRS)','Local SRS due list')}</b><span class="tag">${num(due.length)}</span></div>
         <p class="note" style="margin:0 0 8px">${due.length?due.slice(0,5).map(k=>esc(k)).join(' · '):L('لا توجد آيات مستحقة اليوم. استخدم التقييم الذاتي أعلاه لتسجيل مراجعة محلية.','No ayahs due today. Use the self-rating buttons above to log a local review.')}</p>
         <div class="row" style="gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn s2 sm" data-goto="qsim" style="min-height:42px">${L('المتشابهات (مسودة)','Mutashabihat-lite (Draft)')}</button>
+          <button type="button" class="btn s2 sm" data-goto="qsim" style="min-height:42px">${L('المتشابهات (مسودة)','Similar verses (draft)')}</button>
           <button type="button" class="btn s2 sm" data-hc-copy style="min-height:42px">${L('نسخ بطاقة التقدم للمعلم','Copy teacher progress card')}</button>
         </div>
       </div>

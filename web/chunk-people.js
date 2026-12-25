@@ -6,8 +6,8 @@ SCREENS.prayfor=el=>{ const v=(window.QURAN_DATA||[])[58]?.[4]?.[9]||['','']; le
   el.innerHTML=`<div class="scr">${title(TV('pf_title'))}<p style="line-height:1.6;margin:0 4px 12px">${TV('pf_off')}</p>
    <div ${box}><b>${TV('pf_ummah')}</b><p class="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:21px;line-height:2.1;margin-top:8px;text-align:center">${esc(v[0])}</p>${S.lang==='ar'?'':`<p class="mut" style="font-size:13.5px;margin-top:6px">${esc(en)}</p>`}<p class="note" style="margin-top:6px">${TV('pf_ayref')}</p>
    <button class="btn w" data-did style="margin-top:12px">${TV('pf_did_u')}</button>${n?`<p class="note" style="margin-top:6px;text-align:center">${num(n)} ✓</p>`:''}
-   <button type="button" class="btn s2 w" data-ry-share data-ry-type="dua" data-ry-ref="Qur’an 59:10" data-ry-tx="${esc(v[0])}" style="margin-top:8px;min-height:44px">${L('حفظ كمسودة خاصة في رياض المسلم','Save as private Riyad draft')}</button>
-   <p class="note" style="margin-top:6px">${L('الدعاء العام المجتمعي غير متاح حالياً ويحتاج إلى إشراف ومراجعة. هذا الدعاء يبقى خاصاً على جهازك.','Public community du‘a is not live and needs moderation. This draft stays private on your device.')}</p></div>
+   <button type="button" class="btn s2 w" data-ry-share data-ry-type="dua" data-ry-ref="Qur’an 59:10" data-ry-tx="${esc(v[0])}" style="margin-top:8px;min-height:44px">${L('احفظه خاصًا في رياض المسلم','Save privately in Riyad')}</button>
+   <p class="note" style="margin-top:6px">${L('مشاركة الدعاء مع المجتمع غير متاحة بعد. يبقى هذا الدعاء خاصًا على جهازك.','Sharing du‘as with the community isn’t available yet. This du‘a stays private on your device.')}</p></div>
    <details ${box}><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">${TV('pf_how')}</summary><ul style="margin:6px 0 0 18px;line-height:1.7">${['pf_g1','pf_g2','pf_g3','pf_g4'].map(k=>`<li>${TV(k)}</li>`).join('')}</ul>
    <p class="ar" style="font-size:19px;line-height:1.9;margin-top:10px">${PF_HAD.ar}</p>${S.lang==='ar'?'':`<p class="mut" style="font-size:13px">${TV('pf_had')}</p>`}${srcLine(ASRC(PF_HAD.src))}</details>
    <button class="btn s2 w" data-goto="dualist">${ic('list',16)} ${FX('dl_open',{n:num(dlGet().items.length)})}</button></div>`;
@@ -67,7 +67,7 @@ SCREENS.review=el=>{ const due=hzDue(), k=due[0];
     if(e.target.closest('[data-ok]')){ const r=hzGrade(k,true); toast(T('hz_nextrev',{d:num(r.iv)})); render(); }
     if(e.target.closest('[data-ag]')) tagSheet(s,v,render); }; };
 const SANAD_SUGS_AR=['افتحلي الكهف','عايز أقرأ يس','شغّللي الفاتحة','وين القبلة','افتح 18:10','المصحف','الصلاة القادمة','ورد اليوم','التاريخ الهجري','أذكار الصباح','التسبيح','الحفظ','القبلة','حاسبة الزكاة','التنزيلات','الإعدادات','مساعدة'];
-const SANAD_SUGS_EN=['open 18:10','mushaf','next prayer',"today's wird",'hijri date','morning adhkar','tasbih','hifz','qibla','zakat calculator','downloads','settings','help'];
+const SANAD_SUGS_EN=['Open 18:10','Mushaf','Next prayer',"Today's wird",'Hijri date','Morning adhkar','Tasbih','Hifz','Qibla','Zakat calculator','Downloads','Settings','Help'];
 SCREENS.sanad=(el)=>{
   if(!(typeof D!=='undefined'&&D&&D.length)&&typeof ensureQuran==='function') ensureQuran().catch(()=>{});
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -164,10 +164,10 @@ SCREENS.sanad=(el)=>{
         <div class="chips" style="flex-wrap:wrap;gap:6px">
           ${['عايز أقرأ يس','افتحلي الكهف','شغل آية الكرسي'].map(dx=>`<button type="button" class="chip" data-sanad-sug="${esc(dx)}" ${isOff?'disabled aria-disabled="true"':''} style="min-height:38px${isOff?';opacity:.5':''}">${esc(dx)}</button>`).join('')}
         </div>
-        <p class="note" data-sanad-n9-gate style="margin:6px 0 0;font-size:12px">${L('الذكاء الاصطناعي والصور ثلاثية الأبعاد والفتوى وتقييم التلاوة مقفلة (مراجعة شرعية والخصوصية).','AI, 3D avatar, fatwa & recitation scoring remain gated (scholar review & privacy).')}</p>
+        <p class="note" data-sanad-n9-gate style="margin:6px 0 0;font-size:12px">${L('سند لا يُفتي ولا يقيّم التلاوة، ولا يستخدم الذكاء الاصطناعي.','SANAD gives no fatwas, doesn’t score recitation and uses no AI.')}</p>
       </div>
       <div class="card noshx" data-sanad-selfrep style="margin-top:8px">
-        <div class="eyebrow" style="margin-bottom:6px">${L('إبلاغ ذاتي عن مشكلة بالتطبيق (محلي فقط)','Report an app problem (local only)')}</div>
+        <div class="eyebrow" style="margin-bottom:6px">${L('الإبلاغ عن مشكلة في التطبيق','Report an app problem')}</div>
         <textarea class="field" data-sr-txt rows="2" placeholder="${L('اكتب وصف المشكلة — لا يُرسل لأي خادم…','Describe the issue — never sent to any server…')}"></textarea>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
           <button type="button" class="btn sm" data-sr-save style="min-height:42px">${L('حفظ محليًا','Save locally')}</button>
@@ -264,7 +264,7 @@ SCREENS.stream=(el)=>{ const R=(typeof RECITERS!=='undefined'?RECITERS:[]);
         </div>
         <label class="between" style="min-height:44px;margin-top:12px"><span>${L('تكرار القائمة (1–114)','Loop queue (1–114)')}</span><input type="checkbox" data-st-loop ${loop?'checked':''} style="width:22px;height:22px;accent-color:var(--accent)"></label>
         <div class="chips" style="margin-top:8px;flex-wrap:wrap">${[0,15,30,60].map(m=>`<button type="button" class="chip ${sleepMin===m?'on':''}" data-st-slp="${m}" style="min-height:44px">${m?num(m)+' '+L('د','min'):L('مؤقت النوم: إيقاف','Sleep: Off')}</button>`).join('')}</div>
-        <p class="note" style="margin-top:8px">${L('لا توجد مصادر موسيقى أو خوادم جديدة. يتوقف البث بصدق عند نهاية القائمة ما لم تُفعّل التكرار.','No music or new hosts. Queue stops honestly at surah 114 unless loop is enabled.')}</p>
+        <p class="note" style="margin-top:8px">${L('بلا موسيقى. تتوقف التلاوة عند سورة الناس ما لم تفعّل التكرار.','No music. Recitation stops after surah 114 unless you turn on repeat.')}</p>
       </div></div>`;
     const stat=$('[data-st-stat]',el);
     const setPos=()=>{ try{ if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&isFinite(au.duration)&&au.duration>0){ navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.max(0,Math.min(au.duration,au.currentTime||0))}); } }catch(_){} };
@@ -287,8 +287,8 @@ SCREENS.boards=(el)=>{ const B=S.boards=S.boards||{optIn:false,name:''};
       <div class="card">
         <b>${L('متوقفة افتراضياً','Off by default')}</b>
         <p class="note" style="margin:6px 0 12px">${L('لا يوجد متسابقون وهميون أو ترتيب عام. تُقارن إنجازاتك الخاصة هذا الأسبوع بالأسبوع الماضي على هذا الجهاز فقط، مع احترام أيام الاستراحة والأعذار.','No fake people or public ranking. Compare your own tracked progress this week vs last week on this device only, respecting mercy pause and excused days.')}</p>
-        <button type="button" class="btn w" data-bd-on style="min-height:44px">${L('تفعيل لوحتي الخاصة (محلياً)','Enable my private board (local)')}</button>
-        <p class="note" style="margin-top:8px">${L('اللوحة المجتمعية العامة مقفلة حتى تتوفر الحسابات والإشراف.','Community leaderboards remain gated until accounts + moderation are live.')}</p>
+        <button type="button" class="btn w" data-bd-on style="min-height:44px">${L('فعّل لوحتي الخاصة','Turn on my private board')}</button>
+        <p class="note" style="margin-top:8px">${L('لوحات المجتمع غير متاحة بعد.','Community boards aren’t available yet.')}</p>
       </div></div>`;
       $('[data-bd-on]',el).onclick=()=>{ B.optIn=true; save(); draw(); }; return; }
     const sumDays=(offStart,count)=>{ let pr=0, pg=0, ts=0; const exc=S.exc||{}; for(let i=offStart;i<offStart+count;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=dayKey(d); if(exc[k]) continue; const t=(S.trk||{})[k]||{}; pr+=['fajr','dhuhr','asr','maghrib','isha'].filter(x=>t[x]).length; pg+=((S.pread||{})[k]||[]).length; ts+=(S.tasDay||{})[k]||0; } return {pr,pg,ts}; };
@@ -381,7 +381,7 @@ SCREENS.profile=(el)=>{
     private:L('خاص (أنت فقط)','Private (only you)'),
     circle:L('الدائرة','Circle'),
     followers:L('المتابعون','Followers'),
-    public:L('عام (مغلق)','Public (gated)')
+    public:L('عام (غير متاح بعد)','Public (not available yet)')
   })[a]||a;
   const avRadius=sh=>sh==='circle'?'50%':sh==='diamond'?'12px':sh==='arch'?'50% 50% 10px 10px':'16px';
   const avTransform=sh=>sh==='diamond'?'rotate(45deg)':'none';
@@ -390,7 +390,7 @@ SCREENS.profile=(el)=>{
   let tab='profile';
 
   const cardText=()=>{
-    const name=cfg.pseudonym.trim()||L('مستخدم أثر (محلي)','ATHAR User (Local)');
+    const name=cfg.pseudonym.trim()||L('مستخدم أثر','ATHAR user');
     const tags=cfg.interests.map(k=>{ const f=TAG_POOL.find(x=>x[0]===k); return f?L(f[1],f[2]):k; }).join(', ');
     return [
       `ATHAR · ${L('بطاقة ملف محلي (غير منشورة)','Local Profile Card (Unpublished)')}`,
@@ -418,7 +418,7 @@ SCREENS.profile=(el)=>{
           <div class="grow" style="padding-top:18px">
             <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">
               <b>${hiddenToOthers?L('ملف مخفي','Hidden profile'):esc(cfg.pseudonym.trim()||L('بدون اسم مستعار','No pseudonym yet'))}</b>
-              <span class="chip" style="font-size:12px;min-height:24px;padding:2px 8px;opacity:.75" title="${L('مغلق حتى التحقق','Gated until verified')}">${L('شارة موثّق: مغلقة','Verified badge: gated')}</span>
+              <span class="chip" style="font-size:12px;min-height:24px;padding:2px 8px;opacity:.75" title="${L('غير متاح بعد','Not available yet')}">${L('شارة التوثيق: غير متاحة بعد','Verified badge: not available yet')}</span>
             </div>
             <div class="note" style="font-size:12px">${L('معاينة كـ','Preview as')}: <b>${audLabel(pa)}</b> · ${L('معاينة محلية فقط — لا يُنشر شيء','Local preview only — nothing published')}</div>
           </div>
@@ -435,7 +435,7 @@ SCREENS.profile=(el)=>{
 
   const draw=()=>{
     el.innerHTML=`<div class="scr" style="padding-bottom:120px">
-      ${title(L('الملف الشخصي والدوائر','Profile & Circles'),L('أساس محلي وخاص — بدون حسابات أو نشر عام بعد','Private local foundation — no accounts or public posting yet'))}
+      ${title(L('الملف الشخصي والدوائر','Profile & Circles'),L('خاص على هذا الجهاز · لا حسابات ولا نشر عام بعد','Private on this device · no accounts or public posts yet'))}
       <div class="card note" style="padding:10px 14px;margin:0 0 10px">${L('هذا الملف محفوظ محلياً على جهازك فقط (افتراضي: خاص). لا يوجد أشخاص وهميون ولا أعداد وهمية ولا تواصل مع غرباء.','Stored locally on this device only (default: PRIVATE). No fake people, no fake counts, no stranger contact.')}</div>
       <div class="seg" role="tablist" aria-label="${L('أقسام الملف','Profile sections')}" style="margin-bottom:10px">
         ${[['profile',L('الملف','Profile')],['relations',L('الدوائر والمتابعة','Circles & Follow')],['privacy',L('الخصوصية والأمان','Privacy & Safety')],['share',L('المحتوى والتصدير','Content & Export')]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-pf-tab="${k}" style="min-height:44px">${l}</button>`).join('')}
@@ -446,7 +446,7 @@ SCREENS.profile=(el)=>{
           <div class="eyebrow">${L('الهوية المحلية (اسم مستعار)','Local Identity (Pseudonym)')}</div>
           <label class="note" style="display:block;margin-top:8px">${L('الاسم المستعار / اسم العرض (لا يُطلب الاسم الحقيقي)','Pseudonym / display name (no real name required)')}</label>
           <input class="field" data-pf-name maxlength="32" value="${esc(cfg.pseudonym)}" placeholder="${L('مثال: طالب علم','e.g. Seeker')}" style="min-height:44px;margin-top:4px">
-          <div class="note" style="font-size:12px;margin-top:4px" data-pf-name-err>${cfg.pseudonym.length}/32 · ${L('محلي فقط، غير مسجل عالمياً','Local only, not globally registered')}</div>
+          <div class="note" style="font-size:12px;margin-top:4px" data-pf-name-err>${cfg.pseudonym.length}/32 · ${L('على هذا الجهاز فقط','On this device only')}</div>
 
           <div class="eyebrow" style="margin-top:14px">${L('الصورة الرمزية الأصلية (حرف وهندسة ولون)','Original Avatar (Initial, Geometry, Colour)')}</div>
           <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center">
@@ -476,7 +476,7 @@ SCREENS.profile=(el)=>{
             <button type="button" class="chip ${cfg.lang==='ar'?'on':''}" data-pf-lang="ar" style="min-height:44px">العربية</button>
             <button type="button" class="chip ${cfg.lang==='en'?'on':''}" data-pf-lang="en" style="min-height:44px">English</button>
           </div>
-          <p class="note" style="margin-top:10px;font-size:12px">${L('شارة العالم/الصانع الموثّق: مغلقة (غير موثّق — لا شارات وهمية).','Verified scholar/creator badge: Gated (not verified — never fake).')}</p>
+          <p class="note" style="margin-top:10px;font-size:12px">${L('شارة العالم أو الصانع الموثّق غير متاحة بعد.','Verified scholar or creator badges aren’t available yet.')}</p>
         </div>
 
         <div class="eyebrow" style="margin:12px 4px 6px">${L('معاينة الملف كما يراه الجمهور','Preview As Others Would See')}</div>
@@ -488,13 +488,13 @@ SCREENS.profile=(el)=>{
 
       ${tab==='relations'?`
         <div class="card">
-          <div class="eyebrow">${L('الدوائر الخاصة (محلي)','Private Circles (Local)')}</div>
+          <div class="eyebrow">${L('الدوائر الخاصة','Private circles')}</div>
           <div class="row" style="gap:8px;margin-top:8px">
             <input class="field grow" data-pf-cname maxlength="40" placeholder="${L('اسم دائرة جديدة (مثال: الأسرة)','New circle name (e.g. Family)')}" style="min-height:44px">
             <button type="button" class="btn sm" data-pf-cadd style="min-height:44px">${L('إنشاء','Create')}</button>
           </div>
           ${cfg.circles.length?cfg.circles.map(c=>`<div class="between" style="gap:8px;padding:10px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.15));flex-wrap:wrap">
-            <div class="grow"><b>${esc(c.name)}</b><div class="note" style="font-size:12px">${L('0 أعضاء — إضافة الأعضاء مغلقة حتى تتوفر الحسابات','0 members — member invites gated until accounts live')}</div></div>
+            <div class="grow"><b>${esc(c.name)}</b><div class="note" style="font-size:12px">${L('0 أعضاء — دعوة الأعضاء غير متاحة بعد','0 members — inviting members isn’t available yet')}</div></div>
             <button type="button" class="btn s2 sm" data-pf-cren="${esc(c.id)}" style="min-height:44px">${L('إعادة تسمية','Rename')}</button>
             <button type="button" class="btn s2 sm" data-pf-cdel="${esc(c.id)}" style="min-height:44px">${L('حذف','Delete')}</button>
           </div>`).join(''):`<p class="note" style="margin-top:10px">${L('لا توجد دوائر بعد. أنشئ دائرة محلية لتنظيم خصوصيتك.','No circles yet. Create a local circle to organize privacy.')}</p>`}
@@ -506,8 +506,8 @@ SCREENS.profile=(el)=>{
         </div>
 
         <div class="card">
-          <div class="eyebrow">${L('الانضمام إلى مسجد / مجتمع (مغلق)','Join Masjid / Community (Gated)')}</div>
-          <p class="note" style="margin-top:6px">${L('فارغ ومغلق حتى يتوفر التحقق والإشراف المحلي.','Empty and gated until verification and moderation live.')}</p>
+          <div class="eyebrow">${L('الانضمام إلى مسجد أو مجتمع (غير متاح بعد)','Join a masjid or community (not available yet)')}</div>
+          <p class="note" style="margin-top:6px">${L('لا يوجد شيء هنا بعد.','Nothing here yet.')}</p>
         </div>
 
         <div class="card">
@@ -530,7 +530,7 @@ SCREENS.profile=(el)=>{
           <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-nosc ${cfg.privacy.noStrangerContact?'checked':''}> <span>${L('منع تواصل الغرباء','No stranger contact')}</span></label>
           <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-ponly ${cfg.privacy.pseudonymOnly?'checked':''}> <span>${L('الاسم المستعار فقط','Pseudonym-only mode')}</span></label>
           <label class="row" style="gap:8px;min-height:44px"><input type="checkbox" data-pf-conly ${cfg.privacy.circleOnly?'checked':''}> <span>${L('الدوائر فقط','Circle-only mode')}</span></label>
-          <div class="note" style="margin-top:8px"><b>${L('الرسائل الخاصة (DM)','Direct Messages (DM)')}:</b> ${L('معطّلة ومغلقة','Disabled / gated')}</div>
+          <div class="note" style="margin-top:8px"><b>${L('الرسائل الخاصة (DM)','Direct Messages (DM)')}:</b> ${L('غير متاح بعد','Not available yet')}</div>
           <div class="note" style="margin-top:6px"><b>${L('حماية الأطفال والوالدين','Child Safety & Parental Note')}:</b> ${L('الافتراضي خاص بالكامل بدون مراسلة أو ظهور عام. يُنصح بإشراف ولي الأمر.','Default is strictly PRIVATE with no messaging or public discovery. Parental guidance recommended.')}</div>
         </div>
 
@@ -547,7 +547,7 @@ SCREENS.profile=(el)=>{
         <div class="card">
           <div class="eyebrow">${L('الحظر والكتم والإبلاغ (أساس محلي فارغ)','Block, Mute & Report (Local Empty Foundation)')}</div>
           <p class="note" style="margin-top:6px">${L('المحظورون','Blocked')}: <b>${cfg.safety.blocked.length}</b> · ${L('المكتومون','Muted')}: <b>${cfg.safety.muted.length}</b> · ${L('البلاغات','Reports')}: <b>${cfg.safety.reports.length}</b></p>
-          <p class="note" style="font-size:12px;margin-top:4px">${L('التنفيذ السحابي ومراجعة البلاغات مغلقة حتى تتوفر الحسابات والإشراف.','Server enforcement and report moderation are gated until accounts and moderation live.')}</p>
+          <p class="note" style="font-size:12px;margin-top:4px">${L('مراجعة البلاغات غير متاحة بعد.','Reviewing reports isn’t available yet.')}</p>
         </div>
       `:''}
 
@@ -559,7 +559,7 @@ SCREENS.profile=(el)=>{
             <button type="button" class="btn s2 sm" data-goto="studio" style="min-height:44px">${L('استوديو البطاقات','Studio')}</button>
             <button type="button" class="btn s2 sm" data-goto="dawah" style="min-height:44px">${L('الدعوة والتعريف','Dawah')}</button>
           </div>
-          <p class="note" style="margin-top:8px">${L('التعليقات: معطّلة ومغلقة بانتظار الإشراف والحسابات.','Comments: Governed, gated, and disabled pending moderation and accounts.')}</p>
+          <p class="note" style="margin-top:8px">${L('التعليقات غير متاحة بعد.','Comments aren’t available yet.')}</p>
         </div>
 
         <div class="card">
@@ -580,7 +580,7 @@ SCREENS.profile=(el)=>{
       cfg.pseudonym=nameIn.value.slice(0,32);
       persist(cfg);
       const err=$('[data-pf-name-err]',el);
-      if(err) err.textContent=`${cfg.pseudonym.length}/32 · ${L('محلي فقط، غير مسجل عالمياً','Local only, not globally registered')}`;
+      if(err) err.textContent=`${cfg.pseudonym.length}/32 · ${L('على هذا الجهاز فقط','On this device only')}`;
     };
     const iniIn=$('[data-pf-ini]',el);
     if(iniIn) iniIn.oninput=()=>{ cfg.avInitial=iniIn.value.slice(0,2); persist(cfg); };
@@ -674,8 +674,8 @@ SCREENS.family=(el)=>{
     const pg=K?Math.min(604,(K.pos||0)+1):1;
     const gb=(S.gkh&&Array.isArray(S.gkh.boards))?S.gkh.boards:[];
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">
-      ${title(L('وضع العائلة وكبار السن','Family & Elder Mode'),L('محلي على هذا الجهاز · بلا حساب أو انتحال','Local on this device · no accounts or impersonation'))}
-      <div class="card noshx" data-no-print><p class="note" style="margin:0">${L('محفوظ على هذا الجهاز فقط — بلا حسابات ولا مزامنة سحابية، مع توضيح من قام بالتسجيل النيابي دائمًا (دون انتحال).','Saved on this device only — no accounts, no cloud sync, never impersonation. Proxy logs always show who marked them.')}</p></div>
+      ${title(L('وضع العائلة وكبار السن','Family & Elder Mode'),L('على هذا الجهاز · بلا حساب','On this device · no account needed'))}
+      <div class="card noshx" data-no-print><p class="note" style="margin:0">${L('محفوظ على هذا الجهاز فقط. يظهر دائمًا من سجّل نيابةً عن غيره.','Saved on this device only. The log always shows who marked on someone’s behalf.')}</p></div>
       <div class="card" data-elder-card data-no-print>
         <div class="between" style="gap:8px;flex-wrap:wrap"><div><b>${L('وضع كبار السن','Elder mode')}</b><p class="note" style="margin:2px 0 0">${L('خط عربي أكبر (١٢٤٪)، أزرار أوسع، وبطاقة ورد مبسّطة في اليوم.','Larger Arabic type (124%), taller tap targets, and simplified Today card.')}</p></div><button type="button" class="btn ${S.elderMode?'':'s2'} sm" data-elder-toggle aria-pressed="${!!S.elderMode}" style="min-height:48px">${S.elderMode?L('مفعّل','On'):L('إيقاف','Off')}</button></div>
       </div>
@@ -689,7 +689,7 @@ SCREENS.family=(el)=>{
         <button type="button" class="btn s2 w" data-fam-sanad style="min-height:48px">${ic('mic',18)} ${L('فتح سند الصوتي','Voice-first SANAD')}</button>
       </div>
       <div class="card" data-fam-proxy-card data-no-print>
-        <div class="eyebrow" style="margin-bottom:6px">${L('تسجيل نيابي لوالد أو فرد من العائلة (محلي فقط)','Proxy marking for parent / family member (local only)')}</div>
+        <div class="eyebrow" style="margin-bottom:6px">${L('التسجيل نيابةً عن والد أو فرد من العائلة','Mark on behalf of a parent or family member')}</div>
         <div class="grid2" style="gap:6px;margin-bottom:8px">
           <input class="field" data-px-name placeholder="${L('اسم القريب (مثال: أم أحمد)','Family member (e.g. Umm Ahmad)')}" style="min-height:44px">
           <input class="field" data-px-by placeholder="${L('سُجّل بواسطة (مثال: طارق)','Marked by (e.g. Tariq)')}" style="min-height:44px">
