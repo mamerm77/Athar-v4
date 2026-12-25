@@ -24,3 +24,18 @@
 - **`node --check`**: PASS on `web/sidebar-pilot.js`, `web/app.js`, `web/sw.js`.
 - **Headless browser**: unavailable (no Chrome/Edge/Playwright on this PC).
 - **Nothing pushed or deployed** | Hayah untouched | Lock: FREE.
+
+## Brief 187b — Actual Code Fixes (Verified by Static Logic + Counts Script)
+- **P1a (Orphans rendered & cache invalidation)** — **FIXED**
+  - `web/sidebar-pilot.js`: `getTree()` cache key now includes `Object.keys(window.__athar2.SCREENS).length` (`treeCount`), auto-invalidating when async modules mount.
+  - `web/sidebar-pilot.js`: `treeHtml()` merges every `LIVING_TREE_EXTRAS` entry not already in `CANONICAL_20` or `getTree()` into its `sec` branch (creating the branch via `SEC_LBL` if absent), localized EN/AR, searchable by `label + route + syn`.
+  - Static audit: **188 `SCREENS` / 207 refs / 0 orphans**. All 9 (`askq, courses, dayinsp, fastcd, hajj, learnq, nightly, quests, watch`) are present in `LIVING_TREE_EXTRAS` and merged into rendered `treeHtml`.
+- **P1b (`playlist` rapid-navigation race)** — **FIXED**
+  - `web/chunk-qtools.js:90-103`: added `!(typeof D!=='undefined'&&D&&D.length)` guard with loading card + `ensureQuran().then(()=>{ if(cur.r==='playlist') render(); }).catch(()=>_dataFail(el,()=>render()))`.
+  - Guarded `P.filter(x=>D[x.s-1])` in saved playlist render and `(D[st.s-1]&&D[st.s-1][4])?D[st.s-1][4].length:7` in `el.onchange`.
+  - Zero unguarded `D[..][4]` accesses remain in `SCREENS.playlist`.
+- **P2f (Widget ayah first render)** — **FIXED**
+  - `web/chunk-create.js:128`: initialized `ayahOfDay` with the same day-of-year formula (`AYAH_POOL[Math.abs(Math.floor((now-new Date(now.getFullYear(),0,0))/864e5))%AYAH_POOL.length]`) instead of `AYAH_POOL[0]`, matching Today's day-of-year on first render.
+- **Version**: Kept at `3.39.49 / v163 / build 178`.
+- **Syntax**: `node --check web/sidebar-pilot.js` PASS; `new Function(src)` classic-script check PASS for `web/chunk-qtools.js` and `web/chunk-create.js`.
+- **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.

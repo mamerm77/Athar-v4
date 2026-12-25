@@ -415,20 +415,26 @@
   /* 3.39.45 Living Tree: every other screen as a leaf on a branch (the same groups as More > Show all tools),
      so no screen is left without a way in. Branches open and close, remember their state, and open by themselves
      when a search finds something in them. */
-  let treeCache = null, treeLang = '';
+  let treeCache = null, treeLang = '', treeCount = -1;
   const TREE_KEY = 'athar.sb.tree';
   function treeOpen() { try { return JSON.parse(localStorage.getItem(TREE_KEY) || '{}') || {}; } catch (_) { return {}; } }
   function setTreeOpen(id, on) { const o = treeOpen(); o[id] = on ? 1 : 0; try { localStorage.setItem(TREE_KEY, JSON.stringify(o)); } catch (_) {} }
   function getTree() {
     const lang = (window.__athar2 && window.__athar2.S && window.__athar2.S.lang) || 'en';
-    if (treeCache && treeLang === lang) return treeCache;
+    const cnt = (window.__athar2 && window.__athar2.SCREENS) ? Object.keys(window.__athar2.SCREENS).length : -1;
+    if (treeCache && treeLang === lang && treeCount === cnt) return treeCache;
     try { treeCache = (window.__athar2 && window.__athar2.toolTree) ? window.__athar2.toolTree() : []; } catch (_) { treeCache = []; }
-    treeLang = lang; return treeCache;
+    treeLang = lang; treeCount = cnt; return treeCache;
   }
   const escT = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function treeHtml(q, r) {
     const canon = new Set(CANONICAL_20.map(x => x.route)); const open = treeOpen();
-    const groups = getTree().map(g => ({ ...g, items: g.items.filter(x => !canon.has(x.r) && (!q || (x.label + ' ' + x.r).toLowerCase().includes(q))) })).filter(g => g.items.length);
+    const SEC_LBL = { quran: ['القرآن', 'Qur’an'], prayer: ['الصلاة', 'Prayers'], daily: ['الأذكار واليوم', 'Daily & Adhkar'], learn: ['التعلّم', 'Learn'], community: ['المجتمع', 'Community'], tools: ['الأدوات', 'Tools'], golden: ['المصحف الذهبي', 'Golden Mushaf'] };
+    const base = getTree().map(g => ({ ...g, items: g.items.slice() }));
+    const seen = new Set(canon); base.forEach(g => g.items.forEach(x => seen.add(x.r)));
+    const byId = new Map(base.map(g => [g.id, g]));
+    LIVING_TREE_EXTRAS.forEach(e => { if (seen.has(e.route)) return; seen.add(e.route); const bid = e.sec || e.cat || 'tools'; let g = byId.get(bid); if (!g) { const sl = SEC_LBL[bid] || [bid, bid]; g = { id: bid, label: t(sl[0], sl[1]), items: [] }; base.push(g); byId.set(bid, g); } g.items.push({ r: e.route, label: isAr() ? e.ar : e.en, syn: e.syn || '' }); });
+    const groups = base.map(g => ({ ...g, items: g.items.filter(x => !canon.has(x.r) && (!q || (x.label + ' ' + x.r + ' ' + (x.syn || '')).toLowerCase().includes(q))) })).filter(g => g.items.length);
     if (!groups.length) return '';
     return `<div class="sb-tree" data-sb-tree><div class="sb-group-lbl">${t('كل الصفحات', 'Every page')}</div>${groups.map(g => {
       const isOpen = q ? true : (open[g.id] === 1 || g.items.some(x => x.r === r));

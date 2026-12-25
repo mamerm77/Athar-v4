@@ -125,7 +125,7 @@ SCREENS.widgets=(el)=>{
   ];
   const tasPhases=[L('سبحان الله','SubhanAllah'),L('الحمد لله','Alhamdulillah'),L('الله أكبر','Allahu Akbar')];
   let stackTimer=null, compassBound=false, stackInteracting=false;
-  let dk='', now=new Date(), isFri=false, st=null, curPair=null, nextPair=null, curKey=null, curDate=null, nextKey=null, nextDate=null, nextName='', nextTimeStr='', nextCdStr='', minsToNext=null, minsSinceCur=null, iqSt=null, activeIqKey=null, iqOff=null, hijriTxt='', ram=null, isRam=false, ramPrep=false, suhIft=null, ramYear=now.getFullYear(), ramFastDone=false, trkDay={}, doneCount=0, khPages=0, khPct=0, tasDay=0, streak=0, hasLoc=false, qDeg=null, wxTxt='', lastAyah=null, ayahOfDay=AYAH_POOL[0], riyadPost=null, stackItems=[];
+  let dk='', now=new Date(), isFri=false, st=null, curPair=null, nextPair=null, curKey=null, curDate=null, nextKey=null, nextDate=null, nextName='', nextTimeStr='', nextCdStr='', minsToNext=null, minsSinceCur=null, iqSt=null, activeIqKey=null, iqOff=null, hijriTxt='', ram=null, isRam=false, ramPrep=false, suhIft=null, ramYear=now.getFullYear(), ramFastDone=false, trkDay={}, doneCount=0, khPages=0, khPct=0, tasDay=0, streak=0, hasLoc=false, qDeg=null, wxTxt='', lastAyah=null, ayahOfDay=AYAH_POOL[Math.abs(Math.floor((now-new Date(now.getFullYear(),0,0))/864e5))%AYAH_POOL.length], riyadPost=null, stackItems=[];
   const autoPhase=()=>{
     if(iqSt&&(iqSt.state==='adhan'||iqSt.state==='iqamah')) return 'pray';
     if(minsToNext!=null&&minsToNext<=15&&minsToNext>10) return 'wudu';
