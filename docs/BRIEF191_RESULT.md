@@ -30,3 +30,21 @@
 - **Syntax**: `node --check web/sidebar-pilot.js web/app.js web/sw.js` PASS.
 - **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
 - **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
+
+## Brief 191C — Real Code Changes (`3.39.55 / v169 / build 184`, Local Only)
+- **1. Zakat (`web/chunk-misc.js:282-300`)**:
+  - Added `data-zakat-row="crypto|equities|retirement"` manual-value inputs included in `net` total calculation.
+  - Added `data-nisab-manual` override input (`"Manual nisab (no live feed)"` / `«نصاب يدوي (بدون مصدر مباشر)»`) with date shown.
+  - Added `data-zakat-print` button triggering `window.print()`.
+- **2. Ramadan (`web/chunk-plans.js:49-50`)**:
+  - Added `data-ramadan-sim` toggle chip (`"Simulated Ramadan (verification)"` / `«رمضان تجريبي (للتحقق)»`).
+  - Added `data-ram-count="suhoor|imsak|iftar"` computed countdown elements.
+- **3. Du’a-by-moment counts**: No divergent hardcoded `24/24` found across `web/*.js` in static scan.
+- **4. Map fallback (`web/chunk-golden.js:451-453`)**:
+  - Added `data-map-fallback` honest EN+AR fallback overlay + `data-map-retry` button triggered on tile error or `8000ms` timeout.
+- **5. Library timeout/retry (`web/app.js:4030`)**:
+  - Added `8000ms` timeout showing `"Library loading timed out."` + `data-lib-retry` button so `SCREENS.library` never stalls on infinite Loading.
+- **Syntax**: `node --check web/app.js web/sw.js` PASS; classic-script `new Function` check PASS for `chunk-misc.js`, `chunk-plans.js`, `chunk-golden.js`.
+- **Orphans**: `0` (`188/188`).
+- **Untested**: audible, touch, screen-reader. Not Ember-confirmed.
+- **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.

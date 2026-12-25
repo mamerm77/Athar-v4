@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.54', APP_CACHE=window.ATHAR_CACHE='v168', APP_BUILD='183', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.55', APP_CACHE=window.ATHAR_CACHE='v169', APP_BUILD='184', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -4027,8 +4027,8 @@ SCREENS.qibla=el=>{ setTimeout(()=>{ const c=el.querySelector('.qibla-card'); if
 
 /* ───────── LIBRARY (tafsir & hadith) ───────── */
 const HD_ORDER=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik','nawawi','qudsi','dehlawi'];
-SCREENS.library=(el,p)=>{ el.innerHTML=`<div class="scr">${title(T('library'),'',``,!!p.col)}<div data-l class="note">${T('loading')}</div></div>`; const LST=$('[data-l]',el);
-  libIdx().then(I=>{ LST.className='';
+SCREENS.library=(el,p)=>{ el.innerHTML=`<div class="scr">${title(T('library'),'',``,!!p.col)}<div data-l class="note">${T('loading')}</div></div>`; const LST=$('[data-l]',el); let _libDone=false; const _libTm=setTimeout(()=>{ if(!_libDone&&LST.isConnected){ LST.innerHTML=`<p class="note">${L('استغرق تحميل المكتبة وقتًا أطول من المعتاد.','Library loading timed out.')}</p><button type="button" class="chip" data-lib-retry style="min-height:44px">${T('retry')}</button>`; const rb=LST.querySelector('[data-lib-retry]'); if(rb) rb.onclick=()=>render(); } },8000);
+  libIdx().then(I=>{ _libDone=true; clearTimeout(_libTm); LST.className='';
     if(!p.col){ LST.innerHTML=`<div class="eyebrow" style="margin:4px 4px 8px">${T('tafsir')}</div><div class="card list" style="padding:4px 14px">${[...Object.entries(TF_OLD).map(([k,x])=>[k,x[0],x[1]]),...Object.entries(I.tf).map(([k,b])=>[k,b.ar,b.en])].map(([k,a,e])=>`<button class="li" data-tf="${k}">${ic('book',20)}<div class="grow">${rtl()?`<div class="ar" style="font-size:18px;color:var(--accent);text-align:start">${esc(a)}</div><div class="mut" style="font-size:12.5px">${esc(e)}</div>`:`<div style="font-weight:600;font-size:15px">${esc(e)}</div><div class="ar mut" style="font-size:15px;text-align:start">${esc(a)}</div>`}</div></button>`).join('')}</div>
       <div class="eyebrow" style="margin:14px 4px 8px">${T('hadith')} · ${T('collections',{n:num(HD_ORDER.length)})}</div><div class="grid2">${HD_ORDER.map(k=>{ const c=I.hd[k]; return `<button class="card tap" style="text-align:start;margin:0" data-goto="library" data-p='{"col":"${k}"}'>${rtl()?`<div class="ar" style="font-size:19px;color:var(--accent);text-align:start">${esc(c.ar)}</div><div style="font-size:12.5px;font-weight:600">${esc(c.en)}</div>`:`<div style="font-size:15px;font-weight:700">${esc(c.en)}</div><div class="ar mut" style="font-size:15px;text-align:start">${esc(c.ar)}</div>`}<div class="note">${L('{n} حديث','{n} hadith').replace('{n}',num(c.n))}</div></button>`; }).join('')}</div>
       <p class="note" style="margin-top:12px">${L('النصوص كما نُشرت في مصادرها المفتوحة.','Texts are shown exactly as published by their open sources (spa5k/tafsir_api, fawazahmed0/hadith-api).')} ${T('draft')}</p>`;
