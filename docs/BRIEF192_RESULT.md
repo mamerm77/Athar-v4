@@ -31,3 +31,12 @@
 - **Syntax**: `node --check web/app.js web/sw.js` PASS | Orphans: `0` (`188/188`).
 - **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
 - **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
+
+## Brief 192C — Remaining Gaps Closed (`3.39.58 / v172 / build 187`, Local Only)
+- **1. Mosque amenity inventory (`web/app.js:710`)**: Local `S.mm.places` stores `{ n, r }` only (no amenity fields on disk). Added honest EN+AR note: `"Amenity data not available yet"` / `«بيانات المرافق غير متوفرة بعد»`. No fake amenities.
+- **2. Hadith (`web/chunk-misc.js:424`, `web/app.js:4034`)**: `SCREENS.hadith` delegates to `SCREENS.library(el, { ...p, tab: 'hadith' })`. Added `data-hadith-cite` button (`min-height:44px`) in hadith collection header; no invented grades/graders.
+- **3. Kids guides (`web/chunk-misc.js:211`)**: Added `data-kids-guide="wudu"` (`nafl`) and `data-kids-guide="salah"` (`rakah`) entry buttons, draft-flagged for scholar review.
+- **Syntax**: `node --check web/app.js web/sw.js` PASS; classic-script `new Function` PASS for `web/chunk-misc.js`.
+- **Orphans**: `0` (`188/188`).
+- **Untested**: audible, touch, screen-reader. Not Ember-confirmed.
+- **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
