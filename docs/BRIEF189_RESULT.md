@@ -20,3 +20,15 @@
 - **`node --check web/app.js web/sw.js`**: PASS.
 - **Living Tree Orphan Recount**: `188 SCREENS / 207 refs / 0 orphans`.
 - **Nothing pushed or deployed** | Hayah untouched | Lock: FREE.
+
+## Brief 189b — P0-2 Lazy Boot Imports COMPLETE (Local Only)
+- **P0-2 (`web/app.js:7514-7586`)**: Wrapped unconditional boot imports in promise-cached mount-once helpers:
+  - `ensureQiraat()` (`_qrRe`) — loads immediately only on Qira’at / `quran` routes.
+  - `ensureRiyad()` (`_ryRe`) — loads immediately only on `riyad`/`account`/`ry*` routes.
+  - `ensureMuslim()` (`_mtRe`) — loads immediately only on `hajj|halal|learnq|quests|nightly|fastcd|dayinsp|askq|watch|courses|fasting|journal`.
+  - Triggers on `hashchange` to matching routes; otherwise idle-prefetched via `requestIdleCallback` (`timeout: 4000`, skips `saveData` / `2g`).
+- **P0-1 (`web/sw.js` precache split)**: Still a single `SHELL_ASSETS` list (deferred for follow-up so offline Today/Qur’an/Prayers cannot regress without headless verification).
+- **Syntax**: `node --check web/app.js web/sw.js web/sw-register.js` PASS.
+- **Living Tree Orphan Recount**: `188 SCREENS / 207 refs / 0 orphans`.
+- **Version**: Kept at `3.39.51 / v165 / build 180`.
+- **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
