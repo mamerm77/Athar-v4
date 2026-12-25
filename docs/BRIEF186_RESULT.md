@@ -41,3 +41,24 @@
 - Warsh chunks: not re-rendered (separate follow-up per brief).
 - Headless screenshots: unavailable (no Chrome/Edge/Playwright on this PC).
 - Nothing pushed, no PR, no deploy | Hayah untouched | Lock: FREE.
+
+## Brief 186b — Bulk Render COMPLETE (`1190w` + `1785w` q52 method 6)
+- **Default tier (`web/packs/hafs-printed/NNN.webp`)**: **604/604** files, `1190×1682`, WebP q52 method 6
+  - Before: `50,008,960` bytes (`47.69 MB`, `595×841` q60)
+  - After: **`119,541,846` bytes (`114.00 MB`)**, avg **`193.3 KB/page`**
+- **Hi tier (`web/packs/hafs-printed/hi/NNN.webp`, `.gitignore`d)**: **604/604** files, `1785×2523`, WebP q52 method 6
+  - Total: **`203,850,814` bytes (`194.41 MB`)**, avg **`329.6 KB/page`**
+- **Manifest v2**: `web/packs/hafs-printed/manifest.json` records `version: 2`, `width`, `quality`, `totalBytes`, and per-file `bytes` + `sha256` for both tiers. `geom.json` untouched.
+- **Samples**:
+  - `p001`: def `1190×1682` `263,312B` | hi `1785×2523` `416,920B`
+  - `p002`: def `1190×1682` `271,416B` | hi `1785×2523` `426,598B`
+  - `p042`: def `1190×1682` `203,212B` | hi `1785×2523` `344,622B`
+  - `p293`: def `1190×1682` `203,414B` | hi `1785×2523` `349,064B`
+  - `p604`: def `1190×1682` `173,006B` | hi `1785×2523` `305,774B`
+- **Code Fixes**:
+  - `web/v2.css:860`: neutralised `mp-words-max` vertical distortion (`scale(1,1.14)` → `none`).
+  - `web/app.js`: replaced hardcoded `50008960` with `119541846`; `HAFS_PACK_CACHE` is `athar-mushaf-hafs-printed-v2`; `APP_VER='3.39.48'`, `APP_CACHE='v162'`, `APP_BUILD='177'`.
+  - `.gitignore`: added `web/packs/hafs-printed/hi/`.
+- **Warsh**: Decoded `web/mushaf-warsh/w00.json[0]` → **`WEBP 620×1005`, `96,244` bytes** (`< 1100w`; separate follow-up brief needed for JSON/base64 chunk upgrade from `warsh-standalone.pdf`).
+- **Green Mushaf**: TRUE VECTOR SVG (`<path>` only, no `<image>`) — no re-render needed.
+- **Residuals**: Hosting/LFS/rights gate for Arwa before pushing the `114 MB` default pack or hosting `194 MB` `hi/` pack. Headless screenshots unavailable (no Chrome/Edge/Playwright on this PC). Nothing pushed or deployed | Hayah untouched | Lock: FREE.

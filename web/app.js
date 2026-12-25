@@ -6415,11 +6415,11 @@ async function hafsPackDownload(onp){
   const key='pack:'+HAFS_PACK_ID;
   if(DL_JOBS.has(key)) return 0;
   const ac=new AbortController(); DL_JOBS.set(key,ac);
-  let ok=0, totalBytes=50008960;
+  let ok=0, totalBytes=119541846;
   const emit=(status,done)=>{ try{ document.dispatchEvent(new CustomEvent('athar:hafspack',{detail:{status,done,total:604,bytes:totalBytes}})); }catch(_){} };
   try{
     const mf=await hafsPackManifest();
-    totalBytes=mf.totalBytes||50008960;
+    totalBytes=mf.totalBytes||119541846;
     const cache=await caches.open(HAFS_PACK_CACHE);
     dlSetState(key,{status:'downloading',done:0,total:604,bytes:totalBytes,err:''});
     emit('downloading',0);
@@ -6450,8 +6450,8 @@ async function hafsPackDownload(onp){
 }
 async function hafsPackRemove(){
   if(typeof caches!=='undefined') await caches.delete(HAFS_PACK_CACHE).catch(()=>{});
-  dlSetState('pack:'+HAFS_PACK_ID,{status:'idle',done:0,total:604,bytes:50008960,err:''});
-  try{ document.dispatchEvent(new CustomEvent('athar:hafspack',{detail:{status:'idle',done:0,total:604,bytes:50008960}})); }catch(_){}
+  dlSetState('pack:'+HAFS_PACK_ID,{status:'idle',done:0,total:604,bytes:119541846,err:''});
+  try{ document.dispatchEvent(new CustomEvent('athar:hafspack',{detail:{status:'idle',done:0,total:604,bytes:119541846}})); }catch(_){}
 }
 function dlDelConfirm(label,bytes){
   return new Promise(res=>{
@@ -6496,7 +6496,7 @@ SCREENS.downloads=async el=>{
     items.push({key,type:'qmush',v,name:QMUSH[v],catLabel:L('مصحف كامل (QPC)','Whole mushaf (QPC)'),bytes:ps.bytes||0,have:qmHave||ps.done||0,total:604,status,err:ps.err||''}); }
   let hpHave=0, hpSavedBytes=0;
   { try{ const r=await dlCacheBytes(HAFS_PACK_CACHE,u=>/\d{3}\.webp$/.test(u)); hpHave=r.count; hpSavedBytes=r.sum; _hpN=hpHave; _hpAt=Date.now(); }catch(_){}
-    const hpKey='pack:'+HAFS_PACK_ID, hpPs=dlGetState(hpKey), hpBytes=hpPs.bytes||50008960;
+    const hpKey='pack:'+HAFS_PACK_ID, hpPs=dlGetState(hpKey), hpBytes=hpPs.bytes||119541846;
     const hpSt=hpHave>=604?'ready':DL_JOBS.has(hpKey)?'downloading':hpPs.status==='failed'?'failed':hpPs.status==='cancelled'?'cancelled':hpHave>0?'partial':'idle';
     items.push({key:hpKey,type:'hafspack',name:L('مصحف المدينة الجديد','New Madinah Mushaf'),catLabel:L('مصحف مطبوع (٦٠٤ صفحة · يعمل عبر الإنترنت أو أوفلاين)','Printed mushaf (604 pages · online or offline)'),bytes:hpBytes,savedBytes:hpSavedBytes,have:hpHave,total:604,status:hpSt,err:hpPs.err||''}); }
   const grSt=await dlCacheBytes(MUSHAF_PACKS.green.cache).catch(()=>({sum:0,count:0}));

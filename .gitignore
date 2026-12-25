@@ -16,3 +16,6 @@ mobile/www/
 node_modules/
 web/.env*.local
 web/.vercel/
+
+# Brief 186b: on-demand hi-res printed Mushaf tier (regenerable via tools/render-hafs-printed.py)
+web/packs/hafs-printed/hi/
