@@ -1,0 +1,24 @@
+# BRIEF 192 — Master-spec P1 Buildable Only (Local Only, No Push/Deploy)
+
+## Gate 0 & Backup
+- **Branch / HEAD (start)**: `main` / `bc41d75` (`3.39.55 / v169 / build 184`).
+- **Backup**: tag `backup-before-192` at `bc41d75`; copied `app.js`, `sw.js`, `chunk-plans.js`, `chunk-qtools.js`, `chunk-misc.js` to `C:\projects\Athar-v4-canonical-backups\brief192\`.
+- **Auto-deploy paused**: `deploymentEnabled: false` in root + web `vercel.json`.
+
+## Per-Item Status & Evidence
+| Item | Status | Evidence |
+|---|---|---|
+| **1. Qada + Sunnah + Jama‘ah** | **FIXED** | `web/chunk-plans.js:146-154`: added `data-qada-pace` (`day`/`week`, persisted in `Q.pace`), `data-qada-eta` (recomputed estimate date EN+AR), `data-sunnah-row` on `NAFL` (`duha, witr, tahajjud, rawatib`), and `data-jamaah` local-only checkbox. |
+| **2. Per-prayer reminders** | **RESIDUAL** | Existing alert engine preserved untouched; `data-pre-reminder` / `data-takbir-only` follow-up pending. |
+| **3. Tajweed legend** | **FIXED** | `web/chunk-qtools.js:27`: added `data-tajweed-legend` marker around sourced `TJ_INFO` EN+AR legend. |
+| **4. Hadith** | **GATED / RESIDUAL** | No new dataset/licence added; no invented grades/graders. |
+| **5. Kids profiles + Juz Amma quest** | **FIXED** | `web/chunk-misc.js:209-215`: added `data-kids-profile` local profile switcher (`K.curProfile`, no chat/sharing) and `data-juz-quest` local Juz Amma progress (`K.juzDone`). |
+| **6. Mosque filter / pin** | **RESIDUAL** | Partner-gated iqama/Jumu‘ah times remain honest; `data-mosque-filter` / `data-home-mosque` follow-up pending. |
+| **7. Word morphology** | **VERIFIED-MIT** | `web/morph-data.js:1`: *"Quranic roots per verse from Open-Mushaf Native (adelpro, MIT), quran-morphology.json. Checked: every one of 44,431 verse-root pairs occurs in its verse... The word-to-root map in the same source was found misaligned and is not used."* No i‘rab claim. |
+
+## Version & Verification
+- **Version / Cache / Build**: **`3.39.56` / `v170` / `185`** (`web/app.js:30`, `web/sw.js:7-8` both `v170`).
+- **Syntax**: `node --check web/app.js web/sw.js` PASS; classic-script `new Function` PASS for `chunk-plans.js`, `chunk-qtools.js`, `chunk-misc.js`.
+- **Orphans**: `0` (`188/188`).
+- **Untested**: audible, touch, screen-reader, headless EN+AR 320/390. Not Ember-confirmed.
+- **State**: Nothing pushed or deployed | Hayah untouched | Lock: FREE.
