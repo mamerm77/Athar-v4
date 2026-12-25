@@ -470,7 +470,7 @@
 
     panel.innerHTML = `
       <div class="sb-head" data-sb-head title="${t('اضغط مطوّلًا لتبديل الأسماء', 'Hold header for labels')}">
-        <div style="min-width:0"><div class="sb-crumb" aria-label="${t('مسار الصفحة', 'Breadcrumb')}">${t('الرئيسية', 'Home')} / ${cfg.title} / ${(() => { const r = routeName(); const m = ALL_TOOLS.find(x => x.route === r || x.id === r); return m ? (isAr() ? m.ar : m.en) : cfg.title; })()}</div><b>${cfg.title}</b><span class="sb-sub">${cfg.sub}</span></div>
+        <div style="min-width:0"><div class="sb-crumb" aria-label="${t('مسار الصفحة', 'Breadcrumb')}">${(() => { const home = t('الرئيسية', 'Home'); const br = cfg.title; const r = routeName(); const m = ALL_TOOLS.find(x => x.route === r || x.id === r); const lf = m ? (isAr() ? m.ar : m.en) : br; const norm = s => String(s || '').toLowerCase().replace(/[\u2019'`]/g, '').trim(); return norm(br) === norm(lf) ? `${home} / ${br}` : `${home} / ${br} / ${lf}`; })()}</div><b>${cfg.title}</b><span class="sb-sub">${cfg.sub}</span></div>
         <button type="button" class="sb-x" data-sb-close aria-label="${t('إغلاق القائمة', 'Close menu')}">×</button>
       </div>
       <div class="sb-hint">${t('اضغط مطوّلًا على العنوان لإظهار/إخفاء الأسماء', 'Hold header for labels')}</div>
@@ -725,7 +725,7 @@
     panelOpen = true;
     renderPanel();
     // the panel is visibility:hidden until its slide-in ends, so focus it once it can take focus
-    const focusFirst = () => { const first = panel.querySelector('.sb-item, button'); if (panelOpen && first && !panel.contains(document.activeElement)) first.focus({ preventScroll: true }); };
+    const focusFirst = () => { const first = panel.querySelector('input[type="search"], [data-sb-search], .sb-item, button:not(.sb-close)'); if (panelOpen && first && !panel.contains(document.activeElement)) first.focus({ preventScroll: true }); };
     focusFirst(); setTimeout(focusFirst, 60); setTimeout(focusFirst, 260);
   }
   function closePanel(restoreFocus = true) {

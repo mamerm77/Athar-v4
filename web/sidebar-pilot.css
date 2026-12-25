@@ -691,3 +691,12 @@ html.sb-lock,html.sb-lock body,html.sb-lock #app{overflow:hidden!important;overs
 .sb-panel .sb-item-lbl,.sb-panel .sb-branch-lbl,.sb-panel .sb-leaf{text-shadow:0 1px 2px color-mix(in srgb,var(--sg) 70%,transparent)}
 @media (prefers-reduced-transparency:reduce){.sb-panel,html[dir="rtl"] .sb-panel{background:var(--sg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 body.hc .sb-panel{background:var(--sg)}
+
+/* Brief 187 P2d: prevent branch label clipping at 320px EN+AR */
+@media (max-width: 420px) {
+  .sb-branch-lbl, .sb-grp-hdr, .sb-sec-hdr, .sb-panel b, .sb-crumb {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-overflow: clip !important;
+  }
+}
