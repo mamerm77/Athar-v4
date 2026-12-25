@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.47', APP_CACHE=window.ATHAR_CACHE='v161', APP_BUILD='176', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.39.48', APP_CACHE=window.ATHAR_CACHE='v162', APP_BUILD='177', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -6366,7 +6366,7 @@ async function mushafPackRemove(packId){
   dlSetState('pack:'+packId,{status:'idle',done:0,total:cfg.files.length,bytes:cfg.bytes,err:''});
   try{ document.dispatchEvent(new CustomEvent('athar:mushafpack',{detail:{id:packId,status:'idle',done:0,total:cfg.files.length,bytes:cfg.bytes}})); }catch(_){}
 }
-const HAFS_PACK_ID='hafs-printed', HAFS_PACK_URL='packs/hafs-printed/', HAFS_PACK_CACHE='athar-mushaf-hafs-printed-v1';
+const HAFS_PACK_ID='hafs-printed', HAFS_PACK_URL='packs/hafs-printed/', HAFS_PACK_CACHE='athar-mushaf-hafs-printed-v2';
 let _hpManifest=null;
 async function hafsPackManifest(){
   if(_hpManifest) return _hpManifest;
