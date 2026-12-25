@@ -1292,3 +1292,13 @@ html[dir="rtl"] .wg-szchips{-webkit-mask-image:linear-gradient(270deg,#000 88%,t
 .card.note,.card[data-wg-contract]{background:color-mix(in srgb,var(--card) 45%,transparent);box-shadow:none;border-color:color-mix(in srgb,var(--line) 70%,transparent);padding:12px 14px;border-radius:calc(var(--r) - 4px);-webkit-backdrop-filter:none;backdrop-filter:none}
 .card.list{padding:4px 14px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
 .card .shxrow{display:flex;justify-content:flex-end;margin:6px -4px -6px 0}
+/* 3.39.45 desktop (web, 1024 px and wider): the bottom bar sits under the content column instead of stretching
+   across the whole window, and the Widgets home-screen preview keeps phone proportions */
+@media (min-width:1024px){
+ body:not(.desk):not(.fullr) #nav{left:max(0px,calc(50vw - 360px));right:max(0px,calc(50vw - 360px))}
+ .hs{max-width:520px;margin-inline:auto}
+ .wg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wg-grid>.card{margin-bottom:0}
+}
+/* 3.39.45 tap targets: every chip at least 44 px tall, checkboxes 24 px (their labels stay tappable too) */
+#app .chip,.sheet .chip{min-height:44px!important}
+#app input[type=checkbox],.sheet input[type=checkbox]{width:24px;height:24px;flex:none}

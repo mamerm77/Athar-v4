@@ -9256,7 +9256,7 @@ function todayLiving(el){ if(pageArt('today')) S.art=pageArt('today'); if(S.scen
   const _fsCls=_fsBleed?' fs-today':'';
   const _fsSty=_fsK?` style="--sky-top:${_fsK.top};--sky-mid:${_fsK.mid};--sky-hor:${_fsK.hor};--sky-gnd:${_fsK.gnd};--sky-card:${_fsK.card}"`:'';
   el.innerHTML=`<div class="scr${_fsCls}"${_fsSty}><div class="hero living ${S.todayFull!==false?'full':''} ${!_noScene&&S.scene!=='still'&&sceneOn('today')?(skyNow().dark?'lit':'dim'):''}" style="height:${FULLT?'100dvh':'min(640px,78vh)'}${_noScene?';background:var(--bg);color:var(--ink)':''}">${_noScene?'':(S.scene==='still'||!sceneOn('today')?heroImg()+'<div class="veil"></div>':sceneHTML(pageArt('today')))}<div class="in" style="display:flex;flex-direction:column;height:100%">
-     <div class="between fs-hero-top"><div data-period="${_curPeriod}" class="fs-period">${curN?T('now',{p:_curPeriod==='sunrise'&&st&&Date.now()-+((st.L.find(x=>x[0]==='sunrise')||[])[1]||Date.now())>20*6e4?({ar:'الضحى',ur:'چاشت',id:'Dhuha'}[S.lang]||'Duha'):curN}):''}</div><div class="row fs-hero-acts" style="gap:8px"><button class="ib" style="${_hIb}" data-goto="widgets" aria-label="${L('الأدوات المصغّرة','Widgets')}">${ic('grid',20)}</button><button class="ib" style="${_hIb}" data-goto="mosques" aria-label="${T('gallery')}">${ic('mosque',20)}</button><button class="ib" style="${_hIb}" data-skysheet aria-label="${L('السماء والطقس','Sky and weather')}">${ic('more',20)}</button><button class="ib" style="${_hIb}" data-goto="settings" aria-label="${T('settings')}">${ic('settings',20)}</button></div></div>
+     <div class="between fs-hero-top"><div data-period="${_curPeriod}" class="fs-period">${curN?T('now',{p:_curPeriod==='sunrise'&&st&&Date.now()-+((st.L.find(x=>x[0]==='sunrise')||[])[1]||Date.now())>20*6e4?({ar:'الضحى',ur:'چاشت',id:'Dhuha'}[S.lang]||'Duha'):curN}):''}</div><div class="row fs-hero-acts" style="gap:8px"><button class="ib" style="${_hIb}" data-goto="widgets" aria-label="${L('الأدوات المصغّرة','Widgets')}">${ic('grid',20)}</button><!-- 3.39.45: art gallery moved to More; sky and weather open from the weather pill --><button class="ib" style="${_hIb}" data-goto="settings" aria-label="${T('settings')}">${ic('settings',20)}</button></div></div>
      <div style="font-family:var(--display);font-size:20px;margin-top:16px;opacity:.95">${T('in',{p:nextN})}</div><div class="count" style="font-size:74px;margin-top:4px" data-cd>${S.lang==='ar'?arN(cdv):cdv}</div>
      <div style="font-weight:600;margin-top:8px">${st?T('begins',{t:hm(st.next[1])}):''}</div><div style="font-size:13px;opacity:.85;margin-top:2px">${S.locSet?city:L('لم يتم تحديد المدينة (مثال)','City not set (example)')} · <span data-hijri>${hj}</span></div>
      ${S.locSet?'':`<button class="pill" data-goto="place" style="margin-top:8px;align-self:flex-start;background:var(--accent);color:#111;border-color:transparent;font-weight:700">${ic('compass',14)} ${L('حدّد مدينتك لأوقات الصلاة الدقيقة','Set your city for accurate prayer times')}</button>`}
@@ -13645,6 +13645,8 @@ SCREENS.sanad=(el)=>{
       }catch(_){ const msg=L('الميكروفون غير متاح. اكتب أمرك أو اختر اقتراحًا.','Microphone unavailable. Type your command or pick a suggestion.'); stopMic(msg); atharAnnounce(msg,'polite'); toast(msg); }
     };
     if(focusSel){ const fe=$(focusSel,el); fe&&fe.focus({preventScroll:true}); }
+    /* 3.39.45: after a reply the command box must stay above the bottom bar (report M6) */
+    { const fm=$('[data-sanad-go]',el); const box=fm&&fm.closest('form'); if(box&&$('[data-sanad-log] > *',el)){ requestAnimationFrame(()=>{ const nav=document.querySelector('#nav>*'), nb=nav?nav.getBoundingClientRect().top:innerHeight, r=box.getBoundingClientRect(), app=$('#app'); if(app&&r.bottom>nb-8) app.scrollTop+=r.bottom-(nb-16); }); } }
   };
   draw();
 };
@@ -19209,7 +19211,7 @@ SCREENS.hadith=(el,p={})=>{
     const scr=el.querySelector('.scr');
     if(!scr||scr.querySelector('[data-lib-q]')) return;
     const t=scr.querySelector('.title')||scr.firstElementChild;
-    const bar=`<div data-lib-sbar style="margin:0 0 10px"><input class="field" type="search" data-lib-q placeholder="${L('ابحث في المكتبة والحديث…','Search library & hadith…')}" aria-label="${L('ابحث في المكتبة','Search library')}"><div class="note" data-lib-cnt style="margin:4px 4px 0;font-size:12px"></div></div>`;
+    const bar=`<div data-lib-sbar style="margin:0 0 10px"><input class="field" type="search" data-lib-q placeholder="${L('ابحث عن كتاب أو مجموعة… (للبحث في نص الحديث افتح المجموعة)','Find a book or collection… (open a collection to search hadith text)')}" aria-label="${L('ابحث في المكتبة','Search library')}"><div class="note" data-lib-cnt style="margin:4px 4px 0;font-size:12px"></div></div>`;
     if(t) t.insertAdjacentHTML('afterend',bar); else scr.insertAdjacentHTML('afterbegin',bar);
     const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىئ]/g,'ي');
     const inp=scr.querySelector('[data-lib-q]'), cnt=scr.querySelector('[data-lib-cnt]');
@@ -19218,7 +19220,7 @@ SCREENS.hadith=(el,p={})=>{
       const rows=[...scr.querySelectorAll('.li, .set-row, .card')].filter(n=>!n.closest('[data-lib-sbar]'));
       let shown=0;
       rows.forEach(n=>{ const ok=!q||norm(n.textContent).includes(q); n.style.display=ok?'':'none'; if(ok) shown++; });
-      if(cnt) cnt.textContent=q?`${num(shown)} / ${num(rows.length)}`:`${num(rows.length)}`;
+      if(cnt) cnt.textContent=q?(shown?`${num(shown)} / ${num(rows.length)}`:L('لا يوجد كتاب بهذا الاسم','No book or collection by that name')):`${num(rows.length)}`;
     };
     inp.oninput=run;
     setTimeout(run,200);

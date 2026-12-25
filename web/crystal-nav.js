@@ -39,7 +39,7 @@
   window.__crystalNav = { light, open: () => open(), close: () => close(), isOpen: () => !!ov };
 
   /* ── dial ── */
-  let ov = null, rot = 0, goal = 0, raf = 0, k = 0, back = null, grab = null, moved = false;
+  let ov = null, rot = 0, goal = 0, raf = 0, k = (() => { try { const v = +localStorage.getItem('athar.dial.k'); return v >= 0 && v < TOOLS.length ? v : 0; } catch (_) { return 0; } })(), back = null, grab = null, moved = false;
   const dir = () => rtl() ? -1 : 1, $ = q => ov.querySelector(q);
   const at = r => ((Math.round(-dir() * r / STEP) % N) + N) % N;
   function lay() {
@@ -53,14 +53,14 @@
     $('.cd-say').textContent = n;
   }
   function run() { cancelAnimationFrame(raf); const s = still(); const f = () => { if (!ov) return; rot += (goal - rot) * (s ? 1 : .16); if (Math.abs(goal - rot) < .1) { rot = goal; lay(); return; } lay(); raf = requestAnimationFrame(f); }; f(); }
-  function pick(i) { const w = -i * STEP * dir(); goal = w + 360 * Math.round((rot - w) / 360); k = i; face(); run(); }
+  function pick(i) { const w = -i * STEP * dir(); goal = w + 360 * Math.round((rot - w) / 360); if (i !== k && !still() && navigator.vibrate) { try { navigator.vibrate(6); } catch (_) {} } k = i; try { localStorage.setItem('athar.dial.k', String(k)); } catch (_) {} face(); run(); }
   const turn = n => pick((k + n + N) % N);
   function use() { const r = TOOLS[k][0]; close(false); if (A().go) A().go(r, {}); else location.hash = '#' + r; }
   function open() {
     if (ov) return; back = document.activeElement; rot = goal = -k * STEP * dir();
     ov = document.createElement('div'); ov.id = 'cdial'; ov.dir = rtl() ? 'rtl' : 'ltr'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t('dial'));
     const ticks = Array.from({ length: 72 }, (_, i) => { const a = i * 5 * Math.PI / 180, l = i % 9 ? 4 : 9, s = Math.sin(a), c = Math.cos(a); return `<path stroke-opacity="${i % 9 ? .45 : .95}" d="M${154 + 134 * s} ${154 - 134 * c}L${154 + (134 - l) * s} ${154 - (134 - l) * c}"/>`; }).join('');
-    ov.innerHTML = `<div class="cd-box"><div class="cd-dial"><div class="cd-disc"></div><svg class="cd-t" viewBox="0 0 308 308" aria-hidden="true">${ticks}</svg>${TOOLS.map((x, i) => `<button type="button" class="cd-it" tabindex="-1" data-i="${i}" aria-label="${x[1][ix()]}">${pic(x[2])}</button>`).join('')}<button type="button" class="cd-core" tabindex="-1" aria-hidden="true"></button><button type="button" class="cd-st a" data-n="${-dir()}" aria-label="${t(rtl() ? 'next' : 'prev')}">‹</button><button type="button" class="cd-st b" data-n="${dir()}" aria-label="${t(rtl() ? 'prev' : 'next')}">›</button><button type="button" class="cd-lens"></button></div>
+    ov.innerHTML = `<div class="cd-box"><div class="cd-dial"><div class="cd-disc"></div><svg class="cd-t" viewBox="0 0 308 308" aria-hidden="true">${ticks}</svg>${TOOLS.map((x, i) => `<button type="button" class="cd-it" tabindex="-1" data-i="${i}" aria-label="${x[1][ix()]}">${pic(x[2])}<span class="cd-lb" aria-hidden="true">${x[1][ix()]}</span></button>`).join('')}<button type="button" class="cd-core" tabindex="-1" aria-hidden="true"></button><button type="button" class="cd-st a" data-n="${-dir()}" aria-label="${t(rtl() ? 'next' : 'prev')}">‹</button><button type="button" class="cd-st b" data-n="${dir()}" aria-label="${t(rtl() ? 'prev' : 'next')}">›</button><button type="button" class="cd-lens"></button></div>
       <div class="cd-row"><button type="button" class="cd-full">${t('menu')}</button><button type="button" class="cd-x">${t('close')}</button></div><div class="cd-say" role="status"></div></div>`;
     B.classList.toggle('cn-lite', !!lite()); B.appendChild(ov); face(); lay(); void ov.offsetWidth; ov.classList.add('on'); $('.cd-lens').focus({ preventScroll: true });
     const dl = $('.cd-dial'), ang = e => { const r = dl.getBoundingClientRect(); return Math.atan2(e.clientX - r.x - r.width / 2, -(e.clientY - r.y - r.height / 2)) * 180 / Math.PI; };
@@ -76,8 +76,14 @@
   }
   function close(focus = true) { if (!ov) return; const o = ov; ov = null; grab = null; cancelAnimationFrame(raf); o.classList.remove('on'); o.inert = true; setTimeout(() => o.remove(), still() ? 0 : 260); if (focus) { const b = back && back.isConnected ? back : document.querySelector('[data-sb-trigger]'); if (b) b.focus({ preventScroll: true }); } }
 
+  /* long-press ⋮ (half a second) opens the full menu directly, for people who know where they are going */
+  let lpT = 0, lpDone = false;
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-sb-trigger]'); if (!b || !on()) return; lpDone = false; clearTimeout(lpT);
+    lpT = setTimeout(() => { lpDone = true; if (ov) close(false); const m = window.__atharSidebar; if (m) m.open(); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) {} } }, 500); }, true);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => document.addEventListener(ev, () => clearTimeout(lpT), true));
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-sb-trigger]'); if (!b) return;
+    if (lpDone) { lpDone = false; e.preventDefault(); e.stopImmediatePropagation(); return; }
     const r = A().cur ? A().cur().r : ''; if (!on() || READ.test(r)) return;
     e.preventDefault(); e.stopImmediatePropagation(); open();
   }, true);
