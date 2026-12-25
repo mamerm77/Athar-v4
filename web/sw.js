@@ -4,8 +4,8 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v164';
-const RUNTIME_CACHE = 'athar-v4-runtime-v159';
+const CACHE_NAME = 'athar-v4-shell-v165';
+const RUNTIME_CACHE = 'athar-v4-runtime-v165';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-'];
 
@@ -178,9 +178,12 @@ function isImmutableAsset(pathname) {
     pathname.includes('/mushaf/') ||
     pathname.includes('/mushaf-warsh/') ||
     pathname.includes('/packs/hafs-printed/') ||
+    pathname.includes('/packs/warsh-printed/') ||
     pathname.includes('/icons/') ||
+    pathname.includes('/icons3d/') ||
     pathname.includes('/fonts/') ||
     (pathname.includes('/art/') && pathname.endsWith('.webp')) ||
+    /\/chunk-.*\.js$/.test(pathname) ||
     /\/tafsir-.*\.js$/.test(pathname) ||
     /\/quran-data\.js$/.test(pathname) ||
     /\/hisn-data\.js$/.test(pathname)

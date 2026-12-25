@@ -532,7 +532,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .gbars hr{position:absolute;left:0;right:0;border:0;border-top:1.5px dashed #e07b39;margin:0}
 .gph{text-align:center;font-family:Amiri,serif;font-size:30px;color:#7a4f12;margin:6px 0 0}
 .gchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}.gchips.scroll{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
-.gapp .gpill{background:#e9dcc0;color:#3a2d18;border:0;border-radius:22px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+.gapp .gpill{background:#e9dcc0;color:#3a2d18;border:0;border-radius:22px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
 .gapp .gpill.sm{min-height:32px;font-size:12.5px;padding:0 12px}.gapp .gpill.on{background:#7a4f12;color:#fff}
 .gbtap{position:relative;display:block;margin:6px auto;width:min(84vw,330px);aspect-ratio:1;border:0;background:radial-gradient(circle,#fdf8ee 52%,transparent 53%);border-radius:50%;touch-action:manipulation}
 .gbring{width:100%;height:100%}.gbring .bd{fill:#f2ead8;stroke:#d8c8a4;stroke-width:1.2;transition:r .15s,fill .2s}.gbring .bd.on{fill:#8b5a1c;stroke:#6e4512}
@@ -1321,3 +1321,7 @@ html[dir="rtl"] .wg-szchips{-webkit-mask-image:linear-gradient(270deg,#000 88%,t
 .today-more[open]>summary::after{content:'▴'}
 .today-more .t5-body{padding:0 10px 10px}
 .today-more .t5-body>.card,.today-more .t5-body>.tmore,.today-more .t5-body>.grid2{margin-left:0;margin-right:0}
+
+/* Brief 189 P0-4: 44px minimum touch hit areas */
+.navpeek{min-width:64px;min-height:44px}
+.sb-scroll-hint{min-height:44px;display:flex;align-items:center;justify-content:center}
