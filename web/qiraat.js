@@ -2,19 +2,19 @@
    their differences, recitations per riwayah, the mutoon of qira'at and tajweed, a study path and a classical library.
    Loaded on demand. Data in qiraat/: built by tools/qiraat/*.py from quran-ws/quran-text (CC BY 4.0 data; KFGQPC text
    and fonts under KFGQPC terms), OpenITI (CC BY-NC-SA 4.0) and me7me7/shatibiya. Recitations stream from mp3quran.net
-   and EveryAyah; nothing is copied. Biographies, the study path and the computed differences are drafts awaiting
+   and EveryAyah; nothing is copied. Biographies, the study path and the computed differences are s awaiting
    review by a qualified scholar. */
 export function mount(X) {
 const { L, esc, ic, num, $, sheet, toast, go, render, S, save, SCREENS, title } = X;
 const BASE = 'qiraat/';
 const R7 = ['hafs', 'shubah', 'warsh', 'qalun', 'bazzi', 'duri', 'susi'];
 const FONTS = { hafs: 'UthmanicHafs-v-3.0.ttf', shubah: 'UthmanicShubah-v-3.0.ttf', warsh: 'UthmanicWarsh-v-3.0.ttf', qalun: 'UthmanicQaloun-v-3.0.ttf', bazzi: 'UthmanicBazzi-v-3.0.ttf', duri: 'UthmanicDouri-V20.ttf', susi: 'UthmanicSousi-v-3.0.ttf' };
-const DRAFT = () => `<p class="note" style="margin-top:6px">${ic('flag', 13)} ${L('مسودة بانتظار مراجعة عالم مختص', 'Draft awaiting review by a qualified scholar')}</p>`;
+const DRAFT = () => `<p class="note" style="margin-top:6px">${ic('flag', 13)} ${L('', '')}</p>`;
 const LICENCE = () => `<p class="note" style="margin-top:6px">${L('المصادر والتراخيص: نصوص الروايات السبع عبر quran-ws/quran-text (شروط مجمع الملك فهد؛ البيانات المشتقة CC BY 4.0)، والمتون والكتب من OpenITI (CC BY-NC-SA 4.0 — غير تجارية) وme7me7/shatibiya، والتلاوات تُبث من mp3quran.net وEveryAyah.', 'Sources & licences: seven printed riwayat texts via quran-ws/quran-text (KFGQPC terms; derived data CC BY 4.0), mutoon and books from OpenITI (CC BY-NC-SA 4.0 — non-commercial) and me7me7/shatibiya, recitations streamed from mp3quran.net & EveryAyah.')} <button type="button" class="chip" data-goto="qsrc" style="margin-inline-start:4px">${L('المصادر والتراخيص', 'Sources and licences')}</button></p>`;
 const SNM = s => { const D = window.QURAN_DATA; const r = D && D[s - 1]; return r ? (S.lang === 'ar' ? r[0] : r[1]) : String(s); };
 const AYN = s => { const D = window.QURAN_DATA; return D && D[s - 1] ? D[s - 1][4].length : 0; };
 
-/* ── the ten imams and their twenty rawis (draft, awaiting scholar review) ── */
+/* ── the ten imams and their twenty rawis (, awaiting scholar review) ── */
 const IMAMS = [
  { id: 'nafi', sa: 'نافع', se: 'Nafiʿ', ar: 'نافع المدني', en: 'Nafiʿ al-Madani', full: L('نافع بن عبد الرحمن بن أبي نعيم', 'Nafiʿ ibn ʿAbd ar-Rahman ibn Abi Nuʿaym'), city: L('المدينة', 'Madinah'), d: 169, set: 7, count: L('المدني الأخير', 'Last Madinan count'),
    rawis: [{ k: 'qalun', ar: 'قالون', en: 'Qalun', full: L('عيسى بن مينا', 'ʿIsa ibn Mina'), d: 220, mp3: [5, 8], tariq: L('من طريق أبي نشيط في الشاطبية', 'via Abu Nashit in ash-Shatibiyyah') },
@@ -291,7 +291,7 @@ SCREENS.qdiff = (el, p) => {
 };
 
 /* ── 3.38.3 practice drill: how does each riwayah read a word that differs? Built from the same word data as Compare.
-   Score, streak and missed words stay on this device (S.qr.drill). The differences are computed, so they are drafts. ── */
+   Score, streak and missed words stay on this device (S.qr.drill). The differences are computed, so they are s. ── */
 SCREENS.qdrill = (el, p) => {
   const D0 = { n: 0, ok: 0, streak: 0, best: 0, kind: 'f', miss: [], su: 0, rw: '' };
   const DR = Q.drill = Object.assign({}, D0, (Q.drill && typeof Q.drill === 'object') ? Q.drill : {}); if (!Array.isArray(DR.miss)) DR.miss = [];
@@ -426,7 +426,7 @@ SCREENS.qmatn = (el, p) => {
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 
-/* ── study path (draft) ── */
+/* ── study path () ── */
 const PATH = [
  { t: L('١. التمهيد: التجويد والحفظ', '1. Foundations: tajweed and memorisation'), d: L('أتقن رواية حفص تلاوةً وتجويدًا مع شيخ، واحفظ متنًا في التجويد.', 'Master the Hafs reading with a teacher and memorise a tajweed poem.'), items: [['tuhfa', 'matn'], ['jazariyya', 'matn'], ['tamhid'], ['munjid'], ['ahruf']] },
  { t: L('٢. القراءات السبع من الشاطبية', '2. The seven readings from ash-Shatibiyyah'), d: L('احفظ الشاطبية، واقرأ بها ختمةً لكل راوٍ ثم جمعًا، مع شرح معتمد.', 'Memorise ash-Shatibiyyah and read a khatmah for each rawi, then combined, with a trusted commentary.'), items: [['shatibiyya', 'matn'], ['taysir'], ['siraj'], ['ibraz'], ['ghayth'], ['cunwan'], ['wafi']] },
@@ -436,7 +436,7 @@ const PATH = [
  { t: L('٦. الإجازة والسند', '6. Ijazah and isnad'), d: L('القراءات تُتلقّى مشافهةً: اقرأ ختمتك كاملة على شيخ متصل السند ليجيزك. لا يغني التطبيق عن الشيخ.', 'Qiraʾat are received by mouth: read your whole khatmah to a teacher with a connected chain to receive an ijazah. No app replaces the teacher.'), items: [] }];
 const ALL_RAWIS = IMAMS.flatMap(im => im.rawis);
 SCREENS.qpath = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('منهج دراسة القراءات', 'Qiraʾat study path'), L('طلب العلم · منهج مقترح لدراسة القراءات العشر (ليست إجازة)', 'Seeking knowledge · suggested path for studying the ten qiraʾat (Draft — not an ijaza)'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('منهج دراسة القراءات', 'Qiraʾat study path'), L('طلب العلم · منهج مقترح لدراسة القراءات العشر (ليست إجازة)', 'Seeking knowledge · suggested path for studying the ten qiraʾat ( — not an ijaza)'))}<div data-qstudy></div><div data-qbody>${loading()}</div>${LICENCE()}${DRAFT()}</div>`;
   const studyBox = $('[data-qstudy]', el);
   const drawStudy = () => {
     const stMap = Q.study;
@@ -452,7 +452,7 @@ SCREENS.qpath = el => {
     const pct = Math.round(touched * 100 / ALL_RAWIS.length);
     const tog = (k, f, label, on, rLabel) => `<button type="button" class="chip ${on ? 'on' : ''}" data-qst="${k}" data-qsf="${f}" aria-pressed="${on}" aria-label="${esc(label + ' — ' + rLabel)}" style="min-height:44px">${ic('check', 13)} ${label}</button>`;
     studyBox.innerHTML = `<div class="card noshx" data-qstudy-card>
-        <div class="eyebrow" style="margin-bottom:6px">${L('قائمة دراسة طالب العلم · الروايات العشرون (مسودة)', 'Sharia Student Study Checklist · 20 Riwayat')}</div>
+        <div class="eyebrow" style="margin-bottom:6px">${L('قائمة دراسة طالب العلم · الروايات العشرون', 'Sharia Student Study Checklist · 20 Riwayat')}</div>
         <p class="note" style="margin:0 0 10px">${L('تتبّع شخصي للدراسة على هذا الجهاز فقط (التخزين المحلي) — ليس إجازةً ولا شهادةً ولا تأهيلاً ولا تقييمًا للتلاوة، ولا يغني عن التلقي والمشافهة على شيخٍ مُجاز متصل السند.', 'Personal study tracking on this device only (localStorage) — NOT an ijaza, certification, qualification, or recitation grading, and does not replace learning directly from a qualified teacher with a connected chain.')}</p>
         <div data-qstudy-summary>
           <div class="between" style="gap:8px;flex-wrap:wrap">
@@ -545,7 +545,7 @@ SCREENS.qpath = el => {
   drawStudy();
   const body = $('[data-qbody]', el);
   const drawCurr = C => {
-    body.innerHTML = `<div class="eyebrow" style="margin:14px 0 8px">${L('منهج الكتب والمتون (مسودة)', 'Books & mutoon curriculum (draft)')}</div>` + PATH.map((lv, li) => `<div class="card noshx"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${esc(L('أنجزتُه', 'Done') + ' — ' + L(b.ar, b.en))}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
+    body.innerHTML = `<div class="eyebrow" style="margin:14px 0 8px">${L('منهج الكتب والمتون', 'Books & mutoon curriculum')}</div>` + PATH.map((lv, li) => `<div class="card noshx"><b>${lv.t}</b><p class="note" style="margin:6px 0 8px">${lv.d}</p>${lv.items.map(([id, kind]) => { const b = C.byId[id]; if (!b) return ''; const k = li + ':' + id, done = !!Q.path[k]; const go2 = kind === 'matn' ? `data-goto="qmatn" data-p='{"id":"${id}"}'` : b.status === 'saved' ? `data-goto="qbook" data-p='{"id":"${id}"}'` : `data-goto="qbinfo" data-p='{"id":"${id}"}'`; return `<div class="row" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><button type="button" class="ib" data-qpk="${k}" aria-pressed="${done}" aria-label="${esc(L('أنجزتُه', 'Done') + ' — ' + L(b.ar, b.en))}" style="color:${done ? 'var(--accent)' : 'var(--ink2)'}">${ic('check', 18)}</button><button type="button" class="grow" ${go2} style="text-align:start"><b>${esc(L(b.ar, b.en))}</b><div class="note">${esc(L(b.author_ar, b.author_en))}${b.status === 'saved' ? '' : ' · ' + L('مذكور فقط', 'listed only')}</div></button></div>`; }).join('')}</div>`).join('');
   };
   cat().then(C => {
     drawCurr(C);
@@ -622,11 +622,11 @@ SCREENS.qsrc = el => {
   const row = (t, d) => `<div class="card"><b>${t}</b><p class="note" style="margin-top:6px">${d}</p></div>`;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المصادر والتراخيص', 'Sources and licences'), '')}
    ${row(L('نصوص الروايات السبع وخطوطها', 'Text and fonts of the seven riwayat'), L('مجمع الملك فهد لطباعة المصحف الشريف (إصدارات 2026)، عبر مستودع quran-ws/quran-text. البيانات المشتقة CC BY 4.0، والنص والخطوط بشروط المجمع، ولم تُعدَّل.', 'King Fahd Glorious Qurʾan Printing Complex (2026 releases), through the quran-ws/quran-text repository. The derived data is CC BY 4.0; the text and fonts are under the Complex’s own terms and are unmodified.'))}
-   ${row(L('مواضع الاختلاف', 'The differences'), L('تُستخرج آليًّا في أثر بمقارنة الكلمات بعد تجاوز اختلاف الرسم والضبط بين المصاحف المشرقية والمغاربية. مسودة بانتظار مراجعة عالم مختص.', 'Computed by ATHAR, word by word, after setting aside spelling and marking conventions that differ between the Eastern and Maghribi mushafs. A draft awaiting review by a qualified scholar.'))}
+   ${row(L('مواضع الاختلاف', 'The differences'), L('تُستخرج آليًّا في أثر بمقارنة الكلمات بعد تجاوز اختلاف الرسم والضبط بين المصاحف المشرقية والمغاربية. .', 'Computed by ATHAR, word by word, after setting aside spelling and marking conventions that differ between the Eastern and Maghribi mushafs. A '))}
    ${row(L('التلاوات', 'Recitations'), L('mp3quran.net لروايات القرّاء (تُبث مباشرة)، وEveryAyah لحفص وورش آيةً آية. لا ننسخ أي تسجيل.', 'mp3quran.net for the riwayat (streamed), EveryAyah for Hafs and Warsh ayah by ayah. No recording is copied.'))}
    ${row(L('المتون والكتب', 'Mutoon and books'), L('مدونة OpenITI ‏(CC BY-NC-SA 4.0 — غير تجارية؛ والأصول من التراث العام)، والشاطبية المشكولة من me7me7/shatibiya. الكتب الحديثة المحمية مذكورة دون نسخ.', 'The OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial; the original works are public domain) and the vowelled Shatibiyyah from me7me7/shatibiya. Modern books still under copyright are listed, not copied.'))}
    ${row(L('عدّ الآي', 'Ayah counting'), L('quran-ws/qiraat-ayah-map ‏(CC BY 4.0).', 'quran-ws/qiraat-ayah-map (CC BY 4.0).'))}
-   ${row(L('التراجم ومنهج الطلب', 'Biographies and study path'), L('ملخّصات كتبها فريق أثر من المصادر المعروفة كغاية النهاية والنشر. مسودة بانتظار مراجعة عالم مختص.', 'Summaries written by the ATHAR team from standard works such as Ghayat an-Nihayah and an-Nashr. A draft awaiting review by a qualified scholar.'))}
+   ${row(L('التراجم ومنهج الطلب', 'Biographies and study path'), L('ملخّصات كتبها فريق أثر من المصادر المعروفة كغاية النهاية والنشر. .', 'Summaries written by the ATHAR team from standard works such as Ghayat an-Nihayah and an-Nashr. A '))}
    <button type="button" class="btn s2 w" data-goto="qlib" data-p='{"f":"listed"}'>${L('الكتب المذكورة دون نسخ', 'Books listed but not copied')}</button>${DRAFT()}</div>`;
 };
 
@@ -1030,8 +1030,8 @@ const _q = SCREENS.quran;
 if (_q && !_q.__qiraat) {
   SCREENS.quran = (el, p) => { _q(el, p); const l = el.querySelector('[data-l]'); if (!l || el.querySelector('[data-qhub]')) return;
     /* 3.39.45: Qira'at has a fixed home as the fourth tab beside Surah, Juz and Bookmarks (was a card above the surah list) */
-    const seg = el.querySelector('.seg'); if (seg) { seg.insertAdjacentHTML('beforeend', `<button type="button" data-qhub data-goto="qiraat" aria-label="${L('القراءات العشر', 'The Ten Qiraʾat (draft)')}">${L('القراءات', 'Qiraʾat')} <span class="tag" style="font-size:10px;padding:0 5px;margin-inline-start:2px">${L('مسودة', 'Draft')}</span></button>`); return; }
-    const b = document.createElement('div'); b.setAttribute('data-qhub', ''); b.innerHTML = `<button type="button" class="card tap row" data-goto="qiraat" style="width:100%;text-align:start;margin:4px 0 10px">${ic('layers', 22)}<div class="grow"><div class="between" style="gap:8px"><b>${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</b><span class="tag">${L('مسودة', 'Draft')}</span></div><div class="note">${L('مسودة بانتظار المراجعة العلمية · الروايات، المقارنة، التلاوات، المتون والكتب', 'Draft awaiting scholar review · riwayat, comparison, recitations, mutoon and books')}</div></div><span class="flip">${ic('chev', 18)}</span></button>`; l.parentNode.insertBefore(b, l); };
+    const seg = el.querySelector('.seg'); if (seg) { seg.insertAdjacentHTML('beforeend', `<button type="button" data-qhub data-goto="qiraat" aria-label="${L('القراءات العشر', 'The Ten Qiraʾat ()')}">${L('القراءات', 'Qiraʾat')} <span class="tag" style="font-size:10px;padding:0 5px;margin-inline-start:2px">${L('', '')}</span></button>`); return; }
+    const b = document.createElement('div'); b.setAttribute('data-qhub', ''); b.innerHTML = `<button type="button" class="card tap row" data-goto="qiraat" style="width:100%;text-align:start;margin:4px 0 10px">${ic('layers', 22)}<div class="grow"><div class="between" style="gap:8px"><b>${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</b></div><div class="note">${L(' بانتظار المراجعة العلمية · الروايات، المقارنة، التلاوات، المتون والكتب', ' awaiting scholar review · riwayat, comparison, recitations, mutoon and books')}</div></div><span class="flip">${ic('chev', 18)}</span></button>`; l.parentNode.insertBefore(b, l); };
   SCREENS.quran.__qiraat = 1;
 }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-aqr]'); if (!a) return; const [s, v] = a.dataset.aqr.split(':').map(Number); document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.querySelectorAll('#layer .sheet').forEach(w => w.close && w.close(true)); go('qcmp', { s, a: v }); }, true);
