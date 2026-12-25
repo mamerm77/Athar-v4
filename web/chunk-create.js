@@ -1361,7 +1361,8 @@ const GATED_FONTS=[
   ['warsh-qalun','خطوط ورش وقالون الرقمية (Uthmanic Warsh / Qalun)','Warsh & Qalun Uthmanic Fonts','تُستخدم داخل قسم القراءات (مسودة بانتظار الاعتماد العلمي)','Used inside the Qira’at section (draft awaiting scholar certification)']
 ];
 SCREENS.fonts=(el)=>{
-  let sample='fatiha';
+  let sample='fatiha', pvOpen=false, qText='', cmpOpen=false, cmpCtx='reader', cmpSize=28, cmpIds=[];
+  const openInfo=new Set();
   const getDraft=()=>({
     q:(S.fonts&&S.fonts.q)||'Amiri Quran',
     ar:(S.fonts&&S.fonts.ar)||'Amiri',
@@ -1381,12 +1382,12 @@ SCREENS.fonts=(el)=>{
   let draft=getDraft();
   if(!(D&&D.length)) ensureQuran().then(()=>{ if(cur.r==='fonts'&&el.isConnected) draw(); }).catch(()=>{});
 
-  const ico=(file)=>`<img data-fn-icon src="icons3d/${file}" width="40" height="40" loading="lazy" alt="" style="flex:none;border-radius:10px">`;
+  const ico=(file,sz=40)=>`<img data-fn-icon src="icons3d/${file}" width="${sz}" height="${sz}" loading="lazy" alt="" style="flex:none;border-radius:10px">`;
   const SMP={
     reader:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     adhkar:'أستغفر الله وأتوب إليه',
     ui:'أثر ATHAR ١٢٣',
-    headings:'أثر — رفيقك اليومي',
+    headings:'أثر رفيقك',
     cards:'بطاقة مشاركة'
   };
   const SEC_META=[
@@ -1397,6 +1398,7 @@ SCREENS.fonts=(el)=>{
     ['cards','icon-create-card.webp',L('البطاقات واستوديو البطاقات','Cards & Card Studio'),L('الآية تتبع خط القرآن أعلاه؛ العنوان يتبع خط البطاقات','Ayah follows Qur’an font above; title/source follows card font')]
   ];
   const curFor=(ctx)=>ctx==='reader'?draft.q:ctx==='adhkar'?draft.ar:ctx==='ui'?draft.ui:ctx==='headings'?draft.h:draft.card;
+  const setFor=(ctx,val)=>{ if(ctx==='reader') draft.q=val||'Amiri Quran'; else if(ctx==='adhkar') draft.ar=val||'Amiri'; else if(ctx==='ui') draft.ui=val||''; else if(ctx==='headings') draft.h=val||''; else draft.card=val||''; };
 
   const qSampleHTML=()=>{
     const sty=`font-family:'${draft.q}',serif;font-size:${draft.fs}px;line-height:${draft.qlh};font-weight:${(draft.qb&&FONT_BOLD_WEIGHT[draft.q])||400};direction:rtl;text-align:center`;
@@ -1409,49 +1411,101 @@ SCREENS.fonts=(el)=>{
     return `<div data-fn-pv-q style="${sty}">${fatiha}</div>`;
   };
 
-  const rowHTML=(ctx,f,isDefault=false)=>{
+  const rowHTML=(ctx,f,isDefault=false,isGallery=false)=>{
     const id=isDefault?'':f.id;
     const sel=curFor(ctx)===id;
-    const fam=isDefault?(ctx==='cards'?draft.ar:'inherit'):`'${f.id}',serif`;
+    const ik=ctx+'|'+id;
+    const infoOn=openInfo.has(ik);
+    const fam=isDefault?(ctx==='cards'?draft.ar:''):f.id;
     const nm=isDefault?(ctx==='ui'?L('افتراضي النمط','Style default'):ctx==='headings'?L('افتراضي السمة','Theme default'):L('يتبع الأذكار','Follow adhkar')):`${esc(f.ar)} · ${esc(f.en)}`;
-    const meta=isDefault?'':`<span class="note" style="display:block;font-size:11px">${esc(f.lic)} · ${esc(f.src)}</span>`;
-    return `<button type="button" class="card tap" data-fn-pick="${esc(id)}" data-fn-ctxpick="${ctx}" aria-pressed="${sel}" style="margin:0;padding:10px 12px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;${sel?'border:2px solid var(--accent)':''}">
-      <span style="min-width:0;flex:1"><b>${sel?'✓ ':''}${nm}</b>${meta}</span>
-      <span data-fn-sample dir="rtl" style="font-family:${fam};font-size:18px;flex:none;white-space:nowrap">${SMP[ctx]}</span>
-    </button>`;
+    const searchKey=isDefault?'default افتراضي':`${f.ar} ${f.en} ${f.id}`.toLowerCase();
+    const licLine=isDefault?'':`<div data-fn-lic="${esc(ik)}" class="note" ${infoOn?'':'hidden'} style="font-size:11px;padding:6px 10px 8px;border-top:1px solid var(--line)">${esc(f.lic)} · ${esc(f.src)} — ${esc(L(f.proofAr||'',f.proofEn||''))}</div>`;
+    const smpSty=isGallery?'font-size:20px;line-height:1.45;text-align:center;margin-top:4px':'font-size:26px;line-height:1.9;text-align:start;margin-top:4px';
+    return `<div class="card" data-fn-row data-fn-skey="${esc(searchKey)}" style="margin:0;padding:0;overflow:hidden;${sel?'border:2px solid var(--accent)':''}">
+      <div style="display:flex;align-items:stretch;min-height:44px">
+        <button type="button" class="tap" data-fn-pick="${esc(id)}" data-fn-ctxpick="${ctx}" aria-pressed="${sel}" style="flex:1;min-width:0;min-height:44px;padding:${isGallery?'6px 8px':'10px 12px'};background:none;border:0;color:inherit;text-align:start;cursor:pointer">
+          <div style="font-size:12px;line-height:1.25;opacity:.85;display:flex;align-items:center;gap:4px"><b>${sel?'✓ ':''}${nm}</b></div>
+          <div data-fn-sample ${fam?`data-fn-fam="${esc(fam)}"`:''} dir="rtl" style="${smpSty};overflow-wrap:anywhere;${sel&&fam?`font-family:'${esc(fam)}',serif`:''}">${SMP[ctx]}</div>
+        </button>
+        ${isDefault?'':`<button type="button" class="ib" data-fn-info="${esc(ik)}" aria-expanded="${infoOn}" aria-label="${L('معلومات الترخيص','Licence info')}" style="width:44px;min-width:44px;min-height:44px;align-self:flex-start;border:0;background:none;color:var(--ink2);font-size:16px">ⓘ</button>`}
+      </div>
+      ${licLine}
+    </div>`;
+  };
+
+  const applyFilter=(q)=>{
+    qText=q;
+    const ql=q.trim().toLowerCase();
+    let totalVis=0;
+    el.querySelectorAll('[data-fn-section]').forEach(sec=>{
+      if(sec.dataset.fnSection==='sizes') return;
+      let vis=0;
+      sec.querySelectorAll('[data-fn-row]').forEach(row=>{
+        const hit=!ql||(row.dataset.fnSkey||'').includes(ql);
+        row.hidden=!hit;
+        if(hit){ vis++; totalVis++; }
+      });
+      sec.hidden=ql?vis===0:false;
+    });
+    const nr=el.querySelector('[data-fn-noresults]');
+    if(nr) nr.hidden=!(ql&&totalVis===0);
+  };
+
+  const observeLazy=()=>{
+    const nodes=[...el.querySelectorAll('[data-fn-sample][data-fn-fam]')];
+    if(!nodes.length) return;
+    const loadFam=n=>{ const f=n.dataset.fnFam; if(f&&!n.style.fontFamily) n.style.fontFamily=`'${f}',serif`; };
+    if(typeof IntersectionObserver==='undefined'){ nodes.forEach(loadFam); return; }
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ if(en.isIntersecting){ loadFam(en.target); io.unobserve(en.target); } });
+    },{rootMargin:'400px'});
+    nodes.forEach(n=>io.observe(n));
   };
 
   const rng=(k,lab,min,max,step,show)=>`<label style="display:block;margin:10px 0"><div class="between"><span>${lab}</span><b>${show(draft[k])}</b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${draft[k]}" data-fn-rng="${k}" aria-label="${esc(lab)}" style="width:100%;min-height:44px"></label>`;
 
+  const compareHTML=()=>{
+    if(!cmpOpen) return '';
+    const list=VERIFIED_FONTS.filter(f=>f.ctxs.includes(cmpCtx));
+    if(!cmpIds.length){ const d=curFor(cmpCtx); cmpIds=(d&&list.some(f=>f.id===d))?[d]:list.slice(0,2).map(f=>f.id); }
+    cmpIds=cmpIds.filter(id=>list.some(f=>f.id===id)).slice(0,3);
+    const txt=cmpCtx==='reader'?((D&&D[0]&&D[0][4]&&D[0][4][0])?D[0][4][0][0]:SMP.reader):SMP[cmpCtx];
+    return `<div class="card" data-fn-compare style="margin-top:10px;border:2px solid var(--accent)">
+      <div class="between" style="gap:8px;margin-bottom:8px"><b>${L('مقارنة الخطوط (حتى ٣)','Compare Fonts (max 3)')}</b><button type="button" class="chip" data-fn-compare-close style="min-height:44px">✕</button></div>
+      <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${SEC_META.map(([ctx,,hd])=>`<button type="button" class="chip ${cmpCtx===ctx?'on':''}" data-fn-cmp-ctx="${ctx}" style="min-height:44px">${hd}</button>`).join('')}</div>
+      <div class="chips" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${list.map(f=>`<button type="button" class="chip ${cmpIds.includes(f.id)?'on':''}" data-fn-cmp-pick="${esc(f.id)}" style="min-height:44px">${esc(f.ar)}</button>`).join('')}</div>
+      <label style="display:block;margin:8px 0"><div class="between"><span>${L('حجم المعاينة','Preview size')}</span><b data-fn-cmp-sizeval>${num(cmpSize)}px</b></div><input type="range" min="16" max="48" step="1" value="${cmpSize}" data-fn-cmp-size style="width:100%;min-height:44px"></label>
+      <div style="display:grid;gap:8px">${cmpIds.map(id=>{ const f=list.find(x=>x.id===id); if(!f) return ''; return `<div class="card" style="margin:0;padding:10px"><div class="between" style="gap:8px;margin-bottom:6px"><b>${esc(f.ar)} · ${esc(f.en)}</b><button type="button" class="chip" data-fn-cmp-select="${esc(f.id)}" style="min-height:44px">${L('اختيار','Select')}</button></div><div data-fn-cmp-sample dir="rtl" style="font-family:'${esc(f.id)}',serif;font-size:${cmpSize}px;line-height:1.8">${esc(txt)}</div></div>`; }).join('')}</div>
+    </div>`;
+  };
+
   const draw=()=>{
-    const saved=getDraft();
-    const dirty=JSON.stringify(draft)!==JSON.stringify({...S.fonts,q:(S.fonts&&S.fonts.q)||'Amiri Quran',ar:(S.fonts&&S.fonts.ar)||'Amiri',ui:(S.fonts&&S.fonts.ui)||'',h:(S.fonts&&S.fonts.h)||'',card:(S.fonts&&S.fonts.card)||'',z:+(S.fonts&&S.fonts.z)||100,w:+(S.fonts&&S.fonts.w)||500,as:(S.fonts&&S.fonts.as!=null)?+S.fonts.as:2,qs:(S.fonts&&S.fonts.qs!=null)?+S.fonts.qs:2,fs:S.fs||26,qlh:+(S.fonts&&S.fonts.qlh)||2.1,arlh:+(S.fonts&&S.fonts.arlh)||1.85,qb:!!(S.fonts&&S.fonts.qb),arb:!!(S.fonts&&S.fonts.arb)});
+    const dirty=JSON.stringify(draft)!==JSON.stringify(getDraft());
     const cardFam=draft.card||draft.h||draft.ar||'Amiri';
-    el.innerHTML=`<div class="scr" style="padding-bottom:130px">
+    el.innerHTML=`<div class="scr" style="padding-bottom:240px">
       ${title(L('الخطوط','Fonts'),L('كل إعدادات الخطوط والأحجام والأوزان في صفحة واحدة','All font, size, and weight settings on one page'),'',true)}
 
-      <div class="card" data-fn-preview style="position:sticky;top:calc(env(safe-area-inset-top) + 48px);z-index:6;border:1px solid var(--accent);background:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.18);max-height:42vh;overflow:auto">
-        <div class="between" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">
-          <div class="eyebrow">${L('معاينة حية (مسودة)','Live Draft Preview')}</div>
-          <div class="chips" style="gap:6px">
-            <button type="button" class="chip ${sample==='fatiha'?'on':''}" data-fn-smp="fatiha" style="min-height:44px">${L('الفاتحة','Al-Fatihah')}</button>
-            <button type="button" class="chip ${sample==='kursi'?'on':''}" data-fn-smp="kursi" style="min-height:44px">${L('آية الكرسي','Ayat al-Kursi')}</button>
-          </div>
+      <div data-fn-toolbar style="position:sticky;top:calc(env(safe-area-inset-top) + 48px);z-index:8;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)">
+        <div class="row" style="gap:6px;margin-bottom:8px">
+          <input type="search" class="field grow" data-fn-search value="${esc(qText)}" placeholder="${L('ابحث عن خط…','Search fonts…')}" aria-label="${L('ابحث عن خط','Search fonts')}" style="min-height:44px">
+          <button type="button" class="chip" data-fn-compare-open style="min-height:44px;flex:none">${L('قارن','Compare')}</button>
         </div>
-        <div data-fn-pv-ui style="font-family:${draft.ui?`'${draft.ui}',system-ui`:'inherit'};font-size:${14*draft.z/100}px;font-weight:${draft.w};margin-bottom:4px">${L('واجهة التطبيق · أثر ١٢٣','App UI · ATHAR 123')}</div>
-        <div data-fn-pv-h dir="rtl" style="font-family:${draft.h?`'${draft.h}',serif`:'inherit'};font-size:18px;font-weight:700;margin-bottom:4px">أثر — رفيقك اليومي</div>
-        <div data-fn-pv-card-title dir="rtl" style="font-family:'${cardFam}',serif;font-size:14px;font-weight:700;color:var(--accent)">${L('بطاقة مشاركة (افتراضي استوديو البطاقات)','Card Studio default')}</div>
-        <div data-fn-pv-card-ayah dir="rtl" style="font-family:'${draft.q}',serif;font-size:16px;margin-bottom:4px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <div data-fn-pv-ar dir="rtl" style="font-family:'${draft.ar}',serif;line-height:${draft.arlh};font-weight:${(draft.arb&&FONT_BOLD_WEIGHT[draft.ar])||400};margin-bottom:4px">أستغفر الله وأتوب إليه</div>
-        ${qSampleHTML()}
+        <div data-fn-catbar style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
+          ${SEC_META.map(([ctx,icon,hd])=>`<button type="button" class="chip" data-fn-cat="${ctx}" style="min-height:44px;display:inline-flex;align-items:center;gap:6px;flex:none">${ico(icon,20)}<span>${hd}</span></button>`).join('')}
+          <button type="button" class="chip" data-fn-cat="sizes" style="min-height:44px;display:inline-flex;align-items:center;gap:6px;flex:none">${ico('icon-zoom.webp',20)}<span>${L('الأحجام','Sizes')}</span></button>
+        </div>
       </div>
+
+      <p class="note" data-fn-noresults hidden style="margin:12px 4px;text-align:center">${L('لا توجد خطوط مطابقة.','No matching fonts found.')}</p>
+      ${compareHTML()}
 
       ${SEC_META.map(([ctx,icon,hd,sub])=>{
         const list=VERIFIED_FONTS.filter(f=>f.ctxs.includes(ctx));
         const hasDef=ctx==='ui'||ctx==='headings'||ctx==='cards';
+        const isGallery=ctx==='headings'||ctx==='cards';
         return `<div class="card" data-fn-section="${ctx}" style="margin-top:10px">
           <div class="row" style="gap:10px;align-items:center;margin-bottom:8px">${ico(icon)}<div><b>${hd}</b><div class="note">${sub}</div></div></div>
-          <div style="display:grid;gap:8px">${hasDef?rowHTML(ctx,null,true):''}${list.map(f=>rowHTML(ctx,f,false)).join('')}</div>
+          <div style="display:grid;${isGallery?'grid-template-columns:repeat(2,minmax(0,1fr));':''}gap:8px">${hasDef?rowHTML(ctx,null,true,isGallery):''}${list.map(f=>rowHTML(ctx,f,false,isGallery)).join('')}</div>
         </div>`;
       }).join('')}
 
@@ -1479,33 +1533,49 @@ SCREENS.fonts=(el)=>{
         <div class="row" style="gap:10px;align-items:center;margin-bottom:6px">${ico('icon-listen-3d.webp')}<div><b>${L('حوكمة النطق والخطوط','Pronunciation & Font Governance')}</b><div class="note">${L('جميع الخطوط المضمّنة مرخّصة (SIL OFL 1.1 / QUL) وتُحمّل عند الاختيار فقط.','All bundled fonts are licensed (SIL OFL 1.1 / QUL) and load lazily.')}</div></div></div>
       </div>
 
-      <div style="position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:7;margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px;border-radius:14px;background:var(--cardSolid,var(--bg));border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.22)">
-        <button type="button" class="btn" data-fn-apply style="min-height:44px" ${dirty?'':'disabled style="opacity:.5"'}>${L('تطبيق','Apply')}</button>
-        <button type="button" class="btn s2" data-fn-undo style="min-height:44px">${L('تراجع','Undo')}</button>
-        <button type="button" class="btn s2" data-fn-reset style="min-height:44px">${L('الافتراضي','Defaults')}</button>
+      <div data-fn-preview style="position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:12;padding:8px;border-radius:14px;background:var(--cardSolid,var(--bg));border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.28)">
+        <div class="between" style="gap:6px;margin-bottom:6px">
+          <div style="min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px"><b>${esc(draft.q)}</b> · <span dir="rtl" style="font-family:'${esc(draft.q)}',serif">بِسْمِ اللَّهِ</span></div>
+          <button type="button" class="chip" data-fn-pv-toggle aria-expanded="${pvOpen}" style="min-height:44px;flex:none">${pvOpen?L('إخفاء','Hide'):L('معاينة','Preview')}</button>
+        </div>
+        ${pvOpen?`<div style="max-height:38vh;overflow:auto;padding-top:6px;border-top:1px solid var(--line);margin-bottom:6px">
+          <div class="chips" style="gap:6px;margin-bottom:6px"><button type="button" class="chip ${sample==='fatiha'?'on':''}" data-fn-smp="fatiha" style="min-height:44px">${L('الفاتحة','Al-Fatihah')}</button><button type="button" class="chip ${sample==='kursi'?'on':''}" data-fn-smp="kursi" style="min-height:44px">${L('آية الكرسي','Ayat al-Kursi')}</button></div>
+          <div data-fn-pv-ui style="font-family:${draft.ui?`'${draft.ui}',system-ui`:'inherit'};font-size:${14*draft.z/100}px;font-weight:${draft.w};margin-bottom:4px">${L('واجهة التطبيق · أثر ١٢٣','App UI · ATHAR 123')}</div>
+          <div data-fn-pv-h dir="rtl" style="font-family:${draft.h?`'${draft.h}',serif`:'inherit'};font-size:18px;font-weight:700;margin-bottom:4px">أثر — رفيقك اليومي</div>
+          <div data-fn-pv-card-title dir="rtl" style="font-family:'${cardFam}',serif;font-size:14px;font-weight:700;color:var(--accent)">${L('بطاقة مشاركة','Card Studio default')}</div>
+          <div data-fn-pv-card-ayah dir="rtl" style="font-family:'${draft.q}',serif;font-size:16px;margin-bottom:4px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div data-fn-pv-ar dir="rtl" style="font-family:'${draft.ar}',serif;line-height:${draft.arlh};font-weight:${(draft.arb&&FONT_BOLD_WEIGHT[draft.ar])||400};margin-bottom:4px">أستغفر الله وأتوب إليه</div>
+          ${qSampleHTML()}
+        </div>`:''}
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <button type="button" class="btn" data-fn-apply style="min-height:44px" ${dirty?'':'disabled style="opacity:.5"'}>${L('تطبيق','Apply')}</button>
+          <button type="button" class="btn s2" data-fn-undo style="min-height:44px">${L('تراجع','Undo')}</button>
+          <button type="button" class="btn s2" data-fn-reset style="min-height:44px">${L('الافتراضي','Defaults')}</button>
+        </div>
       </div>
     </div>`;
 
+    if(qText) applyFilter(qText);
+    observeLazy();
+
     el.oninput=ev=>{
-      const r=ev.target.closest('[data-fn-rng]');
-      if(!r) return;
-      const k=r.dataset.fnRng;
-      draft[k]=+r.value;
-      draw();
+      const s=ev.target.closest('[data-fn-search]'); if(s){ applyFilter(s.value); return; }
+      const cs=ev.target.closest('[data-fn-cmp-size]'); if(cs){ cmpSize=+cs.value; const sv=el.querySelector('[data-fn-cmp-sizeval]'); if(sv) sv.textContent=num(cmpSize)+'px'; el.querySelectorAll('[data-fn-cmp-sample]').forEach(n=>n.style.fontSize=cmpSize+'px'); return; }
+      const r=ev.target.closest('[data-fn-rng]'); if(r){ draft[r.dataset.fnRng]=+r.value; draw(); }
     };
     el.onclick=ev=>{
       const hit=sel=>ev.target.closest(sel);
       let b;
+      if(b=hit('[data-fn-info]')){ const k=b.dataset.fnInfo; if(openInfo.has(k)) openInfo.delete(k); else openInfo.add(k); const line=el.querySelector(`[data-fn-lic="${k}"]`); if(line) line.hidden=!openInfo.has(k); b.setAttribute('aria-expanded',String(openInfo.has(k))); return; }
+      if(b=hit('[data-fn-cat]')){ const sec=el.querySelector(`[data-fn-section="${b.dataset.fnCat}"]`); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      if(hit('[data-fn-pv-toggle]')){ pvOpen=!pvOpen; draw(); return; }
+      if(hit('[data-fn-compare-open]')){ cmpOpen=!cmpOpen; draw(); return; }
+      if(hit('[data-fn-compare-close]')){ cmpOpen=false; draw(); return; }
+      if(b=hit('[data-fn-cmp-ctx]')){ cmpCtx=b.dataset.fnCmpCtx; cmpIds=[]; draw(); return; }
+      if(b=hit('[data-fn-cmp-pick]')){ const id=b.dataset.fnCmpPick; if(cmpIds.includes(id)) cmpIds=cmpIds.filter(x=>x!==id); else if(cmpIds.length<3) cmpIds.push(id); draw(); return; }
+      if(b=hit('[data-fn-cmp-select]')){ setFor(cmpCtx,b.dataset.fnCmpSelect); toast(L('تم اختيار الخط — اضغط تطبيق للحفظ','Font selected — tap Apply to save')); draw(); return; }
       if(b=hit('[data-fn-smp]')){ sample=b.dataset.fnSmp; draw(); return; }
-      if(b=hit('[data-fn-pick]')){
-        const ctx=b.dataset.fnCtxpick, id=b.dataset.fnPick;
-        if(ctx==='reader') draft.q=id||'Amiri Quran';
-        else if(ctx==='adhkar') draft.ar=id||'Amiri';
-        else if(ctx==='ui') draft.ui=id||'';
-        else if(ctx==='headings') draft.h=id||'';
-        else if(ctx==='cards') draft.card=id||'';
-        draw(); return;
-      }
+      if(b=hit('[data-fn-pick]')){ setFor(b.dataset.fnCtxpick,b.dataset.fnPick); draw(); return; }
       if(hit('[data-fn-boldq]')){ if(FONT_BOLD_WEIGHT[draft.q]){ draft.qb=!draft.qb; draw(); } return; }
       if(hit('[data-fn-boldar]')){ if(FONT_BOLD_WEIGHT[draft.ar]){ draft.arb=!draft.arb; draw(); } return; }
       if(hit('[data-fn-undo]')){ draft=getDraft(); draw(); return; }
