@@ -8,7 +8,7 @@ async function chunk(p){ if(MEM[p]) return MEM[p];
   return MEM[p]=JSON.parse(txt); }
 const strip=s=>String(s).replace(/[ً-ٰٟۖ-ۭـ‏‎]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
 /* Brief 085/094: "phrase", -word (not), a | b (or), a AND b (and), wor* (wildcard). A plain query still matches as one phrase. */
-function matcher(q){ if(!/["*|]|(^|\s)-\S|\s(OR|AND)\s/i.test(q)){ const a=strip(q); return t=>t.includes(a); }
+function matcher(q){ q=String(q).replace(/\s+(أو|او)\s+/g,' OR ').replace(/(^|\s)(ليس|بدون|NOT)\s+(\S+)/gi,'$1-$3'); if(!/["*|]|(^|\s)-\S|\s(OR|AND)\s/i.test(q)){ const a=strip(q); return t=>t.includes(a); }
   const esc=x=>x.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'[^\\s]*');
   const alts=q.split(/\s\|\s|\sOR\s|\|/i).map(part=>(part.match(/-?"[^"]*"|\S+/g)||[]).filter(x=>!/^AND$/i.test(x)).map(x=>{ const no=x[0]==='-'; const w=strip((no?x.slice(1):x).replace(/"/g,'')).trim(); return w?{no,re:new RegExp(esc(w))}:null; }).filter(Boolean)).filter(a=>a.some(x=>!x.no));
   return t=>alts.some(a=>a.every(x=>x.re.test(t)!==x.no)); }
