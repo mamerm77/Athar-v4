@@ -50,3 +50,10 @@
 - **Old `web/mushaf-warsh/` w-chunks**: **RETAINED** (grep proved still referenced by `chunk-create.js`, `chunk-golden.js`, and `sw.js`).
 - **Version**: **`3.39.50 / v164 / build 179`** (`web/app.js:30`, `web/sw.js:7`).
 - **Residuals**: Hosting/LFS/rights gate for Arwa before pushing the `100.15 MB` default pack or hosting the `156.02 MB` `hi/` pack. Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 188f — Warsh Code Wiring COMPLETE
+- Added `WARSH_PACK_ID='warsh-printed'`, `WARSH_PACK_URL='packs/warsh-printed/'`, `WARSH_PACK_CACHE='athar-mushaf-warsh-printed-v2'` (`web/app.js:6370`).
+- Added `warshPackManifest()` (network-first `?v=2` `no-store`, cache fallback only if `version >= 2`), `warshPackURL(pg, hi=false)` (separate `_wpURLs` LRU keys `WH`/`WN`, silent `hi` → default fallback, same CDN bases), and `warshPackDownload()` (default-only, resume skip-existing, byte verify vs manifest + 1 refetch).
+- Printed reader (`web/app.js:2660-2661, 2668`): when `W` is selected, uses `warshPackURL` instead of `wURL`/`wChunk` + canvas crop, with `decoding='async'`, `pg±1` default preload, and zoom `>1.15` / `words-max` `hi` swap (`<=1.05` back to default).
+- Old `web/mushaf-warsh/` w-chunks retained on disk (other refs), no longer loaded by the printed Warsh reader.
+- Version kept at `3.39.50 / v164 / build 179` | `node --check web/app.js web/sw.js`: PASS | Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
