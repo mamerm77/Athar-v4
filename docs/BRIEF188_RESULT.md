@@ -18,3 +18,12 @@
 ## Next Step (Needs Arwa / Source Decision)
 - Either locate a **604-page** high-res Warsh PDF that matches `web/mushaf-warsh/index.json` (e.g., verify whether `مصحف-ورش-عن-نافع.pdf` in the same folder is 604pp), OR authorize a separate brief to re-index Warsh place-keeping for the 576-page edition.
 - Nothing pushed or deployed | Hayah untouched | Lock: FREE.
+
+## Brief 188b — Alternate Warsh PDFs Check (**STOPPED**, No Assets Replaced)
+| PDF File | Size | Total PDF Pages | Page Dims | vs App 604pp |
+|---|---:|---:|---|---|
+| `warsh-standalone.pdf` | `152,309,873` B | `576` | `750.0×1072.0` pts | **MISMATCH** (`-28` pages) |
+| `مصحف-ورش-عن-نافع.pdf` | `234,021,291` B | `640` | `382.7×547.1` pts | **UNVERIFIED OFFSET** (`+36` pages; likely front/back matter, requires visual/OCR page-by-page mapping before replacing) |
+
+- Per Brief 188b rule, **no Warsh files were replaced**, no `packs/warsh-printed/` pack was generated, and version stays **`3.39.49 / v163 / build 178`**.
+- Nothing pushed or deployed | Hayah untouched | Lock: FREE.
