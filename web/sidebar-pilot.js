@@ -547,8 +547,9 @@
     lastTrigger = trig;
     panelOpen = true;
     renderPanel();
-    const first = panel.querySelector('button');
-    if (first) first.focus({ preventScroll: true });
+    // the panel is visibility:hidden until its slide-in ends, so focus it once it can take focus
+    const focusFirst = () => { const first = panel.querySelector('.sb-item, button'); if (panelOpen && first && !panel.contains(document.activeElement)) first.focus({ preventScroll: true }); };
+    focusFirst(); setTimeout(focusFirst, 60); setTimeout(focusFirst, 260);
   }
   function closePanel(restoreFocus = true) {
     if (!panelOpen) return;
@@ -595,6 +596,7 @@
       const f = [...panel.querySelectorAll('button:not([disabled]), a[href], input')].filter(n => n.offsetParent !== null);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
+      if (!panel.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }

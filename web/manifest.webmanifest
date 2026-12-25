@@ -23,31 +23,31 @@
       "name": "Today",
       "short_name": "Today",
       "url": "./index.html#today",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons3d/icon-today.webp", "sizes": "256x256", "type": "image/webp" }, { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Qur’an",
       "short_name": "Qur’an",
       "url": "./index.html#quran",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons3d/icon-quran-3d.webp", "sizes": "256x256", "type": "image/webp" }, { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Prayers",
       "short_name": "Prayers",
       "url": "./index.html#salah",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons3d/icon-prayers-3d.webp", "sizes": "256x256", "type": "image/webp" }, { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Tasbih",
       "short_name": "Tasbih",
       "url": "./index.html#tasbih",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons3d/icon-tasbih-3d.webp", "sizes": "256x256", "type": "image/webp" }, { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Widgets (Web Preview)",
+      "name": "Widgets",
       "short_name": "Widgets",
       "url": "./index.html#widgets",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons3d/icon-downloads-storage-3d.webp", "sizes": "256x256", "type": "image/webp" }, { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

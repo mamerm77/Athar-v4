@@ -10008,7 +10008,8 @@ SCREENS.quran=(el,p)=>{ const tab=p.tab||'surah';
   const LST=$('[data-l]',el);
   const surahRow=(i)=>{ const s=D[i]; return `<button class="li" data-goto="reader" data-p='{"s":${i+1}}'><div class="badge"><i></i><i></i><b>${num(i+1)}</b></div><div class="grow"><div style="font-weight:600;font-size:15.5px">${esc(SNM(s))}</div><div class="mut" style="font-size:12.5px">${S.lang==='ar'?'':esc(s[2])+' · '}${T('ayahs',{n:num(s[4].length)})} · ${s[3]==='k'?T('meccan'):T('medinan')}</div></div><div class="ar" style="font-size:22px;font-weight:700;color:var(--accent)">${s[0]}</div></button>`; };
   const draw=()=>{ const qi=$('[data-q]',el); if(!qi||!el.isConnected||cur.r!=='quran') return; const q=qi.value.trim();
-    if(q){ const m=q.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/); if(m){ const s=+m[1],v=+m[2]; if(D[s-1]&&D[s-1][4][v-1]) return LST.innerHTML=`<div class="card list"><button class="li" data-goto="reader" data-p='{"s":${s},"v":${v}}'><div class="grow"><b>${esc(SNM(D[s-1]))} ${s}:${v}</b><p class="ayah" style="font-size:19px">${esc(D[s-1][4][v-1][0])}</p></div></button></div>`; }
+    /* ٢:٢٥٥ and ۲:۲۵۵ work like 2:255 */ const qd=q.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[\uFF1A\u061B]/g,':');
+    if(q){ const m=qd.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/); if(m){ const s=+m[1],v=+m[2]; if(D[s-1]&&D[s-1][4][v-1]) return LST.innerHTML=`<div class="card list"><button class="li" data-goto="reader" data-p='{"s":${s},"v":${v}}'><div class="grow"><b>${esc(SNM(D[s-1]))} ${s}:${v}</b><p class="ayah" style="font-size:19px">${esc(D[s-1][4][v-1][0])}</p></div></button></div>`; }
       const ql=q.toLowerCase(), qa=stripA(q); const names=qfSurahs(q);
       const qHits=FIND_ALIASES.filter(a=>{ const nz=findNz(q).trim(); return nz&&nz.split(/\s+/).every(x=>findNz(a.k+' '+a.t()).includes(x)); });
       const hits=q.length>=2&&!m&&!/^\d+$/.test(q)?qfAyahs(q,40):[];
@@ -12124,8 +12125,9 @@ SCREENS.more=el=>{ const GOLD=[...(typeof P280!=='undefined'?P280:[]),...(QIRAAT
     if(simple&&!qw.length){ const byR=new Map(list.map(x=>[x[0],x])); const core=SIMPLE_ORDER.map(r=>byR.get(r)).filter(Boolean); $('[data-ml]',el).innerHTML=core.length?`<div class="eyebrow" style="margin:16px 4px 8px">${L('الأساسيات','Essentials')}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${core.map(tile).join('')}</div>`:''; return; }
     if(qw.length){ $('[data-ml]',el).innerHTML=list.length?`<div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">${list.map(tile).join('')}</div>`:`<div class="card note">${L('لا توجد نتيجة. جرّب كلمة أخرى.','Nothing matched. Try another word.')}</div>`; return; }
     $('[data-ml]',el).innerHTML=list.length?sections.map(([k,t])=>{ const xs=list.filter(x=>grp(x[0])===k); return xs.length?`<div class="eyebrow" style="margin:16px 4px 8px">${t}</div><div class="grid4 tglass" style="grid-template-columns:repeat(3,minmax(0,1fr))">${xs.map(tile).join('')}</div>`:''; }).join(''):`<div class="card note">${L('لا توجد نتيجة. جرّب كلمة أخرى.','Nothing matched. Try another word.')}</div>`; };
-  el.innerHTML=`<div class="scr">${title(T('more'),'','',false)}${typeof studentModeBar==='function'?studentModeBar():''}${isStudent&&typeof studentHubCard==='function'?studentHubCard():''}<input class="field" type="search" data-ms placeholder="${L('ابحث في الأدوات…','Search tools…')}" aria-label="${L('ابحث في الأدوات','Search tools')}" style="margin-bottom:4px">${sakinahCard()}${wuduCard()}${duaMomentCard()}<div data-ml></div></div>`;
-  $('[data-ms]',el).oninput=e=>{ if(e.target.value&&simple){ el._all=1; } draw(e.target.value); }; draw('');
+  el.innerHTML=`<div class="scr">${title(T('more'),'','',false)}${typeof studentModeBar==='function'?studentModeBar():''}${isStudent&&typeof studentHubCard==='function'?studentHubCard():''}<input class="field" type="search" data-ms placeholder="${L('ابحث في الأدوات…','Search tools…')}" aria-label="${L('ابحث في الأدوات','Search tools')}" style="margin-bottom:4px"><div data-mpin>${sakinahCard()}${wuduCard()}${duaMomentCard()}</div><div data-ml></div></div>`;
+  /* while searching, results come first: the pinned cards step aside (report P2-14) */
+  $('[data-ms]',el).oninput=e=>{ if(e.target.value&&simple){ el._all=1; } const pin=$('[data-mpin]',el); if(pin) pin.hidden=!!e.target.value.trim(); draw(e.target.value); }; draw('');
   if(simple){ const b=document.createElement('button'); b.className='btn s2'; b.style.cssText='width:100%;margin-top:12px'; b.textContent=L('عرض كل الأدوات','Show all tools'); b.onclick=()=>{ el._all=1; SCREENS.more(el); }; $('[data-ml]',el).after(b); } };
 SCREENS.gallery=el=>{ const A=window.ART||[]; const sec=k=>A.filter(a=>a.kind===k);
   el.innerHTML=`<div class="scr">${title(T('gallery'),L('اختر صورة للرئيسية والخلفية','Choose the image for Today and backgrounds'))}
@@ -12356,6 +12358,8 @@ const khWird=K=>{ if(!K||!K.days) return null; const per=604/K.days, pos=K.pos||
   for(let idx=0;idx<K.days;idx++){ const a=Math.floor(idx*per)+1, b=idx===K.days-1?604:Math.min(604,Math.floor((idx+1)*per)); if(pos<b) return {i:idx+1,a,b,per}; }
   const a=Math.floor((K.days-1)*per)+1; return {i:K.days,a,b:604,per}; };
 SCREENS.khatmah=el=>{ const K=S.kh;
+  /* ayah ranges need the page-to-verse table: without it both ends read as the page's surah :1 ("2:1 → 2:1"); load it and draw again */
+  if(K&&K.on&&!window.MUSHAF_META&&typeof meta==='function'){ meta().then(M=>{ if(M&&cur.r==='khatmah') render(); }).catch(()=>{}); }
   if(!K||!K.on){ const h=hp(new Date()), hm=(()=>{ try{ return new Intl.DateTimeFormat(HLOC(),{month:'long',year:'numeric'}).format(new Date()); }catch(e){ return ''; } })();
     el.innerHTML=`<div class="scr">${title(L('ختمة جديدة','New khatmah'))}<div class="card"><label class="eyebrow">${L('الاسم','Name')}</label><input class="field" data-n value="${esc(L('ختمة','Khatmah')+' – '+hm)}" style="margin:6px 0 12px">
      <div class="eyebrow" style="margin-bottom:6px">${L('المدة','Duration')}</div><div class="chips" style="flex-wrap:wrap">${[0,3,6,7,10,14,15,21,29,30,60].map(d=>`<button type="button" class="chip ${d===30?'on':''}" data-d="${d}" aria-pressed="${d===30}">${d?num(d)+' '+L('أيام','days'):L('بلا مدة محددة','No set days')}</button>`).join('')}</div>
@@ -13040,7 +13044,7 @@ function atharAnnounce(msg,politeness='polite'){
 }
 async function atharDiagText(){
   const ver=(window.atharDesktop&&window.atharDesktop.version)||window.ATHAR_VER||'3.39.5';
-  const swCache='athar-v4-shell-v119';
+  const swCache='athar-v4-shell-'+(window.ATHAR_CACHE||APP_CACHE);
   let atharCaches=[], cacheEntries=0, cacheBytes=0;
   try{
     if(typeof caches!=='undefined'){
@@ -14050,8 +14054,14 @@ const MOMENT_KEYS=[
 ];
 function duaMomentMatches(key){ const def=MOMENT_KEYS.find(x=>x[0]===key); if(!def||!Array.isArray(H)||!H.length) return [];
   const rx=def[1]; const out=[];
-  for(const cat of H){ const t=(cat.title||cat.ar||cat.en||cat.name||''); const arr=Array.isArray(cat.i)?cat.i:Array.isArray(cat.items)?cat.items:null;
-    if(rx.test(t)&&arr) for(const it of arr) out.push({cat:t,it}); }
+  /* the combined morning-and-evening chapter (H[0]) has one wording per item with evening variants in brackets:
+     use the adhkar screen's own rules (meKeep / meText) so Evening shows أمسينا, not the morning wording */
+  const tod=key==='evening'?'e':key==='morning'?'m':null;
+  H.forEach((cat,ci)=>{ const t=(cat.title||cat.ar||cat.en||cat.name||''); const arr=Array.isArray(cat.i)?cat.i:Array.isArray(cat.items)?cat.items:null;
+    if(!(rx.test(t)&&arr)) return;
+    arr.forEach((it,i)=>{ if(ci===0&&tod&&typeof meKeep==='function'&&!meKeep(i,tod)) return;
+      if(ci===0&&tod&&Array.isArray(it)&&typeof meText==='function'){ const mt=meText(it[0],tod); it=[mt.main].concat(it.slice(1)); }
+      out.push({cat:t,it}); }); });
   return out; }
 function duaMomentCard(){ const lg=S.lang||'en', sel=S._dmSel||'';
   const hdr={ar:'دعاء حسب اللحظة',en:"Du'a by moment",ur:'موقع کے مطابق دعا',id:'Doa sesuai momen'}[lg]||"Du'a by moment";
@@ -14379,7 +14389,9 @@ function shxParts(card){ const c=card.cloneNode(true); c.querySelectorAll('butto
   return {ar,en,ref:ref.slice(0,70)}; }
 function shxScan(root){ if(SH_PRIVATE.has(cur&&cur.r)||['batt','feedback','timetable','settings','sanad','riyad','qdrill'].includes(cur&&cur.r)) return; (root||document).querySelectorAll('#app .card, .sheet .card, #app .gcard, dialog .card').forEach(card=>{ if(card.dataset.shx) return; card.dataset.shx='1';
   if(card.matches('button,a,.tap,.list')||card.closest(SHX_SKIP)||card.matches(SHX_SKIP)) return; if(card.querySelector('input,textarea,select,[data-trk],[data-ring],[data-shtxt],[data-scard],[data-shz],[data-hcard],canvas,.set-row,.li,.card')) return;
-  const p=shxParts(card); if((p.ar+p.en).replace(/\s/g,'').length<24) return;
+  /* share only what people pass on (an ayah, hadith, du'a or dhikr in Arabic), not settings, status or empty cards */
+  if(!card.querySelector('.ar,.ayah,.arq,.hd-ar,[lang="ar"],.dm-item')) return;
+  const p=shxParts(card); if((p.ar+p.en).replace(/\s/g,'').length<24||p.ar.replace(/\s/g,'').length<12) return;
   const _shL=L('مشاركة','Share'), _shT=((card.querySelector('b,h2,h3,.tag,.pill,.gpill,.eyebrow')||{}).textContent||'').trim();
   const b=document.createElement('button'); b.type='button'; b.className='shx'; b.setAttribute('aria-label',_shT?`${_shL} ${_shT}`:_shL); b.innerHTML=ic('share',16);
   const grp=[...card.querySelectorAll('.ib')].map(x=>x.parentElement).find(x=>x&&x!==card&&x.querySelectorAll('.ib').length>=1);
@@ -16846,44 +16858,44 @@ SCREENS.widgets=(el)=>{
     const ringDash=Math.round((khPct/100)*188.5);
     const fmtTime=d=>d?(typeof hm==='function'?hm(d):new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'';
     const ramText=isRam?(suhIft?`${L('السحور:','Suhoor:')} ${fmtTime(suhIft.suh)} · ${L('الإفطار:','Iftar:')} ${fmtTime(suhIft.ift)}${suhIft.next?` · ${L('القادم:','Next:')} ${suhIft.next.k==='suh'?L('السحور','Suhoor'):L('الإفطار','Iftar')} (${typeof cd==='function'?cd(suhIft.next.at):fmtTime(suhIft.next.at)})`:''}`:L('رمضان نشط — تابع الصيام اليوم','Ramadan active — tick today’s fast')):(ramPrep&&ram.toGo!=null?`${L('متبقي على رمضان:','Ramadan in:')} ${num(ram.toGo)} ${L('يوم','days')}`:L('ليس رمضان الآن — يظهر العد التنازلي تلقائياً عند دخول الشهر.','Not currently Ramadan — countdown activates when the month begins.'));
-    const wContract=getWidgetState(new Date(),(S.loc&&S.locSet)?{lat:S.loc.lat,lng:S.loc.lng,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}:null,{method:S.method,asrHanafi:!!S.asrHanafi,highLat:S.highLat||'',iqamahOffsets:S.iqamahOff||{},hijriOff:S.hijriOff||0});
+    const wContract=getWidgetState(new Date(),(S.loc&&typeof S.loc.lat==='number')?{lat:S.loc.lat,lng:S.loc.lng,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}:null,{method:S.method,asrHanafi:!!S.asrHanafi,highLat:S.highLat||'',iqamahOffsets:S.iqamahOff||{},hijriOff:S.hijriOff||0});
     const wContractLine=wContract.locationSet&&wContract.nextPrayer?`${L('الصلاة القادمة','Next prayer')}: ${T(wContract.nextPrayer.id)} · ${num(wContract.nextPrayer.countdownMin)} ${L('د','min')} (${L('آية اليوم','Ayah of day')} ${num(wContract.ayahOfDay.s)}:${num(wContract.ayahOfDay.v)})`:`${L('الموقع غير محدّد — لا أوقات صلاة وهمية','Location not set — no simulated prayer times')} · ${L('آية اليوم','Ayah of day')} ${num(wContract.ayahOfDay.s)}:${num(wContract.ayahOfDay.v)}`;
+    /* one ayah of the day for the whole page: the widget contract picks it, the cards below show the same verse */
+    { const A0=wContract.ayahOfDay; const vv=(A0&&typeof D!=='undefined'&&D&&D[A0.s-1]&&D[A0.s-1][4])?D[A0.s-1][4][A0.v-1]:null; if(vv&&vv[0]){ const tr=(typeof window.trText==='function')?window.trText(A0.s,A0.v):''; ayahOfDay={ar:vv[0],en:tr||(Array.isArray(vv)&&typeof vv[1]==='string'&&/[a-z]/i.test(vv[1])?vv[1]:''),src:`${SNM(D[A0.s-1])} ${num(A0.s)}:${num(A0.v)}`}; } }
+    /* 3.39.45: a mock home screen where each size shows different content, the way real widgets do (report P1-9/11) */
+    const wgHome=()=>{
+      const hmx=ms=>ms!=null?(typeof hm==='function'?hm(new Date(ms)):new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'';
+      const NP=wContract.nextPrayer, npName=NP?T(NP.id):'', npTime=NP?hmx(NP.atMs):'', npCd=NP?(typeof cd==='function'?cd(new Date(NP.atMs)):''):'';
+      const five=(wContract.prayers||[]).filter(x=>prayers.includes(x.id)&&x.atMs!=null);
+      const A=wContract.ayahOfDay, AV=(A&&typeof D!=='undefined'&&D&&D[A.s-1]&&D[A.s-1][4]&&D[A.s-1][4][A.v-1])?D[A.s-1][4][A.v-1][0]:'';
+      const aTxt=AV||(ayahOfDay&&ayahOfDay.ar)||'', aRef=AV?`${esc(SNM(D[A.s-1]))} ${num(A.s)}:${num(A.v)}`:esc((ayahOfDay&&ayahOfDay.src)||'');
+      const noLoc=!wContract.locationSet;
+      const prayerSmall=`<button type="button" class="hw hw-s" data-goto="${noLoc?'place':'salah'}"><span class="hw-k">${ic('mosque',14)} ${L('الصلاة القادمة','Next prayer')}</span>${noLoc?`<b class="hw-big" style="font-size:17px">${L('حدّد مدينتك','Set your city')}</b>`:`<b class="hw-big">${esc(npName)}</b><span class="hw-t">${esc(npTime)}</span><span class="hw-sub">${esc(npCd)}</span>`}</button>`;
+      const ayahSmall=`<button type="button" class="hw hw-s hw-ayah" data-goto="${A?'reader':'quran'}" ${A?`data-p='{"s":${A.s},"v":${A.v}}'`:''}><span class="hw-k">${ic('book',14)} ${L('آية اليوم','Ayah of the day')}</span><span class="ar hw-ar">${esc(aTxt)}</span><span class="hw-sub">${aRef}</span></button>`;
+      const qiblaSmall=`<button type="button" class="hw hw-s" data-goto="qibla"><span class="hw-k">${ic('compass',14)} ${L('القبلة','Qibla')}</span><span class="hw-dial" aria-hidden="true"><i style="transform:rotate(${qDeg!=null?qDeg:0}deg)"></i></span><span class="hw-sub">${qDeg!=null?`${num(qDeg)}°`:L('حدّد مدينتك','Set your city')}</span></button>`;
+      const wirdSmall=`<button type="button" class="hw hw-s" data-goto="khatmah"><span class="hw-k">${ic('book',14)} ${L('الختمة','Khatmah')}</span><span class="hw-ring" style="--p:${khPct}"><b>${num(khPct)}%</b></span><span class="hw-sub">${S.kh&&S.kh.on?`${num(khPages)} / ${num(604)}`:L('ابدأ ختمة','Start one')}</span></button>`;
+      const hij=hijriTxt?esc(hijriTxt):'';
+      const prayerMedium=`<button type="button" class="hw hw-m" data-goto="${noLoc?'place':'salah'}"><div class="hw-col"><span class="hw-k">${hij||L('الصلاة القادمة','Next prayer')}</span>${noLoc?`<b class="hw-big" style="font-size:18px">${L('حدّد مدينتك','Set your city')}</b>`:`<b class="hw-big">${esc(npName)} <small>${esc(npTime)}</small></b><span class="hw-sub">${esc(npCd)}</span>`}</div><div class="hw-col hw-col-ar"><span class="ar hw-ar">${esc(aTxt)}</span><span class="hw-sub">${aRef}</span></div></button>`;
+      const habitsMedium=`<button type="button" class="hw hw-m" data-goto="tracker"><div class="hw-col"><span class="hw-k">${L('صلوات اليوم','Prayers today')}</span><span class="hw-dots">${prayers.map(k=>`<i class="${trkDay[k]?'on':''}" title="${esc(pLabels[k])}"></i>`).join('')}</span><span class="hw-sub">${num(doneCount)} / ${num(5)}</span></div><div class="hw-col"><span class="hw-k">${L('التسبيح اليوم','Tasbih today')}</span><b class="hw-big">${num(tasDay)}</b><span class="hw-sub">${S.kh&&S.kh.on?`${L('الختمة','Khatmah')} ${num(khPct)}%`:''}</span></div></button>`;
+      const prayerLarge=`<button type="button" class="hw hw-l" data-goto="${noLoc?'place':'salah'}"><div class="between"><span class="hw-k">${hij}</span><span class="hw-k">${noLoc?'':esc(npCd)}</span></div>${noLoc?`<b class="hw-big" style="margin:18px 0">${L('حدّد مدينتك لعرض المواقيت','Set your city to see prayer times')}</b>`:`<ul class="hw-list">${five.map(x=>`<li class="${NP&&NP.id===x.id?'nx':''}"><span>${trkDay[x.id]?'✓ ':''}${esc(T(x.id))}</span><span>${esc(hmx(x.atMs))}</span></li>`).join('')}</ul>`}<span class="ar hw-ar hw-ar-l">${esc(aTxt)}</span><span class="hw-sub">${aRef}</span></button>`;
+      const tiles=cfg.size==='small'?[prayerSmall,ayahSmall,qiblaSmall,wirdSmall]:cfg.size==='medium'?[prayerMedium,habitsMedium]:cfg.size==='large'?[prayerLarge]:[prayerLarge,habitsMedium];
+      const sizes=[['small',L('صغير','Small')],['medium',L('متوسط','Medium')],['large',L('كبير','Large')],['xlarge',L('كبير جدًا','X-Large')]];
+      return `<div class="card wg-preview"><div class="between" style="gap:8px;margin-bottom:10px"><b>${L('معاينة الشاشة الرئيسية','Home-screen preview')}</b></div>
+        <div class="chips wg-szchips" role="group" aria-label="${L('حجم الأداة','Widget size')}">${sizes.map(([sz,lb])=>`<button type="button" class="chip ${cfg.size===sz?'on':''}" data-wg-sz="${sz}" aria-pressed="${cfg.size===sz}">${lb}</button>`).join('')}</div>
+        <div class="hs hs-${esc(cfg.size)}">${tiles.join('')}</div></div>`;
+    };
     el.innerHTML=`<div class="scr wg-scr" style="padding-bottom:120px">
       ${title(L('الأدوات المصغّرة','Widgets'),L('بطاقات سريعة لما تحتاجه الآن','Quick cards for what you need now'))}
-      <div class="card note" data-wg-contract style="margin-bottom:8px">${esc(wContractLine)}</div>
-      <div class="card wg-honest">
-        <b>${L('على شاشة هاتفك','On your home screen')}</b>
-        <p class="note" style="margin:6px 0">${L('أضف أثر إلى الشاشة الرئيسية (في آيفون: مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وفي أندرويد: القائمة ثم «تثبيت») لتفتح هذه البطاقات بلمسة. أدوات الشاشة الرئيسية الحقيقية تأتي مع تطبيق الهاتف.','Add ATHAR to your home screen (iPhone: Share, then Add to Home Screen; Android: menu, then Install) to open these cards in one tap. Real home-screen widgets come with the phone app.')}</p>
-        <p class="note" style="margin:0">${L('كل شيء يبقى على جهازك، بلا إعلانات ولا تتبّع.','Everything stays on your device, with no ads or tracking.')}</p>
-      </div>
-
-      <div class="card">
-        <div class="between" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
-          <b>${L('حجم المعاينة','Preview size')}</b>
-          <div class="chips" role="group" aria-label="${L('اختيار حجم الأداة','Widget preview size')}">
-            ${[['small',L('صغير','Small')],['medium',L('متوسط','Medium')],['large',L('كبير','Large')],['xlarge',L('كبير جداً','X-Large')]].map(([sz,lb])=>`<button type="button" class="chip ${cfg.size===sz?'on':''}" data-wg-sz="${sz}" style="min-height:44px">${lb}</button>`).join('')}
-          </div>
-        </div>
-
-        <div class="wg-gallery wg-sz-${esc(cfg.size)}">
-          <div class="wg-tile wg-sky">
-            <div class="between"><span class="tag">${L('السماء الحية','Living sky')}</span><span class="note">${hijriTxt?esc(hijriTxt):L('التاريخ الهجري غير متوفر','Hijri unavailable')}</span></div>
-            <div style="font-size:20px;font-weight:700;margin:8px 0">${nextName?`${esc(nextName)}${nextTimeStr?' · '+esc(nextTimeStr):''}`:L('مواقيت الصلاة','Prayer times')}</div>
-            <div class="note">${nextDate?`${esc(nextCdStr)}`:L('اضبط الموقع لعرض العدّ التنازلي','Set location for countdown')}${wxTxt?` · ${esc(wxTxt)}`:` · ${L('الطقس غير متوفر','Weather unavailable')}`}</div>
-            <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-goto="salah" style="min-height:44px">${L('الصلاة','Prayers')}</button><button type="button" class="btn s2 sm" data-goto="today" style="min-height:44px">${L('اليوم','Today')}</button></div>
-          </div>
-
-          <div class="wg-tile">
-            <div class="between"><span class="tag">${L('المجموعة الذكية','Smart Stack')}</span><span class="note" data-wg-stack-idx>${num(si+1)}/${num(stackItems.length)}</span></div>
-            <div style="margin:8px 0" aria-live="polite" data-wg-stack-body><b>${esc(sItem.label)}</b><p class="note" style="margin:4px 0">${esc(sItem.val)}</p></div>
-            <div class="row" style="gap:6px;flex-wrap:wrap">
-              <button type="button" class="chip" data-wg-sprev style="min-height:44px" aria-label="${L('السابق','Previous')}">‹</button>
-              <button type="button" class="chip" data-wg-spause style="min-height:44px">${(cfg.stackPaused||reduced)?L('تشغيل','Resume'):L('إيقاف','Pause')}</button>
-              <button type="button" class="chip" data-wg-snext style="min-height:44px" aria-label="${L('التالي','Next')}">›</button>
-              <button type="button" class="btn s2 sm" data-wg-sopen data-goto="${sItem.go}" style="min-height:44px">${L('فتح','Open')}</button>
-            </div>
-          </div>
-        </div>
+      ${wgHome()}
+      <div class="card wg-install">
+        <b style="display:block;margin-bottom:6px">${L('ضعه على شاشتك الرئيسية','Get it on your home screen')}</b>
+        <ol class="wg-steps">
+          <li>${L('في آيفون: افتح أثر في Safari، ثم مشاركة، ثم «إضافة إلى الشاشة الرئيسية».','iPhone: open ATHAR in Safari, tap Share, then Add to Home Screen.')}</li>
+          <li>${L('في أندرويد: افتحه في Chrome، ثم ⋮، ثم «تثبيت التطبيق».','Android: open it in Chrome, tap ⋮, then Install app.')}</li>
+          <li>${L('اضغط مطوّلًا على أيقونة أثر لتصل مباشرة إلى:','Long-press the ATHAR icon to jump straight to:')}</li>
+        </ol>
+        <div class="wg-shortcuts">${[['today','icon-today.webp',L('اليوم','Today')],['quran','icon-quran-3d.webp',L('القرآن','Qur’an')],['salah','icon-prayers-3d.webp',L('الصلاة','Prayers')],['tasbih','icon-tasbih-3d.webp',L('التسبيح','Tasbih')],['widgets','icon-downloads-storage-3d.webp',L('الأدوات','Widgets')]].map(([r,ico,lb])=>`<button type="button" class="wg-sc" data-goto="${r}"><img src="icons3d/${ico}" alt="" width="40" height="40" loading="lazy"><span>${esc(lb)}</span></button>`).join('')}</div>
+        <p class="note" style="margin:8px 0 0">${L('المعاينة أعلاه تُظهر أدوات تطبيق الهاتف القادم. اليوم يمكنك وضع أيقونة أثر واختصاراتها. كل شيء يبقى على جهازك.','The preview above shows the widgets planned for the phone app. Today you can place the ATHAR icon and its shortcuts. Everything stays on your device.')}</p>
       </div>
 
       <div class="card">
@@ -16909,6 +16921,7 @@ SCREENS.widgets=(el)=>{
         </details>
       </div>
 
+      <details class="wg-more" ${cfg.moreOpen?'open':''}><summary class="btn s2 w" style="min-height:48px;margin:4px 0 12px">${L('بطاقات أخرى: الورد، الآية، القبلة، العدّادات','More cards: wird, ayah, Qibla, counters')}</summary>
       <div class="wg-grid">
         <div class="card">
           <b>${L('حلقة الورد / الختمة','Wird / Khatmah ring')}</b>
@@ -16958,13 +16971,14 @@ SCREENS.widgets=(el)=>{
           <b>${L('تذكير صدقة الجمعة','Friday charity reminder')}</b>
           <p class="note" style="margin:6px 0">${isFri?L('اليوم الجمعة — الصدقة من خير الأعمال (لا توجد روابط دفع داخل التطبيق).','It is Friday — charity is a blessed deed (no payment links in app).'):L('يُفعّل التذكير المميّز يوم الجمعة. لا توجد روابط دفع أو جمع تبرعات.','Highlighted on Fridays. No payment or fundraising links.')}</p>
         </div>
-      </div>
+      </div></details>
     </div>`;
 
     el.querySelectorAll('[data-wg-sz]').forEach(b=>b.onclick=()=>{ cfg.size=b.dataset.wgSz; saveCfg(cfg); draw(); });
-    $('[data-wg-sprev]',el).onclick=()=>{ cfg.stackIdx=(cfg.stackIdx-1+stackItems.length)%stackItems.length; saveCfg(cfg); draw(); };
-    $('[data-wg-snext]',el).onclick=()=>{ cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); draw(); };
-    $('[data-wg-spause]',el).onclick=()=>{ cfg.stackPaused=!cfg.stackPaused; saveCfg(cfg); draw(); };
+    { const dm=$('.wg-more',el); if(dm) dm.ontoggle=()=>{ cfg.moreOpen=dm.open; saveCfg(cfg); }; }
+    if($('[data-wg-sprev]',el)) $('[data-wg-sprev]',el).onclick=()=>{ cfg.stackIdx=(cfg.stackIdx-1+stackItems.length)%stackItems.length; saveCfg(cfg); draw(); };
+    if($('[data-wg-snext]',el)) $('[data-wg-snext]',el).onclick=()=>{ cfg.stackIdx=(cfg.stackIdx+1)%stackItems.length; saveCfg(cfg); draw(); };
+    if($('[data-wg-spause]',el)) $('[data-wg-spause]',el).onclick=()=>{ cfg.stackPaused=!cfg.stackPaused; saveCfg(cfg); draw(); };
     el.querySelectorAll('[data-wg-rem]').forEach(b=>b.onclick=()=>{ cfg.activeRem=b.dataset.wgRem; saveCfg(cfg); draw(); });
     el.querySelectorAll('[data-wg-tog]').forEach(c=>c.onchange=()=>{ const k=c.dataset.wgTog; cfg.disabled=c.checked?cfg.disabled.filter(x=>x!==k):Array.from(new Set([...cfg.disabled,k])); saveCfg(cfg); draw(); });
     el.querySelectorAll('[data-wg-up]').forEach(b=>b.onclick=()=>{ const k=b.dataset.wgUp, i=cfg.order.indexOf(k); if(i>0){ [cfg.order[i-1],cfg.order[i]]=[cfg.order[i],cfg.order[i-1]]; saveCfg(cfg); draw(); } });
