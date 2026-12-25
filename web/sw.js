@@ -9,7 +9,7 @@ const RUNTIME_CACHE = 'athar-v4-runtime-v165';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-'];
 
-const SHELL_ASSETS = [
+const CORE_ASSETS = [
   './',
   './index.html',
   './boot.js',
@@ -27,6 +27,23 @@ const SHELL_ASSETS = [
   './icons3d/icon-athar.webp',
   './icons3d/icon-riyad.webp',
   './icons3d/icon-more.webp',
+  './fonts-local.css',
+  './art/art.js',
+  './env-sky.js',
+  './misbaha-shapes.js',
+  './lang-v2.js',
+  './themes.js',
+  './themes-noor.js',
+  './themes-x.js',
+  './share-scheduler.js',
+  './app.js',
+  './adhan.esm.min.js',
+  './prayer-rules.json',
+  './skies-layer.js',
+  './icons/icon-192.png',
+  './icons/icon-180.png'
+];
+const WARM_ASSETS = [
   './icons3d/icon-quran-3d.webp',
   './icons3d/icon-prayers-3d.webp',
   './icons3d/icon-adhkar-3d.webp',
@@ -48,12 +65,8 @@ const SHELL_ASSETS = [
   './icons3d/icon-widgets-3d.webp',
   './icons3d/icon-settings-3d.webp',
   './icons3d/icon-quick-tools-3d.webp',
-  './fonts-local.css',
-  './art/art.js',
-  './env-sky.js',
   './waqf.js',
   './vendor/tz-lookup.js',
-  './misbaha-shapes.js',
   './riyad-social.js',
   './hifz-studio.js',
   './qul/similar.json',
@@ -144,25 +157,15 @@ const SHELL_ASSETS = [
   './art/mosque-city-night.webp',
   './art/mosque-silhouette.webp',
   './art/ramadan-moon.webp',
-  './lang-v2.js',
   './lang-xl.js',
   './chunk-create.js',
   './chunk-people.js',
   './chunk-plans.js',
   './chunk-golden.js',
   './chunk-qtools.js',
-  './chunk-misc.js',
-  './themes.js',
-  './themes-noor.js',
-  './themes-x.js',
-  './share-scheduler.js',
-  './app.js',
-  './adhan.esm.min.js',
-  './prayer-rules.json',
-  './skies-layer.js',
-  './icons/icon-192.png',
-  './icons/icon-180.png',
+  './chunk-misc.js'
 ];
+const SHELL_ASSETS = CORE_ASSETS;
 
 function isPreservedCache(key) {
   return (
@@ -269,4 +272,19 @@ self.addEventListener('fetch', (event) => {
         })
       )
   );
+});
+
+self.addEventListener('message', event => {
+  if (!event.data || event.data.type !== 'athar-warm') return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(RUNTIME_CACHE);
+    for (let i = 0; i < WARM_ASSETS.length; i += 6) {
+      const batch = WARM_ASSETS.slice(i, i + 6);
+      await Promise.allSettled(batch.map(async u => {
+        const existing = await cache.match(u); if (existing) return;
+        const r = await fetch(u); if (r && r.ok) await cache.put(u, r);
+      }));
+    }
+    await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+  })());
 });

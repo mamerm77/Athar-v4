@@ -32,3 +32,15 @@
 - **Living Tree Orphan Recount**: `188 SCREENS / 207 refs / 0 orphans`.
 - **Version**: Kept at `3.39.51 / v165 / build 180`.
 - **State**: Local commit only, nothing pushed/deployed | Hayah untouched | Lock: FREE.
+
+## Brief 189c — P0-1 Precache Trim **FIXED** (Local Only)
+| List | Entries | Files Found | Raw Bytes | Gzip Bytes | % of Old Gzip |
+|---|---:|---:|---:|---:|---:|
+| **Old `SHELL_ASSETS`** | 152 | 150 | `9,917,146` B (`9.46 MB`) | `5,079,664` B (`4.84 MB`) | 100.0% |
+| **New `CORE_ASSETS` (install)** | **32** | 31 | **`2,072,245` B (`1.98 MB`)** | **`736,754` B (`0.70 MB`)** | **14.5%** |
+| **New `WARM_ASSETS` (idle)** | **120** | 119 | **`7,844,901` B (`7.48 MB`)** | **`4,342,910` B (`4.14 MB`)** | **85.5%** |
+
+- `web/sw.js`: install precaches `CORE_ASSETS` only; `message` handler for `{ type: 'athar-warm' }` fetches `WARM_ASSETS` in batches of 6 into `RUNTIME_CACHE` and trims.
+- `web/sw-register.js`: after registration + `load`, once per session (`sessionStorage['athar.warmed']`), skips `saveData`/`2g`, posts `{ type: 'athar-warm' }` via `requestIdleCallback(..., { timeout: 5000 })` (fallback `3000ms`).
+- Version kept at `3.39.51 / v165 / build 180` | `node --check web/sw.js web/sw-register.js web/app.js`: PASS | Orphans: `0` (`188/188`).
+- Nothing pushed or deployed | Hayah untouched | Lock: FREE.
