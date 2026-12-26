@@ -1,0 +1,59 @@
+/* ATHAR button order, stage 1: Qur'an pages. Colours come from page theme tokens only. */
+.mp-dock6{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.mp-dock6 [data-srch],.mp-dock6 [data-rd-srch]{display:none!important}
+#app [data-zoom-cycle]{display:none!important}
+body.ord-dock .navpeek{display:none!important}
+.asbtn{bottom:calc(env(safe-area-inset-bottom) + 96px)!important}
+/* previous / next strip */
+#ord-pn{position:fixed;z-index:11;left:12px;right:12px;max-width:560px;margin:0 auto;bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px;border-radius:22px;background:var(--cardSolid,var(--bg));color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(0,0,0,.45);transition:bottom .2s}
+#ord-pn[hidden]{display:none}
+#ord-pn button{min-height:48px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;cursor:pointer;min-width:0}
+#ord-pn button:disabled{opacity:.42;cursor:default}
+#ord-pn .m{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:center;min-width:0}
+#ord-pn .m .btn{color:var(--accentInk,#fff);background:var(--accent);border-color:transparent}
+#ord-pn .m span.pos{font-size:12.5px;line-height:1.35;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ord-pn .m button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.ord-pn #app .scr{padding-bottom:230px!important}
+.ord-src{display:none!important}
+.ord-row{display:flex;gap:8px;margin:0 0 10px}
+.ord-row .btn{flex:1;min-height:48px}
+/* the same five buttons inside Majeed, Tayiba and the golden mushaf */
+.ordbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px 6px;min-height:60px;border-radius:24px;width:100%}
+.ordbar button{border:0!important;background:transparent!important;color:inherit;font:inherit;min-height:52px;min-width:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:16px;cursor:pointer}
+.ordbar button span{font-size:12px;font-weight:700;line-height:1.2}
+.ordbar button svg{width:20px;height:20px}
+.ordbar button[aria-expanded=true]{background:color-mix(in srgb,currentColor 12%,transparent)!important}
+.ordbar button[aria-pressed=true] svg{fill:currentColor}
+.ordbar button:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+/* Majeed */
+#qmjsheet .ordbar{position:fixed;z-index:46;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;max-width:720px;margin:0 auto;background:var(--q-surface);color:var(--q-ink);border:1px solid var(--q-line);box-shadow:0 12px 32px -14px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
+#qmjsheet.qhide .ordbar{transform:translateY(160%);opacity:0;pointer-events:none}
+#qmjsheet .qbar[data-bar]{display:none;bottom:calc(84px + env(safe-area-inset-bottom));margin-bottom:0;width:calc(100% - 24px);max-width:720px;overflow:visible;padding:10px;border-radius:18px}
+#qmjsheet[data-op=view] .qbar[data-bar],#qmjsheet[data-op=more] .qbar[data-bar]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#qmjsheet .qbar[data-bar] .qgrp{display:contents}
+#qmjsheet .qbar[data-bar] .qdiv,#qmjsheet .qbar[data-bar] [data-a=pp],#qmjsheet .qbar[data-bar] [data-a=bm]{display:none}
+#qmjsheet[data-op=view] .qbar .ord-m,#qmjsheet[data-op=more] .qbar .ord-v{display:none!important}
+#qmjsheet .qbar[data-bar] .ord-l{width:100%;height:auto;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px}
+#qmjsheet .qbar[data-bar] .ord-l::after{content:attr(data-ol);font-size:12px;line-height:1.25;text-align:center}
+#qmjsheet .qbar[data-bar] .ord-wide{grid-column:1/-1}
+/* Tayiba */
+#qtsheet footer.qtplayer{display:block;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
+#qtsheet.qt-hide footer.qtplayer{display:none}
+#qtsheet .qtnow:empty{display:none}
+#qtsheet .ordbar{max-width:720px;margin:0 auto}
+#qtsheet .ordpanel{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;max-width:720px;margin:0 auto;padding:12px;border-radius:18px;background:var(--t-chrome);border:1px solid color-mix(in srgb,var(--t-ink) 18%,transparent);box-shadow:0 12px 32px -14px rgba(0,0,0,.4);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:62vh;overflow:auto}
+#qtsheet .ordpanel .qts,#qtsheet .ordpanel .qtb{width:100%;max-width:none}
+#qtsheet .ordpanel .ordz{grid-column:1/-1;display:flex;gap:8px}
+#qtsheet .ordpanel .ordz .qtb{flex:1}
+#qtsheet .ordpanel .qtsrc{grid-column:1/-1}
+#qtsheet .qtctl:empty{display:none}
+#qtsheet .qtpill{min-width:min(320px,calc(100% - 24px));justify-content:space-between}
+#qtsheet.qt-hide .ordpanel{display:none}
+/* Golden mushaf */
+.gq .ordbar{background:#fff;color:#4b3a22;box-shadow:0 4px 14px #0002;margin-top:8px}
+@media (min-width:900px){#ord-pn{max-width:480px}}
+@media (prefers-reduced-motion:reduce){#ord-pn,#qmjsheet .ordbar{transition:none}}
+/* SANAD keeps clear of the strip and of the golden mushaf's menu button */
+body.ord-pn #snd-fab,body.ord-pn #snd-bub{margin-bottom:22px}
+body:has(#app .gq) #snd-fab.read{margin-top:64px}
+.gq[data-root] [data-rt],.gq[data-root] [data-bt]>div:first-child{padding-inline-end:52px!important}

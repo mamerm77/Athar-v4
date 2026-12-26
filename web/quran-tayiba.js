@@ -215,9 +215,10 @@ function open(ctx,at){
     </div>
     <section class="qttf" data-tf role="region" aria-live="polite" hidden></section>
     <nav class="qtpill" data-pill aria-label="${esc(T('pageOf',{p:''}))}">
-      <button type="button" class="qtb" data-a="nextP" aria-label="${esc(T('nextPage'))}" title="${esc(T('nextPage'))}">${ico(ctx.rtl?'right':'left')}</button>
+      <button type="button" class="qtb" data-a="prevP" aria-label="${esc(T('prevPage'))}" title="${esc(T('prevPage'))}">${ico(ctx.rtl?'right':'left')}</button>
       <span class="qtb qtpg" data-pg aria-live="polite"></span>
-      <button type="button" class="qtb" data-a="prevP" aria-label="${esc(T('prevPage'))}" title="${esc(T('prevPage'))}">${ico(ctx.rtl?'left':'right')}</button>
+      <button type="button" class="qtb" data-a="nextP" aria-label="${esc(T('nextPage'))}" title="${esc(T('nextPage'))}">${ico(ctx.rtl?'left':'right')}</button>
+      <button type="button" class="qtb ord-src" data-a="pagebm" aria-pressed="false" aria-label="${esc(T('bm'))}">${ico('bm')}</button>
       <i aria-hidden="true"></i>
       <button type="button" class="qtb" data-a="zout" aria-label="${esc(T('zoomOut'))}" title="${esc(T('zoomOut'))}">${ico('minus')}</button>
       <button type="button" class="qtb" data-a="zfit" data-zp></button>
@@ -325,7 +326,8 @@ function open(ctx,at){
     $('[data-pg]').textContent=T('pageOf',{p:num(st.page)}); C('pageSel').value=String(st.page); C('juz').value=String(pageJuz(st.page));
     const vs=st.verses; if(vs.length) C('surah').value=String(vs[0].s);
     $('[data-a="prevP"]').disabled=st.page<=1; $('[data-a="nextP"]').disabled=st.page>=604;
-    const pp=$('[data-a="pp"]'); pp.innerHTML=ico(A.playing?'pause':'play'); pp.setAttribute('aria-label',T(A.playing?'pause':'play')); pp.title=T(A.playing?'pause':'play');
+    { const k=pageKey(), q=$('[data-a="pagebm"]'); if(q) q.setAttribute('aria-pressed',String(!!(k&&ctx.isFav(k[0],k[1])))); }
+    const pp=$('[data-a="pp"]'); pp.dataset.on=A.playing?'1':'0'; pp.innerHTML=ico(A.playing?'pause':'play'); pp.setAttribute('aria-label',T(A.playing?'pause':'play')); pp.title=T(A.playing?'pause':'play');
     const now=$('[data-now]'); let line=A.cur?T('verseAt',{s:sname(A.cur[0]),r:ref(A.cur[0],A.cur[1])}):'';
     if(st.loop==='range'&&st.range) line=(line?line+' · ':'')+T('memOn',{s:sname(st.range.s),a:num(st.range.from),b:num(st.range.to),n:num(store.rep)});
     if(A.sleepEnd) line=(line?line+' · ':'')+T('sleepT',{n:num(Math.max(1,Math.ceil((A.sleepEnd-Date.now())/60000)))});
@@ -404,10 +406,13 @@ function open(ctx,at){
       if(e.target.closest('[data-m="go"]')){ const R={s:+q('s').value,from:+q('f').value||1,to:+q('t').value||1,rep:+q('r').value}; shut(); setRange(R); st.sel=[R.s,st.range.from]; playAt(R.s,st.range.from,true); } });
     setTimeout(()=>q('s').focus(),30); }
 
+  /* the bar's bookmark: the chosen ayah, otherwise the first ayah of this page */
+  function pageKey(){ return st.sel||(st.verses.length?[st.verses[0].s,st.verses[0].v]:null); }
   root.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; const a=b.getAttribute('data-a');
     if(a==='nextP') turn(1); else if(a==='prevP') turn(-1);
     else if(a==='zin') zoomAt(1.25); else if(a==='zout') zoomAt(.8); else if(a==='zfit'||a==='zreset') fitPage();
     else if(a==='retry') renderPage();
+    else if(a==='pagebm'){ const k=pageKey(); if(k){ ctx.toggleFav(k[0],k[1]); paint(); toast(ctx.isFav(k[0],k[1])?T('bmOn'):T('bm')); } }
     else if(a==='pp') togglePlay(); else if(a==='prevA') step(-1); else if(a==='nextA') step(1); else if(a==='mem') memDialog();
     else if(st.sel&&a==='cplay'){ const [s,v]=st.sel; if(A.playing&&A.cur&&A.cur[0]===s&&A.cur[1]===v){ A.el.pause(); A.playing=false; paint(); } else playAt(s,v,true); }
     else if(st.sel&&a==='bm'){ ctx.toggleFav(st.sel[0],st.sel[1]); paint(); }
