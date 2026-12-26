@@ -12,6 +12,6 @@ Known limits: reminders follow prayer times (as ATHAR's do) and on the web need 
 
 ## Answers from outside ATHAR (3.40.5)
 
-Order: ATHAR first. Then, with the person's permission, free hadith sources with no AI: HadeethEnc.com (called from the app, no key) and the Dorar hadith search (`web/api/dorar.js`, authentic and good reports only). Last, AI search of listed sites (`web/api/sanad-web.js`), OFF until the owner sets `WEB_ENABLED` and `AI_GATEWAY_API_KEY`; it costs money. Rulings are still refused first.
+Order: ATHAR first. Then, with the person's permission, free hadith sources with no AI: HadeethEnc.com (called from the app, no key). Dorar refused calls from our server (403), so SANAD offers a button that opens Dorar's own search page. Last, AI search of listed sites (`web/api/sanad-web.js`), OFF until the owner sets `WEB_ENABLED` and `AI_GATEWAY_API_KEY`; it costs money. Rulings are still refused first.
 
 Dorar also has a newer official API (tafsir, hadith, aqidah, fiqh, akhlaq) that needs a token requested at dorar.net/en/api-services/request.
