@@ -69,3 +69,6 @@ body.snd-open #snd-scrim{display:none}
 @media (max-height:560px){#snd-panel{height:94dvh}.snd-host.big{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){#snd-fab,#snd-panel,#snd-bub,.snd-glow,.snd-w,.snd-step .snd-dot{transition:none!important;animation:none!important}.snd-glow{outline:3px solid var(--accent)}}
 @media print{#snd-fab,#snd-panel,#snd-bub,#snd-left,#snd-scrim{display:none!important}}
+#toast{z-index:34}
+.snd-raw{display:grid;gap:8px;margin:8px 0;width:100%}
+.snd-raw textarea{width:100%;box-sizing:border-box;font:16px/1.5 ui-monospace,monospace;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);-webkit-user-select:text;user-select:text}
