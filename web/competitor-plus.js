@@ -78,7 +78,7 @@ SCREENS.recite = (el, p = {}) => {
     if (listening) return stop();
     rec = new SR(); rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true;
     rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript + ' '; hear(t); };
-    rec.onerror = e => { ST.textContent = L('تعذّر السماع (', 'Could not listen (') + esc(e.error || '') + L('). يمكنك الضغط على الكلمات.', '). You can tap the words instead.'); stop(); };
+    rec.onerror = e => { ST.textContent = L('تعذّر السماع (', 'Could not listen (') + (e.error || '') + L('). يمكنك الضغط على الكلمات.', '). You can tap the words instead.'); stop(); };
     rec.onend = () => { if (listening && shown < words.length) { try { rec.start(); } catch (e) { stop(); } } };
     try { rec.start(); listening = true; MIC.textContent = L('أستمع… اضغط للإيقاف', 'Listening… tap to stop'); ST.textContent = L('اقرأ من حفظك', 'Recite from memory'); }
     catch (e) { ST.textContent = L('تعذّر بدء الميكروفون.', 'Could not start the microphone.'); } };

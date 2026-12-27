@@ -29,9 +29,11 @@ const loadCatalogue = () => { if (catPromise) return catPromise;
   catPromise = fetch('openiti-catalogue.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(rows => { const core = {}; CAT.forEach(b => core[b.id] = b);
     ALL = rows.map(r => { const c = core[r[0]];
+      const repo = String(r[6] || '');
       const path = r[7].startsWith('/') ? r[7].slice(1) : 'data/' + r[0].split('.')[0] + '/' + r[0] + '/' + r[0] + '.' + r[7];
-      return c || { id:r[0], ar:r[1], en:r[2] || r[1], aAr:r[3], aEn:r[4] || r[3], death:r[5], repo:r[6], path,
-        size: Math.round((r[8] || 0) * 2), ver: r[7].startsWith('/') ? r[7].split('.').slice(-2).join('.') : r[7], cat:'', flags:r[9] || '' }; });
+      if (!/^[A-Za-z0-9_.-]+$/.test(repo) || /\.\.|[?#\\]/.test(path)) return null;
+      return c || { id:r[0], ar:r[1], en:r[2] || r[1], aAr:r[3], aEn:r[4] || r[3], death:r[5], repo, path,
+        size: Math.round((r[8] || 0) * 2), ver: r[7].startsWith('/') ? r[7].split('.').slice(-2).join('.') : r[7], cat:'', flags:r[9] || '' }; }).filter(Boolean);
     ALL.sort((a,b) => (coreIds.has(b.id) - coreIds.has(a.id)) || a.death - b.death || a.ar.localeCompare(b.ar));
     return ALL; });
   return catPromise; };
@@ -39,7 +41,7 @@ const rights = b => L('المصدر: OpenITI','Source: OpenITI') + ' · CC BY-NC
   + ' · <a href="https://github.com/OpenITI/' + esc(b.repo) + '/blob/master/' + esc(b.path) + '" target="_blank" rel="noopener noreferrer">' + L('رابط المصدر','Source link') + '</a>';
 let savedSet = new Set();
 const refreshSaved = async () => { try { const c = await caches.open(CACHE); const ks = await c.keys();
-  savedSet = new Set(ks.map(k => decodeURIComponent(new URL(k.url).searchParams.get('b') || ''))); } catch (e) {} return savedSet; };
+  savedSet = new Set(ks.map(k => new URL(k.url).searchParams.get('b') || '').filter(Boolean)); } catch (e) {} return savedSet; };
 const cacheKey = b => 'https://athar.local/openiti?b=' + encodeURIComponent(b.id);
 async function download(b, onp) { await refreshSaved(); if (savedSet.has(b.id)) return;
   if (dlLeft() <= 0) { const e = new Error('quota'); e.code = 'quota'; throw e; }
@@ -107,7 +109,8 @@ SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60
   draw(); refreshSaved().then(draw);
   loadCatalogue().then(() => { if (el.isConnected) draw(); }).catch(() => { const bn = el.querySelector('[data-oi-banner]');
     if (bn) bn.textContent = L('تعذّر تحميل فهرس كل الكتب؛ المختارة ٦٠ متاحة. تحقق من الاتصال وحاول مجددًا.','Could not load the all-books catalogue; the featured 60 are available. Check connection and retry.'); });
-  el.querySelector('[data-oi-q]').oninput = e => { q = e.target.value; limit = 60; draw(); };
+  let qT = null;
+  el.querySelector('[data-oi-q]').oninput = e => { q = e.target.value; limit = 60; clearTimeout(qT); qT = setTimeout(draw, 220); };
   el.onclick = async e => { const c = e.target.closest('[data-oi-cat]'), f = e.target.closest('[data-oi-fav]'),
       o = e.target.closest('[data-oi-open]'), d = e.target.closest('[data-oi-dl]'), del = e.target.closest('[data-oi-del]'),
       ss = e.target.closest('[data-oi-searchsaved]');
@@ -115,14 +118,15 @@ SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60
     if (c) { cat = c.dataset.oiCat; limit = 60; el.querySelectorAll('[data-oi-cat]').forEach(x=>x.setAttribute('aria-pressed', x===c)); draw(); }
     if (f) { const id = f.dataset.oiFav; st.fav = st.fav.includes(id) ? st.fav.filter(x=>x!==id) : [id,...st.fav]; save(st); draw(); }
     if (o) { const id = o.dataset.oiOpen; st.recent = [{id,at:Date.now()},...st.recent.filter(r=>r.id!==id)].slice(0,12); save(st); go('openitiRead', { id }); }
-    if (d) { const b = byId(d.dataset.oiDl), pr = el.querySelector(`[data-oi-prog="${CSS.escape(b.id)}"]`); d.disabled = true;
+    if (d) { const b = byId(d.dataset.oiDl); if (!b) return; const pr = el.querySelector(`[data-oi-prog="${CSS.escape(b.id)}"]`); d.disabled = true;
       try { await download(b, pc => { if (pr) pr.textContent = num(pc) + '%'; }); draw(); }
       catch (err) { if (pr) pr.textContent = err && err.code === 'quota' ? L('بلغت حد ٦٠ تنزيلًا اليوم؛ يتجدد غدًا','Daily limit of 60 downloads reached; it resets tomorrow') : L('تعذّر التنزيل، حاول مجددًا','Download failed, try again'); d.disabled = false; draw(); const pr2 = el.querySelector(`[data-oi-prog="${CSS.escape(b.id)}"]`); if (pr2 && err && err.code === 'quota') pr2.textContent = L('بلغت حد ٦٠ تنزيلًا اليوم؛ يتجدد غدًا','Daily limit of 60 downloads reached; it resets tomorrow'); } }
     if (del) { await remove(byId(del.dataset.oiDel)); draw(); }
     if (ss) { const box = el.querySelector('[data-oi-savedres]');
-      box.innerHTML = `<input type="search" data-oi-sq placeholder="${L('كلمة أو عبارة داخل الكتب المحفوظة…','Word or phrase in saved books…')}" style="width:100%;min-height:52px"><div data-oi-sres></div>`;
+      box.innerHTML = `<input type="search" data-oi-sq aria-label="${L('ابحث داخل الكتب المحفوظة','Search in saved books')}" placeholder="${L('كلمة أو عبارة داخل الكتب المحفوظة…','Word or phrase in saved books…')}" style="width:100%;min-height:52px"><div data-oi-sres></div>`;
       const inp = box.querySelector('[data-oi-sq]'), res = box.querySelector('[data-oi-sres]'); inp.focus();
-      inp.oninput = async () => { const n = norm(inp.value); if (n.length < 3) { res.innerHTML=''; return; }
+      let sqT = null;
+      inp.oninput = () => { clearTimeout(sqT); sqT = setTimeout(async () => { const n = norm(inp.value); if (n.length < 3) { res.innerHTML=''; return; }
         res.innerHTML = `<p class="note">${L('جارٍ البحث…','Searching…')}</p>`; const hits = [];
         for (const id of savedSet) { const b = byId(id); if (!b) continue;
           try { const paras = parse(await textOf(b));
@@ -130,7 +134,7 @@ SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60
               hits.push({ b, i, t: paras[i].t.slice(0,220), pg: paras[i].pg }); } catch (e) {} }
         res.innerHTML = hits.length ? hits.map(h=>`<div class="card" style="margin-bottom:8px"><b>${esc(L(h.b.ar,h.b.en))}</b> <span class="note">${esc(h.pg||'')}</span>
           <p style="margin:6px 0">${esc(h.t)}…</p><button type="button" class="chip" data-oi-jump="${esc(h.b.id)}|${h.i}" style="min-height:44px">${L('افتح هنا','Open here')}</button></div>`).join('')
-          : `<p class="note">${L('لا نتائج في الكتب المحفوظة','No results in saved books')}</p>`; };
+          : `<p class="note">${L('لا نتائج في الكتب المحفوظة','No results in saved books')}</p>`; }, 300); };
       box.onclick = ev => { const j = ev.target.closest('[data-oi-jump]'); if (!j) return;
         const [id, i] = j.dataset.oiJump.split('|'); go('openitiRead', { id, at:+i }); }; } };
 };
@@ -142,7 +146,7 @@ SCREENS.openitiRead = (el, p = {}) => { const b = byId(p.id);
     return; }
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L(b.ar,b.en), L(b.aAr,b.aEn) + ' · ' + L('ت','d.') + ' ' + num(b.death) + ' ' + L('هـ','AH'))}
   <p class="note" style="margin:0 16px">${rights(b)} · ${mb(b.size)}</p>
-  <div style="margin:12px 14px" class="row"><input type="search" data-oi-rq placeholder="${L('ابحث داخل هذا الكتاب…','Search in this book…')}" style="flex:1;min-height:52px">
+  <div style="margin:12px 14px" class="row"><input type="search" data-oi-rq aria-label="${L('ابحث داخل هذا الكتاب','Search in this book')}" placeholder="${L('ابحث داخل هذا الكتاب…','Search in this book…')}" style="flex:1;min-height:52px">
   <button type="button" class="btn s2 sm" data-oi-toc style="min-height:52px">${L('الفهرس','Contents')}</button></div>
   <div data-oi-rres style="margin:0 14px"></div><div data-oi-body style="margin:0 14px"><p class="note">${L('جارٍ تحميل الكتاب…','Loading book…')}</p></div></div>`;
   const loadBook = () => textOf(b).then(raw => { if (!el.isConnected) return;
@@ -166,22 +170,26 @@ SCREENS.openitiRead = (el, p = {}) => { const b = byId(p.id);
         + `<div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0">
            ${from>0?`<button type="button" class="btn s2" data-oi-prev style="min-height:52px">${L('السابق','Previous')}</button>`:''}
            ${from+PAGE<paras.length?`<button type="button" class="btn" data-oi-next style="min-height:52px">${L('التالي','Next')} · ${num(from+PAGE)} / ${num(paras.length)}</button>`:''}
-           <button type="button" class="btn s2" data-oi-copy style="min-height:52px">${L('انسخ مع الإسناد','Copy with citation')}</button></div>`;
+           <button type="button" class="btn s2" data-oi-copy style="min-height:52px">${L('انسخ مع الإسناد','Copy with citation')}</button>
+           <button type="button" class="btn s2" data-oi-copyplain style="min-height:52px">${L('انسخ النص فقط','Copy text only')}</button></div>`;
       shown = from; st.pos[b.id] = from; save(st); window.scrollTo(0,0);
-      const nx = body.querySelector('[data-oi-next]'), pv = body.querySelector('[data-oi-prev]'), cp = body.querySelector('[data-oi-copy]');
+      const nx = body.querySelector('[data-oi-next]'), pv = body.querySelector('[data-oi-prev]'), cp = body.querySelector('[data-oi-copy]'), cp2 = body.querySelector('[data-oi-copyplain]');
       if (nx) nx.onclick = () => renderChunk(from + PAGE);
       if (pv) pv.onclick = () => renderChunk(Math.max(0, from - PAGE));
       if (cp) cp.onclick = async () => { const txt = slice.filter(x=>!x.h).slice(0,3).map(x=>x.t).join('\n')
         + '\n— ' + L(b.ar,b.en) + '، ' + L(b.aAr,b.aEn) + ' · OpenITI ' + b.id + ' · CC BY-NC-SA 4.0';
-        try { await navigator.clipboard.writeText(txt); cp.textContent = L('تم النسخ ✓','Copied ✓'); } catch (e) {} }; };
+        try { await navigator.clipboard.writeText(txt); cp.textContent = L('تم النسخ ✓','Copied ✓'); } catch (e) {} };
+      if (cp2) cp2.onclick = async () => { const txt = slice.filter(x=>!x.h).slice(0,3).map(x=>x.t).join('\n');
+        try { await navigator.clipboard.writeText(txt); cp2.textContent = L('تم النسخ ✓','Copied ✓'); } catch (e) {} }; };
     renderChunk(Math.floor(start / PAGE) * PAGE);
     const rq = el.querySelector('[data-oi-rq]'), rres = el.querySelector('[data-oi-rres]');
-    rq.oninput = () => { const n = norm(rq.value); if (n.length < 3) { rres.innerHTML=''; return; }
+    let rqT = null;
+    rq.oninput = () => { clearTimeout(rqT); rqT = setTimeout(() => { const n = norm(rq.value); if (n.length < 3) { rres.innerHTML=''; return; }
       const hits = []; for (let i=0;i<paras.length && hits.length<20;i++) if (norm(paras[i].t).includes(n)) hits.push(i);
       rres.innerHTML = hits.length ? hits.map(i=>`<button type="button" class="set-row" data-oi-at="${i}" style="min-height:52px;width:100%;text-align:start">
         <span class="note">${esc(paras[i].pg||'')}</span> ${esc(paras[i].t.slice(0,160))}…</button>`).join('')
         : `<p class="note">${L('لا نتائج','No results')}</p>`;
-      rres.onclick = ev => { const j = ev.target.closest('[data-oi-at]'); if (j) { rres.innerHTML=''; renderChunk(Math.floor(+j.dataset.oiAt / PAGE) * PAGE); } }; };
+      rres.onclick = ev => { const j = ev.target.closest('[data-oi-at]'); if (j) { rres.innerHTML=''; renderChunk(Math.floor(+j.dataset.oiAt / PAGE) * PAGE); } }; }, 220); };
     el.querySelector('[data-oi-toc]').onclick = () => { const heads = paras.map((x,i)=>({x,i})).filter(o=>o.x.h && o.x.h<=2).slice(0,300);
       rres.innerHTML = heads.length ? heads.map(o=>`<button type="button" class="set-row" data-oi-at="${o.i}" style="min-height:48px;width:100%;text-align:start">${esc(o.x.t)}</button>`).join('')
         : `<p class="note">${L('لا فهرس معنون في هذه النسخة','No headed contents in this version')}</p>`;

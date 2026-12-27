@@ -750,7 +750,13 @@
     if (mn) mn.onclick = () => { closeQT(false); openPanel(); };
 
     const si = qtOverlay.querySelector('[data-qt-search]');
-    if (si) si.oninput = () => { qtQuery = si.value; renderQT(); };
+    if (si) si.oninput = () => {
+      const pos = si.selectionStart;
+      qtQuery = si.value;
+      renderQT();
+      const ns = qtOverlay.querySelector('[data-qt-search]');
+      if (ns) { ns.focus(); try { ns.setSelectionRange(pos, pos); } catch (_) {} }
+    };
 
     qtOverlay.querySelectorAll('[data-qt-cat]').forEach(c => {
       c.onclick = () => { qtCat = c.dataset.qtCat; renderQT(); };

@@ -4,8 +4,9 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v226';
-const RUNTIME_CACHE = 'athar-v4-runtime-v226';
+const CACHE_NAME = 'athar-v4-shell-v227';
+const RUNTIME_CACHE = 'athar-v4-runtime-v227';
+const WARM_CACHE = 'athar-v4-warm-v227';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-'];
 
@@ -33,6 +34,7 @@ const CORE_ASSETS = [
   './competitor-plus.js',
   './openiti-plus.js',
   './heritage.js',
+  './competitor-v2.js',
   './sanad-orb.js',
   './icons3d/icon-today.webp',
   './icons3d/icon-quran.webp',
@@ -372,6 +374,7 @@ function isPreservedCache(key) {
   return (
     key === CACHE_NAME ||
     key === RUNTIME_CACHE ||
+    key === WARM_CACHE ||
     PRESERVED_PREFIXES.some((p) => key.startsWith(p)) ||
     (key.startsWith('athar-') && key.includes('-download'))
   );
@@ -446,7 +449,7 @@ self.addEventListener('fetch', (event) => {
           .then((response) => {
             if (response.ok) {
               const copy = response.clone();
-              putRuntime(event.request, copy);
+              event.waitUntil(putRuntime(event.request, copy));
             }
             return response;
           })
@@ -460,9 +463,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response.ok) {
+        if (response.ok && !/\/(openiti|heritage)-catalogue\.json$/.test(url.pathname)) {
           const copy = response.clone();
-          putRuntime(event.request, copy);
+          event.waitUntil(putRuntime(event.request, copy));
         }
         return response;
       })
@@ -479,7 +482,7 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('message', event => {
   if (!event.data || event.data.type !== 'athar-warm') return;
   event.waitUntil((async () => {
-    const cache = await caches.open(RUNTIME_CACHE);
+    const cache = await caches.open(WARM_CACHE);
     for (let i = 0; i < WARM_ASSETS.length; i += 6) {
       const batch = WARM_ASSETS.slice(i, i + 6);
       await Promise.allSettled(batch.map(async u => {
@@ -487,6 +490,5 @@ self.addEventListener('message', event => {
         const r = await fetch(u); if (r && r.ok) await cache.put(u, r);
       }));
     }
-    await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
   })());
 });
