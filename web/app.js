@@ -4441,7 +4441,8 @@ SCREENS["gcat"]=lazyScreen("chunk-golden.js","gcat");
 
 SCREENS["gbook"]=lazyScreen("chunk-golden.js","gbook");
 
-SCREENS["gw2q"]=lazyScreen("chunk-golden.js","gw2q");
+/* these pages live in quran-nav.js and menus.js, which draw them as soon as they load */
+['gw2q','mushafs','mtafsir','mhadith'].forEach(k=>{ SCREENS[k]=el=>{ el.innerHTML='<div class="scr"><p class="note" style="text-align:center;margin-top:30vh" role="status">'+L('جارٍ التحميل…','Loading…')+'</p></div>'; }; });
 
 /* ── Media library: reciters by style, preset playlists, Listen/Watch player, verse-video creator ── */
 
