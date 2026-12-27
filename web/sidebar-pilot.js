@@ -29,45 +29,45 @@
   // ===== SINGLE SOURCE OF TRUTH: CANONICAL ORDER 1-20 =====
   const CANONICAL_20 = [
     { order: 1,  id: 'quran',    route: 'quran',      ar: 'القرآن',           en: 'Quran',             icn: '📖', icon: 'icon-quran-3d.webp',            cat: 'quran',     syn: 'quran koran المصحف القرآن السور' },
-    { order: 2,  id: 'prayers',  route: 'prayers',    ar: 'الصلاة',           en: 'Prayers',           icn: '🕌', icon: 'icon-prayers-3d.webp',          cat: 'prayer',    syn: 'prayer salah adhan iqama iqamah times صلاة أذان إقامة مواقيت in-flight flight airplane' },
-    { order: 3,  id: 'adhkar',   route: 'adhkar',     ar: 'الأذكار',          en: 'Adhkar',            icn: '🌙', icon: 'icon-adhkar-3d.webp',           cat: 'daily',     syn: 'adhkar azkar morning evening أذكار صباح مساء', p: { c: 0 } },
-    { order: 4,  id: 'qibla',    route: 'qibla',      ar: 'القبلة',           en: 'Qibla',             icn: '🧭', icon: 'icon-qibla-3d.webp',            cat: 'prayer',    syn: 'qibla compass kaaba قبلة بوصلة كعبة' },
-    { order: 5,  id: 'tasbih',   route: 'athar',      ar: 'التسبيح',          en: 'Tasbih',            icn: '📿', icon: 'icon-tasbih-3d.webp',           cat: 'daily',     syn: 'tasbih misbaha counter beads تسبيح مسبحة عداد' },
-    { order: 6,  id: 'dua',      route: 'moods',      ar: 'الدعاء والحصن',    en: 'Dua / Hisn',        icn: '🤲', icon: 'icon-dua-hisn-3d.webp',         cat: 'daily',     syn: 'dua hisn fortress supplication دعاء حصن المسلم' },
-    { order: 7,  id: 'khatmah',  route: 'khatmah',    ar: 'الختمة والورد',    en: 'Khatmah / Wird',    icn: '✓',  icon: 'icon-khatmah-3d.webp',          cat: 'quran',     syn: 'khatmah wird plan ختمة ورد خطة' },
-    { order: 8,  id: 'hifz',     route: 'hifzstudio', ar: 'الحفظ والتسميع',   en: 'Hifz',              icn: '🧠', icon: 'icon-hifz-3d.webp',             cat: 'quran',     syn: 'hifz memorize tasmee حفظ تسميع مراجعة' },
-    { order: 9,  id: 'listen',   route: 'audio',      ar: 'الاستماع',         en: 'Listen',            icn: '🎧', icon: 'icon-listen-3d.webp',           cat: 'quran',     syn: 'listen audio reciter mp3 استماع صوت قارئ' },
-    { order: 10, id: 'mushaf',   route: 'reader',     ar: 'المصحف',           en: 'Mushaf',            icn: '🕮', icon: 'icon-mushaf-3d.webp',           cat: 'quran',     syn: 'mushaf reader page مصحف قراءة صفحة' },
-    { order: 11, id: 'calendar', route: 'timetable',  ar: 'التقويم الهجري',   en: 'Calendar / Hijri',  icn: '📅', icon: 'icon-calendar-hijri-3d.webp',   cat: 'prayer',    syn: 'calendar hijri timetable تقويم هجري جدول' },
-    { order: 12, id: 'mosques',  route: 'halal',      p: { kind: 'mosque' }, ar: 'المساجد',          en: 'Mosques',           icn: '📍', icon: 'icon-mosques-3d.webp',          cat: 'prayer',    syn: 'mosque masjid halal barcode nearby مساجد مسجد قريب حلال باركود' },
-    { order: 13, id: 'ramadan',  route: 'ramadan',    ar: 'رمضان',            en: 'Ramadan',           icn: '☪',  icon: 'icon-ramadan-3d.webp',          cat: 'prayer',    syn: 'ramadan fasting suhoor iftar رمضان صيام' },
-    { order: 14, id: 'zakat',    route: 'zakat',      ar: 'الزكاة والعطاء',   en: 'Zakat / Giving',    icn: '💠', icon: 'icon-zakat-3d.webp',            cat: 'prayer',    syn: 'zakat giving charity sadaqah aaoifi nisab زكاة صدقة عطاء نصاب' },
-    { order: 15, id: 'library',  route: 'library',    ar: 'المكتبة',          en: 'Library',           icn: '📚', icon: 'icon-library-3d.webp',          cat: 'learn',     syn: 'library books مكتبة كتب' },
-    { order: 16, id: 'hadith',   route: 'hadith',     ar: 'الحديث',           en: 'Hadith',            icn: '📜', icon: 'icon-hadith-3d.webp',           cat: 'learn',     syn: 'hadith sunnah bukhari حديث سنة بخاري' },
-    { order: 17, id: 'riyad',    route: 'riyad',      ar: 'رياض المسلم',      en: 'Riyad',             icn: '🌿', icon: 'icon-riyad-3d.webp',            cat: 'community', syn: 'riyad community social رياض المسلم مجتمع', badge: 'gated' },
-    { order: 18, id: 'sanad',    route: 'sanad',      ar: 'سند والدليل',      en: 'SANAD / Guide',     icn: '✦',  icon: 'icon-guide-sanad-3d.webp',      cat: 'learn',     syn: 'sanad guide assistant help سند دليل مساعد' },
-    { order: 19, id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
-    { order: 20, id: 'settings', route: 'settings',   ar: 'الإعدادات',        en: 'Settings',          icn: '⚙',  icon: 'icon-settings-3d.webp',         cat: 'tools',     syn: 'settings language theme إعدادات لغة مظهر' }
+    { order: 2,  id: 'tafsir',   route: 'mtafsir',    ar: 'التفسير',          en: 'Tafsir',            icn: '', icon: 'r-tafsir.webp',                cat: 'quran',     syn: 'tafsir meaning explanation تفسير معنى شرح الميسر' },
+    { order: 3,  id: 'hadith',   route: 'mhadith',    ar: 'الحديث',           en: 'Hadith',            icn: '', icon: 'icon-hadith-3d.webp',          cat: 'learn',     syn: 'hadith sunnah bukhari حديث سنة بخاري مسلم' },
+    { order: 4,  id: 'qiraat',   route: 'qiraat',     ar: 'القراءات',         en: 'Qira’at',           icn: '', icon: 'r-qiraat.webp',                cat: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش' },
+    { order: 5,  id: 'prayers',  route: 'prayers',    ar: 'الصلاة',           en: 'Prayers',           icn: '🕌', icon: 'r-prayers.webp',          cat: 'prayer',    syn: 'prayer salah adhan iqama iqamah times صلاة أذان إقامة مواقيت in-flight flight airplane' },
+    { order: 6,  id: 'adhkar',   route: 'adhkar',     ar: 'الأذكار',          en: 'Adhkar',            icn: '🌙', icon: 'icon-adhkar-3d.webp',           cat: 'daily',     syn: 'adhkar azkar morning evening أذكار صباح مساء', p: { c: 0 } },
+    { order: 7,  id: 'qibla',    route: 'qibla',      ar: 'القبلة',           en: 'Qibla',             icn: '🧭', icon: 'icon-qibla-3d.webp',            cat: 'prayer',    syn: 'qibla compass kaaba قبلة بوصلة كعبة' },
+    { order: 8,  id: 'tasbih',   route: 'athar',      ar: 'التسبيح',          en: 'Tasbih',            icn: '📿', icon: 'icon-tasbih-3d.webp',           cat: 'daily',     syn: 'tasbih misbaha counter beads تسبيح مسبحة عداد' },
+    { order: 9,  id: 'dua',      route: 'moods',      ar: 'الدعاء والحصن',    en: 'Dua / Hisn',        icn: '🤲', icon: 'r-moods.webp',         cat: 'daily',     syn: 'dua hisn fortress supplication دعاء حصن المسلم' },
+    { order: 10, id: 'khatmah',  route: 'khatmah',    ar: 'الختمة والورد',    en: 'Khatmah / Wird',    icn: '✓',  icon: 'icon-khatmah-3d.webp',          cat: 'quran',     syn: 'khatmah wird plan ختمة ورد خطة' },
+    { order: 11, id: 'hifz',     route: 'hifzstudio', ar: 'الحفظ والتسميع',   en: 'Hifz',              icn: '🧠', icon: 'icon-hifz-3d.webp',             cat: 'quran',     syn: 'hifz memorize tasmee حفظ تسميع مراجعة' },
+    { order: 12, id: 'listen',   route: 'audio',      ar: 'الاستماع',         en: 'Listen',            icn: '🎧', icon: 'icon-listen-3d.webp',           cat: 'quran',     syn: 'listen audio reciter mp3 استماع صوت قارئ' },
+    { order: 13,id: 'mushaf',   route: 'reader',     ar: 'المصحف',           en: 'Mushaf',            icn: '🕮', icon: 'icon-mushaf-3d.webp',           cat: 'quran',     syn: 'mushaf reader page مصحف قراءة صفحة' },
+    { order: 14,id: 'calendar', route: 'timetable',  ar: 'التقويم الهجري',   en: 'Calendar / Hijri',  icn: '📅', icon: 'icon-calendar-hijri-3d.webp',   cat: 'prayer',    syn: 'calendar hijri timetable تقويم هجري جدول' },
+    { order: 15,id: 'mosques',  route: 'halal',      p: { kind: 'mosque' }, ar: 'المساجد',          en: 'Mosques',           icn: '📍', icon: 'icon-masjid.webp',          cat: 'prayer',    syn: 'mosque masjid halal barcode nearby مساجد مسجد قريب حلال باركود' },
+    { order: 16,id: 'ramadan',  route: 'ramadan',    ar: 'رمضان',            en: 'Ramadan',           icn: '☪',  icon: 'icon-ramadan-3d.webp',          cat: 'prayer',    syn: 'ramadan fasting suhoor iftar رمضان صيام' },
+    { order: 17,id: 'zakat',    route: 'zakat',      ar: 'الزكاة والعطاء',   en: 'Zakat / Giving',    icn: '💠', icon: 'icon-zakat-3d.webp',            cat: 'prayer',    syn: 'zakat giving charity sadaqah aaoifi nisab زكاة صدقة عطاء نصاب' },
+    { order: 18,id: 'library',  route: 'library',    ar: 'المكتبة',          en: 'Library',           icn: '📚', icon: 'r-library.webp',          cat: 'learn',     syn: 'library books مكتبة كتب' },
+    { order: 19,id: 'riyad',    route: 'riyad',      ar: 'رياض المسلم',      en: 'Riyad',             icn: '🌿', icon: 'icon-riyad-3d.webp',            cat: 'community', syn: 'riyad community social رياض المسلم مجتمع', badge: 'gated' },
+    { order: 20,id: 'sanad',    route: 'sanad',      ar: 'سند والدليل',      en: 'SANAD / Guide',     icn: '✦',  icon: 'icon-guide-sanad-3d.webp',      cat: 'learn',     syn: 'sanad guide assistant help سند دليل مساعد' },
+    { order: 21,id: 'widgets',  route: 'widgets',    ar: 'الودجات والتنزيلات', en: 'Widgets / Downloads', icn: '▣', icon: 'icon-downloads-storage-3d.webp', cat: 'tools',     syn: 'widgets downloads offline ودجات تنزيلات أوفلاين' },
+    { order: 22,id: 'settings', route: 'settings',   ar: 'الإعدادات',        en: 'Settings',          icn: '⚙',  icon: 'icon-settings-3d.webp',         cat: 'tools',     syn: 'settings language theme إعدادات لغة مظهر' }
   ];
 
   // Additional tools completing the 36-tool + 1-entry + 6-UI = 43 distinct data-icon inventory
   const EXTRA_TOOLS = [
     // Quran & Hifz extras (4 -> total 10 with quran,mushaf,khatmah,hifz,listen,tafsir,translation,qiraat,fawasil,ocr-align)
-    { id: 'majeed',      route: 'majeed',  ar: 'القرآن المجيد',     en: 'Quran Majeed',      icn: '📖', icon: 'icon-mushaf-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'majeed mushaf مجيد مصحف' },
-    { id: 'tayiba',      route: 'tayiba',  ar: 'قرآن طيبة',        en: 'Quran Tayiba',      icn: '📖', icon: 'icon-continue-quran.webp',       cat: 'quran',     sec: 'quran',     syn: 'tayiba mushaf طيبة مصحف' },
-    { id: 'tafsir',      route: 'qtafsir',   ar: 'التفسير',           en: 'Tafsir',           icn: '📜', icon: 'icon-tafsir-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'tafsir meaning تفسير معنى' },
-    { id: 'translation', route: 'wbw',       ar: 'الترجمة والكلمات',   en: 'Translation',      icn: '🌐', icon: 'icon-translation-3d.webp',       cat: 'quran',     sec: 'quran',     syn: 'translation word by word ترجمة كلمة' },
-    { id: 'qiraat',      route: 'qiraat',    ar: 'القراءات',  en: 'Qira’at',  icn: '📚', icon: 'icon-qiraat-3d.webp',            cat: 'quran',     sec: 'quran',     syn: 'qiraat riwaya warsh قراءات رواية ورش', badge: null },
-    { id: 'fawasil',     route: 'fawasil',   ar: 'الفواصل والعلامات', en: 'Fawasil',          icn: '🔖', icon: 'icon-fawasil-3d.webp',           cat: 'quran',     sec: 'quran',     syn: 'fawasil bookmark ribbon فواصل علامة' },
-    { id: 'ocr-align',   route: 'qalign',    ar: 'المسح الضوئي OCR',  en: 'OCR Align',        icn: '⌁',  icon: 'icon-ocr-align-3d.webp',         cat: 'tools',     sec: 'quran',     syn: 'ocr scan align مسح ضوئي' },
+    { id: 'majeed',      route: 'majeed',  ar: 'القرآن المجيد',     en: 'Quran Majeed',      icn: '📖', icon: 'icon-q-continue.webp',            cat: 'quran',     sec: 'quran',     syn: 'majeed mushaf مجيد مصحف' },
+    { id: 'tayiba',      route: 'tayiba',  ar: 'قرآن طيبة',        en: 'Quran Tayiba',      icn: '📖', icon: 'r-tayiba.webp',       cat: 'quran',     sec: 'quran',     syn: 'tayiba mushaf طيبة مصحف' },
+    { id: 'translation', route: 'wbw',       ar: 'الترجمة والكلمات',   en: 'Translation',      icn: '🌐', icon: 'r-wbw.webp',       cat: 'quran',     sec: 'quran',     syn: 'translation word by word ترجمة كلمة' },
+    { id: 'fawasil',     route: 'fawasil',   ar: 'الفواصل والعلامات', en: 'Fawasil',          icn: '🔖', icon: 'r-fawasil.webp',           cat: 'quran',     sec: 'quran',     syn: 'fawasil bookmark ribbon فواصل علامة' },
+    { id: 'ocr-align',   route: 'qalign',    ar: 'المسح الضوئي OCR',  en: 'OCR Align',        icn: '⌁',  icon: 'r-qalign.webp',         cat: 'tools',     sec: 'quran',     syn: 'ocr scan align مسح ضوئي' },
     // Prayer & Daily extra (1 -> giving)
-    { id: 'giving',      route: 'zakat',     ar: 'العطاء والصدقة',    en: 'Giving',           icn: '💚', icon: 'icon-giving-3d.webp',            cat: 'prayer',    sec: 'prayer',    syn: 'giving charity sadaqah عطاء صدقة', p: { tab: 'giving' } },
+    { id: 'giving',      route: 'zakat',     ar: 'العطاء والصدقة',    en: 'Giving',           icn: '💚', icon: 'r-gsadaqa.webp',            cat: 'prayer',    sec: 'prayer',    syn: 'giving charity sadaqah عطاء صدقة', p: { tab: 'giving' } },
     // Learn extras (5 -> seerah,tajweed,arabic,kids,trace-writing)
-    { id: 'seerah',        route: 'library', ar: 'السيرة النبوية',    en: 'Seerah',           icn: '🌙', icon: 'icon-seerah-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'seerah biography سيرة نبوية', p: { tab: 'seerah' } },
-    { id: 'tajweed',       route: 'tajweed', ar: 'التجويد',           en: 'Tajweed',          icn: '🎶', icon: 'icon-tajweed-3d.webp',           cat: 'learn',     sec: 'learn',     syn: 'tajweed rules تجويد أحكام' },
-    { id: 'arabic',        route: 'qaida',   ar: 'العربية',           en: 'Arabic',           icn: 'ع',  icon: 'icon-arabic-3d.webp',            cat: 'learn',     sec: 'learn',     syn: 'arabic language عربية', p: { tab: 'arabic' } },
-    { id: 'kids',          route: 'kids',    ar: 'الأطفال',           en: 'Kids',             icn: '☆',  icon: 'icon-kids-3d.webp',              cat: 'learn',     sec: 'learn',     syn: 'kids children qaida أطفال قاعدة' },
-    { id: 'trace-writing', route: 'trace',   ar: 'التتبّع والخط',     en: 'Trace Writing',    icn: '✎',  icon: 'icon-trace-writing-3d.webp',     cat: 'learn',     sec: 'learn',     syn: 'trace writing calligraphy تتبع خط' },
+    { id: 'seerah',        route: 'library', ar: 'السيرة النبوية',    en: 'Seerah',           icn: '🌙', icon: 'r-seerah.webp',            cat: 'learn',     sec: 'learn',     syn: 'seerah biography سيرة نبوية', p: { tab: 'seerah' } },
+    { id: 'tajweed',       route: 'tajweed', ar: 'التجويد',           en: 'Tajweed',          icn: '🎶', icon: 'r-tajweed.webp',           cat: 'learn',     sec: 'learn',     syn: 'tajweed rules تجويد أحكام' },
+    { id: 'arabic',        route: 'qaida',   ar: 'العربية',           en: 'Arabic',           icn: 'ع',  icon: 'r-qaida.webp',            cat: 'learn',     sec: 'learn',     syn: 'arabic language عربية', p: { tab: 'arabic' } },
+    { id: 'kids',          route: 'kids',    ar: 'الأطفال',           en: 'Kids',             icn: '☆',  icon: 'r-kids.webp',              cat: 'learn',     sec: 'learn',     syn: 'kids children qaida أطفال قاعدة' },
+    { id: 'trace-writing', route: 'trace',   ar: 'التتبّع والخط',     en: 'Trace Writing',    icn: '✎',  icon: 'r-atrace.webp',     cat: 'learn',     sec: 'learn',     syn: 'trace writing calligraphy تتبع خط' },
     // Life & Community extras (5 -> dawah,channels,family-elder,group-khatmah,downloads-storage)
     { id: 'dawah',             route: 'dawah',     ar: 'الدعوة والتعريف',      en: 'Dawah',      icn: '✦',  icon: 'icon-dawah-3d.webp',             cat: 'community', sec: 'community', syn: 'dawah share دعوة', badge: 'gated' },
     { id: 'channels',          route: 'riyad',     ar: 'القنوات (قريبًا)',     en: 'Channels (soon)',   icn: '📺', icon: 'icon-channels-3d.webp',          cat: 'community', sec: 'community', syn: 'channels video قنوات', badge: 'gated', p: { tab: 'channels' } },
@@ -702,7 +702,7 @@
         </div>
 
         <section data-qt-sec="canonical">
-          <div class="qt-sec-head"><h3 class="qt-sec-title">${t('الأدوات الرئيسية (١–٢٠)', 'Canonical Tools (1–20)')}</h3></div>
+          <div class="qt-sec-head"><h3 class="qt-sec-title">${t('القوائم الرئيسية', 'Main menus')}</h3></div>
           <div class="qt-grid" data-qt-canonical="1">
             ${canonFiltered.map(it => mkTile(it, { showPin: true, includeOrder: true })).join('')}
           </div>

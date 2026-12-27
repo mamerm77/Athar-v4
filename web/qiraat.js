@@ -129,7 +129,8 @@ function mp3q(rw) { if (!MPQ.has(rw)) MPQ.set(rw, fetch(`https://www.mp3quran.ne
 S.qr = S.qr || { r: 'warsh', s: 1, size: 26, bk: {}, mt: {}, path: {}, lib: {}, study: {} }; const Q = S.qr; ['bk', 'mt', 'path', 'lib', 'study'].forEach(k => Q[k] = (Q[k] && typeof Q[k] === 'object' && !Array.isArray(Q[k])) ? Q[k] : {});
 
 /* ── hub ── */
-const tile = (goto, p, icon, t, sub) => `<button type="button" class="card tap row" data-goto="${goto}" data-p='${esc(JSON.stringify(p || {}))}' style="width:100%;text-align:start;margin-bottom:10px">${ic(icon, 22)}<div class="grow"><b>${t}</b><div class="note">${sub}</div></div><span class="flip">${ic('chev', 18)}</span></button>`;
+const X3 = (g, i) => (window.__AX && window.__AX.R3D && window.__AX.R3D[g]) ? window.__AX.r3d(g, 52) : ic(i, 22);
+const tile = (goto, p, icon, t, sub) => `<button type="button" class="card tap row" data-goto="${goto}" data-p='${esc(JSON.stringify(p || {}))}' style="width:100%;text-align:start;margin-bottom:10px">${X3(goto, icon)}<div class="grow"><b>${t}</b><div class="note">${sub}</div></div><span class="flip">${ic('chev', 18)}</span></button>`;
 SCREENS.qiraat = el => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('الجامع للقراءات العشر', 'The Ten Qiraʾat'), L('القراءات العشر المتواترة ورواتها العشرون', 'The ten mutawatir readings and their twenty rawis'))}
   <div class="eyebrow" style="margin:4px 0 8px">${L('القرّاء العشرة', 'The ten readers')}</div>
@@ -918,8 +919,9 @@ SCREENS.qpages = (el, p) => {
    <p class="note" style="margin-top:8px">${L('اسحب يمينًا أو يسارًا لتقليب الصفحات. المس آية لتقارنها أو تستمع إليها. السطور مستخرجة من ملفات المجمع ومطابقة لها، وليست صور الطبعة الورقية.', 'Swipe to turn pages. Tap an ayah to compare it or listen. The lines are rebuilt from the Complex’s data and checked against it; they are not pictures of the printed edition.')}</p>${DRAFT()}</div>`;
   let pg = 1;
   el.querySelectorAll('[data-qpr]').forEach(b => b.onclick = () => go('qpages', { r: b.dataset.qpr }, false));
-  pageData(r).then(d => {
+  Promise.all([pageData(r), p.s && p.v ? chunk(+p.s).catch(() => 0) : 0]).then(([d, C]) => {
     pg = +p.pg || 0;
+    if (!pg && C) { const o = C.h.indexOf(+p.v); if (o >= 0) pg = pageOfNum(d, d.n0[+p.s - 1] + o); }
     if (!pg && p.s) pg = pageOfNum(d, d.n0[Math.min(114, Math.max(1, +p.s)) - 1]);
     if (!pg) pg = Q.pg[r] || 1;
     pg = Math.min(d.pg.length, Math.max(1, pg)); draw();

@@ -70,3 +70,21 @@ body.ord-dockup #app [data-folio]{visibility:hidden}
 #app input[type=time].chip,#app .chip>input[type=time]{min-height:44px}
 #app .gq .ghead{padding-inline-end:52px}
 #app .fs-today{overflow-x:clip}
+
+/* one "Go to" window for every mushaf */
+.qnv{display:grid;gap:12px}.qnv-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qnv-f{display:grid;gap:4px;font-size:13px;color:var(--ink2)}.qnv-f .field{min-height:48px;font-size:16px;color:var(--ink);background:var(--cardSolid);width:100%;margin:0;text-overflow:ellipsis}
+.qnv input.field{min-height:48px;font-size:16px;margin:0;background:var(--cardSolid);color:var(--ink)}
+.qnv-l{max-height:34dvh;overflow:auto;background:var(--cardSolid);border:1px solid var(--line);border-radius:16px;padding:0 12px;overscroll-behavior:contain}.qnv-l .li{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}.qnv-l .li:last-child{border-bottom:0}.qnv-l .li.on b{color:var(--accent)}.qnv-l .note{margin:0;color:var(--ink2);white-space:nowrap}
+.qnv-n{min-width:28px;text-align:center;color:var(--accent);font-weight:600}
+.qnv-side{margin:0 0 12px}.qnv-side .chip{min-height:44px}
+.qnv-hit{background:color-mix(in srgb,var(--accent) 18%,transparent);border-radius:8px}
+body .sheet .qnv-l button.li{background:transparent!important;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0}
+.qnv-m{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:var(--cardSolid);color:var(--ink);text-align:start;cursor:pointer}.qnv-m .grow{display:grid}.qnv-m .note{margin:0;font-size:13px}.qnv-m .chip{pointer-events:none}
+.qnv-ms .eyebrow{margin:8px 4px 0}.qnv-r{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--cardSolid)}.qnv-r.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.qnv-r .chip{flex:0 0 auto;min-height:44px;white-space:normal;max-width:44%}
+.qnv-o{flex:1;min-width:0;display:grid;gap:3px;background:none;border:0;padding:0;color:var(--ink);text-align:start;font:inherit;cursor:pointer}.qnv-o .note{margin:0;font-size:13px;color:var(--ink2)}.qnv-st{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2)}.qnv-st.ok{color:var(--accent);font-weight:600}.qnv-st svg{flex:0 0 auto}
+.qnv-o .prog{display:block;height:6px;margin-top:4px}
+/* 3D icons in More and the main menus */
+.tile.t3{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:11px 5px 10px;min-height:112px;text-align:center}
+.tile.t3 .r3{width:58px;height:58px;flex:none;object-fit:contain}
+.tile.t3 span{font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+.card.tap .r3{flex:none;object-fit:contain}
