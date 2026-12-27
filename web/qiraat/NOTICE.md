@@ -23,3 +23,6 @@
 
 Recitations are not stored here: they stream from mp3quran.net and EveryAyah. Ayah timings come live from mp3quran.net's `ayat_timing` service, which publishes no terms.
 Biographies of the readers and the study path in `qiraat.js` are drafts by the ATHAR team awaiting scholar review.
+
+## Drawn pages of the New Madinah Mushaf (web/packs/hafs-lines)
+Each file is one page drawn from the King Fahd Glorious Qur'an Printing Complex page fonts (QPC V2, via QUL, qul.tarteel.ai), placed on the lines of the print. The words are not altered. The fonts and the text remain the property of the Complex.

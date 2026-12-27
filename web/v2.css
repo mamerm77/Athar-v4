@@ -1338,3 +1338,9 @@ html[dir="rtl"] .wg-szchips{-webkit-mask-image:linear-gradient(270deg,#000 88%,t
 /* Brief 3.39.66: Headings & ayah safety rules */
 #app h2,#app h3{font-family:var(--hfont,var(--display))}
 .card .q,.card .ayah,.q,.ayah{font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Amiri',serif}
+
+/* 3.49 the words alone, edge to edge: no app border, no corner ornaments; the print's own frame is an option */
+[data-root].mp-clear .mp-page{border:0!important;padding:0!important;box-shadow:none!important;background-image:none!important;left:2px!important;right:2px!important}
+[data-root].mp-clear .mp-page .pg{border:0!important;padding:0!important;border-radius:0!important;background:none!important}
+[data-root].mp-clear .mp-corner{display:none!important}
+[data-root].mp-clear .mp-page img{object-fit:contain!important;max-width:none}
