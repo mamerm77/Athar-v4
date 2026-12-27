@@ -88,3 +88,6 @@ body .sheet .qnv-l button.li{background:transparent!important;border-radius:0;ba
 .tile.t3 .r3{width:58px;height:58px;flex:none;object-fit:contain}
 .tile.t3 span{font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
 .card.tap .r3{flex:none;object-fit:contain}
+/* "next" arrows reuse the back glyph: mirrored in left-to-right, as drawn in right-to-left */
+.flip-next{display:inline-block;transform:scaleX(-1)}
+html[dir=rtl] .flip-next{transform:none}
