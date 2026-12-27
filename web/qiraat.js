@@ -169,10 +169,18 @@ SCREENS.qimam = (el, p) => {
 /* ── reader ── */
 function riwPicker(r, attr) { return `<div class="chips" style="flex-wrap:wrap">${R7.map(k => `<button type="button" class="chip ${k === r ? 'on' : ''}" ${attr}="${k}" aria-pressed="${k === r}">${RSHORT(k)}</button>`).join('')}</div>`; }
 function surahSelect(s, attr) { const D = window.QURAN_DATA || []; return `<select class="field" ${attr} aria-label="${L('السورة', 'Surah')}" style="margin-bottom:10px">${Array.from({ length: 114 }, (_, i) => `<option value="${i + 1}" ${i + 1 === +s ? 'selected' : ''}>${num(i + 1)}. ${esc(SNM(i + 1))}</option>`).join('')}</select>`; }
+/* differences shown while reading: each word that this riwayah reads differently from the chosen one is tinted and underlined; touch it for all its forms */
+const dfBase = r => { const b = Q.df && Q.df[r]; return b && b !== r && (b === 'all' || b === 'off' || R7.includes(b)) ? b : r === 'hafs' ? 'all' : 'hafs'; };
+const dfWord = (C, o, r, b) => { const c = C.d[o]; if (!c || b === 'off') return ''; const k = R7.indexOf(r), g = i => c[i] || '.'; if (b === 'all') { const z = R7.map((_, i) => g(i)).join(''); return z.includes('f') ? 'f' : z.includes('h') ? 'h' : ''; } const j = R7.indexOf(b), F = C.f[o], t = i => F[1][i] === '-' ? '-' : F[0][+F[1][i]];
+  if (b === 'hafs') return g(k) === '.' ? '' : g(k); if (t(k) === t(j) || (g(k) === g(j) && skey(t(k)) === skey(t(j)))) return ''; return g(k) === 'f' || g(j) === 'f' ? 'f' : g(k) === 'h' || g(j) === 'h' ? 'h' : ''; };
+const dfCss = () => { if (document.getElementById('qdf')) return; const e = document.createElement('style'); e.id = 'qdf'; e.textContent = '.qdf{border-radius:6px;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em}.qdf.f{background:rgba(214,120,30,.24);text-decoration-color:#c2620e}.qdf.h{background:rgba(40,120,160,.18);text-decoration-color:#2b7ea3;text-decoration-style:dotted}.qdf-b{margin:0 0 10px;padding:10px 12px}.qdf-b select{min-height:44px;margin:0;flex:1;min-width:0}.qdf-k{display:inline-block;padding:0 8px;border-radius:6px;margin-inline-end:4px}'; document.head.appendChild(e); };
+const dfBar = r => { dfCss(); const b = dfBase(r); return `<div class="card noshx qdf-b"><div class="row" style="gap:10px;align-items:center"><label for="qdfs" style="flex:none;font-size:14px">${L('أظهر الفروق عن', 'Show differences from')}</label><select id="qdfs" class="field" data-qdf><option value="off" ${b === 'off' ? 'selected' : ''}>${L('لا تظهر الفروق', 'Do not show')}</option><option value="all" ${b === 'all' ? 'selected' : ''}>${L('كل الروايات السبع', 'All seven riwayat')}</option>${R7.filter(k => k !== r).map(k => `<option value="${k}" ${b === k ? 'selected' : ''}>${RNAME(k)}</option>`).join('')}</select></div>${b === 'off' ? '' : `<p class="note" style="margin:8px 0 0"><span data-qdfn></span> <span class="qdf f qdf-k">${L('كلمة تُقرأ بوجه آخر', 'another reading')}</span><span class="qdf h qdf-k">${L('همز أو تسهيل', 'hamzah or easing')}</span> ${L('المس الكلمة لترى أوجهها. فروق الأداء كالإمالة والإدغام وصلة الميم لا تُظلَّل.', 'Touch a word to see its forms. Differences of delivery, such as imalah, idgham and silah, are not marked.')}</p>`}</div>`; };
+const dfWire = (el, r, again) => { const s = $('[data-qdf]', el); if (s) s.onchange = () => { Q.df = Q.df || {}; Q.df[r] = s.value; save(); again(); }; };
+const dfCount = (el, r, n, page) => { const e = $('[data-qdfn]', el), b = dfBase(r), w = page ? L('هذه الصفحة', 'this page') : L('هذه السورة', 'this surah'); if (e) e.textContent = b === 'all' ? L(`الكلمات المختلف فيها في ${w}: ${num(n)}.`, `Differing words on ${w}: ${n}.`) : n ? L(`الكلمات التي تختلف عن ${RSHORT(b)} في ${w}: ${num(n)}.`, `Words that differ from ${RSHORT(b)} on ${w}: ${n}.`) : L(`لا كلمة تختلف عن ${RSHORT(b)} في ${w}.`, `No word differs from ${RSHORT(b)} on ${w}.`); };
 SCREENS.qread = (el, p) => {
   const r = R7.includes(p.r) ? p.r : (Q.r || 'warsh'), s = +(p.s || Q.s || 1); Q.r = r; Q.s = s; save();
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('رواية ', 'Riwayah: ') + RNAME(r), L('نص مجمع الملك فهد · تُعدّ الآيات بعدّ الرواية', 'King Fahd Complex text · ayahs numbered in the riwayah’s own count'))}
-   ${riwPicker(r, 'data-qrr')}${ensureSel(s)}
+   ${riwPicker(r, 'data-qrr')}${ensureSel(s)}${dfBar(r)}
    <div class="between" style="margin-bottom:8px"><span class="note">${L('حجم الخط', 'Text size')}</span><span class="row" style="gap:6px"><button type="button" class="chip" data-qsz="-2" aria-label="${L('تصغير', 'Smaller')}">A−</button><button type="button" class="chip" data-qsz="2" aria-label="${L('تكبير', 'Larger')}">A+</button><button type="button" class="chip" data-goto="qpages" data-p='{"r":"${r}","s":${s}}' aria-label="${L('عرض الصفحات', 'Page view')}">${ic('book', 14)}</button><button type="button" class="chip" data-qfol aria-label="${L('تلاوة السورة مع المتابعة', 'Play the surah and follow along')}">${ic('headphones', 14)}</button><button type="button" class="chip" data-qopt aria-label="${L('خيارات القراءة', 'Reading options')}">${ic('settings', 14)}</button></span></div>
    <div data-qbody>${loading()}</div>${nowBar()}<p class="note">${L('المس آية لتقارنها بالروايات الأخرى أو تستمع إليها.', 'Tap an ayah to compare it with the other riwayat or to listen.')}</p>${DRAFT()}</div>`;
   function ensureSel(s) { return `<div data-qsel>${surahSelect(s, 'data-qs')}</div>`; }
@@ -180,17 +188,18 @@ SCREENS.qread = (el, p) => {
   function wire() { const sel = $('[data-qs]', el); if (sel) sel.onchange = () => go('qread', { r, s: +sel.value }, false); }
   el.querySelectorAll('[data-qrr]').forEach(b => b.onclick = () => go('qread', { r: b.dataset.qrr, s }, false));
   el.querySelectorAll('[data-qsz]').forEach(b => b.onclick = () => { Q.size = Math.max(18, Math.min(44, (Q.size || 26) + +b.dataset.qsz)); save(); const bd = $('[data-qbody] .qtext', el); if (bd) bd.style.fontSize = Q.size + 'px'; });
-  $('[data-qopt]', el).onclick = () => readOpts(() => go('qread', { r, s }, false));
+  $('[data-qopt]', el).onclick = () => readOpts(() => go('qread', { r, s }, false)); dfWire(el, r, () => go('qread', { r, s }, false));
   $('[data-qfol]', el).onclick = () => folSheet(r, s);
   chunk(s).then(C => {
-    const A = riwAyahs(C, r); let h = '';
+    const A = riwAyahs(C, r), DB = dfBase(r); let h = '', dn = 0; const wd = w => { const k = dfWord(C, w.o, r, DB); if (!k) return esc(w.t); dn++; return `<span class="qdf ${k}" data-dw="${w.o}" role="button" tabindex="0">${esc(w.t)}</span>`; };
     if (A.has(0)) h += `<p style="text-align:center;margin:4px 0 14px;opacity:.9">${A.get(0).map(w => esc(w.t + w.mk)).join(' ')}</p>`;
-    h += [...A.entries()].filter(([a]) => a > 0).map(([a, W]) => `<span data-qa="${a}" data-o="${W[0].o}" data-h="${C.h[W[0].o] || a}" role="button" tabindex="0" style="cursor:pointer;border-radius:6px;${Q.bm[bmKey(r, s, a)] ? 'background:' + bmBg(Q.bm[bmKey(r, s, a)].c) : ''}">${W.map(w => esc(w.t) + (w.mk ? ' ' + esc(w.mk) : '')).join(' ')} ${AYEND(a)}</span>`).join(' ');
+    h += [...A.entries()].filter(([a]) => a > 0).map(([a, W]) => `<span data-qa="${a}" data-o="${W[0].o}" data-h="${C.h[W[0].o] || a}" role="button" tabindex="0" style="cursor:pointer;border-radius:6px;${Q.bm[bmKey(r, s, a)] ? 'background:' + bmBg(Q.bm[bmKey(r, s, a)].c) : ''}">${W.map(w => wd(w) + (w.mk ? ' ' + esc(w.mk) : '')).join(' ')} ${AYEND(a)}</span>`).join(' ');
+    dfCount(el, r, dn, 0);
     const B = $('[data-qbody]', el); if (!B) return;
     const RO = Q.ro || {}, two = RO.cols && innerWidth >= 700, paper = RO.paper === 'sepia' ? 'background:#f6ecd3;color:#3b2f1e;--accent:#8a6510;padding:14px 16px;border-radius:14px' : RO.paper === 'night' ? 'background:#0c1118;color:#e8e2d0;padding:14px 16px;border-radius:14px' : '';
     B.innerHTML = `<div class="card"><div class="qtext" data-qreadbody="${r}:${s}" dir="rtl" lang="ar" style="${paper};${qfont(r)};font-size:${Q.size || 26}px;line-height:${RO.lh || 2.15};text-align:justify;${two ? 'column-count:2;column-gap:32px;column-rule:1px solid rgba(127,127,127,.25)' : ''}">${h}</div></div><p class="note">${L('عدد آيات السورة في هذه الرواية: ', 'Ayahs in this surah in this riwayah: ')}${num([...A.keys()].filter(a => a > 0).length)}</p>`;
-    B.onclick = e => { const a = e.target.closest('[data-qa]'); if (!a) return; const o = +a.dataset.o, ha = C.h[o] || 1; ayahSheet(s, ha, r, +a.dataset.qa); };
-    B.onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-qa]'); if (a) a.click(); } };
+    B.onclick = e => { const dw = e.target.closest('[data-dw]'); if (dw) return wordSheet(C, +dw.dataset.dw); const a = e.target.closest('[data-qa]'); if (!a) return; const o = +a.dataset.o, ha = C.h[o] || 1; ayahSheet(s, ha, r, +a.dataset.qa); };
+    B.onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-dw],[data-qa]'); if (a) a.click(); } };
     if (p.a) { const t = B.querySelector(`[data-qa="${+p.a}"]`); if (t) { t.scrollIntoView({ block: 'center' }); t.style.outline = '2px solid var(--accent)'; setTimeout(() => { t.style.outline = ''; }, 2400); } }
     paintNow();
   }).catch(e => { const B = $('[data-qbody]', el); if (B) B.innerHTML = fail(e); });
@@ -267,7 +276,7 @@ function warshSheet(s, a) {
 }
 function wordSheet(C, o) {
   const f = C.f[o], code = C.d[o] || '', groups = new Map();
-  R7.forEach((r, k) => { const c = f[1][k]; const t = c === '-' ? null : f[0][+c]; const key = t == null ? '∅' : skey(t); if (!groups.has(key)) groups.set(key, { t, rs: [], kinds: new Set() }); const g = groups.get(key); g.rs.push(r); if (code[k] && code[k] !== '.') g.kinds.add(code[k]); });
+  R7.forEach((r, k) => { const c = f[1][k]; const t = c === '-' ? null : f[0][+c]; const key = t == null ? '∅' : (code[k] || '.') === '.' && f[1][0] !== '-' ? skey(f[0][+f[1][0]]) : skey(t); /* only the spelling signs differ: the same reading as Hafs */ if (!groups.has(key)) groups.set(key, { t, rs: [], kinds: new Set() }); const g = groups.get(key); g.rs.push(r); if (code[k] && code[k] !== '.') g.kinds.add(code[k]); });
   const kinds = [...new Set(code.replace(/\./g, ''))];
   const w = sheet(L('أوجه الكلمة', 'Forms of the word'), [...groups.values()].map(g => `<div class="card"><div dir="rtl" lang="ar" style="${qfont(g.rs[0])};font-size:30px;text-align:center">${g.t == null ? `<span class="note">${L('لا تُقرأ هذه الكلمة هنا', 'This word is not read here')}</span>` : esc(g.t)}</div><p class="note" style="text-align:center">${g.rs.map(RNAME).join(L('، ', ', '))}</p></div>`).join('') + `<p class="note">${kinds.map(KIND).join(' · ')}</p><div data-qfm></div><p class="note">${L('للتوجيه والتفصيل راجع «النشر» و«إبراز المعاني» و«حجة القراءات» في مكتبة القراءات.', 'For the reasons and details, see an-Nashr, Ibraz al-Maʿani and Hujjat al-Qiraʾat in the qiraʾat library.')}</p>${DRAFT()}`);
   const box = w.querySelector('[data-qfm]'); w.addEventListener('click', e => { if (e.target.closest('[data-goto]')) w.close(); });
@@ -905,20 +914,21 @@ function basmalaOf(r) { if (!BSM.has(r)) BSM.set(r, chunk(1).then(C => { const W
 async function pageLines(r, pg) {
   const d = await pageData(r), L0 = d.pg[pg - 1], L1 = pg < d.pg.length ? d.pg[pg] : d.ls.length, out = [], need = new Set();
   for (let li = L0; li < L1; li++) { const a = d.ls[li], b = li + 1 < d.ls.length ? d.ls[li + 1] : d.end; need.add(surahOfNum(d, a)); need.add(surahOfNum(d, b - 1)); out.push([a, b]); }
-  const IX = {}; for (const s of need) IX[s] = await riwIndex(r, s);
+  const IX = {}, CH = {}; for (const s of need) { IX[s] = await riwIndex(r, s); CH[s] = await chunk(s); }
   const lines = out.map(([a, b]) => { const W = []; for (let n = a; n < b; n++) { const s = surahOfNum(d, n), w = IX[s].m.get(n - d.n0[s - 1]); if (w) W.push(Object.assign({ s }, w)); } return W; }).filter(W => W.length);
-  return { d, lines, surahs: [...need].sort((x, y) => x - y) };
+  return { d, lines, CH, surahs: [...need].sort((x, y) => x - y) };
 }
 SCREENS.qpages = (el, p) => {
   const r = R7.includes(p.r) ? p.r : (Q.r || 'hafs'); Q.r = r; Q.pg = Q.pg || {};
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('صفحات المصحف: ', 'Mushaf pages: ') + RSHORT(r), L('بترتيب سطور مصحف مجمع الملك فهد لهذه الرواية', 'Following the lines of the King Fahd Complex mushaf for this riwayah'))}
-   ${riwPicker(r, 'data-qpr')}
+   ${riwPicker(r, 'data-qpr')}${dfBar(r)}
    <div class="between" style="margin:6px 0 10px"><button type="button" class="chip" data-qpn="-1"><span class="flip">${ic('back', 14)}</span> ${L('السابقة', 'Previous')}</button><button type="button" class="tag" data-qpgo style="border:0;cursor:pointer" aria-label="${L('اذهب إلى صفحة', 'Go to a page')}">…</button><button type="button" class="chip" data-qpn="1">${L('التالية', 'Next')} <span class="flip">${ic('chev', 14)}</span></button></div>
    <div data-qpb>${loading()}</div>${nowBar()}
    <div class="grid2" style="margin-top:10px"><button type="button" class="btn s2" data-qpplay>${ic('headphones', 16)} ${L('تلاوة الصفحة مع المتابعة', 'Play this page')}</button><button type="button" class="btn s2" data-goto="qmushafs">${ic('book', 16)} ${L('مصاحف الروايات كلها', 'Mushafs of every riwayah')}</button></div>
    <p class="note" style="margin-top:8px">${L('اسحب يمينًا أو يسارًا لتقليب الصفحات. المس آية لتقارنها أو تستمع إليها. السطور مستخرجة من ملفات المجمع ومطابقة لها، وليست صور الطبعة الورقية.', 'Swipe to turn pages. Tap an ayah to compare it or listen. The lines are rebuilt from the Complex’s data and checked against it; they are not pictures of the printed edition.')}</p>${DRAFT()}</div>`;
-  let pg = 1;
-  el.querySelectorAll('[data-qpr]').forEach(b => b.onclick = () => go('qpages', { r: b.dataset.qpr }, false));
+  let pg = 1, first = null; /* a change of riwayah stays at the same ayah, whatever its page or number there */
+  el.querySelectorAll('[data-qpr]').forEach(b => b.onclick = () => go('qpages', { r: b.dataset.qpr, ...(first || {}) }, false));
+  dfWire(el, r, () => go('qpages', { r, pg }, false));
   Promise.all([pageData(r), p.s && p.v ? chunk(+p.s).catch(() => 0) : 0]).then(([d, C]) => {
     pg = +p.pg || 0;
     if (!pg && C) { const o = C.h.indexOf(+p.v); if (o >= 0) pg = pageOfNum(d, d.n0[+p.s - 1] + o); }
@@ -938,22 +948,22 @@ SCREENS.qpages = (el, p) => {
     Q.pg[r] = pg; save();
     const T = $('[data-qpgo]', el); if (T) T.textContent = L('صفحة ', 'Page ') + num(pg);
     const B = $('[data-qpb]', el); if (!B) return;
-    Promise.all([pageLines(r, pg), basmalaOf(r), ensureQ().catch(() => {})]).then(([{ d, lines, surahs }, bsm]) => {
+    Promise.all([pageLines(r, pg), basmalaOf(r), ensureQ().catch(() => {})]).then(([{ d, lines, surahs, CH }, bsm]) => {
       if (+(Q.pg[r]) !== pg) return;
       const RO = Q.ro || {}, paper = RO.paper === 'sepia' ? 'background:#f6ecd3;color:#3b2f1e;--accent:#8a6510' : RO.paper === 'night' ? 'background:#0c1118;color:#e8e2d0' : '';
-      let h = '', lastS = 0;
+      let h = '', lastS = 0, dn = 0; const DB = dfBase(r), f0 = lines.flat().find(w => w.a > 0); if (f0) first = { s: f0.s, v: f0.ha };
       lines.forEach(W => {
         const s = W[0].s;
         if (W[0].o === 0 && s !== lastS) { h += `<div style="text-align:center;margin:10px 0 6px;padding:6px 0;border:1px solid var(--accent);border-radius:12px;font-family:'Amiri',serif;font-size:.8em;color:var(--accent)">${L('سورة ', 'Surah ')}${esc(SNM(s))}</div>`; if (s !== 1 && s !== 9 && bsm && W[0].a !== 0) h += `<div class="qpl" style="display:flex;justify-content:center;line-height:2.05;white-space:nowrap">${esc(bsm)}</div>`; }
         lastS = W[W.length - 1].s;
         const basm = W.every(w => w.a === 0), short = W.length <= 3 && !basm;
-        const ws = W.map(w => `<span data-qa="${w.a}" data-h="${w.ha}" data-s="${w.s}" role="button" tabindex="0" style="cursor:pointer;border-radius:5px;white-space:nowrap">${esc(w.t)}${w.mk ? ' ' + esc(w.mk) : ''}${w.end ? ' ' + AYEND(w.a) : ''}</span>`).join(basm || short ? ' ' : '');
+        const ws = W.map(w => { const k = dfWord(CH[w.s], w.o, r, DB); if (k) dn++; return `<span ${k ? `class="qdf ${k}" data-dw="${w.o}" ` : ''}data-qa="${w.a}" data-h="${w.ha}" data-s="${w.s}" role="button" tabindex="0" style="cursor:pointer;border-radius:5px;white-space:nowrap">${esc(w.t)}${w.mk ? ' ' + esc(w.mk) : ''}${w.end ? ' ' + AYEND(w.a) : ''}</span>`; }).join(basm || short ? ' ' : '');
         h += `<div class="qpl" ${W[W.length - 1].last ? 'data-qlast' : ''} data-qreadbody="${r}:${s}" style="display:flex;gap:.18em;white-space:nowrap;justify-content:${basm || short ? 'center' : 'space-between'};line-height:2.05">${ws}</div>`;
       });
       const juz = '';
       B.innerHTML = `<div class="card" style="padding:12px 10px;${paper}"><div class="qpage" dir="rtl" lang="ar" style="${qfont(r)};font-size:24px">${h}</div><div class="between" style="margin-top:8px"><span class="note">${surahs.map(s => esc(SNM(s))).join(L('، ', ', '))}</span><span class="note">${num(pg)} / ${num(d.pg.length)}${juz}</span></div></div>`;
-      fit(B);
-      B.onclick = e => { const a = e.target.closest('[data-qa]'); if (!a || +a.dataset.qa === 0) return; ayahSheet(+a.dataset.s, +a.dataset.h, r, +a.dataset.qa); };
+      fit(B); dfCount(el, r, dn, 1);
+      B.onclick = e => { const dw = e.target.closest('[data-dw]'); if (dw) return wordSheet(CH[+dw.dataset.s], +dw.dataset.dw); const a = e.target.closest('[data-qa]'); if (!a || +a.dataset.qa === 0) return; ayahSheet(+a.dataset.s, +a.dataset.h, r, +a.dataset.qa); };
       B.onkeydown = e => { if (e.key === 'Enter') { const a = e.target.closest('[data-qa]'); if (a) a.click(); } };
       if (p.a && p.s) { const t = B.querySelector(`[data-s="${+p.s}"][data-qa="${+p.a}"]`); if (t) { t.scrollIntoView({ block: 'center' }); } }
       paintNow();

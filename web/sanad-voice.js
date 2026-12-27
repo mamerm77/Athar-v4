@@ -1,0 +1,37 @@
+/* SANAD's speaking voice, all on the device: picks the best installed voice, says one sentence at a time with a short breath,
+   reads numbers, ayah references and times as words, and gives English words inside Arabic to an English voice.
+   It never receives Qur'an text: recitation is always a reciter's recording. */
+(() => { 'use strict';
+const AR = /[\u0600-\u06ff]/, W1 = ['صفر', 'واحد', 'اثنين', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثني عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'],
+  F1 = ['صفر', 'واحدة', 'اثنتين', 'ثلاث', 'أربع', 'خمس', 'ست', 'سبع', 'ثماني', 'تسع', 'عشر', 'إحدى عشرة', 'اثنتي عشرة', 'ثلاث عشرة', 'أربع عشرة', 'خمس عشرة', 'ست عشرة', 'سبع عشرة', 'ثماني عشرة', 'تسع عشرة'],
+  T1 = ['', '', 'عشرين', 'ثلاثين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'ثمانين', 'تسعين'], H1 = ['', 'مئة', 'مئتين', 'ثلاثمئة', 'أربعمئة', 'خمسمئة', 'ستمئة', 'سبعمئة', 'ثمانمئة', 'تسعمئة'],
+  HR = ['', 'الواحدة', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة', 'الحادية عشرة', 'الثانية عشرة'];
+const arNum = (n, f) => { n = Math.floor(+n); const U = f ? F1 : W1; if (!(n >= 0) || n > 99999) return String(n); if (n < 20) return U[n]; if (n < 100) return (n % 10 ? (f && n % 10 === 1 ? 'إحدى' : U[n % 10]) + ' و' : '') + T1[Math.floor(n / 10)]; if (n < 1000) return H1[Math.floor(n / 100)] + (n % 100 ? ' و' + arNum(n % 100, f) : ''); const k = Math.floor(n / 1000), r = n % 1000; return (k === 1 ? 'ألف' : k === 2 ? 'ألفين' : k < 11 ? W1[k] + ' آلاف' : arNum(k) + ' ألف') + (r ? ' و' + arNum(r, f) : ''); };
+const FEM = /^\s*(?:دقيقة|دقائق|ساعة|ساعات|آية|آيات|صفحة|صفحات|مرة|مرات|خطوة|خطوات|كلمة|كلمات|ثانية|ثوان|ثوانٍ|تسبيحة|تسبيحات|علامة|علامات|ملاحظة|ملاحظات|سورة|سور|ركعة|ركعات|سنة|سنوات)/;
+const west = t => String(t).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776);
+const names = () => { const D = window.QURAN_DATA || (window.__AX && window.__AX.D) || []; return D; };
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); let RX = null, RXn = 0;
+const surahRx = () => { const D = names(); if (!D.length) return null; if (RX && RXn === D.length) return RX; RXn = D.length; const all = D.flatMap(d => [d[0], d[1], (window.__AX && window.__AX.SNM && window.__AX.SNM(d)) || d[1]]).filter(Boolean).sort((a, b) => b.length - a.length).map(esc); return RX = new RegExp('(سورة\\s+|Surah\\s+)?(' + [...new Set(all)].join('|') + ')\\s+(\\d{1,3}):(\\d{1,3})(?:\\s*[-–]\\s*(\\d{1,3}))?', 'g'); };
+function spoken(t) { t = west(t).replace(/(\d),(?=\d{3}\b)/g, '$1'); const ar = AR.test(t); t = t.replace(/ﷺ/g, ar ? ' صلى الله عليه وسلم ' : ' peace be upon him ').replace(/\p{Extended_Pictographic}|\ufe0f/gu, ' ').replace(/[•·|→←✓✗]/g, '، ').replace(/["«»“”()[\]{}]/g, ' ');
+  const R = surahRx(); if (R) t = t.replace(R, (m, a, n, s, v, b) => AR.test(n) ? `سورة ${n}، الآية ${arNum(v, 1)}${b ? ' إلى ' + arNum(b, 1) : ''}` : `${n}, ayah ${v}${b ? ' to ' + b : ''}`);
+  const D = names(); 
+  if (ar) { t = t.replace(/(الساعة\s+)?\b([01]?\d|2[0-3]):([0-5]\d)\b\s*(ص|م)?/g, (m, a, h, mi, p) => { h = +h; mi = +mi; const pm = p ? p === 'م' : h >= 12; const x = h % 12 || 12; return `الساعة ${HR[x]}${mi === 15 ? ' والربع' : mi === 30 ? ' والنصف' : mi ? ' و' + arNum(mi, 1) + ' دقيقة' : ''} ${pm ? (h === 12 || x < 3 ? 'ظهرًا' : x < 5 ? 'عصرًا' : 'مساءً') : 'صباحًا'}`; });
+    t = t.replace(/\b(\d{1,3}):(\d{1,3})\b/g, (m, s, v) => D[s - 1] ? `سورة ${D[s - 1][0]}، الآية ${arNum(v, 1)}` : m).replace(/(\d+)\s*[%٪]/g, (m, n) => arNum(n) + ' بالمئة').replace(/×\s*(\d+)|(\d+)\s*×/g, (m, a, b) => arNum(a || b, 1) + ' مرة').replace(/(\d+)\.(\d+)/g, (m, a, b) => arNum(a) + ' فاصلة ' + arNum(b)).replace(/(الآية|آية|الصفحة|صفحة)\s+(\d+)/g, (m, a, n) => a + ' ' + arNum(n, 1)).replace(/\d+/g, (n, i, all) => arNum(n, FEM.test(all.slice(i + n.length)))); }
+  else t = t.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*[ap]m)/gi, (m, h, mi) => `${h % 12 || 12}${+mi ? ':' + mi : ''} ${h >= 12 ? 'PM' : 'AM'}`).replace(/\bATHAR\b/g, 'Athar').replace(/\bSANAD\b/g, 'Sanad').replace(/\bQUL\b/g, 'Q U L').replace(/[ʿʾ‘’](?=\p{L})/gu, '').replace(/×/g, ' times ');
+  return t.replace(/بـ\s+/g, 'ب').replace(/\s*،\s*(?:،\s*)+/g, '، ').replace(/\s+([،.؟!])/g, '$1').replace(/\s+/g, ' ').trim(); }
+/* sentences first, then a change of voice for English words inside Arabic. [from,to) are word positions in the text on screen */
+function parts(text) { const words = String(text).split(/\s+/).filter(Boolean), out = []; let cur = [], from = 0; const flush = i => { if (cur.length) out.push({ from, to: i, t: cur.join(' ') }); cur = []; from = i; };
+  words.forEach((w, i) => { cur.push(w); const L = cur.join(' ').length; if (/[.!?؟…](?:["»”)]*)$/.test(w) && !(cur.length === 1 && /^\d+\.$/.test(w)) || /[،؛:;,]$/.test(w) && L > 70 || L > 150) flush(i + 1); }); flush(words.length);
+  return out.flatMap((p, pi) => { const last = { end: 1 }; if (!AR.test(p.t) || !/[A-Za-z]{2,}/.test(p.t)) return [{ ...p, lg: AR.test(p.t) ? 'ar' : 'en', ...last }]; const W = p.t.split(' '), r = []; W.forEach((w, k) => { const lg = /[A-Za-z]{2,}/.test(w) && !AR.test(w) ? 'en' : AR.test(w) ? 'ar' : (r.length ? r[r.length - 1].lg : 'ar'), q = r[r.length - 1]; if (q && q.lg === lg) { q.t += ' ' + w; q.to++; } else r.push({ from: p.from + k, to: p.from + k + 1, t: w, lg }); }); r[r.length - 1].end = 1; return r; }).map(p => ({ ...p, say: spoken(p.t) })).filter(p => /[\p{L}\d]/u.test(p.say)); }
+/* voices */
+const BAD = /espeak|compact|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|pipe|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|rocko|shelley|sandy|flo\b|eddy|reed/i;
+const LOC = { ar: ['ar-sa', 'ar-001', 'ar-ae', 'ar-eg'], en: ['en-gb', 'en-us', 'en-au', 'en-ie'], ur: ['ur-pk', 'ur-in'], id: ['id-id'] };
+const score = (v, lg) => { const l = String(v.lang).toLowerCase().replace('_', '-'), n = v.name + ' ' + (v.voiceURI || ''), i = LOC[lg] ? LOC[lg].indexOf(l) : 0; return (/premium|neural|natural/i.test(n) ? 40 : /enhanced|siri|high quality/i.test(n) ? 30 : 0) - (BAD.test(n) ? 60 : 0) + (i < 0 ? 0 : 12 - i * 3) + (v.default ? 1 : 0); };
+const all = () => { try { return speechSynthesis.getVoices() || []; } catch (e) { return []; } };
+/* installed voices only: a network voice would send SANAD's words to a company. It is used only if the person picks it */
+const list = lg => { const V = all().filter(v => String(v.lang).toLowerCase().startsWith(lg)), own = V.filter(v => v.localService); return (own.length ? own : V).slice().sort((a, b) => score(b, lg) - score(a, lg)); };
+const pick = (lg, want) => (want && all().find(v => v.voiceURI === want && String(v.lang).toLowerCase().startsWith(lg))) || list(lg)[0] || null;
+let ready = null; const voices = () => ready || (ready = new Promise(ok => { if (all().length) return ok(); let d = 0; const f = () => { if (!d) { d = 1; ok(); } }; try { speechSynthesis.addEventListener('voiceschanged', f, { once: true }); } catch (e) {} setTimeout(() => { f(); if (!all().length) ready = null; }, 700); }));
+if (typeof speechSynthesis !== 'undefined') all();
+window.ATHAR_VOICE = { arNum, spoken, parts, list, pick, voices, score, none: lg => all().length > 0 && !all().some(v => String(v.lang).toLowerCase().startsWith(lg)) };
+})();

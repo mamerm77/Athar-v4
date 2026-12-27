@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.47.1', APP_CACHE=window.ATHAR_CACHE='v218', APP_BUILD='218', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.48.0', APP_CACHE=window.ATHAR_CACHE='v219', APP_BUILD='219', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -3383,7 +3383,7 @@ function ayahSheet(s,v,opts={}){
     if(fromPrinted&&pageVs.length&&!pageVs.some(([ps,pv])=>ps===curS&&pv===curV)){ curS=pageVs[0][0]; curV=pageVs[0][1]; }
     const su=D&&D[curS-1], a=su&&su[4]&&su[4][curV-1]; if(!a) return;
     if(opts.press||opts.pressEl) pressEat(); if(opts.press) mqSel({...opts.press,s:curS,v:curV}); if(opts.pressEl) opts.pressEl.classList.add('ay-press');
-    const prs=!!(opts.press||opts.pressEl), w=sheet(prs?`${rtl()?su[0]:su[1]} ${num(curS)}:${num(curV)}`:L('خيارات الآية','Ayah actions'),'<div data-ay-body></div>',()=>{ mqSel(null); $$('.ay-press').forEach(x=>x.classList.remove('ay-press')); },{opener}); w.classList.add('aysheet'); let tab=opts.tab||'tf';
+    const prs=!!(opts.press||opts.pressEl), w=sheet(`${rtl()?su[0]:su[1]} ${num(curS)}:${num(curV)}`,'<div data-ay-body></div>',()=>{ mqSel(null); $$('.ay-press').forEach(x=>x.classList.remove('ay-press')); },{opener}); w.classList.add('aysheet'); let tab=opts.tab||'tf';
     const body=$('[data-ay-body]',w);
     let showInlineTr=false;
     const paint=()=>{

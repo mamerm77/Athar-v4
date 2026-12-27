@@ -4,8 +4,8 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v218';
-const RUNTIME_CACHE = 'athar-v4-runtime-v218';
+const CACHE_NAME = 'athar-v4-shell-v219';
+const RUNTIME_CACHE = 'athar-v4-runtime-v219';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-'];
 
@@ -28,6 +28,7 @@ const CORE_ASSETS = [
   './order.js',
   './quran-nav.js',
   './covers.js',
+  './sanad-voice.js',
   './menus.js',
   './sanad-orb.js',
   './icons3d/icon-today.webp',
@@ -54,14 +55,56 @@ const CORE_ASSETS = [
   './icons/icon-180.png'
 ];
 const WARM_ASSETS = [
+  './covers/q-all-1.webp',
+  './covers/w2q-holy-quran-10-qiraat-dar-al-sahaba.webp',
+  './covers/w2q-holy-quran-abu-al-harith-al-duri-an-al-kisai.webp',
+  './covers/w2q-holy-quran-al-bazzi-an-ibn-kathir.webp',
+  './covers/w2q-holy-quran-al-bazzi-qunbul-an-ibn-kathir.webp',
+  './covers/w2q-holy-quran-al-duri-an-al-kisai.webp',
+  './covers/w2q-holy-quran-al-susi-an-abi-amr.webp',
+  './covers/w2q-holy-quran-hisham-ibn-dhakwan-an-ibn-amir.webp',
+  './covers/w2q-holy-quran-ibn-wardan-ibn-jammaz-an-abi-jafar.webp',
+  './covers/w2q-holy-quran-ishaq-idris-an-khalaf-al-ashir.webp',
+  './covers/w2q-holy-quran-khalaf-khallad-an-hamzah.webp',
+  './covers/w2q-holy-quran-qalun-an-nafi-tajweed-edition.webp',
+  './covers/w2q-holy-quran-qalun-an-nafi.webp',
+  './covers/w2q-holy-quran-ruwais-rawh-an-yaqub.webp',
+  './covers/w2q-holy-quran-warsh-an-nafi.webp',
+  './covers/w2q-juz-qad-samia.webp',
+  './covers/w2q-juz-tabarak.webp',
+  './covers/w2q-kuwait-mushaf.webp',
+  './covers/w2q-qatar-mushaf.webp',
+  './covers/w2q-quran-in-amharic.webp',
+  './covers/w2q-quran-in-bengali.webp',
+  './covers/w2q-quran-in-chinese.webp',
+  './covers/w2q-quran-in-english-english.webp',
+  './covers/w2q-quran-in-filipino-filipino.webp',
+  './covers/w2q-quran-in-folani-fulfulde.webp',
+  './covers/w2q-quran-in-french-fran-ais.webp',
+  './covers/w2q-quran-in-german-deutsch.webp',
+  './covers/w2q-quran-in-hindi.webp',
+  './covers/w2q-quran-in-indonesian-bahasa-indonesia.webp',
+  './covers/w2q-quran-in-italian-italiano.webp',
+  './covers/w2q-quran-in-japanese.webp',
+  './covers/w2q-quran-in-korean.webp',
+  './covers/w2q-quran-in-malay-bahasa-melayu.webp',
+  './covers/w2q-quran-in-mandariya-mandinka.webp',
+  './covers/w2q-quran-in-nepali.webp',
+  './covers/w2q-quran-in-persian.webp',
+  './covers/w2q-quran-in-portuguese-portugu-s.webp',
+  './covers/w2q-quran-in-russian.webp',
+  './covers/w2q-quran-in-sawahili-kiswahili.webp',
+  './covers/w2q-quran-in-spanish-espa-ol.webp',
+  './covers/w2q-quran-in-swedish-svenska.webp',
+  './covers/w2q-quran-in-thai.webp',
+  './covers/w2q-quran-in-turkish-t-rk-e.webp',
+  './covers/w2q-quran-in-urdu.webp',
+  './covers/w2q-quran-in-vietnamese-ti-ng-vi-t.webp',
+  './covers/w2q-shamarly-mushaf.webp',
   './covers/golden-1.webp',
   './covers/green-1.webp',
   './covers/majeed-1.webp',
   './covers/new-1.webp',
-  './covers/q-bazzi-1.webp',
-  './covers/q-duri-1.webp',
-  './covers/q-qalun-1.webp',
-  './covers/q-susi-1.webp',
   './covers/reader-1.webp',
   './covers/shubah-1.webp',
   './covers/tajweed-1.webp',

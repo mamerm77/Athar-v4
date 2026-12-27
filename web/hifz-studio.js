@@ -35,7 +35,7 @@ function style(){ if(document.getElementById('hs-css')) return; const st=documen
 .hs-w{display:inline-block;border-radius:6px;padding:0 1px;transition:color .2s,background .2s}
 .hs-w.h{color:transparent;background:var(--soft);user-select:none}
 .hs-w.fl{color:transparent;background:var(--soft);position:relative}.hs-w.fl::before{content:attr(data-f);position:absolute;inset-inline-start:4px;color:var(--ink2)}
-.hs-w.ok{color:#2e9e5b}.hs-w.wrong{color:#d9484e;text-decoration:underline wavy;text-underline-offset:.4em}.hs-w.missed{color:#d98a1f;text-decoration:underline dotted;text-underline-offset:.4em}
+.hs-w.ok{color:#2e9e5b}.hs-w.wrong{color:#b4690e;text-decoration:underline wavy;text-underline-offset:.4em}.hs-w.missed{color:#d98a1f;text-decoration:underline dotted;text-underline-offset:.4em}
 .hs-w.hint{color:var(--accent);background:var(--soft)}.hs-w.next{box-shadow:0 2px 0 var(--accent)}.hs-w.hes{outline:1.5px dashed #6b6bd6;outline-offset:2px}
 .hs-mk{${ayFont(18)};display:inline-block;color:var(--accent);margin:0 4px}
 .hs-bar{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 72px);z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;border-radius:18px;background:var(--cardSolid,var(--card));border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18)}
@@ -77,6 +77,23 @@ function dropDate(k,line=.8){ const hz=C.S.hz||{}; if(!hz.mem||!hz.mem[k]) retur
 function lastAcc(k){ const h=LS(); for(let i=h.ses.length-1;i>=0;i--){ const a=h.ses[i].ay&&h.ses[i].ay[k]; if(a) return a.ok/Math.max(1,a.n); } return null; }
 const colFor=r=>r<=0?'transparent':r<.4?'#d9484e':r<.6?'#e0893a':r<.8?'#d8b23a':r<.9?'#7db35a':'#2e9e5b';
 
+/* ───────── finding the place from the recitation itself: every word of the Qur'an, by its skeleton ───────── */
+let QX=null; const qIndex=()=>{ if(QX) return QX; const W=[], ix=new Map(); D().forEach((su,si)=>su[4].forEach((a,vi)=>words(a[0]).forEach((w,wi)=>{ const k=C.skelQ(w); if(!ix.has(k)) ix.set(k,[]); ix.get(k).push(W.length); W.push([si+1,vi+1,wi,w]); }))); return QX={W,ix}; };
+const LET={'الف':'ا','لام':'ل','ميم':'م','راء':'ر','را':'ر','صاد':'ص','كاف':'ك','هاء':'ه','ها':'ه','ياء':'ي','يا':'ي','عين':'ع','سين':'س','طاء':'ط','طا':'ط','حاء':'ح','حا':'ح','قاف':'ق','نون':'ن'};
+/* phones write الٓمٓ as "ألف لام ميم": join the letter names back into one word */
+function letters(H){ const o=[]; for(let i=0;i<H.length;i++){ let j=i, x=''; while(j<H.length&&LET[C.normQ(H[j])]&&j-i<5){ x+=LET[C.normQ(H[j])]; j++; } if(j-i>=2||(j-i===1&&i===0&&/^(قاف|صاد|نون)$/.test(C.normQ(H[i])))){ o.push(x); i=j-1; } else o.push(H[i]); } return o; }
+const OPEN1='اعوذ بالله من الشيطان الرجيم'.split(' '), OPEN2='بسم الله الرحمن الرحيم'.split(' ');
+const starts=(H,R)=>H.length>=R.length&&R.every((r,i)=>C.wsim(r,H[i])>=.6);
+/* returns the likely places, best first. Asks for more words when it is not sure */
+function findPlace(H0,near){ let H=H0, off=0; if(starts(H,OPEN1)){ H=H.slice(5); off+=5; } let bas=false; if(starts(H,OPEN2)){ bas=true; H=H.slice(4); off+=4; }
+  if(H.length<3) return {need:1}; H=H.slice(0,14); const {W,ix}=qIndex(), V=new Map();
+  H.forEach((h,hi)=>{ const P=ix.get(C.skelQ(h)); if(!P) return; const w=1/Math.log2(P.length+2); P.forEach(p=>{ const d=p-hi; if(d>=0) V.set(d,(V.get(d)||0)+w); }); });
+  const top=[...V].map(([d,s])=>[d,s+((V.get(d-1)||0)+(V.get(d+1)||0))*.5]).sort((a,b)=>b[1]-a[1]).slice(0,60), seen=new Set(), R=[];
+  top.forEach(([d])=>{ if([...seen].some(x=>Math.abs(x-d)<=2)) return; const ref=W.slice(d,d+H.length+2).map(x=>x[3]); if(ref.length<3) return; const f=align(ref.slice(0,H.length+1),H,.7), ok=f.res.filter(x=>x==='ok').length/H.length; seen.add(d); if(ok>=.6) R.push({d,ok}); });
+  R.sort((a,b)=>b.ok-a.ok); if(!R.length) return {need:1}; const best=R[0].ok, tie=R.filter(x=>best-x.ok<.12);
+  if(tie.length>1&&H0.length<off+10) return {need:1,n:tie.length}; if(H.length<4&&tie.length>1) return {need:1};
+  if(tie.length>1&&near) tie.sort((a,b)=>Math.abs(a.d-near)-Math.abs(b.d-near)); if(bas&&W[tie[0].d][0]===1&&W[tie[0].d][1]===2&&W[tie[0].d][2]<2) return {hits:[{s:1,v:1,w:0,d:0,ok:1}],off:off-4,bas}; return {hits:tie.slice(0,4).map(x=>({s:W[x.d][0],v:W[x.d][1],w:W[x.d][2],d:x.d,ok:x.ok})),off,bas}; }
+
 /* ───────── screens ───────── */
 const MODES={}, ST={}; /* screen state lives here: #app is one element shared by every screen */
 function screen(el,p={}){ style(); LS(); const m=p.m||'home';
@@ -86,6 +103,7 @@ function screen(el,p={}){ style(); LS(); const m=p.m||'home';
 setInterval(()=>{ if(!C) return; const r=C.cur(); if(r.r==='hifzstudio') return; if(ST.lv&&ST.lv.on){ stopAll(ST.lv); } if(ST.Estop){ ST.Estop(); ST.Estop=null; } ST.lastM=null; },700);
 
 const TILES=()=>[
+ ['free','sparkle',L('سمّع من أي موضع','Recite from anywhere'),L('ابدأ القراءة مباشرة، وأثر يعرف موضعك ويتابعك كلمة كلمة','Just start reciting; ATHAR finds your place and follows word by word'),1],
  ['live','mic',L('تسميع حيّ','Live tasmee’'),L('سمّع سورة أو صفحة أو جزءًا من حفظك، والتطبيق يتابع كلمة كلمة','Recite a surah, page or juz from memory; the app follows word by word'),0],
  ['partner','users',L('مُسمِّع (معلّم أو صديق)','Listener mode (teacher or friend)'),L('شخص آخر يمسك الجوال ويعلّم أخطاءك بلمسة','Someone else holds the phone and marks your slips with a tap'),0],
  ['plan','calendar',L('خطة اليوم: جديد وقريب وقديم','Today’s plan: new, recent, old'),L('السبق والسبقي والمنزل، مع موعد الختم المتوقع','Sabaq, sabqi and manzil, with your expected finish date'),0],
@@ -147,38 +165,57 @@ MODES.live=(el,p)=>{ if(p.keys) return liveRun(el,p); if(ST.lv){ stopAll(ST.lv);
   draw(); };
 function titleFor(keys){ const [s1,v1]=kP(keys[0]), [s2,v2]=kP(keys[keys.length-1]); return s1===s2?`${sn(s1)} ${num(v1)}–${num(v2)}`:`${sn(s1)} ${num(v1)} – ${sn(s2)} ${num(v2)}`; }
 
+/* recite from anywhere: no surah to choose first */
+MODES.free=(el,p)=>{ const sig='free|'+(p.n||''); if(!ST.lv||ST.lv.sig!==sig){ if(ST.lv) stopAll(ST.lv); ST.lv=blank(sig); } const V=ST.lv; V.el=el; V.W.length?drawLive(V):drawFind(V); if(p.auto&&!V.auto){ V.auto=1; start(V); } };
+const blank=sig=>({W:[],A:[],sig,free:true,keys:[],title:L('سمّع من أي موضع','Recite from anywhere'),on:false,pos:0,base:0,hc:0,committed:[],cur:[],t0:0,last:0,hints:0,peeks:0,alerts:[],L:null,rec:null,chunks:[],recT0:0,url:null,done:false,thr:STRICT[LS().set.strict]||.7,mk:'wrong'});
+const FREE_NOTE=()=>L('المطابقة على رواية حفص، وللكلمات فقط: لا يسمع التشكيل ولا التجويد، وقد يخطئ. هو معين على المراجعة، وليس بديلًا عن المعلّم. قد يحوّل الهاتف أو المتصفح صوتك إلى نص على خوادم الشركة المصنّعة.','Matched against Hafs, words only: it cannot hear vowels or tajweed, and it can be wrong. It helps you revise and does not replace a teacher. Your phone or browser may turn speech into text on its maker’s servers.');
+function drawFind(V){ const can=C.micSupported(); V.el.innerHTML=`<div class="scr" style="padding-bottom:120px">${C.title(L('سمّع من أي موضع','Recite from anywhere'),L('ابدأ القراءة وسأعرف موضعك','Start reciting and I will find your place'))}
+  <div class="card noshx" style="text-align:center;padding:26px 16px"><p data-fs role="status" style="font-size:18px;line-height:1.7;margin:0 0 6px">${V.on?L('أستمع. اقرأ خمس كلمات أو أكثر.','Listening. Recite five words or more.'):L('اختر أي آية تحفظها، واضغط ابدأ ثم اقرأ.','Pick any ayah you know, press Start and recite.')}</p><p data-fh style="${ayFont(22)};min-height:56px;color:var(--ink2);margin:0">${esc(V.cur.slice(-14).join(' '))}</p>
+  ${can?`<button class="btn w" data-mic style="margin-top:12px">${V.on?C.ic('pause',18)+' '+L('توقف','Stop'):C.ic('mic',18)+' '+L('ابدأ','Start')}</button>`:`<div class="hs-alert">${L('هذا المتصفح لا يدعم التعرّف على الكلام.','This browser has no speech recognition.')}</div>`}</div><p class="note" style="margin:12px 4px">${FREE_NOTE()}</p></div>`;
+  const b=V.el.querySelector('[data-mic]'); if(b) b.onclick=()=>V.on?pause(V):start(V); }
+function locate(V,final){ const H=V.committed.concat(V.cur).slice(V.hc), h=V.el.querySelector('[data-fh]'), s=V.el.querySelector('[data-fs]'); if(h) h.textContent=H.slice(-14).join(' '); if(!H.length||V.found) return;
+  const last=C.S.last||{}, near=last.s?qIndex().W.findIndex(x=>x[0]===+last.s&&x[1]===+(last.v||1)):0, r=findPlace(H,near);
+  if(!r.hits){ if(s) s.textContent=H.length>=16?L('لم أعرف الموضع بعد. ارجع إلى أول الآية واقرأها بهدوء.','I have not found the place yet. Go back to the start of the ayah and recite it calmly.'):r.n?L('هذه الكلمات في أكثر من موضع. أكمل القراءة.','These words appear in more than one place. Keep reciting.'):L('أستمع. أكمل القراءة.','Listening. Keep reciting.'); if(H.length>=30){ V.hc+=H.length-8; } return; }
+  V.found=r.hits; begin(V,r.hits[0],r.off); }
+function begin(V,hit,off=0){ const all=[]; for(let v=hit.v;v<=nAy(hit.s)&&all.length<40;v++) all.push(kOf(hit.s,v)); const B=buildSet(all); V.W=B.W; V.A=B.A; V.keys=all; V.at=hit; V.title=`${sn(hit.s)} · ${L('من الآية','from ayah')} ${num(hit.v)}`; for(let i=0;i<hit.w;i++){ V.W[i].st='unread'; V.W[i].locked=true; } V.pos=V.base=hit.w; V.last=Date.now(); C.hapt([12,40,12]);
+  V.pre=V.committed.concat(V.pre||[]); V.cur=V.committed.concat(V.cur); V.committed=[]; V.hc+=off; drawLive(V); feed(V,false); }
+function extend(V){ const e=V.A[V.A.length-1]; if(!e||V.W.length-V.pos>30) return; let s=e.s, v=e.v+1; if(v>nAy(s)){ s++; v=1; } if(s>114) return; const k=[]; for(;k.length<25&&v<=nAy(s);v++) k.push(kOf(s,v)); const B=buildSet(k), a0=V.A.length, w0=V.W.length; B.A.forEach(a=>{ a.from+=w0; V.A.push(a); }); B.W.forEach(w=>{ w.ai+=a0; V.W.push(w); }); V.keys=V.keys.concat(k); }
+
 function liveRun(el,p){ const set=LS().set, partner=p.who==='partner', self=p.who==='self'||(!partner&&!C.micSupported());
   const keys=String(p.keys||'').split(',').filter(Boolean); if(!keys.length) return C.go('hifzstudio',{m:'live'},false);
   const sig=p.keys+'|'+(p.who||'')+'|'+(p.title||'')+'|'+(p.n||''); if(!ST.lv||ST.lv.sig!==sig){ if(ST.lv) stopAll(ST.lv); ST.lv=Object.assign(buildSet(keys),{sig,keys,title:p.title||titleFor(keys),on:false,pos:0,base:0,hc:0,committed:[],cur:[],t0:0,last:0,hints:0,peeks:0,alerts:[],L:null,rec:null,chunks:[],recT0:0,url:null,done:false,thr:STRICT[set.strict]||.7,partner,self,mk:'wrong'}); }
-  const V=ST.lv; V.el=el; drawLive(V); }
+  const V=ST.lv; V.el=el; drawLive(V); if(p.auto&&!V.auto&&!partner&&!self){ V.auto=1; start(V); } }
 function stopAll(V){ V.on=false; clearInterval(V.tick); try{ V.L&&V.L.stop(); }catch(e){} V.L=null; try{ V.rec&&V.rec.state!=='inactive'&&V.rec.stop(); }catch(e){} }
 
-function wordHTML(V,i){ const w=V.W[i], set=LS().set, show=V.partner||V.self&&w.st||set.hide==='shown'||w.st==='ok'||w.st==='wrong'||w.st==='missed'||w.st==='hint'||V.done;
+function wordHTML(V,i){ const w=V.W[i], set=LS().set, show=V.partner||V.self&&w.st||set.hide==='shown'||w.st==='ok'||w.st==='wrong'||w.st==='missed'||w.st==='hint'||w.st==='unread'||V.done;
   let cls='hs-w'; if(w.st) cls+=' '+w.st; else if(!show) cls+=set.hide==='first'?' fl':' h'; if(w.hes) cls+=' hes'; if(i===V.pos&&V.on&&!V.done) cls+=' next'; if(w.mark) cls+=' '+(w.mark==='hesitate'?'hes':w.mark==='tajweed'?'hint':w.mark==='forgot'?'missed':'wrong');
   const first=[...w.w].find(ch=>/[\u0621-\u064A\u0671]/.test(ch))||'';
   return `<span class="${cls}" data-wi="${i}" data-f="${esc(first)}ـ"${V.partner||V.self?' role="button" tabindex="0"':''}>${esc(w.w)}</span>`; }
-function textHTML(V){ return V.A.map((a,ai)=>{ let h=''; if(a.v===1&&(ai===0||V.A[ai-1].s!==a.s)) h+=`<div class="note" style="text-align:center;margin:10px 0 2px;font-family:inherit">${esc(sn(a.s))}</div>`; for(let i=a.from;i<a.from+a.n;i++) h+=wordHTML(V,i)+' '; return h+`<span class="hs-mk">${C.arN(a.v)}</span> `; }).join(''); }
+function textHTML(V){ const till=V.free?(V.W[Math.min(V.pos,V.W.length-1)]||{ai:0}).ai+(V.done?0:1):1e9, since=V.free&&!V.done?Math.max(0,till-8):0; return V.A.map((a,ai)=>{ if(ai>till||ai<since) return ''; let h=''; if(a.v===1&&(ai===0||V.A[ai-1].s!==a.s)) h+=`<div class="note" style="text-align:center;margin:10px 0 2px;font-family:inherit">${esc(sn(a.s))}</div>`; for(let i=a.from;i<a.from+a.n;i++) h+=wordHTML(V,i)+' '; return h+`<span class="hs-mk">${C.arN(a.v)}</span> `; }).join(''); }
 function drawLive(V){ const el=V.el, N=V.W.length, okN=V.W.filter(w=>w.st==='ok').length, doneN=V.W.filter(w=>w.st).length, pct=N?doneN/N:0;
   const head=V.partner?L('وضع المُسمِّع: المس الكلمة التي أخطأ فيها القارئ','Listener mode: tap each word the reciter slips on'):V.self?L('تصحيح ذاتي: سمّع، ثم اكشف آية آية وعلّم أخطاءك','Check yourself: recite, then reveal ayah by ayah and tap your slips'):'';
   el.innerHTML=`<div class="scr" style="padding-bottom:150px">${C.title(esc(V.title),V.partner?L('مُسمِّع','Listener'):V.self?L('تصحيح ذاتي','Self-check'):L('تسميع حيّ','Live tasmee’'))}
    ${head?`<p class="note" style="margin:0 4px 8px">${head}</p>`:''}
    ${V.partner||V.self?`<div class="hs-chiprow" style="margin:0 0 8px">${[['wrong',L('خطأ','Wrong word')],['forgot',L('نسيان (لُقّن)','Forgot (prompted)')],['tajweed',L('تجويد','Tajweed')],['hesitate',L('تردد','Hesitated')]].map(([k,t])=>`<button class="chip ${V.mk===k?'on':''}" data-mk="${k}">${t}</button>`).join('')}</div>`:''}
-   <div class="prog" style="margin:4px 0 8px"><i style="width:${(pct*100).toFixed(1)}%"></i></div>
+   ${V.free&&!V.done?`<div class="hs-chiprow" style="margin:0 0 8px">${(V.found||[]).length>1?`<span class="note" style="align-self:center">${L('أو تقصد:','Or did you mean:')}</span>`+V.found.filter(x=>x!==V.at).map((x,i)=>`<button class="chip" data-alt="${V.found.indexOf(x)}">${esc(ref(x.s,x.v))}</button>`).join(''):''}<button class="chip" data-reloc>${L('انتقلت إلى موضع آخر','I moved to another place')}</button></div>`:''}
+   <div class="prog" style="margin:4px 0 8px${V.free?';display:none':''}"><i style="width:${(pct*100).toFixed(1)}%"></i></div>
    <div data-alerts>${V.alerts.slice(-2).map(a=>`<div class="hs-alert ${a.warn?'warn':''}">${a.h}</div>`).join('')}</div>
    <div class="card noshx"><div class="hs-text" data-txt>${textHTML(V)}</div></div>
-   ${V.done?summaryHTML(V):''}
+   ${V.done?summaryHTML(V):''}${V.free||V.done&&!V.partner&&!V.self?`<p class="note" style="margin:10px 4px">${FREE_NOTE()}</p>`:''}
    ${V.done?'':`<div class="hs-bar">${V.partner||V.self?`${V.self?`<button class="btn s2" data-reveal>${L('اكشف الآية التالية','Reveal next ayah')}</button>`:''}<button class="btn" data-finish>${C.ic('check',16)} ${L('أنهِ وأظهر النتيجة','Finish and see result')}</button>`
      :`<button class="btn" data-mic>${V.on?C.ic('pause',16)+' '+L('إيقاف مؤقت','Pause'):C.ic('mic',16)+' '+(V.t0?L('تابع','Continue'):L('ابدأ','Start'))}</button><button class="btn s2" data-peek>${L('لمحة','Peek')}</button><button class="btn s2" data-finish>${L('إنهاء','Finish')}</button>`}
-     <span class="note" style="width:100%;text-align:center">${V.partner||V.self?'':`✓ ${num(okN)} / ${num(N)} · ${L('تلقين','prompts')} ${num(V.hints)} · ${L('لمحات','peeks')} ${num(V.peeks)}`}</span></div>`}</div>`;
+     <span class="note" style="width:100%;text-align:center">${V.partner||V.self?'':`✓ ${num(okN)}${V.free?'':' / '+num(N)} · ${L('تلقين','prompts')} ${num(V.hints)} · ${L('لمحات','peeks')} ${num(V.peeks)}`}</span></div>`}</div>`;
   wireLive(V); }
 function paintWords(V){ const t=V.el.querySelector('[data-txt]'); if(!t) return drawLive(V); t.innerHTML=textHTML(V); const al=V.el.querySelector('[data-alerts]'); if(al) al.innerHTML=V.alerts.slice(-2).map(a=>`<div class="hs-alert ${a.warn?'warn':''}">${a.h}</div>`).join('');
-  const N=V.W.length, done=V.W.filter(w=>w.st).length, bar=V.el.querySelector('.prog i'); if(bar) bar.style.width=(done/N*100).toFixed(1)+'%'; const st=V.el.querySelector('.hs-bar .note'); if(st&&!V.partner&&!V.self) st.textContent=`✓ ${num(V.W.filter(w=>w.st==='ok').length)} / ${num(N)} · ${L('تلقين','prompts')} ${num(V.hints)} · ${L('لمحات','peeks')} ${num(V.peeks)}`;
+  const N=V.W.length, done=V.W.filter(w=>w.st).length, bar=V.el.querySelector('.prog i'); if(bar) bar.style.width=(done/N*100).toFixed(1)+'%'; const st=V.el.querySelector('.hs-bar .note'); if(st&&!V.partner&&!V.self) st.textContent=`✓ ${num(V.W.filter(w=>w.st==='ok').length)}${V.free?'':' / '+num(N)} · ${L('تلقين','prompts')} ${num(V.hints)} · ${L('لمحات','peeks')} ${num(V.peeks)}`;
   const nx=t.querySelector('.next'); if(nx&&nx.getBoundingClientRect){ const r=nx.getBoundingClientRect(); if(r.bottom>innerHeight-170||r.top<60) try{ nx.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} } }
 
 function wireLive(V){ const el=V.el;
   el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{ V.mk=b.dataset.mk; drawLive(V); });
   const txt=el.querySelector('[data-txt]'); if(txt&&(V.partner||V.self)&&!V.done) txt.onclick=e=>{ const s=e.target.closest('[data-wi]'); if(!s) return; const w=V.W[+s.dataset.wi]; if(V.self&&!w.st&&!w.mark) return; w.mark=w.mark===V.mk?null:V.mk; C.hapt(8); paintWords(V); };
   const q=s=>el.querySelector(s);
+  el.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{ const x=V.found[+b.dataset.alt]; V.committed=[]; V.hc=V.cur.length; begin(V,x,0); });
+  q('[data-reloc]')&&(q('[data-reloc]').onclick=()=>{ V.W=[]; V.A=[]; V.found=null; V.pos=V.base=0; V.committed=[]; V.hc=V.cur.length; V.alerts=[]; drawFind(V); });
   q('[data-reveal]')&&(q('[data-reveal]').onclick=()=>{ const a=V.A.find(a=>V.W.slice(a.from,a.from+a.n).some(w=>!w.st)); if(!a) return; for(let i=a.from;i<a.from+a.n;i++) V.W[i].st=V.W[i].st||'shownself'; paintWords(V); });
   q('[data-finish]')&&(q('[data-finish]').onclick=()=>finish(V));
   q('[data-peek]')&&(q('[data-peek]').onclick=()=>{ const w=V.W[V.pos]; if(!w) return; V.peeks++; w.st=w.st||'hint'; w.hint=true; C.hapt(8); paintWords(V); setTimeout(()=>{ if(w.st==='hint'&&!V.done){ w.st=null; paintWords(V); } },2200); });
@@ -191,14 +228,22 @@ function wireLive(V){ const el=V.el;
 
 async function start(V){ V.on=true; if(!V.t0){ V.t0=Date.now(); V.last=Date.now(); } if(V.partner||V.self) return drawLive(V);
   if(LS().set.rec&&!V.rec&&window.MediaRecorder&&navigator.mediaDevices) try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); V.stream=st; V.rec=new MediaRecorder(st); V.chunks=[]; V.rec.ondataavailable=x=>x.data.size&&V.chunks.push(x.data); V.rec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(V.chunks.length){ if(V.url) URL.revokeObjectURL(V.url); V.url=URL.createObjectURL(new Blob(V.chunks,{type:V.chunks[0].type})); if(V.done) drawLive(V); } }; V.rec.start(); V.recT0=Date.now(); }catch(e){ V.rec=null; }
-  listen(V); clearInterval(V.tick); V.tick=setInterval(()=>stuckCheck(V),500); drawLive(V); }
-function listen(V){ V.cur=[]; V.hc=0; const Lr=C.reciteListener(t=>{ V.cur=String(t||'').split(/\s+/).filter(w=>C.normQ(w)); feed(V,false); },()=>{ feed(V,true); V.committed=V.committed.concat(V.cur.slice(V.hc)); V.cur=[]; V.L=null; if(V.on&&!V.done&&V.pos<V.W.length) setTimeout(()=>{ if(V.on&&!V.L&&!V.done) listen(V); },250); });
+  if(V.L&&V.hold){ V.hold=false; V.hc=V.cur.length; V.last=Date.now(); } else listen(V); clearInterval(V.tick); V.tick=setInterval(()=>stuckCheck(V),500); clearTimeout(V.dT); if(EARS) V.dT=setTimeout(()=>{ if(V.on&&!V.heard){ V.alerts.push({warn:true,h:DEAF()}); V.W.length?paintWords(V):C.toast(DEAF()); } },12000); redraw(V); }
+const redraw=V=>V.W.length||!V.free?drawLive(V):drawFind(V);
+/* in Safari on iPhone only the first listening after opening ATHAR hears, so a pause keeps that one open and ignores it */
+const EARS=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))&&!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition);
+const DEAF=()=>L('لم يصلني صوتك. في الآيفون أغلق أثر تمامًا وافتحه، ثم ابدأ التسميع مباشرة.','Your voice did not reach me. On iPhone, close ATHAR fully, open it again and start reciting straight away.');
+function listen(V){ const seedless=V.free&&!V.W.length; if(!seedless){ V.cur=[]; V.hc=0; }
+  const onT=t=>{ V.heard=1; const H=letters(String(t||'').split(/\s+/).filter(w=>C.normQ(w))); V.cur=V.pre?V.pre.concat(H):H; if(V.hold){ V.hc=V.cur.length; return; } feed(V,false); };
+  const onE=()=>{ if(!V.W.length&&V.free){ V.committed=V.committed.concat(V.cur); V.cur=[]; V.pre=null; V.L=null; if(V.on) setTimeout(()=>{ if(V.on&&!V.L) listen(V); },250); return; } feed(V,true); V.pre=null; V.committed=V.committed.concat(V.cur.slice(V.hc)); V.cur=[]; V.L=null; if(V.on&&!V.done&&V.pos<V.W.length) setTimeout(()=>{ if(V.on&&!V.L&&!V.done) listen(V); },250); };
+  /* SANAD may already be listening ("listen to me recite"): go on with the same open microphone */
+  const SN=window.ATHAR_SANAD, Lr=(SN&&SN.lend&&SN.lend(onT,onE,()=>{ V.L=null; pause(V); }))||C.reciteListener(onT,onE);
   if(!Lr){ V.on=false; C.toast(L('التعرّف على الكلام غير متاح هنا.','Speech recognition is not available here.')); return; }
-  V.L=Lr; Lr.start().catch(()=>{ V.on=false; V.L=null; C.toast(L('لم يُسمح باستخدام الميكروفون.','The microphone was not allowed.')); drawLive(V); }); }
-function pause(V){ V.on=false; clearInterval(V.tick); try{ V.L&&V.L.stop(); }catch(e){} drawLive(V); }
+  V.L=Lr; Lr.start().catch(()=>{ V.on=false; V.L=null; C.toast(L('لم يُسمح باستخدام الميكروفون.','The microphone was not allowed.')); redraw(V); }); }
+function pause(V){ V.on=false; clearInterval(V.tick); if(EARS&&V.L){ V.hold=true; } else try{ V.L&&V.L.stop(); }catch(e){} redraw(V); }
 
 /* the heart of live checking: align what was heard since the last stable point, then move the stable point on */
-function feed(V,final){ const H=V.cur.slice(V.hc); if(!H.length&&!final) return; const N=V.W.length; if(V.base>=N) return;
+function feed(V,final){ if(V.free&&!V.W.length) return locate(V,final); if(V.free) extend(V); const H=V.cur.slice(V.hc); if(!H.length&&!final) return; const N=V.W.length; if(V.base>=N) return;
   const span=Math.min(N,V.base+Math.ceil(H.length*1.6)+24), R=V.W.slice(V.base,span).map(w=>w.w), A=align(R,H,V.thr);
   let lastRef=-1; for(let i=0;i<R.length;i++) if(A.hmap[i]>=0) lastRef=i;
   const now=Date.now(); let moved=false;
@@ -232,10 +277,10 @@ function finish(V){ if(V.done) return; stopAll(V); V.done=true; V.dur=V.t0?Date.
 function stats(V){ const W=V.W.filter(w=>w.st!=='unread'), n=W.length, ok=W.filter(w=>w.st==='ok'&&!w.hint).length, half=W.filter(w=>w.st==='ok'&&w.hint).length, acc=n?(ok+half*.5)/n:0;
   const grade=acc>=.97?L('ممتاز','Excellent'):acc>=.9?L('جيد جدًا','Very good'):acc>=.75?L('جيد','Good'):L('يحتاج إعادة','Needs another go'); return {n,ok,acc,grade,wrong:W.filter(w=>w.st==='wrong').length,missed:W.filter(w=>w.st==='missed').length,hes:W.filter(w=>w.hes).length,tj:V.W.filter(w=>w.mark==='tajweed').length}; }
 function summaryHTML(V){ const s=stats(V), slips=V.W.map((w,i)=>({w,i})).filter(x=>x.w.st==='wrong'||x.w.st==='missed'||x.w.hes||x.w.mark==='tajweed'||x.w.hint);
-  const kind=w=>w.mark==='tajweed'?L('تجويد','tajweed'):w.st==='wrong'?L('خطأ','wrong word'):w.st==='missed'?(w.hint?L('لُقّنت','prompted'):L('سقطت','left out')):w.hes?L('تردد','pause'):L('لُقّنت','prompted');
+  const kind=w=>w.mark==='tajweed'?L('تجويد','tajweed'):w.st==='wrong'?(V.partner||V.self?L('خطأ','wrong word'):L('تحتاج مراجعة','needs another look')):w.st==='missed'?(w.hint?L('لُقّنت','prompted'):L('سقطت','left out')):w.hes?L('تردد','pause'):L('لُقّنت','prompted');
   const mins=Math.max(0,Math.round(V.dur/6e4));
   return `<div class="card noshx" style="margin-top:10px"><div class="between"><div><div class="eyebrow">${L('النتيجة','Result')}</div><div class="hs-big" style="color:${colFor(s.acc)}">${num(Math.round(s.acc*100))}%</div><b>${s.grade}</b></div>${ring(s.acc)}</div>
-   <p class="note" style="margin-top:6px">✗ ${num(s.wrong)} ${L('خطأ','wrong')} · ${num(s.missed)} ${L('سقط','left out')} · ⏸ ${num(s.hes)} ${L('تردد','pauses')}${s.tj?` · ${num(s.tj)} ${L('تجويد','tajweed')}`:''} · ${L('تلقين','prompts')} ${num(V.hints)} · ${L('لمحات','peeks')} ${num(V.peeks)}${mins?` · ${num(mins)} ${L('دقيقة','min')}`:''}</p>
+   <p class="note" style="margin-top:6px">${V.partner||V.self?`✗ ${num(s.wrong)} ${L('خطأ','wrong')}`:`${num(s.wrong)} ${L('تحتاج مراجعة','to look at again')}`} · ${num(s.missed)} ${L('سقط','left out')} · ⏸ ${num(s.hes)} ${L('تردد','pauses')}${s.tj?` · ${num(s.tj)} ${L('تجويد','tajweed')}`:''} · ${L('تلقين','prompts')} ${num(V.hints)} · ${L('لمحات','peeks')} ${num(V.peeks)}${mins?` · ${num(mins)} ${L('دقيقة','min')}`:''}</p>
    ${slips.length?`<div class="eyebrow" style="margin-top:10px">${L('مواضع التعثر','Where you slipped')}</div>${slips.slice(0,30).map(({w,i})=>{ const a=V.A[w.ai]; return `<div class="hs-row"><span class="grow"><span style="${ayFont(20)};display:inline">${esc(w.w)}</span> <span class="note">· ${esc(ref(a.s,a.v))} · ${kind(w)}</span></span>${V.url&&w.rt?`<button class="chip" data-replay="${i}" aria-label="${L('استمع إلى هذا الموضع','Hear this moment')}">${ic('play',16)} ${NEW()}</button>`:''}</div>`; }).join('')}`:`<p style="margin-top:8px">${L('لا أخطاء. بارك الله فيك.','No slips. May Allah bless you.')}</p>`}
    ${s.hes?`<p class="note" style="margin-top:6px">⏸ ${L('التردد: توقفت قبل هذه الكلمات أطول من عادتك، فهي تُضاف إلى كلماتك الضعيفة.','Pauses: you stopped before these words longer than usual, so they join your weak words.')} ${NEW()}</p>`:''}
    <div class="grid2" style="margin-top:12px"><button class="btn" data-save>${C.ic('check',16)} ${L('احفظ النتيجة','Save the result')}</button><button class="btn s2" data-again>${C.ic('undo',16)} ${L('أعد التسميع','Recite again')}</button></div>
@@ -460,4 +505,4 @@ MODES.history=el=>{ const h=LS(), S=h.ses.slice().reverse(), byS={}; h.ses.forEa
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.re) return C.go('hifzstudio',{n:Date.now(),m:'live',keys:b.dataset.re,title:b.dataset.t});
     if('clr' in b.dataset){ const w=C.sheet(L('امسح السجل','Clear history'),`<p class="note">${L('تُحذف الجلسات من هذا الجهاز. كلماتك الضعيفة ومراجعتك تبقيان.','Sessions are removed from this device. Your weak words and review stay.')}</p><button class="btn w" data-ok style="margin-top:10px">${L('امسح','Clear')}</button>`); w.addEventListener('click',x=>{ if(x.target.closest('[data-ok]')){ h.ses=[]; C.save(); w.close(); MODES.history(el); } }); } }; };
 
-export function mount(ctx){ C=ctx; return {screen,_t:{align,buildSet,strength,dropDate,planToday,makeQ,junctionPool,seqFit,feedForTest:(V,cur,final)=>{ V.cur=cur; feed(V,final); }}}; }
+export function mount(ctx){ C=ctx; return {screen,_t:{align,findPlace,letters,begin,blank,buildSet,strength,dropDate,planToday,makeQ,junctionPool,seqFit,feedForTest:(V,cur,final)=>{ V.cur=cur; feed(V,final); }}}; }
