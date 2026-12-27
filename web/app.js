@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.47.0', APP_CACHE=window.ATHAR_CACHE='v217', APP_BUILD='217', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.47.1', APP_CACHE=window.ATHAR_CACHE='v218', APP_BUILD='218', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -7390,12 +7390,12 @@ setTimeout(()=>{ envTheme.k=''; envScan(); if(envOn()) render(); },0);
 function todayLite(){ return S.todayLay==='full'?'':(S.todayLay||'scroll'); }
 function TKALL(){ return [['quran','quran',L('القرآن','Quran')],['majeed','majeed',L('القرآن المجيد','Quran Majeed')],['tayiba','tayiba',L('قرآن طيبة','Quran Tayiba')],['mtafsir','tafsir',L('التفسير','Tafsir')],['mhadith','hadith',L('الحديث','Hadith')],['qiraat','qiraat',L('القراءات','Qira’at')],['qibla','qibla',L('القبلة','Qibla')],['tracker','tracker',L('صلواتي','Tracker')],['adhkar','adhkar',L('الأذكار','Adhkar')],['tasbih','tasbih',L('التسبيح','Tasbih')],['moods','dua',L('الدعاء','Du‘a')],['gplayer','listen',L('استماع','Listen')],['recall','memorise',L('الحفظ','Memorise')],['khatmah','khatmah',L('الختمة','Khatmah')],['mosques','mosques',L('المساجد','Mosques')],['hcal','calendar',L('التقويم','Calendar')],
   ['salah','prayer',L('الصلاة','Prayer')],['timetable','times',L('المواقيت','Timetable')],['daytimes','daytimes',L('أوقات اليوم','Day times')],['nafl','qiyam',L('النوافل','Night & nafl')],['sunnahs','sunnah',L('السنن','Sunnahs')],['galerts','hadith',L('حديث اليوم','Daily hadith')],['ruqyah','ruqyah',L('الرقية','Ruqyah')],['ramadan','ramadan',L('رمضان','Ramadan')],['zakat','zakat',L('الزكاة','Zakat')],['stats','stats',L('إحصاءاتي','Statistics')],['reminders','reminders',L('التذكيرات','Reminders')],['settings','settings',L('الإعدادات','Settings')]]; }
-const TK_ONE=true;
+function TK_ONE(){ return true; }
 function TKEYS(){ const all=TKALL(), map=new Map(all.map(x=>[x[0],x])); const raw=Array.isArray(S.tkeys)?S.tkeys:[]; const ids=[...new Set(raw.filter(id=>typeof id==='string'&&map.has(id)))].slice(0,11); return ids.length?ids.map(id=>map.get(id)):['quran','mtafsir','mhadith','qiraat','qibla','tracker','adhkar','tasbih','moods','gplayer','khatmah'].map(id=>map.get(id)).filter(Boolean); }
 function ico3dSrc(i,r){ if(R3D[r]) return 'icons3d/'+R3D[r]+'.webp'; return ICO3D[i]?'icons3d/'+ICO3D[i]:'art/env/i-'+i+'.webp'; }
 function tkBtn([r,i,l]){ return `<button data-goto="${r}" aria-label="${esc(l)}"><img src="${ico3dSrc(i,r)}" alt="" width="66" height="66" loading="lazy" data-imgfb="art/env/i-${i}.webp"><span>${esc(l)}</span></button>`; }
 /* The 3D icons now stand together, once each, in one grid at the end of Today (chosen ones first). */
-function todayKeys(k){ if(TK_ONE) return ''; return `<nav class="tkeys ${k}" aria-label="${esc(L('اختصارات','Shortcuts'))}">${TKEYS().map(tkBtn).join('')}<button data-tkall aria-label="${esc(L('أدوات سريعة','Quick tools'))}"><i class="tkall"><img src="icons3d/icon-quick-tools-3d.webp" alt="" width="52" height="52" loading="lazy"></i><span>${L('أدوات سريعة','Quick tools')}</span></button></nav>`; }
+function todayKeys(k){ if(TK_ONE()) return ''; return `<nav class="tkeys ${k}" aria-label="${esc(L('اختصارات','Shortcuts'))}">${TKEYS().map(tkBtn).join('')}<button data-tkall aria-label="${esc(L('أدوات سريعة','Quick tools'))}"><i class="tkall"><img src="icons3d/icon-quick-tools-3d.webp" alt="" width="52" height="52" loading="lazy"></i><span>${L('أدوات سريعة','Quick tools')}</span></button></nav>`; }
 document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('[data-tkall]')) return;
   const _tqx=document.querySelector('[data-today-quick]'); if(_tqx){ _tqx.scrollIntoView({behavior:document.body.classList.contains('nomotion')?'auto':'smooth',block:'start'}); const _h=_tqx.querySelector('[data-tqx-h]'); if(_h) setTimeout(()=>_h.focus({preventScroll:true}),350); return; }
   const draw=(w)=>{ const all=TKALL(), sel=new Set(TKEYS().map(x=>x[0]));
