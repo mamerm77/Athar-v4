@@ -178,7 +178,7 @@ const CSS=`
 
 let OPEN=null;
 function open(ctx,at){
-  if(OPEN) OPEN.close();
+  if(OPEN) OPEN.close(true);
   L=STR[ctx.lang]?ctx.lang:'en';
   if(!document.getElementById('qtcss')){ const st=document.createElement('style'); st.id='qtcss'; st.textContent=CSS; document.head.appendChild(st); }
   const LS=ctx.LS, store=Object.assign({page:1,layout:'page',paper:'sage',rep:1,speed:1,last:null,reciter:null},LS.get('qtay',{})||{});
@@ -297,6 +297,12 @@ function open(ctx,at){
   function fitPage(){ st.z=1; st.ox=0; st.oy=0; clamp(); applyZ(); }
 
   /* ---------- gestures: tap a verse, pan when zoomed, pinch, swipe at 1x ---------- */
+  /* press and hold an ayah: ATHAR's own ayah card, the same in every mushaf */
+  function holdable(box,find,pause){ if(!ctx.hold) return; let t=0,x0=0,y0=0,eat=0; const off=()=>{ clearTimeout(t); t=0; };
+    box.addEventListener('pointerdown',e=>{ off(); if(e.button>0||e.isPrimary===false) return off(); const a=find(e.target); if(!a) return; x0=e.clientX; y0=e.clientY; t=setTimeout(()=>{ t=0; eat=Date.now(); pause(); ctx.hold(a[0],a[1]); },480); },true);
+    box.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>9) off(); },true); ['pointerup','pointercancel','scroll'].forEach(k=>box.addEventListener(k,off,true));
+    box.addEventListener('click',e=>{ if(eat&&Date.now()-eat<1500){ eat=0; e.stopPropagation(); e.preventDefault(); } },true); box.addEventListener('contextmenu',e=>{ if(find(e.target)) e.preventDefault(); }); }
+  holdable(root,x=>{ const n=x.closest&&x.closest('.qtv[data-k],[data-list] [data-k]'); return n&&!x.closest('button.qtb')?n.getAttribute('data-k').split(':').map(Number):null; },()=>{ g=null; pts.clear(); if(A.playing){ A.el.pause(); A.playing=false; paint(); } });
   const pts=new Map(); let g=null;
   host.addEventListener('pointerdown',e=>{ if(e.button>0) return; try{ host.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pts.size===2){ const [a,b]=[...pts.values()]; g={pinch:true,d0:Math.hypot(a.x-b.x,a.y-b.y)||1,z0:st.z,moved:true}; }
@@ -342,13 +348,15 @@ function open(ctx,at){
     if(pageMode){ renderPage(); return; }
     st.loadSeq++; st.verses=regions(st.page,st.G,st.M); const D=st.D;
     if(store.layout==='cards') list.innerHTML=st.verses.map(o=>{ const d=D[o.s-1][4][o.v-1]; return `<article class="qtcard" data-k="${key(o.s,o.v)}" id="qt-ayah-${o.s}-${o.v}" aria-label="${esc(T('verseAt',{s:sname(o.s),r:ref(o.s,o.v)}))}">
-        <p class="qtar" lang="ar">${esc(d[0])} <span class="qtmark">﴾${toAr(o.v)}﴿</span></p>${L==='ar'?'':`<p class="qten">${esc(d[1])}</p>`}
+        <p class="qtar" lang="ar"><span data-tx="${o.s}:${o.v}">${esc(d[0])}</span> <span class="qtmark">﴾${toAr(o.v)}﴿</span></p>${L==='ar'?'':`<p class="qten">${esc(d[1])}</p>`}
         <div class="qtacts"><button type="button" class="qtb" data-va="play" aria-label="${esc(T('play'))} ${esc(ref(o.s,o.v))}">${ico('play')}</button><button type="button" class="qtb" data-va="tf" aria-label="${esc(T('tafsir'))} ${esc(ref(o.s,o.v))}">${ico('book')}</button><button type="button" class="qtb" data-va="share" aria-label="${esc(T('share'))} ${esc(ref(o.s,o.v))}">${ico('share')}</button><button type="button" class="qtb" data-va="bm" aria-pressed="${ctx.isFav(o.s,o.v)?'true':'false'}" aria-label="${esc(T('bm'))} ${esc(ref(o.s,o.v))}">${ico('bm',ctx.isFav(o.s,o.v))}</button></div></article>`; }).join('');
-    else list.innerHTML=`<div class="qtflow" lang="ar">${st.verses.map(o=>`<span data-k="${key(o.s,o.v)}" id="qt-ayah-${o.s}-${o.v}" role="button" tabindex="0" aria-label="${esc(T('verseBtn',{r:ref(o.s,o.v)}))}">${esc(D[o.s-1][4][o.v-1][0])} <span class="qtmark" aria-hidden="true">﴾${toAr(o.v)}﴿</span></span> `).join('')}</div>`;
+    else list.innerHTML=`<div class="qtflow" lang="ar">${st.verses.map(o=>`<span data-k="${key(o.s,o.v)}" id="qt-ayah-${o.s}-${o.v}" role="button" tabindex="0" aria-label="${esc(T('verseBtn',{r:ref(o.s,o.v)}))}"><span data-tx="${o.s}:${o.v}">${esc(D[o.s-1][4][o.v-1][0])}</span> <span class="qtmark" aria-hidden="true">﴾${toAr(o.v)}﴿</span></span> `).join('')}</div>`; fillText();
     list.scrollTop=0; paint(); }
   list.addEventListener('click',e=>{ const b=e.target.closest('[data-va]'), it=e.target.closest('[data-k]'); if(!it) return; const [s,v]=it.getAttribute('data-k').split(':').map(Number);
-    if(b){ const a=b.getAttribute('data-va'); st.sel=[s,v]; if(a==='play') playAt(s,v,true); else if(a==='tf') showTafsir(s,v); else if(a==='share') share(s,v); else if(a==='bm'){ ctx.toggleFav(s,v); renderLayout(); } paint(); return; }
+    if(b){ const a=b.getAttribute('data-va'); st.sel=[s,v]; if(a==='play') playAt(s,v,true); else if(a==='tf') ctx.hold?ctx.hold(s,v):showTafsir(s,v); else if(a==='share') share(s,v); else if(a==='bm'){ ctx.toggleFav(s,v); renderLayout(); } paint(); return; }
     if(store.layout==='arabic'){ const sel=getSelection&&getSelection(); if(sel&&String(sel).trim()) return; tapVerse(s,v); } });
+  /* the text layouts draw the same Qur'an text as ATHAR's other text mushafs */
+  function fillText(){ if(!ctx.ayText) return; [...new Set(st.verses.map(o=>o.s))].forEach(s=>ctx.ayText(s).then(X=>list.querySelectorAll(`[data-tx^="${s}:"]`).forEach(e=>{ const h=X[+e.dataset.tx.split(':')[1]-1]; if(h) e.innerHTML=h; })).catch(()=>{})); }
   list.addEventListener('keydown',e=>{ const it=e.target.closest&&e.target.closest('.qtflow [data-k]'); if(it&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); const [s,v]=it.getAttribute('data-k').split(':').map(Number); tapVerse(s,v); } });
   function scrollToVerse(s,v){ if(store.layout==='page') return; const el=list.querySelector(`[data-k="${key(s,v)}"]`); if(el) el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
 
@@ -416,7 +424,7 @@ function open(ctx,at){
     else if(a==='pp') togglePlay(); else if(a==='prevA') step(-1); else if(a==='nextA') step(1); else if(a==='mem') memDialog();
     else if(st.sel&&a==='cplay'){ const [s,v]=st.sel; if(A.playing&&A.cur&&A.cur[0]===s&&A.cur[1]===v){ A.el.pause(); A.playing=false; paint(); } else playAt(s,v,true); }
     else if(st.sel&&a==='bm'){ ctx.toggleFav(st.sel[0],st.sel[1]); paint(); }
-    else if(st.sel&&a==='tf'){ if(st.tf&&st.tf[0]===st.sel[0]&&st.tf[1]===st.sel[1]) hideTafsir(); else showTafsir(st.sel[0],st.sel[1]); }
+    else if(st.sel&&a==='tf'){ if(ctx.hold) ctx.hold(st.sel[0],st.sel[1]); else if(st.tf&&st.tf[0]===st.sel[0]&&st.tf[1]===st.sel[1]) hideTafsir(); else showTafsir(st.sel[0],st.sel[1]); }
     else if(st.sel&&a==='share') share(st.sel[0],st.sel[1]);
     else if(a==='unsel'){ st.sel=null; hideTafsir(); paint(); host.focus({preventScroll:true}); } });
   chip.querySelector('[data-back]').addEventListener('click',()=>{ if(!tfBox.hidden){ hideTafsir(); return; } st.sel=null; paint(); host.focus({preventScroll:true}); });
@@ -433,9 +441,9 @@ function open(ctx,at){
     else if(c==='loop'){ if(val==='range'&&!st.range){ C('loop').value=st.loop; memDialog(); return; } st.loop=val; paint(); }
     else if(c==='reciter'){ store.reciter=val; save(); if(A.cur&&A.playing) playAt(A.cur[0],A.cur[1],false); else if(A.cur){ A.el.removeAttribute('src'); } } });
 
-  function close(){ if(!OPEN||OPEN.root!==root) return; OPEN=null; st.loadSeq++; clearTimeout(tT); clearTimeout(A.sleepT); ro.disconnect();
+  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; st.loadSeq++; clearTimeout(tT); clearTimeout(A.sleepT); ro.disconnect();
     A.el.removeEventListener('ended',afterEnd); try{ A.el.pause(); }catch(_){} A.el.removeAttribute('src'); try{ A.el.load(); }catch(_){}
-    if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); store.page=st.page; save(); root.remove(); try{ ctx.onClose&&ctx.onClose(); }catch(_){} }
+    if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); store.page=st.page; save(); root.remove(); if(swap!==true) try{ ctx.onClose&&ctx.onClose(); }catch(_){} }
   root.addEventListener('click',e=>{ if(e.target.closest('[data-x]')&&!e.defaultPrevented) close(); });
 
   OPEN={ root, close, state:()=>({page:st.page,layout:store.layout,paper:store.paper,z:st.z,ox:st.ox,oy:st.oy,fit:st.fit,sel:st.sel,target:st.target,cur:A.cur,playing:A.playing,rep:store.rep,repDone:A.rep,speed:store.speed,loop:st.loop,range:st.range,sleepEnd:A.sleepEnd,reciter:store.reciter,verses:st.verses.map(o=>key(o.s,o.v)),store:JSON.parse(JSON.stringify(store))}),

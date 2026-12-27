@@ -155,8 +155,8 @@ html[dir=rtl] .mp-scrub input[type=range]{direction:rtl}
 .ayah{font-family:'Amiri Quran','Amiri',serif;direction:rtl;text-align:justify;line-height:2.15;color:var(--quranInk,var(--ink))}
 .ayah span.a{cursor:pointer;border-radius:6px;transition:background .15s}
 .ayah span.a.sel{background:var(--soft)}
-.mark{display:inline-grid;place-items:center;width:1.25em;height:1.25em;font-size:.72em;margin:0 .15em;color:var(--accent);position:relative;font-family:'Amiri',serif}
-.mark::before{content:'';position:absolute;inset:0;border:1.5px solid var(--accent);border-radius:50%;opacity:.7}
+.mark{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;line-height:1;padding:0 .32em;box-sizing:border-box;font-size:.72em;margin:0 .15em;color:var(--accent);position:relative;font-family:'Amiri',serif}
+.mark::before{content:'';position:absolute;inset:0;border:1.5px solid var(--accent);border-radius:99px;opacity:.7}
 .bm-btn.on svg{fill:currentColor}
 .bm-mark{cursor:pointer;background:none;border:none;padding:0;vertical-align:middle}
 .bm-mark.on{background:var(--accent);color:var(--accentInk);border-radius:50%}
@@ -402,6 +402,11 @@ body.scenebg .dlsticky{background:transparent}
 .fs-ptbl .pt-tick{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 
 /* ── Fonts (Settings → Appearance → Fonts) ── */
+@font-face{font-family:'Uthmanic Hafs';src:url(qiraat/fonts/UthmanicHafs-v-3.0.ttf);font-display:block}
+.kfq{font-family:'Uthmanic Hafs','Amiri Quran',serif;font-size:1.06em}
+body:has(#qmjsheet) .sheet,body:has(#qtsheet) .sheet{z-index:120}
+@media (pointer:coarse){#qtsheet .qtv,#qtsheet [data-k]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+.ay-tabs{overflow-x:auto;scrollbar-width:none}.ay-tabs button{flex:0 0 auto;padding-inline:14px;white-space:nowrap}
 @font-face{font-family:'KFGQPC Hafs';src:url(fonts/kfgqpc-hafs-v22.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'DigitalKhatt';src:url(fonts/digitalkhatt-v2.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'me_quran';src:url(fonts/me-quran.woff2) format('woff2');font-display:swap}

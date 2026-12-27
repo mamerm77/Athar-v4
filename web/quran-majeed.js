@@ -165,6 +165,8 @@ const CSS=`
 #qmjsheet .qa{border-radius:10px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;transition:background-color .2s}
 #qmjsheet .qa:hover{background:color-mix(in srgb,var(--q-active) 70%,transparent)} #qmjsheet .qa[data-active="true"]{background:var(--q-active);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--q-gold) 45%,transparent)}
 #qmjsheet .qa:focus-visible{outline:2px solid var(--q-gold);outline-offset:1px}
+#qmjsheet .kfq{font-size:1.06em}
+@media (pointer:coarse){#qmjsheet .qflow,#qmjsheet .qtxt,#qmjsheet .qa,#qmjsheet .qv{-webkit-touch-callout:none;-webkit-user-select:none!important;user-select:none!important}}
 #qmjsheet .qros{width:1.9em;height:1.9em;vertical-align:middle;display:inline-block}
 #qmjsheet .qvl{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 #qmjsheet .qv{position:relative;border-radius:16px;padding:12px 16px;cursor:pointer;transition:background-color .2s}
@@ -209,13 +211,14 @@ const CSS=`
 }
 @media (min-width:768px){ #qmjsheet .qdiv{display:block} }
 @media (min-width:1024px){ #qmjsheet .qread{display:block} }
+@media (max-width:640px){ #qmjsheet .qflow{text-align:right!important;line-height:2.25} #qmjsheet .qros{width:1.55em!important;height:1.55em!important} }
 @media (prefers-reduced-motion:reduce){ #qmjsheet *,#qmjsheet{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 `;
 
 /* ---------- the reader ---------- */
 let OPEN=null;
 function open(ctx,at){
-  if(OPEN){ try{ OPEN.close(); }catch(e){} }
+  if(OPEN){ try{ OPEN.close(true); }catch(e){} }
   ctx=ctx||{}; const lang=STR[ctx.lang]?ctx.lang:'en', L=STR[lang], RTL=!!ctx.rtl, LS=ctx.LS;
   const T=(k,v)=>String(L[k]??STR.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
   const N=n=>lang==='ar'?toArabicDigits(n):String(n);
@@ -357,13 +360,19 @@ function open(ctx,at){
     if(st.error){ body.innerHTML=`<div class="qerr" role="alert">${ico('alert')}<h2>${esc(T('errT'))}</h2><p>${esc(st.error)}</p><button type="button" class="qbtn" data-retry>${esc(T('retry'))}</button></div>`; return; }
     const showBas=st.surah!==1&&st.surah!==9;
     const bas=showBas?`<p class="qbas" lang="ar" dir="rtl">${BASMALA}</p>`:'';
-    if(!st.tr){ body.innerHTML=bas+`<div class="qflow ${showBas?'mt2':'mt10'}" dir="rtl" lang="ar" data-flow>${st.verses.map((v,i)=>`<span class="qa" role="button" tabindex="0" id="qmj-ayah-${v.n}" data-i="${i}" data-active="${i===A.idx}">${esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</span>`).join(' ')}</div>`; }
-    else body.innerHTML=bas+`<ol class="qvl" data-verses>${st.verses.map((v,i)=>`<li class="qv" id="qmj-ayah-${v.n}" data-i="${i}" data-active="${i===A.idx}"><button type="button" class="qvp" data-vp="${i}">${esc(T('playAyah',{n:N(v.n)}))}</button><p class="qtxt" dir="rtl" lang="ar">${esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</p><p class="qtr" dir="ltr" lang="en">${esc(v.en)}</p></li>`).join('')}</ol>`; }
+    if(!st.tr){ body.innerHTML=bas+`<div class="qflow ${showBas?'mt2':'mt10'}" dir="rtl" lang="ar" data-flow>${st.verses.map((v,i)=>`<span class="qa" role="button" tabindex="0" id="qmj-ayah-${v.n}" data-i="${i}" data-active="${i===A.idx}">${v.h||esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</span>`).join(' ')}</div>`; }
+    else body.innerHTML=bas+`<ol class="qvl" data-verses>${st.verses.map((v,i)=>`<li class="qv" id="qmj-ayah-${v.n}" data-i="${i}" data-active="${i===A.idx}"><button type="button" class="qvp" data-vp="${i}">${esc(T('playAyah',{n:N(v.n)}))}</button><p class="qtxt" dir="rtl" lang="ar">${v.h||esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</p><p class="qtr" dir="ltr" lang="en">${esc(v.en)}</p></li>`).join('')}</ol>`; }
   const nodeAt=i=>$(`[data-body] [data-i="${i}"]`);
   function markActive(){ root.querySelectorAll('[data-body] [data-active="true"]').forEach(n=>n.dataset.active='false'); const n=nodeAt(A.idx); if(n) n.dataset.active='true'; }
   /* bring the ayah's first line to about 30% of the screen; never centre a long ayah */
   function follow(i,smooth){ const n=nodeAt(i); if(!n) return; const r=(n.getClientRects()[0])||n.getBoundingClientRect();
     const top=r.top+root.scrollTop-root.getBoundingClientRect().top-Math.max(96,innerHeight*.3); const far=Math.abs(top-root.scrollTop)>innerHeight*2.5; root.scrollTo({top:Math.max(0,top),behavior:smooth!==false&&!far&&!rm()?'smooth':'auto'}); }
+  /* press and hold an ayah: ATHAR's own ayah card, the same in every mushaf */
+  function holdable(box,find,pause){ if(!ctx.hold) return; let t=0,x0=0,y0=0,eat=0; const off=()=>{ clearTimeout(t); t=0; };
+    box.addEventListener('pointerdown',e=>{ off(); if(e.button>0||e.isPrimary===false) return off(); const a=find(e.target); if(!a) return; x0=e.clientX; y0=e.clientY; t=setTimeout(()=>{ t=0; eat=Date.now(); pause(); ctx.hold(a[0],a[1]); },480); },true);
+    box.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>9) off(); },true); ['pointerup','pointercancel','scroll'].forEach(k=>box.addEventListener(k,off,true));
+    box.addEventListener('click',e=>{ if(eat&&Date.now()-eat<1500){ eat=0; e.stopPropagation(); e.preventDefault(); } },true); box.addEventListener('contextmenu',e=>{ if(find(e.target)) e.preventDefault(); }); }
+  holdable(root,x=>{ const c=x.closest&&x.closest('[data-cv]'); if(c) return c.dataset.cv.split(':').map(Number); const n=x.closest&&x.closest('[data-body] [data-i]'); return n&&st.verses[+n.dataset.i]?[st.surah,st.verses[+n.dataset.i].n]:null; },()=>{ if(A.playing){ A.playing=false; au.pause(); } });
   $('[data-body]').addEventListener('click',e=>{ if(e.target.closest('[data-retry]')){ st.error=''; load(); return; }
     const vp=e.target.closest('[data-vp]'); const n=vp||e.target.closest('[data-i]'); if(!n) return;
     try{ if(!vp&&String(getSelection()||'').trim()) return; }catch(err){}
@@ -402,9 +411,9 @@ function open(ctx,at){
   function load(){ st.loading=true; st.verses=[]; renderBody(); paintBar();
     const p=st.D?Promise.resolve(st.D):Promise.resolve(ctx.loadQuran?ctx.loadQuran():window.QURAN_DATA);
     return p.then(D=>{ if(!D||!D.length) throw new Error('no data'); st.D=D; if(!st.list.length){ st.list=surahList(D); ddSur.paint(); }
-      st.verses=surahVerses(D,st.surah); st.loading=false; st.error=''; renderTop(); renderBody();
+      const n0=st.surah; return Promise.resolve(ctx.ayText?ctx.ayText(n0).catch(()=>null):null).then(X=>{ if(n0!==st.surah) return; st.verses=surahVerses(D,st.surah); if(X) st.verses.forEach((v,i)=>{ v.h=X[i]; }); st.loading=false; st.error=''; renderTop(); renderBody();
       if(st.pending!=null){ const i=Math.max(0,Math.min(st.verses.length-1,st.pending)); st.pending=null; A.idx=i; markActive(); requestAnimationFrame(()=>follow(i,false)); }
-      paintBar(); ddSur.paint(); })
+      paintBar(); ddSur.paint(); }); })
       .catch(()=>{ st.loading=false; st.error=T('errM'); if(!st.list.length) toast(T('listErr')); renderBody(); paintBar(); }); }
   function setSurah(n){ if(!(n>=1&&n<=114)) return; resetAudio(); st.surah=n; st.verses=[]; renderTop(); const p=load(); if(st.pending==null) root.scrollTo({top:0}); remember(); return p; }
   function setReciter(id){ if(!RECITERS.some(r=>r[0]===id)) return; const was=A.playing; store.reciter=id; persist(); ddRec.paint();
@@ -413,8 +422,8 @@ function open(ctx,at){
     if(js===st.surah&&st.verses.length){ const i=ja-1; if(A.playing) playAt(i,true); else select(i); follow(i); }
     else { st.pending=ja-1; setSurah(js); } }
 
-  function close(){ if(!OPEN||OPEN.root!==root) return; OPEN=null; clearTimeout(tT); for(const k in H) au.removeEventListener(k,H[k]); try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){}
-    if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); root.remove(); try{ ctx.onClose&&ctx.onClose(); }catch(e){} }
+  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; clearTimeout(tT); for(const k in H) au.removeEventListener(k,H[k]); try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){}
+    if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); root.remove(); if(swap!==true) try{ ctx.onClose&&ctx.onClose(); }catch(e){} }
   root.addEventListener('click',e=>{ if(e.target.closest('[data-x]')&&!e.defaultPrevented) close(); });
 
   document.body.appendChild(root); paintBar(); renderTop(); load();
@@ -423,8 +432,9 @@ function open(ctx,at){
   /* ---------- continuous reading: the whole Qur'an from Al-Fatihah to An-Nas in one scroll ---------- */
   const CT={on:false,s:0,v:0,last:0,obs:null};
   const contBox=document.createElement('div'); contBox.setAttribute('data-cont',''); contBox.style.display='none'; $('main').insertBefore(contBox,$('.qfoot'));
-  const csur=n=>{ const v=surahVerses(st.D,n), su=st.list[n-1]||{ar:'',en:''}; return `<section data-cs="${n}" class="qcs"><div class="qjz" style="margin-top:18px"><i></i><span>${esc(su.ar)}</span><i></i></div>${n!==1&&n!==9?`<p class="qbas" lang="ar" dir="rtl" style="margin:6px 0">${BASMALA}</p>`:''}<div class="qflow mt2" dir="rtl" lang="ar">${v.map(x=>`<span class="qa" role="button" tabindex="0" data-active="false" data-cv="${n}:${x.n}">${esc(x.ar)}&nbsp;${rosette(x.n,esc(T('ayahL',{n:N(x.n)})))}</span>`).join(' ')}</div></section>`; };
-  const cappend=()=>{ if(CT.last>=114) return; CT.last++; contBox.insertAdjacentHTML('beforeend',csur(CT.last)); };
+  const csur=n=>{ const v=surahVerses(st.D,n), su=st.list[n-1]||{ar:'',en:''}; return `<section data-cs="${n}" class="qcs"><div class="qjz" style="margin-top:18px"><i></i><span>${esc(su.ar)}</span><i></i></div>${n!==1&&n!==9?`<p class="qbas" lang="ar" dir="rtl" style="margin:6px 0">${BASMALA}</p>`:''}<div class="qflow mt2" dir="rtl" lang="ar">${v.map(x=>`<span class="qa" role="button" tabindex="0" data-active="false" data-cv="${n}:${x.n}"><span data-cx>${esc(x.ar)}</span>&nbsp;${rosette(x.n,esc(T('ayahL',{n:N(x.n)})))}</span>`).join(' ')}</div></section>`; };
+  const cfill=n=>{ if(ctx.ayText) ctx.ayText(n).then(X=>{ contBox.querySelectorAll(`[data-cs="${n}"] [data-cx]`).forEach((e,i)=>{ if(X[i]) e.innerHTML=X[i]; }); }).catch(()=>{}); };
+  const cappend=()=>{ if(CT.last>=114) return; CT.last++; contBox.insertAdjacentHTML('beforeend',csur(CT.last)); cfill(CT.last); };
   const cvisible=()=>{ const s=[...contBox.querySelectorAll('[data-cv]')].find(n=>n.getBoundingClientRect().bottom>90); return s?s.dataset.cv.split(':').map(Number):[CT.first||1,1]; };
   function cmark(){ contBox.querySelectorAll('[data-active="true"]').forEach(n=>n.dataset.active='false'); const n=contBox.querySelector(`[data-cv="${CT.s}:${CT.v}"]`); if(n){ n.dataset.active='true'; const r=n.getBoundingClientRect(); if(r.top<80||r.bottom>innerHeight-90) root.scrollTo({top:root.scrollTop+r.top-innerHeight/3,behavior:'smooth'}); } }
   function cplay(s,v){ CT.s=s; CT.v=v; while(CT.last<s) cappend(); cmark(); store.last=[s,v]; persist(); A.key=''; A.playing=true; Promise.resolve(ctx.ayahAudio(au,store.reciter,s,v)).then(()=>au.play()).catch(()=>{ A.playing=false; toast(T('audErr')); }); }
