@@ -451,7 +451,7 @@ SCREENS.profile=(el)=>{
           <div class="eyebrow" style="margin-top:14px">${L('الصورة الرمزية الأصلية (حرف وهندسة ولون)','Original Avatar (Initial, Geometry, Colour)')}</div>
           <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center">
             <input class="field" data-pf-ini maxlength="2" value="${esc(cfg.avInitial)}" placeholder="${L('حرف','Init')}" aria-label="${L('حرف الصورة الرمزية','Avatar initial')}" style="width:76px;min-height:44px;text-align:center">
-            ${AV_SHAPES.map(sh=>`<button type="button" class="chip ${cfg.avShape===sh?'on':''}" data-pf-shape="${sh}" style="min-height:44px" aria-pressed="${cfg.avShape===sh}">${sh}</button>`).join('')}
+            ${AV_SHAPES.map(sh=>`<button type="button" class="chip ${cfg.avShape===sh?'on':''}" data-pf-shape="${sh}" style="min-height:44px" aria-pressed="${cfg.avShape===sh}">${({circle:L('دائرة','Circle'),octagram:L('نجمة ثمانية','Eight-point star'),arch:L('قوس','Arch'),diamond:L('معيّن','Diamond')})[sh]||sh}</button>`).join('')}
           </div>
           <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
             ${AV_COLS.map(col=>`<button type="button" data-pf-col="${col}" aria-label="${L('لون','Color')} ${col}" style="width:44px;height:44px;border-radius:50%;background:${col};border:${cfg.avColor===col?'3px solid var(--fg,#111)':'2px solid transparent'}"></button>`).join('')}

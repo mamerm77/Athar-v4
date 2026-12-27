@@ -831,7 +831,7 @@ SCREENS.atrace=async(el,p={})=>{
       if(d.atrPass){ st.pass=+d.atrPass; st.peek=false; draw(); return; }
       if('atrKids' in d){ S.atrKids=!S.atrKids; save(); draw(); return; }
       if('atrPeek' in d){ st.peek=!st.peek; draw(); return; }
-      if('atrUndo' in d){ st.strokes.pop(); paint(); return; }
+      if('atrUndo' in d){ if(!st.strokes.length){ toast(L('لا يوجد خط للتراجع عنه','There is no stroke to undo')); return; } st.strokes.pop(); paint(); return; }
       if('atrClear' in d){ st.strokes=[]; paint(); return; }
       if('atrPrint' in d){ try{ window.print(); }catch(_){ toast(L('الطباعة غير متاحة هنا','Printing unavailable here')); } }
     };

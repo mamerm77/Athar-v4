@@ -68,7 +68,7 @@ const yr = n => S.lang === 'ar' && S.arDigits ? arN(n) : String(n); /* years and
   const AYEND = n => `<span class="qyn" style="font-family:'Amiri',serif;color:var(--accent);white-space:nowrap;font-size:.8em">\uFD3F${num(n)}\uFD3E</span>`;
 const fold = s => String(s || '').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED\u08F0-\u08FF]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 const loading = () => `<p class="note" style="padding:18px 0">${L('جارٍ التحميل…', 'Loading…')}</p>`;
-const fail = e => `<div class="card"><p>${L('تعذّر تحميل البيانات. تحقّق من الاتصال ثم أعد المحاولة.', 'The data could not be loaded. Check your connection, then try again.')}</p><p class="note">${esc(String(e && e.message || e))}</p></div>`;
+const fail = e => `<div class="card"><p>${L('تعذّر تحميل البيانات. تحقّق من الاتصال ثم أعد المحاولة.', 'The data could not be loaded. Check your connection, then try again.')}</p>${/failed to fetch|load failed|networkerror/i.test(String(e && e.message || e)) ? '' : `<p class="note">${esc(String(e && e.message || e))}</p>`}</div>`;
 
 /* words of one riwayah for one surah: [{o:offset, t:text, a:ayah, mk}] */
 function riwWords(C, r) {

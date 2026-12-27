@@ -57,3 +57,16 @@ body.ord-pn #app .scr{padding-bottom:230px!important}
 body.ord-pn #snd-fab,body.ord-pn #snd-bub{margin-bottom:22px}
 body:has(#app .gq) #snd-fab.read{margin-top:64px}
 .gq[data-root] [data-rt],.gq[data-root] [data-bt]>div:first-child{padding-inline-end:52px!important}
+/* audit fixes: 44 px touch areas, nothing half hidden, narrow screens */
+body.ord-dockup #app [data-folio]{visibility:hidden}
+.ord-gb{display:flex;align-items:center;gap:10px;min-width:0;flex:1;order:-1}#app .ghead .ord-gb b{order:0;min-width:0}
+#app .fgrid{grid-template-columns:repeat(7,minmax(0,1fr))}#app .fgrid button{padding:0;min-width:0}
+#app [data-rep],#app .gpill.sm,#app [data-iqoff],#app .mp-goto select,#app .mp-gt-in,#app [data-qafile],#app [data-qa-file]{min-height:44px!important}
+#app .between>[data-fm]{min-width:48px}#app .chips>[data-rp]{min-width:44px}
+#app .fs-hc,#app .gico,#app [data-ed],#app [data-cp]{position:relative}
+#app .fs-hc::after,#app .gico::after,#app [data-ed]::after{content:"";position:absolute;inset:-4px}#app [data-cp]::after{content:"";position:absolute;inset:-18px -11px}
+#app .row>button.grow[data-goto]{min-height:44px}
+#app .note a[href]{display:inline-block;padding:13px 8px;margin:-13px -8px;min-width:28px;text-align:center}
+#app input[type=time].chip,#app .chip>input[type=time]{min-height:44px}
+#app .gq .ghead{padding-inline-end:52px}
+#app .fs-today{overflow-x:clip}
