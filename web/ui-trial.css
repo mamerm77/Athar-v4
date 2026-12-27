@@ -1,0 +1,87 @@
+/* ATHAR UI TRIAL — local preview only, removable layer.
+   1) Neumorphic "After": soft raised cards, inset wells, one gold-orange accent.
+   2) Tactile calendar (injected by ui-trial.js on Today).
+   3) Liquid Glass Living Tree: glass rail/panel, liquid morph, tooltips.
+   Sacred text / mushaf pages are never themed: no .ayah/.ar/reader-page rules here. */
+body.uitrial{
+  --ut-accent:#ff6a2a; --ut-accent2:#ffb03a;
+  --ut-raise:10px 10px 24px rgba(0,0,0,.28),-8px -8px 20px rgba(255,255,255,.10);
+  --ut-raise-sm:6px 6px 14px rgba(0,0,0,.24),-5px -5px 12px rgba(255,255,255,.10);
+  --ut-well:inset 4px 4px 9px rgba(0,0,0,.30),inset -3px -3px 8px rgba(255,255,255,.12);
+  --ut-spring:cubic-bezier(.2,1.45,.3,1);
+}
+body.uitrial.lighttheme{
+  --ut-raise:10px 10px 24px rgba(120,128,160,.35),-8px -8px 20px rgba(255,255,255,.95);
+  --ut-raise-sm:6px 6px 14px rgba(120,128,160,.32),-5px -5px 12px rgba(255,255,255,.95);
+  --ut-well:inset 4px 4px 9px rgba(120,128,160,.38),inset -3px -3px 8px rgba(255,255,255,.95);
+}
+/* --- raised cards / tiles (ordinary pages + Today glass cards keep sky tint) --- */
+body.uitrial #app .scr .card{border-radius:28px!important;box-shadow:var(--ut-raise)!important;border-color:transparent!important}
+body.uitrial #app .scr .card .card{box-shadow:var(--ut-raise-sm)!important;border-radius:20px!important}
+body.uitrial #app .tile{border-radius:24px!important;box-shadow:var(--ut-raise-sm)!important;border-color:transparent!important;transition:transform .3s var(--ut-spring)}
+body.uitrial #app .tile:active{transform:scale(.96)}
+/* pill chips: raised, active = the one accent */
+body.uitrial #app .chip{border-radius:999px!important;box-shadow:var(--ut-raise-sm)!important;border-color:transparent!important;min-height:44px;transition:transform .3s var(--ut-spring)}
+body.uitrial #app .chip:active{transform:scale(.95)}
+body.uitrial #app .chip.on{background:linear-gradient(135deg,var(--ut-accent2),var(--ut-accent))!important;color:#fff!important;border-color:transparent!important}
+body.uitrial #app .chip.on svg{color:#fff!important}
+/* buttons: raised pill primary, pressed = inset */
+body.uitrial #app .btn{border-radius:999px!important;box-shadow:var(--ut-raise-sm)!important;transition:transform .3s var(--ut-spring)}
+body.uitrial #app .btn:active{transform:scale(.97);box-shadow:var(--ut-well)!important}
+body.uitrial #ord-mb .btn{border-radius:999px!important;box-shadow:var(--ut-raise)!important}
+/* inset wells: search/fields, segmented tracks, progress */
+body.uitrial #app :is(.field,input[type=search],input[type=text]):not(.ayah){border-radius:999px!important;box-shadow:var(--ut-well)!important;border-color:transparent!important}
+body.uitrial #app .seg{border-radius:999px!important;box-shadow:var(--ut-well)!important;padding:4px!important}
+body.uitrial #app .seg button{border-radius:999px!important}
+body.uitrial #app .seg button.on{box-shadow:var(--ut-raise-sm)!important}
+body.uitrial #app :is(.bdbar,.trk-bar){height:12px!important;border-radius:999px!important;box-shadow:var(--ut-well)!important;background:color-mix(in srgb,var(--ink) 10%,transparent)!important}
+body.uitrial #app :is(.bdbar,.trk-bar) i{background:linear-gradient(90deg,var(--ut-accent2),var(--ut-accent))!important;border-radius:999px!important}
+/* floating pill dock, active = accent circle feel */
+body.uitrial #nav .cnav{border-radius:999px!important;box-shadow:var(--ut-raise),inset 0 1.5px 0 rgba(255,255,255,.55)!important}
+body.uitrial #nav .cnav button{border-radius:999px!important;transition:transform .35s var(--ut-spring)}
+body.uitrial #nav .cnav button[aria-selected=true]{background:linear-gradient(135deg,var(--ut-accent2),var(--ut-accent))!important;color:#fff!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial #nav .cnav button[aria-selected=true]::after{background:#fff!important;box-shadow:none!important}
+/* --- Liquid Glass Living Tree --- */
+/* Liquid Glass v2 (2026-12-27, after Arwa: "I did not see liquid glassy menus"):
+   v1 was milky-white blur(22) over an already crystal-glass menu = nearly invisible.
+   v2 = floating panel detached from screen edges, sky visible THROUGH it,
+   specular rim, glass rows. Trial layer only; live/current untouched. */
+body.uitrial .sb-scrim.open{background:rgba(4,8,20,.16)!important}
+body.uitrial .sb-panel{top:10px!important;bottom:10px!important;inset-inline-end:10px!important;background:linear-gradient(155deg,rgba(255,255,255,.38),rgba(255,255,255,.10) 42%,rgba(140,180,255,.14) 78%,rgba(255,255,255,.22))!important;-webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(1.10)!important;backdrop-filter:blur(28px) saturate(1.9) brightness(1.10)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 24px 54px rgba(0,0,0,.38),inset 0 1.5px 0 rgba(255,255,255,.90),inset 0 -1px 0 rgba(255,255,255,.28),inset 1.5px 0 0 rgba(255,255,255,.35)!important;border-radius:36px!important;transition:transform .55s var(--ut-spring),opacity .35s,width .55s var(--ut-spring)!important}
+body.uitrial .sb-trigger{background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.12))!important;-webkit-backdrop-filter:blur(20px) saturate(1.9) brightness(1.10)!important;backdrop-filter:blur(20px) saturate(1.9) brightness(1.10)!important;border:1px solid rgba(255,255,255,.70)!important;box-shadow:0 10px 26px rgba(0,0,0,.30),inset 0 1.5px 0 rgba(255,255,255,.90)!important;border-radius:999px!important;min-width:44px;min-height:44px}
+body.uitrial .sb-item{border-radius:999px!important;min-height:44px;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 55%,rgba(255,255,255,.16))!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.14)!important;transition:transform .3s var(--ut-spring),background .25s}
+body.uitrial .sb-item-ico{background:linear-gradient(150deg,rgba(255,255,255,.45),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.50)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important;border-radius:16px!important}
+body.uitrial .sb-item.active{background:rgba(255,255,255,.55)!important;color:#1c1e2e!important;font-weight:700}
+body.uitrial .sb-search{border-radius:999px!important;box-shadow:var(--ut-well)!important}
+body.uitrial .sb-qt-btn{border-radius:22px!important;background:rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)!important}
+body.uitrial .sb-panel.sb-icon-min .sb-item{position:relative}
+body.uitrial .sb-panel.sb-icon-min .sb-item:hover .sb-item-lbl,body.uitrial .sb-panel.sb-icon-min .sb-item:focus-visible .sb-item-lbl{display:block!important;position:absolute;inset-inline-start:calc(100% + 10px);top:50%;transform:translateY(-50%);background:rgba(20,22,38,.88);color:#fff;padding:6px 12px;border-radius:999px;white-space:nowrap;z-index:5;font-size:13px}
+/* --- tactile calendar card --- */
+.ut-cal{border-radius:32px;padding:18px;margin:14px 0;background:color-mix(in srgb,var(--cardSolid,#fff) 92%,transparent);color:var(--ink);box-shadow:var(--ut-raise)}
+.ut-cal .ut-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ut-toggle{display:flex;border-radius:999px;padding:4px;box-shadow:var(--ut-well);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ut-toggle button{border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;min-height:44px;transition:all .35s var(--ut-spring)}
+.ut-toggle button.on{background:var(--cardSolid,#fff);box-shadow:var(--ut-raise-sm);color:var(--ut-accent)}
+.ut-off{border:0;background:transparent;color:var(--ink2,#888);font-size:12px;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.ut-dayrow{display:flex;justify-content:space-between;align-items:flex-end;margin:10px 2px 14px;gap:12px}
+.ut-daynum{font-size:84px;font-weight:300;line-height:.95;font-variant-numeric:tabular-nums}
+.ut-daymeta{text-align:end}.ut-daymeta b{font-size:17px}.ut-daymeta div{color:var(--ink2,#888);font-size:13px;line-height:1.6}
+.ut-well{border-radius:24px;padding:14px 10px;box-shadow:var(--ut-well);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.ut-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;transition:opacity .3s}
+.ut-grid span,.ut-grid button{padding:9px 0;font-size:14px;border:0;background:transparent;color:var(--ink);border-radius:14px;cursor:pointer;min-height:40px;font-variant-numeric:tabular-nums}
+.ut-grid .ut-dow{color:var(--ink2,#888);font-size:11px;cursor:default;min-height:0;padding:2px 0}
+.ut-grid button.sel{background:var(--cardSolid,#fff);color:var(--ut-accent);font-weight:800;box-shadow:var(--ut-raise-sm);transform:scale(1.08)}
+.ut-grid button.today{outline:2px solid var(--ut-accent);outline-offset:-2px}
+.ut-grid button .dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--ut-accent);margin:2px auto 0}
+.ut-event{display:flex;gap:12px;align-items:center;margin-top:14px}
+.ut-event .ut-pill{flex:1;border-radius:999px;padding:13px 18px;box-shadow:var(--ut-raise-sm);background:color-mix(in srgb,var(--cardSolid,#fff) 94%,transparent);border:0;color:var(--ink);text-align:start;cursor:pointer;min-height:48px;font-size:14px}
+.ut-plus{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:color-mix(in srgb,var(--cardSolid,#fff) 94%,transparent);color:var(--ut-accent);font-size:28px;box-shadow:var(--ut-raise-sm);cursor:pointer;transition:transform .3s var(--ut-spring)}
+.ut-plus:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){body.uitrial *,body.uitrial *::after{animation:none!important;transition:none!important}}
+body.nomotion.uitrial *{animation:none!important;transition:none!important}
+body.uitrial #nav{border-radius:999px!important}
+body.uitrial #nav button{border-radius:999px!important;transition:transform .35s var(--ut-spring)}
+body.uitrial #nav button:is([aria-selected=true],[aria-current],.on,.active){background:linear-gradient(135deg,var(--ut-accent2),var(--ut-accent))!important;color:#fff!important;box-shadow:var(--ut-raise-sm)!important}
+.ut-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ut-grid button .dot{flex:none;width:5px;height:5px;max-height:5px}
+.ut-grid button .dot{padding:0!important;margin:0!important}
