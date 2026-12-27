@@ -4,8 +4,8 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v216';
-const RUNTIME_CACHE = 'athar-v4-runtime-v216';
+const CACHE_NAME = 'athar-v4-shell-v217';
+const RUNTIME_CACHE = 'athar-v4-runtime-v217';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-'];
 
@@ -27,6 +27,7 @@ const CORE_ASSETS = [
   './calm.css',
   './order.js',
   './quran-nav.js',
+  './covers.js',
   './menus.js',
   './sanad-orb.js',
   './icons3d/icon-today.webp',
@@ -53,6 +54,20 @@ const CORE_ASSETS = [
   './icons/icon-180.png'
 ];
 const WARM_ASSETS = [
+  './covers/golden-1.webp',
+  './covers/green-1.webp',
+  './covers/majeed-1.webp',
+  './covers/new-1.webp',
+  './covers/q-bazzi-1.webp',
+  './covers/q-duri-1.webp',
+  './covers/q-qalun-1.webp',
+  './covers/q-susi-1.webp',
+  './covers/reader-1.webp',
+  './covers/shubah-1.webp',
+  './covers/tajweed-1.webp',
+  './covers/tayiba-1.webp',
+  './covers/warsh-1.webp',
+  './covers/warsh2-1.webp',
   './icons3d/r-account.webp',
   './icons3d/r-askq.webp',
   './icons3d/r-atrace.webp',
