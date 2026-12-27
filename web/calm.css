@@ -66,3 +66,4 @@ html[dir=ltr] body.calm #app :is(.grid2,.row)>.btn[data-goto]{font-size:13px;gap
 body.calm #app .scr{overflow-x:clip}
 body.calm.scenebg #app .scr:not(.fs-today) .tile{background:var(--c-card)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (max-width:360px){body.calm #app :is(.grid2,.row)>.btn[data-goto]{white-space:normal;line-height:1.35;padding-block:6px}}
+@media (max-width:360px){body.calm #app .btn{white-space:normal;line-height:1.35;padding-inline:8px;gap:6px;min-width:0;overflow-wrap:anywhere}}
