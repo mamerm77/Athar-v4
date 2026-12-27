@@ -89,8 +89,10 @@ const golden = root => { const bb = $('[data-bb]', root), bro = $('[data-bro]', 
   const d = bro.style.display === 'none' ? 'none' : ''; if (n.style.display !== d) n.style.display = d; const m = X.MP || {}; playing(n, m.active && (m.playing || m.loading)); };
 
 /* ---- stage 2: one gold main button above the navigation, choices in one row (Today, Prayer, Adhkar, Khatmah, Settings) ---- */
-const CALM = { today: 1, salah: 1, prayers: 1, tracker: 1, masjid: 1, reminders: 1, dhikr: 1, athar: 1, tasbih: 1, adhkar: 1, khatmah: 1, settings: 1 };
-const MAIN = { salah: '[data-markall]', khatmah: 'button.btn.w[data-ok],.scr>button.btn.w:not(.s2)' };
+/* the calm polish is for every ordinary page; the mushaf readers and the golden section keep their own look */
+const PLAIN = { majeed: 1, tayiba: 1, printed: 1, spread: 1, reader: 1, golden: 1, goldenr: 1, goldenOld: 1, kids: 1, gkids: 1 };
+const ONE = '.scr>button.btn.w:not(.s2),.scr>.card>button.btn.w:not(.s2)';
+const MAIN = { calm: ONE, walk: ONE, car: ONE, letter: ONE, plan: ONE, khplans: ONE, reflect: '[data-sv]', hifzstudio: '.scr>.card .btn[data-go]:not(.s2)', review: '.btn[data-goto]:not(.s2)', salah: '[data-markall]', khatmah: 'button.btn.w[data-ok],.scr>button.btn.w:not(.s2)' };
 let mb = null, msig = '';
 const main = () => { const r = (X.cur || {}).r, q = MAIN[r], o = q && $(q, app), show = !!o && !(pn && !pn.hidden) && !X.S.kidsMode;
   if (!show) { if (mb && !mb.hidden) mb.hidden = true; msig = ''; document.body.classList.remove('ord-main'); return; }
@@ -102,7 +104,7 @@ const rowUp = () => { app.querySelectorAll('.chips').forEach(c => { if (c.closes
     const on = c.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - (c.clientWidth - on.offsetWidth) / 2;
     if (k.length > 8) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ord-all'; const l = () => { b.textContent = c.classList.contains('ord-one') ? L('عرض الكل', 'Show all') : L('صف واحد', 'One row'); b.setAttribute('aria-expanded', String(!c.classList.contains('ord-one'))); }; l(); b.onclick = e => { e.stopPropagation(); c.classList.toggle('ord-one'); l(); }; c.insertAdjacentElement('afterend', b); } });
   const st = $('.set-tabs', app); if (st && !st.dataset.ordRow) { st.dataset.ordRow = 1; const on = st.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } };
-const calm = () => { const on = !!CALM[(X.cur || {}).r]; document.body.classList.toggle('calm', on); if (on) rowUp(); main(); };
+const calm = () => { const on = !PLAIN[(X.cur || {}).r] && !$('#app .gq,#app .mp-dock6'); document.body.classList.toggle('calm', on); if (document.body.dataset.calmRoute !== (X.cur || {}).r) document.body.dataset.calmRoute = (X.cur || {}).r || ''; if (on) rowUp(); main(); };
 
 let t = 0; const sync = () => { t = 0; try { calm(); } catch (e) { console.warn('order: calm', e); } try { strip(); } catch (e) { console.warn('order: strip', e); }
   try { let r; if ((r = document.getElementById('qmjsheet'))) majeed(r); if ((r = document.getElementById('qtsheet'))) tayiba(r); if ((r = $('#app .gq[data-root]'))) golden(r); } catch (e) { console.warn('order: bar', e); }

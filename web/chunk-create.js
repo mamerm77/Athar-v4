@@ -997,7 +997,7 @@ SCREENS.studio=(el,q)=>{
       <div class="card" data-st-item="${esc(it.id)}" style="margin-bottom:10px">
         <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <b>${esc(L(it.titleAr,it.titleEn))}</b>
-          <span class="chip" style="font-size:12px">🔒 ${esc(it.source)}</span>
+          <span class="chip" style="font-size:12px">${ic('lock',14)} ${esc(it.source)}</span>
         </div>
         ${it.scholarPending?`<p class="note" style="margin:0 0 6px;font-size:12px">⏳ ${L('مسودة بانتظار مراجعة عالم (ليست فتوى)','Draft pending scholar review (not a fatwa)')}</p>`:''}
         <p class="ayah" dir="rtl" lang="ar" style="margin:4px 0 6px;font-size:19px">${esc(it.ar)}</p>
@@ -1043,7 +1043,7 @@ SCREENS.studio=(el,q)=>{
             ${it.noTr?'':`<p style="font-size:12.5px;margin:6px 0;opacity:.92">${esc(it.en)}</p>`}
             ${it.reflection?`<p style="font-size:12px;margin:6px 0;color:${tpl.acc};font-style:italic">${esc(it.reflection)}</p>`:''}
           </div>
-          <div data-st-source style="font-size:12px;color:${tpl.acc};font-weight:700;${tpl.art?'margin-top:auto;':''}${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">🔒 ${esc(it.source)} · ATHAR</div>
+          <div data-st-source style="font-size:12px;color:${tpl.acc};font-weight:700;${tpl.art?'margin-top:auto;':''}${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${ic('lock',14)} ${esc(it.source)} · ATHAR</div>
         </div>
         <div class="eyebrow" style="text-align:center;margin-top:6px">${L('القالب','Template')}</div>
         <div class="chips st-tpls" style="justify-content:center;margin:8px 0">
@@ -1062,7 +1062,7 @@ SCREENS.studio=(el,q)=>{
         </div>
       </div>
       <div class="card" style="margin-bottom:10px">
-        <p class="note" style="margin:0 0 6px;font-size:12px">🔒 ${L('نص الآية/المصدر مقفل وغير قابل للتعديل.','Scripture text and source chip are locked and read-only.')}</p>
+        <p class="note" style="margin:0 0 6px;font-size:12px">${ic('lock',14)} ${L('نص الآية/المصدر مقفل وغير قابل للتعديل.','Scripture text and source chip are locked and read-only.')}</p>
         <label class="note">${L('تأملك الشخصي (بكلماتك)','Your own reflection (editable)')}</label>
         <textarea class="field" data-st-refl rows="2" style="margin:4px 0 8px">${esc(it.reflection||'')}</textarea>
         <label class="note">${L('التعليق / الوصف','Caption')}</label>
@@ -1101,13 +1101,13 @@ SCREENS.studio=(el,q)=>{
             <p dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:16px;line-height:1.7;margin:6px 0">${esc(it.ar)}</p>
             <p style="font-size:12px;opacity:.9;margin:6px 0">${esc(it.en)}</p>
           </div>
-          <span style="font-size:12px;color:${tpl.acc};font-weight:700">🔒 ${esc(it.source)}</span>
+          <span style="font-size:12px;color:${tpl.acc};font-weight:700">${ic('lock',14)} ${esc(it.source)}</span>
         </div>
         <label class="note">${L('المدة (ثانية):','Duration (seconds):')} <b>${cfg.videoDur}s</b></label>
         <input type="range" min="5" max="15" value="${cfg.videoDur}" data-st-vdur style="width:100%;margin:6px 0">
         <p class="note" style="font-size:12px;margin:4px 0">🔇 ${L('الصوت غير مضمّن — افتح التلاوة في','Audio isn’t included — open the recitation in')}: <button type="button" class="chip" data-goto="stream">${L('بث التلاوة','Stream')}</button> <button type="button" class="chip" data-goto="reader" ${it.go==='reader'&&it.goP?`data-p='${esc(JSON.stringify(it.goP))}'`:''}>${L('المصحف','Reader')}</button></p>
         <p class="note" style="font-size:12px;margin:4px 0">🎵 ${L('بلا موسيقى. لا تتوفر أناشيد بعد.','No music. Nasheeds aren’t available yet.')}</p>
-        ${warnEmpty?`<p class="note" style="color:#b45309;font-size:12px;margin:6px 0">⚠️ ${L('التعليق أو النص البديل فارغ — يفضّل تعبئته قبل التصدير.','Caption or Alt text is empty — please fill before exporting.')}</p>`:''}
+        ${warnEmpty?`<p class="note" style="color:#b45309;font-size:12px;margin:6px 0">${L('التعليق أو النص البديل فارغ — يفضّل تعبئته قبل التصدير.','Caption or Alt text is empty — please fill before exporting.')}</p>`:''}
         <p class="note" style="font-size:12px;margin:6px 0">${canRec?L('تصدير WebM مدعوم في هذا المتصفح.','WebM export is supported in this browser.'):L('تصدير WebM غير مدعوم هنا — استخدم تنزيل PNG كبديل.','WebM export is unsupported in this browser — use PNG fallback.')}</p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
           <button type="button" class="btn sm" data-st-webm ${canRec?'':'disabled'} style="min-height:44px">${L('تصدير WebM','Export WebM')}</button>
@@ -1166,7 +1166,7 @@ SCREENS.studio=(el,q)=>{
         <button type="button" class="btn s2 sm" data-st-regen style="min-height:44px">${L('إعادة توليد اليوم','Regenerate today')}</button>
         <button type="button" class="btn s2 sm" data-st-revoke style="min-height:44px">${L('إلغاء ومسح القائمة','Revoke & clear queue')}</button>
       </div>
-      <p class="note" style="margin-top:10px;font-size:12px">🔒 ${L('الخصوصية: كل البيانات محلية على هذا الجهاز فقط.','Privacy: all data stays locally on this device only.')}</p>
+      <p class="note" style="margin-top:10px;font-size:12px">${ic('lock',14)} ${L('الخصوصية: كل البيانات محلية على هذا الجهاز فقط.','Privacy: all data stays locally on this device only.')}</p>
     </div>`;
 
   const renderBody=()=>{
