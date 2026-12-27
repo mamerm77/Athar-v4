@@ -1,0 +1,68 @@
+/* ATHAR polish, first pages: Today, Prayer, Adhkar and Tasbih, Khatmah, Settings.
+   Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. Colours stay theme tokens; Qur'an text is untouched. */
+/* Arabic letters join: never track them, on any page */
+html[dir=rtl] #app .eyebrow,html[dir=rtl] #app h1,html[dir=rtl] #app .tag,html[dir=rtl] #app .note{letter-spacing:0;text-transform:none}
+body.calm{--c-card:color-mix(in srgb,var(--cardSolid,var(--bg)) 96%,transparent);--c-pick:color-mix(in srgb,var(--accent) 14%,var(--cardSolid,var(--bg)));--c-hair:color-mix(in srgb,var(--ink) 10%,transparent)}
+/* type: 13 / 15 / 17 / 20 / 30, weights 400 500 600 */
+body.calm #app :is(.note,.eyebrow,.tag,.chip,.mut,small){font-size:13px;line-height:1.6}
+body.calm #app .eyebrow{font-weight:600;letter-spacing:0;text-transform:none;margin-bottom:8px;color:var(--ink2)}
+body.calm #app :is([style*="font-size:12px"],[style*="font-size:12.5px"],[style*="font-size:13.5px"]):not(.ayah,.ar){font-size:13px!important}
+body.calm #app :is([style*="font-size:14px"],[style*="font-size:14.5px"],[style*="font-size:15.5px"]):not(.ayah,.ar){font-size:15px!important}
+body.calm #app :is(b,strong,.btn,[style*="font-weight:700"],[style*="font-weight:800"],[style*="font-weight:900"]):not(.ayah,.ar){font-weight:600!important}
+body.calm #app :is(.chip,.tag){font-weight:500}
+body.calm #app{font-variant-numeric:tabular-nums}
+/* spacing on the 4 px grid */
+body.calm #app .title{gap:12px;padding:12px 4px 16px}
+body.calm #app .card{padding:16px;margin-bottom:12px;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.05);border-color:var(--c-hair)!important}
+body.calm #app .card.list{padding:4px 16px}
+body.calm #app .card .card{border-radius:12px;padding:12px;box-shadow:none}
+body.calm #app .set-tabs{margin:0 0 12px}
+/* solid cards: no picture behind the words */
+body.calm.scenebg #app .scr:not(.fs-today) .card:not(.card .card),body.calm.scenebg #app .scr:not(.fs-today) .set-tabs{background:var(--c-card)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.calm #app .card.list .li,body.calm #app .card.list>.between,body.calm #app .card.list>div{background:transparent!important}
+body.calm.scenebg #app .scr:not(.fs-today) :is(.btn.s2,.dlb,.ib){background:var(--c-card)!important}
+/* corners: 20 card, 16 button and field, 12 inner tile, pill for choices */
+body.calm #app :is(.btn,.dlb),#ord-mb .btn{border-radius:16px}
+body.calm #app .field{border-radius:16px;min-height:48px;padding:0 16px}
+/* one gold action; a selection is quiet */
+body.calm #app :is(.chip.on,.psnd-btn.on){background:var(--c-pick)!important;color:var(--ink)!important;border:1px solid var(--accent)!important;font-weight:600}
+body.calm #app .chip.on svg{color:var(--accent)}
+body.calm #app .chip{background:var(--c-card)!important;border:1px solid var(--c-hair)}
+body.calm #app .chip.on{background:var(--c-pick)!important}
+/* choices in one row that swipes */
+body.calm #app .chips.ord-one{flex-wrap:nowrap!important;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+body.calm #app .chips.ord-one .chip{flex:none}
+body.calm #app .ord-all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--ink2);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+body.calm #app .scr .set-tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px 8px;-webkit-mask-image:none;mask-image:none;border:0;background:transparent!important}
+body.calm #app .set-tabs .chip{flex:none}
+/* the main button */
+#ord-mb{position:fixed;z-index:11;left:16px;right:16px;max-width:560px;margin:0 auto;bottom:16px;transition:bottom .2s}
+#ord-mb[hidden]{display:none}
+#ord-mb .btn{min-height:52px;font-weight:600;box-shadow:0 12px 28px -16px rgba(0,0,0,.5)}
+#ord-mb .btn:disabled{opacity:1;background:var(--cardSolid,var(--bg));color:var(--ink2);border:1px solid var(--line)}
+body.ord-main #app .scr{padding-bottom:190px!important}
+body.ord-main #snd-fab,body.ord-main #snd-bub{margin-bottom:64px}
+/* SANAD leans aside while a page is being read down, and returns on the way up */
+body.navhide #snd-fab:not(.read){transform:translateX(56%);opacity:.75}
+[dir=rtl] body.navhide #snd-fab:not(.read),body.navhide #snd-fab.alt:not(.read){transform:translateX(-56%)}
+/* signature: the eight-point verse star numbers the adhkar chapters */
+body.calm #app .card.list[data-l] .li>b,body.calm #app .card.list[data-l] .li b:first-child:not(.x){font-size:12px!important}
+@media (prefers-reduced-motion:reduce){#ord-mb{transition:none}}
+/* section tabs: the same quiet selection */
+body.calm #app .dh-switch{background:var(--c-card)!important;border:1px solid var(--c-hair)!important;border-radius:20px;box-shadow:none!important}
+body.calm #app .dh-switch .dh-ind{background:var(--c-pick)!important;border:1px solid var(--accent);border-radius:16px;box-shadow:none!important}
+body.calm #app .dh-switch button.on,body.calm #app .dh-switch button.on *{color:var(--ink)!important}
+body.calm #app .dh-switch button.on svg{color:var(--accent)!important}
+body.calm #app .dh-switch :is(span,b){font-size:13px;line-height:1.4}
+body.calm.scenebg #app .scr:not(.fs-today) :is(.sb-trigger,.ib){background:var(--c-card)!important;border:1px solid var(--c-hair)!important;box-shadow:none!important}
+body.calm.scenebg #app .scr .set-tabs{background:transparent!important;box-shadow:none!important;border:0!important}
+body.calm #app .grid2>.btn[data-goto],body.calm #app .row>.btn[data-goto]{padding-inline:10px;white-space:nowrap;font-size:15px}
+/* pages with a main button: SANAD leans on the edge, clear of the ticks */
+body.ord-main #snd-fab:not(.read){transform:translateX(56%)}
+[dir=rtl] body.ord-main #snd-fab:not(.read),body.ord-main #snd-fab.alt:not(.read){transform:translateX(-56%)}
+body.calm #app :is(.grid2,.row)>.btn[data-goto]{min-width:0;flex:1 1 0}
+html[dir=ltr] body.calm #app :is(.grid2,.row)>.btn[data-goto]{font-size:13px;gap:6px;padding-inline:8px}
+@media (max-width:340px){body.calm #app :is(.grid2,.row)>.btn[data-goto]{font-size:13px;gap:4px;padding-inline:6px}}
+body.calm #app .scr{overflow-x:clip}
+body.calm.scenebg #app .scr:not(.fs-today) .tile{background:var(--c-card)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (max-width:360px){body.calm #app :is(.grid2,.row)>.btn[data-goto]{white-space:normal;line-height:1.35;padding-block:6px}}

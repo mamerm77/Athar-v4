@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.42.0', APP_CACHE=window.ATHAR_CACHE='v209', APP_BUILD='209', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.43.0', APP_CACHE=window.ATHAR_CACHE='v210', APP_BUILD='210', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -708,7 +708,7 @@ SCREENS["takbir"]=lazyScreen("chunk-misc.js","takbir");
 /* Masjid mode */
 SCREENS.masjid=el=>{ const M=S.mm=S.mm||{places:[],auto:false,notes:[]};
   el.innerHTML=`<div class="scr">${title(TV('mm_t'),TV('mm_hub'))}<label class="card between" style="min-height:60px"><b>${TV('mm_sw')}</b><input type="checkbox" data-on ${S.masjid?'checked':''} style="width:24px;height:24px;accent-color:var(--accent)"></label><p class="note" style="margin:0 4px 10px">${TV('mm_i')}</p>
-    <div class="card" style="border-color:var(--accent)">🔕 ${TV('mm_silence')}</div><button class="btn w" data-plain style="margin-bottom:12px">${TV('mm_plain')}</button>
+    <div class="card" style="border-color:var(--accent)">${TV('mm_silence')}</div><button class="btn w" data-plain style="margin-bottom:12px">${TV('mm_plain')}</button>
     <div class="card"><div class="eyebrow" style="margin-bottom:8px">${TV('mm_places')}</div><div class="chips" style="margin-bottom:8px;flex-wrap:wrap">${['all','pinned'].map(f=>`<button type="button" class="chip" data-mosque-filter="${f}" style="min-height:44px">${f==='all'?L('الكل','All'):L('المثبّت','Pinned')}</button>`).join('')}</div>${M.places.length?M.places.map((p,i)=>`<div class="between" style="min-height:44px"><span>🕌 ${esc(p.n)} <span class="note">${TV('mm_m').replace('{n}',num(p.r))}</span></span><span class="row" style="gap:6px"><button type="button" class="chip" data-home-mosque="${i}" style="min-height:44px">${M.home===i?'★':L('تثبيت','Pin')}</button><button class="chip" data-del="${i}">${TV('mm_del')}</button></span></div>`).join(''):`<p class="note">${TV('mm_none')}</p>`}<p class="note" style="margin-top:6px">${L('بيانات المرافق غير متوفرة بعد · أوقات الإقامة والجمعة: غير متوفرة إلا عبر شريك مسجد معتمد. لا أوقات افتراضية.','Amenity data not available yet · Iqama & Jumu‘ah times: partner-gated per mosque. Never fabricated.')}</p>
       <input class="field" data-name placeholder="${TV('mm_name')}" style="margin-top:10px"><button class="btn s2 w" data-save style="margin-top:8px">${ic('compass',16)} ${TV('mm_save')}</button>
       <label class="between" style="min-height:52px;margin-top:6px;gap:10px"><span>${TV('mm_auto')}<div class="note">${TV('mm_auto_i').slice(0,170)}…</div></span><input type="checkbox" data-auto ${M.auto?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label></div>
@@ -1511,7 +1511,7 @@ function adhanCard(){ return `<div class="card" data-adh><div class="eyebrow" st
   <label class="set-row" style="cursor:pointer"><span class="grow"><b>${L('أذان مختلف للفجر','A different adhan for Fajr')}</b><span class="note">${esc(S.adhanFajr?(S.adhanFajrName||L('لم يُختر بعد','None chosen yet')):L('اختياري','Optional'))}</span></span><input type="checkbox" data-adhfj ${S.adhanFajr?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>
   ${S.adhanFajr?`<div class="set-row"><span class="grow"><b>${L('تسجيل أذان الفجر','Fajr adhan recording')}</b></span><label class="chip" style="cursor:pointer">${L('اختر ملفًا','Choose file')}<input type="file" accept="audio/*" data-adhf="adhan-fajr" hidden></label></div>`:''}
   <div class="set-row"><span class="grow"><b>${L('مستوى الصوت','Volume')}</b></span><input type="range" min="10" max="100" step="5" value="${S.adhanVol??80}" data-adhv aria-label="${L('مستوى الصوت','Volume')}" style="width:140px;accent-color:var(--accent)"></div>
-  <div class="chips" style="margin-top:6px"><button class="chip" data-adhtest>▶ ${L('جرّب','Test')}</button><button class="chip" data-adhstop>■ ${L('إيقاف','Stop')}</button></div>
+  <div class="chips" style="margin-top:6px"><button class="chip" data-adhtest>${ic('play',16)} ${L('جرّب','Test')}</button><button class="chip" data-adhstop>■ ${L('إيقاف','Stop')}</button></div>
   <p class="note" style="margin-top:8px">${L('اختر تسجيلًا لديك إذن باستخدامه. يُحفظ على هذا الجهاز فقط ولا يُرفع. '+(PLAT()==='desk'?'يُشغَّل الأذان من أثر في وقت الصلاة ما دام التطبيق يعمل في شريط المهام.':'في تطبيق الهاتف المثبّت يُضاف الصوت إلى الإشعار عند تضمين الملف في الحزمة.'),'Choose a recording you have permission to use. It stays on this device and is never uploaded. '+(PLAT()==='desk'?'ATHAR plays the adhan at prayer time while it is running in the tray.':'In the installed phone app the sound plays with the notification once the file is bundled with the build.'))}</p></div>`; }
 function adhanBind(el){ const c=$('[data-adh]',el); if(!c) return;
   c.onchange=async e=>{ const t=e.target;
@@ -3550,8 +3550,8 @@ function mountDhikrTouch(host){
       </div>
 
       <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap" role="group" aria-label="${L('إعدادات الصوت والاهتزاز','Sound and haptic settings')}">
-        <button type="button" class="chip ${cfg.sound?'on':''}" data-dt-sound aria-pressed="${cfg.sound}" style="min-height:44px">${cfg.sound?'🔊 ':'🔇 '}${L('الصوت','Sound')}: ${cfg.sound?L('مفعّل','On'):L('متوقف','Off')}</button>
-        <button type="button" class="chip ${cfg.haptic?'on':''}" data-dt-haptic aria-pressed="${cfg.haptic}" style="min-height:44px">${cfg.haptic?'📳 ':''}${L('الاهتزاز','Haptic')}: ${cfg.haptic?L('مفعّل','On'):L('متوقف','Off')}</button>
+        <button type="button" class="chip ${cfg.sound?'on':''}" data-dt-sound aria-pressed="${cfg.sound}" style="min-height:44px">${L('الصوت','Sound')}: ${cfg.sound?L('مفعّل','On'):L('متوقف','Off')}</button>
+        <button type="button" class="chip ${cfg.haptic?'on':''}" data-dt-haptic aria-pressed="${cfg.haptic}" style="min-height:44px">${L('الاهتزاز','Haptic')}: ${cfg.haptic?L('مفعّل','On'):L('متوقف','Off')}</button>
       </div>
 
       ${form?`

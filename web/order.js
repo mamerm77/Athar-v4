@@ -40,7 +40,8 @@ const strip = () => { const r = (X.cur || {}).r, c = PN[r], f = c && find(c);
     if (foc) { const q = $(`[data-op=${foc}]`, pn); q && q.focus(); } }
   pn.hidden = !!X.S.kidsMode; document.body.classList.toggle('ord-pn', !pn.hidden); seat(); };
 /* sit above whatever is at the bottom: the navigation bar and the audio player */
-const seat = () => { if (!pn || pn.hidden) return; let top = innerHeight; ['#nav .dock', '#nav>*', '.crystal', '#athar-mp'].forEach(q => document.querySelectorAll(q).forEach(e => { const b = e.getBoundingClientRect(), c = getComputedStyle(e); if (b.height > 20 && b.width > innerWidth * .3 && b.height < 260 && b.top > innerHeight * .4 && b.top < innerHeight && c.visibility !== 'hidden' && +c.opacity > .1 && !(e.closest('#nav') && document.body.classList.contains('navhide'))) top = Math.min(top, b.top); }));
+const seat = () => { if (pn && !pn.hidden) seatOf(pn); };
+const seatOf = pn => { let top = innerHeight; ['#nav .dock', '#nav>*', '.crystal', '#athar-mp'].forEach(q => document.querySelectorAll(q).forEach(e => { const b = e.getBoundingClientRect(), c = getComputedStyle(e); if (b.height > 20 && b.width > innerWidth * .3 && b.height < 260 && b.top > innerHeight * .4 && b.top < innerHeight && c.visibility !== 'hidden' && +c.opacity > .1 && !(e.closest('#nav') && document.body.classList.contains('navhide'))) top = Math.min(top, b.top); }));
   const v = `calc(${Math.max(0, Math.round(innerHeight - top))}px + ${top < innerHeight ? '10px' : '16px + env(safe-area-inset-bottom)'})`; if (pn.dataset.b !== v) { pn.dataset.b = v; pn.style.bottom = v; } };
 
 /* ---- printed + reader: what left the bar goes into Index and View ---- */
@@ -87,7 +88,23 @@ const golden = root => { const bb = $('[data-bb]', root), bro = $('[data-bro]', 
       else rows(L('المزيد', 'More'), [['se', 'search', L('بحث في القرآن', 'Search the Qur’an')], ['kh', 'book', L('الختمة', 'Khatmah')], ['tafs', 'list', L('خيارات الآية', 'Ayah actions')], ['rep', 'undo', L('تكرار الصفحة', 'Repeat this page')]], root); setTimeout(sync, 60); }); }
   const d = bro.style.display === 'none' ? 'none' : ''; if (n.style.display !== d) n.style.display = d; const m = X.MP || {}; playing(n, m.active && (m.playing || m.loading)); };
 
-let t = 0; const sync = () => { t = 0; try { strip(); } catch (e) { console.warn('order: strip', e); }
+/* ---- stage 2: one gold main button above the navigation, choices in one row (Today, Prayer, Adhkar, Khatmah, Settings) ---- */
+const CALM = { today: 1, salah: 1, prayers: 1, tracker: 1, masjid: 1, reminders: 1, dhikr: 1, athar: 1, tasbih: 1, adhkar: 1, khatmah: 1, settings: 1 };
+const MAIN = { salah: '[data-markall]', khatmah: 'button.btn.w[data-ok],.scr>button.btn.w:not(.s2)' };
+let mb = null, msig = '';
+const main = () => { const r = (X.cur || {}).r, q = MAIN[r], o = q && $(q, app), show = !!o && !(pn && !pn.hidden) && !X.S.kidsMode;
+  if (!show) { if (mb && !mb.hidden) mb.hidden = true; msig = ''; document.body.classList.remove('ord-main'); return; }
+  if (!o.classList.contains('ord-src')) o.classList.add('ord-src');
+  if (!mb) { mb = document.createElement('div'); mb.id = 'ord-mb'; mb.innerHTML = '<button type="button" class="btn w"></button>'; document.body.appendChild(mb); mb.firstChild.onclick = () => { const z = $(MAIN[(X.cur || {}).r] || 'x-none', app); if (z) z.click(); setTimeout(sync, 30); }; }
+  const s = o.innerHTML + o.disabled; if (s !== msig) { msig = s; mb.firstChild.innerHTML = o.innerHTML; mb.firstChild.disabled = o.disabled; }
+  mb.hidden = false; document.body.classList.add('ord-main'); seatOf(mb); };
+const rowUp = () => { app.querySelectorAll('.chips').forEach(c => { if (c.closest('details') || c.dataset.ordRow) return; const k = [...c.children]; if (k.length < 5 || getComputedStyle(c).flexWrap !== 'wrap') return; c.dataset.ordRow = 1; c.classList.add('ord-one');
+    const on = c.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - (c.clientWidth - on.offsetWidth) / 2;
+    if (k.length > 8) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ord-all'; const l = () => { b.textContent = c.classList.contains('ord-one') ? L('عرض الكل', 'Show all') : L('صف واحد', 'One row'); b.setAttribute('aria-expanded', String(!c.classList.contains('ord-one'))); }; l(); b.onclick = e => { e.stopPropagation(); c.classList.toggle('ord-one'); l(); }; c.insertAdjacentElement('afterend', b); } });
+  const st = $('.set-tabs', app); if (st && !st.dataset.ordRow) { st.dataset.ordRow = 1; const on = st.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } };
+const calm = () => { const on = !!CALM[(X.cur || {}).r]; document.body.classList.toggle('calm', on); if (on) rowUp(); main(); };
+
+let t = 0; const sync = () => { t = 0; try { calm(); } catch (e) { console.warn('order: calm', e); } try { strip(); } catch (e) { console.warn('order: strip', e); }
   try { let r; if ((r = document.getElementById('qmjsheet'))) majeed(r); if ((r = document.getElementById('qtsheet'))) tayiba(r); if ((r = $('#app .gq[data-root]'))) golden(r); } catch (e) { console.warn('order: bar', e); }
   const dk = $('#app .mp-dock6'); document.body.classList.toggle('ord-dock', !!dk); document.body.classList.toggle('ord-dockup', !!dk && !dk.closest('.chrome-off'));
   /* the golden section's inner pages had no way back at the top */
