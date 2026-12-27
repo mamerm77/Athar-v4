@@ -93,8 +93,12 @@
   }
 
   function activeView() {
-    try { if (window.__AX && typeof window.__AX.cur === 'function') return String(window.__AX.cur() || ''); } catch {}
-    return (location.hash || '').replace(/^#/, '');
+    try {
+      const c = window.__AX && window.__AX.cur;
+      if (typeof c === 'function') return String(c() || '');
+      if (c && typeof c === 'object' && c.r) return String(c.r);
+    } catch {}
+    return (location.hash || '').replace(/^#/, '').split('?')[0];
   }
 
   function findHost() {
@@ -106,9 +110,10 @@
     const route = activeView();
     const host = findHost();
     if (!host) return;
-    const isMushaf = /^(gw2q|mushaf)$/i.test(route);
+    const isMushaf = /^(gw2q|mushaf|quran)$/i.test(route);
     const isLib = /^(glib|library)$/i.test(route);
-    if (!isMushaf && !isLib) return;
+    const isHadith = /^(hadith|ghadith)$/i.test(route);
+    if (!isMushaf && !isLib && !isHadith) return;
     if (host.querySelector('[data-uae-mounted="' + route + '"]')) return;
     injectCSS();
     const wrap = document.createElement('div');
@@ -121,6 +126,9 @@
       const s2 = buildSection(L('الحديث الشريف (Google Drive)', 'Hadith Books'), 'hadith', 'hd', 'حديث');
       const s3 = buildSection(L('كتب ومصاحف إضافية (Google Drive)', 'Additional Books'), 'other_book', 'ob', 'PDF');
       [s1, s2, s3].forEach(s => { if (s) wrap.appendChild(s); });
+    } else if (isHadith) {
+      const s2 = buildSection(L('الحديث الشريف (Google Drive)', 'Hadith Books'), 'hadith', 'hd', 'حديث');
+      if (s2) wrap.appendChild(s2);
     }
     if (wrap.children.length) host.appendChild(wrap);
   }
