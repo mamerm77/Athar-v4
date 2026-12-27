@@ -3303,7 +3303,7 @@ const trLoad=()=>{ const k=trKey(); if(k==='en'||k==='ar'||TRL[k]) return Promis
 const trT=(s,v)=>{ const k=trKey(); if(k==='ar') return D[s-1][4][v-1][0]; return k!=='en'&&TRL[k]?TRL[k][s-1][v-1]:D[s-1][4][v-1][1]; };
 /* in Arabic the second line under an ayah is the short Muyassar tafsir, not the ayah again; a surah's opening notes stay in the tafsir card */
 let MYS; const mysLoad=()=>loadScript('tafsir-muyassar.js').then(()=>{ MYS=TAFSIR.muyassar||null; }).catch(()=>{ MYS=null; });
-const mysT=(s,v)=>{ const t=String((MYS&&MYS[s-1]&&MYS[s-1][v-1])||''); if(v>1) return t; const b=t.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('•')&&x!=='تسمية السورة'&&x!=='من مقاصد السورة').join(' '); return b||t; };
+const mysT=(s,v)=>{ const t=String((MYS&&MYS[s-1]&&MYS[s-1][v-1])||''); if(v>1) return t; const b=t.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('•')&&x!=='تسمية السورة'&&x!=='من مقاصد السورة'&&x!=='[التفسير]').join(' '); return b||t; };
 const trAttr=()=>{ const k=trKey(), l=k==='ar'?'ar':k==='en'||!TRL[k]?'en':k.slice(0,2); return l==='ur'?'dir="rtl" lang="ur" class="urdu"':l==='ar'?'dir="rtl" lang="ar"':`dir="ltr" lang="${l}"`; };
 /* library loader (worker + cache), reused from v61 */
 const LIBC={}; let LIBW=null,LIBN=0; const LIBP={};
@@ -3822,7 +3822,7 @@ let ttsOpen=false;
 function adhkarTtsBar(){
   const on=adhTtsOn(), op=ttsOpen; ttsOpen=false;
   return `<details class="card noshx" data-adhkar-tts-card ${op?'open':''} style="padding:0 14px;margin:0 0 12px">
-    <summary style="min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600">${ic('gear',16)}<span class="grow">${on?L('صوت الأذكار: مفعّل','Adhkar TTS: On'):L('صوت الأذكار: معطّل','Adhkar TTS: Off')}</span></summary>
+    <summary style="min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600">${ic('speaker',16)}<span class="grow">${on?L('صوت الأذكار: مفعّل','Adhkar TTS: On'):L('صوت الأذكار: معطّل','Adhkar TTS: Off')}</span><span class="tts-chev">${ic('chev',16)}</span></summary>
     <div style="padding:0 0 14px">
       <b style="font-size:13.5px">${L('صوت الجهاز الآلي للأذكار (غير قرآني)','Device TTS for Adhkar (Non-Qur’an)')}</b>
       <div class="note" style="font-size:12px;margin-bottom:10px">${L('صوت آلي مساعد للأذكار فقط — لا يُستخدم لتلاوة القرآن أبداً وليس مرجعاً في النطق أو الإجازة.','Automated device voice for adhkar only — never used as Qur’an recitation authority or ijaza.')}</div>

@@ -94,3 +94,5 @@ body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab:not(.read,.rec,.tuck,:foc
 body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab.alt:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(-56%)}
 html[dir=rtl] body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(-56%)}
 html[dir=rtl] body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab.alt:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(56%)}
+[data-adhkar-tts-card] summary::-webkit-details-marker{display:none}
+.tts-chev{display:inline-flex;transform:rotate(90deg)}[data-adhkar-tts-card][open] .tts-chev{transform:rotate(-90deg)}
