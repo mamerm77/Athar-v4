@@ -394,7 +394,7 @@ function open(ctx,at){
     tfBox.innerHTML=`<button type="button" class="sr" data-back tabindex="-1">${esc(T('close'))}</button><h3>${esc(T('tfT',{r:T('verseAt',{s:sname(s),r:ref(s,v)})}))}</h3><p>${esc(T('tfLoad'))}</p>`;
     Promise.resolve(ctx.loadTafsir(k)).then(tf=>{ if(!st.tf||st.tf[0]!==s||st.tf[1]!==v) return; const t=tf&&tf[s-1]&&tf[s-1][v-1]; tfBox.querySelector('p').textContent=t||T('tfNone'); tfBox.querySelector('p').dir=k==='muyassar'?'rtl':'ltr'; })
       .catch(()=>{ if(st.tf) tfBox.querySelector('p').textContent=T('tfErr'); }); }
-  function linkFor(s,v){ return location.origin+location.pathname+'#qt='+s+':'+v; }
+  function linkFor(s,v){ return (window.ATHAR_NATIVE?'https://athar-v4-main.vercel.app/':location.origin+location.pathname)+'#qt='+s+':'+v; }
   function share(s,v){ if(window.ATHAR_SHARE){ window.ATHAR_SHARE.ayah(s,v,false); return; } const d=st.D[s-1][4][v-1], text=`${d[0]}\n${T('shareT',{s:sname(s),r:ref(s,v)})}`, url=linkFor(s,v);
     if(navigator.share) navigator.share({title:T('title'),text,url}).catch(()=>{});
     else if(navigator.clipboard) navigator.clipboard.writeText(text+'\n'+url).then(()=>toast(T('copied')),()=>toast(url)); else toast(url); }

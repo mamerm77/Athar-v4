@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.63.0', APP_CACHE=window.ATHAR_CACHE='v247', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.63.1', APP_CACHE=window.ATHAR_CACHE='v248', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -6021,7 +6021,7 @@ function skySheet(){ const body=()=>`<p class="note" style="margin:0 0 10px">${L
   w.addEventListener('click',e=>{ const a=e.target.closest('[data-skph]'), b=e.target.closest('[data-skwx]'), g=e.target.closest('[data-goto]');
     if(a){ skySet(a.dataset.skph||null,undefined); B.innerHTML=body(); } if(b){ skySet(undefined,b.dataset.skwx||null); B.innerHTML=body(); } if(g) w.close(); });
   w.addEventListener('change',e=>{ if(e.target.matches('[data-fsrak]')){ S.fsRak=e.target.checked; save(); render(); } }); }
-const APP_URL=()=>/^https:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname.replace(/index\.html$/,''):'';
+const APP_URL=()=>window.ATHAR_NATIVE?'https://athar-v4-main.vercel.app/':/^https:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname.replace(/index\.html$/,''):'';
 function supportSheet(){ const txt=L('أثر: رفيق للقرآن والصلاة والذكر. مجاني وبلا إعلانات.','ATHAR: a Qur’an, prayer and dhikr companion. Free, with no ads.')+(APP_URL()?'\n'+APP_URL():'');
   const w=sheet(L('شارك وادعم','Share & Support'),`<p style="line-height:1.6;margin:0 0 12px">${L('أثر مجاني وبلا إعلانات، ولا شيء فيه للبيع. أفضل دعم أن تشاركه مع من تحب، وأن تخبرنا بما يحتاج إلى إصلاح.','ATHAR is free, with no ads and nothing to buy. The best support is to share it with people you love, and to tell us what needs fixing.')}</p>
    <button class="btn" data-sup="share" style="width:100%;margin-bottom:8px">${ic('share',18)} ${L('شارك أثر','Share ATHAR')}</button>

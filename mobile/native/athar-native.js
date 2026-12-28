@@ -11,6 +11,17 @@
   const b64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(b); });
   if (!N) return;
 
+  /* ── network: on the web ATHAR and its server share one address; in the app they do not, and some servers answer only their own page.
+     When the WebView refuses such an answer, the same request is made by the phone itself. Content policy hosts still apply first. ── */
+  const HTTP = Pl.CapacitorHttp, wf = window.fetch.bind(window), SITE = 'https://athar-v4-main.vercel.app/'; try { delete Pl.CapacitorHttp; } catch (e) {} if (Pl.CapacitorHttp) def(Pl, 'CapacitorHttp', undefined);
+  const OKH = /^https:\/\/(athar-v4-main\.vercel\.app|audio\.opendua\.org|api\.open-meteo\.com|cdn\.jsdelivr\.net|raw\.githubusercontent\.com|everyayah\.com|cdn\.islamic\.network|overpass-api\.de|media\.way2quran\.com|files\.turath\.io|api\.islamic\.app|api\.opendua\.org|hadeethenc\.com|api\.quran\.com|([a-z0-9-]+\.)?mp3quran\.net)\//;
+  if (HTTP) window.fetch = async (q, o) => { try { return await wf(q, o); } catch (e) { const u = String(q && q.url || q), m = String(o && o.method || q && q.method || 'GET').toUpperCase(), sg = o && o.signal || q && q.signal; if (!OKH.test(u) || (sg && sg.aborted) || navigator.onLine === false || (o && o.body && typeof o.body !== 'string') || (m !== 'GET' && m !== 'POST')) throw e;
+    const h = {}; new Headers(o && o.headers || {}).forEach((v, k) => { h[k] = v; }); if (u.startsWith(SITE)) h.Origin = 'https://localhost';
+    let body = o && o.body; if (body && /json/.test(h['content-type'] || '')) try { body = JSON.parse(body); } catch (x) {}
+    const run = HTTP.request({ url: u, method: m, headers: h, data: body, responseType: 'arraybuffer', connectTimeout: 20000, readTimeout: 60000 }), r = await (sg ? Promise.race([run, new Promise((_, no) => sg.addEventListener('abort', () => no(new DOMException('Aborted', 'AbortError')), { once: true }))]) : run);
+    let out; if (typeof r.data === 'string') { try { const s = atob(r.data.replace(/\s+/g, '')); out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); } catch (x) { out = r.data; } } else out = JSON.stringify(r.data);
+    const rh = new Headers(); Object.entries(r.headers || {}).forEach(([k, v]) => { try { if (!/^(content-encoding|transfer-encoding|content-length)$/i.test(k)) rh.set(k, v); } catch (x) {} }); return new Response([204, 205, 304].includes(r.status) ? null : out, { status: r.status, headers: rh }); } };
+
   /* ── device voices: window.speechSynthesis ── */
   if (AND && !window.speechSynthesis && Pl.TextToSpeech) {
     class Utt extends EventTarget { constructor(t) { super(); Object.assign(this, { text: t == null ? '' : String(t), lang: '', voice: null, rate: 1, pitch: 1, volume: 1, onstart: null, onend: null, onerror: null, onboundary: null, onpause: null, onresume: null, onmark: null }); } }
