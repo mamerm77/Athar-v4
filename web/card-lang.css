@@ -1,0 +1,65 @@
+/* ATHAR card language: the look of Today's calendar card, on every page and window.
+   raised soft surface · inset wells · raised pill for what is chosen · round icon buttons · large light numerals · one orange.
+   Surfaces and ink come from the theme's own tokens, so all looks keep their colours. Qur'an text and mushaf pages are not styled here. */
+body.uitrial,body.uitrial #app .scr,body.uitrial #app .card,body.uitrial .sheet>section{--ut-surf:color-mix(in srgb,var(--cardSolid,#fff) 94%,transparent);--ut-hole:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent),color-mix(in srgb,var(--ink) 5%,transparent)),var(--ut-surf);--ut-on:#2b1402;--ut-fill:linear-gradient(135deg,var(--ut-accent2),var(--ut-accent))}
+.ut-toggle button.on,.ut-grid button.sel,.ut-plus{color:color-mix(in srgb,#ff6a2a 52%,var(--ink))}
+
+/* 1 cards */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .scr .card:not(.card .card){border-radius:32px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.hs-tile,.dh-tile,.shf-i,.art-tile){background:var(--ut-surf)!important;border:0!important;border-radius:26px!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .scr>p.note,body.uitrial.uitrial.uitrial.uitrial.uitrial #app .scr>div.note{border-radius:22px!important;padding:12px 16px}
+
+/* 2 choosing one of several: a well with a raised pill */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.seg,.dh-switch){background:var(--ut-hole)!important;border:0!important;border-radius:999px!important;box-shadow:var(--ut-well)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .dh-switch{background:var(--ut-surf)!important;border-radius:30px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.seg button.on,.dh-switch .dh-ind){background:var(--cardSolid,var(--bg))!important;border:0!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .dh-switch .dh-ind{border-radius:24px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.seg button.on,.dh-switch button.on,.dh-switch button.on *){color:color-mix(in srgb,#ff6a2a 52%,var(--ink))!important}
+
+/* 3 chips and small choices */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.chip,.psnd-btn,.dlb){background:var(--ut-surf);border:0!important;border-radius:999px!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.chip.on,.psnd-btn.on){background:var(--ut-fill)!important;color:var(--ut-on)!important;font-weight:700}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.chip.on,.psnd-btn.on) :is(svg,span,b){color:inherit!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #nav button:is([aria-selected=true],[aria-current],.on,.active),body.uitrial.uitrial.uitrial.uitrial.uitrial #nav button:is([aria-selected=true],[aria-current],.on,.active) :is(svg,span){color:var(--ut-on)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .tc-sound button{border:0!important;box-shadow:var(--ut-raise-sm)!important;background:var(--ut-surf)!important;color:var(--ink)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .tc-sound button.on{background:var(--ut-fill)!important;color:var(--ut-on)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.fs-hc,.trk-day){border:0!important;border-radius:14px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .trk-day.on{background:var(--cardSolid,var(--bg))!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .trk-day.on b{color:color-mix(in srgb,#ff6a2a 52%,var(--ink))!important}
+
+/* 4 actions: the main one is orange, the rest are raised */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .btn:not(.s2):not([aria-pressed=true]):not(:disabled):not(.hero .btn),body.uitrial.uitrial.uitrial.uitrial.uitrial #ord-mb .btn:not(:disabled),body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .btn:not(.s2):not(:disabled){background:var(--ut-fill)!important;color:var(--ut-on)!important;border:0!important;border-radius:999px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .btn:not(.s2):not([aria-pressed=true]):not(:disabled):not(.hero .btn) svg,body.uitrial.uitrial.uitrial.uitrial.uitrial #ord-mb .btn:not(:disabled) svg{color:inherit!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .btn.s2:not(.hero .btn),body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .btn.s2{background:var(--ut-surf)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.ib,.shx,.sb-trigger):not(.hero *):not(.mp *):not(.ayah *){background:var(--ut-surf)!important;border:0!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .ib:not(.hero *):active{transform:scale(.92)}
+
+/* 5 wells: fields, progress, tables */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(select.field,textarea,.field,input:is([type=text],[type=search],[type=number],[type=date],[type=time],[type=email],[type=tel],[type=url],:not([type]))){border:0!important;box-shadow:var(--ut-well)!important;background:var(--ut-hole)!important;color:var(--ink)}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app select.field{border-radius:999px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app textarea{border-radius:24px!important;padding:14px 16px}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .prog{height:12px;border-radius:999px;box-shadow:var(--ut-well);background:var(--ut-hole);overflow:hidden}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .prog i{background:linear-gradient(90deg,var(--ut-accent2),var(--ut-accent))!important;border-radius:999px}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app input:is([type=checkbox],[type=radio],[type=range]),body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet input:is([type=checkbox],[type=radio],[type=range]){accent-color:var(--ut-accent)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .card :is(button,[role=button],[data-goto],.tap).card{background:var(--ut-surf)!important;box-shadow:var(--ut-raise-sm)!important;border-radius:24px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .card .card:not(button,[role=button],[data-goto],.tap){background:var(--ut-hole)!important;box-shadow:var(--ut-well)!important;border-radius:24px!important}
+
+/* 6 large light numerals */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.hs-big,.trk-n){font-weight:300!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .hs-big{font-size:44px!important;line-height:1.05}
+
+/* 7 windows that open over the page */
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet>section{border-radius:36px 36px 0 0!important;border:0!important;box-shadow:0 -14px 40px rgba(0,0,0,.28)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .card{border:0!important;border-radius:26px!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .chip{border:0!important;border-radius:999px!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .chip.on{background:var(--ut-fill)!important;color:var(--ut-on)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .seg{border:0!important;border-radius:999px!important;box-shadow:var(--ut-well)!important;background:var(--ut-hole)!important;padding:4px}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .seg button{border-radius:999px!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .seg button.on{background:var(--cardSolid,var(--bg))!important;border:0!important;color:color-mix(in srgb,#ff6a2a 52%,var(--ink))!important;box-shadow:var(--ut-raise-sm)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet .ib{border:0!important;box-shadow:var(--ut-raise-sm)!important;background:var(--ut-surf)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet :is(.field,textarea,select,input:is([type=text],[type=search],[type=number],[type=date],[type=time])){border:0!important;border-radius:22px!important;box-shadow:var(--ut-well)!important;background:var(--ut-hole)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #toast{border-radius:26px;box-shadow:var(--ut-raise)}
+
+/* strong contrast and printing keep plain edges */
+body.hc.uitrial #app :is(.card,.btn,.chip,.ib,.field,.seg){outline:1px solid var(--line)}
+@media(forced-colors:active){body.uitrial #app :is(.card,.btn,.chip,.ib,.field,.seg){border:1px solid!important}}

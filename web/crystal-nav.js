@@ -2,7 +2,7 @@
    Drawn for ATHAR; no third-party code. The bar's markup comes from renderNav() in app.js. */
 (function () {
   const A = () => window.__athar2 || {}, S = () => A().S || {}, B = document.body;
-  const on = () => S().nav === 'crystal' || S().nav === 'pearl';
+  const on = () => S().dial !== false; /* the round dial opens from ⋮ with every navigation bar */
   const READ = /^(reader|printed|spread|majeed|tayiba|goldenr)$/;
   const LX = {
     dial: ['قرص الأدوات السريعة', 'Quick tools dial', 'فوری ٹولز کا ڈائل', 'Dial alat cepat'],

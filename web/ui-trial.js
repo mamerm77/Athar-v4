@@ -51,18 +51,20 @@
     grid(card.querySelector('.ut-grid'));
     card.querySelector('.ut-evtxt').textContent=(new Date().getHours()<12&&new Date().getHours()>=3?(A?'أذكار الصباح · خطة الحفظ':'Morning adhkar · Hifz plan'):(A?'أذكار المساء · خطة الحفظ':'Evening adhkar · Hifz plan'));
   }
+  /* turns the card look off and on again for the whole app */
+  function lookT(){var on=document.body.classList.contains('uitrial');return ar()?(on?'تصميم البطاقات · إيقاف':'تصميم البطاقات · تشغيل'):(on?'Card look · off':'Card look · on')}
   function build(){
     var A=ar();card=document.createElement('section');card.className='ut-cal';card.id='ut-cal';
     card.innerHTML='<div class="ut-top"><div class="ut-toggle" role="tablist">'
       +'<button type="button" data-m="week">'+(A?'أسبوع':'Week')+'</button>'
       +'<button type="button" data-m="month">'+(A?'شهر':'Month')+'</button></div>'
-      +'<button type="button" class="ut-off">'+(A?'تجربة واجهة · إيقاف':'UI trial · off')+'</button></div>'
+      +'<button type="button" class="ut-off">'+lookT()+'</button></div>'
       +'<div class="ut-dayrow"><div class="ut-daynum"></div><div class="ut-daymeta"><b class="ut-wd"></b><div class="ut-md"></div><div class="ut-hj"></div></div></div>'
       +'<div class="ut-well"><div class="ut-grid"></div></div>'
       +'<div class="ut-event"><button type="button" class="ut-pill">🕌 <b class="ut-evtxt"></b></button>'
       +'<button type="button" class="ut-plus" aria-label="'+(A?'إضافة تذكير':'Add reminder')+'">+</button></div>';
     card.querySelectorAll('.ut-toggle button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;render()}});
-    card.querySelector('.ut-off').onclick=function(){try{localStorage.setItem('athar-uitrial','off')}catch(e){}document.body.classList.remove('uitrial');place()};
+    card.querySelector('.ut-off').onclick=function(){var on=document.body.classList.toggle('uitrial');try{on?localStorage.removeItem('athar-uitrial'):localStorage.setItem('athar-uitrial','off')}catch(e){}this.textContent=lookT()};
     card.querySelector('.ut-pill').onclick=function(){location.hash='#azkarplus'};
     card.querySelector('.ut-plus').onclick=function(){location.hash='#more'};
     var t0=0;card.addEventListener('click',function(e){if(e.target.closest('button')){t0=0;return}if(e.timeStamp-t0<400){t0=0;setHid(true)}else t0=e.timeStamp});
@@ -70,8 +72,9 @@
     render();return card;
   }
   function place(){
-    var today=document.querySelector('#app .scr.fs-today'),old=document.getElementById('ut-cal');
+    var X=window.__AX,scr=document.querySelector('#app .scr'),today=scr&&(scr.matches('.fs-today')||X&&X.cur&&X.cur.r==='today')?scr:null,old=document.getElementById('ut-cal');
     if(!today){card=null;return}
+    today.classList.add('ut-today');
     var A=ar(),h=today.querySelector('[data-hijri]');
     if(h&&!h.classList.contains('ut-date')){h.classList.add('ut-date');h.setAttribute('role','button');h.tabIndex=0;h.title=A?'التقويم الميلادي':'Gregorian calendar'}
     if(hid){if(old)old.remove();card=null;return}
@@ -80,7 +83,7 @@
     if(hero)hero.after(card); else today.appendChild(card);
   }
   function flip(e){
-    var h=e.target.closest&&e.target.closest('#app .fs-today .ut-date'); if(!h)return;
+    var h=e.target.closest&&e.target.closest('#app .ut-today .ut-date'); if(!h)return;
     if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
     e.preventDefault();e.stopPropagation();
     if(dT){clearTimeout(dT);dT=0;if(!hid)setHid(true);return}
