@@ -60,8 +60,7 @@ const richHtml = r => `<div data-rich-box style="margin-top:8px">
 let _audio = null;
 const playAudio = url => { if (_audio) { _audio.pause(); _audio = null; }
   _audio = new Audio(url); _audio.playbackRate = st.speed || 1; _audio.play().catch(() => {}); };
-const speak = text => { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; u.rate = (st.speed || 1) * 0.9;
-  speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+const speak = (text, key, tod, end) => { try { if (_audio) { _audio.pause(); _audio = null; } window.ATHAR_VOICE.read(text, { key, tod, rate: (st.speed || 1) * .85, speed: st.speed || 1, end, fail: end && (() => setTimeout(end, 4000)), start: k => X.toast(X.voiceBy(k)) }); } catch (e) {} };
 
 /* ── Set player: count, auto-count/scroll, resume, richness ── */
 SCREENS.azkarset = (el, p = {}) => {
@@ -101,17 +100,18 @@ SCREENS.azkarset = (el, p = {}) => {
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); persist(); };
   const advance = () => { left--; if (left <= 0) { if (cur < list.length - 1) { cur++; left = list[cur].rep; }
       else { left = 0; stopAuto(); prog.textContent = '✓ ' + L('أتممت المجموعة، تقبل الله', 'Set complete — may Allah accept it'); } } mark(); };
-  const stopAuto = () => { if (auto) { clearInterval(auto); auto = null;
+  const stopAuto = () => { if (auto) { auto = null; window.ATHAR_VOICE && window.ATHAR_VOICE.hush();
     const b = el.querySelector('[data-auto]'); if (b) b.textContent = L('عدّ تلقائي وتمرير', 'Auto-count & scroll'); } };
   el.querySelector('[data-auto]').onclick = e => { if (auto) return stopAuto();
     e.target.textContent = '⏸ ' + L('إيقاف العد التلقائي', 'Stop auto-count');
-    speak(list[cur].text); auto = setInterval(() => { advance(); if (list[cur]) speak(list[cur].text); }, 4000); };
+    /* the next one starts when this one has been read to its end */
+    const run = auto = {}, one = () => speak(list[cur].text, c + ':' + list[cur].i, tod, () => { if (auto !== run || !el.isConnected) return; advance(); if (auto === run) setTimeout(() => { if (auto === run) one(); }, 500); }); one(); };
   el.querySelector('[data-reset]').onclick = () => { stopAuto(); cur = 0; left = list[0] ? list[0].rep : 1; mark(); };
   el.onclick = async e => {
     const cnt = e.target.closest('[data-count]'), rich = e.target.closest('[data-rich]'),
       tts = e.target.closest('[data-tts]'), play = e.target.closest('[data-play]'), spd = e.target.closest('[data-speed]');
     if (cnt) { const n = +cnt.dataset.count; if (n !== cur) { cur = n; left = list[n].rep; } advance(); }
-    if (tts) speak(list[+tts.dataset.tts].text);
+    if (tts) { const x = list[+tts.dataset.tts]; speak(x.text, c + ':' + x.i, tod); }
     if (play) playAudio(play.dataset.play);
     if (spd) { st.speed = +spd.dataset.speed; save(); if (_audio) _audio.playbackRate = st.speed;
       el.querySelectorAll('[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === st.speed)); }
