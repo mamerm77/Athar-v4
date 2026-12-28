@@ -4,9 +4,9 @@
 // - Network-first for HTML/CSS/app JS (updates appear immediately)
 // - Bounds runtime cache size (FIFO eviction)
 // - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v249';
-const RUNTIME_CACHE = 'athar-v4-runtime-v249';
-const WARM_CACHE = 'athar-v4-warm-v249';
+const CACHE_NAME = 'athar-v4-shell-v250';
+const RUNTIME_CACHE = 'athar-v4-runtime-v250';
+const WARM_CACHE = 'athar-v4-warm-v250';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-'];
 
@@ -449,6 +449,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/__net') return; // the installed app's own large downloads
   if (url.pathname.startsWith('/api/')) return; // community data is never kept in the offline cache
 
   if (isImmutableAsset(url.pathname)) {

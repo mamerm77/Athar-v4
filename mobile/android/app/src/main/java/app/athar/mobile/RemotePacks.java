@@ -44,6 +44,7 @@ final class RemotePacks {
     static WebResourceResponse serve(Context ctx, WebResourceRequest req) {
         Uri u = req.getUrl();
         if (u == null || !"localhost".equals(u.getHost()) || u.getPath() == null || !"GET".equalsIgnoreCase(req.getMethod())) return null;
+        if ("/__net".equals(u.getPath())) return net(u.getQueryParameter("u"), req.getRequestHeaders() == null ? null : req.getRequestHeaders().get("Range"));
         load(ctx);
         String path = u.getPath().replaceAll("^/+", ""), want = sums.get(path);
         if (want == null && path.endsWith(".gz")) {
@@ -57,6 +58,31 @@ final class RemotePacks {
             } catch (Exception e) { android.util.Log.w("ATHAR", "pack " + path + ": " + e); }
         }
         return answer(503, "Unavailable", "text/plain", new byte[0]);
+    }
+
+    private static final java.util.regex.Pattern HOSTS = java.util.regex.Pattern.compile("athar-v4-main\\.vercel\\.app|audio\\.opendua\\.org|api\\.open-meteo\\.com|cdn\\.jsdelivr\\.net|raw\\.githubusercontent\\.com|everyayah\\.com|cdn\\.islamic\\.network|overpass-api\\.de|media\\.way2quran\\.com|files\\.turath\\.io|api\\.islamic\\.app|api\\.opendua\\.org|hadeethenc\\.com|api\\.quran\\.com|([a-z0-9-]+\\.)?mp3quran\\.net");
+
+    /** A file from one of ATHAR's own listed sources whose server does not answer apps. It is streamed, so a 380 MB mushaf never sits in memory. */
+    private static WebResourceResponse net(String url, String range) {
+        try {
+            URL w = new URL(url);
+            if (!"https".equals(w.getProtocol()) || !HOSTS.matcher(w.getHost()).matches()) return answer(403, "Forbidden", "text/plain", new byte[0]);
+            HttpURLConnection c = (HttpURLConnection) w.openConnection();
+            c.setConnectTimeout(20000);
+            c.setReadTimeout(60000);
+            c.setRequestProperty("Accept-Encoding", "identity");
+            if ("athar-v4-main.vercel.app".equals(w.getHost())) c.setRequestProperty("Origin", "https://localhost");
+            if (range != null) c.setRequestProperty("Range", range);
+            int code = c.getResponseCode();
+            if (code >= 300 && code < 400) { c.disconnect(); return answer(502, "Bad Gateway", "text/plain", new byte[0]); }
+            InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+            Map<String, String> h = new HashMap<>();
+            h.put("Cache-Control", "no-store");
+            if (c.getContentLengthLong() >= 0) h.put("Content-Length", String.valueOf(c.getContentLengthLong()));
+            if (c.getHeaderField("Content-Range") != null) h.put("Content-Range", c.getHeaderField("Content-Range"));
+            String t = c.getContentType() == null ? "application/octet-stream" : c.getContentType().split(";")[0].trim();
+            return new WebResourceResponse(t, t.startsWith("text/") || t.contains("json") ? "utf-8" : null, code, code >= 400 ? "Error" : "OK", h, in == null ? new ByteArrayInputStream(new byte[0]) : in);
+        } catch (Exception e) { android.util.Log.w("ATHAR", "net " + e); return answer(503, "Unavailable", "text/plain", new byte[0]); }
     }
 
     private static WebResourceResponse answer(int code, String reason, String mime, byte[] body) {
