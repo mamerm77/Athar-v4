@@ -141,7 +141,7 @@ SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60
 
 SCREENS.openitiRead = (el, p = {}) => { const b = byId(p.id);
   if (!b) { el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث','Heritage Library'))}<p class="note" style="margin:16px">${L('جارٍ تحميل الفهرس…','Loading catalogue…')}</p></div>`;
-    loadCatalogue().then(() => { if (el.isConnected) SCREENS.openitiRead(el, p); })
+    loadCatalogue().then(() => { if (!el.isConnected) return; if (byId(p.id)) return SCREENS.openitiRead(el, p); if (SCREENS.openiti) SCREENS.openiti(el, {}); /* no such book: show the library, never wait forever */ })
       .catch(() => { if (el.isConnected) el.innerHTML = `<div class="scr">${title(L('مكتبة التراث','Heritage Library'))}<p class="note" style="margin:16px">${L('تعذّر تحميل الفهرس','Could not load the catalogue')}</p></div>`; });
     return; }
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L(b.ar,b.en), L(b.aAr,b.aEn) + ' · ' + L('ت','d.') + ' ' + num(b.death) + ' ' + L('هـ','AH'))}
