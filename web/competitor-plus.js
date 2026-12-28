@@ -52,7 +52,7 @@ SCREENS.recite = (el, p = {}) => {
   if (!surah || !surah[4] || !surah[4][v - 1]) { el.innerHTML = `<div class="scr">${title(L('سمّع عليّ', 'Recite to SANAD'))}<p class="note" style="margin:16px">${L('افتح آية أولًا ثم عد إلى هنا.', 'Open an ayah first, then come back.')}</p></div>`; return; }
   const words = String(surah[4][v - 1][0]).split(/\s+/).filter(Boolean);
   const key = words.map(norm); let shown = 0, rec = null, listening = false;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SR = X.micSupported ? X.micSupported() : window.SpeechRecognition || window.webkitSpeechRecognition;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('سمّع عليّ', 'Recite to SANAD'), `${esc(surah[0])} · ${num(s)}:${num(v)}`)}
   <p class="note" style="margin:0 16px 10px">${L('وسيلة دراسة للمتابعة فقط: الكلمات تظهر كلما قرأتها. سند لا يحكم على تلاوتك ولا يصحّحها ولا يمنح إجازة.', 'A follow-along study aid only: words appear as you recite them. SANAD does not judge or correct your recitation, and grants no ijaza.')}</p>
   <div class="card" style="margin:0 14px"><p class="ayah" data-words style="font-size:30px;line-height:2.1;text-align:center"></p>
@@ -67,21 +67,26 @@ SCREENS.recite = (el, p = {}) => {
   const draw = () => { W.innerHTML = words.map((w, i) => i < shown
       ? `<span>${esc(w)}</span>` : `<button type="button" data-w="${i}" aria-label="${L('كلمة مخفية', 'hidden word')}" style="background:none;border:none;color:var(--accent);font:inherit;cursor:pointer;padding:0 2px">${'ـ'.repeat(Math.max(2, Math.min(6, w.length)))}</button>`).join(' ');
     P.textContent = `${num(shown)} / ${num(words.length)}${shown >= words.length ? ' · ' + L('أتممت الآية، بارك الله فيك', 'Ayah complete — may Allah bless you') : ''}`; };
-  const hear = text => { const heard = norm(text).split(' ').filter(Boolean);
+  /* a word the phone mishears must not stop the rest: the whole of what was heard is laid against the ayah */
+  const hear = text => { if (X.alignRecite) { const r = X.alignRecite(words, String(text).split(/\s+/), true).res; let k = r.length; while (k && r[k - 1] !== 'ok') k--; if (k > shown) { shown = k; draw(); } if (shown >= words.length && listening) setTimeout(stop, 900); return; }
+    const heard = norm(text).split(' ').filter(Boolean);
     for (const h of heard) { if (shown >= key.length) break;
       if (h === key[shown] || (key[shown].length > 3 && (h.startsWith(key[shown].slice(0, 3)) || key[shown].startsWith(h.slice(0, 3))))) shown++;
       else if (h === key[shown + 1]) shown += 2; }
     draw(); };
-  const stop = () => { listening = false; if (rec) { try { rec.stop(); } catch (e) {} rec = null; }
+  const stop = () => { listening = false; const r0 = rec; rec = null; if (r0) { try { r0.stop(); } catch (e) {} }
     MIC.textContent = SR ? L('ابدأ التسميع', 'Start reciting') : MIC.textContent; ST.textContent = ''; };
   MIC.onclick = () => { if (!SR) { ST.textContent = L('اضغط أي كلمة مخفية لإظهارها.', 'Tap any hidden word to reveal it.'); return; }
     if (listening) return stop();
-    rec = new SR(); rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true;
-    rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript + ' '; hear(t); };
-    rec.onerror = e => { ST.textContent = L('تعذّر السماع (', 'Could not listen (') + (e.error || '') + L('). يمكنك الضغط على الكلمات.', '). You can tap the words instead.'); stop(); };
-    rec.onend = () => { if (listening && shown < words.length) { try { rec.start(); } catch (e) { stop(); } } };
-    try { rec.start(); listening = true; MIC.textContent = L('أستمع… اضغط للإيقاف', 'Listening… tap to stop'); ST.textContent = L('اقرأ من حفظك', 'Recite from memory'); }
-    catch (e) { ST.textContent = L('تعذّر بدء الميكروفون.', 'Could not start the microphone.'); } };
+    let kept = '', all = '', empty = 0, got = false; const best = X.bestFor ? X.bestFor(() => words) : null;
+    const no = c => { ST.textContent = L('تعذّر السماع (', 'Could not listen (') + (c || '') + L('). يمكنك الضغط على الكلمات.', '). You can tap the words instead.'); stop(); };
+    /* the same ear as the Tasmee' studio; phones end listening after a short silence, so it goes on until the ayah is done */
+    const ear = () => { const n0 = all, me = rec = X.reciteListener(t => { if (rec !== me) return; got = true; all = (kept + ' ' + t).trim(); hear(all); },
+        () => { if (rec !== me || !listening) return; if (!el.isConnected || X.cur.r !== 'recite') return stop(); empty = all === n0 ? empty + 1 : 0; if (empty > 5) return stop(); kept = all; setTimeout(() => { if (listening && rec === me && shown < words.length) ear(); }, 250); },
+        no, { recite: 1, best });
+      if (!me) return no(''); me.start().catch(e => no(String((e && (e.code || e.message)) || ''))); };
+    listening = true; MIC.textContent = L('أستمع… اضغط للإيقاف', 'Listening… tap to stop'); ST.textContent = L('اقرأ من حفظك', 'Recite from memory'); ear();
+    setTimeout(() => { if (listening && !got) ST.textContent = L('لم يصلني صوتك. في الآيفون أغلق أثر تمامًا وافتحه، ثم ابدأ التسميع مباشرة.', 'Your voice did not reach me. On iPhone, close ATHAR fully, open it again and start reciting straight away.'); }, 12000); };
   el.querySelector('[data-peek]').onclick = () => { if (shown < words.length) { shown++; draw(); } };
   el.querySelector('[data-all]').onclick = () => { shown = words.length; draw(); stop(); };
   el.querySelector('[data-again]').onclick = () => { shown = 0; draw(); };

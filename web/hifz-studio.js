@@ -55,12 +55,13 @@ function style(){ if(document.getElementById('hs-css')) return; const st=documen
 `; document.head.appendChild(st); }
 
 /* ───────── word aligner with a map back to what was heard ───────── */
-function align(R,H,thr){ const m=R.length,n=H.length, sim=(a,b)=>C.wsim(a,b), gap=-.6;
+/* live: the person is still reciting, so what lies ahead costs nothing and a misheard word stays next to its neighbours instead of landing at the far end */
+function align(R,H,thr,live){ const m=R.length,n=H.length, sim=(a,b)=>C.wsim(a,b), gap=-.6;
   const S=[...Array(m+1)].map(()=>new Float32Array(n+1)), B=[...Array(m+1)].map(()=>new Uint8Array(n+1));
   for(let i=1;i<=m;i++){ S[i][0]=S[i-1][0]+gap; B[i][0]=1; } for(let j=1;j<=n;j++){ S[0][j]=S[0][j-1]+gap; B[0][j]=2; }
   for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){ const sm=sim(R[i-1],H[j-1]), d=S[i-1][j-1]+(sm>=thr?1:sm>=.45?-.2:-.8), l=S[i-1][j]+gap, u=S[i][j-1]+gap;
     if(d>=u&&d>=l){ S[i][j]=d; B[i][j]=0; } else if(l>=u){ S[i][j]=l; B[i][j]=1; } else { S[i][j]=u; B[i][j]=2; } }
-  const res=Array(m).fill(null), hmap=Array(m).fill(-1), extra=[]; let i=m,j=n;
+  const res=Array(m).fill(null), hmap=Array(m).fill(-1), extra=[]; let i=m,j=n; if(live){ i=0; for(let k=1;k<=m;k++) if(S[k][n]>S[i][n]+1e-4) i=k; }
   while(i>0||j>0){ const b=i&&j?B[i][j]:i?1:2; if(b===0){ res[i-1]=sim(R[i-1],H[j-1])>=thr?'ok':'wrong'; hmap[i-1]=j-1; i--; j--; } else if(b===1){ res[i-1]='missed'; i--; } else { extra.push(j-1); j--; } }
   return {res,hmap,extra}; }
 
@@ -227,24 +228,29 @@ function wireLive(V){ const el=V.el;
   q('[data-drill]')&&(q('[data-drill]').onclick=()=>C.go('hifzstudio',{m:'weak'})); }
 
 async function start(V){ V.on=true; if(!V.t0){ V.t0=Date.now(); V.last=Date.now(); } if(V.partner||V.self) return drawLive(V);
-  if(LS().set.rec&&!V.rec&&window.MediaRecorder&&navigator.mediaDevices) try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); V.stream=st; V.rec=new MediaRecorder(st); V.chunks=[]; V.rec.ondataavailable=x=>x.data.size&&V.chunks.push(x.data); V.rec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(V.chunks.length){ if(V.url) URL.revokeObjectURL(V.url); V.url=URL.createObjectURL(new Blob(V.chunks,{type:V.chunks[0].type})); if(V.done) drawLive(V); } }; V.rec.start(); V.recT0=Date.now(); }catch(e){ V.rec=null; }
+  /* a phone gives the microphone to one user at a time: recording there would leave the listening deaf */
+  if(LS().set.rec&&PHONE&&!V.recT){ V.recT=1; C.toast(L('على الجوال يعمل التسميع بلا تسجيل صوتك، لأن الميكروفون لا يخدم الاثنين معًا.','On a phone tasmee’ runs without recording you, because the microphone cannot serve both at once.')); }
+  if(LS().set.rec&&!PHONE&&!V.rec&&window.MediaRecorder&&navigator.mediaDevices) try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); V.stream=st; V.rec=new MediaRecorder(st); V.chunks=[]; V.rec.ondataavailable=x=>x.data.size&&V.chunks.push(x.data); V.rec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(V.chunks.length){ if(V.url) URL.revokeObjectURL(V.url); V.url=URL.createObjectURL(new Blob(V.chunks,{type:V.chunks[0].type})); if(V.done) drawLive(V); } }; V.rec.start(); V.recT0=Date.now(); }catch(e){ V.rec=null; }
   if(V.L&&V.hold){ V.hold=false; V.hc=V.cur.length; V.last=Date.now(); } else listen(V); clearInterval(V.tick); V.tick=setInterval(()=>stuckCheck(V),500); clearTimeout(V.dT); if(EARS) V.dT=setTimeout(()=>{ if(V.on&&!V.heard){ V.alerts.push({warn:true,h:DEAF()}); V.W.length?paintWords(V):C.toast(DEAF()); } },12000); redraw(V); }
 const redraw=V=>V.W.length||!V.free?drawLive(V):drawFind(V);
 /* in Safari on iPhone only the first listening after opening ATHAR hears, so a pause keeps that one open and ignores it */
 const EARS=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))&&!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition);
+const PHONE=EARS||/Android/.test(navigator.userAgent)||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const DEAF=()=>L('لم يصلني صوتك. في الآيفون أغلق أثر تمامًا وافتحه، ثم ابدأ التسميع مباشرة.','Your voice did not reach me. On iPhone, close ATHAR fully, open it again and start reciting straight away.');
 function listen(V){ const seedless=V.free&&!V.W.length; if(!seedless){ V.cur=[]; V.hc=0; }
   const onT=t=>{ V.heard=1; const H=letters(String(t||'').split(/\s+/).filter(w=>C.normQ(w))); V.cur=V.pre?V.pre.concat(H):H; if(V.hold){ V.hc=V.cur.length; return; } feed(V,false); };
   const onE=()=>{ if(!V.W.length&&V.free){ V.committed=V.committed.concat(V.cur); V.cur=[]; V.pre=null; V.L=null; if(V.on) setTimeout(()=>{ if(V.on&&!V.L) listen(V); },250); return; } feed(V,true); V.pre=null; V.committed=V.committed.concat(V.cur.slice(V.hc)); V.cur=[]; V.L=null; if(V.on&&!V.done&&V.pos<V.W.length) setTimeout(()=>{ if(V.on&&!V.L&&!V.done) listen(V); },250); };
+  /* the phone's several guesses are weighed against the words due next */
+  const best=C.bestFor?C.bestFor(()=>V.W.slice(Math.max(0,V.base-6),V.pos+24).map(w=>w.w)):null;
   /* SANAD may already be listening ("listen to me recite"): go on with the same open microphone */
-  const SN=window.ATHAR_SANAD, Lr=(SN&&SN.lend&&SN.lend(onT,onE,()=>{ V.L=null; pause(V); }))||C.reciteListener(onT,onE);
+  const SN=window.ATHAR_SANAD, Lr=(SN&&SN.lend&&SN.lend(onT,onE,()=>{ V.L=null; pause(V); },best))||C.reciteListener(onT,onE,null,{recite:1,best});
   if(!Lr){ V.on=false; C.toast(L('التعرّف على الكلام غير متاح هنا.','Speech recognition is not available here.')); return; }
   V.L=Lr; Lr.start().catch(()=>{ V.on=false; V.L=null; C.toast(L('لم يُسمح باستخدام الميكروفون.','The microphone was not allowed.')); redraw(V); }); }
 function pause(V){ V.on=false; clearInterval(V.tick); if(EARS&&V.L){ V.hold=true; } else try{ V.L&&V.L.stop(); }catch(e){} redraw(V); }
 
 /* the heart of live checking: align what was heard since the last stable point, then move the stable point on */
 function feed(V,final){ if(V.free&&!V.W.length) return locate(V,final); if(V.free) extend(V); const H=V.cur.slice(V.hc); if(!H.length&&!final) return; const N=V.W.length; if(V.base>=N) return;
-  const span=Math.min(N,V.base+Math.ceil(H.length*1.6)+24), R=V.W.slice(V.base,span).map(w=>w.w), A=align(R,H,V.thr);
+  const span=Math.min(N,V.base+Math.ceil(H.length*1.6)+24), R=V.W.slice(V.base,span).map(w=>w.w), A=align(R,H,V.thr,true);
   let lastRef=-1; for(let i=0;i<R.length;i++) if(A.hmap[i]>=0) lastRef=i;
   const now=Date.now(); let moved=false;
   for(let i=0;i<=lastRef;i++){ const w=V.W[V.base+i], st=A.res[i]; if(w.st!==st&&!(w.st==='ok'&&st!=='ok')){ if(st==='ok'&&!w.t){ w.t=now-V.t0; w.rt=V.recT0?now-V.recT0:0; } if(st!=='ok'&&!w.t){ w.t=now-V.t0; w.rt=V.recT0?now-V.recT0:0; } w.st=st; moved=true; } }
