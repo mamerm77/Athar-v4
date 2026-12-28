@@ -82,13 +82,12 @@ const css = document.createElement('style'); css.id = 'tc-css'; css.textContent 
 .tc-sel::-webkit-scrollbar{display:none}
 .tc-sel .chip{flex:none;min-height:40px}
 /* sound choice bar */
-.tc-sound{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
-  padding:2px;margin:0 0 2px}
-.tc-sound::-webkit-scrollbar{display:none}
-.tc-sound .tc-lbl{flex:none;font-size:12.5px;opacity:.75;font-weight:600}
-.tc-sound button{flex:none;min-height:38px;padding:0 13px;border-radius:999px;
-  border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;
-  color:inherit;font-size:13px;cursor:pointer}
+.tc-sound{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0;scroll-margin-bottom:110px}
+.tc-sound button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.tc-sound .tc-pick{display:inline-flex;align-items:center;gap:8px}
+.tc-sound .tc-chev{width:7px;height:7px;border-inline-end:1.5px solid;border-block-end:1.5px solid;transform:translateY(-2px) rotate(45deg);opacity:.7}
+[dir=rtl] .tc-sound .tc-chev{transform:translateY(-2px) rotate(-45deg)}
+.tc-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;scroll-margin-bottom:120px}
 .tc-sound button.on{background:var(--accent);color:var(--accentInk,#fff);border-color:transparent;font-weight:700}
 /* the counter zone: fills the space between selector and dock, centred */
 .tc-zone{display:flex;flex-direction:column;justify-content:center;align-items:stretch;
@@ -130,15 +129,23 @@ const css = document.createElement('style'); css.id = 'tc-css'; css.textContent 
 @media (prefers-reduced-motion:reduce){.shf-i .cv{transition:none;transform:none}}`;
 document.head.appendChild(css);
 
-const soundBar = () => { const d = document.createElement('div'); d.className = 'tc-sound';
-  d.setAttribute('role', 'radiogroup'); d.setAttribute('aria-label', L('صوت الضغطة', 'Tap sound'));
-  d.innerHTML = `<span class="tc-lbl">🔊 ${L('صوت الضغطة', 'Tap sound')}</span>` + SOUNDS.map(([k, ar, en]) =>
-    `<button type="button" role="radio" aria-checked="${st.sound === k}" class="${st.sound === k ? 'on' : ''}" data-tcs="${k}">${L(ar, en)}</button>`).join('');
-  d.onclick = e => { const b = e.target.closest('[data-tcs]'); if (!b) return;
-    st.sound = b.dataset.tcs; saveSt();
-    d.querySelectorAll('[data-tcs]').forEach(x => { x.classList.toggle('on', x === b);
-      x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+/* one button that names the chosen tap sound; touching it opens the list, choosing closes it again */
+const soundBar = () => { const d = document.createElement('div'); d.className = 'tc-sound'; let open = false;
+  const draw = focus => { const cur = SOUNDS.find(x => x[0] === st.sound) || SOUNDS[0];
+    d.innerHTML = `<button type="button" class="tc-pick" data-tcopen aria-haspopup="listbox" aria-expanded="${open}">🔊 <span>${L('صوت الضغطة', 'Tap sound')}: <b>${L(cur[1], cur[2])}</b></span><i class="tc-chev" aria-hidden="true"></i></button>` +
+      (open ? `<div class="tc-list" role="listbox" aria-label="${L('صوت الضغطة', 'Tap sound')}">${SOUNDS.map(([k, ar, en]) => `<button type="button" role="option" aria-selected="${st.sound === k}" class="${st.sound === k ? 'on' : ''}" data-tcs="${k}">${L(ar, en)}</button>`).join('')}</div>` : '');
+    if (open) { const l = d.querySelector('.tc-list'); l.scrollIntoView && l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (focus) { const x = d.querySelector(open ? '[data-tcs].on' : '[data-tcopen]'); x && x.focus({ preventScroll: true }); } };
+  draw();
+  d.onkeydown = e => { if (e.key === 'Escape' && open) { e.stopPropagation(); open = false; draw(1); } };
+  d.onclick = e => { if (e.target.closest('[data-tcopen]')) { open = !open; return draw(1); }
+    const b = e.target.closest('[data-tcs]'); if (!b) return;
+    st.sound = b.dataset.tcs; saveSt(); open = false; draw(1);
     if (st.sound !== 'off') { const was = quiet(); if (!was) click(); } };
+  /* its place is at the foot of the page, after the buttons that play the dhikr */
+  const settle = () => { if (!d.isConnected) return; const scr = d.closest('#app > .scr') || d.closest('.scr'), b = scr && scr.querySelector('[data-dlbar]');
+    if (b) { if (b.nextElementSibling !== d) b.after(d); } else if (scr && scr.lastElementChild !== d) scr.appendChild(d); };
+  queueMicrotask(settle); setTimeout(settle, 60); setTimeout(settle, 500);
   return d; };
 
 /* wrap [phrase + counter] into a centred zone, selectors stay above it */

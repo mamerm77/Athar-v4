@@ -63,3 +63,6 @@ body.uitrial.uitrial.uitrial.uitrial.uitrial #toast{border-radius:26px;box-shado
 /* strong contrast and printing keep plain edges */
 body.hc.uitrial #app :is(.card,.btn,.chip,.ib,.field,.seg){outline:1px solid var(--line)}
 @media(forced-colors:active){body.uitrial #app :is(.card,.btn,.chip,.ib,.field,.seg){border:1px solid!important}}
+
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .dlb.on{background:var(--ut-fill)!important}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .dlb.on,body.uitrial.uitrial.uitrial.uitrial.uitrial #app .dlb.on :is(svg,span){color:var(--ut-on)!important}

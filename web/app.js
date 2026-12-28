@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.62.0', APP_CACHE=window.ATHAR_CACHE='v243', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.62.1', APP_CACHE=window.ATHAR_CACHE='v244', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -690,7 +690,7 @@ const phNow=()=>PHRASES.find(p=>p.phrase_id===S.ph)||PHRASES[0];
 const quiet=()=>!!S.masjid;
 const _hapt=hapt; hapt=(p)=>{ if(!quiet()) _hapt(p); };
 const adhTtsOn=()=>S.adhkarTTS!==false;
-const say=(t,lang='ar-SA')=>{ try{ if(!adhTtsOn()||!window.speechSynthesis||quiet()) return; const u=new SpeechSynthesisUtterance(String(t)); u.lang=lang; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
+const say=(t,lang='ar-SA')=>{ try{ if(!adhTtsOn()||!window.speechSynthesis||quiet()) return; const V=window.ATHAR_VOICE; if(V&&V.recFor&&V.recFor(String(t))) return void V.read(String(t)); const u=new SpeechSynthesisUtterance(String(t)); u.lang=lang; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
 function tallyAdd(ar,n=1){ if(!ar||!n) return; const key=normQ(ar).slice(0,60); if(!key) return; const T2=S.dtally=S.dtally||{}, d=dayKey(), e=T2[key]=T2[key]||{ar:String(ar).trim(),total:0,day:{},last:0}; e.total=Math.max(0,e.total+n); e.day[d]=Math.max(0,(e.day[d]||0)+n); e.last=Date.now(); Object.keys(e.day).forEach(x=>{ if(Date.now()-new Date(x)>40*864e5) delete e.day[x]; }); }
 const addIst=(n,ar)=>{ tallyAdd(ar||'أَسْتَغْفِرُ اللَّهَ',n); const k=dayKey(); S.ist.day[k]=(S.ist.day[k]||0)+n; S.ist.total+=n; S.ist.hour=S.ist.hour||{}; const hh=S.ist.hour[k]=S.ist.hour[k]||Array(24).fill(0); hh[new Date().getHours()]+=n; save(); };
 function overlay(html){ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;z-index:40;background:#000;color:#e9e3d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation'; d.className='athar-ov'; d.innerHTML=html; document.body.appendChild(d); return d; }
@@ -1773,14 +1773,14 @@ function dlVoice(){ DL.mode='voice'; DL.msg=''; DL.empty=0; let acc='', sawResul
     if(!DL.L){ failed=true; DL.msg=L('العدّ بالصوت غير متاح في هذا المتصفح','Voice counting is not available in this browser'); toast(DL.msg); dlStop(true); return; }
     DL.L.start().catch(err=>{ if(failed) return; failed=true; DL.msg=failMsg(err&&(err.code||err.message)||err); toast(DL.msg); dlStop(true); }); };
   start(); }
-const voiceBy=k=>k==='human'?L('بصوت القارئ محمد جمعة · OpenDua (CC BY 4.0)','Recited by Muhammad Jumah · OpenDua (CC BY 4.0)'):L('صوت الجهاز الآلي (لا تسجيل بشري لهذا الذكر أو لا اتصال)','Device voice (no human recording for this one, or offline)');
+const voiceBy=k=>k==='quran'?L('الآية كاملة بصوت قارئ القرآن','The whole ayah, by the Qur’an reciter'):k==='human'?L('بصوت القارئ محمد جمعة · OpenDua (CC BY 4.0)','Recited by Muhammad Jumah · OpenDua (CC BY 4.0)'):L('صوت الجهاز الآلي (لا تسجيل بشري لهذا الذكر أو لا اتصال)','Device voice (no human recording for this one, or offline)');
 function dlRead(){ if(!adhTtsOn()){ DL.msg=L('الصوت الآلي للأذكار معطّل في الإعدادات','Adhkar device TTS is disabled'); toast(DL.msg); dlStop(true); return; } if(typeof window.speechSynthesis==='undefined'||!window.speechSynthesis){ DL.msg=L('القراءة الصوتية غير متاحة على هذا الجهاز','Read-aloud is not available on this device'); toast(DL.msg); dlStop(true); return; } DL.mode='read'; DL.msg='';
   const fail=()=>{ if(DL.mode!=='read') return; DL.msg=L('صوت الجهاز غير متاح على هذا المتصفح أو الجهاز.','Device speech is unavailable on this browser or device.'); toast(DL.msg); dlStop(true); };
   /* a human recording where there is one, else the device's best voice */
   const one=()=>{ if(DL.mode!=='read') return; if(S.masjid){ toast(TV('mm_on_t')); return dlStop(); } const a=cur.r==='adhkar'?adCur():null, V=window.ATHAR_VOICE; if(!V) return fail();
     V.read(a?a.t:dhPhrase(),{key:a?cur.p.c+':'+a.i:'',tod:cur.p.c===0?(cur.p.tod||meAuto()):'',rate:S.dlRate||.85,start:k=>{ const h=document.querySelector('[data-dlh]'); if(h) h.textContent=voiceBy(k); },end:()=>{ if(DL.mode!=='read') return; dhBump(); DL.tts=setTimeout(one,S.dlGap??700); },fail}); };
   one(); }
-function dlBar(box){ const can=micSupported(), hasSS=typeof window.speechSynthesis!=='undefined'&&!!window.speechSynthesis, ttsOk=adhTtsOn()&&hasSS;
+function dlBar(box){ const can=micSupported(), hasSS=typeof window.speechSynthesis!=='undefined'&&!!window.speechSynthesis, ttsOk=adhTtsOn();
   const note=DL.mode==='voice'?L('قل الذكر بصوت مسموع، وكل مرة أسمعها تُضاف إلى العدّاد.','Say the dhikr aloud; each time it is heard is added to the counter.'):DL.mode==='read'?L('يُقرأ الذكر، ويُضاف إلى العدّاد بعد كل مرة. ردّده معه.','The dhikr is read aloud and added to the counter each time. Repeat it along.'):(DL.msg||(!can?L('العدّ بالصوت غير متاح في هذا المتصفح','Voice counting is not available in this browser'):!hasSS?L('صوت الجهاز غير متاح في هذا المتصفح.','Device speech is not available in this browser.'):''));
   box.innerHTML=`<div class="dlbar"><button type="button" class="dlb ${DL.mode==='voice'?'on':''}" data-dlv aria-pressed="${DL.mode==='voice'}" ${can?'':'disabled aria-disabled="true"'}>${ic('mic',16)} <span>${DL.mode==='voice'?L('إيقاف الاستماع','Stop listening'):L('عُدّ بصوتي','Count by voice')}</span></button><button type="button" class="dlb ${DL.mode==='read'?'on':''}" data-dlr aria-pressed="${DL.mode==='read'}" ${ttsOk?'':'disabled aria-disabled="true"'}>${ic('speaker',16)} <span>${DL.mode==='read'?L('إيقاف','Stop'):L('استمع وردّد','Listen & repeat')}</span></button></div>
    <p class="note" data-dlh role="status" aria-live="polite" style="text-align:center;min-height:1.3em;margin:4px 0 0">${esc(note)}</p>`;
