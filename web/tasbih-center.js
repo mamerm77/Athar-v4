@@ -87,6 +87,9 @@ const css = document.createElement('style'); css.id = 'tc-css'; css.textContent 
 .tc-sound .tc-pick{display:inline-flex;align-items:center;gap:8px}
 .tc-sound .tc-chev{width:7px;height:7px;border-inline-end:1.5px solid;border-block-end:1.5px solid;transform:translateY(-2px) rotate(45deg);opacity:.7}
 [dir=rtl] .tc-sound .tc-chev{transform:translateY(-2px) rotate(-45deg)}
+.tc-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 10px;margin:12px 0}
+.tc-foot>.tc-sound{margin:0}
+.tc-list[hidden]{display:none}
 .tc-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;scroll-margin-bottom:120px}
 .tc-sound button.on{background:var(--accent);color:var(--accentInk,#fff);border-color:transparent;font-weight:700}
 /* the counter zone: fills the space between selector and dock, centred */
@@ -143,10 +146,18 @@ const soundBar = () => { const d = document.createElement('div'); d.className = 
     st.sound = b.dataset.tcs; saveSt(); open = false; draw(1);
     if (st.sound !== 'off') { const was = quiet(); if (!was) click(); } };
   /* its place is at the foot of the page, after the buttons that play the dhikr */
-  const settle = () => { if (!d.isConnected) return; const scr = d.closest('#app > .scr') || d.closest('.scr'), b = scr && scr.querySelector('[data-dlbar]');
-    if (b) { if (b.nextElementSibling !== d) b.after(d); } else if (scr && scr.lastElementChild !== d) scr.appendChild(d); };
+  const settle = () => { if (!d.isConnected) return; shapes(d); const scr = d.closest('#app > .scr') || d.closest('.scr'), b = scr && scr.querySelector('[data-dlbar]'), x = d.closest('.tc-foot') || d;
+    if (b) { if (b.nextElementSibling !== x) b.after(x); } else if (scr && scr.lastElementChild !== x) scr.appendChild(x); };
   queueMicrotask(settle); setTimeout(settle, 60); setTimeout(settle, 500);
   return d; };
+/* the counter's shape (string, round, golden) is the same kind of button, beside the tap sound; its own row, with its own handlers, becomes the list */
+function shapes(d) { const scr = d.closest('#app > .scr') || d.closest('.scr') || document.getElementById('app'), one = scr && [...scr.querySelectorAll('[data-mskin]')].find(b => !b.closest('.tc-shape')); if (!one) return; const row = one.parentElement, on = row.querySelector('.on') || one;
+  const w = document.createElement('div'); w.className = 'tc-sound tc-shape'; const pick = document.createElement('button'); pick.type = 'button'; pick.className = 'tc-pick'; pick.dataset.tcshape = ''; pick.setAttribute('aria-expanded', 'false');
+  pick.innerHTML = `<span>${L('شكل العدّاد', 'Counter')}: <b></b></span><i class="tc-chev" aria-hidden="true"></i>`; pick.querySelector('b').textContent = on.textContent.trim();
+  row.className = 'tc-list'; row.removeAttribute('style'); row.hidden = true; w.append(pick, row);
+  const set = v => { row.hidden = !v; pick.setAttribute('aria-expanded', String(v)); if (v) { row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); (row.querySelector('.on') || row.firstElementChild).focus({ preventScroll: true }); } };
+  pick.onclick = () => set(row.hidden); row.addEventListener('click', () => set(false)); w.onkeydown = e => { if (e.key === 'Escape' && !row.hidden) { e.stopPropagation(); set(false); pick.focus(); } };
+  let foot = d.parentElement; if (!foot.classList.contains('tc-foot')) { foot = document.createElement('div'); foot.className = 'tc-foot'; d.before(foot); foot.append(d); } foot.prepend(w); }
 
 /* wrap [phrase + counter] into a centred zone, selectors stay above it */
 function zone(parent, nodes) { if (!parent || parent.querySelector(':scope>.tc-zone')) return null;
