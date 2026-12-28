@@ -4256,7 +4256,7 @@ SCREENS["zakat"]=lazyScreen("chunk-misc.js","zakat");
 
 /* ───────── native (Capacitor) ───────── */
 (function(){ const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform()) return; const P=C.Plugins;
-  if(P.App) P.App.addListener('backButton',()=>{ if($('#layer').children.length){ $('#layer').innerHTML=''; return; } if(hist.length) back(); else P.App.minimizeApp&&P.App.minimizeApp(); });
+  if(P.App) P.App.addListener('backButton',()=>{ if(document.fullscreenElement){ document.exitFullscreen(); return; } if(closeOverlay()) return; /* the same order as Back in a browser */ if($('#layer').children.length){ const L0=$('#layer').lastElementChild; L0.close?L0.close():L0.remove(); return; } if(hist.length) back(); else P.App.minimizeApp&&P.App.minimizeApp(); });
   const sb=()=>{ try{ P.StatusBar&&P.StatusBar.setStyle({style:th().dark?'DARK':'LIGHT'}); P.StatusBar&&P.StatusBar.setOverlaysWebView&&P.StatusBar.setOverlaysWebView({overlay:true}); }catch(e){} };
   const ap=applyTheme; applyTheme=function(){ ap(); sb(); }; })();
 /* ───────── boot ───────── */

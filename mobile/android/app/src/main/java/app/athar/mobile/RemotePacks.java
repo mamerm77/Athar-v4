@@ -46,6 +46,9 @@ final class RemotePacks {
         if (u == null || !"localhost".equals(u.getHost()) || u.getPath() == null || !"GET".equalsIgnoreCase(req.getMethod())) return null;
         load(ctx);
         String path = u.getPath().replaceAll("^/+", ""), want = sums.get(path);
+        if (want == null && path.endsWith(".gz")) {
+            try { return answer(200, "OK", "application/octet-stream", read(ctx.getAssets().open("public/" + path + ".keep"))); } catch (java.io.IOException e) { return null; }
+        }
         if (want == null) return null;
         for (String base : bases) {
             try {
