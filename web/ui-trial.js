@@ -5,12 +5,14 @@
     var q=new URLSearchParams(location.search);
     if(q.get('uitrial')==='on')localStorage.removeItem('athar-uitrial');
     if(q.get('uitrial')==='off')localStorage.setItem('athar-uitrial','off');
-    if(localStorage.getItem('athar-uitrial')==='off')return;
-  }catch(e){}
-  document.body.classList.add('uitrial');
+    if(localStorage.getItem('athar-uitrial')!=='off')document.body.classList.add('uitrial');
+  }catch(e){document.body.classList.add('uitrial')}
+  /* The day's date on Today is the Hijri one. The Gregorian calendar opens only when that date is
+     tapped, closes on a second tap, and is never remembered: every opening of ATHAR starts closed. */
+  var open=false;
   var mode='week', sel=new Date(); sel.setHours(0,0,0,0);
   function ar(){return document.documentElement.lang==='ar'||document.documentElement.dir==='rtl'}
-  function hijri(d){try{return new Intl.DateTimeFormat(ar()?'ar-SA-u-ca-islamic':'en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}}
+  function hijri(d){try{return window.__AX.hijri(d)}catch(e){}try{return new Intl.DateTimeFormat(ar()?'ar-SA-u-ca-islamic':'en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}}
   function fmt(d,o){try{return new Intl.DateTimeFormat(ar()?'ar-EG':'en-GB',o).format(d)}catch(e){return d.toDateString()}}
   function same(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
   function cell(d,today){
@@ -57,18 +59,32 @@
       +'<div class="ut-event"><button type="button" class="ut-pill">🕌 <b class="ut-evtxt"></b></button>'
       +'<button type="button" class="ut-plus" aria-label="'+(A?'إضافة تذكير':'Add reminder')+'">+</button></div>';
     card.querySelectorAll('.ut-toggle button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;render()}});
-    card.querySelector('.ut-off').onclick=function(){try{localStorage.setItem('athar-uitrial','off')}catch(e){}document.body.classList.remove('uitrial');card.remove();card=null};
+    card.querySelector('.ut-off').onclick=function(){try{localStorage.setItem('athar-uitrial','off')}catch(e){}document.body.classList.remove('uitrial');open=false;place()};
     card.querySelector('.ut-pill').onclick=function(){location.hash='#azkarplus'};
     card.querySelector('.ut-plus').onclick=function(){location.hash='#more'};
     render();return card;
   }
   function place(){
-    var today=document.querySelector('#app .scr.fs-today');
-    if(!today){card=null;return}
-    if(document.getElementById('ut-cal')){card=document.getElementById('ut-cal');return}
-    var host=today.querySelector('.heroDock')||today;
-    host.appendChild(build());
+    var today=document.querySelector('#app .scr.fs-today'),old=document.getElementById('ut-cal');
+    if(!today){open=false;card=null;return}
+    var A=ar(),h=today.querySelector('[data-hijri]');
+    if(h){
+      if(!h.classList.contains('ut-date')){h.classList.add('ut-date');h.setAttribute('role','button');h.tabIndex=0;
+        h.setAttribute('aria-controls','ut-cal');h.title=A?'التقويم الميلادي':'Gregorian calendar'}
+      if(h.getAttribute('aria-expanded')!==String(open))h.setAttribute('aria-expanded',String(open));
+    }
+    if(!open){if(old)old.remove();card=null;return}
+    if(old){card=old;return}
+    (today.querySelector('.heroDock')||today).appendChild(build());
   }
+  function flip(e){
+    var h=e.target.closest&&e.target.closest('#app .fs-today .ut-date'); if(!h)return;
+    if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return}
+    e.preventDefault();e.stopPropagation();
+    open=!open; if(open){mode='week';sel=new Date();sel.setHours(0,0,0,0)} place();
+  }
+  document.addEventListener('click',flip,true);
+  document.addEventListener('keydown',flip,true);
   new MutationObserver(function(){place()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
   place();
 })();

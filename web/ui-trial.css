@@ -85,3 +85,14 @@ body.uitrial #nav button:is([aria-selected=true],[aria-current],.on,.active){bac
 .ut-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .ut-grid button .dot{flex:none;width:5px;height:5px;max-height:5px}
 .ut-grid button .dot{padding:0!important;margin:0!important}
+
+/* the Hijri date on Today opens and closes the Gregorian calendar */
+.ut-date{display:inline-flex;align-items:center;gap:6px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ut-date::before{content:"";position:absolute;inset:-14px -10px}
+.ut-date::after{content:"";width:6px;height:6px;border-inline-end:1.5px solid currentColor;border-block-end:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.8;transition:transform .2s}
+[dir=rtl] .ut-date::after{transform:translateY(-2px) rotate(-45deg)}
+.ut-date[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+[dir=rtl] .ut-date[aria-expanded=true]::after{transform:translateY(2px) rotate(135deg)}
+.ut-date:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
+body:not(.uitrial) .ut-cal{--ut-accent:#ff6a2a;--ut-raise:none;--ut-raise-sm:none;--ut-well:none;--ut-spring:ease;border:1px solid var(--line)}
+.ut-cal .ut-grid button .dot{min-height:5px;height:5px}
