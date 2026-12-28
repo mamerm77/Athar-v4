@@ -1,0 +1,62 @@
+name: ATHAR Android (build and check on a virtual phone)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/*-android']
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Copy the current web app in
+        working-directory: mobile
+        run: |
+          npm ci
+          python3 prepare_mobile.py
+          npx cap sync android
+      - name: Build
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          V=$(grep -oP 'versionName "\K[^"]+' app/build.gradle)
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/ATHAR-$V-test.apk"
+          ls -la "$GITHUB_WORKSPACE"/*.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: ATHAR-Android, path: 'ATHAR-*-test.apk', if-no-files-found: error }
+  check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: ATHAR-Android }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          npm i --no-save playwright && npx playwright install chromium
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: adb install -g ATHAR-*-test.apk && node mobile/test/android-check.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: android-report, path: android-report }

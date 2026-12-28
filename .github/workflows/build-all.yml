@@ -65,7 +65,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - name: Install mobile dependencies & sync latest web app
         working-directory: mobile
         run: |
