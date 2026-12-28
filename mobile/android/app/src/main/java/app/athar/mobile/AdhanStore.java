@@ -56,7 +56,7 @@ final class AdhanStore {
     private static PendingIntent intent(Context c, JSONObject o) {
         if (o == null) o = new JSONObject();
         Intent i = new Intent(c, AdhanReceiver.class).setAction("app.athar.mobile.ADHAN")
-            .putExtra("id", o.optInt("id")).putExtra("at", o.optLong("at")).putExtra("title", o.optString("title")).putExtra("body", o.optString("body")).putExtra("slot", o.optString("slot"));
+            .putExtra("id", o.optInt("id")).putExtra("at", o.optLong("at")).putExtra("title", o.optString("title")).putExtra("body", o.optString("body")).putExtra("slot", o.optString("slot")).putExtra("vol", (float) o.optDouble("vol", .8));
         return PendingIntent.getBroadcast(c, o.optInt("id"), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

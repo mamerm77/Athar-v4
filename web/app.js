@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.62.3', APP_CACHE=window.ATHAR_CACHE='v246', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.63.0', APP_CACHE=window.ATHAR_CACHE='v247', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1522,11 +1522,12 @@ SCREENS.tracker=el=>{ const sel=el._d||dayKey(), anchor=el._w||dayKey(), a0=new 
 
 /* ───────── Adhan: your own recording, kept on this device ───────── */
 let ADHAN_AU=null;
-async function playAdhan(k){ try{ if(S.masjid) return; const b=(k==='fajr'&&S.adhanFajr&&await kv('adhan-fajr'))||await kv('adhan'); if(!b) return; ADHAN_AU&&ADHAN_AU.pause(); ADHAN_AU=new Audio(URL.createObjectURL(b)); ADHAN_AU.volume=Math.min(1,Math.max(.1,(S.adhanVol??80)/100)); await ADHAN_AU.play();
+async function playAdhan(k){ try{ if(S.masjid) return; const fj=k==='fajr'&&S.adhanFajr&&await kv('adhan-fajr'), b=fj||await kv('adhan'); if(!b) return; ADHAN_AU&&ADHAN_AU.pause(); ADHAN_AU=new Audio(URL.createObjectURL(b)); ADHAN_AU.volume=Math.min(1,Math.max(.05,(S.adhanVol??80)/100*((fj?S.adhanFajrLv:S.adhanLv)||1))); await ADHAN_AU.play();
   const w=sheet(L('الأذان','Adhan'),`<p style="margin-bottom:12px">${T(k)} · ${hm(new Date())}</p><button class="btn w" data-stop>■ ${L('إيقاف','Stop')}</button>`,()=>ADHAN_AU&&ADHAN_AU.pause()); w.addEventListener('click',e=>{ if(e.target.closest('[data-stop]')){ ADHAN_AU.pause(); w.close(); } }); }catch(e){} }
 function adhanCard(){ return `<div class="card" data-adh><div class="eyebrow" style="margin-bottom:6px">${L('الأذان','Adhan')}</div>
   <label class="set-row" style="cursor:pointer"><span class="grow"><b>${L('شغّل الأذان عند دخول الوقت','Play the adhan when the time begins')}</b><span class="note">${L('يعمل للصلوات المفعّل تنبيهها. يصمت في وضع المسجد.','For prayers with alerts on. Silent in masjid mode.')}</span></span><input type="checkbox" data-adhon ${S.adhan?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>
   <div class="set-row"><span class="grow"><b>${L('تسجيل الأذان','Adhan recording')}</b><span class="note" data-adhn>${esc(S.adhanName||L('لم يُختر بعد','None chosen yet'))}</span></span><label class="chip" style="cursor:pointer">${L('اختر ملفًا','Choose file')}<input type="file" accept="audio/*" data-adhf="adhan" hidden></label></div>
+  ${window.ATHAR_ADHANS?`<button type="button" class="btn s2 w" data-adhegypt style="margin:6px 0 10px">${L('أذان مشاهير مصر','Famous Egyptian adhans')}</button>`:''}
   <label class="set-row" style="cursor:pointer"><span class="grow"><b>${L('أذان مختلف للفجر','A different adhan for Fajr')}</b><span class="note">${esc(S.adhanFajr?(S.adhanFajrName||L('لم يُختر بعد','None chosen yet')):L('اختياري','Optional'))}</span></span><input type="checkbox" data-adhfj ${S.adhanFajr?'checked':''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"></label>
   ${S.adhanFajr?`<div class="set-row"><span class="grow"><b>${L('تسجيل أذان الفجر','Fajr adhan recording')}</b></span><label class="chip" style="cursor:pointer">${L('اختر ملفًا','Choose file')}<input type="file" accept="audio/*" data-adhf="adhan-fajr" hidden></label></div>`:''}
   <div class="set-row"><span class="grow"><b>${L('مستوى الصوت','Volume')}</b></span><input type="range" min="10" max="100" step="5" value="${S.adhanVol??80}" data-adhv aria-label="${L('مستوى الصوت','Volume')}" style="width:140px;accent-color:var(--accent)"></div>
@@ -1536,9 +1537,9 @@ function adhanBind(el){ const c=$('[data-adh]',el); if(!c) return;
   c.onchange=async e=>{ const t=e.target;
     if('adhon' in t.dataset){ S.adhan=t.checked; if(S.adhan&&!await kv('adhan').catch(()=>null)) toast(L('اختر تسجيل الأذان أولًا','Choose an adhan recording first')); save(); try{ scheduleAlerts(); }catch(x){} }
     if('adhfj' in t.dataset){ S.adhanFajr=t.checked; save(); render(); }
-    if(t.dataset.adhf){ const f=t.files[0]; if(!f) return; if(f.size>15e6) return toast(L('الملف كبير جدًا (الحد 15 ميغابايت)','File too large (15 MB max)')); await kv(t.dataset.adhf,f); if(t.dataset.adhf==='adhan') S.adhanName=f.name; else S.adhanFajrName=f.name; save(); toast(L('حُفظ التسجيل','Recording saved')); render(); }
-    if('adhv' in t.dataset){ S.adhanVol=+t.value; save(); if(ADHAN_AU) ADHAN_AU.volume=S.adhanVol/100; } };
-  c.onclick=e=>{ if(e.target.closest('[data-adhtest]')) kv('adhan').then(b=>b?playAdhan('dhuhr'):toast(L('اختر تسجيل الأذان أولًا','Choose an adhan recording first'))); if(e.target.closest('[data-adhstop]')) ADHAN_AU&&ADHAN_AU.pause(); }; }
+    if(t.dataset.adhf){ const f=t.files[0]; if(!f) return; if(f.size>15e6) return toast(L('الملف كبير جدًا (الحد 15 ميغابايت)','File too large (15 MB max)')); await kv(t.dataset.adhf,f); if(t.dataset.adhf==='adhan'){ S.adhanName=f.name; delete S.adhanId; delete S.adhanLv; } else { S.adhanFajrName=f.name; delete S.adhanFajrId; delete S.adhanFajrLv; } save(); try{ scheduleAlerts(); }catch(x){} toast(L('حُفظ التسجيل','Recording saved')); render(); }
+    if('adhv' in t.dataset){ S.adhanVol=+t.value; save(); if(ADHAN_AU) ADHAN_AU.volume=S.adhanVol/100*(S.adhanLv||1); if(window.ATHAR_LN){ clearTimeout(window._advT); window._advT=setTimeout(scheduleAlerts,900); } } };
+  c.onclick=e=>{ if(e.target.closest('[data-adhegypt]')) return window.ATHAR_ADHANS.open(); if(e.target.closest('[data-adhtest]')) kv('adhan').then(b=>b?playAdhan('dhuhr'):toast(L('اختر تسجيل الأذان أولًا','Choose an adhan recording first'))); if(e.target.closest('[data-adhstop]')) ADHAN_AU&&ADHAN_AU.pause(); }; }
 
 
 /* ───────── Ramadan timetable · Zakat al-Fitr & Fidya · Du'a by topic ───────── */

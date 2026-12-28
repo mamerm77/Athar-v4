@@ -48,6 +48,8 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           npm i --no-save playwright sharp && npx playwright install chromium
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          QUICK: ${{ contains(github.event.head_commit.message, '[quick]') && '1' || '' }}
         with:
           api-level: 35
           target: google_apis

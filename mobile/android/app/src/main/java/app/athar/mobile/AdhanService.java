@@ -70,7 +70,7 @@ public class AdhanService extends Service {
             mp.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
             mp.setAudioAttributes(at);
             mp.setDataSource(f.getAbsolutePath());
-            float v = AdhanStore.prefs(this).getFloat("volume", .8f);
+            float v = in.getFloatExtra("vol", .8f);
             mp.setVolume(v, v);
             mp.setOnCompletionListener(x -> keep(in));
             mp.setOnErrorListener((x, a, b) -> { keep(in); return true; });
