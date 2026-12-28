@@ -115,4 +115,4 @@ jobs:
           ram-size: 3072M
           disk-size: 8G
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: adb install -g ATHAR-*-test.apk && node mobile/test/deep.js
+          script: adb install -g ATHAR-*-test.apk && ONLYPDF=${{ contains(github.event.head_commit.message, '[pdf]') && '1' || '' }} node mobile/test/deep.js
