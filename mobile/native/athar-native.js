@@ -87,6 +87,11 @@
       try { await Pl.Share.share(Object.assign({ title: d.title || 'ATHAR', dialogTitle: ar() ? 'مشاركة' : 'Share' }, d.text ? { text: d.text } : {}, d.url ? { url: d.url } : {}, files.length ? { files } : {})); } catch (e) { throw new DOMException(String(e && e.message || e), /cancel/i.test(String(e && e.message)) ? 'AbortError' : 'NotAllowedError'); } });
   }
 
+  if (AND && navigator.geolocation) {
+    const G = navigator.geolocation, ask = G.getCurrentPosition.bind(G);
+    G.getCurrentPosition = (ok, no, o) => { let end = false; const fin = (f, x) => { if (!end) { end = true; f && f(x); } }, nat = e => N.place().then(r => fin(ok, { coords: { latitude: r.lat, longitude: r.lng, accuracy: r.acc, altitude: null, altitudeAccuracy: null, heading: null, speed: null }, timestamp: r.at }), x => fin(no, { code: x && x.code === 'not_granted' ? 1 : e && e.code || 2, message: String(x && x.message || ''), PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 })); ask(p => fin(ok, p), nat, Object.assign({}, o, { timeout: Math.min(o && o.timeout || 8000, 8000) })); };
+  }
+
   if (AND) {
     /* ── printing ── */
     window.print = () => { N.print({ name: 'ATHAR' }).catch(() => {}); };

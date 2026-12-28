@@ -49,6 +49,7 @@ import org.json.JSONObject;
 /** What a phone browser gives ATHAR and an in-app WebView does not. The web side is mobile/native/athar-native.js. */
 @CapacitorPlugin(name = "AtharNative", permissions = {
     @Permission(alias = "mic", strings = { Manifest.permission.RECORD_AUDIO }),
+    @Permission(alias = "place", strings = { Manifest.permission.ACCESS_COARSE_LOCATION }),
     @Permission(alias = "files", strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE })
 })
 public class AtharNativePlugin extends Plugin {
@@ -238,6 +239,44 @@ public class AtharNativePlugin extends Plugin {
             paper.setWebViewClient(new WebViewClient() { @Override public void onPageFinished(WebView v, String u) { try { doPrint(v, call.getString("name", "ATHAR")); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); } } });
             paper.loadDataWithBaseURL(null, call.getString("html", ""), "text/html", "utf-8", null);
         });
+    }
+
+    /* ── location, when the in-app browser cannot find it: the last place any provider knows, else one fresh reading ── */
+    @PluginMethod
+    public void place(PluginCall call) {
+        if (getPermissionState("place") != PermissionState.GRANTED) { requestPermissionForAlias("place", call, "placeDone"); return; }
+        find(call);
+    }
+
+    @PermissionCallback
+    private void placeDone(PluginCall call) {
+        if (getPermissionState("place") == PermissionState.GRANTED) find(call); else call.reject("Location not allowed", "not_granted");
+    }
+
+    private void tell(PluginCall call, android.location.Location l) {
+        JSObject r = new JSObject();
+        r.put("lat", l.getLatitude()); r.put("lng", l.getLongitude()); r.put("acc", l.getAccuracy()); r.put("at", l.getTime());
+        call.resolve(r);
+    }
+
+    @android.annotation.SuppressLint("MissingPermission")
+    private void find(PluginCall call) {
+        final android.location.LocationManager lm = (android.location.LocationManager) getContext().getSystemService(Context.LOCATION_SERVICE);
+        android.location.Location best = null;
+        final java.util.List<String> on = lm.getProviders(true);
+        for (String p : on) { try { android.location.Location l = lm.getLastKnownLocation(p); if (l != null && (best == null || l.getTime() > best.getTime())) best = l; } catch (Exception ignored) {} }
+        final android.location.Location old = best;
+        if (old != null && System.currentTimeMillis() - old.getTime() < 30 * 60000L) { tell(call, old); return; }
+        final boolean[] done = { false };
+        final android.location.LocationListener ear = new android.location.LocationListener() {
+            @Override public void onLocationChanged(android.location.Location l) { if (done[0]) return; done[0] = true; lm.removeUpdates(this); tell(call, l); }
+            @Override public void onStatusChanged(String p, int s, Bundle b) {}
+            @Override public void onProviderEnabled(String p) {}
+            @Override public void onProviderDisabled(String p) {}
+        };
+        android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        for (String p : on) { try { lm.requestLocationUpdates(p, 0, 0, ear, android.os.Looper.getMainLooper()); } catch (Exception ignored) {} }
+        h.postDelayed(() -> { if (done[0]) return; done[0] = true; lm.removeUpdates(ear); if (old != null) tell(call, old); else call.reject(on.isEmpty() || (on.size() == 1 && on.contains("passive")) ? "Location is off" : "No position", "none"); }, 20000);
     }
 
     /* ── playback controls ── */

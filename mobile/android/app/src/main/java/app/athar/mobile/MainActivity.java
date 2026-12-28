@@ -23,6 +23,14 @@ public class MainActivity extends BridgeActivity {
         // Recitation moves from ayah to ayah on its own; let the WebView start each file without a new tap.
         try { bridge.getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false); } catch (Exception ignored) {}
         bridge.setWebViewClient(new BridgeWebViewClient(bridge) {
+            /* If the phone runs short of memory Android may stop the page: open ATHAR again instead of closing it. */
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                android.util.Log.e("ATHAR", "page stopped, crashed=" + detail.didCrash());
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> { if (!isFinishing()) recreate(); });
+                return true;
+            }
+
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 WebResourceResponse r = RemotePacks.serve(getApplicationContext(), request);
