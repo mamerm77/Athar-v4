@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.66.1', APP_CACHE=window.ATHAR_CACHE='v257', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.66.2', APP_CACHE=window.ATHAR_CACHE='v258', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -7647,6 +7647,13 @@ Object.assign(window.__athar2,{mshPicker,ryPosts}); window.__athar2.toolTree=(..
 /* Qibla and Mushaf: two very small icons at the top of Today, instead of the two large buttons under the table */
 { const a=SCREENS.today; SCREENS.today=(el,p)=>{ a(el,p); if(!todayLite()) return; const h=$('.fs-hero-acts',el), m=$('.tmore',el); if(!h||!m) return; const o=$$('.fs-pill,.btn',m), q=o.filter(b=>b.dataset.goto==='qibla'||/^(printed|quran|goldenr|majeed|tayiba|reader)$/.test(b.dataset.goto||'')), mu=q.find(b=>b.dataset.goto!=='qibla'), rest=o.filter(b=>!q.includes(b)); const mini=(r,i,l,d)=>`<button class="tmini" data-goto="${r}" ${d?`data-p='${esc(d)}'`:''} aria-label="${esc(l)}"><img src="${ico3dSrc(i)}" alt="" width="34" height="34" data-imgfb="art/env/i-${i}.webp"></button>`;
   h.parentNode.insertAdjacentHTML('beforeend','<div class="tminis">'+mini(mu?mu.dataset.goto:'quran','quran',T('mushaf'),mu&&mu.dataset.p)+mini('qibla','qibla',L('القبلة','Qibla'))+'</div>'); const g=rest[0]&&rest[0].parentNode; q.forEach(b=>b.remove()); if(g) rest.forEach(b=>g.append(b)); m.querySelectorAll('div').forEach(d=>{ if(!d.children.length&&!d.textContent.trim()&&/grid/.test(d.getAttribute('style')||d.className)) d.remove(); }); }; if(cur.r==='today') render(); }
+/* 3.66.2: a small globe at the top of Today changes the language in two taps, the same change as Settings › Language */
+function langSheet(opener){ const names=[['ar','العربية','rtl'],['en','English','ltr'],['ur','اردو','rtl'],['id','Bahasa Indonesia','ltr']];
+  const w=sheet(L('لغة التطبيق','App language'),`<div class="lgpick">${names.map(([c,n,d])=>`<button type="button" class="btn ${S.lang===c?'':'s2'}" lang="${c}" dir="${d}" data-lgset="${c}" aria-pressed="${S.lang===c}"><span>${n}</span>${S.lang===c?ic('check',18):''}</button>`).join('')}</div>`,null,{opener});
+  w.addEventListener('click',e=>{ const b=e.target.closest('[data-lgset]'); if(!b) return; const l=b.dataset.lgset; if(l===S.lang) return w.close(); S.lang=l; S.trl=null; S.tf={ur:'ibnkathir_ur',id:'saadi_id',ar:'muyassar',en:'mukhtasar_en'}[l]; try{ sessionStorage.setItem('athar.reopen',JSON.stringify({r:'today',p:{}})); }catch(_){} langReload(); }); }
+{ const a=SCREENS.today; SCREENS.today=(el,p)=>{ const x=a(el,p), top=$('.fs-hero-top',el); if(top&&!$('[data-lgbtn]',el)){ let m=$('.tminis',top); if(!m){ m=document.createElement('div'); m.className='tminis'; top.appendChild(m); }
+  m.insertAdjacentHTML('afterbegin',`<button type="button" class="tmini" data-lgbtn aria-haspopup="dialog" aria-label="${esc(L('تغيير اللغة','Change language'))}${S.lang==='ar'||S.lang==='en'?'':' · Language'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.300 6.400-3.900 9c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></svg></button>`);
+  const b=$('[data-lgbtn]',m); b.onclick=e=>{ e.stopPropagation(); langSheet(b); }; } return x; }; if(cur.r==='today') render(); }
 /* ── 3.2.2: the community and sign-in live in riyad-social.js. Until the server has its keys, nothing changes and nothing is sent. ── */
 /* ── 3.7: the ten qira'at, mutoon and library live in qiraat.js, loaded on demand ── */
 /* the qira'at screens arrive with their module; until then a direct link waits instead of showing "not found" */
