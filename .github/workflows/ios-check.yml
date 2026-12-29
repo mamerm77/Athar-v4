@@ -13,7 +13,7 @@ jobs:
           touch ios.log; mkdir -p shots
           U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) for x in d[k] if 'iPhone 16' in x['name'] or 'iPhone 17' in x['name']][-1])")
           xcrun simctl boot $U; xcrun simctl bootstatus $U -b
-          xcrun simctl openurl $U "http://localhost:8812/_t/ayah.html"
-          seen=0; for i in $(seq 240); do sleep 1; n=$(wc -l < ios.log); while [ $seen -lt $n ]; do seen=$((seen+1)); L=$(sed -n ${seen}p ios.log); case "$L" in SHOT*) sleep 1; xcrun simctl io $U screenshot shots/${L#SHOT }.png >/dev/null 2>&1;; esac; done; grep -q '^DONE' ios.log && break; done
+          sleep 20; for k in 1 2 3 4 5; do xcrun simctl openurl $U "http://localhost:8812/_t/ayah.html" && break; sleep 15; done
+          seen=0; for i in $(seq 330); do sleep 1; n=$(wc -l < ios.log); while [ $seen -lt $n ]; do seen=$((seen+1)); L=$(sed -n ${seen}p ios.log); case "$L" in SHOT*) sleep 1; xcrun simctl io $U screenshot shots/${L#SHOT }.png >/dev/null 2>&1;; esac; done; grep -q '^DONE' ios.log && break; done
           cat ios.log; xcrun simctl io $U screenshot shots/last.png
           cd shots; for f in *.png; do sips -Z 900 $f -s format jpeg -s formatOptions 55 --out ${f%.png}.jpg >/dev/null; echo "FILE ${f%.png}"; base64 -i ${f%.png}.jpg | fold -w 4000 | sed "s/^/IMG ${f%.png} /"; done
