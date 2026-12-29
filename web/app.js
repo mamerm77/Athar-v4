@@ -4640,7 +4640,7 @@ function widgetData(){ const now=new Date(), times=[], nm={fajr:L('الفجر','
     city:S.loc&&S.loc.city||'', hijri:hstr(now), dhikr:((S.tasDay||{})[dayKey()]||0)+((S.adDay||{})[dayKey()]||0), khatmah:K&&K.on?Math.round((K.pos||0)/6.04):-1,
     ayah:at, ayahRef:ayRef, pages:((S.pread||{})[dayKey()]||[]).length, pageGoal:planGoal() }; }
 function widgetSync(force){ const P=window.Capacitor?.Plugins?.AtharWidget; if(!P) return; const t=Date.now(); if(!force&&t-WSYNC<20000) return; WSYNC=t; try{ P.update(widgetData()).catch(()=>{}); }catch(e){} try{ const st=pstate(); P.countdown&&P.countdown({on:!!S.liveCd&&!!st,at:st?+st.next[1]:0,title:st?L(`${T(st.next[0])} بعد`,`${T(st.next[0])} in`):'ATHAR',text:cityName()}).catch(()=>{}); }catch(e){} }
-setTimeout(()=>widgetSync(true),1500); setInterval(()=>widgetSync(),60000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) widgetSync(true); });
+setTimeout(()=>widgetSync(true),1500); if(window.Capacitor?.Plugins?.AtharWidget) setTimeout(()=>ensureQuran().then(()=>widgetSync(true)).catch(()=>{}),6000); setInterval(()=>widgetSync(),60000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) widgetSync(true); });
 { const _save=save; }
 /* ───────── Global aria-live announcer & local diagnostics (Brief 123) ───────── */
 function atharAnnounce(msg,politeness='polite'){
