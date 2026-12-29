@@ -3,4 +3,4 @@
     android:minWidth="180dp" android:minHeight="110dp" android:minResizeWidth="140dp" android:minResizeHeight="50dp" android:targetCellWidth="3" android:targetCellHeight="2"
     android:updatePeriodMillis="1800000" android:initialLayout="@layout/glance_default_loading_layout"
     android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
-    android:previewLayout="@layout/glance_default_loading_layout" android:description="@string/app_name" />
+    android:previewLayout="@layout/glance_default_loading_layout" android:description="@string/aw_prayer_d" />

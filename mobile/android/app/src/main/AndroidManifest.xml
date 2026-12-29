@@ -41,13 +41,33 @@
         </receiver>
         <service android:name=".AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <service android:name=".PlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
-        <receiver android:name=".AtharWidget" android:exported="false" android:label="ATHAR">
+        <receiver android:name=".AtharWidget" android:exported="false" android:label="@string/aw_prayer">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/athar_widget_info" />
         </receiver>
-        <receiver android:name=".AtharAyahWidget" android:exported="false" android:label="ATHAR · Ayah">
+        <receiver android:name=".AtharAyahWidget" android:exported="false" android:label="@string/aw_ayah">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/athar_ayah_widget_info" />
+        </receiver>
+        <receiver android:name=".AtharHome$Figure" android:exported="false" android:label="@string/aw_figure">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/aw_figure_info" />
+        </receiver>
+        <receiver android:name=".AtharHome$Five" android:exported="false" android:label="@string/aw_five">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/aw_five_info" />
+        </receiver>
+        <receiver android:name=".AtharHome$Nafl" android:exported="false" android:label="@string/aw_nafl">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/aw_nafl_info" />
+        </receiver>
+        <receiver android:name=".AtharHome$Beads" android:exported="false" android:label="@string/aw_beads">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/aw_beads_info" />
+        </receiver>
+        <receiver android:name=".AtharHome$Book" android:exported="false" android:label="@string/aw_book">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/aw_book_info" />
         </receiver>
     </application>
 

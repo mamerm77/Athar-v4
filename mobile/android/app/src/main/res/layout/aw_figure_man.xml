@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by mobile/make-widget-frames.js -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/aw_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="6dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:background="@drawable/aw_green">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:id="@+id/aw_small" style="@style/AwSmall" android:text="@string/aw_next" />
+        <TextView android:id="@+id/aw_name" style="@style/AwBig" android:text="@string/aw_sample" />
+        <Chronometer android:id="@+id/aw_left" style="@style/AwMid" />
+        <TextView android:id="@+id/aw_done" style="@style/AwButton" android:layout_marginTop="6dp" android:visibility="gone" />
+    </LinearLayout>
+    <ViewFlipper android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.05" android:autoStart="true" android:flipInterval="360" android:contentDescription="@string/aw_figure_d">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_1" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_2" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_3" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_3" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_3" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_3" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_3" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_4" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_5" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_6" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_6" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_6" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_7" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_8" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_9" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_11" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_12" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_13" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_13" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_13" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_13" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_12" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_11" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_10" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_14" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_15" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_man_16" />
+    </ViewFlipper>
+</LinearLayout>

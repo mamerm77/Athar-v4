@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aw_next">Next prayer</string>
+    <string name="aw_sample">Maghrib 18:05</string>
+    <string name="aw_figure">Prayer reminder (moving)</string>
+    <string name="aw_figure_d">A person praying, with the time left to the next prayer</string>
+    <string name="aw_five">The five prayers</string>
+    <string name="aw_five_d">Mark each prayer with a touch</string>
+    <string name="aw_nafl">Voluntary prayers</string>
+    <string name="aw_nafl_d">Rawatib, duha, night prayer and witr</string>
+    <string name="aw_beads">Istighfar beads</string>
+    <string name="aw_beads_d">Each touch counts one</string>
+    <string name="aw_book">Khatmah</string>
+    <string name="aw_book_d">Your place in the mushaf</string>
+    <string name="aw_prayer">Next prayer</string>
+    <string name="aw_prayer_d">Time left and today’s times</string>
+    <string name="aw_ayah">Ayah of the day</string>
+    <string name="aw_ayah_d">A whole ayah, never cut</string>
+</resources>

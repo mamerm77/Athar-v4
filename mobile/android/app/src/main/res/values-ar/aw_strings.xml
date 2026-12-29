@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aw_next">الصلاة القادمة</string>
+    <string name="aw_sample">المغرب 18:05</string>
+    <string name="aw_figure">تذكير الصلاة المتحرك</string>
+    <string name="aw_figure_d">شخص يصلي، مع الوقت المتبقي للصلاة القادمة</string>
+    <string name="aw_five">الصلوات الخمس</string>
+    <string name="aw_five_d">علّم كل صلاة بلمسة</string>
+    <string name="aw_nafl">النوافل</string>
+    <string name="aw_nafl_d">الرواتب والضحى والقيام والوتر</string>
+    <string name="aw_beads">مسبحة الاستغفار</string>
+    <string name="aw_beads_d">كل لمسة استغفار</string>
+    <string name="aw_book">الختمة</string>
+    <string name="aw_book_d">موضعك في المصحف</string>
+    <string name="aw_prayer">الصلاة القادمة</string>
+    <string name="aw_prayer_d">الوقت المتبقي ومواقيت اليوم</string>
+    <string name="aw_ayah">آية اليوم</string>
+    <string name="aw_ayah_d">آية كاملة لا تُقص</string>
+</resources>

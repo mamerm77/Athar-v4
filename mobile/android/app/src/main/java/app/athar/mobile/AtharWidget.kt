@@ -83,8 +83,9 @@ private fun read(ctx: Context): Snapshot {
     val next = all.firstOrNull { it.at > now && it.key != "sunrise" }
     val day = Calendar.getInstance(); val y = day.get(Calendar.YEAR); val d = day.get(Calendar.DAY_OF_YEAR)
     val todayList = all.filter { val c = Calendar.getInstance(); c.timeInMillis = it.at; c.get(Calendar.YEAR) == y && c.get(Calendar.DAY_OF_YEAR) == d }
+    val fresh = p.getString("day", "").let { it.isNullOrEmpty() || it == AtharHome.dayKey(now) }
     return Snapshot(
-        p.getInt("today", 0), p.getInt("goal", 0), p.getInt("dhikr", 0), p.getInt("khatmah", -1), p.getInt("pages", 0), p.getInt("pageGoal", 0),
+        if (fresh) p.getInt("today", 0) else 0, p.getInt("goal", 0), if (fresh) p.getInt("dhikr", 0) else 0, p.getInt("khatmah", -1), if (fresh) p.getInt("pages", 0) else 0, p.getInt("pageGoal", 0),
         next, todayList, p.getBoolean("rtl", false), p.getString("next", "") ?: "",
         p.getString("city", "") ?: "", p.getString("hijri", "") ?: "", p.getString("ayah", "") ?: "", p.getString("ayahRef", "") ?: "",
     )

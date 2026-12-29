@@ -37,7 +37,14 @@ public class AtharWidgetPlugin extends Plugin {
             .putInt("pageGoal", call.getInt("pageGoal", 0))
             .putString("ayah", call.getString("ayah", ""))
             .putString("ayahRef", call.getString("ayahRef", ""))
-            .apply();
+            .putString("day", call.getString("day", ""))
+            .putString("trk", call.getString("trk", "[]"))
+            .putString("nafl", call.getString("nafl", "[]"))
+            .putString("who", call.getString("who", "man"))
+            .putInt("page", call.getInt("page", 1))
+            .commit();
+        AtharHome.reapply(ctx);
+        AtharHome.refresh(ctx);
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
         int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, AtharWidget.class));
         AtharWidget.refresh(ctx);
@@ -45,6 +52,26 @@ public class AtharWidgetPlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("widgets", ids.length);
         call.resolve(ret);
+    }
+
+    /** What was counted or marked on the home screen since the app last looked. */
+    @PluginMethod
+    public void drain(PluginCall call) { String[] r = AtharHome.take(getContext()); JSObject o = new JSObject(); o.put("ist", r[0]); o.put("ops", r[1]); call.resolve(o); }
+
+    /** Asks the phone to put a widget on its home screen; the person agrees in the phone's own window. */
+    @PluginMethod
+    public void pin(PluginCall call) {
+        Class<?> k = AtharHome.of(call.getString("id", "")); AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+        boolean asked = k != null && Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(getContext(), k), null, null);
+        JSObject o = new JSObject(); o.put("asked", asked); call.resolve(o);
+    }
+
+    /** Which widgets are on the home screen now. */
+    @PluginMethod
+    public void installed(PluginCall call) {
+        AppWidgetManager m = AppWidgetManager.getInstance(getContext()); JSObject o = new JSObject();
+        for (String k : new String[] { "figure", "five", "nafl", "beads", "book", "prayer", "ayah" }) o.put(k, m.getAppWidgetIds(new ComponentName(getContext(), AtharHome.of(k))).length);
+        call.resolve(o);
     }
 
     /** Pinned next-prayer countdown in the notification shade and on the lock screen (opt-in from Settings). */
