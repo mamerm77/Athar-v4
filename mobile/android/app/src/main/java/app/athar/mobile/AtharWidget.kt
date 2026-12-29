@@ -94,13 +94,18 @@ private val Bg = ColorProvider(Color(0xE60E2A20))
 private val Ink = ColorProvider(Color(0xFFF4EBDD))
 private val Muted = ColorProvider(Color(0xFFBFC9C2))
 private val Gold = ColorProvider(Color(0xFFD6B56D))
-private class Look(val pic: android.graphics.Bitmap?, light: Boolean) {
-    val ink = if (light) ColorProvider(Color(0xFF1F2622)) else Ink
-    val muted = if (light) ColorProvider(Color(0xFF3A443E)) else if (pic != null) Ink else Muted
-    val gold = if (light) ColorProvider(Color(0xFF6B4A10)) else Gold
+private class Look(ctx: Context, id: String) {
+    private val k = AtharHome.Look(ctx, id)
+    val pic = k.pic
+    val themed = k.on && k.pic == null
+    val card = ColorProvider(Color(k.card))
+    val ink = if (themed || k.light) ColorProvider(Color(k.ink)) else Ink
+    val muted = if (themed || k.light) ColorProvider(Color(k.ink2)) else if (pic != null) Ink else Muted
+    val gold = if (themed) ColorProvider(Color(k.accent)) else if (k.light) ColorProvider(Color(0xFF6B4A10)) else Gold
+    val track = ColorProvider(Color((k.ink and 0xFFFFFF) or 0x33000000))
 }
-private fun look(ctx: Context, id: String): Look { val b = AtharHome.bg(ctx, id); return Look(b, b != null && AtharHome.prefs(ctx).getBoolean("bgLight_" + id, false)) }
-private fun GlanceModifier.paper(l: Look) = if (l.pic != null) background(ImageProvider(l.pic), ContentScale.Crop) else background(Bg)
+private fun look(ctx: Context, id: String) = Look(ctx, id)
+private fun GlanceModifier.paper(l: Look) = if (l.pic != null) background(ImageProvider(l.pic), ContentScale.Crop) else if (l.themed) background(l.card) else background(Bg)
 private fun left(at: Long, rtl: Boolean): String {
     val mins = ((at - System.currentTimeMillis()) / 60000).toInt().coerceAtLeast(0); val h = mins / 60; val m = mins % 60
     return if (rtl) (if (h > 0) "بعد $h س $m د" else "بعد $m د") else (if (h > 0) "in ${h}h ${m}m" else "in ${m}m")
@@ -156,7 +161,7 @@ private fun Body(s: Snapshot, l: Look) {
             Text("$label · ${s.today}${if (s.goal > 0) " / ${s.goal}" else ""}", style = TextStyle(color = l.ink, fontSize = 12.sp))
             if (s.goal > 0) {
                 Spacer(GlanceModifier.height(4.dp))
-                LinearProgressIndicator(progress = (s.today.toFloat() / s.goal).coerceIn(0f, 1f), modifier = GlanceModifier.fillMaxWidth().height(5.dp), color = l.gold, backgroundColor = ColorProvider(Color(0x33FFFFFF)))
+                LinearProgressIndicator(progress = (s.today.toFloat() / s.goal).coerceIn(0f, 1f), modifier = GlanceModifier.fillMaxWidth().height(5.dp), color = l.gold, backgroundColor = l.track)
             }
         }
         if (size.height >= 170.dp) {

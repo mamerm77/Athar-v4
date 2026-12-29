@@ -37,6 +37,7 @@ public class AtharWidgetPlugin extends Plugin {
             .putInt("pageGoal", call.getInt("pageGoal", 0))
             .putString("ayah", call.getString("ayah", ""))
             .putString("ayahRef", call.getString("ayahRef", ""))
+            .putString("look", call.getString("look", ""))
             .putString("tz", call.getString("tz", ""))
             .putString("day", call.getString("day", ""))
             .putString("trk", call.getString("trk", "[]"))
