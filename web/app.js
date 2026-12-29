@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.65.0', APP_CACHE=window.ATHAR_CACHE='v255', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.66.0', APP_CACHE=window.ATHAR_CACHE='v256', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -2710,6 +2710,9 @@ SCREENS.printed=(el,p)=>{ if(ayPageFirst('printed',el,p)) return;
     mqTrack({get kind(){ return KD(); },img,layer:rl,page:()=>pg,shift:box.querySelector('.pg'),live:()=>cur.r==='printed'&&document.contains(img)});
   };
   window.__printedReciteDraw=printedReciteDraw;
+  /* an ayah asked for by name: its lines are marked on the printed page until the page is touched, or for ten seconds */
+  window.__printedMark=(s,v)=>{ let n=0; const p0=pg, go2=()=>{ if(cur.r!=='printed'||!document.contains(img)||pg!==p0||n++>40) return; if(!window.MUSHAF_META||(KD()==='green'&&!window.TAYIBA_GEOM)){ meta().catch(()=>{}); return void setTimeout(go2,250); } if(KD()!=='warsh'&&!window.__mpGeom){ mpGeom().catch(()=>{}); return void setTimeout(go2,250); } if(!img.naturalWidth||!(mqBoxes(KD(),pg,s,v)||[]).length) return void setTimeout(go2,250);
+    const T0={kind:KD(),img,page:()=>pg,s,v}; mqSel(T0); const off=()=>{ document.removeEventListener('pointerdown',off,true); clearTimeout(tm); if(MQ.sel===T0) mqSel(null); }, tm=setTimeout(off,10000); setTimeout(()=>document.addEventListener('pointerdown',off,true),300); }; go2(); };
   img.onload=()=>{ hzDraw(); printedReciteDraw(); }; window.onresize=()=>{ if(cur.r==='printed'){ hzDraw(); printedReciteDraw(); } };
   const scReadout=n=>{ const s=pageSurah(n), j=pageJuz(n), sLbl=(D&&D[s-1])?(rtl()?D[s-1][0]:D[s-1][1]):sfb(s); return `${L('ص ','p.')}${num(n)} · ${sLbl} · ${L('ج ','Juz ')}${num(j)}`; };
   let curAyah=(p.s>=1&&p.v>=1)?{s:+p.s,v:+p.v}:null;
