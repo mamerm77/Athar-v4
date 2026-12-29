@@ -8,7 +8,7 @@ Version scheme: `versionName = major.minor.patch`, `versionCode = major*10000 + 
 - **External mobile shim & strict CSP**: `prepare_mobile.py` copies `mobile/mobile-shim.js` into `www/` and references `<script src="mobile-shim.js"></script>`. CSP `script-src 'self'` remains strict (no `'unsafe-inline'`).
 - **Bundle slimming & on-demand fallback**: `mushaf/`, `mushaf-warsh/`, `mushaf-x/`, `packs/`, and `lib/tf/` are excluded from the APK bundle to keep it well under Google Play's 200 MB base limit. `mobile-shim.js` transparently loads them from `https://athar-v4-main.vercel.app/` when online, with an honest offline notice if unavailable.
 - **Backup rules**: `android:allowBackup="false"` with `data_extraction_rules.xml` and `backup_rules.xml` excluding all domains so journal/settings stay on device.
-- **Notification sound fallback**: `res/raw/adhan.wav` is a small programmatic soft chime placeholder tone — **NOT** an adhan recording. Replace with a licensed recording before store release.
+- **Notification sound fallback**: `res/raw/adhan.wav` and `res/raw/adhan_fajr.wav` are small programmatic soft chime placeholder tones — **NOT** adhan recordings. Replace with licensed recordings before store release.
 
 The mobile app wraps the ATHAR web app with Capacitor 8 and adds native features:
 
