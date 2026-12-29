@@ -11,4 +11,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium webkit
-      - run: node .github/mushaf-check.js
+      - run: node .github/mushaf-serve.js & sleep 2; node .github/mushaf-check.js
