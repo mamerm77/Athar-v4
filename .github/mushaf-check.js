@@ -1,0 +1,10 @@
+/* downloads real printed mushafs through ATHAR's own address, in Chrome and in Safari's engine at iPhone size */
+const pw = require('playwright'), { url, ids } = require('./mushaf-check.json');
+(async () => { const r = await fetch(url + '/m2q/quran-pdf/english.pdf', { headers: { Range: 'bytes=100-199' } }); console.log('RANGE', r.status, r.headers.get('content-range'), r.headers.get('content-type'), (await r.arrayBuffer()).byteLength);
+  for (const n of ['chromium', 'webkit']) { const b = await pw[n].launch(), c = await b.newContext(n === 'webkit' ? pw.devices['iPhone 13'] : {}), p = await c.newPage(); p.on('pageerror', e => console.log(n, 'ERR', e.message.slice(0, 140)));
+    try { await p.goto(url); await p.waitForFunction(() => window.__AX && window.__AX.S && window.ATHAR_SANAD, null, { timeout: 60000 }); await p.waitForTimeout(3000); console.log(n, await p.evaluate(() => window.ATHAR_VER));
+      for (const id of ids) { const t = Date.now(); await p.evaluate(() => { document.querySelector('#layer').innerHTML = ''; __AX.go('gw2q', {}); }); await p.waitForTimeout(3000); await p.locator(`[data-m-open="pdf:${id}"]`).first().click(); await p.waitForTimeout(1500);
+        await p.locator('.sheet button').filter({ hasText: /Download|تنزيل|نزّل/ }).last().click(); await p.waitForTimeout(900); const y = p.locator('.sheet button').filter({ hasText: /Start download|بدء التنزيل/ }); if (await y.count()) await y.last().click();
+        let s; for (let i = 0; i < 700; i++) { await p.waitForTimeout(1000); s = await p.evaluate(() => [__AX.cur.r, (document.querySelector('#layer').innerText || '').replace(/\s+/g, ' ').slice(0, 160)]); if (s[0] === 'goldenr' || /failed|تعذّر/.test(s[1])) break; }
+        await p.waitForTimeout(4000); console.log(n, id, s, Math.round((Date.now() - t) / 1000) + 's', await p.evaluate(id => JSON.stringify((__AX.S.pdfm || []).find(z => z.id === id) || null), id), 'page drawn:', await p.evaluate(() => [...document.querySelectorAll('#app img')].some(i => i.src.startsWith('blob:') && i.naturalWidth > 300))); } }
+    catch (e) { console.log(n, 'FAIL', e.message.slice(0, 300)); } await b.close(); } })();

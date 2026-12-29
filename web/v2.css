@@ -1344,3 +1344,17 @@ html[dir="rtl"] .wg-szchips{-webkit-mask-image:linear-gradient(270deg,#000 88%,t
 [data-root].mp-clear .mp-page .pg{border:0!important;padding:0!important;border-radius:0!important;background:none!important}
 [data-root].mp-clear .mp-corner{display:none!important}
 [data-root].mp-clear .mp-page img{object-fit:contain!important;max-width:none}
+/* 3.64: Prayer (when) and My prayers (what) */
+.dh4 .dh-switch{grid-template-columns:repeat(4,1fr);margin-inline-end:56px}
+.sl-next{display:flex;align-items:center;gap:12px}.sl-next .grow{display:flex;flex-direction:column;gap:2px}.sl-next .grow b{font-size:22px}.sl-next .count{font-size:30px;font-variant-numeric:tabular-nums}
+.sl-row{cursor:pointer}.sl-link{display:block;width:100%;text-align:start}
+.trk2{display:block;padding:12px 6px}.trk2 .trk-bell{min-width:44px;min-height:44px}
+.pkset{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pk{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);text-align:start;font-size:14px;flex:1 1 auto}
+.pk i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;opacity:.55;display:grid;place-items:center}
+.pk.fard{font-weight:700;border-color:var(--accent)}.pk.sun{border-style:dashed}
+.pk.on{border-style:solid;border-color:var(--accent)}.pk.on i{opacity:1;background:var(--accent);border-color:var(--accent);color:var(--accentInk,var(--bg))}
+.pk.fard.on{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.trk-sums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}.trk-sums div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.trk-sums b{font-size:20px;font-variant-numeric:tabular-nums}.trk-sums span{font-size:12.5px;opacity:.8}
+.pinfo-t{gap:16px;margin-bottom:14px}.pinfo-t div{display:flex;flex-direction:column}.pinfo-t b{font-size:22px;font-variant-numeric:tabular-nums}
+[data-pinfob] .eyebrow{margin:14px 0 6px}[data-pinfob] .pk{flex-basis:100%}

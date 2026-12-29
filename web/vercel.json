@@ -16,6 +16,14 @@
       ]
     },
     {
+      "source": "/m2q/(.*)",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "0" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Expose-Headers", "value": "Content-Range, Content-Length" }
+      ]
+    },
+    {
       "source": "/(mushaf|mushaf-warsh|icons|fonts)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
@@ -23,6 +31,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/m2q/:path(.*\\.pdf)", "destination": "https://media.way2quran.com/:path" },
     { "source": "/((?!api/|.*\\.).*)", "destination": "/index.html" }
   ]
 }

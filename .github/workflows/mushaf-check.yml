@@ -1,0 +1,14 @@
+name: Mushaf download check (real server)
+on:
+  push: { branches: ['claude/*-mushaf-download'], paths: ['.github/mushaf-check.json'] }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium webkit
+      - run: node .github/mushaf-check.js
