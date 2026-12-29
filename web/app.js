@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.69.0', APP_CACHE=window.ATHAR_CACHE='v261', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.70.0', APP_CACHE=window.ATHAR_CACHE='v262', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -4632,13 +4632,13 @@ function cropURL(key,url){ if(CROPC.has(key)) return CROPC.get(key); const pr=ne
 /* ───────── Home-screen widgets: the app sends its figures to the native widget (Android Glance / iOS WidgetKit) ───────── */
 let WSYNC=0;
 function widgetData(){ const now=new Date(), times=[], nm={fajr:L('الفجر','Fajr'),sunrise:L('الشروق','Sunrise'),dhuhr:L('الظهر','Dhuhr'),asr:L('العصر','Asr'),maghrib:L('المغرب','Maghrib'),isha:L('العشاء','Isha')};
-  for(let d=0;d<4;d++){ const day=new Date(now); day.setDate(now.getDate()+d); const Lx=ptimes(day); if(Lx) Lx.forEach(([k,t])=>times.push([nm[k]||k,t.getTime(),k])); }
+  for(let d=0;d<14;d++){ const day=new Date(now); day.setDate(now.getDate()+d); const Lx=ptimes(day); if(Lx) Lx.forEach(([k,t])=>times.push([nm[k]||k,t.getTime(),k])); }
   let at='', ayRef='';
-  if(D&&D.length){ const n=Math.floor(Date.now()/864e5)%6236; let k=n, ay=[1,1]; for(let s=0;s<114;s++){ const l=D[s][4].length; if(k<l){ ay=[s+1,k+1]; break; } k-=l; } at=D[ay[0]-1][4][ay[1]-1][0]; ayRef=`${S.lang==='ar'?D[ay[0]-1][0]:D[ay[0]-1][1]} ${ay[0]}:${ay[1]}`; }
+  if(D&&D.length){ /* a whole ayah that stands on its own and fits; an ayah is never cut */ const PL=[[94,5],[2,152],[13,28],[39,53],[29,69],[3,173],[20,114]].filter(([a,b])=>D[a-1][4][b-1][0].length<=170), ay=PL[Math.floor(Date.now()/864e5)%PL.length]; at=D[ay[0]-1][4][ay[1]-1][0]; ayRef=`${S.lang==='ar'?D[ay[0]-1][0]:D[ay[0]-1][1]} ${ay[0]}:${ay[1]}`; }
   const K=S.kh;
   return { today:S.ist.day[dayKey()]||0, goal:Math.max(1,S.ist.goal|0), title:'ATHAR | أثر', line:hstr(now), next:L('اختر مدينة في التطبيق','Set a location in the app'), times:JSON.stringify(times), rtl:rtl(),
     city:S.loc&&S.loc.city||'', hijri:hstr(now), dhikr:((S.tasDay||{})[dayKey()]||0)+((S.adDay||{})[dayKey()]||0), khatmah:K&&K.on?Math.round((K.pos||0)/6.04):-1,
-    ayah:at.length>170?at.slice(0,170)+'…':at, ayahRef, pages:((S.pread||{})[dayKey()]||[]).length, pageGoal:planGoal() }; }
+    ayah:at, ayahRef, pages:((S.pread||{})[dayKey()]||[]).length, pageGoal:planGoal() }; }
 function widgetSync(force){ const P=window.Capacitor?.Plugins?.AtharWidget; if(!P) return; const t=Date.now(); if(!force&&t-WSYNC<20000) return; WSYNC=t; try{ P.update(widgetData()).catch(()=>{}); }catch(e){} try{ const st=pstate(); P.countdown&&P.countdown({on:!!S.liveCd&&!!st,at:st?+st.next[1]:0,title:st?L(`${T(st.next[0])} بعد`,`${T(st.next[0])} in`):'ATHAR',text:cityName()}).catch(()=>{}); }catch(e){} }
 setTimeout(()=>widgetSync(true),1500); setInterval(()=>widgetSync(),60000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) widgetSync(true); });
 { const _save=save; }
