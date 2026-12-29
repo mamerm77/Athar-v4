@@ -113,7 +113,7 @@ const NEAR = new Map();
 async function nearby(kind, km) {
   const la = S.loc.lat, lo = S.loc.lng, R = Math.round(km * 1000), key = `${kind}:${km}:${la.toFixed(3)},${lo.toFixed(3)}`, hit = NEAR.get(key);
   if (hit && Date.now() - hit.at < 3 * 3600e3) return hit.list;
-  const a = `(around:${R},${la},${lo})`;
+  const a = `(around:${R + 900},${la.toFixed(2)},${lo.toFixed(2)})`;
   const q = kind === 'mosque'
     ? `[out:json][timeout:20];(nwr["amenity"="place_of_worship"]["religion"="muslim"]${a};);out center 80;`
     : `[out:json][timeout:20];(nwr["diet:halal"~"^(yes|only)$"]${a};nwr["cuisine"~"halal",i]${a};nwr["name"~"halal|حلال",i]["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]${a};nwr["shop"="butcher"]["diet:halal"]${a};);out center 80;`;
@@ -125,7 +125,7 @@ async function nearby(kind, km) {
     const name = (rtl() ? t['name:ar'] || t.name : t['name:en'] || t.name) || (kind === 'mosque' ? L('مسجد', 'Mosque') : L('مكان طعام', 'Food place'));
     const dl = (lat - la) * Math.PI / 180, dn = (lon - lo) * Math.PI / 180, h = Math.sin(dl / 2) ** 2 + Math.cos(la * Math.PI / 180) * Math.cos(lat * Math.PI / 180) * Math.sin(dn / 2) ** 2;
     return { id: e.type + e.id, lat, lon, name, km: 2 * 6371 * Math.asin(Math.sqrt(h)), kind: t.shop === 'butcher' ? 'butcher' : (t.amenity || t.shop || ''), cuisine: t.cuisine || '', halal: t['diet:halal'] || '', hours: t.opening_hours || '', street: [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' ') };
-  }).filter(x => x.lat != null && !seen.has(x.id) && seen.add(x.id)).sort((x, y) => x.km - y.km);
+  }).filter(x => x.lat != null && x.km <= km && !seen.has(x.id) && seen.add(x.id)).sort((x, y) => x.km - y.km);
   NEAR.set(key, { at: Date.now(), list }); return list;
 }
 const kindName = k => ({ restaurant: L('مطعم', 'Restaurant'), fast_food: L('وجبات سريعة', 'Fast food'), cafe: L('مقهى', 'Café'), food_court: L('ساحة مطاعم', 'Food court'), butcher: L('ملحمة', 'Butcher'), place_of_worship: L('مسجد', 'Mosque'), supermarket: L('متجر', 'Shop') }[k] || '');
@@ -142,7 +142,7 @@ SCREENS.halal = (el, p = {}) => {
   else body = st.list.length ? `<div class="card" style="padding:4px 14px"><div class="note" style="padding:8px 0">${L(`${num(st.list.length)} نتيجة ضمن ${num(st.km)} كم`, `${num(st.list.length)} found within ${num(st.km)} km`)}</div>${st.list.slice(0, 60).map(row).join('')}</div>` : `<div class="card"><b>${L('لم يُعثر على شيء ضمن هذه المسافة.', 'Nothing found within this distance.')}</b><p class="note" style="margin:6px 0 0">${L('جرّب مسافة أكبر. قد لا تكون كل الأماكن موسومة بعد.', 'Try a larger distance. Not every place is tagged yet.')}</p></div>`;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('الحلال والمساجد القريبة', 'Halal food & mosques nearby'), hasLoc() ? X.cityName() : '')}
    ${seg('kind', st.kind, [['halal', L('طعام حلال', 'Halal food')], ['mosque', L('مساجد', 'Mosques')]])}
-   <div class="chips" style="margin-bottom:12px">${[1, 3, 5, 10].map(k => `<button class="chip ${st.km === k ? 'on' : ''}" data-km="${k}" aria-pressed="${st.km === k}">${num(k)} ${L('كم', 'km')}</button>`).join('')}${st.kind === 'mosque' ? `<button class="chip" data-goto="gqmap">${ic('compass', 14)} ${L('الخريطة والقبلة', 'Map & Qibla')}</button>` : ''}</div>
+   <div class="chips" style="margin-bottom:12px">${[1, 3, 5, 10].map(k => `<button class="chip ${st.km === k ? 'on' : ''}" data-km="${k}" aria-pressed="${st.km === k}">${num(k)} ${L('كم', 'km')}</button>`).join('')}${st.kind === 'mosque' ? `<button class="chip" data-goto="nearm">${ic('mosque', 14)} ${L('متى أخرج؟', 'When to leave?')}</button><button class="chip" data-goto="gqmap">${ic('compass', 14)} ${L('الخريطة والقبلة', 'Map & Qibla')}</button>` : ''}</div>
    ${body}
    <p class="note" style="margin-top:12px">${st.kind === 'mosque' ? L('البيانات من متطوعي OpenStreetMap.', 'Data from OpenStreetMap volunteers.') : L('وسوم «حلال» يضيفها متطوعو OpenStreetMap. تأكّد من المطعم نفسه قبل الاعتماد عليها.', 'Halal tags are added by OpenStreetMap volunteers. Check with the place itself before you rely on them.')} ${L('يمكنك إضافة مكان أو تصحيحه على openstreetmap.org.', 'You can add or fix a place on openstreetmap.org.')}</p></div>`;
   const run = async () => { if (navigator.onLine === false) { st.err = L('لا يوجد اتصال بالإنترنت.', 'You are offline.'); return SCREENS.halal(el, p); } st.busy = true; st.err = ''; SCREENS.halal(el, p); try { st.list = await nearby(st.kind, st.km); } catch (e) { st.err = L('تعذّر البحث الآن. حاول بعد قليل.', 'The search did not work just now. Try again shortly.'); } st.busy = false; if (el.isConnected && cur().r === 'halal') SCREENS.halal(el, p); };
