@@ -30,11 +30,11 @@ jobs:
           mkdir -p dist-web
           rsync -a --exclude='*.brief*-backup' --exclude='__pycache__' --exclude='*.pyc' web/ dist-web/
           touch dist-web/.nojekyll
-          cd dist-web && zip -qry ../ATHAR-web-2.95.0.zip .
+          cd dist-web && zip -qry ../ATHAR-web-3.63.4.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-Web-2.95.0
-          path: ATHAR-web-2.95.0.zip
+          name: ATHAR-Web-3.63.4
+          path: ATHAR-web-3.63.4.zip
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
@@ -65,11 +65,38 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
+      - name: Configure Android SDK (preinstalled runner SDK with fallback)
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMANAGER=""
+          for p in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/cmdline-tools/bin/sdkmanager" "$(command -v sdkmanager 2>/dev/null || true)"; do
+            if [ -n "$p" ] && [ -x "$p" ]; then SDKMANAGER="$p"; break; fi
+          done
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Preinstalled sdkmanager not found; installing command-line tools..."
+            mkdir -p "$SDK/cmdline-tools"
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools
+            rm -rf "$SDK/cmdline-tools/latest"
+            mv /tmp/cmdtools/cmdline-tools "$SDK/cmdline-tools/latest"
+            rm -rf /tmp/cmdtools /tmp/cmdtools.zip
+            SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+            echo "SDK_PATH=fallback-cmdline-tools"
+          else
+            echo "SDK_PATH=preinstalled ($SDKMANAGER)"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Install mobile dependencies & sync latest web app
         working-directory: mobile
         run: |
           npm ci
           python3 prepare_mobile.py
+          echo "www size:"
+          du -sh www
           if [ -n "${{ secrets.GOOGLE_SERVICES_JSON }}" ]; then
             echo '${{ secrets.GOOGLE_SERVICES_JSON }}' > android/app/google-services.json
           fi
@@ -79,7 +106,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../ATHAR-Android-2.95.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../../ATHAR-Android-3.63.4.apk
+          echo "Debug APK size:"
+          ls -lh ../../ATHAR-Android-3.63.4.apk
       - name: Build signed Release APK & AAB (if keystore secrets configured)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -95,15 +124,15 @@ jobs:
             -Pandroid.injected.signing.store.password="$KS_PASS" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASS"
-          cp app/build/outputs/apk/release/*.apk ../../ATHAR-Android-2.95.0-signed.apk || true
-          cp app/build/outputs/bundle/release/*.aab ../../ATHAR-Android-2.95.0.aab || true
+          cp app/build/outputs/apk/release/*.apk ../../ATHAR-Android-3.63.4-signed.apk || true
+          cp app/build/outputs/bundle/release/*.aab ../../ATHAR-Android-3.63.4.aab || true
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-Android-APK-2.95.0
+          name: ATHAR-Android-APK-3.63.4
           path: |
-            ATHAR-Android-2.95.0.apk
-            ATHAR-Android-2.95.0-signed.apk
-            ATHAR-Android-2.95.0.aab
+            ATHAR-Android-3.63.4.apk
+            ATHAR-Android-3.63.4-signed.apk
+            ATHAR-Android-3.63.4.aab
           if-no-files-found: warn
 
   # 3. iOS App (Device unsigned IPA for AltStore/Sideloadly + iOS Simulator .app)
@@ -135,7 +164,7 @@ jobs:
             CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
           mkdir -p Payload
           cp -R build-ios/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qry ../ATHAR-iOS-2.95.0-unsigned.ipa Payload
+          zip -qry ../ATHAR-iOS-3.63.4-unsigned.ipa Payload
       - name: Build iOS Simulator App
         working-directory: mobile
         run: |
@@ -144,13 +173,13 @@ jobs:
             -derivedDataPath build-sim \
             CODE_SIGNING_ALLOWED=NO build
           cd build-sim/Build/Products/Debug-iphonesimulator
-          zip -qry ../../../../../ATHAR-iOS-Simulator-2.95.0.zip App.app
+          zip -qry ../../../../../ATHAR-iOS-Simulator-3.63.4.zip App.app
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-iOS-2.95.0
+          name: ATHAR-iOS-3.63.4
           path: |
-            ATHAR-iOS-2.95.0-unsigned.ipa
-            ATHAR-iOS-Simulator-2.95.0.zip
+            ATHAR-iOS-3.63.4-unsigned.ipa
+            ATHAR-iOS-Simulator-3.63.4.zip
 
   # 4. Windows Desktop EXE (NSIS Setup Installer + Portable ZIP)
   windows:
@@ -169,8 +198,8 @@ jobs:
           node tools/build-windows.js
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-Windows-EXE-2.95.0
+          name: ATHAR-Windows-EXE-3.63.4
           path: |
-            dist/ATHAR-Setup-2.95.0.exe
-            dist/ATHAR-Windows-Portable-2.95.0.zip
+            dist/ATHAR-Setup-3.63.4.exe
+            dist/ATHAR-Windows-Portable-3.63.4.zip
           if-no-files-found: warn

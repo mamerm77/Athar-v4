@@ -1,20 +1,33 @@
-// ATHAR v4 Service Worker — Hybrid caching:
+// ATHAR v4 Service Worker — Hybrid caching (stress-fix patch, cache v247):
 // - Precaches app shell on install for reliable offline first load
-// - Cache-first for heavy immutable Mushaf/Tafsir chunks (instant page turns)
-// - Network-first for HTML/CSS/app JS (updates appear immediately)
+// - Cache-first for the precached shell/warm assets + heavy immutable
+//   Mushaf/Tafsir chunks: a warm load transfers ~0 shell bytes. The shell
+//   is versioned by CACHE_NAME, so EVERY deploy that changes shell assets
+//   MUST bump the cache version (v247 -> v248 ...); the browser's sw.js
+//   update check then installs the new shell, skipWaiting+claim apply it,
+//   and the next load is fully on the new version.
+// - Stale-while-revalidate for navigation/index.html only (~4 KB): cached
+//   page paints instantly, fresh index is fetched in the background.
+// - Network-first only for non-shell dynamic data (catalogues/JSON/API).
 // - Bounds runtime cache size (FIFO eviction)
-// - Never wipes athar-qul-*, athar-audio-*, athar-mushaf-*, or athar-*-download caches
-const CACHE_NAME = 'athar-v4-shell-v250';
-const RUNTIME_CACHE = 'athar-v4-runtime-v250';
-const WARM_CACHE = 'athar-v4-warm-v250';
+// - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
+//   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
+//   athar-covers-*, athar-*-download*, anything else) are never wiped.
+const CACHE_NAME = 'athar-v4-shell-v252';
+const RUNTIME_CACHE = 'athar-v4-runtime-v252';
+const WARM_CACHE = 'athar-v4-warm-v252';
 const MAX_RUNTIME_ENTRIES = 200;
-const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-'];
+const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './boot.js',
   './sw-register.js',
+  './p1-fixes.js',
+  './stress-fixes.js',
+  './qiraat.js',
+  './riyad-media.css',
   './manifest.webmanifest',
   './widget-contract.js',
   './v2.css',
@@ -380,15 +393,35 @@ const WARM_ASSETS = [
   './irab.js'
 ];
 const SHELL_ASSETS = CORE_ASSETS;
+// Pathnames served cache-first: everything precached or warmed. These are
+// versioned together with CACHE_NAME/WARM_CACHE, never revalidated per load.
+const SHELL_PATHS = new Set(
+  CORE_ASSETS.concat(WARM_ASSETS).map((u) => new URL(u, self.location.href).pathname)
+);
 
-function isPreservedCache(key) {
+// Only our own previous versioned caches may ever be deleted on activate.
+// Anything else — download caches, preserved prefixes, future user caches,
+// other apps on the origin — is left untouched.
+function isOldVersionedCache(key) {
   return (
-    key === CACHE_NAME ||
-    key === RUNTIME_CACHE ||
-    key === WARM_CACHE ||
-    PRESERVED_PREFIXES.some((p) => key.startsWith(p)) ||
-    (key.startsWith('athar-') && key.includes('-download'))
+    key !== CACHE_NAME &&
+    key !== RUNTIME_CACHE &&
+    key !== WARM_CACHE &&
+    /^athar-v4-(shell|runtime|warm)-v\d+$/.test(key) &&
+    !PRESERVED_PREFIXES.some((p) => key.startsWith(p)) &&
+    !key.includes('-download')
   );
+}
+
+async function matchShell(request) {
+  for (const name of [CACHE_NAME, WARM_CACHE, RUNTIME_CACHE]) {
+    if (!(await caches.has(name))) continue;
+    const hit = await (await caches.open(name)).match(request);
+    if (hit) return hit;
+  }
+  // Last resort: download/preserved caches (e.g. a downloaded Mushaf pack
+  // page) so offline copies the user paid bytes for still serve.
+  return caches.match(request);
 }
 
 function isImmutableAsset(pathname) {
@@ -426,23 +459,38 @@ async function putRuntime(request, response) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled(SHELL_ASSETS.map(async (url) => {
+        try { await cache.add(new Request(url, { cache: 'reload' })); }
+        catch (_) { await cache.add(url); }
+      })))
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => !isPreservedCache(k))
-            .map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    try {
+      // Carry warm assets (covers/icons/art) forward locally — no network —
+      // before the old warm cache is deleted below.
+      const keys = await caches.keys();
+      const oldWarm = keys.filter((k) => /^athar-v4-warm-v\d+$/.test(k) && k !== WARM_CACHE);
+      if (oldWarm.length) {
+        const target = await caches.open(WARM_CACHE);
+        for (const name of oldWarm) {
+          const source = await caches.open(name);
+          for (const req of await source.keys()) {
+            if (await target.match(req)) continue;
+            const res = await source.match(req);
+            if (res) await target.put(req, res);
+          }
+        }
+      }
+      await Promise.all(
+        (await caches.keys()).filter(isOldVersionedCache).map((k) => caches.delete(k))
+      );
+    } catch (_) { /* never let cache housekeeping block activation */ }
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -452,10 +500,36 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname === '/__net') return; // the installed app's own large downloads
   if (url.pathname.startsWith('/api/')) return; // community data is never kept in the offline cache
 
-  if (isImmutableAsset(url.pathname)) {
-    // Cache-first for heavy Mushaf SVG chunks, fonts, icons & Tafsir
+  if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html')) {
+    // Stale-while-revalidate for the page itself: serve the precached index
+    // instantly, refresh it in the background for the next load. Updates
+    // still arrive via the sw.js update check + versioned shell precache.
+    event.respondWith((async () => {
+      const cached = await matchShell(new Request('./index.html', { headers: event.request.headers }));
+      const network = fetch(event.request)
+        .then(async (response) => {
+          if (response.ok && !response.redirected) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put('./index.html', response.clone());
+          }
+          return response;
+        })
+        .catch(() => null);
+      if (cached) {
+        event.waitUntil(network);
+        return cached;
+      }
+      return (await network) || new Response('', { status: 503, statusText: 'Offline' });
+    })());
+    return;
+  }
+
+  if (SHELL_PATHS.has(url.pathname) || isImmutableAsset(url.pathname)) {
+    // Cache-first for the versioned shell/warm assets and heavy Mushaf SVG
+    // chunks, fonts, icons & Tafsir. A miss (e.g. precache failed for one
+    // asset) falls through to network once and is kept in runtime.
     event.respondWith(
-      caches.match(event.request).then((cached) => {
+      matchShell(event.request).then((cached) => {
         if (cached) return cached;
         return fetch(event.request)
           .then((response) => {
@@ -471,7 +545,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for app code/HTML
+  // Network-first for non-shell dynamic data only (catalogues/JSON)
   event.respondWith(
     fetch(event.request)
       .then((response) => {
@@ -493,6 +567,14 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('message', event => {
   if (!event.data || event.data.type !== 'athar-warm') return;
+  // v247: never silently fill the ~12.9 MB warm cache on a metered
+  // connection. sw-register.js already gates Save-Data/2g before asking;
+  // this is the second lock, and it also covers 3g. The shell precache
+  // (CORE) is unaffected, and every warm asset still loads on demand.
+  try {
+    const c = self.navigator && self.navigator.connection;
+    if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) return;
+  } catch (e) {}
   event.waitUntil((async () => {
     const cache = await caches.open(WARM_CACHE);
     for (let i = 0; i < WARM_ASSETS.length; i += 6) {

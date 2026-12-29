@@ -5,3 +5,5 @@ android/build/
 ios/App/build/
 build/
 *.jks
+google-services.json
+www/

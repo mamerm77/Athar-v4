@@ -60,6 +60,18 @@ except Exception:
     pass
 json.dump({'bases': bases, 'files': files}, open(os.path.join(DST, 'remote-packs.json'), 'w'), separators=(',', ':'))
 
+# iOS keeps its own layer (voices, dictation, on-demand packs). It returns at once on Android, where athar-native.js does this work.
+shim = open(os.path.join(M, 'mobile-shim.js'), encoding='utf-8').read()
+shim, k = re.subn(r"const EXCLUDED_PREFIXES = \[[^\]]*\];", lambda _: 'const EXCLUDED_PREFIXES = ' + json.dumps([d + '/' for d in REMOTE]) + ';', shim)
+assert k == 1
+open(os.path.join(DST, 'mobile-shim.js'), 'w', encoding='utf-8').write(shim)
+h = h.replace('<script src="boot.js"></script>', '<script src="boot.js"></script>\n<script src="mobile-shim.js"></script>', 1)
+# pictures and sound of on-demand packs may come from ATHAR's own site; script-src is never touched
+for directive in ('img-src', 'media-src'):
+    m = re.search(rf'({directive}\s+[^;"\n]+)', h)
+    if m and SITE.rstrip('/') not in m.group(1):
+        h = h[:m.end(1)] + ' ' + SITE.rstrip('/') + h[m.end(1):]
+
 # one version number everywhere: the live web version
 major, minor, patch = (int(x) for x in ver.split('.'))
 code = major * 10000 + minor * 100 + patch

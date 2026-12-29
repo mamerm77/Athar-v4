@@ -1,4 +1,14 @@
-# ATHAR (أثر) — iOS and Android app — v2.95.0
+# ATHAR (أثر) — iOS and Android app — v3.63.4
+
+Version scheme: `versionName = major.minor.patch`, `versionCode = major*10000 + minor*100 + patch` (e.g. `3.62.2` → `36202`).
+
+## Android re-setup notes (2026-12-29)
+- **JDK 21 required** for Gradle / `@capacitor/filesystem`. Local build uses Temurin JDK 21 in `C:\projects\tools\jdk21\` (set `JAVA_HOME` per-shell; system JDK 17 is left untouched).
+- **CI workflow**: `.github/workflows/build-all.yml` uses the runner's preinstalled Android SDK (`$ANDROID_HOME`/`$ANDROID_SDK_ROOT`) with a fallback to Google's command-line tools ZIP instead of `android-actions/setup-android@v3`. The nested `mobile/.github/workflows/build.yml` is inert and kept as-is.
+- **Two device layers, one web app**: Android uses `mobile/native/athar-native.js` with the Java classes in `app/athar/mobile/`; iOS uses `mobile/mobile-shim.js`, which returns at once on Android. Both are files, never inline, so CSP `script-src 'self'` stays strict.
+- **On-demand packs**: the folders in `REMOTE` (`prepare_mobile.py`) stay out of the APK. Android fetches them through `RemotePacks.java`, which checks each file's SHA-256; iOS fetches them from the live site through the shim, without that check. Smaller packs stay inside the app.
+- **Backup rules**: `android:allowBackup="false"` with `data_extraction_rules.xml` and `backup_rules.xml` excluding all domains so journal/settings stay on device.
+- **Notification sound fallback**: `res/raw/adhan.wav` and `res/raw/adhan_fajr.wav` are small programmatic soft chime placeholder tones — **NOT** adhan recordings. Replace with licensed recordings before store release.
 
 The mobile app wraps the ATHAR web app with Capacitor 8 and adds native features:
 
