@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.68.0', APP_CACHE=window.ATHAR_CACHE='v260', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.69.0', APP_CACHE=window.ATHAR_CACHE='v261', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -3082,6 +3082,8 @@ function mpFail(s,v){ if(!MP.active||MP.s!==s||MP.v!==v) return; MP.loading=fals
 function mpEnded(){ khHeard(); const last=D&&D[MP.s-1]?MP.v>=D[MP.s-1][4].length:MP.idx+1>=MP.list.length; if(slpEnd&&last){ slpEnd=false; MP.playing=false; mpSaveAt(true); return mpRender(); }
   if(MP.trv==='after') return mpSpeak(MP.s,MP.v,mpAdvance); mpAdvance(); }
 function mpGo(s,v){ const f=()=>{ if(MP.trv==='before'){ MP.s=s; MP.v=v; mpRender(); mpHighlight(true); return mpSpeak(s,v,()=>mpLoadAyah(s,v,true)); } mpLoadAyah(s,v,true); }; f(); atharAnnounce(`${L('تشغيل','Playing')} ${mpName(s)} ${num(s)}:${num(v)}`,'polite'); }
+/* recitation goes on to the next surah unless the listener turned that off */
+if(S.nextSurah===undefined) S.nextSurah=true;
 function mpAdvance(){ if(!MP.active) return; const tk=MP.tk, gap=(ms,fn)=>{ if(!ms) return fn(); MP.wait=L('دورك: ردّد الآية…','Your turn: repeat the ayah…'); mpRender(); MP.gt=setTimeout(()=>{ if(MP.active&&tk===MP.tk){ MP.wait=''; fn(); } },ms); }; const X=MP.loop;
   if(X){ const g=gapMs(X.gap,MPA); X.ce++; if(X.ce<X.each) return gap(g,()=>mpGo(MP.s,MP.v)); X.ce=0; if(MP.v<X.b) return gap(g,()=>{ MP.idx=MP.v; mpGo(MP.s,MP.v+1); }); X.cr++; if(!X.range||X.cr<X.range) return gap(g,()=>{ MP.idx=X.a-1; mpGo(X.s,X.a); }); MP.loop=null; X.fin=true; return mpFinish(); }
   if(MP.repeat==='ayah') return mpGo(MP.s,MP.v);
@@ -5956,7 +5958,7 @@ SCREENS.downloads=async el=>{ el.innerHTML=`<div class="scr" style="padding-bott
     box.innerHTML=ks.length?`<p class="note" style="margin:10px 4px">${L('المجموع','Total')}: ${(tot/1048576).toFixed(1)} MB</p>`+ks.sort((a,b)=>G[b].b-G[a].b).map(k=>{ const R=(typeof RECITERS!=='undefined'?RECITERS:[]).find(x=>x[0]===k||String(x[1]||'').includes(k)); return `<div class="card between"><div><b>${esc(R?L(R[2]||R[1],R[1]):k.replace(/_/g,' '))}</b><div class="note">${num(G[k].n)} ${L('ملف','files')} · ${(G[k].b/1048576).toFixed(1)} MB</div></div><button class="btn s2 sm" data-del="${esc(k)}">${L('حذف','Delete')}</button></div>`; }).join(''):`<div class="card note">${L('لا توجد تلاوات محفوظة بعد. تُحفظ تلقائيًا عند الاستماع، ويمكنك تنزيل سورة كاملة من مكتبة الصوت.','No saved recitations yet. Audio is kept as you listen, and you can download whole surahs from the audio library.')}</div>`;
     box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ const g=G[b.dataset.del]; const c=await caches.open(g.cache); for(const rq of g.urls) await c.delete(rq); toast(L('حُذف','Deleted')); SCREENS.downloads(el); }); }catch(e){ box.innerHTML=`<p class="note">${esc(String(e.message||e))}</p>`; } };
 /* ── Phase 3: auto-scroll in text readers ── */
-let asT=0; function autoScroll(on){ cancelAnimationFrame(asT); if(!on) return; const sc=document.getElementById('app'); let last=performance.now(); const step=t=>{ const dt=t-last; last=t; sc.scrollTop+=(+S.asSpeed||20)*dt/1000; asT=requestAnimationFrame(step); }; asT=requestAnimationFrame(step); }
+let asT=0; function autoScroll(on){ cancelAnimationFrame(asT); window.__asOn=!!on; if(!on) return; let last=performance.now(), rest=0; const step=t=>{ const dt=Math.min(100,t-last); last=t; const sc=document.getElementById('qmjsheet')||document.getElementById('app'); rest+=(+S.asSpeed||20)*dt/1000; const n=Math.floor(rest); if(n>0){ rest-=n; sc.scrollTop+=n; } asT=requestAnimationFrame(step); }; asT=requestAnimationFrame(step); }
 function asBtn(){ if(!['reader','majeed'].includes(cur&&cur.r)){ document.querySelectorAll('.asbtn').forEach(x=>x.remove()); autoScroll(false); return; } if(document.querySelector('.asbtn')) return; const b=document.createElement('button'); b.className='asbtn'; b.setAttribute('aria-label',L('تمرير تلقائي','Auto-scroll')); b.innerHTML='⇣'; let on=false; b.onclick=()=>{ on=!on; b.classList.toggle('on',on); autoScroll(on); toast(on?L('تمرير تلقائي — اضغط مطوّلًا لتغيير السرعة','Auto-scroll on — long-press to change speed'):L('توقف التمرير','Auto-scroll off')); }; b.oncontextmenu=e=>{ e.preventDefault(); S.asSpeed=((+S.asSpeed||20)%60)+10; save(); toast(L('السرعة','Speed')+' '+num(S.asSpeed)); }; document.body.appendChild(b); }
 document.addEventListener('pointerdown',e=>{ if(asT&&!e.target.closest('.asbtn')){ /* touching the page pauses */ } },true);
 /* ── Phase 7: notes, colour highlights, compare ── */

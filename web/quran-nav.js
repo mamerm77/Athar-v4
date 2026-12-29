@@ -13,7 +13,7 @@ const SIDE = { qread: 1, qpages: 1, qpage: 1, wbw: 1, irab: 1, qtafsir: 1, itafs
 
 /* where the reader is now: [surah, ayah] */
 const here = () => { const c = X.cur, p = c.p || {}, S = X.S; let r;
-  if ((r = window.ATHAR_QMJ && window.ATHAR_QMJ.current)) { const t = r.state(); return [t.surah, t.idx + 1]; }
+  if ((r = window.ATHAR_QMJ && window.ATHAR_QMJ.current)) { const t = r.state(), z = !t.playing && r.inView && r.inView(); return z ? [z[0], z[1] + 1] : [t.surah, t.idx + 1]; }
   if ((r = window.ATHAR_QT && window.ATHAR_QT.current)) { const t = r.state(), a = t.sel || t.cur || t.target; if (a && t.verses.includes(a[0] + ':' + a[1])) return a.map(Number); const y = X.posAyahFor(t.page); return [y.s, y.v]; }
   if (c.r === 'printed' || c.r === 'spread' || c.r === 'goldenr') { const G = c.r === 'goldenr' && X.GQ(), pg = c.r === 'goldenr' ? G.copies[G.cur].page || p.page || 1 : +((($('[data-r]', app) || {}).value)) || p.page || S.page || 1; if (S.pos && S.pos.s && X.posPageFor(S.pos.s, S.pos.v || 1) === pg) return [S.pos.s, S.pos.v || 1]; const y = X.posAyahFor(pg); return [y.s, y.v]; }
   if (c.r === 'qpage') { const y = X.posAyahFor((S.qPage || {})[S.qMush || 'v2'] || 1); return [y.s, y.v]; }
