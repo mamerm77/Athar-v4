@@ -74,3 +74,6 @@ body.snd-open #snd-scrim{display:none}
 .snd-raw textarea{width:100%;box-sizing:border-box;font:16px/1.5 ui-monospace,monospace;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);-webkit-user-select:text;user-select:text}
 
 #snd-in.snd-ear{outline:3px solid var(--accent);outline-offset:2px}
+#snd-bub{background:color-mix(in srgb,var(--cardSolid) 46%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:0;box-shadow:none;padding:9px 14px;pointer-events:none;transition:opacity .25s,visibility .25s}
+#snd-bub p,#snd-bub .snd-ls{font-weight:650;color:var(--ink);opacity:1;text-shadow:0 0 6px var(--cardSolid),0 0 2px var(--cardSolid)}#snd-bub .snd-ls:empty{display:none}
+#snd-bub .snd-bt button,#snd-bub .sf-snd-text{pointer-events:auto}#snd-bub.nob .snd-bt,#snd-bub.nob .sf-snd-text{display:none!important}#snd-bub.off{opacity:0;visibility:hidden}

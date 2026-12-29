@@ -64,7 +64,7 @@ function planHTML() {
    <div class="card"><div class="between"><b>${L('الميزانية', 'Budget')}</b><span class="pill" data-ptot>${esc(planSum(P))}</span></div>
    <div class="grid2">${f('n', L('عدد المسافرين', 'Travellers'), 'number', P.n || 1, 'min="1" max="99" inputmode="numeric"')}${f('cur', L('العملة', 'Currency'), 'text', P.cur, 'maxlength="6" placeholder="AED"')}</div>
    <div class="grid2">${PLAN_B.map(([k, n]) => f('b.' + k, L(...n), 'number', P.b[k] || '', 'min="0" inputmode="decimal"')).join('')}</div>
-   <p class="note" style="margin-top:8px">${L('اكتب تكلفة المجموعة كلها، ويُقسَم المجموع على عدد المسافرين.', 'Enter the cost for the whole group; the total is divided by the number of travellers.')}</p></div>
+   <p class="note" style="margin-top:8px">${UH(L('اكتب تكلفة المجموعة كلها، ويُقسَم المجموع على عدد المسافرين.', 'Enter the cost for the whole group; the total is divided by the number of travellers.'))}</p></div>
    <div class="card"><div class="between"><b>${L('الوثائق والحجوزات', 'Documents and bookings')}</b><span class="pill" data-pdn>${num(dn)} / ${num(PLAN_D.length)}</span></div>${PLAN_D.map(([k, n]) => `<label class="li" style="cursor:pointer"><input type="checkbox" data-pd="${k}" ${P.d[k] ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:var(--accent)"><span class="grow">${esc(L(...n))}</span></label>`).join('')}
    <p class="note" style="margin-top:8px">${L('تتغيّر شروط الدخول والتصاريح والتطعيمات من وقت لآخر، فتحقّق منها في منصة نسك الرسمية قبل الحجز.', 'Entry rules, permits and vaccination rules change from time to time, so check them on Nusuk, the official platform, before you book.')}</p>
    <a class="btn s2" href="https://www.nusuk.sa" target="_blank" rel="noopener" style="width:100%;margin-top:6px">${ic('globe', 16)} ${L('افتح منصة نسك', 'Open Nusuk')}</a></div>
@@ -87,7 +87,7 @@ SCREENS.hajj = (el, p = {}) => {
   const t = el._hjt || p.t || 'umrah', Lc = S.hjl = S.hjl || {};
   if (!HD().length) ensureHisn().catch(() => {});
   let body = '';
-  if (t === 'umrah') body = `<p class="note" style="margin:0 0 10px">${L('خطوات العمرة بالترتيب. اضغط على الدعاء لفتحه من حصن المسلم.', 'The steps of Umrah in order. Tap a du‘a to open it from Hisn al-Muslim.')}</p>${UMRAH.map(stepCard).join('')}${DRAFT()}`;
+  if (t === 'umrah') body = `<p class="note" style="margin:0 0 10px">${UH(L('خطوات العمرة بالترتيب. اضغط على الدعاء لفتحه من حصن المسلم.', 'The steps of Umrah in order. Tap a du‘a to open it from Hisn al-Muslim.'))}</p>${UMRAH.map(stepCard).join('')}${DRAFT()}`;
   else if (t === 'hajj') body = `<p class="note" style="margin:0 0 10px">${L('أيام الحج بإيجاز. تختلف بعض الخطوات بين التمتع والقِران والإفراد، فاتبع عالمًا أو مرشد حملتك.', 'The days of Hajj in brief. Some steps differ between tamattu‘, qiran and ifrad, so follow a scholar or your group’s guide.')}</p>${HAJJ.map(([a, b, c], i) => stepCard([a, b, c, null], i)).join('')}<div class="chips" style="margin-top:4px">${hisnBtn('يلبي المحرم', 'التلبية', 'The talbiyah')}${hisnBtn('دعاء السفر', 'دعاء السفر', 'Travel du‘a')}</div>${DRAFT()}`;
   else if (t === 'count') body = counterHTML();
   else if (t === 'plan') body = planHTML();
@@ -357,7 +357,7 @@ function calmNight() {
   const o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', L('شاشة الليل', 'Night screen'));
   o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#000;color:#6b6f63;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:inherit;text-align:center;padding:24px';
   let lock = null; try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => { lock = l; }).catch(() => {}); } catch (e) {}
-  const tick = () => { const nt = hasLoc() ? nightTimes() : null, now = new Date(); o.innerHTML = `<div style="font-size:64px;font-weight:300;letter-spacing:.04em">${hm(now)}</div>${nt ? `<div style="font-size:15px">${L('الفجر بعد', 'Fajr in')} ${fmtLeft(nt.fajr - now)}</div>` : ''}<div style="font-size:13px;opacity:.7;margin-top:30px">${L('اضغط في أي مكان للخروج', 'Tap anywhere to leave')}</div>`; };
+  const tick = () => { const nt = hasLoc() ? nightTimes() : null, now = new Date(); o.innerHTML = `<div style="font-size:64px;font-weight:300;letter-spacing:.04em">${hm(now)}</div>${nt ? `<div style="font-size:15px">${L('الفجر بعد', 'Fajr in')} ${fmtLeft(nt.fajr - now)}</div>` : ''}<div style="font-size:13px;opacity:.7;margin-top:30px">${UH(L('اضغط في أي مكان للخروج', 'Tap anywhere to leave'))}</div>`; };
   tick(); const iv = setInterval(tick, 1000); o.onclick = () => { clearInterval(iv); try { lock && lock.release(); } catch (e) {} o.remove(); };
   document.body.appendChild(o);
 }
@@ -419,7 +419,7 @@ SCREENS.dayinsp = async (el, p = {}) => {
     <div class="eyebrow">${esc(s.h)}</div>
     <p dir="rtl" lang="ar" style="font-family:${s.k === 'ayah' ? "'Amiri Quran',Amiri" : 'Amiri'},serif;font-size:${s.k === 'name' ? 46 : (s.ar.length > 160 ? 21 : 25)}px;line-height:2;margin:14px 0 8px">${esc(s.ar)}</p>
     ${s.k === 'name' ? `<p style="margin:0 0 6px">${esc(s.sub || '')}</p>` : ''}${S.lang !== 'ar' && s.en ? `<p style="margin:0 0 8px;line-height:1.6">${esc(s.en)}</p>` : ''}<span class="note">${esc(s.ref)}</span>
-    <span class="note" style="position:absolute;bottom:8px;inset-inline:0;font-size:12px;opacity:.7">${L('اضغط على الجانبين للتنقّل', 'Tap either side to move')}</span></div>
+    <span class="note" style="position:absolute;bottom:8px;inset-inline:0;font-size:12px;opacity:.7">${UH(L('اضغط على الجانبين للتنقّل', 'Tap either side to move'))}</span></div>
    <div class="grid2" style="grid-template-columns:repeat(3,1fr)"><button class="btn s2" data-save aria-pressed="${isSaved}">${ic('heart', 16)} ${isSaved ? L('محفوظة', 'Saved') : L('احفظ', 'Save')}</button><button class="btn s2" data-share>${ic('share', 16)} ${T('share')}</button><button class="btn s2" data-open>${ic('book', 16)} ${L('افتح', 'Open')}</button></div>`
      : `<div class="card note">${el._saved ? L('لم تحفظ شيئًا بعد.', 'Nothing saved yet.') : T('loading')}</div>`}
    <p class="note" style="margin-top:12px">${L('الآية من نص القرآن في أثر، والدعاء من حصن المسلم، والاسم من رحلة الأسماء الحسنى. القصص نفسها لكل الناس في اليوم نفسه.', 'The ayah is from ATHAR’s Qur’an text, the du‘a from Hisn al-Muslim and the Name from the 99 Names journey. Everyone sees the same stories on the same day.')}</p></div>`;

@@ -239,7 +239,7 @@ window.irabPane=async function(box,s,v){
       '<span style="flex:1;line-height:1.7">'+esc(w?w.segs.filter(x=>x.role).map(x=>segSentence(x,w.form)).join(ar()?'؛ ':'; ')||mainRoleName(w.main):L('لا إعراب متاح من المصدر','No i‘rab available from the source'))+'</span></button>').join('')+'</div>';
     const terms=Object.entries(ROLES).map(([k,x])=>'<div style="padding:6px 0;border-bottom:1px solid var(--line,#e3eae6)"><b>'+esc(ar()?x[0]:x[0]+' · '+x[1])+'</b><div class="note" style="line-height:1.7">'+esc(ar()?x[2]:x[3])+'</div></div>').join('');
     box.innerHTML='<div data-ir-pane><p class="note" style="margin:0 0 8px;line-height:1.7">'+
-      esc(L('إعراب كل كلمة في الآية من MASAQ. اضغط أي كلمة لعرض إعرابها الكامل وعلامته.','I‘rab of every word in the ayah from MASAQ. Tap any word for its full analysis and case marker.'))+
+      esc(UH(L('إعراب كل كلمة في الآية من MASAQ. اضغط أي كلمة لعرض إعرابها الكامل وعلامته.','I‘rab of every word in the ayah from MASAQ. Tap any word for its full analysis and case marker.')))+
       (aligned?'':' '+esc(L('عدد كلمات المصدر يختلف عن نص المصحف هنا (دمج/فصل)، فتُعرض كلمات المصدر كما هي.','The source merges/splits a word here, so its own word forms are shown.')))+'</p>'+
       groupNav+diagram+
       '<div class="card" style="margin-top:12px;padding:12px" data-ir-cardwrap>'+wordCard(sel)+'</div>'+

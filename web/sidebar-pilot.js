@@ -407,7 +407,7 @@
             ['qiraat', t('القراءات', 'Qira’at'), '📚', null, 'icon-qiraat.webp']
           ]}
         ],
-        foot: t('اضغط مطوّلًا على العنوان لإظهار الأسماء. ', 'Hold header for labels. ')
+        foot: UH(t('اضغط مطوّلًا على العنوان لإظهار الأسماء. ', 'Hold header for labels. '))
       };
     }
     return {
@@ -530,7 +530,7 @@
         <div style="min-width:0"><div class="sb-crumb" aria-label="${t('مسار الصفحة', 'Breadcrumb')}">${(() => { const home = t('الرئيسية', 'Home'); const br = cfg.title; const r = routeName(); const m = ALL_TOOLS.find(x => x.route === r || x.id === r); const lf = m ? (isAr() ? m.ar : m.en) : br; const norm = s => String(s || '').toLowerCase().replace(/[\u2019'`]/g, '').trim(); return norm(br) === norm(lf) ? `${home} / ${br}` : `${home} / ${br} / ${lf}`; })()}</div><b>${cfg.title}</b><span class="sb-sub">${cfg.sub}</span></div>
         <button type="button" class="sb-x" data-sb-close aria-label="${t('إغلاق القائمة', 'Close menu')}">×</button>
       </div>
-      <div class="sb-hint">${t('اضغط مطوّلًا على العنوان لإظهار/إخفاء الأسماء', 'Hold header for labels')}</div>
+      <div class="sb-hint">${UH(t('اضغط مطوّلًا على العنوان لإظهار/إخفاء الأسماء', 'Hold header for labels'))}</div>
       <button type="button" class="sb-qt-btn" data-sb-open-qt data-icon="icon-quick-tools-3d.webp" aria-label="${t('أدوات سريعة', 'Quick Tools')}">
         <span class="sb-qt-ico" aria-hidden="true">${icoHtml('icon-quick-tools-3d.webp', '✦')}</span>
         <span class="sb-qt-lbl">${t('أدوات سريعة', 'Quick Tools')}</span>
@@ -739,7 +739,7 @@
           <span class="qt-ui-pill" data-icon="icon-quick-tools-3d.webp"><span class="ico3d-sm">${icoHtml('icon-quick-tools-3d.webp', '✦')}</span> ${t('أدوات سريعة', 'Quick Tools')}</span>
         </div>
 
-        <div class="qt-foot">${t('اضغط مطوّلًا على أي أداة لتثبيتها في المفضّلة.  المشاركة العامة مقيّدة. لا إعلانات أو اشتراكات.', 'Long-press any tool to pin/unpin Favourite.  Public sharing gated. No ads or paywalls.')}</div>
+        <div class="qt-foot">${UH(t('اضغط مطوّلًا على أي أداة لتثبيتها في المفضّلة.  المشاركة العامة مقيّدة. لا إعلانات أو اشتراكات.', 'Long-press any tool to pin/unpin Favourite.  Public sharing gated. No ads or paywalls.'))}</div>
       </div>
     `;
 

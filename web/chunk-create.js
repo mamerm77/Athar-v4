@@ -273,12 +273,12 @@ SCREENS.widgets=(el)=>{
       ${title(L('الأدوات المصغّرة','Widgets'),L('بطاقات سريعة لما تحتاجه الآن','Quick cards for what you need now'))}
       ${wgHome()}
       <div class="card wg-install">
-        <b style="display:block;margin-bottom:6px">${L('ضعه على شاشتك الرئيسية','Get it on your home screen')}</b>
+        <details class="uh-how"><summary>${L('ضعه على شاشتك الرئيسية','Get it on your home screen')}</summary>
         <ol class="wg-steps">
           <li>${L('في آيفون: افتح أثر في Safari، ثم مشاركة، ثم «إضافة إلى الشاشة الرئيسية».','iPhone: open ATHAR in Safari, tap Share, then Add to Home Screen.')}</li>
           <li>${L('في أندرويد: افتحه في Chrome، ثم ⋮، ثم «تثبيت التطبيق».','Android: open it in Chrome, tap ⋮, then Install app.')}</li>
           <li>${L('اضغط مطوّلًا على أيقونة أثر لتصل مباشرة إلى:','Long-press the ATHAR icon to jump straight to:')}</li>
-        </ol>
+        </ol></details>
         <div class="wg-shortcuts">${[['today','icon-today.webp',L('اليوم','Today')],['quran','icon-quran-3d.webp',L('القرآن','Qur’an')],['salah','icon-prayers-3d.webp',L('الصلاة','Prayers')],['tasbih','icon-tasbih-3d.webp',L('التسبيح','Tasbih')],['widgets','icon-downloads-storage-3d.webp',L('الأدوات','Widgets')]].map(([r,ico,lb])=>`<button type="button" class="wg-sc" data-goto="${r}"><img src="icons3d/${ico}" alt="" width="40" height="40" loading="lazy"><span>${esc(lb)}</span></button>`).join('')}</div>
         <p class="note" style="margin:8px 0 0">${L('المعاينة أعلاه تُظهر أدوات تطبيق الهاتف القادم. اليوم يمكنك وضع أيقونة أثر واختصاراتها. كل شيء يبقى على جهازك.','The preview above shows the widgets planned for the phone app. Today you can place the ATHAR icon and its shortcuts. Everything stays on your device.')}</p>
       </div>

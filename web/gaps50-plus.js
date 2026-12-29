@@ -177,7 +177,7 @@ SCREENS.qaida = el => {
     `<button type="button" data-letter="${i}" aria-pressed="${!!q.done[i]}"
       style="min-height:64px;font-size:30px;border-radius:16px;border:1px solid var(--line,rgba(128,128,128,.25));
       background:${q.done[i] ? 'var(--accent,#0f6b53)' : 'transparent'};color:${q.done[i] ? '#fff' : 'inherit'}">${c}</button>`).join('')}</div>
-    <p class="note">${L('المس الحرف لسماعه (صوت الجهاز) وتعليمه متقنًا. ثم انتقل إلى جزء عمّ ثم المصحف.', 'Tap a letter to hear it (device voice) and mark it mastered. Then Juz Amma, then the mushaf.')}</p>`)}
+    <p class="note">${UH(L('المس الحرف لسماعه (صوت الجهاز) وتعليمه متقنًا. ثم انتقل إلى جزء عمّ ثم المصحف.', 'Tap a letter to hear it (device voice) and mark it mastered. Then Juz Amma, then the mushaf.'))}</p>`)}
   ${head(L('الخطوة التالية', 'Next step'))}${tileGrid([['kids', L('الصغار', 'Kids'), 'kids'],
     ['recite', L('سمّع عليّ', 'Recite to SANAD'), 'recite'], ['quran', L('المصحف', 'Mushaf'), 'quran']])}</div>`;
   wireGoto(el);
