@@ -8,7 +8,9 @@ for (const who of ['man', 'woman']) { for (const { i, p } of seen.values()) { co
   const kids = order.map(i => `            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no" android:src="@drawable/aw_${who}_${i}" />`).join('\n');
   fs.writeFileSync(`${R}layout/aw_figure_${who}.xml`, `<?xml version="1.0" encoding="utf-8"?>
 <!-- Written by mobile/make-widget-frames.js -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/aw_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="6dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:background="@drawable/aw_green">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/aw_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/aw_green">
+<ImageView android:id="@+id/aw_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" android:visibility="gone" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="6dp" android:paddingTop="8dp" android:paddingBottom="8dp">
     <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
         <TextView android:id="@+id/aw_small" style="@style/AwSmall" android:text="@string/aw_next" />
         <TextView android:id="@+id/aw_name" style="@style/AwBig" android:text="@string/aw_sample" />
@@ -19,5 +21,6 @@ for (const who of ['man', 'woman']) { for (const { i, p } of seen.values()) { co
 ${kids}
     </ViewFlipper>
 </LinearLayout>
+</FrameLayout>
 `); }
 console.log(seen.size, 'pictures each,', order.length, 'steps');

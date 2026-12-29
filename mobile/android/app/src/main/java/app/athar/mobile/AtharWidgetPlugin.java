@@ -37,6 +37,7 @@ public class AtharWidgetPlugin extends Plugin {
             .putInt("pageGoal", call.getInt("pageGoal", 0))
             .putString("ayah", call.getString("ayah", ""))
             .putString("ayahRef", call.getString("ayahRef", ""))
+            .putString("tz", call.getString("tz", ""))
             .putString("day", call.getString("day", ""))
             .putString("trk", call.getString("trk", "[]"))
             .putString("nafl", call.getString("nafl", "[]"))
@@ -54,6 +55,9 @@ public class AtharWidgetPlugin extends Plugin {
         call.resolve(ret);
     }
 
+    /** Back in front: the app collects what was touched on the home screen. */
+    @Override protected void handleOnResume() { super.handleOnResume(); getBridge().triggerWindowJSEvent("atharwidgetresume"); }
+
     /** What was counted or marked on the home screen since the app last looked. */
     @PluginMethod
     public void drain(PluginCall call) { String[] r = AtharHome.take(getContext()); JSObject o = new JSObject(); o.put("ist", r[0]); o.put("ops", r[1]); call.resolve(o); }
@@ -64,6 +68,15 @@ public class AtharWidgetPlugin extends Plugin {
         Class<?> k = AtharHome.of(call.getString("id", "")); AppWidgetManager m = AppWidgetManager.getInstance(getContext());
         boolean asked = k != null && Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(getContext(), k), null, null);
         JSObject o = new JSObject(); o.put("asked", asked); call.resolve(o);
+    }
+
+    /** The background chosen for one widget: a finished picture, or nothing for the original look. */
+    @PluginMethod
+    public void background(PluginCall call) {
+        Context ctx = getContext(); String id = call.getString("id", ""), img = call.getString("img", ""); if (AtharHome.of(id) == null) { call.reject("unknown widget"); return; }
+        try { java.io.File f = AtharHome.bgFile(ctx, id); if (img.isEmpty()) f.delete(); else try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(android.util.Base64.decode(img, android.util.Base64.DEFAULT)); }
+            AtharHome.prefs(ctx).edit().putBoolean("bgLight_" + id, Boolean.TRUE.equals(call.getBoolean("light", false))).commit(); AtharHome.refresh(ctx); AtharWidget.refresh(ctx); AtharAyahWidget.refresh(ctx); call.resolve();
+        } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
     }
 
     /** Which widgets are on the home screen now. */

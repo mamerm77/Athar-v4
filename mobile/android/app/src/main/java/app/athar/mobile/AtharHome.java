@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.net.Uri;
@@ -63,10 +64,18 @@ public abstract class AtharHome extends AppWidgetProvider {
         void tick(String k, boolean on) throws Exception { for (int i = 0; i < nafl.length(); i++) if (k.equals(nafl.getJSONArray(i).getString(0))) nafl.getJSONArray(i).put(2, on ? 1 : 0); }
     }
 
-    static String hm(long t) { return new SimpleDateFormat("HH:mm", Locale.US).format(new Date(t)); }
+    /** Prayer times read as the chosen city's clock shows them, like the app does. */
+    static String hm(Context c, long t) { SimpleDateFormat f = new SimpleDateFormat("HH:mm", Locale.US); String z = prefs(c).getString("tz", ""); if (!z.isEmpty()) f.setTimeZone(java.util.TimeZone.getTimeZone(z)); return f.format(new Date(t)); }
     static PendingIntent tap(Context c, String what, String k) {
         Intent i = new Intent(c, Beads.class).setAction(TAP).setData(Uri.parse("athar://" + what + "/" + k));
         return PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+    static java.io.File bgFile(Context c, String id) { return new java.io.File(c.getFilesDir(), "aw_bg_" + id + ".jpg"); }
+    static Bitmap bg(Context c, String id) { java.io.File f = bgFile(c, id); if (!f.exists()) return null; BitmapFactory.Options o = new BitmapFactory.Options(); o.inPreferredConfig = Bitmap.Config.RGB_565; return BitmapFactory.decodeFile(f.getPath(), o); }
+    /** Lays the chosen background under the widget and gives its writing a colour that can be read on it. */
+    static void dress(Context c, Data d, RemoteViews v, String id, int... text) {
+        Bitmap b = bg(c, id); v.setViewVisibility(R.id.aw_bg, b == null ? View.GONE : View.VISIBLE); if (b == null) return; v.setImageViewBitmap(R.id.aw_bg, b);
+        int ink = d.p.getBoolean("bgLight_" + id, false) ? 0xFF1F2622 : 0xFFFFFFFF; for (int t : text) v.setTextColor(t, ink);
     }
     static RemoteViews base(Context c, Data d, int layout, boolean opens) {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout); v.setInt(R.id.aw_root, "setLayoutDirection", d.rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
@@ -75,9 +84,9 @@ public abstract class AtharHome extends AppWidgetProvider {
     }
 
     static RemoteViews figure(Context c, Data d) {
-        RemoteViews v = base(c, d, d.woman ? R.layout.aw_figure_woman : R.layout.aw_figure_man, true); Object[] n = d.next(), l = d.last();
+        RemoteViews v = base(c, d, d.woman ? R.layout.aw_figure_woman : R.layout.aw_figure_man, true); dress(c, d, v, "figure", R.id.aw_small, R.id.aw_name, R.id.aw_left); Object[] n = d.next(), l = d.last();
         v.setTextViewText(R.id.aw_small, n == null ? "ATHAR" : d.t("الصلاة القادمة", "Next prayer"));
-        v.setTextViewText(R.id.aw_name, n == null ? d.t("افتح أثر واختر مدينتك", "Open ATHAR to set your city") : n[0] + " " + hm((long) n[1]));
+        v.setTextViewText(R.id.aw_name, n == null ? d.t("افتح أثر واختر مدينتك", "Open ATHAR to set your city") : n[0] + " " + hm(c, (long) n[1]));
         if (n == null) v.setViewVisibility(R.id.aw_left, View.GONE);
         else { v.setViewVisibility(R.id.aw_left, View.VISIBLE); v.setChronometer(R.id.aw_left, SystemClock.elapsedRealtime() + (long) n[1] - d.now, null, true); v.setChronometerCountDown(R.id.aw_left, true); }
         boolean ask = l != null && !d.done((String) l[2]); v.setViewVisibility(R.id.aw_done, ask ? View.VISIBLE : View.GONE);
@@ -86,15 +95,15 @@ public abstract class AtharHome extends AppWidgetProvider {
     }
     static final int[] P = { R.id.aw_p0, R.id.aw_p1, R.id.aw_p2, R.id.aw_p3, R.id.aw_p4 }, N = { R.id.aw_n0, R.id.aw_n1, R.id.aw_n2, R.id.aw_n3, R.id.aw_n4 }, C = { R.id.aw_c0, R.id.aw_c1, R.id.aw_c2, R.id.aw_c3, R.id.aw_c4 }, T = { R.id.aw_t0, R.id.aw_t1, R.id.aw_t2, R.id.aw_t3, R.id.aw_t4 };
     static RemoteViews five(Context c, Data d) {
-        RemoteViews v = base(c, d, R.layout.aw_five, true); String[] K = { "fajr", "dhuhr", "asr", "maghrib", "isha" }, AR = { "الفجر", "الظهر", "العصر", "المغرب", "العشاء" }, EN = { "Fajr", "Dhuhr", "Asr", "Maghrib", "Isha" }; Object[] n = d.next();
+        RemoteViews v = base(c, d, R.layout.aw_five, true); dress(c, d, v, "five", N); dress(c, d, v, "five", T); String[] K = { "fajr", "dhuhr", "asr", "maghrib", "isha" }, AR = { "الفجر", "الظهر", "العصر", "المغرب", "العشاء" }, EN = { "Fajr", "Dhuhr", "Asr", "Maghrib", "Isha" }; Object[] n = d.next();
         for (int i = 0; i < 5; i++) { long at = 0; for (Object[] x : d.times) if (K[i].equals(x[2]) && dayKey((long) x[1]).equals(d.day)) at = (long) x[1]; boolean on = d.done(K[i]), nx = n != null && at == (long) n[1];
-            v.setTextViewText(N[i], d.t(AR[i], EN[i])); v.setTextViewText(T[i], at > 0 ? hm(at) : ""); v.setTextViewText(C[i], on ? "✓" : ""); v.setInt(C[i], "setBackgroundResource", on ? R.drawable.aw_ring_on : nx ? R.drawable.aw_ring_next : R.drawable.aw_ring);
+            v.setTextViewText(N[i], d.t(AR[i], EN[i])); v.setTextViewText(T[i], at > 0 ? hm(c, at) : ""); v.setTextViewText(C[i], on ? "✓" : ""); v.setInt(C[i], "setBackgroundResource", on ? R.drawable.aw_ring_on : nx ? R.drawable.aw_ring_next : R.drawable.aw_ring);
             v.setContentDescription(C[i], d.t(AR[i], EN[i]) + (on ? d.t("، صُلّيت", ", prayed") : d.t("، لم تُعلَّم", ", not marked"))); v.setOnClickPendingIntent(P[i], tap(c, "m", K[i] + "/" + (on ? 0 : 1))); }
         return v;
     }
     static final int[] X = { R.id.aw_x0, R.id.aw_x1, R.id.aw_x2, R.id.aw_x3, R.id.aw_x4, R.id.aw_x5, R.id.aw_x6, R.id.aw_x7 };
     static RemoteViews nafl(Context c, Data d) {
-        RemoteViews v = base(c, d, R.layout.aw_nafl, true); int k = 0;
+        RemoteViews v = base(c, d, R.layout.aw_nafl, true); dress(c, d, v, "nafl", R.id.aw_small, R.id.aw_name); int k = 0;
         v.setTextViewText(R.id.aw_name, d.t("النوافل", "Voluntary prayers"));
         for (int i = 0; i < 8; i++) { JSONArray e = d.nafl.optJSONArray(i); if (e == null) { v.setViewVisibility(X[i], View.INVISIBLE); continue; } boolean on = e.optInt(2) == 1; if (on) k++;
             v.setViewVisibility(X[i], View.VISIBLE); v.setTextViewText(X[i], (on ? "✓  " : "○  ") + e.optString(1)); v.setInt(X[i], "setBackgroundResource", on ? R.drawable.aw_cell_on : R.drawable.aw_cell); v.setOnClickPendingIntent(X[i], tap(c, "n", e.optString(0) + "/" + (on ? 0 : 1))); }
@@ -102,14 +111,14 @@ public abstract class AtharHome extends AppWidgetProvider {
         return v;
     }
     static RemoteViews beads(Context c, Data d) {
-        RemoteViews v = base(c, d, R.layout.aw_beads, false); int n = d.today, on = n == 0 ? 0 : (n - 1) % 33 + 1; Bitmap b = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888); Canvas g = new Canvas(b); Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
+        RemoteViews v = base(c, d, R.layout.aw_beads, false); dress(c, d, v, "beads", R.id.aw_small, R.id.aw_b0, R.id.aw_b1); int n = d.today, on = n == 0 ? 0 : (n - 1) % 33 + 1; Bitmap b = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888); Canvas g = new Canvas(b); Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
         for (int i = 0; i < 33; i++) { double a = (i * 360.0 / 33 - 90) * Math.PI / 180; float x = (float) (150 + 134 * Math.cos(a)), y = (float) (150 + 134 * Math.sin(a)); q.setColor(i < on ? 0xFF9A4A1C : 0xFFDCC9A6); g.drawCircle(x, y, 11.5f, q); q.setColor(0x70FFFFFF); g.drawCircle(x - 3.5f, y - 3.5f, 3.2f, q); }
         v.setImageViewBitmap(R.id.aw_ringpic, b); v.setTextViewText(n % 2 == 0 ? R.id.aw_b0 : R.id.aw_b1, String.valueOf(n)); v.setTextViewText(n % 2 == 0 ? R.id.aw_b1 : R.id.aw_b0, String.valueOf(Math.max(0, n - 1))); v.setDisplayedChild(R.id.aw_flip, n % 2);
         v.setTextViewText(R.id.aw_small, d.t("أستغفر الله", "Istighfar")); v.setContentDescription(R.id.aw_root, d.t("الاستغفار اليوم ", "Istighfar today ") + n + d.t("، المس لتزيد واحدًا", ", touch to add one")); v.setOnClickPendingIntent(R.id.aw_root, tap(c, "i", "1"));
         return v;
     }
     static RemoteViews book(Context c, Data d) {
-        RemoteViews v = base(c, d, R.layout.aw_book, true); int pg = Math.max(1, Math.min(604, d.p.getInt("page", 1))), goal = d.p.getInt("pageGoal", 0); boolean fresh = d.day.equals(d.p.getString("day", ""));
+        RemoteViews v = base(c, d, R.layout.aw_book, true); dress(c, d, v, "book", R.id.aw_small, R.id.aw_name, R.id.aw_line); int pg = Math.max(1, Math.min(604, d.p.getInt("page", 1))), goal = d.p.getInt("pageGoal", 0); boolean fresh = d.day.equals(d.p.getString("day", ""));
         v.setTextViewText(R.id.aw_small, d.t("الختمة", "Khatmah")); v.setTextViewText(R.id.aw_name, d.t("صفحة ", "Page ") + pg); v.setProgressBar(R.id.aw_bar, 604, pg, false);
         v.setTextViewText(R.id.aw_line, goal > 0 ? d.t("اليوم ", "Today ") + (fresh ? d.p.getInt("pages", 0) : 0) + " / " + goal : d.t("من 604", "of 604")); return v;
     }
