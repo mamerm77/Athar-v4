@@ -479,10 +479,10 @@ function gTiles(box,z,lat,lng,mosques){ const W=box.clientWidth||340, H=box.clie
 let GMOS=null;
 async function nearMosques(){ if(GMOS&&GMOS.at>Date.now()-6*3600e3&&GMOS.k===S.loc.lat.toFixed(2)+S.loc.lng.toFixed(2)) return GMOS.list;
   if(navigator.onLine===false) return null;
-  const la=S.loc.lat, lo=S.loc.lng, qy=`[out:json][timeout:15];(node["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${la},${lo});way["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${la},${lo}););out center 60;`;
+  const la=S.loc.lat, lo=S.loc.lng, qy=`[out:json][timeout:15];(node["amenity"="place_of_worship"]["religion"="muslim"](around:3900,${la.toFixed(2)},${lo.toFixed(2)});way["amenity"="place_of_worship"]["religion"="muslim"](around:3900,${la.toFixed(2)},${lo.toFixed(2)}););out center 200;`;
   try{ const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(qy),headers:{'Content-Type':'application/x-www-form-urlencoded'}}); if(!r.ok) return null; const j=await r.json(); if(!j||!Array.isArray(j.elements)) return null;
     const list=j.elements.map(e=>({lat:e.lat||e.center&&e.center.lat,lon:e.lon||e.center&&e.center.lon,name:(e.tags&&(rtl()?e.tags['name:ar']||e.tags.name:e.tags['name:en']||e.tags.name))||L('مسجد','Mosque')})).filter(m=>m.lat);
-    list.forEach(m=>{ const R=6371, dl=(m.lat-la)*Math.PI/180, dn=(m.lon-lo)*Math.PI/180, a=Math.sin(dl/2)**2+Math.cos(la*Math.PI/180)*Math.cos(m.lat*Math.PI/180)*Math.sin(dn/2)**2; m.km=2*R*Math.asin(Math.sqrt(a)); }); list.sort((a,b)=>a.km-b.km);
+    list.forEach(m=>{ const R=6371, dl=(m.lat-la)*Math.PI/180, dn=(m.lon-lo)*Math.PI/180, a=Math.sin(dl/2)**2+Math.cos(la*Math.PI/180)*Math.cos(m.lat*Math.PI/180)*Math.sin(dn/2)**2; m.km=2*R*Math.asin(Math.sqrt(a)); }); for(let i=list.length;i--;) if(list[i].km>3) list.splice(i,1); list.sort((a,b)=>a.km-b.km);
     GMOS={at:Date.now(),k:S.loc.lat.toFixed(2)+S.loc.lng.toFixed(2),list}; return list; }catch(e){ return null; } }
 function gMiniMap(box){ if(!box||!S.loc) return; requestAnimationFrame(()=>{ gTiles(box,15,S.loc.lat,S.loc.lng,[]); nearMosques().then(l=>{ if(l&&box.isConnected) gTiles(box,15,S.loc.lat,S.loc.lng,l); }); }); }
 SCREENS.gqmap=el=>{ const q=S.loc?Math.round(qiblaDeg()):0; let z=16;
