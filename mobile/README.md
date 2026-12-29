@@ -1,4 +1,14 @@
-# ATHAR (أثر) — iOS and Android app — v2.95.0
+# ATHAR (أثر) — iOS and Android app — v3.62.2
+
+Version scheme: `versionName = major.minor.patch`, `versionCode = major*10000 + minor*100 + patch` (e.g. `3.62.2` → `36202`).
+
+## Android re-setup notes (2026-12-29)
+- **JDK 21 required** for Gradle / `@capacitor/filesystem`. Local build uses Temurin JDK 21 in `C:\projects\tools\jdk21\` (set `JAVA_HOME` per-shell; system JDK 17 is left untouched).
+- **CI workflow**: `.github/workflows/build-all.yml` uses the runner's preinstalled Android SDK (`$ANDROID_HOME`/`$ANDROID_SDK_ROOT`) with a fallback to Google's command-line tools ZIP instead of `android-actions/setup-android@v3`. The nested `mobile/.github/workflows/build.yml` is inert and kept as-is.
+- **External mobile shim & strict CSP**: `prepare_mobile.py` copies `mobile/mobile-shim.js` into `www/` and references `<script src="mobile-shim.js"></script>`. CSP `script-src 'self'` remains strict (no `'unsafe-inline'`).
+- **Bundle slimming & on-demand fallback**: `mushaf/`, `mushaf-warsh/`, `mushaf-x/`, `packs/`, and `lib/tf/` are excluded from the APK bundle to keep it well under Google Play's 200 MB base limit. `mobile-shim.js` transparently loads them from `https://athar-v4-main.vercel.app/` when online, with an honest offline notice if unavailable.
+- **Backup rules**: `android:allowBackup="false"` with `data_extraction_rules.xml` and `backup_rules.xml` excluding all domains so journal/settings stay on device.
+- **Notification sound fallback**: `res/raw/adhan.wav` is a small programmatic soft chime placeholder tone — **NOT** an adhan recording. Replace with a licensed recording before store release.
 
 The mobile app wraps the ATHAR web app with Capacitor 8 and adds native features:
 
