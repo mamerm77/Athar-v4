@@ -1,9 +1,9 @@
-// ATHAR v4 Service Worker — Hybrid caching (P1 patch, cache v246):
+// ATHAR v4 Service Worker — Hybrid caching (stress-fix patch, cache v247):
 // - Precaches app shell on install for reliable offline first load
 // - Cache-first for the precached shell/warm assets + heavy immutable
 //   Mushaf/Tafsir chunks: a warm load transfers ~0 shell bytes. The shell
 //   is versioned by CACHE_NAME, so EVERY deploy that changes shell assets
-//   MUST bump the cache version (v246 -> v247 ...); the browser's sw.js
+//   MUST bump the cache version (v247 -> v248 ...); the browser's sw.js
 //   update check then installs the new shell, skipWaiting+claim apply it,
 //   and the next load is fully on the new version.
 // - Stale-while-revalidate for navigation/index.html only (~4 KB): cached
@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v246';
-const RUNTIME_CACHE = 'athar-v4-runtime-v246';
-const WARM_CACHE = 'athar-v4-warm-v246';
+const CACHE_NAME = 'athar-v4-shell-v247';
+const RUNTIME_CACHE = 'athar-v4-runtime-v247';
+const WARM_CACHE = 'athar-v4-warm-v247';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -25,6 +25,9 @@ const CORE_ASSETS = [
   './boot.js',
   './sw-register.js',
   './p1-fixes.js',
+  './stress-fixes.js',
+  './qiraat.js',
+  './riyad-media.css',
   './manifest.webmanifest',
   './widget-contract.js',
   './v2.css',
@@ -562,6 +565,14 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('message', event => {
   if (!event.data || event.data.type !== 'athar-warm') return;
+  // v247: never silently fill the ~12.9 MB warm cache on a metered
+  // connection. sw-register.js already gates Save-Data/2g before asking;
+  // this is the second lock, and it also covers 3g. The shell precache
+  // (CORE) is unaffected, and every warm asset still loads on demand.
+  try {
+    const c = self.navigator && self.navigator.connection;
+    if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) return;
+  } catch (e) {}
   event.waitUntil((async () => {
     const cache = await caches.open(WARM_CACHE);
     for (let i = 0; i < WARM_ASSETS.length; i += 6) {
