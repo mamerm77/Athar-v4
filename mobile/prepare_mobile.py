@@ -44,6 +44,10 @@ open(os.path.join(DST, 'athar-native.js'), 'w', encoding='utf-8').write(native)
 assert '<script src="boot.js"></script>' in h
 h = h.replace('<script src="boot.js"></script>', '<script src="athar-native.js"></script>\n<script src="boot.js"></script>', 1)
 
+# Egyptian adhans: in the Android test app only, kept off the website until the rights to the recordings are confirmed
+shutil.copy2(os.path.join(M, 'native', 'adhan-egypt.js'), os.path.join(DST, 'adhan-egypt.js'))
+h = h.replace('</head>', '<script defer src="adhan-egypt.js"></script>\n</head>', 1)
+
 files = {}
 for d in REMOTE:
     for p, _, ns in os.walk(os.path.join(W, d)):

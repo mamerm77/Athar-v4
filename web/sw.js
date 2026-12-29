@@ -45,7 +45,6 @@ const CORE_ASSETS = [
   './covers.js',
   './sanad-voice.js',
   './hisn-audio.js',
-  './adhan-egypt.js',
   './menus.js',
   './competitor-plus.js',
   './openiti-plus.js',
