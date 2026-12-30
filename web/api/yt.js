@@ -9,7 +9,10 @@ const page = k => k[0] === 'y' ? 'https://www.youtube.com/watch?v=' + k.slice(3)
 const about = async k => { const r = await ask('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(page(k))); return r.ok ? { ok: true, ...(await r.json()) } : { ok: false, status: r.status }; };
 export default async function handler(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).end(); }
-  const q = req.query || {}, k = String(q.k || ''); if (!RX.test(k)) return res.status(400).json({ ok: false });
+  const q = req.query || {}, k = String(q.k || '');
+  /* preview only: check a proposed list in one go */
+  if (q.ks && process.env.VERCEL_ENV !== 'production') { const L = String(q.ks).split(',').filter(x => RX.test(x)).slice(0, 60); res.setHeader('Cache-Control', 'no-store'); return res.status(200).json(await Promise.all(L.map(async x => { try { const a = await about(x); return [x, a.ok ? 1 : a.status, a.title || '', a.author_name || '', a.ok && x[0] === 'p' ? String(a.thumbnail_url || '') : '']; } catch (e) { return [x, -1]; } }))); }
+  if (!RX.test(k)) return res.status(400).json({ ok: false });
   try {
     if (!q.img) { const a = await about(k), gone = [400, 401, 403, 404].includes(a.status); res.setHeader('Cache-Control', a.ok || gone ? YEAR : 'no-store'); return res.status(200).json(a.ok ? { ok: true, t: String(a.title || '').slice(0, 200), by: String(a.author_name || '').slice(0, 100) } : { ok: false, gone }); }
     let u = k[0] === 'y' ? `https://i.ytimg.com/vi/${k.slice(3)}/mqdefault.jpg` : ''; if (!u) { const a = await about(k); u = a.ok ? String(a.thumbnail_url || '') : ''; }
