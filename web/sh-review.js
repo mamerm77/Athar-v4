@@ -68,17 +68,69 @@ const S2 = [
  yt('XT1LNTLeLIg', 'سبع صفات تجعلك من أهل الفردوس', 'سعد الشثري', 'sht'),
  yt('zdT3DrYy8MQ', 'التعليق على كتاب شرح السنة 1', 'خالد المصلح', 'msl'),
  yt('v38-rMTcECw', 'شرح صحيح البخاري: الجزء 1', 'أبو إسحاق الحويني', 'hwn')];
-const CT = [['bdr', 'عبد الرزاق البدر'], ['oth', 'محمد بن صالح العثيمين'], ['baz', 'عبد العزيز بن باز'], ['alb', 'محمد ناصر الدين الألباني'], ['fwz', 'صالح الفوزان'], ['abd', 'عبد المحسن العباد البدر'], ['mft', 'عبد العزيز آل الشيخ'], ['sal', 'صالح آل الشيخ'], ['khd', 'عبد الكريم الخضير'], ['shq', 'محمد بن محمد المختار الشنقيطي'], ['osm', 'صالح العصيمي'], ['rhl', 'سليمان الرحيلي'], ['sht', 'سعد الشثري'], ['qsm', 'عبد المحسن القاسم'], ['sbt', 'خالد السبت'], ['msl', 'خالد المصلح'], ['hwn', 'أبو إسحاق الحويني'], ['adw', 'مصطفى العدوي'], ['hsn', 'محمد حسان']];
+/* second batch; numbered after the first so earlier numbers never move */
+const A1 = [
+ pl('UUwLgnvgp32d8bHtQljXqWeQ', 'كل فيديوهات القناة الرسمية', 'علاء حامد', 'ala'),
+ pl('PLa4RNTLB5f-tnV8iZmeAmsWhRjv0lCpLb', 'السيرة النبوية: 50 درسًا', 'علاء حامد', 'ala'),
+ pl('PLh4l8I2o1QWViipJ5CFF4qqTQNMWL0EHr', 'المدينة الفاضلة: قناة مودة', 'علاء حامد', 'ala'),
+ pl('PLlX1sKIV4qu8UE9LVuwMGNIQXlejNc-ZC', 'معالجة النفس البشرية', 'علاء حامد', 'ala'),
+ pl('PLlX1sKIV4qu-SLRo_SeyYc43OjfQEOK05', 'محاضرات متفرقة مرتبة', 'علاء حامد', 'ala'),
+ pl('UUByuJcxuwS0yK43sOAVaQsg', 'كل فيديوهات قناة قصة الإسلام', 'راغب السرجاني', 'srg'),
+ pl('PL4aBqnO2MtcFT7jgUVs5WwYa9Vi053HeU', 'السيرة النبوية كاملة', 'راغب السرجاني', 'srg'),
+ pl('PL4aBqnO2MtcGt9YWyb3LQyx6PhPnW4IeB', 'الأندلس من الفتح إلى السقوط', 'راغب السرجاني', 'srg'),
+ pl('PLGKHFmnfmYzFwviw3TRm3XYadNmZYGDXI', 'السيرة النبوية: بودكاست', 'راغب السرجاني', 'srg'),
+ pl('PLmLtUOjA4oNwWVlFDiCLLMPgssAauzoV7', 'قصة سيدنا إبراهيم عليه السلام', 'راغب السرجاني', 'srg'),
+ pl('UUPuLTQ4ftEgpxfdSlN3Guhg', 'كل فيديوهات القناة الرسمية', 'حازم شومان', 'shm'),
+ pl('PLVPp4tYPys9PzTVHkGkpYpelUmZMPWxi5', 'حكاية آية', 'حازم شومان', 'shm'),
+ pl('PLVPp4tYPys9OjCZIs3a1zAB8J54IQuv9z', 'آية غيرت حياتي', 'حازم شومان', 'shm'),
+ pl('PLVM2QctotVVZ3-oZ9FC2g0kpsN3yQEz2w', 'ختمة تعارف: أجزاء القرآن الثلاثون', 'حازم شومان', 'shm'),
+ pl('PLVPp4tYPys9MggYMBn8VeeclyPXWvv-g-', 'بودكاست كيف الطريق', 'حازم شومان', 'shm'),
+ pl('PLVPp4tYPys9N0EpZA_6PkMZH7nG7IwWiQ', 'محاضرات وندوات المساجد', 'حازم شومان', 'shm'),
+ pl('UUQLs3IFVvJ1eFBpA2DDzv-A', 'كل فيديوهات القناة الرسمية', 'محمود المصري', 'msr'),
+ pl('PLDKBMlQz-2oJk6oThyn6htHk8goNaAbFe', 'قصص الصحابة والتابعين', 'محمود المصري', 'msr'),
+ pl('PLAS4BS2Mc3oDM-vCgKPGEBbv1Il1ILkkP', 'مقاطع الشيخ: قناة الرحمة', 'محمود المصري', 'msr'),
+ pl('UUdwmI3CAhNtmtr2Q8n44tlA', 'كل فيديوهات القناة الرسمية', 'محمد حسين يعقوب', 'yqb'),
+ pl('PL7ZS5BFtiPLJ1gYev3dBLg4dz9gCzftnA', 'مدرسة السيرة', 'محمد حسين يعقوب', 'yqb'),
+ pl('PLAS4BS2Mc3oAhmBwziXZVBega4qyHToNn', 'مدارج السالكين', 'محمد حسين يعقوب', 'yqb'),
+ pl('PLV3DoQVJikrHh5fgoiEPBTWwAnSwgJhfM', 'قصة القلوب', 'محمد حسين يعقوب', 'yqb'),
+ pl('PL7ZS5BFtiPLKL1utz_-Ic549EcFzVUUEm', 'ثمر', 'محمد حسين يعقوب', 'yqb'),
+ pl('UUB73u8yh3HJaI9MhYH-Znzg', 'كل فيديوهات القناة الرسمية', 'وجدان العلي', 'wjd'),
+ pl('PLf23n9TTOK4f3q_3chAShLcYQbTF6g8b9', 'أسماء الله الحسنى: 99 حلقة', 'محمد راتب النابلسي', 'nbl'),
+ pl('PLEFA02A9A67BF8704', 'قصص الأنبياء', 'طارق السويدان', 'swd'),
+ pl('PLlaqBa2ksaaKQr0YF-ZAl4C-C6IrJqExq', 'قصص الأنبياء (نسخة أخرى)', 'طارق السويدان', 'swd'),
+ pl('UU5542b_gY_7sj0xKvAok-OQ', 'كل فيديوهات القناة الرسمية', 'بدر المشاري', 'mshr'),
+ pl('PL7HSgRWkJwjwx6AUVWNpu2awR_W3EosfU', 'كأنك تراه: قناة اقرأ', 'بدر المشاري', 'mshr'),
+ pl('PLaMHRz9wc_yMPtfp--JlBRXqK1ztuA4kp', 'قصص الشيخ بدر المشاري', 'بدر المشاري', 'mshr'),
+ pl('UUKEZl-LJ-NIfJbLEV_At1pw', 'كل فيديوهات القناة الاحتياطية', 'أحمد السيد', 'sayd'),
+ pl('PLZmiPrHYOIsQKAjv6rhq5clGlihS1Xlgu', 'السيرة النبوية للمصلحين', 'أحمد السيد', 'sayd'),
+ pl('PL56IcDjrf3YJr__TEOJ2UOv3jCzht1_yc', 'رحلة اليقين', 'إياد قنيبي', 'qnb')];
+const A2 = [
+ yt('sdIeEh0q5Jw', 'قصص الصحابة 1: فضائل الصحابة', 'علاء حامد', 'ala'),
+ yt('lyjIP-KtLbU', 'قصص الصحابة: معاذ بن جبل', 'علاء حامد', 'ala'),
+ yt('1ZvoK0vPW6Q', 'قصص الصحابة: حارثة بن النعمان', 'علاء حامد', 'ala'),
+ yt('rTP-F2IGA_I', 'قصص الصحابة: البراء بن مالك', 'علاء حامد', 'ala'),
+ yt('rNa9mGJQtqw', 'صلاتي غيرت حياتي', 'علاء حامد', 'ala'),
+ yt('LNDcnzc2nyA', 'أبو بكر الصديق الصاحب والخليفة 1', 'راغب السرجاني', 'srg'),
+ yt('gyScYexwZ8o', 'الترتيب النبوي للخلفاء', 'راغب السرجاني', 'srg'),
+ yt('ldq1JTz1d1w', 'تاريخ الإسلام: الدرس 2', 'راغب السرجاني', 'srg'),
+ yt('1U_gIZ7GN_A', 'معركة عين جالوت', 'راغب السرجاني', 'srg'),
+ yt('LH_k5n1btPk', 'أسرار لا حول ولا قوة إلا بالله', 'محمد حسين يعقوب', 'yqb'),
+ yt('Qok7NXqopf0', '4 خطوات تنصرك على نفسك الأمارة', 'أمير منير', 'mnr'),
+ yt('NHnMxQ2UAQY', 'كيف تعيش أحلى رمضان', 'أمير منير', 'mnr'),
+ yt('y5i0RSP8ijE', 'برنامج الحجرة: الطرقة الأولى', 'وجدان العلي', 'wjd'),
+ yt('VLQkX3bo_Gs', 'السيرة النبوية الخالدة 10', 'طارق السويدان', 'swd')];
+const OLD = [...S1, ...S2]; S1.unshift(...A1); S2.unshift(...A2);
+const CT = [['ala', 'علاء حامد'], ['srg', 'راغب السرجاني'], ['shm', 'حازم شومان'], ['msr', 'محمود المصري'], ['yqb', 'محمد حسين يعقوب'], ['mnr', 'أمير منير'], ['wjd', 'وجدان العلي'], ['nbl', 'محمد راتب النابلسي'], ['swd', 'طارق السويدان'], ['mshr', 'بدر المشاري'], ['sayd', 'أحمد السيد'], ['qnb', 'إياد قنيبي'], ['bdr', 'عبد الرزاق البدر'], ['oth', 'محمد بن صالح العثيمين'], ['baz', 'عبد العزيز بن باز'], ['alb', 'محمد ناصر الدين الألباني'], ['fwz', 'صالح الفوزان'], ['abd', 'عبد المحسن العباد البدر'], ['mft', 'عبد العزيز آل الشيخ'], ['sal', 'صالح آل الشيخ'], ['khd', 'عبد الكريم الخضير'], ['shq', 'محمد بن محمد المختار الشنقيطي'], ['osm', 'صالح العصيمي'], ['rhl', 'سليمان الرحيلي'], ['sht', 'سعد الشثري'], ['qsm', 'عبد المحسن القاسم'], ['sbt', 'خالد السبت'], ['msl', 'خالد المصلح'], ['hwn', 'أبو إسحاق الحويني'], ['adw', 'مصطفى العدوي'], ['hsn', 'محمد حسان']];
 /* drawings of prophets or companions, or music: the owner should look before keeping these */
 const WARN = new Set([0,'PLUoIgUB23T9k', 'PLU7rxll0ifb4', 'PLRFpyX9kd6jjdHscDfphMImGRJjkX9dhn', 'PLJYuvfOhJ_3BVz9eQ1vME-_6qpCWgBD-b', 'PLW-NhusZ_1-BzvaDvQJmoVfwQkA8J9gDn', 'PLL2DZEL_hbpc', 'PLPArFAJqkAhE', 'PLax-j3fVT-eMP9zpnT7gaPlLAy1vpIoqj', 'HZjB-E-UcT0', 'F9cWKPKLxpc', 'RAxgVXhDC30', 'qkVWdO3Vx_8', 'tbVxQ3DZHgE', 'XfDEmnYOj0k', 'QB714bjykZA', 'Q9EDw-jhmmg', 'IAWGzeHEZ1U', 'woXAgleJtlQ']);
 window.ATHAR_YTR = { S1, S2, off: () => { try { return JSON.parse(localStorage.getItem('athar.shreview') || '{}') || {}; } catch (e) { return {}; } } };
 const boot = () => { const X = window.__AX; if (!X || !X.SCREENS || !window.ATHAR_LS) return setTimeout(boot, 200); const { esc, num, ic } = X, KEY = 'athar.shreview', BASE = window.ATHAR_LS.base || '';
   let off = {}; try { off = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {} const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(off)); } catch (e) {} }, INF = new Map(); let show = 'all';
-  const n1 = new Map([...S1, ...S2].map((x, i) => [x.k, i + 1]));
+  const n1 = new Map([...OLD, ...A1, ...A2].map((x, i) => [x.k, i + 1]));
   const item = x => `<article class="yr ${off[x.k] ? 'no' : ''}" data-keep data-k="${esc(x.k)}"><button type="button" class="yr-p" data-play aria-label="شاهد: ${esc(x.t)}"><img src="${BASE}/api/yt?k=${encodeURIComponent(x.k)}&img=1" alt="" loading="lazy"><i>${ic('play', 26)}</i>${x.k[0] === 'p' ? `<em>${/^pl:UU/.test(x.k) ? 'القناة كلها' : 'سلسلة'}</em>` : ''}</button><div class="yr-t"><small>${num(n1.get(x.k))}</small><b dir="auto">${esc(x.t)}</b><span dir="auto" data-by>${esc(x.by)}</span><p data-st></p>${WARN.has(x.k.slice(3)) ? '<p class="yr-w">شاهده قبل أن تبقيه: قد يكون فيه رسم لنبي أو صحابي، أو موسيقى.</p>' : ''}</div><div class="yr-a"><button type="button" data-d="0" aria-pressed="${!off[x.k]}">${ic('check', 16)} أبقه</button><button type="button" data-d="1" aria-pressed="${!!off[x.k]}">${ic('close', 16)} احذفه</button></div></article>`;
   const part = (t, L) => `<h2 class="yr-h">${t} <small>${num(L.length)}</small></h2>${CT.map(([c, n]) => { const xs = L.filter(x => x.c === c && (show === 'all' || (show === 'no') === !!off[x.k])); return xs.length ? `<h3>${n} <small>${num(xs.length)}</small><button type="button" class="chip" data-all="${c}|${L === S1 ? 1 : 2}">احذف القسم كله</button></h3><div class="yr-g">${xs.map(item).join('')}</div>` : ''; }).join('')}`;
   const total = () => [...S1, ...S2], count = () => { const no = total().filter(x => off[x.k]).length; return `الباقي ${num(total().length - no)} · المحذوف ${num(no)}`; };
-  const answer = () => { const no = total().filter(x => off[x.k]); return `مراجعة دروس العلماء\nأوافق على الباقي (${total().length - no.length}).\nاحذف (${no.length}): ${no.map(x => n1.get(x.k)).join('، ') || 'لا شيء'}`; };
+  const answer = () => { const no = total().filter(x => off[x.k]).sort((a, b) => n1.get(a.k) - n1.get(b.k)); return `مراجعة دروس العلماء\nأوافق على الباقي (${total().length - no.length}).\nاحذف (${no.length}): ${no.map(x => n1.get(x.k)).join('، ') || 'لا شيء'}`; };
   X.SCREENS.shreview = el => { el.innerHTML = `<div class="scr yrs" dir="rtl" lang="ar" style="padding-bottom:210px">${X.title('دروس العلماء', 'القنوات والسلاسل أولًا، ثم الفيديوهات المفردة')}<p class="note">اضغط الصورة لتشاهد، ثم «احذفه» لما لا تريده. كل شيء محفوظ على جهازك. وفي النهاية اضغط «انسخ قراري» وألصقه في المحادثة.</p><div class="chips" style="margin:12px 0">${[['all', 'الكل'], ['yes', 'الباقي'], ['no', 'المحذوف']].map(([a, b]) => `<button type="button" class="chip ${show === a ? 'on' : ''}" data-f="${a}" aria-pressed="${show === a}">${b}</button>`).join('')}</div>${part('القنوات والسلاسل', S1)}${part('الفيديوهات المفردة', S2)}<div class="yr-b"><span data-n aria-live="polite">${count()}</span><button type="button" class="btn" data-copy>${ic('copy', 17)} انسخ قراري</button></div></div>`;
     const io = new IntersectionObserver(es => es.forEach(async e => { if (!e.isIntersecting) return; const a = e.target; io.unobserve(a); const k = a.dataset.k; let r = INF.get(k); if (!r) { try { r = await (await fetch(BASE + '/api/yt?k=' + encodeURIComponent(k))).json(); INF.set(k, r); } catch (x) { return; } } if (!a.isConnected) return; if (r.ok) { a.querySelector('[data-by]').textContent = 'قناة: ' + r.by; a.querySelector('[data-st]').textContent = r.t; } else if (r.gone) { a.classList.add('bad'); a.querySelector('[data-st]').textContent = 'غير متاح على يوتيوب أو لا يسمح بالتشغيل هنا. لن يُضاف.'; } }), { rootMargin: '300px' }); el.querySelectorAll('.yr').forEach(a => io.observe(a));
     el.onclick = async e => { const g = q => e.target.closest(q), a = g('.yr'); let b; const sync = z => { const k = z.dataset.k, no = !!off[k]; z.classList.toggle('no', no); z.querySelectorAll('[data-d]').forEach(q => q.setAttribute('aria-pressed', String((q.dataset.d === '1') === no))); };
