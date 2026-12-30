@@ -34,3 +34,4 @@ html.th-h :is(.disp,.title h1,.sheet h2,#app h2,#app h3){-webkit-text-stroke:var
 .qtext,.qpage,.gqtxt{-webkit-text-stroke:var(--qstroke,.2px) currentColor}
 .th-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.th-seg button{padding-inline:4px}.th-pv{margin-top:12px;padding:10px;border-radius:14px;border:1px solid var(--line)}
 .th-seg button:nth-child(1){font-weight:400}.th-seg button:nth-child(2){font-weight:600}.th-seg button:nth-child(3){font-weight:700}.th-seg button:nth-child(4){font-weight:700;-webkit-text-stroke:.03em currentColor}
+.mp-gt-in,.mp-goto select{font-size:16px!important}.mp-top,.mp-bot,.mp-scrub,.spread,.spread-pages{touch-action:pan-x pan-y}

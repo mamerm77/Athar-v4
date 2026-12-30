@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.78.0', APP_CACHE=window.ATHAR_CACHE='v272', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.79.0', APP_CACHE=window.ATHAR_CACHE='v273', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -2718,7 +2718,7 @@ SCREENS.printed=(el,p)=>{ if(ayPageFirst('printed',el,p)) return;
   /* an ayah asked for by name: its lines are marked on the printed page until the page is touched, or for ten seconds */
   window.__printedMark=(s,v)=>{ let n=0; const p0=pg, go2=()=>{ if(cur.r!=='printed'||!document.contains(img)||pg!==p0||n++>40) return; if(!window.MUSHAF_META||(KD()==='green'&&!window.TAYIBA_GEOM)){ meta().catch(()=>{}); return void setTimeout(go2,250); } if(KD()!=='warsh'&&!window.__mpGeom){ mpGeom().catch(()=>{}); return void setTimeout(go2,250); } if(!img.naturalWidth||!(mqBoxes(KD(),pg,s,v)||[]).length) return void setTimeout(go2,250);
     const T0={kind:KD(),img,page:()=>pg,s,v}; mqSel(T0); const off=()=>{ document.removeEventListener('pointerdown',off,true); clearTimeout(tm); if(MQ.sel===T0) mqSel(null); }, tm=setTimeout(off,10000); setTimeout(()=>document.addEventListener('pointerdown',off,true),300); }; go2(); };
-  img.onload=()=>{ hzDraw(); printedReciteDraw(); }; window.onresize=()=>{ if(cur.r==='printed'){ hzDraw(); printedReciteDraw(); } };
+  img.onload=()=>{ hzDraw(); printedReciteDraw(); }; window.onresize=()=>{ if(cur.r==='printed'){ if(Z.s!==1) applyZ(); hzDraw(); printedReciteDraw(); } };
   const scReadout=n=>{ const s=pageSurah(n), j=pageJuz(n), sLbl=(D&&D[s-1])?(rtl()?D[s-1][0]:D[s-1][1]):sfb(s); return `${L('ص ','p.')}${num(n)} · ${sLbl} · ${L('ج ','Juz ')}${num(j)}`; };
   let curAyah=(p.s>=1&&p.v>=1)?{s:+p.s,v:+p.v}:null;
   const onPageNoMeta=(s,n)=>s>=1&&s<=114&&MP_SURAH[s-1]<=n&&(s===114||MP_SURAH[s]>=n);
@@ -2736,13 +2736,13 @@ SCREENS.printed=(el,p)=>{ if(ayPageFirst('printed',el,p)) return;
     const ab=$('[data-ayah-btn]',el);
     if(ab&&curAyah){ ab.textContent=`${L('آية','Ayah')} ${num(curAyah.s)}:${num(curAyah.v)}`; ab.setAttribute('aria-label',`${L('خيارات الآية','Ayah actions')} ${curAyah.s}:${curAyah.v}`); }
   };
-  const show=(n,dir=0,hint=null,init=false)=>{ if(!init&&!MQ.auto) MQ.man=Date.now(); const prevPg=pg; pg=Math.max(1,Math.min(604,n)); HZ.rev=0; clearTimeout(window.__rdT); const pp=pg; window.__rdT=setTimeout(()=>{ if(cur.r==='printed'&&pg===pp) markRead(pp); },8000); if(window.__mpZ&&!S.mushafWordsMax) window.__mpZ(); const ed=mMeta.riw; if(W) S.pageW=pg; else S.page=pg; const pa=resolvePageAyah(pg,hint||(pg===prevPg?curAyah:null)); curAyah=pa; posSet(pa.s,pa.v,ed,pg); S.readView='printed'; S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save();
+  const show=(n,dir=0,hint=null,init=false)=>{ if(!init&&!MQ.auto) MQ.man=Date.now(); const prevPg=pg; pg=Math.max(1,Math.min(604,n)); HZ.rev=0; clearTimeout(window.__rdT); const pp=pg; window.__rdT=setTimeout(()=>{ if(cur.r==='printed'&&pg===pp) markRead(pp); },8000); if(!init) toBase(false); /* a new page always opens in the view the reader had before pinching */ const ed=mMeta.riw; if(W) S.pageW=pg; else S.page=pg; const pa=resolvePageAyah(pg,hint||(pg===prevPg?curAyah:null)); curAyah=pa; posSet(pa.s,pa.v,ed,pg); S.readView='printed'; S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save();
     cur.p=Object.assign({},cur.p,{page:pg,copy:copyId,s:pa.s,v:pa.v}); if(HP) cur.p.pack='hafs-printed'; else delete cur.p.pack;
     try{ history.replaceState({r:'printed',p:cur.p,n:hist.length},'',formatHash('printed',cur.p)); }catch(e){}
     const s=pageSurah(pg), j=pageJuz(pg); $('[data-h]',el).textContent=`${(D&&D[s-1])?D[s-1][0]:sfb(s)} · ${L('الجزء ','Juz ')}${num(j)}`; $('[data-s]',el).textContent=`${mMeta.name()} · ${T('page',{n:num(pg)})}`; const rg=$('[data-r]',el); rg.value=pg; rg.setAttribute('aria-label',T('page',{n:num(pg)})); const sci=$('[data-sc-info]',el); if(sci) sci.textContent=scReadout(pg); const gtn=$('[data-gt-num]',el); if(gtn) gtn.value=pg; { const fo=$('[data-folio]',el); if(fo){ const od=pg%2===1; fo.textContent=num(pg); fo.dataset.folioSide=od?'right':'left'; fo.style.right=od?'14px':'auto'; fo.style.left=od?'auto':'14px'; } } updateAyahBtn();
     const prEd=mMeta.riw, prOn=bmHasPage(pg,prEd)||bmHasAyah(pa.s,pa.v);
     $('[data-bm]',el).classList.toggle('on',prOn); $('[data-bm]',el).setAttribute('aria-pressed',String(prOn)); hzl.innerHTML='';
-    if(dir&&!prefersReducedMotion()){ const zs=S.mushafWordsMax?` scale(${typeof WORDS_MAX_Z==='number'?WORDS_MAX_Z:1.32})`:''; const axis=S.pageSwipeDir==='v'?'Y':'X'; box.style.transition='none'; box.style.transform=`translate${axis}(${-dir*45}%)${zs}`; box.style.opacity='0'; requestAnimationFrame(()=>{ box.style.transition=''; box.style.transform=zs?`translate(0px,0px)${zs}`:''; box.style.opacity='1'; setTimeout(hzDraw,260); }); }
+    if(dir&&!prefersReducedMotion()){ const zs=Z.s!==1?` scale(${Z.s})`:''; const axis=S.pageSwipeDir==='v'?'Y':'X'; box.style.transition='none'; box.style.transform=`translate${axis}(${-dir*45}%)${zs}`; box.style.opacity='0'; requestAnimationFrame(()=>{ box.style.transition=''; box.style.transform=zs?`translate(0px,0px)${zs}`:''; box.style.opacity='1'; setTimeout(hzDraw,260); }); }
     const cl=CL(); root.classList.toggle('mp-clear',cl); (cl?clrURL(copyId,pg):HP?hafsPackURL(pg,!!S.mushafWordsMax):W?warshPackURL(pg,!!S.mushafWordsMax):mpURL(pg)).then(u=>{ if((W?S.pageW:S.page)===pg&&CL()===cl){ img.style.mixBlendMode=cl&&!dark?'multiply':'';  img.decoding='async'; img.src=u; try{ let sn=1; MP_SURAH.forEach((st,i)=>{ if(st<=pg) sn=i+1; }); img.alt=L(`صفحة المصحف ${num(pg)}، سورة ${D[sn-1][0]}`,`Mushaf page ${pg}, ${SNM(D[sn-1])}`); }catch(e){ img.alt=L(`صفحة المصحف ${num(pg)}`,`Mushaf page ${pg}`); } } }).catch(()=>{ if((W?S.pageW:S.page)!==pg) return; img.removeAttribute('src'); if(HP&&cur.r==='printed') pageMissing(pg,()=>show(pg,0,curAyah,true)); else toast(T('err')); });
     if(cl) [pg+1,pg-1].forEach(x=>{ if(x>2&&x<=604) clrURL(copyId,x).catch(()=>{}); }); else if(HP) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) hafsPackURL(x).catch(()=>{}); }); else if(W) [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) warshPackURL(x).catch(()=>{}); }); else [pg+1,pg-1].forEach(x=>{ if(x>=1&&x<=604) mpChunk(Math.floor((x-1)/20)).catch(()=>{}); }); };
   meta().then(()=>{ if(cur.r==='printed'&&el.isConnected){ const pa=resolvePageAyah(pg,curAyah); curAyah=pa; posSet(pa.s,pa.v,mMeta.riw,pg); S.last={page:pg,s:pa.s,v:pa.v,copy:copyId,view:'printed'}; save(); updateAyahBtn(); bmSyncDOM(pa.s,pa.v,pg,mMeta.riw); hzDraw(); } }); show(pg,0,curAyah,true);
@@ -2753,6 +2753,10 @@ SCREENS.printed=(el,p)=>{ if(ayPageFirst('printed',el,p)) return;
     let zc=document.getElementById('mp-zpct'); if(!zc){ zc=document.createElement('div'); zc.id='mp-zpct'; zc.setAttribute('aria-live','polite'); zc.style.cssText='position:fixed;z-index:19;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 64px);padding:4px 12px;border-radius:999px;background:rgba(15,35,28,.88);color:#f3e6c4;font:700 12px system-ui;pointer-events:none;transition:opacity .25s'; document.body.appendChild(zc); } zc.textContent=Math.round(Z.s*100)+'%'; zc.style.opacity='1'; clearTimeout(window.__zpctT); window.__zpctT=setTimeout(()=>{ if(zc.isConnected) zc.style.opacity='0'; },1100);
     if((HP||W)&&!CL()){ const fn=HP?hafsPackURL:warshPackURL, wantHi=Z.s>1.15||!!S.mushafWordsMax||getZoomMode()===2, backDef=Z.s<=1.05&&!S.mushafWordsMax&&getZoomMode()!==2; if(wantHi&&!img._hpHi){ img._hpHi=true; fn(pg,true).then(u=>{ if((W?S.pageW:S.page)===pg&&(Z.s>1.15||S.mushafWordsMax||getZoomMode()===2)) img.src=u; }).catch(()=>{ img._hpHi=false; }); } else if(backDef&&img._hpHi){ img._hpHi=false; fn(pg,false).then(u=>{ if((W?S.pageW:S.page)===pg&&Z.s<=1.05&&!S.mushafWordsMax&&getZoomMode()!==2) img.src=u; }).catch(()=>{}); } } };
   const WORDS_MAX_Z=1.32;
+  /* the three views and their own scale; a pinch or a drag is only a visit, toBase() brings the page back to the view it was in */
+  const baseS=()=>{ const m=getZoomMode(); return m===2?WORDS_MAX_Z:m===1||CL()?1:0.90; };
+  const visiting=()=>Math.abs(Z.s-baseS())>.03;
+  const toBase=anim=>{ if(!visiting()&&!Z.x&&!Z.y) return; Z.s=baseS(); Z.x=0; Z.y=0; applyZ(anim); setTimeout(()=>{ hzDraw(); printedReciteDraw(); },anim?240:30); };
   const getZoomMode=()=>[0,1,2].includes(S.mushafZoomMode)?S.mushafZoomMode:(S.mushafWordsMax?2:0);
   const applyZoomMode=(mode,anim)=>{
     mode=((mode%3)+3)%3;
@@ -2773,7 +2777,7 @@ SCREENS.printed=(el,p)=>{ if(ayPageFirst('printed',el,p)) return;
     let tm=0, dn=null; const peek=ms=>{ clearTimeout(tm); b.classList.remove('gone'); tm=setTimeout(()=>{ if(document.activeElement!==b||!b.matches(':focus-visible')) b.classList.add('gone'); },ms); }; b._peek=peek; peek(1000);
     if(!root._xzTap){ root._xzTap=1; root.addEventListener('pointerdown',e=>{ dn=[e.clientX,e.clientY,Date.now()]; },true); root.addEventListener('pointerup',e=>{ const x=root.querySelector('[data-exit-zoom]'); if(x&&dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<12&&Date.now()-dn[2]<500) x._peek(3000); },true); } };
   const applyWordsMax=(on,anim)=>applyZoomMode(on?2:0,anim);
-  const resetZ=()=>{ applyZoomMode(0,false); };
+  const resetZ=()=>toBase(true);
   applyZoomMode(getZoomMode(),false);
   st.style.touchAction='none';
   if(HP&&!window.__mpGeom) mpGeom().then(()=>{ if(HZ.on) hzDraw(); }).catch(()=>{});
@@ -2784,34 +2788,34 @@ SCREENS.printed=(el,p)=>{ if(ayPageFirst('printed',el,p)) return;
     curAyah=pa;
     ayahSheet(pa.s,pa.v,{press:{get kind(){ return KD(); },img,page:()=>pg,shift:box.querySelector('.pg')},fromPrinted:true,pg,copyId,onSelect:(ns,nv)=>{ curAyah={s:ns,v:nv}; posSet(ns,nv,mMeta.riw,pg); S.last={page:pg,s:ns,v:nv,copy:copyId,view:'printed'}; save(); updateAyahBtn(); bmSyncDOM(ns,nv,pg,mMeta.riw); }});
   };
-  st.addEventListener('pointerdown',e=>{ try{ st.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,[e.clientX,e.clientY]);
+  st.addEventListener('pointerdown',e=>{ if(e.isPrimary){ pts.clear(); g=null; } /* a finger the phone never reported as lifted must not turn the next touch into a pinch */ try{ st.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===2){ const [a,b]=[...pts.values()]; g={pinch:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,s0:Z.s,x0:Z.x,y0:Z.y,m0:[(a[0]+b[0])/2,(a[1]+b[1])/2],browseTriggered:false}; }
     else if(pts.size===1){ g={pinch:false,sx:e.clientX,sy:e.clientY,x0:Z.x,y0:Z.y,t:Date.now(),moved:false}; const gg=g; clearTimeout(st._lp); st._lp=setTimeout(()=>{ if(g!==gg||gg.moved||pts.size!==1) return; gg.lp=true; hapt([15,30,15]); if(HZ.on&&!W){ const pa=mqHit(KD(),pg,img,gg.sx,gg.sy)||resolvePageAyah(pg,curAyah); tagSheet(pa.s,pa.v,hzDraw); } else openPrintedAyah(gg.sx,gg.sy); },520); } else clearTimeout(st._lp); });
   st.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)||!g) return; pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(g.pinch&&pts.size>=2){ const [a,b]=[...pts.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]), m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
       if(g.s0<=1.01&&d/g.d0<0.72&&!g.browseTriggered){ g.browseTriggered=true; hapt(10); openPrintedIndex(pg,target=>show(target),{tab:'browse',copyId}); return; }
-      Z.s=Math.max(1,Math.min(4,g.s0*d/g.d0)); Z.x=g.x0+(m[0]-g.m0[0]); Z.y=g.y0+(m[1]-g.m0[1]); applyZ(); hzl.innerHTML=''; }
+      const lo=Math.min(1,baseS()), q=box.parentNode.getBoundingClientRect(), cx=q.left+q.width/2, cy=q.top+q.height/2; Z.s=Math.max(lo,Math.min(4,g.s0*d/g.d0)); const k=Z.s/g.s0; /* the place between the fingers stays between the fingers */ Z.x=m[0]-cx-(g.m0[0]-cx-g.x0)*k; Z.y=m[1]-cy-(g.m0[1]-cy-g.y0)*k; applyZ(); hzl.innerHTML=''; }
     else if(!g.pinch){ const dx=e.clientX-g.sx, dy=e.clientY-g.sy; if(Math.abs(dx)>14||Math.abs(dy)>14){ g.moved=true; clearTimeout(st._lp); } if(Z.s>1){ Z.x=g.x0+dx; Z.y=g.y0+dy; applyZ(); hzl.innerHTML=''; } } });
   const up=e=>{ clearTimeout(st._lp); if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if(!g) return; if(g.lp){ g=null; return; }
-    if(g.pinch){ if(pts.size===0){ if(Z.s<1.05) resetZ(); g=null; setTimeout(hzDraw,60); } return; }
+    if(g.pinch){ if(pts.size===0){ if(Z.s<baseS()+.06) resetZ(); g=null; setTimeout(hzDraw,60); } return; }
     const dx=e.clientX-g.sx, dy=e.clientY-g.sy, quick=Date.now()-g.t<350; const was=g; g=null;
     if(Z.s>1){
       const hor=Math.abs(dx)>=Math.abs(dy), swiped=Math.max(Math.abs(dx),Math.abs(dy))>50, swipeDir=hor?(dx>0?1:-1):(dy<0?1:-1);
       if(S.mushafWordsMax&&Math.abs(Z.s-WORDS_MAX_Z)<0.05&&swiped){ hapt(8); show(pg+swipeDir,swipeDir); if(!root.classList.contains('chrome-off')) chrome(false); return; }
-      if(!was.moved&&quick&&Date.now()-lastTap<300){ lastTap=0; cyc(); } else if(!was.moved&&Date.now()-was.t<500){ lastTap=Date.now(); st._wasOn=!root.classList.contains('chrome-off'); chrome(!st._wasOn); } else lastTap=Date.now();
+      if(!was.moved&&quick&&Date.now()-lastTap<300){ lastTap=0; if(visiting()){ chrome(!!st._wasOn); toBase(true); } else cyc(); } else if(!was.moved&&Date.now()-was.t<500){ lastTap=Date.now(); st._wasOn=!root.classList.contains('chrome-off'); chrome(!st._wasOn); } else lastTap=Date.now();
       setTimeout(hzDraw,60); return;
     }
     const hor=Math.abs(dx)>=Math.abs(dy), swiped=Math.max(Math.abs(dx),Math.abs(dy))>50, swipeDir=hor?(dx>0?1:-1):(dy<0?1:-1);
     if(swiped){ hapt(8); show(pg+swipeDir,swipeDir); if(!root.classList.contains('chrome-off')) chrome(false); return; }
     if(!was.moved&&Date.now()-was.t<500){ if(Date.now()-lastTap<300){ lastTap=0; cyc(); }
       else { lastTap=Date.now(); st._wasOn=!root.classList.contains('chrome-off'); chrome(!st._wasOn); } } };
-  window.__mpZ=()=>{ if(Z.s>1) resetZ(); };
-  st.addEventListener('pointerup',up); st.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); g=null; });
+  window.__mpZ=()=>toBase(false);
+  st.addEventListener('pointerup',up); st.addEventListener('pointercancel',e=>{ clearTimeout(st._lp); pts.delete(e.pointerId); g=null; if(!pts.size&&Z.s<baseS()+.06) toBase(true); });
   st.addEventListener('wheel',e=>{ if(!e.ctrlKey) return; e.preventDefault(); Z.s=Math.max(1,Math.min(4,Z.s*(e.deltaY<0?1.1:.9))); applyZ(); setTimeout(hzDraw,60); },{passive:false});
   const rgEl=$('[data-r]',el), sciEl=$('[data-sc-info]',el), gtnEl=$('[data-gt-num]',el), gtgEl=$('[data-gt-go]',el);
   rgEl.oninput=e=>{ const v=Math.max(1,Math.min(604,+e.target.value||1)); if(sciEl) sciEl.textContent=scReadout(v); if(gtnEl) gtnEl.value=v; };
-  rgEl.onchange=e=>show(+e.target.value);
-  const goNum=()=>{ const v=parseInt(gtnEl.value,10); if(!Number.isInteger(v)||v<1||v>604){ toast(L('أدخل رقم صفحة بين ١ و ٦٠٤','Enter a page number from 1 to 604')); gtnEl.value=pg; return; } show(v); };
+  rgEl.onchange=e=>{ show(+e.target.value); rgEl.blur(); };
+  const goNum=()=>{ const v=parseInt(gtnEl.value,10); gtnEl.blur(); /* the keyboard leaves and the page is whole again */ if(!Number.isInteger(v)||v<1||v>604){ toast(L('أدخل رقم صفحة بين ١ و ٦٠٤','Enter a page number from 1 to 604')); gtnEl.value=pg; return; } show(v); };
   if(gtgEl) gtgEl.onclick=goNum;
   if(gtnEl) gtnEl.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); goNum(); } };
   const ayBtn=$('[data-ayah-btn]',el); if(ayBtn) ayBtn.onclick=()=>openPrintedAyah();
@@ -4368,7 +4372,7 @@ function gqReaderOld(el,p){ const G=GQ(), c=G.copies[G.cur], W=c.riw==='W'; let 
   const turnTo=(dir,dx)=>{ const n=pg+dir; if(n<1||n>604){ top.style.transition='transform .25s'; top.style.transform=''; return; } load(n,ui); const Wd=st.clientWidth;
     top.style.transformOrigin=dir>0?'left center':'right center'; top.style.transition='transform .32s ease-out'; top.style.transform=`translateX(${dir>0?Wd:-Wd}px) rotateY(${dir>0?-25:25}deg)`; shade.style.opacity=.8; hapt(8);
     setTimeout(()=>{ top.style.transition='none'; top.style.transform=''; shade.style.opacity=0; show(n); },330); };
-  st.addEventListener('pointerdown',e=>{ try{ st.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,[e.clientX,e.clientY]);
+  st.addEventListener('pointerdown',e=>{ if(e.isPrimary){ pts.clear(); g=null; } try{ st.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===2){ const [a,b]=[...pts.values()]; g={pinch:1,d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,s0:Z.s}; } else if(pts.size===1){ g={sx:e.clientX,sy:e.clientY,x0:Z.x,y0:Z.y,t:Date.now()}; const gg=g; clearTimeout(st._lp); if(!W) st._lp=setTimeout(()=>{ if(g===gg&&!gg.moved){ gg.lp=1; gqAyahAt(pg,e.clientX,e.clientY,img); } },520); } });
   st.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)||!g) return; pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(g.pinch&&pts.size>=2){ const [a,b]=[...pts.values()]; Z.s=Math.max(1,Math.min(4,g.s0*Math.hypot(a[0]-b[0],a[1]-b[1])/g.d0)); applyZ(); return; }

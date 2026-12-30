@@ -304,7 +304,7 @@ function open(ctx,at){
     box.addEventListener('click',e=>{ if(eat&&Date.now()-eat<1500){ eat=0; e.stopPropagation(); e.preventDefault(); } },true); box.addEventListener('contextmenu',e=>{ if(find(e.target)) e.preventDefault(); }); }
   holdable(root,x=>{ const n=x.closest&&x.closest('.qtv[data-k],[data-list] [data-k]'); return n&&!x.closest('button.qtb')?n.getAttribute('data-k').split(':').map(Number):null; },()=>{ g=null; pts.clear(); if(A.playing){ A.el.pause(); A.playing=false; paint(); } });
   const pts=new Map(); let g=null;
-  host.addEventListener('pointerdown',e=>{ if(e.button>0) return; try{ host.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  host.addEventListener('pointerdown',e=>{ if(e.button>0) return; if(e.isPrimary){ pts.clear(); g=null; } try{ host.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pts.size===2){ const [a,b]=[...pts.values()]; g={pinch:true,d0:Math.hypot(a.x-b.x,a.y-b.y)||1,z0:st.z,moved:true}; }
     else if(pts.size===1) g={pinch:false,sx:e.clientX,sy:e.clientY,ox0:st.ox,oy0:st.oy,t:Date.now(),moved:false,target:e.target}; });
   host.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)||!g) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});

@@ -176,7 +176,7 @@
     { id: 'courses', route: 'courses', ar: 'الدورات', en: 'Courses', icn: '•', cat: 'learn', sec: 'learn', syn: 'courses courses الدورات', treeOnly: true },
     { id: 'names', route: 'names', ar: 'أسماء الله الحسنى', en: '99 Names', icn: '•', cat: 'learn', sec: 'learn', syn: 'names 99 names أسماء الله الحسنى', treeOnly: true },
     { id: 'stories', route: 'stories', ar: 'القصص', en: 'Stories', icn: '•', cat: 'learn', sec: 'learn', syn: 'stories stories القصص', treeOnly: true },
-    { id: 'watch', route: 'watch', ar: 'المشاهدة', en: 'Watch', icn: '•', cat: 'learn', sec: 'learn', syn: 'watch watch المشاهدة', treeOnly: true },
+    { id: 'watch', route: 'lessons', ar: 'الدروس المرئية والصوتية', en: 'Video & Audio Lessons', icn: '•', cat: 'learn', sec: 'learn', syn: 'watch lessons video audio hadith seerah khutbah youtube المشاهدة دروس فيديو خطب سيرة حديث محاضرات', treeOnly: true },
     { id: 'atrace', route: 'atrace', ar: 'أثر التقدّم', en: 'Progress Trace', icn: '•', cat: 'community', sec: 'community', syn: 'atrace progress trace أثر التقدّم', treeOnly: true },
     { id: 'badges', route: 'badges', ar: 'الأوسمة', en: 'Badges', icn: '•', cat: 'community', sec: 'community', syn: 'badges badges الأوسمة', treeOnly: true },
     { id: 'boards', route: 'boards', ar: 'لوحات الصدارة', en: 'Leaderboards', icn: '•', cat: 'community', sec: 'community', syn: 'boards leaderboards لوحات الصدارة', treeOnly: true },
