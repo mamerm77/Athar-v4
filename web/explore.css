@@ -15,3 +15,6 @@
 .xp :is(button,.pp):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(min-width:760px){.xp-bg{grid-template-columns:2fr 1fr 1fr}.xp-b.w:not(.in){grid-column:auto}.xp-b{height:150px}}
 @media(prefers-reduced-motion:reduce){.xp *{transition:none!important}}
+.hb-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}.hb-g>button{padding:10px 8px 12px!important;text-align:center!important;display:grid;justify-items:center;align-content:start;gap:3px;border-radius:20px}.hb-g .cv{width:min(100%,92px)!important;height:auto!important;aspect-ratio:.72;margin:0 0 6px!important;float:none!important}.hb-g b{font-size:14.5px;line-height:1.45}.hb-c{display:flex!important;align-items:center;gap:14px;width:100%;text-align:start!important;margin:14px 0 0!important}.hb-c .cv{flex:none;width:64px!important;height:auto!important;aspect-ratio:.72;margin:0!important;float:none!important}.hb-c b{display:block;font-size:18px;line-height:1.45}.hb-c small{font-size:14px;color:var(--ink2);line-height:1.5}
+/* with Arabic alone chosen, the verse is not written a second time where a translation would stand */
+[data-dup]{display:none!important}

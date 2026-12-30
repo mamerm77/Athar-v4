@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.81.0', APP_CACHE=window.ATHAR_CACHE='v275', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.82.0', APP_CACHE=window.ATHAR_CACHE='v276', APP_BUILD='233', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -3385,7 +3385,7 @@ const trT=(s,v)=>{ const k=trKey(); if(k==='ar') return D[s-1][4][v-1][0]; retur
 /* in Arabic the second line under an ayah is the short Muyassar tafsir, not the ayah again; a surah's opening notes stay in the tafsir card */
 let MYS; const mysLoad=()=>loadScript('tafsir-muyassar.js').then(()=>{ MYS=TAFSIR.muyassar||null; }).catch(()=>{ MYS=null; });
 const mysT=(s,v)=>{ const t=String((MYS&&MYS[s-1]&&MYS[s-1][v-1])||''); if(v>1) return t; const b=t.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('•')&&x!=='تسمية السورة'&&x!=='من مقاصد السورة'&&x!=='[التفسير]').join(' '); return b||t; };
-const trAttr=()=>{ const k=trKey(), l=k==='ar'?'ar':k==='en'||!TRL[k]?'en':k.slice(0,2); return l==='ur'?'dir="rtl" lang="ur" class="urdu"':l==='ar'?'dir="rtl" lang="ar"':`dir="ltr" lang="${l}"`; };
+const trAttr=()=>{ const k=trKey(), l=k==='ar'?'ar':k==='en'||!TRL[k]?'en':k.slice(0,2); return l==='ur'?'dir="rtl" lang="ur" class="urdu"':l==='ar'?'dir="rtl" lang="ar" data-dup':`dir="ltr" lang="${l}"`; };
 /* library loader (worker + cache), reused from v61 */
 const LIBC={}; let LIBW=null,LIBN=0; const LIBP={};
 function libW(){ if(LIBW!==null) return LIBW; try{ LIBW=new Worker('lib-worker.js'); LIBW.onmessage=e=>{ const r=LIBP[e.data.id]; if(!r) return; delete LIBP[e.data.id]; e.data.err?r[1](e.data.err):r[0](e.data.ok); }; LIBW.onerror=()=>{ LIBW=false; }; }catch(e){ LIBW=false; } return LIBW; }
@@ -4196,7 +4196,10 @@ SCREENS.library=(el,p)=>{ el.innerHTML=`<div class="scr">${title(T('library'),''
       qEl.oninput=()=>{ clrBtn.style.display=qEl.value.trim()?'':'none'; };
       qEl.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); runSearch(); } };
       goBtn.onclick=runSearch; clrBtn.onclick=clearSearch; return; }
-    const sec=C.secs.find(x=>x[0]===p.sid); libChunk(`lib/hd/${p.col}/${sec[3]}.json`).then(ch=>{ const rows=ch[p.sid]||[]; let shown=20; const draw=()=>{ LST.innerHTML=`<div class="eyebrow" style="margin:0 4px 10px">${esc(C.en)} · ${esc(sec[1])}</div>`+rows.slice(0,shown).map(hdCard).join('')+(shown<rows.length?`<button class="btn s2 w" data-more>${T('hd_more')}</button>`:''); $('[data-more]',LST)&&($('[data-more]',LST).onclick=()=>{ shown+=20; draw(); }); }; draw(); }).catch(()=>LST.innerHTML=`<p class="note">${T('err')}</p>`);
+    const sec=C.secs.find(x=>x[0]===p.sid); libChunk(`lib/hd/${p.col}/${sec[3]}.json`).then(ch=>{ const rows=ch[p.sid]||[], at0=Math.max(0,Math.min(rows.length-1,p.at|0)); let shown=Math.max(20,Math.ceil((at0+1)/20)*20); const draw=()=>{ LST.innerHTML=`<div class="eyebrow" style="margin:0 4px 10px">${esc(C.en)} · ${esc(sec[1])}</div>`+rows.slice(0,shown).map(hdCard).join('')+(shown<rows.length?`<button class="btn s2 w" data-more>${T('hd_more')}</button>`:''); $('[data-more]',LST)&&($('[data-more]',LST).onclick=()=>{ shown+=20; draw(); }); }; draw();
+      /* the last hadith read is kept on this device, for "Continue reading" */
+      const ap=document.querySelector('#app'), cards=()=>[...LST.querySelectorAll('.card')], keep=i=>{ S.hdAt={col:p.col,sid:p.sid,at:i,n:rows[i]?rows[i][0]:'',of:rows.length}; save(); }; keep(at0); if(at0) requestAnimationFrame(()=>{ const c=cards()[at0]; c&&c.scrollIntoView({block:'start'}); });
+      let kt=0; const on=()=>{ if(!LST.isConnected){ ap.removeEventListener('scroll',on); return; } clearTimeout(kt); kt=setTimeout(()=>{ if(!LST.isConnected) return; const i=cards().findIndex(c=>c.getBoundingClientRect().bottom>150); if(i>=0) keep(i); },300); }; ap.addEventListener('scroll',on,{passive:true}); }).catch(()=>LST.innerHTML=`<p class="note">${T('err')}</p>`);
   }).catch(()=>{ LST.innerHTML=`${T('err')}`; }); };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-hcard]'); if(!b) return; const c=b.closest('.card'); const ar=c.querySelector('p.ar').textContent, en=(c.querySelector('p.mut')||{}).textContent||''; shareCard({ar:ar.length>420?ar.slice(0,420)+'…':ar,en:en.length>300?en.slice(0,300)+'…':en,ref:(cur.p.col||'')+' · #'+c.querySelector('.tag').textContent.replace('#','')}); });
 function hdCard(r){ const [n,ar,en,gr]=r; return `<div class="card"><div class="between"><span class="tag">#${num(n)}</span><span><button class="ib" style="width:36px;height:36px" data-hcard aria-label="${T('share')}">${ic('image',16)}</button> <button class="ib" style="width:36px;height:36px" data-cpcard aria-label="${T('copy')}">${ic('copy',16)}</button></span></div><p class="ar" style="font-size:19px;line-height:1.95;margin:8px 0;white-space:pre-line">${esc(ar)}</p>${en&&(ENT()||!ar)?`<p style="font-size:14px;line-height:1.6" class="mut">${esc(en)}</p>`:''}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${(gr||[]).length?gr.map(g=>`<span class="tag">${esc(g[1])} · ${esc(g[0])}</span>`).join(''):`<span class="note">${T('nogr')}</span>`}</div></div>`; }
@@ -5762,7 +5765,7 @@ function shareText(k,t){ const e=encodeURIComponent(t), U={wa:'https://wa.me/?te
   const CP=window.Capacitor&&window.Capacitor.Plugins; if(k==='sys'&&CP&&CP.Share){ CP.Share.share({text:t}).catch(()=>{}); return; } if(k==='sys'&&navigator.share){ navigator.share({text:t}).catch(()=>{}); return; }
   if(U[k]) window.open(U[k],'_blank','noopener'); }
 /* an ayah with its tafsir, from anywhere */
-async function shareAyah(s,v,withTf){ const D=window.QURAN_DATA, a=D&&D[s-1]&&D[s-1][4][v-1]; if(!a) return; const o={ar:a[0],en:typeof trT==='function'?trT(s,v):(a[1]||''),ref:`${SNM(D[s-1])} ${s}:${v}`};
+async function shareAyah(s,v,withTf){ const D=window.QURAN_DATA, a=D&&D[s-1]&&D[s-1][4][v-1]; if(!a) return; const o={ar:a[0],en:!ENT()?'':typeof trT==='function'?trT(s,v):(a[1]||''),ref:`${SNM(D[s-1])} ${s}:${v}`};
   try{ const k=S.tf; if(k&&typeof tfText==='function'){ o.tf=await tfText(k,s,v); const b=(typeof TF_OLD!=='undefined'&&TF_OLD[k])||(window.LIB_INDEX&&LIB_INDEX.tf&&LIB_INDEX.tf[k]&&[LIB_INDEX.tf[k].ar,LIB_INDEX.tf[k].en]); o.tfName=b?(rtl()?b[0]:b[1]):L('التفسير','Tafsir'); o.tfOn=!!withTf; } }catch(e){}
   shareCard(o); }
 window.ATHAR_SHARE={card:o=>shareCard(o),ayah:shareAyah,text:shareText};
