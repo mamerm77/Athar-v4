@@ -13,7 +13,7 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v279';
+const CACHE_NAME = 'athar-v4-shell-v280';
 const RUNTIME_CACHE = 'athar-v4-runtime-v268';
 const WARM_CACHE = 'athar-v4-warm-v268';
 const MAX_RUNTIME_ENTRIES = 200;
