@@ -4,8 +4,7 @@
 (() => { 'use strict';
 const boot = () => { const X = window.__AX; if (!X || !X.SCREENS || !X.P280 || !window.ATHAR_LS || !window.ATHAR_XP) return setTimeout(boot, 200);
 const { L, esc, num, ic } = X, S = () => X.S, $ = (q, r) => r.querySelector(q);
-/* on the review preview the proposed list stands in for the approved one */
-const vids = c => { const R = window.ATHAR_YTR, off = R && R.off ? R.off() : {}; return (R ? [...R.S1, ...R.S2] : window.ATHAR_YT || []).filter(x => x.c === c && !off[x.k]); };
+const vids = c => (window.ATHAR_YT || []).filter(x => x.c === c);
 const nm = t => S().lang === 'ar' ? t : t.replace(/\s*\(بالإنجليزية\)/, ''), REG = new Map();
 const card = x => { REG.set(x.k, x); return `<button type="button" class="vc" data-keep data-v="${esc(x.k)}"><span class="vc-p">${window.ATHAR_LS.pic(x.k)}<i>${ic('play', 22)}</i>${x.k[0] === 'p' ? `<em>${L('سلسلة', 'Series')}</em>` : ''}</span><b dir="auto">${esc(nm(x.t))}</b>${x.by ? `<small dir="auto">${esc(x.by)}</small>` : ''}</button>`; };
 const shelf = (t, c) => { const v = vids(c).sort((a, b) => (a.k[0] === 'p' ? 0 : 1) - (b.k[0] === 'p' ? 0 : 1)); return v.length ? `<h2>${t}</h2><div class="vc-g">${v.map(card).join('')}</div>` : ''; };

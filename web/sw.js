@@ -56,6 +56,7 @@ const CORE_ASSETS = [
   './view-guard.js',
   './explore.js',
   './discover.js',
+  './yt-list.js',
   './explore.css',
   './lessons.js',
   './lessons.css',
