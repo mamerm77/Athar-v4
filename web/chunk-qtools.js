@@ -29,24 +29,24 @@ SCREENS.tajweed=el=>{ el.innerHTML=`<div class="scr">${title(T('tj_title'))}<p c
       <p class="note">${T('tj_draft')} ${T('tj_src')}</p></div>`;
     $('[data-tjon]',el).onchange=e=>{ S.tj=e.target.checked; save(); toast(T('saved')); };
     el.onclick=e=>{ const b=e.target.closest('[data-pl]'); if(!b) return; const [s1,v1]=b.dataset.pl.split(':').map(Number); AU=AU||new Audio(); audioSrc(s1,v1).then(u=>{ AU.src=u; AU.play().catch(()=>toast(T('err'))); }); }; }).catch(()=>{ el.innerHTML=`<div class="scr">${title(T('tj_title'))}<p class="note">${T('err')}</p></div>`; }); };
-let QMJ=null;
+let QMJ=null, _qmjGen=0;
 const qmjLoad=()=>window.ATHAR_QMJ?Promise.resolve(window.ATHAR_QMJ):QMJ||(QMJ=new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src='quran-majeed.js'; sc.onload=()=>res(window.ATHAR_QMJ); sc.onerror=()=>{ QMJ=null; rej(); }; document.head.appendChild(sc); }));
 const ayahAudio=async(au,rec,su,v)=>{ const u=`https://everyayah.com/data/${rec||S.reciter}/${String(su).padStart(3,'0')}${String(v).padStart(3,'0')}.mp3`; audioFallback(au,rec||S.reciter,su,v); try{ const c=await caches.open('athar-audio-v1'), r=await c.match(u); au.src=r?URL.createObjectURL(await r.blob()):u; }catch(e){ au.src=u; } };
-SCREENS.majeed=(el,p)=>{ el.innerHTML=`<div class="scr">${title(TV('qmj_t')!=='qmj_t'?TV('qmj_t'):'Quran Majeed')}<p class="note">${T('loading')}</p></div>`;
-  const openAt=at=>qmjLoad().then(Q=>Q.open({lang:S.lang,rtl:rtl(),LS:V61.LS,ayahAudio,ayText:ayTexts,hold:(s2,v2)=>ayahSheet(s2,v2,{}),loadQuran:()=>ensureQuran(),onClose:()=>{ if(cur.r==='majeed') back(); }},at)).catch(()=>toast('Quran Majeed could not load'));
+SCREENS.majeed=(el,p)=>{ const gen=++_qmjGen; if(!document.getElementById('qmjsheet')) el.innerHTML=`<div class="scr">${title(TV('qmj_t')!=='qmj_t'?TV('qmj_t'):'Quran Majeed')}<p class="note" role="status">${T('loading')}</p></div>`;
+  const openAt=at=>qmjLoad().then(Q=>{ if(gen!==_qmjGen||cur.r!=='majeed') return; if(document.getElementById('qmjsheet')) return; Q.open({lang:S.lang,rtl:rtl(),LS:V61.LS,ayahAudio,ayText:ayTexts,hold:(s2,v2)=>ayahSheet(s2,v2,{}),loadQuran:()=>ensureQuran(),onClose:()=>{ if(cur.r==='majeed') back(); }},at); if(el.isConnected&&document.getElementById('qmjsheet')) el.innerHTML=`<div class="scr">${title(TV('qmj_t')!=='qmj_t'?TV('qmj_t'):'Quran Majeed')}</div>`; }).catch(()=>{ if(gen!==_qmjGen||cur.r!=='majeed'||document.getElementById('qmjsheet')) return; if(el.isConnected){ el.innerHTML=`<div class="scr">${title(TV('qmj_t')!=='qmj_t'?TV('qmj_t'):'Quran Majeed')}<div class="card" style="text-align:center"><p class="note">${T('err')}</p><button class="btn" data-qmj-retry>${T('retry')}</button></div></div>`; const b=el.querySelector('[data-qmj-retry]'); if(b) b.onclick=()=>render(); } else toast('Quran Majeed could not load'); });
   const pa=ayAt(p)||(p&&p.at);
   if(Array.isArray(pa)) openAt(pa);
   else if(pa&&pa.s) openAt([pa.s,pa.v||1]);
   else if(pa&&pa.page) meta().then(()=>{ const a=posAyahFor(pa.page); openAt([a.s,a.v]); }).catch(()=>openAt(S.pos&&S.pos.s>=1?[S.pos.s,S.pos.v||1]:undefined));
   else openAt(S.pos&&S.pos.s>=1?[S.pos.s,S.pos.v||1]:undefined); };
-let QTY=null;
+let QTY=null, _qtyGen=0;
 const qtyLoad=()=>window.ATHAR_QT?Promise.resolve(window.ATHAR_QT):QTY||(QTY=new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src='quran-tayiba.js'; sc.onload=()=>res(window.ATHAR_QT); sc.onerror=()=>{ QTY=null; rej(); }; document.head.appendChild(sc); }));
-SCREENS.tayiba=(el,p)=>{ el.innerHTML=`<div class="scr">${title(L('قرآن طيبة','Quran Tayiba'))}<p class="note">${T('loading')}</p></div>`;
+SCREENS.tayiba=(el,p)=>{ const gen=++_qtyGen; if(!document.getElementById('qtsheet')) el.innerHTML=`<div class="scr">${title(L('قرآن طيبة','Quran Tayiba'))}<p class="note" role="status">${T('loading')}</p></div>`;
   const isFav=(s2,v)=>S.bm.some(b=>b[0]===s2&&b[1]===v), toggleFav=(s2,v)=>{ const on=!isFav(s2,v); on?ubmAdd({ed:'reader',s:s2,v}):ubmRemove({ed:'reader',s:s2,v}); return on; };
   const tayAt=ayAt(p)||(p&&p.at)||(S.pos&&S.pos.s>=1?{s:S.pos.s,v:S.pos.v||1}:undefined);
-  qtyLoad().then(Q=>Q.open({lang:S.lang,rtl:rtl(),LS:V61.LS,ayahAudio,ayText:ayTexts,hold:(s2,v2)=>ayahSheet(s2,v2,{}),loadQuran:()=>ensureQuran(),loadMeta:()=>meta(),loadGeom:()=>meta().then(()=>window.TAYIBA_GEOM),
+  qtyLoad().then(Q=>{ if(gen!==_qtyGen||cur.r!=='tayiba') return; if(document.getElementById('qtsheet')) return; Q.open({lang:S.lang,rtl:rtl(),LS:V61.LS,ayahAudio,ayText:ayTexts,hold:(s2,v2)=>ayahSheet(s2,v2,{}),loadQuran:()=>ensureQuran(),loadMeta:()=>meta(),loadGeom:()=>meta().then(()=>window.TAYIBA_GEOM),
     pageSvg:n=>mpChunk(Math.floor((n-1)/20)).then(a=>{ const t=a&&a[(n-1)%20]; if(!t) throw 0; return t; }),loadTafsir:k=>loadScript(`tafsir-${k}.js`).then(()=>TAFSIR[k]),isFav,toggleFav,reciters:RECITERS,reciter:S.reciter,
-    onClose:()=>{ if(cur.r==='tayiba') back(); }},tayAt)).catch(()=>toast(L('تعذّر فتح قرآن طيبة','Quran Tayiba could not load'))); };
+    onClose:()=>{ if(cur.r==='tayiba') back(); }},tayAt); if(el.isConnected&&document.getElementById('qtsheet')) el.innerHTML=`<div class="scr">${title(L('قرآن طيبة','Quran Tayiba'))}</div>`; }).catch(()=>{ if(gen!==_qtyGen||cur.r!=='tayiba'||document.getElementById('qtsheet')) return; if(el.isConnected){ el.innerHTML=`<div class="scr">${title(L('قرآن طيبة','Quran Tayiba'))}<div class="card" style="text-align:center"><p class="note">${T('err')}</p><button class="btn" data-qty-retry>${T('retry')}</button></div></div>`; const b=el.querySelector('[data-qty-retry]'); if(b) b.onclick=()=>render(); } else toast(L('تعذّر فتح قرآن طيبة','Quran Tayiba could not load')); }); };
 SCREENS.mistakes=(el,p)=>{ const f=p.f||'all', M=S.hz.mist, keys=Object.keys(M).filter(k=>M[k]&&M[k].length);
   const cnt={}; HZ_TAGS.forEach(t=>cnt[t]=0); keys.forEach(k=>M[k].forEach(x=>cnt[x.t]=(cnt[x.t]||0)+1)); const total=Object.values(cnt).reduce((a,b)=>a+b,0);
   const sf=p.s|0, bys={}; keys.forEach(k=>{ const su=+k.split(':')[0]; bys[su]=(bys[su]||0)+M[k].length; }); const topS=Object.entries(bys).sort((a,b)=>b[1]-a[1]).slice(0,8);

@@ -11,8 +11,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           localStorage.setItem('athar.warmed.v230', '1');
           sw.postMessage({ type: 'athar-warm' });
         };
-        if (typeof requestIdleCallback === 'function') requestIdleCallback(warm, { timeout: 5000 });
-        else setTimeout(warm, 3000);
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(warm, { timeout: 12000 });
+        else setTimeout(warm, 8000);
       } catch (_) {}
     }).catch(() => {});
   });

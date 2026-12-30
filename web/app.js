@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.86.0', APP_CACHE=window.ATHAR_CACHE='v280', APP_BUILD='234', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.87.0', APP_CACHE=window.ATHAR_CACHE='v281', APP_BUILD='235', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -285,7 +285,7 @@ function ASRC(s){ if(S.lang!=='ar') return s; return String(s||'').replace(/Sahi
 /* surah name in the reader's language */
 function SNM(r){ return r?(rtl()?r[0]:r[1])||'':''; }
 const copy=t=>{ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('copied'))).catch(()=>toast(t.slice(0,60))); };
-function loadScript(src){ return new Promise((res,rej)=>{ const ex=$(`script[src="${src}"]`); if(ex&&ex.dataset.ok==='1') return res(); if(ex&&ex.dataset.loading==='1'){ ex.addEventListener('load',res,{once:true}); ex.addEventListener('error',rej,{once:true}); return; } if(ex) ex.remove(); const s=document.createElement('script'); s.src=src; s.dataset.loading='1'; s.onload=()=>{ s.dataset.loading=''; s.dataset.ok='1'; res(); }; s.onerror=e=>{ s.remove(); rej(e||new Error('Failed to load '+src)); }; document.head.appendChild(s); }); }
+function loadScript(src, _retry){ return new Promise((res,rej)=>{ const ex=$(`script[src="${src}"]`); if(ex&&ex.dataset.ok==='1') return res(); if(ex&&ex.dataset.loading==='1'){ ex.addEventListener('load',res,{once:true}); ex.addEventListener('error',rej,{once:true}); return; } if(ex) ex.remove(); const s=document.createElement('script'); s.src=src; s.dataset.loading='1'; s.onload=()=>{ s.dataset.loading=''; s.dataset.ok='1'; res(); }; s.onerror=e=>{ s.remove(); if(!_retry&&navigator.onLine!==false){ setTimeout(()=>loadScript(src,1).then(res,rej),600); return; } rej(e||new Error('Failed to load '+src)); }; document.head.appendChild(s); }); }
 let _qdP=null, _hdP=null;
 function ensureQuran(){
   if(D&&D.length) return Promise.resolve(D);
@@ -452,7 +452,9 @@ function render(){ applyTheme(); contrastFix(); document.body.classList.toggle('
   if(!['dhikr','adhkar'].includes(cur.r)&&typeof DL!=='undefined'&&DL.mode) dlStop(); try{ subSave(); }catch(e){}
   if(_Q_ROUTES.has(cur.r)&&!(D&&D.length)&&!(cur.r==='printed'&&(cur.p&&(cur.p.pack==='hafs-printed'||cur.p.copy==='new')||(!cur.p?.copy&&(S.printedDef||'new')==='new')))){
     const _r=cur.r,_pk=JSON.stringify(cur.p);
-    app.innerHTML=`<div class="scr"><div class="card" style="margin-top:calc(env(safe-area-inset-top) + 40px);text-align:center"><p class="note">${T('loading')}</p></div></div>`;
+    if(_r==='majeed'||_r==='tayiba'){ loadChunk('chunk-qtools.js').catch(()=>{}); }
+    const _qMsg=(_r==='majeed'||_r==='tayiba')?L('جارٍ تحميل نص القرآن…','Loading Qur’an text…'):T('loading');
+    app.innerHTML=`<div class="scr"><div class="card" style="margin-top:calc(env(safe-area-inset-top) + 40px);text-align:center"><p class="note" role="status">${_qMsg}</p></div></div>`;
     renderNav();
     ensureQuran().then(()=>{ if(cur.r===_r&&JSON.stringify(cur.p)===_pk) render(); }).catch(()=>{ if(cur.r===_r&&JSON.stringify(cur.p)===_pk) _dataFail(app,'quran'); });
     return;
@@ -603,6 +605,7 @@ SCREENS.search=(el,p)=>{ const q=(p.q||'').trim();
       else if(q.includes(' ')) out.push(`<button class="btn s2 w" style="margin-top:8px" data-goto="find" data-p='${esc(JSON.stringify({q}))}'>${L('ابحث في الآيات عن','Search ayahs for')} “${esc(q)}”</button>`);
       const hz=[]; H.forEach((c,i)=>{ if(c.en.toLowerCase().includes(ql)||stripA(c.ar).includes(qa)) hz.push([i,null]); else c.i.forEach((it,j)=>{ if(hz.length<20&&stripA(it[0]).includes(qa)) hz.push([i,j]); }); });
       if(hz.length) out.push(`<div class="eyebrow" style="margin:10px 4px 6px">${T('adhkar')} · ${num(hz.length)}</div><div class="card list" style="padding:4px 14px">${hz.slice(0,20).map(([i,j])=>`<button class="li" data-goto="adhkar" data-p='{"c":${i}}'><div class="grow"><b>${esc(rtl()?H[i].ar:H[i].en)}</b>${j!=null?`<p class="ar note" style="text-align:start">${esc(H[i].i[j][0].slice(0,110))}…</p>`:''}</div></button>`).join('')}</div>`);
+      if(!pages.length&&!(ref&&ref.ok)&&!sur.length&&!hits.length&&!hz.length&&!(ref&&!ref.ok)){ out.unshift(`<div class="card note" role="status" aria-live="polite" data-no-results><b>${L('لا توجد نتائج لـ','No results for')} “${esc(q)}”</b></div>`); }
       out.push(`<div class="eyebrow" style="margin:10px 4px 6px">${T('hadith')}</div><div class="chips" style="flex-wrap:wrap">${HD_ORDER.map(k=>`<button class="chip" data-hs="${k}">${ic('search',14)} ${k}</button>`).join('')}</div><div data-hr></div>`);
       out.push(`<button class="btn s2 w" style="margin-top:10px" data-goto="roots" data-p='${esc(JSON.stringify({q}))}'>${TV('gx_title')}: ${esc(q)}</button>`); }
     R.innerHTML=out.join('')||`<div class="card note">${T('results',{n:num(0)})}</div>`; };
@@ -4324,8 +4327,9 @@ if(!S.locSet&&navigator.geolocation){ try{ navigator.geolocation.getCurrentPosit
 const _isDeepHash=()=>{ const h=(location.hash||'').trim(); return !!h&&!/^#\/?(today)?$/i.test(h); };
 const _initialDeep=_isDeepHash();
 if(!S.seenWelcome&&!_initialDeep){
-  setTimeout(()=>{
-    if(S.seenWelcome||_isDeepHash()||cur.r!==ROOT()||$('#layer .sheet')) return;
+  if(S.onboarded||S.qsDone||S.locSet){ S.seenWelcome=true; save(); }
+  else setTimeout(()=>{
+    if(S.seenWelcome||S.onboarded||S.qsDone||S.locSet||_isDeepHash()||cur.r!==ROOT()||$('#layer .sheet')) return;
     S.seenWelcome=true; save();
     const w=sheet(T('welcome'),`<p class="mut" style="line-height:1.6;margin-bottom:14px">${T('welcome_b')}</p><button class="btn w" data-qs>${T('qs_title')}</button><button class="btn s2 w" data-x style="margin-top:8px">${T('qs_skip')}</button>`);
     w.addEventListener('click',e=>{ if(e.target.closest('[data-qs]')){ w.close(); quickSetup(); } });
