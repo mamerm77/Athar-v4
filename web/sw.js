@@ -13,7 +13,7 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v277';
+const CACHE_NAME = 'athar-v4-shell-v278';
 const RUNTIME_CACHE = 'athar-v4-runtime-v268';
 const WARM_CACHE = 'athar-v4-warm-v268';
 const MAX_RUNTIME_ENTRIES = 200;
@@ -522,6 +522,17 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/__net') return; // the installed app's own large downloads
   if (url.pathname.startsWith('/m2q/')) return; // printed mushafs on their way to the person's own storage
+  // Pictures of videos are kept on the device after the first look (newest 400), so they open at once and without a connection.
+  if (url.pathname === '/api/yt' && url.searchParams.get('img')) {
+    event.respondWith((async () => {
+      const c = await caches.open('athar-video-pictures'), hit = await c.match(event.request);
+      if (hit) return hit;
+      const r = await fetch(event.request);
+      if (r.ok) event.waitUntil(c.put(event.request, r.clone()).then(async () => { const k = await c.keys(); if (k.length > 400) await Promise.all(k.slice(0, k.length - 400).map((x) => c.delete(x))); }).catch(() => {}));
+      return r;
+    })());
+    return;
+  }
   if (url.pathname.startsWith('/api/')) return; // community data is never kept in the offline cache
 
   if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html')) {
