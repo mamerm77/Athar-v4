@@ -9,7 +9,7 @@
 .pt.pt.pt>:is(b,span:not(.pt-p)){font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
 .pt:focus-visible .pt-p.pt-p.pt-p{outline:3px solid var(--accent);outline-offset:3px}
 .pt-s{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;height:50px;border-radius:99px;padding:0 18px;margin:2px 0 4px;background:var(--cardSolid,var(--card));border:1px solid var(--line);color:var(--ink2);font-size:16px}
-.pt-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.pt-r button{all:unset;box-sizing:border-box;cursor:pointer;height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;background:var(--accent);color:var(--accentInk)}
+.pt-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 9px}.pt-r button{all:unset;box-sizing:border-box;cursor:pointer;height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;background:var(--accent);color:var(--accentInk)}
 .pt-s:focus-visible,.pt-r button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* search and settings moved to Explore; language is in Settings; the round menu keeps search and settings too */
 .pt-a>.ib:not([data-goto="explore"]){display:none!important}
