@@ -63,6 +63,7 @@ id:{ title:'Quran Majeed', tag:'Bacaan yang Mulia', close:'Tutup Quran Majeed', 
 
 /* the four reciters of Quran Majeed, as EveryAyah folders ATHAR already uses: [id, full name, short name, Arabic name] */
 const RECITERS=(window.ATHAR_RECITERS||[['Alafasy_128kbps','Mishary Alafasy','مشاري راشد العفاسي']]).map(r=>[r[0],r[1],r[1],r[2]]);
+let MK=null;
 const JUZ_STARTS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const BASMALA='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 const SIZES=[24,30,36,42,48];
@@ -348,6 +349,8 @@ function open(ctx,at){
   /* ---------- bookmarks ---------- */
   const bmKey=i=>{ const v=st.verses[i]; return v?`${st.surah}:${v.n}`:''; };
   const isBm=i=>{ const k=bmKey(i); return !!k&&store.bookmarks.includes(k); };
+  /* for the floating marks: the same list, read and changed by ayah */
+  MK={ key:e=>{ const sc=e.closest('[data-sec]'); if(sc&&+sc.dataset.sec!==st.surah) return `${sc.dataset.sec}:${+e.dataset.i+1}`; const v=st.verses[+e.dataset.i]; return v&&!st.loading?`${st.surah}:${v.n}`:''; }, list:()=>store.bookmarks, set:(k,on)=>{ const i=store.bookmarks.indexOf(k), [s,v]=k.split(':').map(Number); if(on&&i<0){ store.bookmarks.push(k); window.ATHAR_UBM&&window.ATHAR_UBM.add({ed:'majeed',s,v}); } else if(!on&&i>=0){ store.bookmarks.splice(i,1); window.ATHAR_UBM&&window.ATHAR_UBM.remove({ed:'majeed',s,v}); } persist(); paintBar(); } };
   function toggleBm(){ const k=bmKey(A.idx); if(!k) return; const i=store.bookmarks.indexOf(k); const v=st.verses[A.idx]; if(i>=0){ store.bookmarks.splice(i,1); if(v&&window.ATHAR_UBM) window.ATHAR_UBM.remove({ed:'majeed',s:st.surah,v:v.n}); toast(T('bmRemoved')); } else { store.bookmarks.push(k); if(v&&window.ATHAR_UBM) window.ATHAR_UBM.add({ed:'majeed',s:st.surah,v:v.n}); toast(T('bmAdded',{n:N(A.idx+1)})); } persist(); }
 
   /* ---------- canvas ---------- */
@@ -465,5 +468,5 @@ function open(ctx,at){
   return OPEN;
 }
 
-window.ATHAR_QMJ={ open, get current(){ return OPEN; }, toArabicDigits, juzForPosition, stripBasmala, surahMatches, surahList, surahVerses, RECITERS, JUZ_STARTS, BASMALA, SIZES, THEMES, STR };
+window.ATHAR_QMJ={ open, markKey:e=>MK?MK.key(e):'', marks:()=>MK?MK.list():[], setMark:(k,on)=>MK&&MK.set(k,on), get current(){ return OPEN; }, toArabicDigits, juzForPosition, stripBasmala, surahMatches, surahList, surahVerses, RECITERS, JUZ_STARTS, BASMALA, SIZES, THEMES, STR };
 })();

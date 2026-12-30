@@ -23,8 +23,7 @@ const PN = {
   stream: { p: '[data-st-prev]', n: '[data-st-next]', main: '[data-st-play]', pos: () => { const t = $('#app .card .tag'); return t ? t.textContent.trim() : ''; } },
   qmatn: { p: '[data-qcn="-1"]', n: '[data-qcn="1"]', pos: () => { const s = $('[data-qch]', app); return s ? L(`باب ${num(s.selectedIndex + 1)} من ${num(s.options.length)}`, `Chapter ${num(s.selectedIndex + 1)} of ${num(s.options.length)}`) : ''; } },
   qcmp: { p: '[data-qnav="-1"]', n: '[data-qnav="1"]', pos: () => { const s = $('[data-qan]', app); return s ? s.textContent : ''; }, src: '[data-qan]' },
-  qsci: { p: '[data-qnav="-1"]', n: '[data-qnav="1"]', pos: () => { const s = $('[data-qan]', app); return s ? s.textContent : ''; }, src: '[data-qan]' },
-  qpages: { p: '[data-qpn="-1"]', n: '[data-qpn="1"]', go: '[data-qpgo]', pos: () => '' } };
+  qsci: { p: '[data-qnav="-1"]', n: '[data-qnav="1"]', pos: () => { const s = $('[data-qan]', app); return s ? s.textContent : ''; }, src: '[data-qan]' } };
 let pn = null, sig = '';
 const find = c => { const a = [...app.querySelectorAll(c.p)], b = [...app.querySelectorAll(c.n)]; return a.length && b.length ? [a[0], b[b.length - 1]] : null; };
 const strip = () => { const r = (X.cur || {}).r, c = PN[r], f = c && find(c);
