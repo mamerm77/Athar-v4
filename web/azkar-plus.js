@@ -126,8 +126,8 @@ SCREENS.azkarset = (el, p = {}) => {
 /* ── Collections: jawami' + prophetic, from ATHAR sourced data ── */
 const phraseCard = q => `<div class="card" style="margin:0 14px 10px">
   <p style="font-size:21px;line-height:2;margin:0">${esc(q.ar)}</p>
-  ${q.translit ? `<p class="note" dir="ltr" style="text-align:start">${esc(q.translit)}</p>` : ''}
-  ${q.en ? `<p class="note" dir="ltr" style="text-align:start">${esc(q.en)}</p>` : ''}
+  ${q.translit && ENT() ? `<p class="note" dir="ltr" style="text-align:start">${esc(q.translit)}</p>` : ''}
+  ${q.en && ENT() ? `<p class="note" dir="ltr" style="text-align:start">${esc(q.en)}</p>` : ''}
   <p class="note">${esc(L(q.source_ar || q.source || '', q.source || ''))}</p></div>`;
 SCREENS.azkarcol = (el, p = {}) => {
   if (!hisn().length) { el.innerHTML = `<div class="scr"><p class="note" style="margin:16px">${L('جارٍ التحميل…', 'Loading…')}</p></div>`;

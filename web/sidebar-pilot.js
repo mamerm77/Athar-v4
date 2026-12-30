@@ -236,6 +236,7 @@
     { id: 'gw2q', route: 'gw2q', ar: 'طريق إلى القرآن', en: 'Way to Qur’an', icn: '•', cat: 'quran', sec: 'golden', syn: 'gw2q way to qur’an طريق إلى القرآن', treeOnly: true }
   ];
   const ALL_TOOLS = CANONICAL_20.concat(EXTRA_TOOLS, LIVING_TREE_EXTRAS);
+  window.ATHAR_ROUTE_LBL = r => { const x = ALL_TOOLS.find(i => i.route === r); return x ? (isAr() ? x.ar : x.en) : ''; };
   window.__atharLivingTreeCounts = { canonical: CANONICAL_20.length, extras: EXTRA_TOOLS.length, treeExtras: LIVING_TREE_EXTRAS.length, total: CANONICAL_20.length + EXTRA_TOOLS.length + LIVING_TREE_EXTRAS.length };
   window.__atharCanonical20 = CANONICAL_20;
 
@@ -485,7 +486,7 @@
     const fam = pageFamily(r);
     const items = (PAGE_TOOLS[fam] || PAGE_TOOLS.tools).map(rt => {
       const m = ALL_TOOLS.find(x => x.route === rt);
-      const lbl = PT_LABEL[rt] ? t(PT_LABEL[rt][0], PT_LABEL[rt][1]) : (m ? (isAr() ? m.ar : m.en) : rt);
+      const lbl = PT_LABEL[rt] ? t(PT_LABEL[rt][0], PT_LABEL[rt][1]) : (m ? (isAr() ? m.ar : m.en) : (window.ATHAR_RLBL && window.ATHAR_RLBL(rt)) || rt);
       return { rt, lbl, icon: PT_ICON[rt] || (m && m.icon) || 'icon-quick-tools-3d.webp' };
     }).filter(x => !q || (x.lbl + ' ' + x.rt).toLowerCase().includes(q));
     if (!items.length) return '';

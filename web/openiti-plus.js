@@ -37,7 +37,7 @@ const loadCatalogue = () => { if (catPromise) return catPromise;
     ALL.sort((a,b) => (coreIds.has(b.id) - coreIds.has(a.id)) || a.death - b.death || a.ar.localeCompare(b.ar));
     return ALL; });
   return catPromise; };
-const rights = b => L('المصدر: OpenITI','Source: OpenITI') + ' · CC BY-NC-SA 4.0 · ' + esc(b.id) + ' · ' + esc(b.ver)
+const rights = b => L('المصدر: OpenITI','Source: OpenITI') + ' · CC BY-NC-SA 4.0 · ' + L('', esc(b.id) + ' · ' + esc(b.ver))
   + ' · <a href="https://github.com/OpenITI/' + esc(b.repo) + '/blob/master/' + esc(b.path) + '" target="_blank" rel="noopener noreferrer">' + L('رابط المصدر','Source link') + '</a>';
 let savedSet = new Set();
 const refreshSaved = async () => { try { const c = await caches.open(CACHE); const ks = await c.keys();

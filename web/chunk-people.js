@@ -4,7 +4,7 @@ with(window.__AX){(function(){"use strict";
 const PF_HAD={src:'Sahih Muslim 2732',ar:'مَا مِنْ عَبْدٍ مُسْلِمٍ يَدْعُو لِأَخِيهِ بِظَهْرِ الْغَيْبِ إِلَّا قَالَ الْمَلَكُ: وَلَكَ بِمِثْلٍ'};
 SCREENS.prayfor=el=>{ const v=(window.QURAN_DATA||[])[58]?.[4]?.[9]||['','']; let en=String(v[1]||''); const j=en.indexOf('Our Lord'); if(j>0) en=en.slice(j); const n=S.pfN|0;
   el.innerHTML=`<div class="scr">${title(TV('pf_title'))}<p style="line-height:1.6;margin:0 4px 12px">${TV('pf_off')}</p>
-   <div ${box}><b>${TV('pf_ummah')}</b><p class="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:21px;line-height:2.1;margin-top:8px;text-align:center">${esc(v[0])}</p>${S.lang==='ar'?'':`<p class="mut" style="font-size:13.5px;margin-top:6px">${esc(en)}</p>`}<p class="note" style="margin-top:6px">${TV('pf_ayref')}</p>
+   <div ${box}><b>${TV('pf_ummah')}</b><p class="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:21px;line-height:2.1;margin-top:8px;text-align:center">${esc(v[0])}</p>${!ENT()?'':`<p class="mut" style="font-size:13.5px;margin-top:6px">${esc(en)}</p>`}<p class="note" style="margin-top:6px">${TV('pf_ayref')}</p>
    <button class="btn w" data-did style="margin-top:12px">${TV('pf_did_u')}</button>${n?`<p class="note" style="margin-top:6px;text-align:center">${num(n)} ✓</p>`:''}
    <button type="button" class="btn s2 w" data-ry-share data-ry-type="dua" data-ry-ref="Qur’an 59:10" data-ry-tx="${esc(v[0])}" style="margin-top:8px;min-height:44px">${L('احفظه خاصًا في رياض المسلم','Save privately in Riyad')}</button>
    <p class="note" style="margin-top:6px">${L('مشاركة الدعاء مع المجتمع غير متاحة بعد. يبقى هذا الدعاء خاصًا على جهازك.','Sharing du‘as with the community isn’t available yet. This du‘a stays private on your device.')}</p></div>
@@ -132,7 +132,7 @@ SCREENS.sanad=(el)=>{
       </div>
       <div class="card noshx" style="display:flex;gap:12px;align-items:center">
         ${showAvatar?`<div class="sanad-av" data-sanad-av-mode="faceless" data-sanad-av-size="${sz}" aria-hidden="true" style="width:${sz==='small'?44:56}px;height:${sz==='small'?44:56}px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="SANAD geometric lantern">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="${L('فانوس سند','SANAD geometric lantern')}">
             <rect x="12" y="11" width="12" height="16" rx="4" stroke="var(--accent)" stroke-width="2" fill="var(--accent)" fill-opacity="0.15"/>
             <path d="M15 11V8a3 3 0 0 1 6 0v3M14 27h8M18 16v6M15 19h6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
             ${reduced?'':'<circle cx="18" cy="19" r="9" stroke="var(--accent)" stroke-opacity="0.3" stroke-width="1"/>'}
@@ -238,7 +238,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
   let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.39.5'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
   const body=()=>`[${kind}] ${$('[data-ft]',el).value.trim()}${$('[data-fd]',el).checked?'\n\n— '+info():''}`;
-  const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?info():''; }; pv(); $('[data-fd]',el).onchange=pv;
+  const pv=()=>{ $('[data-fprev]',el).textContent=$('[data-fd]',el).checked?(S.lang==='ar'?`أثر ${window.ATHAR_VER||''} · العربية · الشاشة ${innerWidth}×${innerHeight} · نوع المتصفح والجهاز`:info()):''; }; pv(); $('[data-fd]',el).onchange=pv;
   el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ kind=b.dataset.fk; el.querySelectorAll('[data-fk]').forEach(x=>x.classList.toggle('on',x===b)); });
   $('[data-fcp]',el).onclick=()=>shareText('cp',body()); $('[data-fsend]',el).onclick=()=>shareText('sys',body());
   $('[data-fgh]',el).onclick=()=>!$('[data-ft]',el).value.trim()?toast(L('اكتب شيئًا أولًا','Write something first')):window.open('https://github.com/mamerm77/Athar-v2/issues/new?title='+encodeURIComponent('['+kind+'] '+$('[data-ft]',el).value.trim().slice(0,60))+'&body='+encodeURIComponent(body()),'_blank','noopener'); };

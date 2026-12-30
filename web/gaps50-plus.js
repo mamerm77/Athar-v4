@@ -153,7 +153,7 @@ SCREENS.srs = el => {
   const draw = () => { el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('كلمات القرآن', "Qur'anic words"),
     `${L('متبقٍ اليوم', 'Due today')} ${num(due.length)} · ${L('أتقنت', 'Mastered')} ${num(known)} / ${num(WORDS.length)}`)}
     ${card(`<p class="ayah" style="font-size:44px;line-height:1.9;text-align:center;margin:18px 0">${esc(w[0])}</p>
-    ${flipped ? `<p style="text-align:center;font-size:20px"><b>${esc(w[1])}</b></p>
+    ${flipped ? `<p style="text-align:center;font-size:20px"><b>${ENT() ? esc(w[1]) : 'لعرض المعنى بالإنجليزية فعّل «إظهار الترجمة الإنجليزية» أعلاه'}</b></p>
       <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
       ${btn('again', L('أعدها', 'Again'))}${btn('good', L('عرفتها', 'I knew it'), true)}</div>`
       : `<div class="row" style="justify-content:center">${btn('flip', L('اكشف المعنى', 'Reveal meaning'), true)}</div>`}`)}
@@ -241,11 +241,11 @@ SCREENS.ramadanplus = el => {
 /* ── 7) Language packs: honest status, named authority, gated ── */
 SCREENS.langpacks = el => {
   const packs = [
-    ['Bahasa Melayu', 'Basmeih / Pimpinan Ar-Rahman · JAKIM zones', L('الأقرب للإطلاق', 'Closest to launch')],
-    ['اردو', 'Taqi Usmani / Kanzul Iman + Roman Urdu + IndoPak', L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')],
-    ['Bahasa Indonesia', 'Kemenag 2019 + tahlili/wajiz', L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')],
-    ['Türkçe', 'Named meal + Diyanet method', L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')],
-    ['বাংলা', 'Zakaria / Mujibur Rahman', L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')]];
+    [L('الملايوية', 'Bahasa Melayu'), L('ترجمة باسميه / بيمبينان الرحمن · مناطق «جاكيم»', 'Basmeih / Pimpinan Ar-Rahman · JAKIM zones'), L('الأقرب للإطلاق', 'Closest to launch')],
+    [L('الأردية', 'اردو'), L('تقي عثماني / كنز الإيمان، مع الأردية بالحروف اللاتينية وخط إندوباك', 'Taqi Usmani / Kanzul Iman + Roman Urdu + IndoPak'), L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')],
+    [L('الإندونيسية', 'Bahasa Indonesia'), L('وزارة الشؤون الدينية 2019، مع التفسير التحليلي والوجيز', 'Kemenag 2019 + tahlili/wajiz'), L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')],
+    [L('التركية', 'Türkçe'), L('ترجمة مسمّاة، مع طريقة رئاسة الشؤون الدينية', 'Named meal + Diyanet method'), L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')],
+    [L('البنغالية', 'বাংলা'), L('زكريا / مجيب الرحمن', 'Zakaria / Mujibur Rahman'), L('بانتظار الحقوق والمراجعة', 'Awaiting rights + review')]];
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('حزم اللغات', 'Language packs'),
     L('لكل لغة مرجع مسمّى — لا ترجمات مجهولة', 'A named authority for each language — no anonymous translations'))}
   ${packs.map(([n, a, s]) => card(`<div class="between"><b>${esc(n)}</b><span class="note">${esc(s)}</span></div>

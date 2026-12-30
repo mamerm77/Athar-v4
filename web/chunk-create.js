@@ -54,7 +54,7 @@ SCREENS.spread=(el,p)=>{
   Promise.all([meta(),ensureQuran().catch(()=>{})]).then(()=>{ if(cur.r==='spread'&&el.isConnected) show(pg); });
 };
 SCREENS.greet=(el,p)=>{ const O0=[['fitr',L('عيد الفطر','Eid al-Fitr'),'عيد مبارك','تقبّل الله منّا ومنكم'],['adha',L('عيد الأضحى','Eid al-Adha'),'عيد أضحى مبارك','تقبّل الله منّا ومنكم'],['ramadan',L('رمضان','Ramadan'),'رمضان مبارك','أعاده الله علينا وعليكم بالخير'],['jumuah',L('الجمعة','Jumuʿah'),'جمعة مباركة','نسأل الله أن يتقبّل منا ومنكم']]; const O=SEASONS.map(z=>{ const o=O0.find(x=>x[0]===z[0]); return [z[0],L(z[1],z[2]),z[1],o?o[3]:'']; });
-  const k=p.k||seasonNow()||'fitr', o=O.find(x=>x[0]===k), name=p.n||'', WL=gWishes(k), wi=(p.b||0)%Math.max(1,WL.length), wish=S.lang==='ar'?'':(WL[wi]||''), GA=p.m&&artOf(S.art), GIM=GA?Object.assign(new Image(),{src:GA.src}):null;
+  const k=p.k||seasonNow()||'fitr', o=O.find(x=>x[0]===k), name=p.n||'', WL=gWishes(k), wi=(p.b||0)%Math.max(1,WL.length), wish=!ENT()?'':(WL[wi]||''), GA=p.m&&artOf(S.art), GIM=GA?Object.assign(new Image(),{src:GA.src}):null;
   el.innerHTML=`<div class="scr">${title(L('بطاقات التهنئة','Greeting cards'))}<div class="chips" style="flex-wrap:wrap">${O.map(x=>`<button class="chip ${x[0]===k?'on':''}" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>
    <canvas data-cv width="1080" height="1080" style="width:100%;border-radius:16px;margin:8px 0"></canvas><input class="field" data-to placeholder="${L('إلى: اسمه (اختياري)','To: their name (optional)')}" value="${esc(p.to||'')}" maxlength="30" style="margin-bottom:8px"><input class="field" data-n placeholder="${L('من: اسمك (اختياري)','From: your name (optional)')}" value="${esc(name)}" maxlength="30">
    <div class="chips" style="margin-top:8px;flex-wrap:wrap">${S.lang!=='ar'&&WL.length>1?`<button class="chip" data-bl>${ic('sparkle',14)} ${L('دعاء آخر','Another wish')}</button>`:''}<button class="chip ${p.m?'on':''}" data-mp>${p.m?'✓ ':''}${L('صورة المسجد خلفها','Mosque picture behind')}</button></div>${wish?`<p class="note" style="margin-top:6px">${T('draft')}</p>`:''}
@@ -642,7 +642,7 @@ SCREENS.dawah=(el,q)=>{
         <p class="note">${L('تصميم أصلي خالٍ من صور الأشخاص أو الأنبياء، مع إظهار المصدر دائماً.','Original CSS cards with zero people or prophet depictions and always-visible source chips.')}</p>
         <div class="dw-grid" style="margin-top:8px">${items.map(c=>`<div class="dw-card ${c.tpl}">
           <div class="dw-ayah" dir="rtl">${esc(c.ar)}</div>
-          <p style="margin:0;text-align:center">${esc(c.en)}</p>
+          ${!ENT()?'':`<p style="margin:0;text-align:center">${esc(c.en)}</p>`}
           <div class="row" style="justify-content:center"><span class="dw-src">${esc(c.src)}</span></div>
           <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px">
             <button type="button" class="chip" data-dw-copy="${c.id}" style="min-height:44px">${L('نسخ النص','Copy text')}</button>
@@ -867,9 +867,10 @@ SCREENS.studio=(el,q)=>{
     const h=dateHash(dk);
     const ay=AYAHS[h%AYAHS.length];
     const items=[];
+    const srcAr=x=>x.replace(/^Qur[’']an /,'القرآن ').replace('Morning Adhkar','أذكار الصباح').replace('Evening Adhkar','أذكار المساء').replace('Hisn al-Muslim','حصن المسلم');
     const base=(type,titleAr,titleEn,ar,en,src,scholarPending,refl,go,goP)=>({
-      id:`${dk}-${type}`,type,titleAr,titleEn,ar,en,source:src,
-      reflection:refl,caption:`${en}\n— ${src}`,alt:`${titleEn}: ${en} (${src})`,
+      id:`${dk}-${type}`,type,titleAr,titleEn,ar,en,source:S.lang==='ar'?srcAr(src):src,
+      reflection:refl,noTr:S.lang==='ar',caption:S.lang==='ar'?`${ar}\n— ${srcAr(src)}`:`${en}\n— ${src}`,alt:S.lang==='ar'?`${titleAr}: ${ar} (${srcAr(src)})`:`${titleEn}: ${en} (${src})`,
       hashtags:'#ATHAR #DailyReminder',template:cfg.defaultTpl||'night',size:cfg.defaultSize||'4:5',
       scholarPending,status:'queued',scheduledFor:'',
       rights:{own:false,source:true,noPeople:false},
@@ -1001,7 +1002,7 @@ SCREENS.studio=(el,q)=>{
         </div>
         ${it.scholarPending?`<p class="note" style="margin:0 0 6px;font-size:12px">⏳ ${L('مسودة بانتظار مراجعة عالم (ليست فتوى)','Draft pending scholar review (not a fatwa)')}</p>`:''}
         <p class="ayah" dir="rtl" lang="ar" style="margin:4px 0 6px;font-size:19px">${esc(it.ar)}</p>
-        <p class="note" style="margin:0 0 8px">${esc(it.en)}</p>
+        ${it.noTr?'':`<p class="note" style="margin:0 0 8px">${esc(it.en)}</p>`}
         ${it.reflection?`<p class="note" style="margin:0 0 8px;border-inline-start:2px solid var(--acc,#c9a55c);padding-inline-start:8px">${esc(it.reflection)}</p>`:''}
         <div class="between note" style="font-size:12px;margin-bottom:8px">
           <span>${L('الحالة','Status')}: <b>${esc(it.status)}</b>${it.scheduledFor?` · ${esc(it.scheduledFor)}`:''}</span>
@@ -1099,7 +1100,7 @@ SCREENS.studio=(el,q)=>{
           <span style="font-size:12px;color:${tpl.acc};font-weight:700">${esc(L(it.titleAr,it.titleEn))}</span>
           <div>
             <p dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:16px;line-height:1.7;margin:6px 0">${esc(it.ar)}</p>
-            <p style="font-size:12px;opacity:.9;margin:6px 0">${esc(it.en)}</p>
+            ${it.noTr?'':`<p style="font-size:12px;opacity:.9;margin:6px 0">${esc(it.en)}</p>`}
           </div>
           <span style="font-size:12px;color:${tpl.acc};font-weight:700">${ic('lock',14)} ${esc(it.source)}</span>
         </div>
@@ -1433,7 +1434,7 @@ SCREENS.fonts=(el)=>{
     const fam=isDefault?(ctx==='cards'?draft.ar:''):f.id;
     const nm=isDefault?(ctx==='ui'?L('افتراضي النمط','Style default'):ctx==='headings'?L('افتراضي السمة','Theme default'):L('يتبع الأذكار','Follow adhkar')):`${esc(f.ar)} · ${esc(f.en)}`;
     const searchKey=isDefault?'default افتراضي':`${f.ar} ${f.en} ${f.id}`.toLowerCase();
-    const licLine=isDefault?'':`<div data-fn-lic="${esc(ik)}" class="note" ${infoOn?'':'hidden'} style="font-size:11px;padding:6px 10px 8px;border-top:1px solid var(--line)">${esc(f.lic)} · ${esc(f.src)} — ${esc(L(f.proofAr||'',f.proofEn||''))}</div>`;
+    const licLine=isDefault?'':`<div data-fn-lic="${esc(ik)}" class="note" ${infoOn?'':'hidden'} style="font-size:11px;padding:6px 10px 8px;border-top:1px solid var(--line)">${esc(f.lic)}${L('',' · '+esc(f.src))} — ${esc(L(f.proofAr||'',f.proofEn||''))}</div>`;
     const smpSty=isGallery?'font-size:20px;line-height:1.45;text-align:center;margin-top:4px':'font-size:26px;line-height:1.9;text-align:start;margin-top:4px';
     return `<div class="card" data-fn-row data-fn-skey="${esc(searchKey)}" style="margin:0;padding:0;overflow:hidden;${sel?'border:2px solid var(--accent)':''}">
       <div style="display:flex;align-items:stretch;min-height:44px">

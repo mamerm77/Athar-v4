@@ -204,7 +204,7 @@ window.irabPane=async function(box,s,v){
   const srcNote='<p class="note" data-ir-src style="margin-top:12px;line-height:1.7">'+
     esc(L('الإعراب والصرف من MASAQ (جامعة الأردن) بترخيص CC BY 4.0 مع ذكر المصدر؛ أُعيد تقطيعه سورةً سورة. الأقواس المتقطعة علاقات مستنتجة بقواعد معلنة في أثر، وليست من المصدر. أداة دراسة، وبعض الأوجه تختلف بين المعربين.',
           'I‘rab and morphology from MASAQ (University of Jordan), CC BY 4.0 with attribution; re-split by surah. Dashed arcs are relations inferred by ATHAR’s declared rules, not from the source. A study aid; grammarians differ on some analyses.'))+
-    '<br><span dir="ltr" style="font-size:11px">'+esc(SRC_LINE)+' · https://creativecommons.org/licenses/by/4.0</span></p>';
+    (L('a','e')==='a'?'':'<br><span dir="ltr" style="font-size:11px">'+esc(SRC_LINE)+' · https://creativecommons.org/licenses/by/4.0</span>')+'</p>';
   function wordCard(i){
     const w=words[i];if(!w)return '<p class="note">'+esc(L('لا إعراب متاح من المصدر لهذه الكلمة.','No i‘rab available from the source for this word.'))+'</p>';
     const rows=w.segs.map(seg=>{
@@ -213,7 +213,7 @@ window.irabPane=async function(box,s,v){
         (seg.tag&&seg.role?' <span class="note">('+esc(tagName(seg.tag))+')</span>':'')+'</span></div>';}).join('');
     const phraseSeg=w.segs.find(x=>x.phrase&&x.pfn);
     return '<div data-ir-card><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b class="ar" dir="rtl" style="font-size:26px;color:'+POSC[w.pos]+'">'+esc(w.form)+'</b>'+
-      '<b>'+esc(mainRoleName(w.main))+'</b>'+(w.gloss?'<span class="note" dir="ltr">'+esc(w.gloss)+'</span>':'')+
+      '<b>'+esc(mainRoleName(w.main))+'</b>'+(w.gloss&&ENT()?'<span class="note" dir="ltr">'+esc(w.gloss)+'</span>':'')+
       (roots&&roots[i]?'<span class="chip" style="min-height:28px">'+esc(L('الجذر','Root'))+': '+esc(roots[i])+'</span>':'')+'</div>'+rows+
       (phraseSeg?'<p class="note" data-ir-phrase style="margin-top:8px">'+esc(L('إعراب الجمل: ','Sentence i‘rab: '))+esc((ar()?PHRASES[phraseSeg.phrase][0]+' '+PFNS[phraseSeg.pfn][0]:PHRASES[phraseSeg.phrase][1]+' '+PFNS[phraseSeg.pfn][1]))+'</p>':'')+
       (ROLES[w.main]?'<p class="note" style="margin-top:8px;line-height:1.7"><b>'+esc(roleName(w.main))+':</b> '+esc(ar()?ROLES[w.main][2]:ROLES[w.main][3])+'</p>':'')+'</div>';}

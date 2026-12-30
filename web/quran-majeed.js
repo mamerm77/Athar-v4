@@ -232,7 +232,7 @@ function open(ctx,at){
   if(!document.getElementById('qmjcss')){ const st=document.createElement('style'); st.id='qmjcss'; st.textContent=CSS; document.head.appendChild(st); }
   const meta=document.querySelector('meta[name="theme-color"]'), metaWas=meta?meta.getAttribute('content'):null;
 
-  const st={ D:null, list:[], surah:(at&&at[0])||(store.last&&store.last[0])||1, verses:[], loading:true, error:'', tr:false, repeat:'off', pending:null, first:true };
+  const st={ D:null, list:[], surah:(at&&at[0])||(store.last&&store.last[0])||1, verses:[], loading:true, error:'', tr:!!(document.documentElement.lang==='ar'&&window.ENT&&window.ENT()), repeat:'off', pending:null, first:true };
   if(at&&at[1]) st.pending=at[1]-1; else if(!at&&store.last&&store.last[0]===st.surah&&store.last[1]>1) st.pending=store.last[1]-1;
   const A={ el:null, idx:0, playing:false, buf:false, err:'', key:'' };
 
@@ -357,7 +357,7 @@ function open(ctx,at){
   const topHTML=n=>{ const su=st.list[n-1]; if(!su) return '';
     const same=latin(su.en)===latin(su.mean);
     return `<div class="qjz"><i></i><span>${esc(T('juz',{n:N(juzForPosition(n,1))}))}</span><i></i></div>
-      <h1 class="qsn" lang="ar" dir="rtl">${esc(su.ar)}</h1><p class="qen">${esc(su.en)}${same?'':` · ${esc(su.mean)}`}</p><p class="qmeta">${esc(T('ayahs',{n:N(su.count)}))} · ${esc(T(su.type==='d'?'d':'k'))}</p>`; };
+      <h1 class="qsn" lang="ar" dir="rtl">${esc(su.ar)}</h1><p class="qen"${document.documentElement.lang==='ar'?' hidden':''}>${esc(su.en)}${same?'':` · ${esc(su.mean)}`}</p><p class="qmeta">${esc(T('ayahs',{n:N(su.count)}))} · ${esc(T(su.type==='d'?'d':'k'))}</p>`; };
   function renderTop(){ $('[data-top]').innerHTML=cont()&&!st.loading&&!st.error?'':topHTML(st.surah); }
   function renderBody(){ const body=$('[data-body]');
     if(st.loading){ body.innerHTML=`<div class="qsk" aria-hidden="true">${[92,100,84,97,70,88].map(w=>`<i style="width:${w}%"></i>`).join('')}</div><p class="sr" role="status">${esc(T('loading'))}</p>`; return; }
