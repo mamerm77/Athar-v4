@@ -66,9 +66,9 @@ function player(v) {
    ${v.by ? `<p class="note" style="margin-top:8px">${esc(v.by)}</p>` : ''}<p class="note" style="margin-top:8px">${L('يُعرض الفيديو من يوتيوب عند الضغط على تشغيل، فيرى يوتيوب عنوان جهازك أثناء التشغيل.', 'The video plays from YouTube once you press Play, so YouTube sees your device’s address while it plays.')}</p>`);
   $('[data-vplay]', w).onclick = () => { $('[data-vp]', w).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.y)}?rel=0&modestbranding=1&playsinline=1&autoplay=1" title="${esc(vt(v.t))}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; (S.vhist = S.vhist || []).unshift(v.y); S.vhist = [...new Set(S.vhist)].slice(0, 30); save(); };
 }
-SCREENS.watch = async (el, p = {}) => {
+const watchScreen = async (el, p = {}) => {
   const c = el._wc || 'all', MY = S.myv = S.myv || [];
-  if (!VLIB) { el.innerHTML = `<div class="scr">${title(L('شاهد', 'Watch'))}<p class="note">${T('loading')}</p></div>`; const j = await getJSON('data/videos.json', { videos: [] }); VLIB = (Array.isArray(j.videos) ? j.videos : []).filter(v => v && ytId(v.y)); if (cur().r !== 'watch') return; }
+  if (!VLIB) { el.innerHTML = `<div class="scr">${title(L('شاهد', 'Watch'))}<p class="note">${T('loading')}</p></div>`; const j = await getJSON('data/videos.json', { videos: [] }); VLIB = (Array.isArray(j.videos) ? j.videos : []).filter(v => v && ytId(v.y)); if (cur().r !== 'watch' || SCREENS.watch !== watchScreen) return; }
   const all = [...VLIB.map(v => ({ ...v, y: ytId(v.y) })), ...MY.map(v => ({ ...v, cat: 'mine' }))], list = c === 'all' ? all : all.filter(v => v.cat === c);
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('شاهد', 'Watch'), L('مكتبة فيديو تختار منها، ولا شيء يعمل وحده', 'A video library; nothing plays on its own'))}
    <div class="chips" style="flex-wrap:wrap;margin-bottom:10px">${[['all', ['الكل', 'All']], ...VCAT, ['mine', ['أضفتُها', 'Added by me']]].filter(([k]) => k === 'all' || k === 'mine' || all.some(v => v.cat === k)).map(([k, n]) => `<button class="chip ${c === k ? 'on' : ''}" data-vc="${k}">${esc(L(...n))}</button>`).join('')}</div>
@@ -77,6 +77,7 @@ SCREENS.watch = async (el, p = {}) => {
   el.onclick = e => { const k = e.target.closest('[data-vc]'); if (k) { el._wc = k.dataset.vc; return SCREENS.watch(el, p); } const v = e.target.closest('[data-vi]'); if (v) return player(list[+v.dataset.vi]); const d = e.target.closest('[data-vdel]'); if (d) { S.myv = MY.filter(x => x.y !== d.dataset.vdel); save(); return SCREENS.watch(el, p); } };
   $('[data-vadd]', el).onsubmit = e => { e.preventDefault(); const y = ytId($('[data-vu]', el).value); if (!y) { toast(L('هذا ليس رابط فيديو من يوتيوب', 'That is not a YouTube video link')); return; } if (MY.some(x => x.y === y)) { toast(L('موجود في مكتبتك', 'Already in your library')); return; } MY.unshift({ y, t: $('[data-vt]', el).value.trim().slice(0, 80), at: Date.now() }); save(); hapt(12); toast(L('أُضيف', 'Added')); el._wc = 'mine'; SCREENS.watch(el, p); };
 };
+SCREENS.watch = watchScreen;
 
 /* ───────── 3. Courses and live classes ───────── */
 const R_ = (s, ar, en) => ['reader', { s }, [ar, en]];

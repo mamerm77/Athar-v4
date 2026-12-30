@@ -1,9 +1,9 @@
-// ATHAR v4 Service Worker — Hybrid caching (cache v281):
+// ATHAR v4 Service Worker — Hybrid caching (cache v282):
 // - Precaches app shell on install for reliable offline first load
 // - Cache-first for the precached shell/warm assets + heavy immutable
 //   Mushaf/Tafsir chunks: a warm load transfers ~0 shell bytes. The shell
 //   is versioned by CACHE_NAME, so EVERY deploy that changes shell assets
-//   MUST bump the cache version (v281 -> v282 ...); the browser's sw.js
+//   MUST bump the cache version (v282 -> v283 ...); the browser's sw.js
 //   update check then installs the new shell, skipWaiting+claim apply it,
 //   and the next load is fully on the new version.
 // - Stale-while-revalidate for navigation/index.html only (~4 KB): cached
@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v281';
-const RUNTIME_CACHE = 'athar-v4-runtime-v281';
-const WARM_CACHE = 'athar-v4-warm-v281';
+const CACHE_NAME = 'athar-v4-shell-v282';
+const RUNTIME_CACHE = 'athar-v4-runtime-v282';
+const WARM_CACHE = 'athar-v4-warm-v282';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -603,7 +603,7 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('message', event => {
   if (!event.data || event.data.type !== 'athar-warm') return;
-  // v281: never silently fill the ~12.9 MB warm cache on a metered
+  // v282: never silently fill the ~12.9 MB warm cache on a metered
   // connection. sw-register.js already gates Save-Data/2g before asking;
   // this is the second lock, and it also covers 3g. The shell precache
   // (CORE) is unaffected, and every warm asset still loads on demand.

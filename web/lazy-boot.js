@@ -22,27 +22,97 @@
 
   var ROUTE_SCRIPTS = [
     [/^#\/?(stories|kids)/i, ['kids-world.js']],
-    [/^#\/?(lessons|courses)/i, ['lessons.js']],
-    [/^#\/?(openiti|library|books)/i, ['openiti-plus.js']],
+    [/^#\/?(lessons|watch)(?:[/?]|$)/i, ['yt-list.js', 'lessons.js']],
+    [/^#\/?courses(?:[/?]|$)/i, ['lessons.js']],
+    [/^#\/?(heritage|heritageRead|turath)(?:[/?]|$)/i, ['openiti-plus.js', 'heritage.js']],
+    [/^#\/?(openiti|openitiRead|library|books)(?:[/?]|$)/i, ['openiti-plus.js']],
     [/^#\/?(video|videos|gvideo|yt|riyad|explore|discover|scholars)/i, ['yt-list.js']],
-    [/^#\/?(heritage|turath)/i, ['heritage.js']],
     [/^#\/?(majeed|mushaf|printed)/i, ['majeed-index.js']],
     [/^#\/?sanad/i, ['sanad-mind.js', 'sanad-agent.js']]
   ];
 
+  var REDISPATCH = {
+    heritage: ['openiti-plus.js', 'heritage.js'],
+    heritageRead: ['openiti-plus.js', 'heritage.js'],
+    openiti: ['openiti-plus.js'],
+    openitiRead: ['openiti-plus.js'],
+    watch: ['yt-list.js', 'lessons.js'],
+    lessons: ['yt-list.js', 'lessons.js']
+  };
+
+  function routeNameOf(hash) {
+    var m = (hash || '').trim().match(/^#\/?([A-Za-z0-9_]+)/);
+    return m ? m[1] : '';
+  }
+
+  function hashParamsOf(hash) {
+    var i = (hash || '').indexOf('?');
+    if (i < 0) return {};
+    var out = {};
+    try {
+      new URLSearchParams(hash.slice(i + 1)).forEach(function (v, k) { out[k] = v; });
+    } catch (e) {}
+    return out;
+  }
+
+  function redispatchWhenReady(route, params, wasReady, fromHash) {
+    if (!REDISPATCH[route]) return;
+    var needLS = route === 'watch' || route === 'lessons';
+    var tries = 0;
+    function tick() {
+      if (fromHash && routeNameOf(location.hash) !== route) return;
+      var ax = window.__AX;
+      var ready = ax && ax.SCREENS && typeof ax.SCREENS[route] === 'function' && (!needLS || !!window.ATHAR_LS);
+      if (ready) {
+        if (ax.cur && ax.cur.r !== route) {
+          ax.go(route, params || {}, false);
+        } else if (!wasReady && needLS) {
+          ax.render();
+        }
+        return;
+      }
+      if (++tries < 60) setTimeout(tick, 150);
+    }
+    tick();
+  }
+
   function checkHash() {
     var h = (location.hash || '').trim();
     if (!h) return;
+    var route = routeNameOf(h);
+    var needLS = route === 'watch' || route === 'lessons';
+    var ax0 = window.__AX;
+    var wasReady = !!(ax0 && ax0.SCREENS && typeof ax0.SCREENS[route] === 'function' && (!needLS || !!window.ATHAR_LS));
     for (var i = 0; i < ROUTE_SCRIPTS.length; i++) {
       if (ROUTE_SCRIPTS[i][0].test(h)) {
         var list = ROUTE_SCRIPTS[i][1];
-        list.reduce(function (p, src) { return p.then(function () { return load(src); }); }, Promise.resolve()).catch(function () {});
+        list.reduce(function (p, src) { return p.then(function () { return load(src); }); }, Promise.resolve())
+          .then(function () { redispatchWhenReady(route, hashParamsOf(h), wasReady, true); })
+          .catch(function () {});
       }
     }
   }
 
   window.addEventListener('hashchange', checkHash);
   checkHash();
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest && e.target.closest('[data-goto]');
+    if (!btn) return;
+    var route = btn.getAttribute('data-goto');
+    var list = REDISPATCH[route];
+    if (!list) return;
+    var params = {};
+    var raw = btn.getAttribute('data-p');
+    if (raw) { try { params = JSON.parse(raw); } catch (_) {} }
+    var needLS = route === 'watch' || route === 'lessons';
+    var ax0 = window.__AX;
+    var wasReady = !!(ax0 && ax0.SCREENS && typeof ax0.SCREENS[route] === 'function' && (!needLS || !!window.ATHAR_LS));
+    if (wasReady) return;
+    list.reduce(function (p, src) { return p.then(function () { return load(src); }); }, Promise.resolve())
+      .then(function () { redispatchWhenReady(route, params, wasReady, false); })
+      .catch(function () {});
+  }, true);
 
   function removeStubFab() {
     var s = document.getElementById('snd-fab');
