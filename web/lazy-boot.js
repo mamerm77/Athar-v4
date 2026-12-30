@@ -114,6 +114,36 @@
       .catch(function () {});
   }, true);
 
+  /* Explore, Stories, New to Islam, Signs in creation, Kids' world and the heritage books wait for these files:
+     fetch them quietly once the first screen is up, so every page exists without slowing the start. */
+  var REST = ['yt-list.js', 'lessons.js', 'kids-world.js', 'majeed-index.js', 'openiti-plus.js', 'heritage.js'];
+  var AFTER = /^(explore|tales|kidw|newmuslim|creation)$/;
+  function loadRest() {
+    return REST.reduce(function (p, src) { return p.then(function () { return load(src); }).catch(function () {}); }, Promise.resolve());
+  }
+  function openLate(route, params) {
+    var n = 0;
+    (function tick() {
+      var ax = window.__AX;
+      if (ax && ax.SCREENS && ax.SCREENS[route]) {
+        if (ax.cur && ax.cur.r === 'notfound') ax.go(route, params || {}, false);
+        return;
+      }
+      if (++n < 80) setTimeout(tick, 100);
+    })();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-goto]');
+    var r = b && b.getAttribute('data-goto');
+    if (!r || !AFTER.test(r) || (window.__AX && window.__AX.SCREENS[r])) return;
+    var p = {}; try { p = JSON.parse(b.getAttribute('data-p') || '{}'); } catch (_) {}
+    loadRest(); openLate(r, p);
+  }, true);
+  var first = routeNameOf(location.hash);
+  if (AFTER.test(first)) { loadRest(); openLate(first, hashParamsOf(location.hash)); }
+  else if (document.readyState === 'complete') setTimeout(loadRest, 900);
+  else window.addEventListener('load', function () { setTimeout(loadRest, 900); });
+
   function removeStubFab() {
     var s = document.getElementById('snd-fab');
     if (s && s.dataset.lazyStub === '1') s.remove();
