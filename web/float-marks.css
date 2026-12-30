@@ -26,3 +26,11 @@
 @media (prefers-reduced-motion:reduce){.fm-m i,.fm-j i{transition:none}.fm-m.fm-new i,.fm-m.fm-new::after{animation:none;opacity:1}.fm-m.fm-new::after{opacity:0}.fm-m.fm-up i{transform:scale(1.1)}}
 @media print{.fm-l{display:none}}
 .fm-go{display:inline-flex;align-items:center;gap:8px;padding:0 18px 0 12px;max-width:calc(100vw - 32px)}.fm-go i{width:30px;height:30px;flex:none}.fm-go svg{width:100%;height:100%}.fm-go span{overflow:hidden;text-overflow:ellipsis}
+/* text thickness (S.fonts.th): an even outline in the letter's own colour */
+html.th-ui body{-webkit-text-stroke:var(--uistroke,0) currentColor}
+html.th-ui :is(.note,small){font-weight:600}
+html.th-h :is(.disp,.title h1,.sheet h2,#app h2,#app h3){-webkit-text-stroke:var(--hstroke,0) currentColor;font-weight:var(--hw,700)}
+.rypost .ar,.rypost .rytx,[data-card-ar]{font-weight:var(--cdw,400);-webkit-text-stroke:var(--cdstroke,.25px) currentColor}
+.qtext,.qpage,.gqtxt{-webkit-text-stroke:var(--qstroke,.2px) currentColor}
+.th-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.th-seg button{padding-inline:4px}.th-pv{margin-top:12px;padding:10px;border-radius:14px;border:1px solid var(--line)}
+.th-seg button:nth-child(1){font-weight:400}.th-seg button:nth-child(2){font-weight:600}.th-seg button:nth-child(3){font-weight:700}.th-seg button:nth-child(4){font-weight:700;-webkit-text-stroke:.03em currentColor}

@@ -1,4 +1,4 @@
-# ATHAR (أثر) — iOS and Android app — v3.77.0
+# ATHAR (أثر) — iOS and Android app — v3.78.0
 
 Version scheme: `versionName = major.minor.patch`, `versionCode = major*10000 + minor*100 + patch` (e.g. `3.62.2` → `36202`).
 
