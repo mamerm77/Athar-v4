@@ -30,11 +30,11 @@ jobs:
           mkdir -p dist-web
           rsync -a --exclude='*.brief*-backup' --exclude='__pycache__' --exclude='*.pyc' web/ dist-web/
           touch dist-web/.nojekyll
-          cd dist-web && zip -qry ../ATHAR-web-3.82.0.zip .
+          cd dist-web && zip -qry ../ATHAR-web-3.83.0.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-Web-3.82.0
-          path: ATHAR-web-3.82.0.zip
+          name: ATHAR-Web-3.83.0
+          path: ATHAR-web-3.83.0.zip
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
@@ -106,9 +106,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../ATHAR-Android-3.82.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../../ATHAR-Android-3.83.0.apk
           echo "Debug APK size:"
-          ls -lh ../../ATHAR-Android-3.82.0.apk
+          ls -lh ../../ATHAR-Android-3.83.0.apk
       - name: Build signed Release APK & AAB (if keystore secrets configured)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -124,15 +124,15 @@ jobs:
             -Pandroid.injected.signing.store.password="$KS_PASS" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASS"
-          cp app/build/outputs/apk/release/*.apk ../../ATHAR-Android-3.82.0-signed.apk || true
-          cp app/build/outputs/bundle/release/*.aab ../../ATHAR-Android-3.82.0.aab || true
+          cp app/build/outputs/apk/release/*.apk ../../ATHAR-Android-3.83.0-signed.apk || true
+          cp app/build/outputs/bundle/release/*.aab ../../ATHAR-Android-3.83.0.aab || true
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-Android-APK-3.82.0
+          name: ATHAR-Android-APK-3.83.0
           path: |
-            ATHAR-Android-3.82.0.apk
-            ATHAR-Android-3.82.0-signed.apk
-            ATHAR-Android-3.82.0.aab
+            ATHAR-Android-3.83.0.apk
+            ATHAR-Android-3.83.0-signed.apk
+            ATHAR-Android-3.83.0.aab
           if-no-files-found: warn
 
   # 3. iOS App (Device unsigned IPA for AltStore/Sideloadly + iOS Simulator .app)
@@ -164,7 +164,7 @@ jobs:
             CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
           mkdir -p Payload
           cp -R build-ios/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qry ../ATHAR-iOS-3.82.0-unsigned.ipa Payload
+          zip -qry ../ATHAR-iOS-3.83.0-unsigned.ipa Payload
       - name: Build iOS Simulator App
         working-directory: mobile
         run: |
@@ -173,13 +173,13 @@ jobs:
             -derivedDataPath build-sim \
             CODE_SIGNING_ALLOWED=NO build
           cd build-sim/Build/Products/Debug-iphonesimulator
-          zip -qry ../../../../../ATHAR-iOS-Simulator-3.82.0.zip App.app
+          zip -qry ../../../../../ATHAR-iOS-Simulator-3.83.0.zip App.app
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-iOS-3.82.0
+          name: ATHAR-iOS-3.83.0
           path: |
-            ATHAR-iOS-3.82.0-unsigned.ipa
-            ATHAR-iOS-Simulator-3.82.0.zip
+            ATHAR-iOS-3.83.0-unsigned.ipa
+            ATHAR-iOS-Simulator-3.83.0.zip
 
   # 4. Windows Desktop EXE (NSIS Setup Installer + Portable ZIP)
   windows:
@@ -198,8 +198,8 @@ jobs:
           node tools/build-windows.js
       - uses: actions/upload-artifact@v4
         with:
-          name: ATHAR-Windows-EXE-3.82.0
+          name: ATHAR-Windows-EXE-3.83.0
           path: |
-            dist/ATHAR-Setup-3.82.0.exe
-            dist/ATHAR-Windows-Portable-3.82.0.zip
+            dist/ATHAR-Setup-3.83.0.exe
+            dist/ATHAR-Windows-Portable-3.83.0.zip
           if-no-files-found: warn
