@@ -1,5 +1,5 @@
 /* Picture tiles: every tool on Explore and More stands in a small prayer niche under the sky of one of the five prayers.
-   The scenes are drawn for ATHAR in code; the objects are ATHAR's own 3D icons. Nothing is removed: buttons keep their own actions. */
+   The scenes are drawn for ATHAR; the objects are ATHAR's own 3D icons. Nothing is removed: buttons keep their own actions. */
 (() => { 'use strict';
 const boot = () => { const X = window.__AX; if (!X || !X.SCREENS || !X.ic) return setTimeout(boot, 200);
 const { L, ic } = X;
@@ -8,29 +8,60 @@ let n = 0;
 const star = (x, y, r) => `<path transform="translate(${x} ${y})" d="${Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, q = i % 2 ? r * .765 : r; return (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); }).join('')}Z"/>`;
 const NET = [[0, 0], [40, 0], [80, 0], [120, 0], [20, 20], [60, 20], [100, 20], [0, 40], [120, 40]].map(([x, y]) => star(x, y, 13)).join('');
 const scene = k => { const p = SKY[k], i = 'pt' + (++n); return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><radialGradient id="${i}g" cy=".62" r=".62"><stop stop-color="${p[2]}" stop-opacity=".95"/><stop offset=".55" stop-color="${p[2]}" stop-opacity=".34"/><stop offset="1" stop-color="${p[2]}" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" fill="url(#${i})"/><g fill="none" stroke="${p[2]}" stroke-width=".8" opacity=".3">${NET}</g><path d="M18 104V60C18 34 40 24 60 8c20 16 42 26 42 52v44z" fill="url(#${i}g)"/><path d="M18 104V60C18 34 40 24 60 8c20 16 42 26 42 52v44" fill="none" stroke="${p[2]}" stroke-width="1.6" opacity=".75"/><path d="M0 100h120v20H0z" fill="${p[3]}"/><path d="M0 100h120" stroke="${p[2]}" stroke-width="1.2" opacity=".5"/><ellipse cx="60" cy="103" rx="32" ry="5" fill="#0a0f1e" opacity=".38"/></svg>`; };
-/* two pages that shared one picture now each have their own */
-const OWN = { learn: 'r-learnq', newmuslim: 'r-qpath', creation: 'r-grove' };
-const dress = (b, k) => { if (b.classList.contains('pt')) return; const img = b.querySelector('img'); if (!img) return;
-  const own = OWN[b.dataset.goto]; if (own) { img.removeAttribute('srcset'); img.src = `icons3d/${own}.webp`; }
-  const old = img.closest('span'), w = document.createElement('span'); w.className = 'pt-p'; const r = b.dataset.goto || b.dataset.act, plain = () => { w.innerHTML = scene(k); w.append(img); };
-  /* the finished picture; if it cannot load, the drawn niche and the 3D icon stand in its place */
-  if (r && /^\w+$/.test(r)) { const f = new Image(288, 288); f.className = 'pt-f'; f.alt = ''; f.loading = 'lazy'; f.decoding = 'async'; f.onerror = plain; f.src = `art/tiles/${r}.webp`; w.append(f); } else plain(); if (img.parentNode !== w) img.remove(); if (old && b.contains(old)) old.remove(); b.prepend(w); b.className = 'pt'; };
+/* picture = one scene + one object. Twelve scenes, nine skies and four shapes; the reader may choose, or leave them mixed */
+const SCN = [['city', L('مدينة عند الغروب', 'Desert city')], ['niche', L('محراب', 'Prayer niche')], ['garden', L('حديقة', 'Garden')], ['sea', L('بحر', 'Sea')], ['mount', L('جبال', 'Mountains')], ['hall', L('رواق الفوانيس', 'Lantern hall')], ['rain', L('مطر', 'Rain')], ['night', L('ليل ونجوم', 'Night stars')], ['lattice', L('مشربية', 'Lattice window')], ['paper', L('ورق مقصوص', 'Paper layers')], ['oasis', L('واحة', 'Oasis')], ['plain', L('هادئ', 'Calm glow')]];
+const SKN = [['night', L('ليلي', 'Night'), '#2f4a94'], ['plum', L('برقوقي', 'Plum'), '#8b3f5c'], ['violet', L('بنفسجي', 'Violet'), '#8a70b0'], ['blue', L('سماوي', 'Sky blue'), '#6fb0d8'], ['amber', L('عنبري', 'Amber'), '#d08c3a'], ['teal', L('فيروزي', 'Teal'), '#1f6a70'], ['coral', L('مرجاني', 'Coral'), '#e08070'], ['dawn', L('فجري', 'Dawn'), '#b9a8cc'], ['green', L('أخضر', 'Green'), '#3f8a68']];
+const SHP = [['soft', L('مربع ناعم', 'Soft square')], ['round', L('دائرة', 'Circle')], ['arch', L('قوس', 'Arch')], ['leaf', L('ورقة', 'Leaf')]];
+const FIT = { quran: 'niche night', mhadith: 'lattice amber', names: 'night teal', heart: 'garden coral', library: 'hall plum', audio: 'sea blue', adhkar: 'mount dawn', moods: 'rain violet', learn: 'plain blue', courses: 'paper amber', newmuslim: 'mount coral', creation: 'garden blue', seerah: 'oasis amber', qaida: 'paper teal', askq: 'lattice violet', dawah: 'sea dawn', tracker: 'niche green', tasbih: 'sea teal', qibla: 'city plum', ramadan: 'hall night', hcal: 'night violet', greet: 'garden plum', nearm: 'city blue', reminders: 'mount amber', zakat: 'oasis green', halal: 'lattice blue', studio: 'paper coral', widgets: 'plain violet', prayers: 'city violet', timetable: 'lattice amber', mosques: 'city coral', printed: 'hall amber', mushafs: 'paper blue', khatmah: 'niche plum', search: 'night blue', athar: 'sea night', azkarplus: 'garden green', salawat: 'garden violet', calm: 'sea violet', ruqyah: 'niche teal', walk: 'mount green', car: 'city amber', kids: 'garden blue', stories: 'night plum', family: 'garden dawn', sacred: 'night night', bless: 'rain teal', grove: 'garden green', settings: 'lattice night', sanad: 'hall teal', today: 'city dawn', riyad: 'garden coral', gift: 'paper violet', recite: 'hall blue', fajrmap: 'mount dawn' };
+const GS = ['city', 'garden', 'hall', 'mount', 'paper', 'sea', 'niche', 'oasis', 'lattice', 'night', 'plain'], GK = ['violet', 'blue', 'amber', 'night', 'coral', 'teal', 'plum', 'dawn', 'green'];
+const hash = r => { let h = 7; for (const c of r) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const P = () => { const s = X.S; return s.pt || {}; };
+const has = (list, v) => list.some(x => x[0] === v);
+/* the sky of the prayer it is now, from the app's own prayer times */
+const nowSky = () => { let t = null; try { t = Object.fromEntries(X.ptimes()); } catch (e) {} const n = Date.now(), v = k => t && t[k] ? +new Date(t[k]) : 0; if (!v('fajr') || !v('isha')) { const h = new Date().getHours(); return h < 5 ? 'night' : h < 7 ? 'dawn' : h < 15 ? 'blue' : h < 17 ? 'amber' : h < 19 ? 'plum' : 'night'; } return n < v('fajr') ? 'night' : n < v('sunrise') ? 'dawn' : n < v('asr') ? 'blue' : n < v('maghrib') ? 'amber' : n < v('isha') ? 'plum' : 'night'; };
+let last = '';
+const look = (r, n) => { const p = P(); let [sc, sk] = (FIT[r] || '').split(' '); if (!sc) { const h = hash(r) + (n || 0); sc = GS[h % GS.length]; sk = GK[(h >>> 3) % GK.length]; if (sc + sk === last) sk = GK[((h >>> 3) + 1) % GK.length]; } last = sc + sk;
+  if (p.v) { const h = hash(r + p.v); sc = SCN[h % 12][0]; sk = SKN[(h >>> 5) % 9][0]; }
+  if (has(SCN, p.sc)) sc = p.sc; if (p.sk === 'now') sk = nowSky(); else if (has(SKN, p.sk)) sk = p.sk; return [sc, sk]; };
+const pic = (r, n, k, img) => { const w = document.createElement('span'), [sc, sk] = look(r, n); w.className = 'pt-p ' + (has(SHP, P().sh) ? P().sh : 'soft');
+  const mk = (c, s) => { const f = new Image(288, 288); f.className = c; f.alt = ''; f.loading = 'lazy'; f.decoding = 'async'; f.src = s; return f; };
+  const plain = () => { if (!img || w._pl) return; w._pl = 1; w.innerHTML = scene(k); w.append(img); };
+  if (/^\w+$/.test(r)) { const o = mk('pt-f', `art/obj/${r}.webp`); o.onerror = plain; w.append(mk('pt-f', `art/scene/${sc}-${sk}.webp`), o); } else plain(); return w; };
+const dress = (b, k, n) => { if (b.classList.contains('pt')) return; const img = b.querySelector('img'); if (!img) return; const old = img.closest('span'), w = pic(b.dataset.goto || b.dataset.act || '', n, k, img); if (img.parentNode && !w.contains(img)) img.remove(); if (old && b.contains(old)) old.remove(); b.prepend(w); b.className = 'pt'; };
+
+/* ---------- choosing the picture style ---------- */
+const SHOW = ['quran', 'tasbih', 'qibla', 'ramadan', 'prayers', 'seerah'];
+X.SCREENS.pstyle = el => { const p = P(), set = o => { const q = { ...P(), ...o }; Object.keys(q).forEach(k => q[k] || delete q[k]); X.S.pt = q; X.save(); X.hapt && X.hapt(6); draw(); };
+  const draw = () => { const p = P(), y = document.scrollingElement.scrollTop; const chip = (a, v, t, on, x = '') => `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${!!on}" data-ps="${a}" data-v="${v}">${x}${t}</button>`;
+    el.innerHTML = `<div class="scr" style="padding-bottom:120px">${X.title(L('شكل الصور', 'Picture style'), L('اختر المشهد والسماء والشكل لصور كل الصفحات', 'Choose the scene, sky and shape behind every picture'))}
+     <div class="pt-g pt-v" aria-hidden="true"></div>
+     <button type="button" class="btn w" data-ps="v" style="margin-top:16px">${ic('sparkle', 18)} ${L('فاجئني بتشكيلة جديدة', 'Surprise me with a new mix')}</button>
+     <h2 class="pt-h">${L('المشهد', 'Scene')}</h2><div class="pt-sc"><button type="button" aria-pressed="${!p.sc}" class="${p.sc ? '' : 'on'}" data-ps="sc" data-v=""><span class="mx">${['garden-blue', 'hall-night', 'sea-teal', 'oasis-amber'].map(x => `<img src="art/scene/${x}.webp" alt="" width="60" height="60">`).join('')}</span><b>${L('متنوّع', 'Mixed')}</b></button>${SCN.map(([k, t]) => `<button type="button" aria-pressed="${p.sc === k}" class="${p.sc === k ? 'on' : ''}" data-ps="sc" data-v="${k}"><span><img src="art/scene/${k}-${has(SKN, p.sk) ? p.sk : { garden: 'blue', sea: 'teal', oasis: 'amber', rain: 'violet', mount: 'dawn', paper: 'coral', lattice: 'green', city: 'plum', plain: 'violet' }[k] || 'night'}.webp" alt="" width="120" height="120" loading="lazy"></span><b>${t}</b></button>`).join('')}</div>
+     <h2 class="pt-h">${L('السماء', 'Sky')}</h2><div class="chips" style="flex-wrap:wrap">${chip('sk', '', L('متنوّعة', 'Mixed'), !p.sk)}${chip('sk', 'now', L('حسب وقت الصلاة', 'Follows the prayer time'), p.sk === 'now')}${SKN.map(([k, t, c]) => chip('sk', k, t, p.sk === k, `<i class="pt-dot" style="background:${c}"></i>`)).join('')}</div>
+     <h2 class="pt-h">${L('الشكل', 'Shape')}</h2><div class="chips" style="flex-wrap:wrap">${SHP.map(([k, t]) => chip('sh', k === 'soft' ? '' : k, t, (p.sh || 'soft') === k)).join('')}</div>
+     <button type="button" class="btn s2 w" data-ps="0" style="margin-top:22px">${L('العودة إلى الشكل الأصلي', 'Back to the original mix')}</button></div>`;
+    const g = el.querySelector('.pt-v'); SHOW.forEach(r => { const s = document.createElement('span'); s.className = 'pt'; s.append(pic(r, 0, 'isha')); g.append(s); }); document.scrollingElement.scrollTop = y; };
+  draw(); el.onclick = e => { const b = e.target.closest('[data-ps]'); if (!b) return; const a = b.dataset.ps; if (a === '0') { X.S.pt = {}; X.save(); draw(); } else if (a === 'v') set({ v: 1 + Math.floor(Math.random() * 9999), sc: '', sk: '' }); else set({ [a]: b.dataset.v }); }; };
+X.P280 && X.P280.unshift(['pstyle', 'sparkle', L('شكل الصور', 'Picture style')]);
 const h2 = t => Object.assign(document.createElement('h2'), { textContent: t });
 const explore = el => { const G = [...el.querySelectorAll('.xp-i')]; if (!G.length) return; const K = ['isha', 'dhuhr', 'fajr', 'maghrib', 'asr'];
-  G.forEach((g, i) => { g.className = 'pt-g'; g.querySelectorAll('button').forEach(b => dress(b, K[i % 5])); });
+  G.forEach((g, i) => { g.className = 'pt-g'; g.querySelectorAll('button').forEach((b, n) => dress(b, K[i % 5], n)); });
   const first = G[0].previousElementSibling, second = G[1] && G[1].previousElementSibling, big = el.querySelector('.xp-bg'), car = el.querySelector('.xp-car'), dt = el.querySelector('.xp-dt'), all = el.querySelector('.btn[data-goto="more"]');
   first.textContent = L('القرآن والحديث والذكر', 'Qur’an, Hadith and dhikr');
   if (second && big) second.before(h2(L('شاهد واستمع', 'Watch and listen')), big);
+  if (all) all.insertAdjacentHTML('beforebegin', `<button type="button" class="btn s2 w" data-goto="pstyle" style="margin-top:20px">${ic('sparkle', 18)} ${L('غيّر شكل الصور', 'Change the picture style')}</button>`);
   if (all && car) all.before(h2(L('مختارات', 'Picks')), car, dt);
   first.insertAdjacentHTML('beforebegin', `<button type="button" class="pt-s" data-goto="search">${ic('search', 19)} ${L('ابحث في أثر', 'Search ATHAR')}</button>`);
   const t = el.querySelector('.title'), m = t && t.querySelector('.sb-trigger'); if (t && !t.querySelector('[data-goto="settings"]')) { const s = `<button type="button" class="ib" data-goto="settings" aria-label="${L('الإعدادات', 'Settings')}">${ic('settings', 20)}</button>`; m ? m.insertAdjacentHTML('beforebegin', s) : t.insertAdjacentHTML('beforeend', s); } };
 const MK = ['fajr', 'isha', 'dhuhr', 'isha', 'asr', 'maghrib', 'maghrib', 'dhuhr', 'fajr', 'asr', 'dhuhr'];
-const more = el => el.querySelectorAll('.hub-s').forEach((h, i) => h.querySelectorAll('.grid4').forEach(g => { g.classList.add('pt-g'); g.querySelectorAll('.tile').forEach(b => dress(b, MK[i % MK.length])); }));
+const more = el => el.querySelectorAll('.hub-s').forEach((h, i) => h.querySelectorAll('.grid4').forEach(g => { g.classList.add('pt-g'); g.querySelectorAll('.tile').forEach((b, n) => dress(b, MK[i % MK.length], n)); }));
 const today = el => { const a = el.querySelector('.fs-hero-acts'), d = el.querySelector('.heroDock'); if (!a || !d || d.querySelector('.pt-r')) return;
   a.classList.add('pt-a'); a.insertAdjacentHTML('afterbegin', `<button type="button" class="ib" data-goto="explore" aria-label="${L('استكشف', 'Explore')}"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.4"/><rect x="13" y="3" width="8" height="8" rx="2.4"/><rect x="3" y="13" width="8" height="8" rx="2.4"/><rect x="13" y="13" width="8" height="8" rx="2.4"/></svg></button>`);
   const m = el.querySelector('.tminis'); if (m) m.hidden = true;
   d.insertAdjacentHTML('beforeend', `<div class="pt-r">${[['quran', 'book', L('القرآن', 'Qur’an')], ['qibla', 'compass', L('القبلة', 'Qibla')], ['tasbih', 'drop', L('التسبيح', 'Tasbih')]].map(([r, i, t]) => `<button type="button" data-goto="${r}">${ic(i, 18)}${t}</button>`).join('')}</div>`); };
-const DO = { explore, more, today }; let q = 0;
+const settings = el => { const c = el.querySelector('.scr'), t = el.querySelector('.title'); if (!c || !t || el.querySelector('[data-goto="pstyle"]')) return; const f = c.querySelector('input'); (f || t).insertAdjacentHTML('afterend', `<button type="button" class="pt-s" data-goto="pstyle" style="color:var(--ink);margin:10px 0">${ic('sparkle', 19)} ${L('شكل الصور: المشهد والسماء', 'Picture style: scene and sky')}</button>`); };
+const DO = { explore, more, today, settings }; let q = 0;
 const run = () => { q = 0; const r = (X.cur || {}).r, el = document.getElementById('app'); document.body.classList.toggle('pt-today', r === 'today'); if (DO[r] && el) try { DO[r](el); } catch (e) {} };
-new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.getElementById('app'), { childList: true, subtree: true }); run(); };
+new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.getElementById('app'), { childList: true, subtree: true }); run();
+if (location.hash === '#pstyle' && (X.cur || {}).r === 'notfound') X.go('pstyle', {}, false); };
 boot(); })();
