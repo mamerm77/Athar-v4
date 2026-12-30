@@ -1,0 +1,19 @@
+.pt-g.pt-g.pt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 11px}
+.pt.pt.pt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;justify-items:center;align-content:start;text-align:center;min-width:0}
+.pt.pt.pt[hidden]{display:none}
+.pt .pt-p.pt-p.pt-p{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;border:0;padding:0;border-radius:24px;overflow:hidden;box-shadow:0 8px 18px rgba(4,8,24,.24);transition:transform .18s ease-out}
+.pt:active .pt-p.pt-p.pt-p{transform:scale(.96)}
+.pt .pt-p>svg{position:absolute;inset:0;width:100%;height:100%}
+.pt.pt .pt-p.pt-p img{position:absolute;left:50%;bottom:9%;width:70%;height:70%;margin:0;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 4px 5px rgba(5,8,20,.35))}
+.pt .pt-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.pt.pt.pt>:is(b,span:not(.pt-p)){font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.pt:focus-visible .pt-p.pt-p.pt-p{outline:3px solid var(--accent);outline-offset:3px}
+.pt-s{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;height:50px;border-radius:99px;padding:0 18px;margin:2px 0 4px;background:var(--cardSolid,var(--card));border:1px solid var(--line);color:var(--ink2);font-size:16px}
+.pt-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.pt-r button{all:unset;box-sizing:border-box;cursor:pointer;height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;background:var(--accent);color:var(--accentInk)}
+.pt-s:focus-visible,.pt-r button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* search and settings moved to Explore; language is in Settings; the round menu keeps search and settings too */
+.pt-a>.ib:not([data-goto="explore"]){display:none!important}
+body.pt-today #snd-fab,body.pt-today #snd-bub{margin-bottom:112px}
+@media(min-width:700px){.pt-g.pt-g.pt-g{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+@media(prefers-reduced-motion:reduce){.pt .pt-p.pt-p.pt-p{transition:none}}
+.pt-a~.tminis,.tminis[hidden]{display:none!important}

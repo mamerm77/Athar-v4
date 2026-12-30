@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v283';
-const RUNTIME_CACHE = 'athar-v4-runtime-v283';
-const WARM_CACHE = 'athar-v4-warm-v283';
+const CACHE_NAME = 'athar-v4-shell-v284';
+const RUNTIME_CACHE = 'athar-v4-runtime-v284';
+const WARM_CACHE = 'athar-v4-warm-v284';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -56,6 +56,8 @@ const CORE_ASSETS = [
   './float-marks.js',
   './view-guard.js',
   './explore.js',
+  './picture-tiles.js',
+  './picture-tiles.css',
   './discover.js',
   './yt-list.js',
   './explore.css',
