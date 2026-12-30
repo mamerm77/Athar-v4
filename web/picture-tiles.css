@@ -17,3 +17,4 @@ body.pt-today #snd-fab,body.pt-today #snd-bub{margin-bottom:112px}
 @media(min-width:700px){.pt-g.pt-g.pt-g{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media(prefers-reduced-motion:reduce){.pt .pt-p.pt-p.pt-p{transition:none}}
 .pt-a~.tminis,.tminis[hidden]{display:none!important}
+.pt.pt .pt-p.pt-p img.pt-f{left:0;bottom:0;width:100%;height:100%;transform:none;object-fit:cover;filter:none}

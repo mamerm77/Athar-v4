@@ -12,7 +12,9 @@ const scene = k => { const p = SKY[k], i = 'pt' + (++n); return `<svg viewBox="0
 const OWN = { learn: 'r-learnq', newmuslim: 'r-qpath', creation: 'r-grove' };
 const dress = (b, k) => { if (b.classList.contains('pt')) return; const img = b.querySelector('img'); if (!img) return;
   const own = OWN[b.dataset.goto]; if (own) { img.removeAttribute('srcset'); img.src = `icons3d/${own}.webp`; }
-  const old = img.closest('span'), w = document.createElement('span'); w.className = 'pt-p'; w.innerHTML = scene(k); w.append(img); if (old && b.contains(old)) old.remove(); b.prepend(w); b.className = 'pt'; };
+  const old = img.closest('span'), w = document.createElement('span'); w.className = 'pt-p'; const r = b.dataset.goto || b.dataset.act, plain = () => { w.innerHTML = scene(k); w.append(img); };
+  /* the finished picture; if it cannot load, the drawn niche and the 3D icon stand in its place */
+  if (r && /^\w+$/.test(r)) { const f = new Image(288, 288); f.className = 'pt-f'; f.alt = ''; f.loading = 'lazy'; f.decoding = 'async'; f.onerror = plain; f.src = `art/tiles/${r}.webp`; w.append(f); } else plain(); if (img.parentNode !== w) img.remove(); if (old && b.contains(old)) old.remove(); b.prepend(w); b.className = 'pt'; };
 const h2 = t => Object.assign(document.createElement('h2'), { textContent: t });
 const explore = el => { const G = [...el.querySelectorAll('.xp-i')]; if (!G.length) return; const K = ['isha', 'dhuhr', 'fajr', 'maghrib', 'asr'];
   G.forEach((g, i) => { g.className = 'pt-g'; g.querySelectorAll('button').forEach(b => dress(b, K[i % 5])); });
