@@ -1,4 +1,4 @@
-// ATHAR v4 Service Worker — Hybrid caching (cache v282):
+// ATHAR v4 Service Worker — Hybrid caching (version below):
 // - Precaches app shell on install for reliable offline first load
 // - Cache-first for the precached shell/warm assets + heavy immutable
 //   Mushaf/Tafsir chunks: a warm load transfers ~0 shell bytes. The shell
@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v337';
-const RUNTIME_CACHE = 'athar-v4-runtime-v337';
-const WARM_CACHE = 'athar-v4-warm-v337';
+const CACHE_NAME = 'athar-v4-shell-v338';
+const RUNTIME_CACHE = 'athar-v4-runtime-v338';
+const WARM_CACHE = 'athar-v4-warm-v338';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
