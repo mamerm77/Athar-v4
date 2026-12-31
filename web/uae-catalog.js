@@ -17,18 +17,18 @@
     s.id = 'uae-native-css';
     s.textContent = [
       '.uae-sec{margin:16px 0 8px}',
-      '.uae-sec-h{font-size:13px;font-weight:700;opacity:.75;margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between}',
+      '.uae-sec-h{font-size:14px;font-weight:700;opacity:.75;margin:0 4px 8px;display:flex;align-items:center;justify-content:space-between}',
       '.uae-grid{display:flex;flex-direction:column;gap:8px}',
       '.uae-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line,rgba(128,128,128,.2));background:var(--card,rgba(255,255,255,.04))}',
-      '.uae-cov{flex:none;width:44px;height:58px;border-radius:8px;background:linear-gradient(155deg,#0f6b53,#0a3f32);color:#f5e6c8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:.4px;box-shadow:0 3px 10px rgba(0,0,0,.22)}',
+      '.uae-cov{flex:none;width:44px;height:58px;border-radius:8px;background:linear-gradient(155deg,#0f6b53,#0a3f32);color:#f5e6c8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.4px;box-shadow:0 3px 10px rgba(0,0,0,.22)}',
       '.uae-cov.tr{background:linear-gradient(155deg,#1d4e89,#0e294a)}',
       '.uae-cov.hd{background:linear-gradient(155deg,#6b3d1e,#3b1f0d)}',
       '.uae-cov.ob{background:linear-gradient(155deg,#434a54,#23272e)}',
       '.uae-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}',
-      '.uae-t{font-size:13.5px;font-weight:700;line-height:1.3;word-break:break-word}',
-      '.uae-m{font-size:11.5px;opacity:.7}',
+      '.uae-t{font-size:14px;font-weight:700;line-height:1.3;word-break:break-word}',
+      '.uae-m{font-size:12px;opacity:.7}',
       '.uae-acts{flex:none;display:flex;gap:6px;flex-wrap:wrap}',
-      '.uae-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--line,rgba(128,128,128,.3));background:transparent;color:inherit;white-space:nowrap}',
+      '.uae-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--line,rgba(128,128,128,.3));background:transparent;color:inherit;white-space:nowrap}',
       '.uae-btn.pri{background:var(--accent,#0f6b53);color:var(--accentInk,#fff);border-color:transparent}',
       '.uae-ov{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:flex;flex-direction:column;padding:12px;box-sizing:border-box}',
       '.uae-dlg{background:var(--bg,#121417);color:var(--ink,#f3f4f6);border:1px solid var(--line,rgba(255,255,255,.14));border-radius:18px;width:100%;max-width:780px;height:100%;max-height:92vh;margin:auto;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}',
@@ -50,7 +50,7 @@
     ov.innerHTML =
       '<div class="uae-dlg">' +
         '<div class="uae-hd">' +
-          '<b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px">' + esc(ttl(item)) + '</b>' +
+          '<b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px">' + esc(ttl(item)) + '</b>' +
           '<div style="display:flex;gap:6px;flex:none">' +
             '<a class="uae-btn" href="' + viewUrl + '" target="_blank" rel="noopener">' + L('فتح', 'Open') + '</a>' +
             '<a class="uae-btn pri" href="' + dlUrl + '" target="_blank" rel="noopener">' + L('تنزيل', 'Download') + '</a>' +

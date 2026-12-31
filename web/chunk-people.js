@@ -4,12 +4,12 @@ with(window.__AX){(function(){"use strict";
 const PF_HAD={src:'Sahih Muslim 2732',ar:'مَا مِنْ عَبْدٍ مُسْلِمٍ يَدْعُو لِأَخِيهِ بِظَهْرِ الْغَيْبِ إِلَّا قَالَ الْمَلَكُ: وَلَكَ بِمِثْلٍ'};
 SCREENS.prayfor=el=>{ const v=(window.QURAN_DATA||[])[58]?.[4]?.[9]||['','']; let en=String(v[1]||''); const j=en.indexOf('Our Lord'); if(j>0) en=en.slice(j); const n=S.pfN|0;
   el.innerHTML=`<div class="scr">${title(TV('pf_title'))}<p style="line-height:1.6;margin:0 4px 12px">${TV('pf_off')}</p>
-   <div ${box}><b>${TV('pf_ummah')}</b><p class="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:21px;line-height:2.1;margin-top:8px;text-align:center">${esc(v[0])}</p>${!ENT()?'':`<p class="mut" style="font-size:13.5px;margin-top:6px">${esc(en)}</p>`}<p class="note" style="margin-top:6px">${TV('pf_ayref')}</p>
+   <div ${box}><b>${TV('pf_ummah')}</b><p class="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:21px;line-height:2.1;margin-top:8px;text-align:center">${esc(v[0])}</p>${!ENT()?'':`<p class="mut" style="font-size:14px;margin-top:6px">${esc(en)}</p>`}<p class="note" style="margin-top:6px">${TV('pf_ayref')}</p>
    <button class="btn w" data-did style="margin-top:12px">${TV('pf_did_u')}</button>${n?`<p class="note" style="margin-top:6px;text-align:center">${num(n)} ✓</p>`:''}
    <button type="button" class="btn s2 w" data-ry-share data-ry-type="dua" data-ry-ref="Qur’an 59:10" data-ry-tx="${esc(v[0])}" style="margin-top:8px;min-height:44px">${L('احفظه خاصًا في رياض المسلم','Save privately in Riyad')}</button>
    <p class="note" style="margin-top:6px">${L('مشاركة الدعاء مع المجتمع غير متاحة بعد. يبقى هذا الدعاء خاصًا على جهازك.','Sharing du‘as with the community isn’t available yet. This du‘a stays private on your device.')}</p></div>
    <details ${box}><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">${TV('pf_how')}</summary><ul style="margin:6px 0 0 18px;line-height:1.7">${['pf_g1','pf_g2','pf_g3','pf_g4'].map(k=>`<li>${TV(k)}</li>`).join('')}</ul>
-   <p class="ar" style="font-size:19px;line-height:1.9;margin-top:10px">${PF_HAD.ar}</p>${S.lang==='ar'?'':`<p class="mut" style="font-size:13px">${TV('pf_had')}</p>`}${srcLine(ASRC(PF_HAD.src))}</details>
+   <p class="ar" style="font-size:19px;line-height:1.9;margin-top:10px">${PF_HAD.ar}</p>${S.lang==='ar'?'':`<p class="mut" style="font-size:14px">${TV('pf_had')}</p>`}${srcLine(ASRC(PF_HAD.src))}</details>
    <button class="btn s2 w" data-goto="dualist">${ic('list',16)} ${FX('dl_open',{n:num(dlGet().items.length)})}</button></div>`;
   $('[data-did]',el).onclick=()=>{ S.pfN=n+1; save(); hapt(10); el.innerHTML=`<div class="scr">${title(TV('pf_title'))}<div ${box} style="text-align:center;padding:28px 16px"><div style="font-size:22px;font-weight:800">${TV('pf_thanks')}</div><p style="margin-top:8px;line-height:1.6">${TV('pf_thanks_s')}</p><button class="btn w" data-back2 style="margin-top:14px">${TV('pf_done')}</button></div></div>`; $('[data-back2]',el).onclick=()=>back(); }; };
 const LTR_MAX=4000;
@@ -31,7 +31,7 @@ SCREENS.letter=el=>{ const s=ltrSt(), can=!!(window.crypto&&crypto.subtle&&windo
     if(b.matches('[data-del],[data-new]')){ const old=S.ltr; S.ltr=null; save(); render(); toast(TV(b.matches('[data-del]')?'ltr_deleted':'ltr_cleared')); el._undo=old; } }; };
 const rpText=r=>`ATHAR ${window.ATHAR_VER||'3.39.5'} · ${r.where}${r.ref?' · '+r.ref:''}\n${TV('tbc_'+r.cat)}${r.note?': '+r.note:''}\n${r.at}`;
 SCREENS.reports=el=>{ const R=S.reports=S.reports||[];
-  el.innerHTML=`<div class="scr">${title(TV('tb_list'),R.length?FX('tb_list_s',{n:num(R.length)}):'')}${R.length?R.map((r,i)=>`<div class="card"><pre dir="auto" style="white-space:pre-wrap;font:inherit;font-size:13px;margin:0">${esc(rpText(r))}</pre><button class="chip" data-d="${i}" style="margin-top:8px">${TV('tb_del')}</button></div>`).join('')+`<div class="grid2"><button class="btn" data-all>⇪ ${TV('tb_all')}</button><button class="btn s2" data-clr>${TV('tb_clear')}</button></div><p class="note" style="margin-top:8px">${TV('rp_how')}</p>`:`<div class="card note">${TV('tb_list_none')}</div>`}<button class="btn s2 w" data-new style="margin-top:12px">⚐ ${TV('tb_rep_t')}</button></div>`;
+  el.innerHTML=`<div class="scr">${title(TV('tb_list'),R.length?FX('tb_list_s',{n:num(R.length)}):'')}${R.length?R.map((r,i)=>`<div class="card"><pre dir="auto" style="white-space:pre-wrap;font:inherit;font-size:14px;margin:0">${esc(rpText(r))}</pre><button class="chip" data-d="${i}" style="margin-top:8px">${TV('tb_del')}</button></div>`).join('')+`<div class="grid2"><button class="btn" data-all>⇪ ${TV('tb_all')}</button><button class="btn s2" data-clr>${TV('tb_clear')}</button></div><p class="note" style="margin-top:8px">${TV('rp_how')}</p>`:`<div class="card note">${TV('tb_list_none')}</div>`}<button class="btn s2 w" data-new style="margin-top:12px">⚐ ${TV('tb_rep_t')}</button></div>`;
   el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.d){ R.splice(+b.dataset.d,1); save(); toast(TV('tb_rdel')); return render(); }
     if('clr' in b.dataset){ S.reports=[]; save(); return render(); } if('new' in b.dataset){ reportSheet(''); return; }
     if('all' in b.dataset){ const t=R.map(rpText).join('\n\n'); try{ if(navigator.share) await navigator.share({title:'ATHAR',text:t}); else{ await navigator.clipboard.writeText(t); toast(TV('tb_copied')); } }catch(x){} } }; };
@@ -49,7 +49,7 @@ SCREENS.legacy=(el,p)=>{ __host=el; __v61.openLegacy(p&&p.tab); };
 SCREENS.gift=(el,p)=>{ __host=el; __v61.openGift({count:p&&p.count}); };
 SCREENS.review=el=>{ const due=hzDue(), k=due[0];
   if(k&&!(D&&D.length)){ el.innerHTML=`<div class="scr"><p class="note">${T('loading')}</p></div>`; ensureQuran().then(()=>cur.r==='review'&&render()); return; }
-  if(!k){ el.innerHTML=`<div class="scr" style="padding-top:calc(env(safe-area-inset-top) + 10px)">${title(T('review'),T('rv_due',{n:num(0)}))}<div class="card" style="text-align:center;padding:22px 16px"><div style="color:var(--accent);display:flex;justify-content:center;margin-bottom:8px">${ic('layers',40,1.4)}</div><p class="note" style="margin:0 0 6px">${T('rv_none')}</p><p class="mut" style="font-size:13.5px;margin:0">${L(`محفوظك: ${num(Object.keys(S.hz.mem).length)} آية. تظهر الآيات هنا للمراجعة في أوقات متباعدة بعد أن تعلّمها «محفوظة».`,`Memorised so far: ${Object.keys(S.hz.mem).length} ayahs. Ayahs come back here at growing intervals once they are marked as memorised.`)}</p></div>
+  if(!k){ el.innerHTML=`<div class="scr" style="padding-top:calc(env(safe-area-inset-top) + 10px)">${title(T('review'),T('rv_due',{n:num(0)}))}<div class="card" style="text-align:center;padding:22px 16px"><div style="color:var(--accent);display:flex;justify-content:center;margin-bottom:8px">${ic('layers',40,1.4)}</div><p class="note" style="margin:0 0 6px">${T('rv_none')}</p><p class="mut" style="font-size:14px;margin:0">${L(`محفوظك: ${num(Object.keys(S.hz.mem).length)} آية. تظهر الآيات هنا للمراجعة في أوقات متباعدة بعد أن تعلّمها «محفوظة».`,`Memorised so far: ${Object.keys(S.hz.mem).length} ayahs. Ayahs come back here at growing intervals once they are marked as memorised.`)}</p></div>
    <div class="card"><b>${L('كيف تبدأ','How to start')}</b><ol class="mut" style="margin:8px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.7"><li>${L('افتح المصحف وشغّل وضع الحفظ.','Open the Mushaf and turn on Hifz mode.')}</li><li>${L('سمّع من حفظك ثم اضغط ✓ لكل آية أتقنتها، أو «احفظ السورة».','Recite from memory and tap ✓ for each ayah you got right, or “Memorise surah”.')}</li><li>${L('عد إلى هنا غدًا لتراجعها.','Come back here tomorrow to review it.')}</li></ol></div>
    <div class="grid2"><button class="btn" data-goto="printed">${ic('book',18)} ${T('openm')}</button><button class="btn s2" data-goto="reader" data-p='{"s":1}'>${ic('list',18)} ${L('القارئ','Reader')}</button></div></div>`; return; }
   const [s,v]=k.split(':').map(Number), a=D[s-1][4][v-1], prev=v>1?D[s-1][4][v-2][0]:'', mist=S.hz.mist[k]||[];
@@ -164,7 +164,7 @@ SCREENS.sanad=(el)=>{
         <div class="chips" style="flex-wrap:wrap;gap:6px">
           ${['عايز أقرأ يس','افتحلي الكهف','شغل آية الكرسي'].map(dx=>`<button type="button" class="chip" data-sanad-sug="${esc(dx)}" ${isOff?'disabled aria-disabled="true"':''} style="min-height:38px${isOff?';opacity:.5':''}">${esc(dx)}</button>`).join('')}
         </div>
-        <p class="note" data-sanad-n9-gate style="margin:6px 0 0;font-size:12px">${L('سند لا يُفتي ولا يقيّم التلاوة، ولا يستخدم الذكاء الاصطناعي.','SANAD gives no fatwas, doesn’t score recitation and uses no AI.')}</p>
+        <p class="note" data-sanad-n9-gate style="margin:6px 0 0;font-size:13px">${L('سند لا يُفتي ولا يقيّم التلاوة، ولا يستخدم الذكاء الاصطناعي.','SANAD gives no fatwas, doesn’t score recitation and uses no AI.')}</p>
       </div>
       <div class="card noshx" data-sanad-selfrep style="margin-top:8px">
         <div class="eyebrow" style="margin-bottom:6px">${L('الإبلاغ عن مشكلة في التطبيق','Report an app problem')}</div>
@@ -173,7 +173,7 @@ SCREENS.sanad=(el)=>{
           <button type="button" class="btn sm" data-sr-save style="min-height:42px">${L('حفظ محليًا','Save locally')}</button>
           <button type="button" class="btn s2 sm" data-sr-copy style="min-height:42px">${L('نسخ التقرير','Copy report')}</button>
         </div>
-        <p class="note" data-sr-stat style="margin:6px 0 0;font-size:12px">${L('محفوظ على هذا الجهاز فقط بلا إرسال أو تتبّع.','Saved on this device only — zero sending or tracking.')}</p>
+        <p class="note" data-sr-stat style="margin:6px 0 0;font-size:13px">${L('محفوظ على هذا الجهاز فقط بلا إرسال أو تتبّع.','Saved on this device only — zero sending or tracking.')}</p>
       </div>
     </div>`;
     paintTimer();
@@ -233,7 +233,7 @@ SCREENS.feedback=el=>{ el.innerHTML=`<div class="scr" style="padding-bottom:110p
    <div class="card"><div class="chips" style="margin-bottom:10px">${[['bug',L('مشكلة','Problem')],['idea',L('اقتراح','Idea')],['content',L('خطأ في نص','Text error')]].map(([k,t],i)=>`<button class="chip ${i?'':'on'}" data-fk="${k}">${t}</button>`).join('')}</div>
    <textarea class="field" data-ft rows="6" placeholder="${L('ماذا حدث؟ وفي أي شاشة؟','What happened, and on which screen?')}" style="width:100%"></textarea>
    <label class="between" style="min-height:44px"><span>${L('أرفق معلومات الجهاز والإصدار','Attach device and version details')}</span><input type="checkbox" data-fd checked style="width:22px;height:22px;accent-color:var(--accent)"></label>
-   <p class="note" data-fprev style="white-space:pre-wrap;font-size:12px"></p>
+   <p class="note" data-fprev style="white-space:pre-wrap;font-size:13px"></p>
    <div class="grid2" style="margin-top:8px"><button class="btn s2" data-fcp>${L('نسخ','Copy')}</button><button class="btn" data-fsend>${ic('share',18)} ${L('إرسال','Send')}</button></div>
    <button class="btn s2" data-fgh style="width:100%;margin-top:8px">GitHub</button></div></div>`;
   let kind='bug'; const info=()=>`ATHAR ${window.ATHAR_VER||'3.39.5'} · ${PLAT()} · ${S.lang} · ${navigator.userAgent.replace(/\s+/g,' ').slice(0,120)} · ${innerWidth}×${innerHeight}`;
@@ -418,16 +418,16 @@ SCREENS.profile=(el)=>{
           <div class="grow" style="padding-top:18px">
             <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">
               <b>${hiddenToOthers?L('ملف مخفي','Hidden profile'):esc(cfg.pseudonym.trim()||L('بدون اسم مستعار','No pseudonym yet'))}</b>
-              <span class="chip" style="font-size:12px;min-height:24px;padding:2px 8px;opacity:.75" title="${L('غير متاح بعد','Not available yet')}">${L('شارة التوثيق: غير متاحة بعد','Verified badge: not available yet')}</span>
+              <span class="chip" style="font-size:13px;min-height:24px;padding:2px 8px;opacity:.75" title="${L('غير متاح بعد','Not available yet')}">${L('شارة التوثيق: غير متاحة بعد','Verified badge: not available yet')}</span>
             </div>
-            <div class="note" style="font-size:12px">${L('معاينة كـ','Preview as')}: <b>${audLabel(pa)}</b> · ${L('معاينة محلية فقط — لا يُنشر شيء','Local preview only — nothing published')}</div>
+            <div class="note" style="font-size:13px">${L('معاينة كـ','Preview as')}: <b>${audLabel(pa)}</b> · ${L('معاينة محلية فقط — لا يُنشر شيء','Local preview only — nothing published')}</div>
           </div>
         </div>
         ${hiddenToOthers?`<p class="note">${L('هذا الملف مخفي عن هذا الجمهور.','This profile is hidden from this audience.')}</p>`:`
           ${showBio?`<p style="margin:6px 0;font-size:14px">${esc(cfg.bio.trim()||L('لا توجد نبذة بعد.','No bio yet.'))}</p>`:`<p class="note">${L('النبذة مخفية عن هذا الجمهور.','Bio hidden from this audience.')}</p>`}
-          ${showInt&&cfg.interests.length?`<div class="chips" style="gap:6px;margin-top:6px">${cfg.interests.map(k=>{const f=TAG_POOL.find(x=>x[0]===k);return `<span class="chip" style="min-height:28px;font-size:12px">${esc(f?L(f[1],f[2]):k)}</span>`;}).join('')}</div>`:''}
-          ${cfg.hideCounts?`<p class="note" style="margin-top:8px;font-size:12px">${L('الأعداد مخفية (إعداد الخصوصية)','Counts hidden (privacy setting)')}</p>`:`<div class="row note" style="gap:12px;margin-top:8px;font-size:12px"><span>${L('الدوائر','Circles')}: <b>${cfg.circles.length}</b></span><span>${L('المتابَعة','Following')}: <b>0</b></span><span>${L('المجتمعات','Communities')}: <b>0</b></span></div>`}
-          ${showCirc?`<p class="note" style="margin-top:4px;font-size:12px">${L('الدوائر المحلية','Local circles')}: ${cfg.circles.length}</p>`:''}
+          ${showInt&&cfg.interests.length?`<div class="chips" style="gap:6px;margin-top:6px">${cfg.interests.map(k=>{const f=TAG_POOL.find(x=>x[0]===k);return `<span class="chip" style="min-height:28px;font-size:13px">${esc(f?L(f[1],f[2]):k)}</span>`;}).join('')}</div>`:''}
+          ${cfg.hideCounts?`<p class="note" style="margin-top:8px;font-size:13px">${L('الأعداد مخفية (إعداد الخصوصية)','Counts hidden (privacy setting)')}</p>`:`<div class="row note" style="gap:12px;margin-top:8px;font-size:13px"><span>${L('الدوائر','Circles')}: <b>${cfg.circles.length}</b></span><span>${L('المتابَعة','Following')}: <b>0</b></span><span>${L('المجتمعات','Communities')}: <b>0</b></span></div>`}
+          ${showCirc?`<p class="note" style="margin-top:4px;font-size:13px">${L('الدوائر المحلية','Local circles')}: ${cfg.circles.length}</p>`:''}
         `}
       </div>
     </div>`;
@@ -446,7 +446,7 @@ SCREENS.profile=(el)=>{
           <div class="eyebrow">${L('الهوية المحلية (اسم مستعار)','Local Identity (Pseudonym)')}</div>
           <label class="note" style="display:block;margin-top:8px">${L('الاسم المستعار / اسم العرض (لا يُطلب الاسم الحقيقي)','Pseudonym / display name (no real name required)')}</label>
           <input class="field" data-pf-name maxlength="32" value="${esc(cfg.pseudonym)}" placeholder="${L('مثال: طالب علم','e.g. Seeker')}" style="min-height:44px;margin-top:4px">
-          <div class="note" style="font-size:12px;margin-top:4px" data-pf-name-err>${cfg.pseudonym.length}/32 · ${L('على هذا الجهاز فقط','On this device only')}</div>
+          <div class="note" style="font-size:13px;margin-top:4px" data-pf-name-err>${cfg.pseudonym.length}/32 · ${L('على هذا الجهاز فقط','On this device only')}</div>
 
           <div class="eyebrow" style="margin-top:14px">${L('الصورة الرمزية الأصلية (حرف وهندسة ولون)','Original Avatar (Initial, Geometry, Colour)')}</div>
           <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center">
@@ -464,7 +464,7 @@ SCREENS.profile=(el)=>{
 
           <div class="eyebrow" style="margin-top:14px">${L('النبذة (تذكير بقواعد المحتوى)','Bio (Content-rules reminder)')}</div>
           <textarea class="field" data-pf-bio rows="3" maxlength="240" dir="auto" placeholder="${L('اكتب نبذة هادئة بدون معلومات شخصية حساسة…','Write a calm bio without sensitive personal info…')}" style="margin-top:6px">${esc(cfg.bio)}</textarea>
-          <div class="between note" style="font-size:12px;margin-top:4px"><span data-pf-bio-len>${cfg.bio.length}/240</span><span>${L('تذكير: تجنّب مشاركة الهاتف أو العنوان أو الاسم الحقيقي','Reminder: avoid phone, address, or real name')}</span></div>
+          <div class="between note" style="font-size:13px;margin-top:4px"><span data-pf-bio-len>${cfg.bio.length}/240</span><span>${L('تذكير: تجنّب مشاركة الهاتف أو العنوان أو الاسم الحقيقي','Reminder: avoid phone, address, or real name')}</span></div>
 
           <div class="eyebrow" style="margin-top:14px">${L('الاهتمامات والوسوم','Interests & Tags')}</div>
           <div class="chips" style="gap:6px;margin-top:6px;flex-wrap:wrap">
@@ -476,7 +476,7 @@ SCREENS.profile=(el)=>{
             <button type="button" class="chip ${cfg.lang==='ar'?'on':''}" data-pf-lang="ar" style="min-height:44px">العربية</button>
             <button type="button" class="chip ${cfg.lang==='en'?'on':''}" data-pf-lang="en" style="min-height:44px">English</button>
           </div>
-          <p class="note" style="margin-top:10px;font-size:12px">${L('شارة العالم أو الصانع الموثّق غير متاحة بعد.','Verified scholar or creator badges aren’t available yet.')}</p>
+          <p class="note" style="margin-top:10px;font-size:13px">${L('شارة العالم أو الصانع الموثّق غير متاحة بعد.','Verified scholar or creator badges aren’t available yet.')}</p>
         </div>
 
         <div class="eyebrow" style="margin:12px 4px 6px">${L('معاينة الملف كما يراه الجمهور','Preview As Others Would See')}</div>
@@ -494,7 +494,7 @@ SCREENS.profile=(el)=>{
             <button type="button" class="btn sm" data-pf-cadd style="min-height:44px">${L('إنشاء','Create')}</button>
           </div>
           ${cfg.circles.length?cfg.circles.map(c=>`<div class="between" style="gap:8px;padding:10px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.15));flex-wrap:wrap">
-            <div class="grow"><b>${esc(c.name)}</b><div class="note" style="font-size:12px">${L('0 أعضاء — دعوة الأعضاء غير متاحة بعد','0 members — inviting members isn’t available yet')}</div></div>
+            <div class="grow"><b>${esc(c.name)}</b><div class="note" style="font-size:13px">${L('0 أعضاء — دعوة الأعضاء غير متاحة بعد','0 members — inviting members isn’t available yet')}</div></div>
             <button type="button" class="btn s2 sm" data-pf-cren="${esc(c.id)}" style="min-height:44px">${L('إعادة تسمية','Rename')}</button>
             <button type="button" class="btn s2 sm" data-pf-cdel="${esc(c.id)}" style="min-height:44px">${L('حذف','Delete')}</button>
           </div>`).join(''):`<p class="note" style="margin-top:10px">${L('لا توجد دوائر بعد. أنشئ دائرة محلية لتنظيم خصوصيتك.','No circles yet. Create a local circle to organize privacy.')}</p>`}
@@ -547,7 +547,7 @@ SCREENS.profile=(el)=>{
         <div class="card">
           <div class="eyebrow">${L('الحظر والكتم والإبلاغ (أساس محلي فارغ)','Block, Mute & Report (Local Empty Foundation)')}</div>
           <p class="note" style="margin-top:6px">${L('المحظورون','Blocked')}: <b>${cfg.safety.blocked.length}</b> · ${L('المكتومون','Muted')}: <b>${cfg.safety.muted.length}</b> · ${L('البلاغات','Reports')}: <b>${cfg.safety.reports.length}</b></p>
-          <p class="note" style="font-size:12px;margin-top:4px">${L('مراجعة البلاغات غير متاحة بعد.','Reviewing reports isn’t available yet.')}</p>
+          <p class="note" style="font-size:13px;margin-top:4px">${L('مراجعة البلاغات غير متاحة بعد.','Reviewing reports isn’t available yet.')}</p>
         </div>
       `:''}
 
@@ -565,7 +565,7 @@ SCREENS.profile=(el)=>{
         <div class="card">
           <div class="eyebrow">${L('دعوة / تصدير بطاقة الملف (نص محلي فقط)','Invite / Export Profile Card (Local Text Only)')}</div>
           <p class="note" style="margin-top:4px">${L('لا يوجد رابط عام أو عنوان URL وهمي. يمكنك نسخ الاسم المستعار أو تصدير النص محلياً.','No public link or fake URL. Copy your pseudonym or export local text only.')}</p>
-          <pre style="white-space:pre-wrap;font-size:12.5px;background:rgba(128,128,128,.08);padding:10px;border-radius:10px;margin:8px 0">${esc(cardText())}</pre>
+          <pre style="white-space:pre-wrap;font-size:13px;background:rgba(128,128,128,.08);padding:10px;border-radius:10px;margin:8px 0">${esc(cardText())}</pre>
           <div class="row" style="gap:8px;flex-wrap:wrap">
             <button type="button" class="btn sm" data-pf-copy-name style="min-height:44px">${L('نسخ الاسم المستعار','Copy Pseudonym')}</button>
             <button type="button" class="btn s2 sm" data-pf-copy-card style="min-height:44px">${L('نسخ البطاقة النصية','Copy Text Card')}</button>
@@ -708,7 +708,7 @@ SCREENS.family=(el)=>{
       </div>
       <div class="card" data-fam-print-card>
         <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px" data-no-print><b>${L('تصدير تقدم قابل للطباعة','Printable progress export')}</b><button type="button" class="btn s2 sm" data-fam-print-btn style="min-height:44px">${L('طباعة / PDF','Print progress')}</button></div>
-        <div data-fam-print-view style="padding:10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13px;line-height:1.6">
+        <div data-fam-print-view style="padding:10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:14px;line-height:1.6">
           <b>${L('ملخص التقدم المحلي — أثر','Local Progress Summary — ATHAR')} (${dayKey()})</b>
           <div>${L('الختمة الشخصية','Personal Khatmah')}: ${K?`${esc(K.name)} — ${num(K.pos||0)}/604`:L('لا توجد ختمة نشطة','None active')}</div>
           ${fam.proxies.map(px=>`<div>${esc(px.name)} (${L('سُجّل بواسطة','marked by')} ${esc(px.by)}): ${num(px.pos||0)}/604</div>`).join('')}

@@ -26,10 +26,10 @@ const STRICT={lenient:.6,normal:.7,strict:.82};
 
 /* ───────── style (once) ───────── */
 function style(){ if(document.getElementById('hs-css')) return; const st=document.createElement('style'); st.id='hs-css'; st.textContent=`
-.hs-new{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--accent);color:var(--accentInk,#fff);vertical-align:middle;margin-inline-start:6px}
+.hs-new{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--accent);color:var(--accentInk,#fff);vertical-align:middle;margin-inline-start:6px}
 .hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .hs-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;min-height:96px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.hs-tile b{font-size:15px}.hs-tile .note{font-size:12.5px;line-height:1.4}
+.hs-tile b{font-size:16px}.hs-tile .note{font-size:13px;line-height:1.4}
 .hs-tile .hs-ic{color:var(--accent)}
 .hs-text{${ayFont(26)};word-spacing:2px;padding:8px 4px}
 .hs-w{display:inline-block;border-radius:6px;padding:0 1px;transition:color .2s,background .2s}
@@ -42,7 +42,7 @@ function style(){ if(document.getElementById('hs-css')) return; const st=documen
 .hs-alert{border-inline-start:4px solid var(--accent);padding:10px 12px;border-radius:12px;background:var(--soft);margin:8px 0;line-height:1.55}
 .hs-alert.warn{border-color:#d9484e}
 .hs-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}
-.hs-cell{min-height:54px;border-radius:10px;border:1px solid var(--line);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:2px}
+.hs-cell{min-height:54px;border-radius:10px;border:1px solid var(--line);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:2px}
 .hs-cell b{font-size:14px}
 .hs-opt{display:block;width:100%;text-align:center;margin-top:8px;min-height:52px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);${ayFont(20)};line-height:1.9;cursor:pointer}
 .hs-opt.good{border-color:#2e9e5b;box-shadow:0 0 0 2px #2e9e5b55}.hs-opt.bad{border-color:#d9484e;box-shadow:0 0 0 2px #d9484e55}
@@ -121,7 +121,7 @@ const TILES=()=>[
 MODES.home=el=>{ const h=LS(), mem=memKeys(), due=C.hzDue?C.hzDue().length:0, last=h.ses[h.ses.length-1], weakDue=Object.values(h.weak).filter(x=>x.due<=Date.now()).length;
   const avg=mem.length?mem.reduce((a,k)=>a+strength(k),0)/mem.length:0;
   el.innerHTML=`<div class="scr" style="padding-bottom:120px">${C.title(L('التسميع والحفظ','Tasmee’ and hifz'),L('سمّع من حفظك وثبّته','Recite from memory and keep it'))}
-   <div class="card noshx"><div class="between" style="gap:10px;align-items:center"><div><div class="eyebrow">${L('محفوظك','Memorised')}</div><div class="hs-big">${num(mem.length)} <span class="note" style="font-size:13px">${L('آية','ayahs')}</span></div>
+   <div class="card noshx"><div class="between" style="gap:10px;align-items:center"><div><div class="eyebrow">${L('محفوظك','Memorised')}</div><div class="hs-big">${num(mem.length)} <span class="note" style="font-size:14px">${L('آية','ayahs')}</span></div>
    <div class="note">${L('قوة الحفظ اليوم','Strength today')}: <b style="color:${colFor(avg)}">${num(Math.round(avg*100))}%</b> · ${L('مراجعة مستحقة','due for review')}: ${num(due)} · ${L('كلمات ضعيفة','weak words')}: ${num(weakDue)}</div></div>${ring(avg)}</div>
    ${last?`<p class="note" style="margin-top:8px">${L('آخر جلسة','Last session')}: ${esc(last.title)} · ${num(Math.round(last.acc*100))}% · ${new Date(last.at).toLocaleDateString(C.LOC())}</p>`:''}
    <div class="grid2" style="margin-top:10px"><button class="btn" data-go="plan">${C.ic('calendar',16)} ${L('ابدأ خطة اليوم','Start today’s plan')}</button><button class="btn s2" data-go="live">${C.ic('mic',16)} ${L('تسميع الآن','Recite now')}</button></div></div>
@@ -438,7 +438,7 @@ MODES.quiz=async(el,p)=>{ const Z=ST.Z=ST.Z||{type:'mix',scope:memKeys().length>
   const q=Z.q, lab=q.label||(x=>esc(x)), answered=Z.ans!=null;
   let body=''; if(q.type==='order'||q.type==='arrange'){ const item=x=>q.type==='order'?esc(words(AY(...kP(x))[0]).slice(0,7).join(' '))+' …':esc(q.wordsOf[x]);
     body=`<div class="card noshx" style="min-height:60px"><p style="${ayFont(20)}">${q.picked.map(x=>item(x)).join(q.type==='order'?'<br>':' ')}</p></div>${q.shuf.filter(x=>!q.picked.includes(x)).map(x=>`<button class="hs-opt" data-pk="${q.shuf.indexOf(x)}">${item(x)}</button>`).join('')}${answered?`<div class="hs-alert ${Z.ans?'':'warn'}">${Z.ans?L('صحيح.','Correct.'):L('الترتيب الصحيح:','The right order:')+`<p style="${ayFont(18)}">${q.seq.map(x=>item(x)).join(q.type==='order'?'<br>':' ')}</p>`}</div>`:''}`; }
-  else body=`${q.prompt?`<div class="card noshx"><p style="${ayFont(q.type==='surah'?22:21)}">${esc(q.prompt)}</p></div>`:''}${q.opts.map((o,i)=>`<button class="hs-opt ${answered?(o===q.right?'good':i===Z.ans?'bad':''):''}" data-o="${i}" style="${q.small?'font-size:17px':''}${q.type==='surah'?';font-family:inherit':''}">${lab(o)}</button>`).join('')}`;
+  else body=`${q.prompt?`<div class="card noshx"><p style="${ayFont(q.type==='surah'?22:21)}">${esc(q.prompt)}</p></div>`:''}${q.opts.map((o,i)=>`<button class="hs-opt ${answered?(o===q.right?'good':i===Z.ans?'bad':''):''}" data-o="${i}" style="${q.small?'font-size:18px':''}${q.type==='surah'?';font-family:inherit':''}">${lab(o)}</button>`).join('')}`;
   el.innerHTML=`<div class="scr" style="padding-bottom:120px">${C.title(QTYPES().find(x=>x[0]===q.type)[1],`${num(Z.i+1)} / ${num(Z.n)} · ✓ ${num(Z.ok)}`)}<div class="eyebrow" style="margin:4px">${q.ask}</div>${body}${answered?`<p class="note" style="text-align:center;margin-top:8px">${esc(ref(...kP(q.k)))}</p><button class="btn w" data-nx style="margin-top:8px">${L('التالي','Next')}</button>`:''}</div>`;
   const mark=good=>{ Z.ans=q.type==='order'||q.type==='arrange'?good:Z.ans; if(good) Z.ok++; else Z.miss.push(...(q.seq&&q.type==='order'?q.seq:[q.k])); const h=LS(); h.quiz.n++; if(good) h.quiz.ok++; C.save(); C.hapt(good?10:[20,40,20]); };
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
@@ -459,7 +459,7 @@ MODES.map=(el,p)=>{ const mem=C.S.hz.mem; if(p.s){ const s=+p.s, n=nAy(s), ks=ra
    <div class="card noshx"><p style="line-height:1.55">${L('كل مربع سورة. اللون يبين قوة حفظك اليوم، محسوبًا من فترات المراجعة ونتائج التسميع؛ والخط السفلي يبين كم حفظت منها.','Each square is a surah. The colour shows how strong it is today, from your review gaps and tasmee’ results; the bar shows how much of it you know.')} ${NEW()}</p>
    ${soon?`<p class="note" style="margin-top:6px">${L(`${num(soon)} آية ستضعف خلال أسبوع إن لم تراجعها.`,`${soon} ayahs will fade within a week unless you review them.`)}</p>`:''}
    <div class="hs-chiprow note" style="margin-top:8px">${[[.95,L('قوي','strong')],[.85,''],[.7,''],[.5,''],[.2,L('ضعيف','weak')]].map(([r,t])=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:12px;height:12px;border-radius:3px;background:${colFor(r)}"></i>${t}</span>`).join('')}</div></div>
-   <div class="hs-map" dir="rtl">${cells.map(x=>`<button class="hs-cell" data-s="${x.s}" style="background:${x.c?colFor(x.r)+'33':'transparent'};border-color:${x.c?colFor(x.r):'var(--line)'}" aria-label="${esc(sn(x.s))}: ${num(x.c)} / ${num(x.n)}"><b>${num(x.s)}</b><span style="font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(sn(x.s))}</span><i style="display:block;height:3px;border-radius:2px;background:${x.c?colFor(x.r):'var(--line)'};width:${Math.round(x.c/x.n*100)}%;align-self:flex-start"></i></button>`).join('')}</div></div>`;
+   <div class="hs-map" dir="rtl">${cells.map(x=>`<button class="hs-cell" data-s="${x.s}" style="background:${x.c?colFor(x.r)+'33':'transparent'};border-color:${x.c?colFor(x.r):'var(--line)'}" aria-label="${esc(sn(x.s))}: ${num(x.c)} / ${num(x.n)}"><b>${num(x.s)}</b><span style="font-size:13px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(sn(x.s))}</span><i style="display:block;height:3px;border-radius:2px;background:${x.c?colFor(x.r):'var(--line)'};width:${Math.round(x.c/x.n*100)}%;align-self:flex-start"></i></button>`).join('')}</div></div>`;
   el.onclick=e=>{ const b=e.target.closest('[data-s]'); if(b) C.go('hifzstudio',{m:'map',s:+b.dataset.s}); }; };
 
 /* ───────── REVISE IN YOUR PRAYERS (NEW) ───────── */
@@ -496,7 +496,7 @@ MODES.duel=async(el,p)=>{ const Du=ST.Du=ST.Du||{a:'',b:'',s:(C.S.last&&C.S.last
   if(Du.i>=Du.n){ const w=Du.sc[0]===Du.sc[1]?L('تعادل','A draw'):(Du.sc[0]>Du.sc[1]?Du.a:Du.b)+' '+L('يفوز','wins'); el.innerHTML=`<div class="scr">${C.title(L('تحدٍّ بين اثنين','Duel for two'))}<div class="card noshx" style="text-align:center"><div class="hs-big">${esc(Du.a)} ${num(Du.sc[0])} · ${num(Du.sc[1])} ${esc(Du.b)}</div><p style="margin-top:6px"><b>${esc(w)}</b></p><button class="btn w" data-again style="margin-top:10px">${L('مرة أخرى','Again')}</button></div></div>`; el.querySelector('[data-again]').onclick=()=>{ Du.run=false; MODES.duel(el,p); }; return; }
   if(!Du.q){ Du.q=await makeQ(pick(['next','prev','complete','similar','next']),rangeKeys(Du.s,1,nAy(Du.s))); Du.ans=null; }
   const q=Du.q, who=Du.turn?Du.b:Du.a, answered=Du.ans!=null;
-  el.innerHTML=`<div class="scr" style="padding-bottom:120px">${C.title(L(`دور ${esc(who)}`,`${esc(who)}’s turn`),`${esc(Du.a)} ${num(Du.sc[0])} · ${num(Du.sc[1])} ${esc(Du.b)}`)}<div class="eyebrow" style="margin:4px">${q.ask}</div>${q.prompt?`<div class="card noshx"><p style="${ayFont(21)}">${esc(q.prompt)}</p></div>`:''}${(q.opts||[]).map((o,i)=>`<button class="hs-opt ${answered?(o===q.right?'good':i===Du.ans?'bad':''):''}" data-o="${i}" style="font-size:17px">${esc(o)}</button>`).join('')}${answered?`<button class="btn w" data-nx style="margin-top:10px">${L('مرّر الجوال','Pass the phone')}</button>`:''}</div>`;
+  el.innerHTML=`<div class="scr" style="padding-bottom:120px">${C.title(L(`دور ${esc(who)}`,`${esc(who)}’s turn`),`${esc(Du.a)} ${num(Du.sc[0])} · ${num(Du.sc[1])} ${esc(Du.b)}`)}<div class="eyebrow" style="margin:4px">${q.ask}</div>${q.prompt?`<div class="card noshx"><p style="${ayFont(21)}">${esc(q.prompt)}</p></div>`:''}${(q.opts||[]).map((o,i)=>`<button class="hs-opt ${answered?(o===q.right?'good':i===Du.ans?'bad':''):''}" data-o="${i}" style="font-size:18px">${esc(o)}</button>`).join('')}${answered?`<button class="btn w" data-nx style="margin-top:10px">${L('مرّر الجوال','Pass the phone')}</button>`:''}</div>`;
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.o!=null&&!answered){ Du.ans=+b.dataset.o; if(q.opts[Du.ans]===q.right) Du.sc[Du.turn]++; C.hapt(q.opts[Du.ans]===q.right?10:[20,40,20]); return MODES.duel(el,p); } if('nx' in b.dataset){ Du.i++; Du.turn=1-Du.turn; Du.q=null; MODES.duel(el,p); } }; };
 
 /* ───────── HISTORY ───────── */

@@ -59,7 +59,7 @@ const boot = () => {
 .sf-skip:focus{top:12px}
 .sf-snd-text{display:flex;gap:8px;margin-top:10px}
 .sf-snd-text input{flex:1;min-width:0;min-height:48px;border-radius:12px;padding:0 12px;
-  border:1px solid var(--line,#888);background:transparent;color:inherit;font-size:15px}
+  border:1px solid var(--line,#888);background:transparent;color:inherit;font-size:16px}
 .sf-snd-text button{min-height:48px;min-width:64px;border-radius:12px;padding:0 14px;
   border:1px solid var(--line,#888);background:transparent;color:inherit;font-weight:700}
 .sf-maktoom{margin:12px 16px;padding:14px 16px}

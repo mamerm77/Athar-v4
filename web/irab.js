@@ -204,7 +204,7 @@ window.irabPane=async function(box,s,v){
   const srcNote='<p class="note" data-ir-src style="margin-top:12px;line-height:1.7">'+
     esc(L('الإعراب والصرف من MASAQ (جامعة الأردن) بترخيص CC BY 4.0 مع ذكر المصدر؛ أُعيد تقطيعه سورةً سورة. الأقواس المتقطعة علاقات مستنتجة بقواعد معلنة في أثر، وليست من المصدر. أداة دراسة، وبعض الأوجه تختلف بين المعربين.',
           'I‘rab and morphology from MASAQ (University of Jordan), CC BY 4.0 with attribution; re-split by surah. Dashed arcs are relations inferred by ATHAR’s declared rules, not from the source. A study aid; grammarians differ on some analyses.'))+
-    (L('a','e')==='a'?'':'<br><span dir="ltr" style="font-size:11px">'+esc(SRC_LINE)+' · https://creativecommons.org/licenses/by/4.0</span>')+'</p>';
+    (L('a','e')==='a'?'':'<br><span dir="ltr" style="font-size:12px">'+esc(SRC_LINE)+' · https://creativecommons.org/licenses/by/4.0</span>')+'</p>';
   function wordCard(i){
     const w=words[i];if(!w)return '<p class="note">'+esc(L('لا إعراب متاح من المصدر لهذه الكلمة.','No i‘rab available from the source for this word.'))+'</p>';
     const rows=w.segs.map(seg=>{
@@ -223,12 +223,12 @@ window.irabPane=async function(box,s,v){
       '<svg data-ir-svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true"></svg>'+
       '<div dir="rtl" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;position:relative">'+
       slice.map((w,k)=>{const i=start+k;
-        if(!w)return '<div style="min-width:64px;text-align:center;padding:6px 2px"><div class="ar" style="font-size:22px">'+esc(atharWords[i]||'—')+'</div><div class="note" style="font-size:11px">'+esc(L('لا إعراب من المصدر','no source i‘rab'))+'</div></div>';
+        if(!w)return '<div style="min-width:64px;text-align:center;padding:6px 2px"><div class="ar" style="font-size:22px">'+esc(atharWords[i]||'—')+'</div><div class="note" style="font-size:12px">'+esc(L('لا إعراب من المصدر','no source i‘rab'))+'</div></div>';
         return '<button type="button" data-ir-w="'+i+'" aria-pressed="'+(sel===i)+'" style="min-width:64px;max-width:128px;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid '+(sel===i?'#d9a441':'transparent')+';background:'+(sel===i?'rgba(255,233,184,.55)':'transparent')+';cursor:pointer">'+
         '<span class="ar" dir="rtl" style="display:block;font-size:24px;line-height:1.7;color:'+POSC[w.pos]+'">'+esc(w.form)+'</span>'+
-        '<span style="display:block;font-size:12px;font-weight:700;line-height:1.5">'+esc(mainRoleName(w.main))+'</span>'+
-        '<span class="note" style="display:block;font-size:11px">'+esc(ar()?(w.pos==='noun'?'اسم':w.pos==='verb'?'فعل':'حرف'):(w.pos==='noun'?'noun':w.pos==='verb'?'verb':'particle'))+'</span></button>';}).join('')+
-      '</div><div class="note" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px">'+
+        '<span style="display:block;font-size:13px;font-weight:700;line-height:1.5">'+esc(mainRoleName(w.main))+'</span>'+
+        '<span class="note" style="display:block;font-size:12px">'+esc(ar()?(w.pos==='noun'?'اسم':w.pos==='verb'?'فعل':'حرف'):(w.pos==='noun'?'noun':w.pos==='verb'?'verb':'particle'))+'</span></button>';}).join('')+
+      '</div><div class="note" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px">'+
       '<span style="color:'+POSC.noun+'">● '+esc(L('اسم','noun'))+'</span><span style="color:'+POSC.verb+'">● '+esc(L('فعل','verb'))+'</span><span style="color:'+POSC.particle+'">● '+esc(L('حرف','particle'))+'</span>'+
       '<span>┄ '+esc(L('علاقة مستنتجة بقاعدة معلنة','inferred relation (declared rule)'))+'</span></div></div>';
     const groupNav=groups>1?'<div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0" data-ir-groups>'+

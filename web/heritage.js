@@ -64,11 +64,11 @@ const packSaved = async p => { const s = await OI.refreshSaved(); return p.books
 /* styles once */
 if (!document.getElementById('hx-css')) { const c = document.createElement('style'); c.id = 'hx-css'; c.textContent = `
 .hx-tiers{display:grid;gap:8px;margin:0 14px 12px}.hx-t{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--cardSolid);color:var(--ink);text-align:start;font:inherit;cursor:pointer;min-height:56px}
-.hx-t[aria-pressed=true]{border-color:var(--cta);box-shadow:0 0 0 1px var(--cta) inset}.hx-t b{display:block}.hx-t .note{margin:2px 0 0}.hx-t .hx-n{font-weight:800;font-size:15px}
-.hx-tier{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.hx-t[aria-pressed=true]{border-color:var(--cta);box-shadow:0 0 0 1px var(--cta) inset}.hx-t b{display:block}.hx-t .note{margin:2px 0 0}.hx-t .hx-n{font-weight:800;font-size:16px}
+.hx-tier{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line)}
 .hx-tier.t1{background:color-mix(in srgb,#2e9d5b 18%,transparent)}.hx-tier.t2{background:color-mix(in srgb,#d8a72b 20%,transparent)}.hx-tier.t3{background:color-mix(in srgb,#8a8f98 20%,transparent)}
 .hx-tabs{display:flex;gap:6px;margin:0 14px 12px}.hx-tabs .chip{min-height:44px}.hx-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.hx-row .btn{min-height:46px}
-.hx-pg{line-height:2.1;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}.hx-fn{font-size:15px;line-height:1.9;opacity:.85;border-top:1px solid var(--line);margin-top:12px;padding-top:8px;white-space:pre-wrap}`; document.head.appendChild(c); }
+.hx-pg{line-height:2.1;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}.hx-fn{font-size:16px;line-height:1.9;opacity:.85;border-top:1px solid var(--line);margin-top:12px;padding-top:8px;white-space:pre-wrap}`; document.head.appendChild(c); }
 
 SCREENS.heritage = (el, p = {}) => { let tab = p.tab || 'packs', tier = p.tier || 0, sub = p.sub || 0, q = p.q || '', limit = 40;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث', 'Heritage Library'), L('OpenITI · تراث · الشاملة — ثلاثة مستويات حقوق', 'OpenITI · Turath · Shamela — three rights tiers'))}<p class="note" style="margin:0 16px 10px">${L('جارٍ تحميل الفهرس…', 'Loading the catalogue…')}</p></div>`;

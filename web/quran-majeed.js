@@ -134,12 +134,12 @@ const CSS=`
 #qmjsheet .qbr{display:flex;align-items:center;gap:10px;min-width:0}
 #qmjsheet .qbrand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:12px;min-width:0}
 #qmjsheet .qbm{width:40px;height:40px;flex:none;border-radius:11px}
-#qmjsheet .qbrand b{display:block;font-size:15px;font-weight:600;line-height:1.2}
-#qmjsheet .qbrand small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--q-muted);margin-top:2px}
+#qmjsheet .qbrand b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+#qmjsheet .qbrand small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--q-muted);margin-top:2px}
 #qmjsheet [data-nav] button,#qmjsheet [data-x]{color:var(--q-ink)!important;background:var(--q-surface)!important;border:1px solid color-mix(in srgb,var(--q-strong) 70%,transparent)!important}
 #qmjsheet .qctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #qmjsheet .qdd{position:relative}
-#qmjsheet .qpill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--q-strong) 70%,transparent);background:var(--q-surface);color:var(--q-ink);font:500 13.5px/1.2 inherit;font-family:inherit;cursor:pointer;transition:all .2s;max-width:100%}
+#qmjsheet .qpill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--q-strong) 70%,transparent);background:var(--q-surface);color:var(--q-ink);font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer;transition:all .2s;max-width:100%}
 #qmjsheet .qpill:hover{background:var(--q-strong)} #qmjsheet .qpill:active{transform:scale(.99)}
 #qmjsheet .qpill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #qmjsheet .qmenu{position:absolute;top:calc(100% + 6px);z-index:50;max-width:calc(100vw - 2rem);background:var(--q-canvas);color:var(--q-ink);border:1px solid var(--q-strong);border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.28);padding:6px}
@@ -149,16 +149,16 @@ const CSS=`
 #qmjsheet .qlist{max-height:18rem;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--q-strong) transparent;outline:none}
 #qmjsheet .qopt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:44px}
 #qmjsheet .qopt:hover,#qmjsheet .qopt:focus{background:var(--q-active);outline:none} #qmjsheet .qopt:focus-visible{outline:2px solid var(--q-gold);outline-offset:-2px}
-#qmjsheet .qopt b{display:block;font-weight:500;font-size:14px} #qmjsheet .qopt small{display:block;color:var(--q-muted);font-size:12px;margin-top:2px}
+#qmjsheet .qopt b{display:block;font-weight:500;font-size:14px} #qmjsheet .qopt small{display:block;color:var(--q-muted);font-size:13px;margin-top:2px}
 #qmjsheet .qopt .qok{margin-inline-start:auto;color:var(--q-forest);visibility:hidden} #qmjsheet .qopt[aria-selected="true"] .qok{visibility:visible}
-#qmjsheet .qempty{padding:14px;text-align:center;color:var(--q-muted);font-size:13px;margin:0}
+#qmjsheet .qempty{padding:14px;text-align:center;color:var(--q-muted);font-size:14px;margin:0}
 #qmjsheet .qmain{max-width:56rem;margin:0 auto;padding:24px 16px 12rem}
 #qmjsheet .qtop{text-align:center;margin:8px 0 6px}
-#qmjsheet .qjz{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--q-gold);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+#qmjsheet .qjz{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--q-gold);font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
 #qmjsheet .qjz i{display:block;width:44px;height:1px;background:color-mix(in srgb,var(--q-gold) 60%,transparent)}
 #qmjsheet .qsn{font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:30px;font-weight:400;margin:10px 0 2px;line-height:1.6}
-#qmjsheet .qen{margin:0;font-size:14px;font-weight:500} #qmjsheet .qmeta{margin:4px 0 0;font-size:12px;color:var(--q-muted)}
-#qmjsheet .qaerr{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:36rem;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--q-crimson) 10%,var(--q-canvas));color:var(--q-crimson);border:1px solid color-mix(in srgb,var(--q-crimson) 30%,transparent);font-size:13px}
+#qmjsheet .qen{margin:0;font-size:14px;font-weight:500} #qmjsheet .qmeta{margin:4px 0 0;font-size:13px;color:var(--q-muted)}
+#qmjsheet .qaerr{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:36rem;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--q-crimson) 10%,var(--q-canvas));color:var(--q-crimson);border:1px solid color-mix(in srgb,var(--q-crimson) 30%,transparent);font-size:14px}
 #qmjsheet .qaerr p{margin:0;flex:1} #qmjsheet .qaerr button{border:0;background:transparent;color:inherit;min-width:36px;min-height:36px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #qmjsheet .qbas{text-align:center;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:26px;margin:32px 0 16px;line-height:2}
 #qmjsheet .qflow,#qmjsheet .qtxt{-webkit-text-stroke:var(--qstroke,.2px) currentColor;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:calc(var(--ayah-size) * 5 / 6);line-height:2.45;text-align:justify;text-align-last:right;text-justify:inter-word;font-kerning:normal;font-feature-settings:"kern","liga","calt";transition:font-size .2s;color:var(--q-ink);margin:0}
@@ -174,15 +174,15 @@ const CSS=`
 #qmjsheet .qv:hover{background:color-mix(in srgb,var(--q-active) 60%,transparent)} #qmjsheet .qv[data-active="true"]{background:var(--q-active)}
 #qmjsheet .qv::before{content:"";position:absolute;inset-inline-start:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--q-gold);opacity:0}
 #qmjsheet .qv[data-active="true"]::before{opacity:1}
-#qmjsheet .qv .qvp{position:absolute;inset-inline-start:8px;top:8px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--q-strong);background:var(--q-surface);color:var(--q-ink);font:inherit;font-size:12px}
+#qmjsheet .qv .qvp{position:absolute;inset-inline-start:8px;top:8px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--q-strong);background:var(--q-surface);color:var(--q-ink);font:inherit;font-size:13px}
 #qmjsheet .qv .qvp:not(:focus){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-#qmjsheet .qtr{direction:ltr;text-align:left;font-size:15px;line-height:1.65;color:var(--q-muted);margin:8px 0 2px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--q-gold) 55%,transparent)}
-#qmjsheet .qfoot{text-align:center;font-size:12px;color:var(--q-muted);margin:40px auto 0;max-width:36rem;line-height:1.6}
+#qmjsheet .qtr{direction:ltr;text-align:left;font-size:16px;line-height:1.65;color:var(--q-muted);margin:8px 0 2px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--q-gold) 55%,transparent)}
+#qmjsheet .qfoot{text-align:center;font-size:13px;color:var(--q-muted);margin:40px auto 0;max-width:36rem;line-height:1.6}
 #qmjsheet .qsk{display:flex;flex-direction:column;gap:18px;margin-top:40px}
 #qmjsheet .qsk i{display:block;height:22px;border-radius:10px;margin-inline-start:auto;background:linear-gradient(90deg,var(--q-line),var(--q-active),var(--q-line));background-size:200% 100%;animation:qsh 1.4s linear infinite}
 @keyframes qsh{to{background-position:-200% 0}}
 #qmjsheet .qerr{margin:48px auto 0;max-width:26rem;text-align:center;padding:24px;border-radius:20px;border:1px solid var(--q-line);background:var(--q-active)}
-#qmjsheet .qerr .qi{width:28px;height:28px;color:var(--q-crimson)} #qmjsheet .qerr h2{font-size:17px;margin:10px 0 6px} #qmjsheet .qerr p{font-size:13px;color:var(--q-muted);margin:0 0 14px}
+#qmjsheet .qerr .qi{width:28px;height:28px;color:var(--q-crimson)} #qmjsheet .qerr h2{font-size:18px;margin:10px 0 6px} #qmjsheet .qerr p{font-size:14px;color:var(--q-muted);margin:0 0 14px}
 #qmjsheet .qbtn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--q-forest);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #qmjsheet .qbar{position:fixed;left:0;right:0;bottom:0;width:min(64rem,calc(100% - 16px));margin:0 auto calc(8px + env(safe-area-inset-bottom));z-index:45;background:var(--q-surface);border:1px solid color-mix(in srgb,var(--q-strong) 80%,transparent);border-radius:18px;box-shadow:0 12px 32px -14px rgba(0,0,0,.35);padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px}
 #qmjsheet .qgrp{display:flex;align-items:center;gap:4px} #qmjsheet .qgrp.pl{order:-1;width:100%;justify-content:center}
@@ -194,8 +194,8 @@ const CSS=`
 #qmjsheet .qb.qpp{background:var(--q-forest);color:#fff;border-radius:50%} #qmjsheet .qb.qpp:hover{filter:brightness(1.1)}
 #qmjsheet .qb.sm{width:36px;height:36px}
 #qmjsheet .qspin{animation:qsp 1s linear infinite} @keyframes qsp{to{transform:rotate(360deg)}}
-#qmjsheet .qread{display:none;font-size:12px;color:var(--q-muted);line-height:1.3;padding:0 6px;text-align:center;white-space:nowrap}
-#qmjsheet .qtoast{position:fixed;left:50%;bottom:8.5rem;transform:translate(-50%,8px);z-index:60;background:var(--q-ink);color:var(--q-canvas);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+#qmjsheet .qread{display:none;font-size:13px;color:var(--q-muted);line-height:1.3;padding:0 6px;text-align:center;white-space:nowrap}
+#qmjsheet .qtoast{position:fixed;left:50%;bottom:8.5rem;transform:translate(-50%,8px);z-index:60;background:var(--q-ink);color:var(--q-canvas);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
 #qmjsheet .qtoast.on{opacity:1;transform:translate(-50%,0)}
 #qmjsheet[dir="rtl"] .qflip{transform:scaleX(-1)}
 @media (max-width:639px){

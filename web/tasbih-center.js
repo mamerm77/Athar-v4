@@ -83,7 +83,7 @@ const css = document.createElement('style'); css.id = 'tc-css'; css.textContent 
 .tc-sel .chip{flex:none;min-height:40px}
 /* sound choice bar */
 .tc-sound{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0;scroll-margin-bottom:110px}
-.tc-sound button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.tc-sound button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);font-size:14px;color:var(--ink)}
 .tc-sound .tc-pick{display:inline-flex;align-items:center;gap:8px}
 .tc-sound .tc-chev{width:7px;height:7px;border-inline-end:1.5px solid;border-block-end:1.5px solid;transform:translateY(-2px) rotate(45deg);opacity:.7}
 [dir=rtl] .tc-sound .tc-chev{transform:translateY(-2px) rotate(-45deg)}
@@ -112,10 +112,10 @@ const css = document.createElement('style'); css.id = 'tc-css'; css.textContent 
 /* All mushafs: real cover on every card + a visible labelled preview icon */
 .shf-p{bottom:auto!important;top:12px;inset-inline-end:12px;width:auto!important;height:38px!important;
   padding:0 12px;border-radius:999px;background:rgba(8,20,18,.72)!important;color:#fff!important;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:700;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;font-weight:700;
   display:flex!important;gap:5px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}
 .cv.tc-fallback{display:grid;place-items:center;background:linear-gradient(160deg,#14532d,#0b2e2a);
-  color:#f3e3bb;text-align:center;padding:10px;font:700 15px/1.6 Amiri,serif}
+  color:#f3e3bb;text-align:center;padding:10px;font:700 16px/1.6 Amiri,serif}
 .shf-l .cv{position:relative}
 .tc-zoom{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;
   border:0;background:rgba(8,20,18,.72);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}

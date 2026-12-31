@@ -75,7 +75,7 @@ const fixDom = () => {
     const chip = [...app.querySelectorAll('button')].find(b => /^(All|الكل) ·/.test(b.textContent.trim())) || app.querySelector('input[data-q]');
     if (chip) {
       const note = document.createElement('p'); note.className = 'note'; note.dataset.p1Den = '1';
-      note.style.cssText = 'margin:8px 16px 0;font-size:12.5px';
+      note.style.cssText = 'margin:8px 16px 0;font-size:13px';
       note.textContent = ar()
         ? '٥٧ = ١١ إصدارًا في التطبيق + ٤٦ نسخة مطبوعة. القراءات السبع في بطاقة واحدة؛ و١٧ مصحفًا إماراتيًا (Drive) أسفل القائمة في صفحة القرآن.'
         : '57 = 11 in-app editions + 46 printed copies. The seven qira’at share one card; 17 UAE Drive mushafs sit below the list on the Qur’an page.';

@@ -14,9 +14,9 @@
 @keyframes fmring{from{transform:scale(.5);opacity:1}to{transform:scale(1.35);opacity:0}}
 .fm-j i{width:29px;height:29px;left:-14.5px;top:-14.5px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.25))}
 .fm-t{position:absolute;max-width:230px;padding:7px 13px;border-radius:14px;background:var(--cardSolid,var(--card,#fff));color:var(--ink,#1d2430);border:1px solid var(--line,#0002);font-size:14px;font-weight:700;line-height:1.5;box-shadow:0 8px 20px rgba(0,0,0,.22);white-space:nowrap}
-.fm-u{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));min-height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line,#0002);background:var(--cardSolid,var(--card,#fff));color:var(--ink,#1d2430);font:700 14.5px/1 inherit;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.28);white-space:nowrap}
+.fm-u{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));min-height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line,#0002);background:var(--cardSolid,var(--card,#fff));color:var(--ink,#1d2430);font:700 16px/1 inherit;font-family:inherit;box-shadow:0 10px 26px rgba(0,0,0,.28);white-space:nowrap}
 .fm-s{display:grid;gap:10px}.fm-pv{display:flex;align-items:center;gap:14px}.fm-pv i{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.28))}.fm-pv svg{width:100%;height:100%}
-.fm-pv span,.fm-w span{display:grid;gap:3px;min-width:0}.fm-pv b{font-size:17px}.fm-pv small,.fm-w small{font-size:13px;line-height:1.6;opacity:.78}
+.fm-pv span,.fm-w span{display:grid;gap:3px;min-width:0}.fm-pv b{font-size:18px}.fm-pv small,.fm-w small{font-size:14px;line-height:1.6;opacity:.78}
 .fm-r{display:flex;gap:8px;flex-wrap:wrap}.fm-r button{width:50px;height:50px;padding:7px;border-radius:14px;border:1.5px solid var(--line,#0002);background:transparent;cursor:pointer}.fm-r button.on{border-color:var(--accent,#b8892b);background:color-mix(in srgb,var(--accent,#b8892b) 14%,transparent);box-shadow:0 0 0 1px var(--accent,#b8892b)}
 .fm-r svg,.fm-r u{display:block;width:100%;height:100%;border-radius:50%}
 .fm-z{display:flex;align-items:center;gap:14px;min-height:46px}.fm-z input{flex:1;min-height:44px;accent-color:var(--accent,#b8892b)}

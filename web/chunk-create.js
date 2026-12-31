@@ -255,7 +255,7 @@ SCREENS.widgets=(el)=>{
       const A=wContract.ayahOfDay, AV=(A&&typeof D!=='undefined'&&D&&D[A.s-1]&&D[A.s-1][4]&&D[A.s-1][4][A.v-1])?D[A.s-1][4][A.v-1][0]:'';
       const aTxt=AV||(ayahOfDay&&ayahOfDay.ar)||'', aRef=AV?`${esc(SNM(D[A.s-1]))} ${num(A.s)}:${num(A.v)}`:esc((ayahOfDay&&ayahOfDay.src)||'');
       const noLoc=!wContract.locationSet;
-      const prayerSmall=`<button type="button" class="hw hw-s" data-goto="${noLoc?'place':'salah'}"><span class="hw-k">${ic('mosque',14)} ${L('الصلاة القادمة','Next prayer')}</span>${noLoc?`<b class="hw-big" style="font-size:17px">${L('حدّد مدينتك','Set your city')}</b>`:`<b class="hw-big">${esc(npName)}</b><span class="hw-t">${esc(npTime)}</span><span class="hw-sub">${esc(npCd)}</span>`}</button>`;
+      const prayerSmall=`<button type="button" class="hw hw-s" data-goto="${noLoc?'place':'salah'}"><span class="hw-k">${ic('mosque',14)} ${L('الصلاة القادمة','Next prayer')}</span>${noLoc?`<b class="hw-big" style="font-size:18px">${L('حدّد مدينتك','Set your city')}</b>`:`<b class="hw-big">${esc(npName)}</b><span class="hw-t">${esc(npTime)}</span><span class="hw-sub">${esc(npCd)}</span>`}</button>`;
       const ayahSmall=`<button type="button" class="hw hw-s hw-ayah" data-goto="${A?'reader':'quran'}" ${A?`data-p='{"s":${A.s},"v":${A.v}}'`:''}><span class="hw-k">${ic('book',14)} ${L('آية اليوم','Ayah of the day')}</span><span class="ar hw-ar">${esc(aTxt)}</span><span class="hw-sub">${aRef}</span></button>`;
       const qiblaSmall=`<button type="button" class="hw hw-s" data-goto="qibla"><span class="hw-k">${ic('compass',14)} ${L('القبلة','Qibla')}</span><span class="hw-dial" aria-hidden="true"><i style="transform:rotate(${qDeg!=null?qDeg:0}deg)"></i></span><span class="hw-sub">${qDeg!=null?`${num(qDeg)}°`:L('حدّد مدينتك','Set your city')}</span></button>`;
       const wirdSmall=`<button type="button" class="hw hw-s" data-goto="khatmah"><span class="hw-k">${ic('book',14)} ${L('الختمة','Khatmah')}</span><span class="hw-ring" style="--p:${khPct}"><b>${num(khPct)}%</b></span><span class="hw-sub">${S.kh&&S.kh.on?`${num(khPages)} / ${num(604)}`:L('ابدأ ختمة','Start one')}</span></button>`;
@@ -998,13 +998,13 @@ SCREENS.studio=(el,q)=>{
       <div class="card" data-st-item="${esc(it.id)}" style="margin-bottom:10px">
         <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <b>${esc(L(it.titleAr,it.titleEn))}</b>
-          <span class="chip" style="font-size:12px">${ic('lock',14)} ${esc(it.source)}</span>
+          <span class="chip" style="font-size:13px">${ic('lock',14)} ${esc(it.source)}</span>
         </div>
-        ${it.scholarPending?`<p class="note" style="margin:0 0 6px;font-size:12px">⏳ ${L('مسودة بانتظار مراجعة عالم (ليست فتوى)','Draft pending scholar review (not a fatwa)')}</p>`:''}
+        ${it.scholarPending?`<p class="note" style="margin:0 0 6px;font-size:13px">⏳ ${L('مسودة بانتظار مراجعة عالم (ليست فتوى)','Draft pending scholar review (not a fatwa)')}</p>`:''}
         <p class="ayah" dir="rtl" lang="ar" style="margin:4px 0 6px;font-size:19px">${esc(it.ar)}</p>
         ${it.noTr?'':`<p class="note" style="margin:0 0 8px">${esc(it.en)}</p>`}
         ${it.reflection?`<p class="note" style="margin:0 0 8px;border-inline-start:2px solid var(--acc,#c9a55c);padding-inline-start:8px">${esc(it.reflection)}</p>`:''}
-        <div class="between note" style="font-size:12px;margin-bottom:8px">
+        <div class="between note" style="font-size:13px;margin-bottom:8px">
           <span>${L('الحالة','Status')}: <b>${esc(it.status)}</b>${it.scheduledFor?` · ${esc(it.scheduledFor)}`:''}</span>
           ${it.go?`<button type="button" class="chip" data-goto="${esc(it.go)}" ${it.goP?`data-p='${esc(JSON.stringify(it.goP))}'`:''}>${L('فتح في التطبيق','Open in app')}</button>`:''}
         </div>
@@ -1015,10 +1015,10 @@ SCREENS.studio=(el,q)=>{
           <button type="button" class="chip ${it.status==='rejected'?'on':''}" data-st-act="reject" data-st-id="${esc(it.id)}" style="min-height:44px">${L('رفض','Reject')}</button>
         </div>
       </div>`).join('');
-    const auditRows=cfg.audit.slice(0,8).map(a=>`<div class="between note" style="font-size:12px;padding:3px 0;border-bottom:1px solid rgba(128,128,128,.12)"><span>${esc(a.action)}${a.ref?' · '+esc(a.ref):''}</span><span>${esc(a.at.slice(0,16).replace('T',' '))}</span></div>`).join('');
+    const auditRows=cfg.audit.slice(0,8).map(a=>`<div class="between note" style="font-size:13px;padding:3px 0;border-bottom:1px solid rgba(128,128,128,.12)"><span>${esc(a.action)}${a.ref?' · '+esc(a.ref):''}</span><span>${esc(a.at.slice(0,16).replace('T',' '))}</span></div>`).join('');
     return `
       ${renderQuietBanner()}
-      <div class="card note" style="margin-bottom:10px;font-size:12px">
+      <div class="card note" style="margin-bottom:10px;font-size:13px">
         ${L('الجدولة محلية للتذكير فقط ولا تنشر تلقائياً أبداً.','Scheduling is a local reminder queue only — it NEVER auto-posts.')}
       </div>
       ${rows||`<div class="card note" style="text-align:center;padding:24px">${L('لا توجد عناصر اليوم. فعّل التوليد التلقائي من الإعدادات.','No items for today. Enable auto-generation in Settings.')}</div>`}
@@ -1038,13 +1038,13 @@ SCREENS.studio=(el,q)=>{
       <div class="card" style="margin-bottom:10px">
         <div class="eyebrow">${L('معاينة حية','Live preview')} (${esc(it.size)})</div>
         <div class="st-card" style="margin:10px auto;max-width:340px;aspect-ratio:${sz.ar};background:${tpl.art?`linear-gradient(180deg,${tpl.veil[0]} 0%,${tpl.veil[0]} 55%,${tpl.veil[1]} 100%),url('${tpl.art}') center bottom/cover,`:''}linear-gradient(135deg,${tpl.bg1},${tpl.bg2});color:${tpl.fg};border:2px solid ${tpl.border};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:${tpl.art?'flex-start':'space-between'};gap:${tpl.art?'14px':'0'};text-align:center">
-          <div data-st-title style="font-size:12px;color:${tpl.acc};font-weight:700;${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${esc(L(it.titleAr,it.titleEn))}</div>
+          <div data-st-title style="font-size:13px;color:${tpl.acc};font-weight:700;${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${esc(L(it.titleAr,it.titleEn))}</div>
           <div>
             <p data-st-ayah dir="rtl" lang="ar" style="font-family:'${(FONTS[it.font]||FONTS[defFontKey()])[0]}',Amiri,serif;font-size:${Math.round(19*arScale(it.ar)*(TSZ[it.tsz]||1))}px;margin:6px 0;line-height:1.75">${esc(it.ar)}</p>
-            ${it.noTr?'':`<p style="font-size:12.5px;margin:6px 0;opacity:.92">${esc(it.en)}</p>`}
-            ${it.reflection?`<p style="font-size:12px;margin:6px 0;color:${tpl.acc};font-style:italic">${esc(it.reflection)}</p>`:''}
+            ${it.noTr?'':`<p style="font-size:13px;margin:6px 0;opacity:.92">${esc(it.en)}</p>`}
+            ${it.reflection?`<p style="font-size:13px;margin:6px 0;color:${tpl.acc};font-style:italic">${esc(it.reflection)}</p>`:''}
           </div>
-          <div data-st-source style="font-size:12px;color:${tpl.acc};font-weight:700;${tpl.art?'margin-top:auto;':''}${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${ic('lock',14)} ${esc(it.source)} · ATHAR</div>
+          <div data-st-source style="font-size:13px;color:${tpl.acc};font-weight:700;${tpl.art?'margin-top:auto;':''}${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${ic('lock',14)} ${esc(it.source)} · ATHAR</div>
         </div>
         <div class="eyebrow" style="text-align:center;margin-top:6px">${L('القالب','Template')}</div>
         <div class="chips st-tpls" style="justify-content:center;margin:8px 0">
@@ -1063,7 +1063,7 @@ SCREENS.studio=(el,q)=>{
         </div>
       </div>
       <div class="card" style="margin-bottom:10px">
-        <p class="note" style="margin:0 0 6px;font-size:12px">${ic('lock',14)} ${L('نص الآية/المصدر مقفل وغير قابل للتعديل.','Scripture text and source chip are locked and read-only.')}</p>
+        <p class="note" style="margin:0 0 6px;font-size:13px">${ic('lock',14)} ${L('نص الآية/المصدر مقفل وغير قابل للتعديل.','Scripture text and source chip are locked and read-only.')}</p>
         <label class="note">${L('تأملك الشخصي (بكلماتك)','Your own reflection (editable)')}</label>
         <textarea class="field" data-st-refl rows="2" style="margin:4px 0 8px">${esc(it.reflection||'')}</textarea>
         <label class="note">${L('التعليق / الوصف','Caption')}</label>
@@ -1097,19 +1097,19 @@ SCREENS.studio=(el,q)=>{
       <div class="card" style="margin-bottom:10px">
         <div class="eyebrow">${L('معاينة فيديو 9:16 (بدون صوت)','9:16 Animated Preview (no audio)')}</div>
         <div style="margin:10px auto;width:220px;aspect-ratio:9/16;background:linear-gradient(160deg,${tpl.bg1},${tpl.bg2});color:${tpl.fg};border:2px solid ${tpl.border};border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:center">
-          <span style="font-size:12px;color:${tpl.acc};font-weight:700">${esc(L(it.titleAr,it.titleEn))}</span>
+          <span style="font-size:13px;color:${tpl.acc};font-weight:700">${esc(L(it.titleAr,it.titleEn))}</span>
           <div>
             <p dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:16px;line-height:1.7;margin:6px 0">${esc(it.ar)}</p>
-            ${it.noTr?'':`<p style="font-size:12px;opacity:.9;margin:6px 0">${esc(it.en)}</p>`}
+            ${it.noTr?'':`<p style="font-size:13px;opacity:.9;margin:6px 0">${esc(it.en)}</p>`}
           </div>
-          <span style="font-size:12px;color:${tpl.acc};font-weight:700">${ic('lock',14)} ${esc(it.source)}</span>
+          <span style="font-size:13px;color:${tpl.acc};font-weight:700">${ic('lock',14)} ${esc(it.source)}</span>
         </div>
         <label class="note">${L('المدة (ثانية):','Duration (seconds):')} <b>${cfg.videoDur}s</b></label>
         <input type="range" min="5" max="15" value="${cfg.videoDur}" data-st-vdur style="width:100%;margin:6px 0">
-        <p class="note" style="font-size:12px;margin:4px 0">🔇 ${L('الصوت غير مضمّن — افتح التلاوة في','Audio isn’t included — open the recitation in')}: <button type="button" class="chip" data-goto="stream">${L('بث التلاوة','Stream')}</button> <button type="button" class="chip" data-goto="reader" ${it.go==='reader'&&it.goP?`data-p='${esc(JSON.stringify(it.goP))}'`:''}>${L('المصحف','Reader')}</button></p>
-        <p class="note" style="font-size:12px;margin:4px 0">🎵 ${L('بلا موسيقى. لا تتوفر أناشيد بعد.','No music. Nasheeds aren’t available yet.')}</p>
-        ${warnEmpty?`<p class="note" style="color:#b45309;font-size:12px;margin:6px 0">${L('التعليق أو النص البديل فارغ — يفضّل تعبئته قبل التصدير.','Caption or Alt text is empty — please fill before exporting.')}</p>`:''}
-        <p class="note" style="font-size:12px;margin:6px 0">${canRec?L('تصدير WebM مدعوم في هذا المتصفح.','WebM export is supported in this browser.'):L('تصدير WebM غير مدعوم هنا — استخدم تنزيل PNG كبديل.','WebM export is unsupported in this browser — use PNG fallback.')}</p>
+        <p class="note" style="font-size:13px;margin:4px 0">🔇 ${L('الصوت غير مضمّن — افتح التلاوة في','Audio isn’t included — open the recitation in')}: <button type="button" class="chip" data-goto="stream">${L('بث التلاوة','Stream')}</button> <button type="button" class="chip" data-goto="reader" ${it.go==='reader'&&it.goP?`data-p='${esc(JSON.stringify(it.goP))}'`:''}>${L('المصحف','Reader')}</button></p>
+        <p class="note" style="font-size:13px;margin:4px 0">🎵 ${L('بلا موسيقى. لا تتوفر أناشيد بعد.','No music. Nasheeds aren’t available yet.')}</p>
+        ${warnEmpty?`<p class="note" style="color:#b45309;font-size:13px;margin:6px 0">${L('التعليق أو النص البديل فارغ — يفضّل تعبئته قبل التصدير.','Caption or Alt text is empty — please fill before exporting.')}</p>`:''}
+        <p class="note" style="font-size:13px;margin:6px 0">${canRec?L('تصدير WebM مدعوم في هذا المتصفح.','WebM export is supported in this browser.'):L('تصدير WebM غير مدعوم هنا — استخدم تنزيل PNG كبديل.','WebM export is unsupported in this browser — use PNG fallback.')}</p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
           <button type="button" class="btn sm" data-st-webm ${canRec?'':'disabled'} style="min-height:44px">${L('تصدير WebM','Export WebM')}</button>
           <button type="button" class="btn s2 sm" data-st-png-fb style="min-height:44px">${L('تنزيل PNG بديل','PNG fallback')}</button>
@@ -1122,7 +1122,7 @@ SCREENS.studio=(el,q)=>{
       <div class="card" style="margin-bottom:8px">
         <div class="between" style="gap:8px;flex-wrap:wrap">
           <b>${esc(L(d.titleAr,d.titleEn))}</b>
-          <span class="chip" style="font-size:12px">${esc(d.template)} · ${esc(d.size)}</span>
+          <span class="chip" style="font-size:13px">${esc(d.template)} · ${esc(d.size)}</span>
         </div>
         <p class="note" style="margin:4px 0">${esc(d.en)}</p>
         <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
@@ -1131,7 +1131,7 @@ SCREENS.studio=(el,q)=>{
           <button type="button" class="chip" data-st-del="${esc(d.id)}" style="min-height:44px">${L('حذف','Delete')}</button>
         </div>
       </div>`).join('');
-    const hist=cfg.exports.slice(0,10).map(x=>`<div class="between note" style="font-size:12px;padding:3px 0"><span>${esc(x.kind)} · ${esc(x.source)}</span><span>${esc(x.at.slice(0,16).replace('T',' '))}</span></div>`).join('');
+    const hist=cfg.exports.slice(0,10).map(x=>`<div class="between note" style="font-size:13px;padding:3px 0"><span>${esc(x.kind)} · ${esc(x.source)}</span><span>${esc(x.at.slice(0,16).replace('T',' '))}</span></div>`).join('');
     return `
       ${lastStoreErr?`<div class="card note" style="color:#b91c1c">${esc(lastStoreErr)}</div>`:''}
       ${list||`<div class="card note" style="text-align:center;padding:24px">${L('لا توجد مسودات محفوظة بعد.','No saved drafts yet.')}</div>`}
@@ -1146,9 +1146,9 @@ SCREENS.studio=(el,q)=>{
       ${L('النشر التلقائي مقفول بالكامل. لا توجد رموز أو تسجيل دخول أو نشر تلقائي في هذا الإصدار. كل مشاركة يقوم بها المستخدم يدوياً.','Auto-posting is strictly GATED. No tokens, login, or posting code exists in this build. Every share is user-initiated.')}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px">
-      ${PLATFORMS.map(p=>`<div class="card"><b style="display:block;margin-bottom:4px">${esc(p.n)}</b><span class="chip" style="font-size:12px">${esc(p.note)}</span></div>`).join('')}
+      ${PLATFORMS.map(p=>`<div class="card"><b style="display:block;margin-bottom:4px">${esc(p.n)}</b><span class="chip" style="font-size:13px">${esc(p.note)}</span></div>`).join('')}
     </div>
-    <p class="note" style="margin-top:10px;font-size:12px">${L('انظر docs/CARDS-VIDEO-AUTOPOST-GATED.md لمتطلبات الموافقة، المعاينة، الهدوء، الحدود، الإلغاء، التدقيق وشروط الخدمة.','See docs/CARDS-VIDEO-AUTOPOST-GATED.md for per-platform consent, preview, quiet times, cap, source/modesty check, revoke, audit, and ToS requirements.')}</p>`;
+    <p class="note" style="margin-top:10px;font-size:13px">${L('انظر docs/CARDS-VIDEO-AUTOPOST-GATED.md لمتطلبات الموافقة، المعاينة، الهدوء، الحدود، الإلغاء، التدقيق وشروط الخدمة.','See docs/CARDS-VIDEO-AUTOPOST-GATED.md for per-platform consent, preview, quiet times, cap, source/modesty check, revoke, audit, and ToS requirements.')}</p>`;
 
   const renderSettings=()=>`
     <div class="card" style="margin-bottom:10px">
@@ -1167,7 +1167,7 @@ SCREENS.studio=(el,q)=>{
         <button type="button" class="btn s2 sm" data-st-regen style="min-height:44px">${L('إعادة توليد اليوم','Regenerate today')}</button>
         <button type="button" class="btn s2 sm" data-st-revoke style="min-height:44px">${L('إلغاء ومسح القائمة','Revoke & clear queue')}</button>
       </div>
-      <p class="note" style="margin-top:10px;font-size:12px">${ic('lock',14)} ${L('الخصوصية: كل البيانات محلية على هذا الجهاز فقط.','Privacy: all data stays locally on this device only.')}</p>
+      <p class="note" style="margin-top:10px;font-size:13px">${ic('lock',14)} ${L('الخصوصية: كل البيانات محلية على هذا الجهاز فقط.','Privacy: all data stays locally on this device only.')}</p>
     </div>`;
 
   const renderBody=()=>{
@@ -1434,12 +1434,12 @@ SCREENS.fonts=(el)=>{
     const fam=isDefault?(ctx==='cards'?draft.ar:''):f.id;
     const nm=isDefault?(ctx==='ui'?L('افتراضي النمط','Style default'):ctx==='headings'?L('افتراضي السمة','Theme default'):L('يتبع الأذكار','Follow adhkar')):`${esc(f.ar)} · ${esc(f.en)}`;
     const searchKey=isDefault?'default افتراضي':`${f.ar} ${f.en} ${f.id}`.toLowerCase();
-    const licLine=isDefault?'':`<div data-fn-lic="${esc(ik)}" class="note" ${infoOn?'':'hidden'} style="font-size:11px;padding:6px 10px 8px;border-top:1px solid var(--line)">${esc(f.lic)}${L('',' · '+esc(f.src))} — ${esc(L(f.proofAr||'',f.proofEn||''))}</div>`;
+    const licLine=isDefault?'':`<div data-fn-lic="${esc(ik)}" class="note" ${infoOn?'':'hidden'} style="font-size:12px;padding:6px 10px 8px;border-top:1px solid var(--line)">${esc(f.lic)}${L('',' · '+esc(f.src))} — ${esc(L(f.proofAr||'',f.proofEn||''))}</div>`;
     const smpSty=isGallery?'font-size:20px;line-height:1.45;text-align:center;margin-top:4px':'font-size:26px;line-height:1.9;text-align:start;margin-top:4px';
     return `<div class="card" data-fn-row data-fn-skey="${esc(searchKey)}" style="margin:0;padding:0;overflow:hidden;${sel?'border:2px solid var(--accent)':''}">
       <div style="display:flex;align-items:stretch;min-height:44px">
         <button type="button" class="tap" data-fn-pick="${esc(id)}" data-fn-ctxpick="${ctx}" aria-pressed="${sel}" style="flex:1;min-width:0;min-height:44px;padding:${isGallery?'6px 8px':'10px 12px'};background:none;border:0;color:inherit;text-align:start;cursor:pointer">
-          <div style="font-size:12px;line-height:1.25;opacity:.85;display:flex;align-items:center;gap:4px"><b>${sel?'✓ ':''}${nm}</b></div>
+          <div style="font-size:13px;line-height:1.25;opacity:.85;display:flex;align-items:center;gap:4px"><b>${sel?'✓ ':''}${nm}</b></div>
           <div data-fn-sample ${fam?`data-fn-fam="${esc(fam)}"`:''} dir="rtl" style="${smpSty};overflow-wrap:anywhere;${sel&&fam?`font-family:'${esc(fam)}',serif`:''}">${SMP[ctx]}</div>
         </button>
         ${isDefault?'':`<button type="button" class="ib" data-fn-info="${esc(ik)}" aria-expanded="${infoOn}" aria-label="${L('معلومات الترخيص','Licence info')}" style="width:44px;min-width:44px;min-height:44px;align-self:flex-start;border:0;background:none;color:var(--ink2);font-size:16px">ⓘ</button>`}
@@ -1548,7 +1548,7 @@ SCREENS.fonts=(el)=>{
 
       <div data-fn-preview style="position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:12;padding:8px;border-radius:14px;background:var(--cardSolid,var(--bg));border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.28)">
         <div class="between" style="gap:6px;margin-bottom:6px">
-          <div style="min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px"><b>${esc(draft.q)}</b> · <span dir="rtl" style="font-family:'${esc(draft.q)}',serif">بِسْمِ اللَّهِ</span></div>
+          <div style="min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px"><b>${esc(draft.q)}</b> · <span dir="rtl" style="font-family:'${esc(draft.q)}',serif">بِسْمِ اللَّهِ</span></div>
           <button type="button" class="chip" data-fn-pv-toggle aria-expanded="${pvOpen}" style="min-height:44px;flex:none">${pvOpen?L('إخفاء','Hide'):L('معاينة','Preview')}</button>
         </div>
         ${pvOpen?`<div style="max-height:38vh;overflow:auto;padding-top:6px;border-top:1px solid var(--line);margin-bottom:6px">

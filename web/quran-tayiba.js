@@ -108,7 +108,7 @@ const I={ x:'<path d="M18 6 6 18M6 6l12 12"/>', play:'<path d="M7 4.5v15l12-7.5z
 const ico=(k,fill)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 
 const CSS=`
-#qtsheet{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--t-bg);color:var(--t-ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5}
+#qtsheet{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--t-bg);color:var(--t-ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
 #qtsheet *{box-sizing:border-box}
 #qtsheet [hidden]{display:none!important}
 #qtsheet .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
@@ -118,8 +118,8 @@ const CSS=`
 #qtsheet .qtb[aria-pressed=true]{background:var(--t-accent);color:var(--t-page);border-color:var(--t-accent)}
 #qtsheet .qts{min-height:44px;padding:0 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--t-ink) 25%,transparent);background:var(--t-chrome);max-width:100%}
 #qtsheet header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--t-chrome);border-bottom:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent);position:relative;z-index:6}
-#qtsheet header h2{margin:0 6px 0 0;font-size:17px;font-weight:800;color:var(--t-accent);white-space:nowrap}
-#qtsheet header h2 small{display:block;font-size:12px;font-weight:500;color:var(--t-muted)}
+#qtsheet header h2{margin:0 6px 0 0;font-size:18px;font-weight:800;color:var(--t-accent);white-space:nowrap}
+#qtsheet header h2 small{display:block;font-size:13px;font-weight:500;color:var(--t-muted)}
 #qtsheet .qtctl{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 320px;justify-content:flex-end}
 #qtsheet .qtctl .qts{flex:1 1 92px}
 #qtsheet main{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
@@ -136,24 +136,24 @@ const CSS=`
 #qtsheet .qtskel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(86%,calc(100vw * 550 / 345));aspect-ratio:345/550;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--t-page) 80%,var(--t-bg)),var(--t-page),color-mix(in srgb,var(--t-page) 80%,var(--t-bg)));display:flex;align-items:center;justify-content:center;color:var(--t-muted)}
 #qtsheet .qterr{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(90%,340px);padding:18px;border-radius:16px;background:var(--t-chrome);text-align:center}
 #qtsheet .qtchip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;padding:4px 6px 4px 12px;border-radius:26px;background:var(--t-chrome);box-shadow:0 6px 18px color-mix(in srgb,#000 22%,transparent);max-width:calc(100% - 16px)}
-#qtsheet .qtchip b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-inline-end:4px}
+#qtsheet .qtchip b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-inline-end:4px}
 #qtsheet .qtpill{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:2px;padding:4px;border-radius:28px;background:var(--t-chrome);box-shadow:0 6px 18px color-mix(in srgb,#000 22%,transparent);max-width:calc(100% - 12px);overflow-x:auto;scrollbar-width:none}
 #qtsheet .qtpill .qtb{border:0;background:transparent}
-#qtsheet .qtpill .qtpg{font-variant-numeric:tabular-nums;font-size:13.5px;min-width:72px}
+#qtsheet .qtpill .qtpg{font-variant-numeric:tabular-nums;font-size:14px;min-width:72px}
 #qtsheet .qtpill i{width:1px;height:24px;background:color-mix(in srgb,var(--t-ink) 25%,transparent);margin:0 4px;flex:0 0 1px}
 #qtsheet .qttf{position:absolute;left:50%;transform:translateX(-50%);top:62px;z-index:5;width:min(94%,640px);max-height:52%;overflow:auto;padding:14px 16px;border-radius:16px;background:var(--t-chrome);box-shadow:0 8px 26px color-mix(in srgb,#000 25%,transparent)}
-#qtsheet .qttf h3{margin:0 0 6px;font-size:15px}
-#qtsheet .qttf p{margin:0;white-space:pre-line;font-size:15.5px;line-height:1.75}
+#qtsheet .qttf h3{margin:0 0 6px;font-size:16px}
+#qtsheet .qttf p{margin:0;white-space:pre-line;font-size:16px;line-height:1.75}
 #qtsheet footer.qtplayer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--t-chrome);border-top:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent);position:relative;z-index:6}
 #qtsheet footer .qts{flex:0 1 auto;min-width:0}
-#qtsheet .qtnow{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--t-muted);min-height:18px}
-#qtsheet .qtsrc{flex-basis:100%;text-align:center;font-size:12px;color:var(--t-muted);margin:0}
+#qtsheet .qtnow{flex-basis:100%;text-align:center;font-size:13px;color:var(--t-muted);min-height:18px}
+#qtsheet .qtsrc{flex-basis:100%;text-align:center;font-size:13px;color:var(--t-muted);margin:0}
 #qtsheet .qtlist{position:absolute;inset:0;overflow:auto;padding:12px 12px 80px}
 #qtsheet .qtcard{max-width:820px;margin:0 auto 10px;padding:12px 14px;border-radius:16px;background:var(--t-page);border:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent)}
 #qtsheet .qtcard.qt-playing{border-color:var(--t-hl);box-shadow:0 0 0 2px var(--t-hl)}
 #qtsheet .qtcard.qt-target{border-color:var(--t-accent)}
 #qtsheet .qtcard .qtar{font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Amiri Quran Local',Amiri,serif;font-size:27px;line-height:2.1;direction:rtl;text-align:right;margin:0}
-#qtsheet .qtcard .qten{margin:6px 0 0;color:var(--t-muted);font-size:15px}
+#qtsheet .qtcard .qten{margin:6px 0 0;color:var(--t-muted);font-size:16px}
 #qtsheet .qtcard .qtacts{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 #qtsheet .qtflow{-webkit-text-stroke:var(--qstroke,.2px) currentColor;max-width:860px;margin:0 auto;padding:18px 16px;background:var(--t-page);border-radius:12px;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Amiri Quran Local',Amiri,serif;font-size:28px;line-height:2.25;direction:rtl;text-align:justify;text-align-last:center}
 #qtsheet .qtflow span[data-k]{cursor:pointer;border-radius:6px}
@@ -162,15 +162,15 @@ const CSS=`
 #qtsheet .qtmark{font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Amiri Quran Local',Amiri,serif;color:var(--t-accent)}
 #qtsheet .qtdlg{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,#000 35%,transparent)}
 #qtsheet .qtdlg>div{width:min(92%,380px);padding:18px;border-radius:18px;background:var(--t-chrome);display:grid;gap:10px}
-#qtsheet .qtdlg label{display:grid;gap:4px;font-size:13.5px}
-#qtsheet .qttoast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:9;padding:8px 14px;border-radius:18px;background:var(--t-ink);color:var(--t-page);font-size:13.5px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:90%;text-align:center}
+#qtsheet .qtdlg label{display:grid;gap:4px;font-size:14px}
+#qtsheet .qttoast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:9;padding:8px 14px;border-radius:18px;background:var(--t-ink);color:var(--t-page);font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:90%;text-align:center}
 #qtsheet .qttoast.on{opacity:1}
 #qtsheet .qtpill .qtpg{white-space:nowrap}
 @media (max-width:560px){ #qtsheet header{padding-bottom:4px} #qtsheet header h2 small{display:none}
   #qtsheet .qtctl,#qtsheet footer.qtplayer{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   #qtsheet .qtctl{flex-basis:100%} #qtsheet .qtctl .qts,#qtsheet footer .qts{flex:0 0 auto;max-width:none}
   #qtsheet footer.qtplayer{flex-wrap:wrap;row-gap:4px} #qtsheet footer .qtrow{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
-  #qtsheet .qtsrc{font-size:12px;line-height:1.3} #qtsheet .qtpill .qtpg{min-width:0;padding:0 6px}
+  #qtsheet .qtsrc{font-size:13px;line-height:1.3} #qtsheet .qtpill .qtpg{min-width:0;padding:0 6px}
   #qtsheet .qtcard .qtar{font-size:24px} #qtsheet .qtflow{font-size:24px} }
 @media (min-width:561px){ #qtsheet footer .qtrow{display:contents} }
 @media (prefers-reduced-motion:reduce){ #qtsheet *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }

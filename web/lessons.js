@@ -105,7 +105,7 @@ let view = 'all', find = '', BYK = new Map(); const nz = t => String(t).toLowerC
 const reg = i => { BYK.set(i.k, i); return i; }, sr = x => ({ k: x[0], t: L(...x[1]), by: L(...x[2]), cat: x[3] }), chn = c => ({ k: 'pl:UU' + c[1].slice(2), t: L(...c[2]), by: L(...c[3]), cat: c[4].split(' ')[0], cs: c[4], ch: c[0], lg: c[5] });
 /* the picture of a YouTube lesson, asked of ATHAR's own server so YouTube learns nothing before Play */
 const API = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? 'https://athar-v4-main.vercel.app' : '';
-const pic = k => /^(yt|pl):/.test(k) ? ['class="bk" ', ''].map(c => `<img ${c}src="${API}/api/yt?k=${encodeURIComponent(k)}&img=1&v=2" alt="" loading="lazy" decoding="async" data-ytp>`).join('') : ''; /* the soft ground, then the whole picture */
+const pic = k => /^(yt|pl):/.test(k) ? [''].map(c => `<img ${c}src="${API}/api/yt?k=${encodeURIComponent(k)}&img=1&v=2" alt="" loading="lazy" decoding="async" data-ytp>`).join('') : '';
 document.addEventListener('error', e => { if (e.target.matches && e.target.matches('img[data-ytp]')) e.target.remove(); }, true);
 /* a big picture card; several stand in a shelf that slides sideways, and one can lead the page */
 const pct = i => { const s = K().seen[i.k] || {}; return s.d ? 100 : s.l ? Math.min(98, Math.round(s.p / s.l * 100)) : 0; };

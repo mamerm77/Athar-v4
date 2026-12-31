@@ -34,13 +34,13 @@
     const cards = list.map((it, idx) => `
       <div style="border-radius:16px;padding:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;">${it.title}</strong>
-          <button data-sc-toggle="${idx}" style="padding:4px 10px;border-radius:999px;border:0;font-size:12px;font-weight:700;cursor:pointer;${it.enabled?'background:var(--accent,#E8BC52);color:#1E1B16;':'background:rgba(255,255,255,0.14);color:inherit;'}">${it.enabled?'مفعّل':'متوقف'}</button>
+          <strong style="font-size:14px;">${it.title}</strong>
+          <button data-sc-toggle="${idx}" style="padding:4px 10px;border-radius:999px;border:0;font-size:13px;font-weight:700;cursor:pointer;${it.enabled?'background:var(--accent,#E8BC52);color:#1E1B16;':'background:rgba(255,255,255,0.14);color:inherit;'}">${it.enabled?'مفعّل':'متوقف'}</button>
         </div>
-        <div style="font-size:12px;opacity:0.75;">التكرار: ${it.freq} · الوقت: ${it.time} · المناسبة: ${it.occasion}</div>
+        <div style="font-size:13px;opacity:0.75;">التكرار: ${it.freq} · الوقت: ${it.time} · المناسبة: ${it.occasion}</div>
         <div style="display:flex;gap:6px;">
-          <button data-sc-share="${idx}" style="flex:1;padding:7px;border-radius:999px;border:0;background:var(--accent,#E8BC52);color:#1E1B16;font-size:12px;font-weight:700;cursor:pointer;">مشاركة الآن / نسخ</button>
-          <button data-sc-del="${idx}" style="padding:7px 12px;border-radius:999px;border:0;background:rgba(255,80,80,0.2);color:#fca5a5;font-size:12px;cursor:pointer;">حذف</button>
+          <button data-sc-share="${idx}" style="flex:1;padding:7px;border-radius:999px;border:0;background:var(--accent,#E8BC52);color:#1E1B16;font-size:13px;font-weight:700;cursor:pointer;">مشاركة الآن / نسخ</button>
+          <button data-sc-del="${idx}" style="padding:7px 12px;border-radius:999px;border:0;background:rgba(255,80,80,0.2);color:#fca5a5;font-size:13px;cursor:pointer;">حذف</button>
         </div>
       </div>`).join('');
 
@@ -48,26 +48,26 @@
       <div style="position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--pageBg,#0f141e);color:var(--pageInk,#f8fafc);direction:rtl;">
         <header style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--sheetBg,rgba(12,16,24,0.92));border-bottom:1px solid rgba(255,255,255,0.12);">
           <button id="scCloseBtn" style="padding:6px 10px;border-radius:999px;border:0;background:rgba(255,255,255,0.14);color:inherit;cursor:pointer;">✕ رجوع</button>
-          <strong style="font-size:13.5px;">جدولة المنشورات وبطاقات المشاركة</strong>
+          <strong style="font-size:14px;">جدولة المنشورات وبطاقات المشاركة</strong>
           <span style="width:48px;"></span>
         </header>
         <div style="flex:1;overflow:auto;padding:14px;max-width:680px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px;">
           <form id="scAddForm" style="border-radius:16px;padding:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <input id="scTitle" required placeholder="عنوان البطاقة (مثال: ذكر الصباح)" style="grid-column:1 / -1;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:12px;" />
-            <select id="scFreq" style="padding:7px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:12px;">
+            <input id="scTitle" required placeholder="عنوان البطاقة (مثال: ذكر الصباح)" style="grid-column:1 / -1;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:13px;" />
+            <select id="scFreq" style="padding:7px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:13px;">
               <option value="hourly">كل ساعة</option>
               <option value="daily" selected>يومياً</option>
               <option value="weekly">أسبوعياً</option>
             </select>
-            <input id="scTime" type="time" value="08:00" style="padding:7px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:12px;" />
-            <select id="scOccasion" style="grid-column:1 / -1;padding:7px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:12px;">
+            <input id="scTime" type="time" value="08:00" style="padding:7px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:13px;" />
+            <select id="scOccasion" style="grid-column:1 / -1;padding:7px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:inherit;font-size:13px;">
               <option value="normal">عادي (آية / ذكر)</option>
               <option value="jumuah">الجمعة</option>
               <option value="ramadan">رمضان</option>
               <option value="eid">العيد</option>
               <option value="white_days">الأيام البيض</option>
             </select>
-            <button type="submit" style="grid-column:1 / -1;padding:9px;border-radius:999px;border:0;background:var(--accent,#E8BC52);color:#1E1B16;font-weight:700;font-size:12.5px;cursor:pointer;">+ إضافة جدولة</button>
+            <button type="submit" style="grid-column:1 / -1;padding:9px;border-radius:999px;border:0;background:var(--accent,#E8BC52);color:#1E1B16;font-weight:700;font-size:13px;cursor:pointer;">+ إضافة جدولة</button>
           </form>
           ${cards}
         </div>
