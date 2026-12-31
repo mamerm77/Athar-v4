@@ -40,10 +40,34 @@ const boot = () => {
       ${F.map((p, i) => `<button type="button" class="qt-p ${t.includes(p) ? 'on' : ''} ${st.next[0] === p ? 'nx' : ''}" style="left:${px(i)}%;top:${PT[i][1]}%" data-qp="${p}" aria-pressed="${t.includes(p)}" aria-label="${esc(arcLabel(p, hm(tm[p]), t.includes(p), st.next[0] === p))}"><i>${lantern()}</i><b>${esc(name(p))}</b><small>${hm(tm[p])}</small></button>`).join('')}</div>
       <p class="qt-hint">${W('المس فانوس الصلاة بعد أدائها ليضيء', 'Touch a prayer’s lantern after you pray to light it', 'نماز کے بعد اس کا فانوس چھوئیں تاکہ روشن ہو', 'Sentuh lentera salat setelah menunaikannya')}</p>${nf ? `<button type="button" class="qt-nafl" data-goto="nafl">${esc(W(`أُضيئت ${num(nf)} من النوافل اليوم`, `${nf} voluntary ${nf === 1 ? 'prayer' : 'prayers'} lit today`, `آج ${num(nf)} نوافل روشن`, `${nf} salat sunah menyala hari ini`))}</button>` : ''}</section>`; };
   const paint = () => { document.querySelectorAll('#app [data-qt-arc]').forEach(a => { a.outerHTML = arc(); }); const m = document.querySelector('#app [data-uxs-moment][data-due]'); if (m && !due() && window.ATHAR_MOMENT) window.ATHAR_MOMENT(document.getElementById('app')); };
-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#app [data-qp]'); if (b) { e.stopPropagation(); mark(b.dataset.qp); } }, true);
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#app [data-qp]'); if (b) { e.stopPropagation(); mark(b.dataset.qp); return; }
+    const x = e.target.closest && e.target.closest('#app [data-qt-first-x]'); if (x) { e.stopPropagation(); S().qtFirstDone = 1; X.save(); const c = x.closest('[data-qt-first]'); if (c) c.remove(); } }, true);
 
+  /* first days: gentle checklist, auto-checked from real actions only, dismissible, no streak/shame */
+  const firstDays = () => { const s = S(); if (s.qtFirstDone) return '';
+    if (!s.qtFirstDay) { s.qtFirstDay = X.dayKey(); X.save(); }
+    const age = Math.round((new Date(X.dayKey() + 'T12:00:00') - new Date(s.qtFirstDay + 'T12:00:00')) / 864e5);
+    const prayed = Object.values(s.trk || {}).some(d => d && F.some(p => d[p]));
+    const read = !!((s.pos && s.pos.s) || (s.last && s.last.s));
+    const dhikr = !!((s.tas && s.tas.n > 0) || (s.ist && s.ist.total > 0));
+    const items = [
+      [prayed, W('سجّل صلاة بعد أدائها', 'Mark a prayer after you pray it', 'نماز کے بعد درج کریں', 'Catat salat setelah menunaikannya'), 'salah'],
+      [read, W('اقرأ آية من القرآن', 'Read an ayah of the Qur’an', 'قرآن کی ایک آیت پڑھیں', 'Baca satu ayat Al-Qur’an'), 'quran'],
+      [dhikr, W('سبّح أو اقرأ أذكار الصباح والمساء', 'Count tasbih or read morning/evening adhkar', 'تسبیح یا صبح و شام کے اذکار', 'Tasbih atau zikir pagi/petang'), 'tasbih'],
+      [!!s.locSet, W('اختر مدينتك لمواقيت دقيقة', 'Choose your city for accurate times', 'درست اوقات کے لیے شہر چنیں', 'Pilih kota untuk waktu yang tepat'), 'salah']];
+    const doneN = items.filter(i => i[0]).length;
+    if (age > 6 && doneN < items.length) return '';
+    if (doneN === items.length && s.qtFirstSeen) return '';
+    return `<section class="qt-first" data-qt-first aria-label="${esc(W('أيامك الأولى', 'Your first days', 'آپ کے پہلے دن', 'Hari-hari pertamamu'))}"><div class="qt-h"><b>${W('أيامك الأولى', 'Your first days', 'آپ کے پہلے دن', 'Hari-hari pertamamu')}</b><button type="button" class="qt-lk" data-qt-first-x>${W('إخفاء', 'Hide', 'چھپائیں', 'Sembunyikan')}</button></div>
+      ${items.map(([ok, label, route]) => `<button type="button" class="qt-frow ${ok ? 'ok' : ''}" data-goto="${route}" aria-label="${esc(label + (ok ? W(' — تمّت', ' — done', ' — مکمل', ' — selesai') : ''))}"><span class="qt-fbox" aria-hidden="true">${ok ? '✓' : ''}</span><span>${esc(label)}</span></button>`).join('')}
+      <p class="qt-hint">${W('على مهلك، خطوة واحدة في كل مرة', 'Gently, one step at a time', 'آرام سے، ایک قدم ایک وقت میں', 'Perlahan, satu langkah setiap kali')}</p></section>`; };
   const today = el => { const sc = el.querySelector('.scr'); if (!on() || !sc || sc.querySelector('[data-qt-arc]')) return; const hero = sc.querySelector(':scope>.hero'), h = arc(), m = sc.querySelector(':scope>[data-uxs-moment]'), at = m || hero || sc.querySelector(':scope>.title'); if (!at || !h) return;
     if (m && hero) hero.after(m); at.insertAdjacentHTML('afterend', h); sc.classList.add('qt-on');
+    /* for-this-hour stack: ayah of the day (existing card moved up, never duplicated) + first-days checklist */
+    const arcEl = sc.querySelector('[data-qt-arc]');
+    const ay = [...sc.querySelectorAll('.eyebrow')].map(e => e.closest('.card')).find(c => c && c !== arcEl && /Ayah of the day|آية اليوم/.test(c.textContent));
+    if (arcEl && ay && !ay.closest('details')) arcEl.after(ay);
+    const fd = firstDays(); if (arcEl && fd) (ay && ay.parentElement === sc ? ay : arcEl).insertAdjacentHTML('afterend', fd);
     /* the quick cards fold into one line that opens in place */
     const q = sc.querySelector('[data-quick-cards]'); if (q && !q.closest('details')) { const d = document.createElement('details'); d.className = 'card today-more'; d.open = !!S().qtQuick; d.innerHTML = `<summary><b>${W('بطاقات سريعة', 'Quick cards', 'فوری کارڈ', 'Kartu cepat')}</b><span class="note">${W('السكينة، خطوات الوضوء، ودعاء حسب اللحظة', 'Calm mode, wudu steps and a du‘a for the moment', 'سکینت، وضو کے مراحل اور موقع کی دعا', 'Mode tenang, langkah wudu, dan doa sesuai momen')}</span></summary><div class="t5-body"></div>`; q.before(d); d.querySelector('.t5-body').appendChild(q); d.addEventListener('toggle', () => { S().qtQuick = d.open; X.save(); }); }
     /* Friday's Kahf reminder is already the first card */

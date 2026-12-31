@@ -201,3 +201,15 @@ body.scrolling:not(:has(#snd-panel:not([hidden]))) #snd-fab:not(:focus-visible){
 .qt-nafl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.qt-p.on svg{animation:qtignite .55s cubic-bezier(.22,1,.36,1)}@keyframes qtignite{from{opacity:.35;transform:scale(.82)}}}
 @media (forced-colors:active){.qt-p.on svg .qt-fl{fill:Highlight}.qt-p svg path{stroke:CanvasText}}
+
+/* P0 slice 2 (time-aware Today): next-prayer chip + first-days checklist, same tokens. */
+.qt-next{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.75rem;padding:0 1rem;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:transparent;color:var(--ink);font:600 .8125rem/1.4 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation;position:relative}
+.qt-next:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.qt-first{background:var(--q-card,var(--cardSolid));border:1px solid var(--q-hair,var(--line));border-radius:var(--q-r,1.375rem);padding:1.125rem;margin:0 0 .875rem;color:var(--ink)}
+.qt-frow{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3rem;border:0;border-top:1px solid var(--q-hair,var(--line));background:transparent;color:var(--ink);font:400 .9375rem/1.6 inherit;font-family:inherit;text-align:start;cursor:pointer;padding:.375rem .125rem;touch-action:manipulation}
+.qt-frow:first-of-type{margin-top:.5rem}
+.qt-frow:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.qt-fbox{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);color:var(--accentInk,#0B2A22);font-size:.875rem;font-weight:700}
+.qt-frow.ok .qt-fbox{background:var(--accent);border-color:var(--accent)}
+.qt-frow.ok{color:var(--ink2)}
+@media (forced-colors:active){.qt-first,.qt-next{border:1px solid CanvasText}.qt-frow.ok .qt-fbox{background:Highlight}}
