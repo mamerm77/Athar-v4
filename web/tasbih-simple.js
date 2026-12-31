@@ -839,6 +839,7 @@ const run = () => { queued = false;
 new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
   .observe(document.getElementById('app'), { childList: true, subtree: true });
 run();
+window.ATHAR_GLYPH = glyphFor;
 window.__tasbihSimple = { version: '3.99.31', open: () => { focus = true; X.render(); }, close: leave };
 };
 boot();

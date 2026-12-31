@@ -182,7 +182,7 @@ window.irabDownloadAll=async(onp,signal)=>{
     done++;onp&&onp(done,114);}
   return done;};
 window.irabDeleteAll=async()=>{try{await caches.delete(CACHE);}catch(e){}};
-const POSC={noun:'#0e6b63',verb:'#a13d63',particle:'#8a5a12'};
+const POSC={noun:'color-mix(in srgb,#1fae9d 62%,var(--ink))',verb:'color-mix(in srgb,#d8588a 62%,var(--ink))',particle:'color-mix(in srgb,#cf8f2c 66%,var(--ink))'};
 window.irabPane=async function(box,s,v){
   const key=box.dataset.k, live=()=>box.isConnected&&box.dataset.k===key;
   let data;try{data=await irLoad(s);}catch(e){
@@ -224,7 +224,7 @@ window.irabPane=async function(box,s,v){
       '<div dir="rtl" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;position:relative">'+
       slice.map((w,k)=>{const i=start+k;
         if(!w)return '<div style="min-width:64px;text-align:center;padding:6px 2px"><div class="ar" style="font-size:22px">'+esc(atharWords[i]||'—')+'</div><div class="note" style="font-size:12px">'+esc(L('لا إعراب من المصدر','no source i‘rab'))+'</div></div>';
-        return '<button type="button" data-ir-w="'+i+'" aria-pressed="'+(sel===i)+'" style="min-width:64px;max-width:128px;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid '+(sel===i?'#d9a441':'transparent')+';background:'+(sel===i?'rgba(255,233,184,.55)':'transparent')+';cursor:pointer">'+
+        return '<button type="button" data-ir-w="'+i+'" aria-pressed="'+(sel===i)+'" style="min-width:64px;max-width:128px;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid '+(sel===i?'#d9a441':'transparent')+';background:'+(sel===i?'color-mix(in srgb,var(--accent) 18%,transparent)':'transparent')+';cursor:pointer">'+
         '<span class="ar" dir="rtl" style="display:block;font-size:24px;line-height:1.7;color:'+POSC[w.pos]+'">'+esc(w.form)+'</span>'+
         '<span style="display:block;font-size:13px;font-weight:700;line-height:1.5">'+esc(mainRoleName(w.main))+'</span>'+
         '<span class="note" style="display:block;font-size:12px">'+esc(ar()?(w.pos==='noun'?'اسم':w.pos==='verb'?'فعل':'حرف'):(w.pos==='noun'?'noun':w.pos==='verb'?'verb':'particle'))+'</span></button>';}).join('')+
@@ -234,7 +234,7 @@ window.irabPane=async function(box,s,v){
     const groupNav=groups>1?'<div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0" data-ir-groups>'+
       Array.from({length:groups},(_,g)=>'<button type="button" class="chip'+(g===grp?' on':'')+'" data-ir-grp="'+g+'" style="min-height:44px">'+esc(L('كلمات','Words'))+' '+num(g*GROUP+1)+'–'+num(Math.min(words.length,(g+1)*GROUP))+'</button>').join('')+'</div>':'';
     const list='<div data-ir-list style="margin-top:12px">'+words.map((w,i)=>
-      '<button type="button" data-ir-w="'+i+'" style="display:flex;gap:10px;width:100%;text-align:start;padding:9px 4px;border-bottom:1px solid var(--line,#e3eae6);background:'+(sel===i?'rgba(255,233,184,.4)':'transparent')+';cursor:pointer;min-height:48px;align-items:center">'+
+      '<button type="button" data-ir-w="'+i+'" style="display:flex;gap:10px;width:100%;text-align:start;padding:9px 4px;border-bottom:1px solid var(--line,#e3eae6);background:'+(sel===i?'color-mix(in srgb,var(--accent) 14%,transparent)':'transparent')+';cursor:pointer;min-height:48px;align-items:center">'+
       '<span class="note" style="min-width:26px">'+num(i+1)+'</span><b class="ar" dir="rtl" style="font-size:20px;min-width:84px;color:'+(w?POSC[w.pos]:'inherit')+'">'+esc(w?w.form:(atharWords[i]||'—'))+'</b>'+
       '<span style="flex:1;line-height:1.7">'+esc(w?w.segs.filter(x=>x.role).map(x=>segSentence(x,w.form)).join(ar()?'؛ ':'; ')||mainRoleName(w.main):L('لا إعراب متاح من المصدر','No i‘rab available from the source'))+'</span></button>').join('')+'</div>';
     const terms=Object.entries(ROLES).map(([k,x])=>'<div style="padding:6px 0;border-bottom:1px solid var(--line,#e3eae6)"><b>'+esc(ar()?x[0]:x[0]+' · '+x[1])+'</b><div class="note" style="line-height:1.7">'+esc(ar()?x[2]:x[3])+'</div></div>').join('');

@@ -51,10 +51,16 @@ const boot = () => {
     el.querySelector('[data-qt-set] input').onchange = e => { S().quiet = e.target.checked; X.save(); look(); }; };
   /* the week calendar comes in on its own a moment later: it belongs under the day's arc */
   const order = () => { const c = document.querySelector('#app .qt-on>#ut-cal'), a = document.querySelector('#app .qt-on>[data-qt-arc]'); if (on() && c && a && a.nextElementSibling !== c) a.after(c); };
+  /* a page with little on it: ATHAR's own object for that page rests in the open space, decoration only */
+  const ALT = { heritage: 'library', compare: 'compare', gcat: 'library', gbook: 'openiti', qbook: 'quran', heritageRead: 'library', openitiRead: 'library', qbm: 'fawasil', reciteb: 'mistakes', srs: 'wordbank', find: 'search', voiceSearch: 'voiceSearch', qlex: 'wordbank', root: 'roots', notfound: 'search', qtimed: 'recite', excusedMode: 'pause', hconv: 'hcal' }, NO = new Set(['today', 'majeed', 'tayiba', 'printed', 'spread', 'reader', 'nearm', 'goldenr', 'golden', 'fastcd', 'rakah', 'takbir', 'dhikr', 'tasbih', 'athar']);
+  let sT = 0; const still = () => { const r = (X.cur || {}).r, sc = document.querySelector('#app>.scr'); if (!on() || !sc || NO.has(r) || sc.querySelector('.qt-still') || document.body.classList.contains('fullr')) return; const k = [...sc.children].filter(e => e.offsetHeight && getComputedStyle(e).position !== 'fixed'), l = k[k.length - 1]; if (!l) return;
+    if (sc.textContent.length < 90 && /…\s*$/.test(sc.textContent.trim())) return; const low = Math.max(...k.map(e => e.getBoundingClientRect().bottom)) + scrollY, room = innerHeight - 110 - low; if (room < 210 || sc.querySelector('.qt-still')) return; const d = document.createElement('div'); d.className = 'qt-still'; d.setAttribute('aria-hidden', 'true'); d.style.minHeight = Math.min(room - 20, 380) + 'px'; const i = new Image(288, 288); i.alt = ''; i.decoding = 'async'; i.onerror = () => d.remove(); i.src = `art/obj/${ALT[r] || r}.webp`; d.append(i); l.after(d); };
+  /* the picture steps back as soon as the page fills up */
+  const stillGo = () => { clearTimeout(sT); sT = setTimeout(() => { const d = document.querySelector('#app .qt-still'), sc = d && d.parentElement; if (d && (d.nextElementSibling || sc.scrollHeight > innerHeight + 40)) d.remove(); still(); }, 500); };
   const wrap = (k, f) => { const a = X.SCREENS[k]; X.SCREENS[k] = (el, p) => { const r = a(el, p); try { f(el, p); } catch (e) { console.warn('quiet ' + k, e); } return r; }; };
   const go = () => { wrap('today', el => { look(); today(el); }); wrap('salah', salah); wrap('settings', settings);
     /* More: a section that shows all its tools goes back to a grid */
-    new MutationObserver(() => { order(); document.querySelectorAll('#app .hub-s[data-hs]').forEach(s => { const n = s.querySelectorAll('.grid4>*').length; s.classList.toggle('open', n > 6); }); }).observe(document.getElementById('app'), { childList: true, subtree: true });
+    new MutationObserver(() => { stillGo(); order(); document.querySelectorAll('#app .hub-s[data-hs]').forEach(s => { const n = s.querySelectorAll('.grid4>*').length; s.classList.toggle('open', n > 6); }); }).observe(document.getElementById('app'), { childList: true, subtree: true });
     if (['today', 'salah', 'settings'].includes((X.cur || {}).r)) X.render(); };
   /* after the moment card has put itself on Today */
   const wait = n => window.ATHAR_MOMENT || n > 40 ? go() : setTimeout(() => wait(n + 1), 80); wait(0);

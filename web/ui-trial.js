@@ -61,7 +61,7 @@
       +'<button type="button" class="ut-off">'+lookT()+'</button></div>'
       +'<div class="ut-dayrow"><div class="ut-daynum"></div><div class="ut-daymeta"><b class="ut-wd"></b><div class="ut-md"></div><div class="ut-hj"></div></div></div>'
       +'<div class="ut-well"><div class="ut-grid"></div></div>'
-      +'<div class="ut-event"><button type="button" class="ut-pill">🕌 <b class="ut-evtxt"></b></button>'
+      +'<div class="ut-event"><button type="button" class="ut-pill"><b class="ut-evtxt"></b></button>'
       +'<button type="button" class="ut-plus" aria-label="'+(A?'إضافة تذكير':'Add reminder')+'">+</button></div>';
     card.querySelectorAll('.ut-toggle button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;render()}});
     card.querySelector('.ut-off').onclick=function(){var on=document.body.classList.toggle('uitrial');try{on?localStorage.removeItem('athar-uitrial'):localStorage.setItem('athar-uitrial','off')}catch(e){}this.textContent=lookT()};

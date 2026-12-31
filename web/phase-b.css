@@ -57,7 +57,7 @@ body:not(.fullr) .sheet :is(input[type="checkbox"],input[type="radio"]):checked:
 body:not(.fullr) #app input[type="checkbox"]:checked::after,
 body:not(.fullr) .sheet input[type="checkbox"]:checked::after{
   content:"";position:absolute;width:12px;height:7px;
-  border-inline-start:3px solid var(--accentInk,#14202b);
+  border-left:3px solid var(--accentInk,#14202b);
   border-bottom:3px solid var(--accentInk,#14202b);
   transform:rotate(-45deg) translate(1px,-1px);
 }
