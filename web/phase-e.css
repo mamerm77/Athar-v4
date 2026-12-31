@@ -154,3 +154,39 @@ html[dir="rtl"] #app .set-tabs .chip:has(>.ai-t)>.ai-t::after{background:linear-
   background:linear-gradient(160deg,#17463c,#0b2420 75%)!important}
 .pm-i>img.r3{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;
   object-fit:cover;object-position:center 38%;margin:0}
+
+/* ===== 3.99.17 Font -2px (Arwa approved 2026-12-31, preview
+   PRACTICAL_PREVIEW_FONT_SMALLER). Quiet scale 24/17/15/13/12 ->
+   h1 22, card title 15, body 13 (accessibility floor, body text never
+   below 13), tile label 11, dock 10, related UI text -2 proportionally.
+   Sacred Qur'an reader (body.fullr), ayah/mushaf/dhikr Arabic text (.ar
+   sacred sizes), SANAD (outside #app/#nav), video-title auto-fit and
+   Fonts-page specimen sizes unchanged; touch targets unchanged. */
+body:not(.fullr) #app h1{font-size:1.375rem!important}
+@media(min-width:700px){body:not(.fullr) #app h1{font-size:1.5rem!important}}
+@media(min-width:1100px){body:not(.fullr) #app h1{font-size:1.625rem!important}}
+body:not(.fullr) #app h2{font-size:1.0625rem!important}
+body:not(.fullr) #app :is(p,li,.note,.mut):not(.ar,.ayah){font-size:.8125rem!important}
+body:not(.fullr) #app :is(.btn,.chip){font-size:.8125rem!important}
+body:not(.fullr) #app .hero .count,body:not(.fullr) #app .ut-daynum{font-size:3.125rem!important}
+body:not(.fullr) #app .li .ar{font-size:.9375rem!important}
+body:not(.fullr) #app .mq-poster figcaption>div:first-child{font-size:.9375rem!important}
+body:not(.fullr) #app .xp-car button b{font-size:.9375rem!important}
+body:not(.fullr) #app .xp-b b{font-size:1rem!important}
+body:not(.fullr) #app .mut.ar{font-size:.9375rem!important}
+body:not(.fullr) #app .card .disp{font-size:1.125rem!important}
+body:not(.fullr) #app .ut-wd{font-size:1rem!important}
+body:not(.fullr) #app .sl-next .count{font-size:1.75rem!important}
+body:not(.fullr) #app .sl-next .grow b{font-size:1.25rem!important}
+body:not(.fullr) #app .ai-w{font-size:.8125rem}
+#app .pt>:is(b,span:not(.pt-p)),#app .ai-k>:is(b,span:not(.ai-t):not(.note):not(.gsub)),
+#app .tile.t3>span,#app .tkeys.sheetk button>span,#app .wg-sc>span{font-size:.6875rem!important}
+#app .ai-k>.note,#app .ai-k>.gsub{font-size:.6875rem!important}
+#nav .dock button>span:not(.ai-t){font-size:.625rem!important}
+body:not(.fullr) #app .set-row:has(>.ai-t) .grow b,body:not(.fullr) #app .kidcard .grow b{font-size:.9375rem!important}
+.sb-item .sb-item-lbl,.sb-qt-btn .sb-qt-lbl{font-size:.8125rem}
+body.uitrial.uitrial.uitrial.uitrial.uitrial.uitrial #app .set-tabs .chip:has(>.ai-t){font-size:.8125rem}
+body:not(.fullr) #app :is(.eyebrow,.tag,.pt-tm,.dtl-tm){font-size:.8125rem!important}
+body:not(.fullr) #app .dtl-name{font-size:.875rem!important}
+body:not(.fullr) #app .set-row .grow b{font-size:.875rem!important}
+body:not(.fullr) #app .li b{font-size:.875rem!important}
