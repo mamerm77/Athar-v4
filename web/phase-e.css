@@ -1,0 +1,42 @@
+/* Phase E (3.99.8): resilience/polish. Base 3.99.7/v310.
+   Already shipped, verified not redone: welcome deep-hash honour,
+   Heritage own search, skies rAF reduced-motion guard, sheet dialog/
+   Escape/focus-return. SANAD + sacred reader untouched. */
+
+/* chip-row scroll affordance: fade the trailing edge of horizontal rows */
+#app :is(.ys,.ls-v,.chips,.chiprow){
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
+}
+html[dir="rtl"] #app :is(.ys,.ls-v,.chips,.chiprow){
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);
+}
+
+/* prefers-contrast: stronger ink, borders, focus */
+@media (prefers-contrast:more){
+  body:not(.fullr){--ink2:var(--ink)}
+  body:not(.fullr) #app :is(.card,.chip,.btn,.field){border-width:2px}
+  :focus-visible{outline:3px solid currentColor!important;outline-offset:2px}
+}
+/* forced-colors (Windows High Contrast): let the OS palette win */
+@media (forced-colors:active){
+  #app :is(.card,.chip,.btn,.ib,.dock,.pillnav){forced-color-adjust:auto;border:1px solid ButtonText}
+  #nav button[aria-selected=true],#nav button.on{outline:2px solid Highlight}
+  .pb-ic{forced-color-adjust:auto}
+}
+
+/* offline honest banner (phase-e.js) */
+#atharOffline{
+  position:fixed;inset-inline:12px;bottom:calc(190px + env(safe-area-inset-bottom));z-index:60;
+  background:rgba(9,15,27,.94);color:#fff;border:1px solid rgba(255,255,255,.25);
+  border-radius:14px;padding:10px 14px;font-size:.875rem;line-height:1.5;text-align:center;
+}
+#atharOffline[hidden]{display:none}
+
+/* empty/loading skeleton: never a wrong count, a calm placeholder */
+#app .scr:empty{min-height:40dvh}
+#app[aria-busy="true"] .scr{opacity:.55;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){
+  #app[aria-busy="true"] .scr{transition:none}
+}
