@@ -4,7 +4,7 @@
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
 - **Canonical `main`**: always the tip of `origin/main`; read the version from `APP_VER` and `APP_CACHE` in `web/app.js`, never from this file.
 - **Last checked** (2027-01-01): `ff322dd1`, `3.99.28` / `v331`.
-- **Waiting for the owner's review**: `claude/307-majeed-fixes-ui`, `3.99.29` / `v332`, base `ff322dd1`. Take the next number after it.
+- **Waiting for the owner's review**: `claude/307-majeed-fixes-ui`, `3.99.30` / `v333`, base `ff322dd1`. Take the next number after it.
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Claude Brief 137 — MERGED into `main` (2026-12-24, `3.38.3` / `v112`)

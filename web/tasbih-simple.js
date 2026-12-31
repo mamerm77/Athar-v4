@@ -81,6 +81,26 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .tsimple.ts-shaped .ts-ring{display:none}
 .ts-center.ts-low{justify-content:flex-end;padding-bottom:2%}
 .ts-center.ts-low .ts-count{font-size:64px!important}
+.ts-strand-cv,.ts-cap{display:none}
+/* the luminous strand: ATHAR's own live sky shows through, the lower half falls into quiet dark */
+.tsimple.ts-strand{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 34%,transparent) 0,color-mix(in srgb,var(--bg) 40%,#070b18c0) 46%,#060a16f2 78%,#050812 100%)}
+.tsimple.ts-strand.ts-day{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 62%,transparent) 0,color-mix(in srgb,var(--bg) 86%,transparent) 52%,var(--bg) 100%)}
+.ts-strand .ts-ring,.ts-strand .ts-canvas{display:none!important}
+.ts-strand .ts-ringwrap{width:100vw;height:min(108vw,430px,54dvh)}
+.ts-strand .ts-strand-cv{display:block;position:absolute;inset:-15% 0 0;width:100%;height:115%;pointer-events:none}
+.ts-strand .ts-main{grid-template-rows:minmax(0,1fr) auto minmax(3.5rem,auto);padding-inline:0}
+.ts-strand .ts-text{padding-inline:20px;align-self:center}
+.ts-strand .ts-center{inset:auto 0 auto;top:65.5%;transform:translateY(-50%)}
+.ts-strand .ts-cap{display:block;font-size:.75rem;opacity:.7;line-height:1.4}
+.ts-strand .ts-count{font-family:var(--display);font-size:clamp(3.25rem,8.5dvh,4.5rem);font-weight:400;line-height:1.1}
+.ts-strand .ts-of{font-size:.875rem;margin-top:0}
+.ts-strand .ts-dhikr:not(.ts-long){font-family:'Amiri','Scheherazade New',serif;font-weight:400;font-size:calc(clamp(2rem,5.6dvh,2.75rem) * var(--tsf,1));line-height:1.6;padding:.42em .3em .18em;margin-top:-.2em;overflow:visible;max-height:none}
+.ts-strand .ts-text{max-height:none}
+.ts-strand .ts-dhikr.ts-long{padding-top:.3em}
+body.ts-simple-on:not(.fullr) #app>.ts-scr{max-width:none!important}
+@media (min-width:1100px){.tsimple.ts-strand{position:fixed;inset:0;width:auto;z-index:1}}
+@media (max-height:640px){.ts-strand .ts-main{padding-top:3.25rem}.ts-strand .ts-ringwrap{height:48dvh}.ts-strand .ts-translit{line-height:1.3;margin-top:0}}
+.ts-strand .ts-dhikr.ts-long{font-family:'Amiri','Scheherazade New',serif;font-weight:400}
 .ts-panel{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.7;white-space:pre-line}
 .ts-panel .ts-bars{display:flex;gap:5px;align-items:flex-end;height:52px;margin:6px 0}
 .ts-panel .ts-bars i{flex:1;background:#e8c268;border-radius:5px;min-height:4px}
@@ -217,9 +237,47 @@ function beadsSVG(m) {
   return h;
 }
 
-const shapeOf = () => S().msbShape || 'string';
+/* 3.99.30: the luminous strand is what a person sees until they choose another shape; a shape already chosen stays */
+const shapeOf = () => S().msbShape || (window.MSB && window.MSB.strand ? 'strand' : 'string');
+const strandMat = () => S().msbMat || 'emerald';
+const calmMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || S().motion === 'off'; } catch (e) { return false; } };
+/* how many beads have been carried: it only ever moves by what was counted, so a new round or a new dhikr carries on along the thread */
+const ST = { pos: 0, to: 0, n: null, key: '', from: 0, t0: 0, raf: 0, p: 0 };
+const settle = t => { const c = 1.15; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+function strandMove(root, m) {
+  const key = m.kind + '|' + (m.idx == null ? '' : m.idx) + '|' + m.ar;
+  if (ST.n == null) { ST.pos = ST.to = m.n; }
+  else if (key === ST.key) { const d = m.n - ST.n; ST.to += d > 0 ? Math.min(d, 3) : d === 0 ? 0 : m.n === 0 ? (ST.done ? 1 : 0) : Math.max(d, -3); }
+  else if (ST.done) ST.to += 1; /* the last tap of the dhikr before */
+  ST.done = 0; ST.n = m.n; ST.key = key;
+  if (ST.to < 0) { ST.to += 55; ST.pos += 55; }
+  if (calmMotion()) { ST.pos = ST.to; ST.p = m.goal ? m.n / m.goal : (m.n % 33) / 33; return strandDraw(root); }
+  if (ST.to !== ST.pos || !ST.raf) { ST.from = ST.pos; ST.t0 = performance.now(); if (!ST.raf) ST.raf = requestAnimationFrame(strandTick); }
+}
+function strandTick(now) {
+  const root = document.querySelector('.tsimple.ts-strand'); if (!root) { ST.raf = 0; ST.pos = ST.to; return; }
+  const t = Math.min(1, Math.max(0, (now - ST.t0) / 340)), m = root._m || { n: 0 };
+  ST.pos = ST.from + (ST.to - ST.from) * settle(t); const g = m.goal ? m.n / m.goal : (m.n % 33) / 33; ST.p += (g - ST.p) * (t >= 1 ? 1 : .22);
+  strandDraw(root); ST.raf = t < 1 ? requestAnimationFrame(strandTick) : 0; if (t >= 1) ST.pos = ST.to;
+}
+function strandDraw(root) {
+  const cv = root.querySelector('.ts-strand-cv'); if (!cv) return; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(3, devicePixelRatio || 1); if (!w) return;
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const x = cv.getContext('2d'), u = h / 460, r = 25 * u, T0 = 60 * u; /* 60 of headroom for the light */ x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.translate(0, T0);
+  const over = ST.pos > Math.max(ST.from, ST.to) ? Math.max(ST.from, ST.to) : ST.pos; /* a small press against the bead before, never past it */
+  window.MSB.strand(x, { cx: w / 2, top: 66 * u, R: 232 * u, r: r * (1 + (ST.pos - over) * .25), gap: 92 * u, pos: over, mat: strandMat(), k: d , dark: !root.classList.contains('ts-day') });
+  /* the strand leaves the screen softly on both sides */
+  { const e = Math.min(w / 2, 250 * u), mk = x.createLinearGradient(w / 2 - e, 0, w / 2 + e, 0); [[0, 0], [.17, 1], [.83, 1], [1, 0]].forEach(q => mk.addColorStop(q[0], `rgba(0,0,0,${q[1]})`)); x.globalCompositeOperation = 'destination-in'; x.fillStyle = mk; x.fillRect(0, -T0, w, h + T0); x.globalCompositeOperation = 'source-over'; }
+  const cy = 262 * u, R = 96 * u, g = x.createRadialGradient(w / 2, cy, R * .2, w / 2, cy, R * 1.5), L0 = root.classList.contains('ts-day'); g.addColorStop(0, L0 ? 'rgba(255,255,255,.35)' : 'rgba(6,10,24,.55)'); g.addColorStop(.66, L0 ? 'rgba(255,255,255,.22)' : 'rgba(6,10,24,.38)'); g.addColorStop(1, L0 ? 'rgba(255,255,255,0)' : 'rgba(6,10,24,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h - T0);
+  x.lineWidth = 3 * u; x.strokeStyle = L0 ? 'rgba(20,24,40,.16)' : 'rgba(255,255,255,.15)'; x.beginPath(); x.arc(w / 2, cy, R, 0, Math.PI * 2); x.stroke();
+  if (ST.p > .002) { const cs = getComputedStyle(root); x.strokeStyle = cs.getPropertyValue('--accent').trim() || '#e8c268'; x.lineCap = 'round'; x.shadowColor = 'rgba(255,205,120,.55)'; x.shadowBlur = 10 * d; x.beginPath(); x.arc(w / 2, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, ST.p)); x.stroke(); x.shadowBlur = 0; }
+}
 function paintShape(root, m) {
-  const sh = shapeOf(), on = sh !== 'string' && window.MSB;
+  const sh = shapeOf(), str = sh === 'strand' && window.MSB && !['adh-list', 'more'].includes(m.kind), on = !str && sh !== 'string' && sh !== 'strand' && window.MSB;
+  root.classList.toggle('ts-strand', !!str);
+  if (str) { root.classList.remove('ts-shaped'); root.querySelector('.ts-center').classList.remove('ts-low');
+    const c = (getComputedStyle(root).color.match(/[\d.]+/g) || [255, 255, 255]).map(Number); root.classList.toggle('ts-day', (c[0] * 2 + c[1] * 5 + c[2]) / 8 < 128);
+    strandMove(root, m); return; }
   root.classList.toggle('ts-shaped', !!on);
   const cv = root.querySelector('.ts-canvas'); if (!cv) return;
   const Z = on && window.MSB.SHAPES.find(z => z[0] === sh);
@@ -244,6 +302,7 @@ function sync(root, scr) {
   q('.ts-count').textContent = num(m.n);
   q('.ts-of').textContent = m.goal ? L('من ', 'of ') + num(m.goal) : L('عدّ حر', 'Free count');
   q('.ts-today').textContent = L('اليوم: ', 'Today: ') + num(m.today);
+  q('.ts-hint').textContent = m.kind === 'tas' ? L('المس أي مكان للعد · اضغط مطوّلًا للتراجع', 'Tap anywhere to count · hold to take one back') : L('اضغط في أي مكان للتسبيح', 'Tap anywhere to count');
   q('.ts-title').textContent = m.title;
   q('.ts-beads').innerHTML = beadsSVG(m);
   paintShape(root, m);
@@ -266,7 +325,7 @@ function tap(root, scr, ev) {
     if (window.__tasbihSound) window.__tasbihSound.play();
     X.tallyAdd(m.ar, 1); s.tasDay = s.tasDay || {};
     s.tasDay[k] = (s.tasDay[k] || 0) + 1; s.tas.n++;
-    if (s.tas.n >= m.goal) { if (pref.vibe && navigator.vibrate) navigator.vibrate([40, 60, 40]);
+    if (s.tas.n >= m.goal) { ST.done = 1; if (pref.vibe && navigator.vibrate) navigator.vibrate([40, 60, 40]);
       const R = m.routine;
       if (s.tas.step < R.steps.length - 1) { s.tas.step++; s.tas.n = 0;
         X.toast(X.T('next', { x: R.steps[s.tas.step][1] || R.steps[s.tas.step][0] })); }
@@ -422,9 +481,9 @@ function buildSide(root, scr) {
   if (window.MSB) { const x = sec(L('خامة الحبات', 'Bead material'));
     Object.entries(window.MSB.MATS).forEach(([k, mt]) =>
       T(x, '🟠', L(mt.l[0], mt.l[1]), () => { s.msbMat = k;
-        if (!['real', 'slide', 'ring', 'spiral'].includes(shapeOf())) s.msbShape = 'real';
+        if (!['strand', 'real', 'slide', 'ring', 'spiral'].includes(shapeOf())) s.msbShape = 'real';
         X.save(); sync(root, scr); buildSide(root, scr); },
-        { sel: (s.msbMat || 'olive') === k, keep: true })); }
+        { sel: (s.msbMat || (shapeOf() === 'strand' ? 'emerald' : 'olive')) === k, keep: true })); }
   /* tap sound: every user-chosen click sound, previewed on choice */
   { const x = sec(L('صوت الضغطة', 'Tap sound'));
     const cur = window.__tasbihSound ? window.__tasbihSound.sound : 'bead';
@@ -681,13 +740,13 @@ function transform(scr) {
     <main class="ts-main" role="button" tabindex="0">
       <div class="ts-text"><div class="ts-dhikr" dir="rtl" lang="ar"></div>
       <div class="ts-translit"></div><div class="ts-meaning"></div></div>
-      <div class="ts-ringwrap"><canvas class="ts-canvas" aria-hidden="true"></canvas><svg class="ts-ring" viewBox="0 0 300 300" aria-hidden="true">
+      <div class="ts-ringwrap"><canvas class="ts-canvas" aria-hidden="true"></canvas><canvas class="ts-strand-cv" aria-hidden="true"></canvas><svg class="ts-ring" viewBox="0 0 300 300" aria-hidden="true">
         <defs><radialGradient id="tsbg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".65" stop-color="#e8c268"/><stop offset="1" stop-color="#b8862a"/></radialGradient>
         <radialGradient id="tsbd"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#8fb0e8" stop-opacity=".35"/></radialGradient></defs>
         <circle cx="150" cy="150" r="128" fill="none" stroke="#ffffff1c" stroke-width="1.5"/>
         <g class="ts-beads"></g>
         <path d="M150 282 l-7 14 h14 Z" fill="#e8c268"/><circle cx="150" cy="282" r="5" fill="url(#tsbg)"/></svg>
-        <div class="ts-center"><div class="ts-count" aria-live="polite">0</div><div class="ts-of"></div></div>
+        <div class="ts-center"><div class="ts-cap" aria-hidden="true">${L('العدد', 'Count')}</div><div class="ts-count" aria-live="polite">0</div><div class="ts-of"></div></div>
       </div><div class="ts-dots" aria-hidden="true"></div>
     </main>
     <div class="ts-today"></div><div class="ts-hint">${L('اضغط في أي مكان للتسبيح', 'Tap anywhere to count')}</div>
@@ -699,8 +758,17 @@ function transform(scr) {
   setTimeout(() => { if (root.isConnected) buildSide(root, scr); }, 400);
   setTimeout(() => { if (root.isConnected) { buildSide(root, scr); sync(root, scr); } }, 1200);
   let downAt = null;
-  root.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
-  root.addEventListener('pointerup', e => {
+  /* press and hold: take back the last count (tasbih routines) */
+  let held = 0, hold = 0;
+  const undo = () => { const m = root._m || model(scr), s = S(), k = todayKey(); if (m.kind !== 'tas' || s.tas.n < 1) return; held = 1;
+    s.tas.n--; X.tallyAdd(m.ar, -1); s.tasDay = s.tasDay || {}; s.tasDay[k] = Math.max(0, (s.tasDay[k] || 0) - 1); X.save();
+    if (pref.vibe && navigator.vibrate) navigator.vibrate([8, 40, 8]); sync(root, scr); X.toast(L('تراجعت عن آخر عدّة', 'Last count taken back')); };
+  const drop = () => { clearTimeout(hold); hold = 0; };
+  root.addEventListener('contextmenu', e => { if (!e.target.closest('.ts-side')) e.preventDefault(); });
+  root.addEventListener('pointercancel', drop);
+  root.addEventListener('pointermove', e => { if (hold && downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 12) drop(); });
+  root.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; held = 0; drop(); if (!e.target.closest('.ts-menu,.ts-side,.ts-scrim')) hold = setTimeout(undo, 620); });
+  root.addEventListener('pointerup', e => { drop(); if (held) { held = 0; return; }
     if (e.target.closest('.ts-menu,.ts-side,.ts-scrim')) return;
     if (root.querySelector('.ts-side').classList.contains('open')) return;
     if (downAt && Math.abs(e.clientX - downAt[0]) > 60 &&

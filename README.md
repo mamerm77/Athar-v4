@@ -40,6 +40,11 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
 
+## 3.99.30: the luminous strand misbaha
+
+- New default shape `strand` (`web/misbaha-shapes.js`, page parts in `web/tasbih-simple.js`): large lit beads on a thread, one crosses the gap per tap, gold progress ring, the live sky behind. Reduced motion shows it without movement.
+- Hold anywhere to take back the last count in tasbih routines. The 13 earlier shapes, 8 materials, sounds and targets are unchanged.
+
 ## 3.99.29: Majeed fixes and the quiet look
 
 - Majeed: tajweed colours really draw (own switch, own page colours, other readers unchanged); moving in Majeed no longer erases the page saved for each mushaf; silent reading saves the place for the whole app; Urdu and Indonesian labels; Escape closes the memorise window; separate icons.

@@ -2,6 +2,21 @@
 
 Source: two screen recordings of Barakah Life (31 Dec 2026, about 8 minutes), checked against ATHAR's code at 3.99.28. Only what the recordings show is listed. "Partial" means ATHAR has something close, but not the same thing.
 
+## Misbaha quality (built in 3.99.30, on the branch, waiting for the owner's phone check)
+
+| What makes Barakah Life's misbaha feel rich | ATHAR before | ATHAR 3.99.30 |
+|---|---|---|
+| About ten large beads, lit like real stone | 33 small flat dots | The "Luminous strand": large beads in ATHAR's 8 materials, emerald first, with a gold bead every eleventh |
+| One tap carries one bead across a gap in the thread | Dots change colour, nothing moves | One bead lifts, crosses and settles in about a third of a second |
+| The leading bead glows, the rest stay in shade | No light | Warm light on the leading bead only |
+| A thin gold ring shows progress, with a light serif number | Large plain number | Same idea, with English digits as before |
+| The night scene behind, fading to dark | Plain blue | ATHAR's own live sky, changing with the hour |
+| Hold to undo | Missing | Hold takes back the last count, in tasbih routines |
+| Hands-free and guided modes beside the beads | Voice counting is in the side menu; no guided mode | Not built. Guided mode is item 3 below |
+| Slide a bead by hand | Missing | Not built. A side swipe already changes the dhikr |
+
+All 13 earlier shapes stay in the side menu, and a shape already chosen stays chosen.
+
 ## Build first
 
 | # | Feature in Barakah Life | ATHAR today | What to build | Needs |

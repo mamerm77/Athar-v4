@@ -13,7 +13,7 @@ const fb=(x,y,z)=>ns(x,y,z)*.55+ns(x*2.1,y*2.1,z*2.1)*.3+ns(x*4.3,y*4.3,z*4.3)*.
 const MATS={
   olive:{l:['خشب الزيتون','Olive wood'],c:'#a9743d',sp:.45,g:26,tr:0,f:(x,y,z)=>{ const r=Math.hypot(x+.5,z*.8+.2)*7+fb(x*2,y*1.2,z*2)*3.4, k=Math.pow(.5+.5*Math.sin(r*2.2),1.6); return [mix(196,104,k),mix(142,62,k),mix(84,28,k)]; }},
   amber:{l:['كهرمان','Amber'],c:'#d98a1c',sp:.95,g:60,tr:.95,f:(x,y,z)=>{ const k=fb(x*2.2,y*2.2,z*2.2); return [mix(236,166,k),mix(150,70,k),mix(40,6,k)]; }},
-  emerald:{l:['زمرد','Emerald'],c:'#0f7a52',sp:.95,g:64,tr:.5,f:(x,y,z)=>{ const k=fb(x*2.6,y*2.6,z*2.6), v=Math.pow(1-Math.abs(ns(x*3.1,y*3.1,z*3.1+4)*2-1),9); return [mix(16,6,k)+v*70,mix(140,70,k)+v*70,mix(94,48,k)+v*60]; }},
+  emerald:{l:['زمرد','Emerald'],c:'#0f7a52',sp:.95,g:64,tr:.5,f:(x,y,z)=>{ const k=fb(x*2.6,y*2.6,z*2.6), v=Math.pow(1-Math.abs(ns(x*3.1,y*3.1,z*3.1+4)*2-1),9); return [mix(14,5,k)+v*22,mix(134,64,k)+v*34,mix(90,44,k)+v*28]; }},
   turq:{l:['فيروز','Turquoise'],c:'#2fa7a4',sp:.6,g:36,tr:.1,f:(x,y,z)=>{ const k=fb(x*2,y*2,z*2), v=Math.pow(1-Math.abs(fb(x*2.4,y*2.4,z*2.4+7)*2-1),22); return [mix(mix(64,38,k),74,v),mix(mix(190,150,k),52,v),mix(mix(186,150,k),34,v)]; }},
   pearl:{l:['لؤلؤ','Pearl'],c:'#ece4d6',sp:.8,g:40,tr:.25,f:(x,y,z)=>{ const k=.5+.5*Math.sin(z*5+x*2+y*3); return [mix(240,232,k),mix(230,224,k),mix(216,228,k)]; }},
   onyx:{l:['عقيق أسود','Black onyx'],c:'#22242b',sp:1.1,g:80,tr:0,f:(x,y,z)=>{ const k=Math.pow(cl(fb(x*1.6,y*5,z*1.6)*1.5-.35),3); return [26+k*60,28+k*60,36+k*62]; }},
@@ -21,7 +21,7 @@ const MATS={
   gold:{l:['ذهبي','Gold'],c:'#cfa349',sp:1.2,g:34,tr:0,metal:1,f:()=>[206,158,70]}
 };
 const SPR=new Map();
-function bead(mat,v,off){ const k=mat+v+(off?'o':''); if(SPR.has(k)) return SPR.get(k); const S=112, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'), im=x.createImageData(S,S), D=im.data, M=MATS[mat]||MATS.olive, r=S/2-1.5, a=v*2.4, ca=Math.cos(a), sa=Math.sin(a);
+function bead(mat,v,off,S=112){ const k=mat+v+(off?'o':'')+S; if(SPR.has(k)) return SPR.get(k); const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'), im=x.createImageData(S,S), D=im.data, M=MATS[mat]||MATS.olive, r=S/2-1.5, a=v*2.4, ca=Math.cos(a), sa=Math.sin(a);
   const Lx=-.46,Ly=-.62,Lz=.635;
   for(let j=0;j<S;j++) for(let i=0;i<S;i++){ const nx=(i+.5-S/2)/r, ny=(j+.5-S/2)/r, d2=nx*nx+ny*ny, i4=(j*S+i)*4; if(d2>1.06) continue; const nz=Math.sqrt(Math.max(0,1-d2)), px=nx*ca-ny*sa+v*3.7, py=nx*sa+ny*ca+v*1.9;
     let [R,G,B]=M.f(px,py,nz); const nl=nx*Lx+ny*Ly+nz*Lz, dif=cl(nl*.82+.2), hz=Lz+1, hl=Math.hypot(Lx,Ly,hz), nh=cl((nx*Lx+ny*Ly+nz*hz)/hl), fr=Math.pow(1-nz,3), rim=cl((nx*.6+ny*.68)*1.25-.2)*(1-Math.pow(1-nz,8));
@@ -82,8 +82,31 @@ const D={
    x.save(); x.fillStyle='#0b0d10'; x.beginPath(); x.roundRect(92,146,176,64,9); x.fill(); x.beginPath(); x.roundRect(96,150,168,56,6); x.clip(); const n=o.total??o.n; for(let d=0;d<4;d++){ const pw=10**(3-d), cur=Math.floor(n/pw)%10, was=Math.floor(Math.max(0,n-1)/pw)%10, t=o.e<1&&cur!==was?ease(o.e):1, X0=98+d*41.4; const w=x.createLinearGradient(0,150,0,206); ['#16181c','#fbfaf4','#ffffff','#eceae0','#24262a'].forEach((c,i)=>w.addColorStop([0,.24,.5,.76,1][i],c)); x.fillStyle=w; x.fillRect(X0,150,39.4,56); x.save(); x.beginPath(); x.rect(X0,150,39.4,56); x.clip(); x.fillStyle='#15171a'; x.font='700 42px "DM Mono",ui-monospace,Menlo,monospace'; x.textAlign='center'; x.textBaseline='middle'; const f=o.ar?z=>'٠١٢٣٤٥٦٧٨٩'[z]:z=>z; x.fillText(f(cur),X0+19.7,180+(1-t)*50); if(t<1) x.fillText(f(was),X0+19.7,180-t*50); x.restore(); } x.restore(); x.fillStyle='rgba(255,255,255,.14)'; x.beginPath(); x.roundRect(96,150,168,20,6); x.fill();
    x.save(); x.lineCap='round'; x.lineWidth=6; x.strokeStyle='rgba(0,0,0,.14)'; x.beginPath(); x.arc(180,184,97,Math.PI*.28,Math.PI*.72); x.stroke(); x.strokeStyle='#1d7a56'; const p=cl(o.n/o.N); if(p>0){ x.beginPath(); x.arc(180,184,97,Math.PI*.72,Math.PI*(.72-.44*p),true); x.stroke(); } x.restore(); }
 };
+/* The luminous strand (3.99.30): a few large beads on a thread. One tap carries one bead across the gap; it settles, and glows.
+   pos = beads carried so far, a real number while one is moving. cx = middle, top = height of the thread there, R = curve, r = bead radius */
+function strand(x,o){ const {cx,top,R,r,pos}=o, cy=top+R, st=2*r*1.03/R, G=o.gap/R/2, base=Math.floor(pos+1e-6), f=pos-base, sz=r*o.k>40?232:112, dark=o.dark!==false;
+  const at=a=>[cx+R*Math.sin(a),cy-R*Math.cos(a)], lead=k=>-G-k*st, wait=k=>G+k*st, side=o.flip?-1:1;
+  x.save(); /* the thread: a fine gold line, brightest in the gap */
+  const tg=x.createLinearGradient(cx-R*.9,0,cx+R*.9,0); [[0,'rgba(217,171,76,0)'],[.25,'rgba(217,171,76,.55)'],[.5,'rgba(255,236,190,.95)'],[.75,'rgba(217,171,76,.55)'],[1,'rgba(217,171,76,0)']].forEach(q=>tg.addColorStop(q[0],q[1])); x.strokeStyle=tg; x.lineWidth=1.4; x.beginPath(); x.arc(cx,cy,R,-Math.PI/2-1.25,-Math.PI/2+1.25); x.stroke();
+  const n=Math.ceil(1.3/st), L=[];
+  for(let i=base-n;i<base+n+1;i++){ /* i-th bead: carried (left), waiting (right), or on its way */
+    const kl=base-1-i; let a, mv=0; if(i<base) a=lead(kl+f); else if(i===base){ a=wait(0)+(lead(0)-wait(0))*f; mv=f; } else a=wait(i-base-f); if(Math.abs(a)>1.3) continue; L.push([i,a*side,mv,i<base]); }
+  L.sort((p,q)=>Math.abs(q[1])-Math.abs(p[1]));
+  const own=i=>((i%5)+5)%5, mark=i=>(((i+1)%11)+11)%11===0;
+  /* light first, so it falls behind the beads and never washes over the next one */
+  for(const [i,a,mv,got] of L){ const g0=got&&i===base-1?1-f:mv; if(g0<=.02) continue; const [px,py]=at(a), y=py-Math.sin(Math.PI*Math.min(1,Math.max(0,mv)))*r*.34, g=x.createRadialGradient(px,y,r*.5,px,y,r*3); g.addColorStop(0,`rgba(255,232,178,${.7*g0})`); g.addColorStop(.42,`rgba(255,214,140,${.24*g0})`); g.addColorStop(.7,`rgba(255,208,128,${.07*g0})`); g.addColorStop(1,'rgba(255,205,120,0)'); x.fillStyle=g; x.beginPath(); x.arc(px,y,r*3,0,TAU); x.fill(); }
+  for(const [i,a,mv,got] of L){ const [px,py]=at(a), up=Math.sin(Math.PI*Math.min(1,Math.max(0,mv))), rr=r*(1+.1*up), y=py-up*r*.34;
+    const isLead=got&&i===base-1, glow=isLead?1-f:(mv>0?mv:0);
+    x.save(); x.shadowColor='rgba(0,0,0,.5)'; x.shadowBlur=r*(.5+.5*up)*o.k; x.shadowOffsetY=r*(.28+.4*up)*o.k; x.drawImage(bead(mark(i)?'gold':o.mat,own(i),false,sz),px-rr,y-rr,rr*2,rr*2); x.restore();
+    /* light is on the leading bead; the rest rest in its shade */
+    const sh=(dark?.34:.1)*(1-glow)*(got?.75:1)*(mark(i)?.5:1); if(sh>.01){ x.fillStyle=`rgba(4,8,20,${sh})`; x.beginPath(); x.arc(px,y,rr*.985,0,TAU); x.fill(); }
+    if(glow>.02){ x.globalCompositeOperation='screen'; const g=x.createRadialGradient(px-rr*.35,y-rr*.42,1,px,y,rr); g.addColorStop(0,`rgba(255,244,214,${.55*glow})`); g.addColorStop(.6,`rgba(255,214,140,${.16*glow})`); g.addColorStop(1,'rgba(255,214,140,0)'); x.fillStyle=g; x.beginPath(); x.arc(px,y,rr*.985,0,TAU); x.fill(); x.globalCompositeOperation='source-over'; }
+    /* where the thread enters each side */
+    x.save(); x.translate(px,y); x.rotate(a); x.fillStyle='rgba(20,12,4,.5)'; [-1,1].forEach(s=>{ x.beginPath(); x.ellipse(s*rr*.955,0,rr*.045,rr*.11,0,0,TAU); x.fill(); }); x.restore(); }
+  x.restore(); }
+D.strand=(x,o)=>{ x.save(); x.beginPath(); x.rect(0,0,W,H); x.clip(); strand(x,{cx:180,top:70,R:205,r:25,gap:86,pos:o.n-1+o.e+(o.n?0:1),mat:o.mat,k:o.k}); const p=cl((o.n?o.n-1+o.e:0)/o.N); x.lineWidth=3; x.strokeStyle='color-mix(in srgb,'+o.ink+' 22%,transparent)'; x.beginPath(); x.arc(180,222,84,0,TAU); x.stroke(); if(p>0){ x.strokeStyle='#e8c268'; x.lineCap='round'; x.beginPath(); x.arc(180,222,84,-Math.PI/2,-Math.PI/2+TAU*p); x.stroke(); } x.restore(); };
 /* name, where the number sits (% of the height), number colour when it lies on the drawing, uses bead material */
-const SHAPES=[['string',['الأصلي','Original'],0],['real',['مسبحة واقعية','Real misbaha'],33,'',1],['slide',['حبات كبيرة','Big beads'],72,'',1],['ring',['دائرة','Circle'],50,'',1],['spiral',['حلزون','Spiral'],50.5,'',1,.55],['dial',['قرص حديث','Modern dial'],50],['balloons',['بالونات','Balloons'],95,'',0,.62],['petals',['زهرة','Flower'],50,'#4a2a12',0,.62],['crescent',['هلال ونجوم','Moon & stars'],50,'#fff'],['star',['نجمة هندسية','Geometric star'],50,'#ffe9b0',0,.56],['orb',['كرة الماء','Water globe'],50,'#fff'],['lantern',['فانوس','Lantern'],96.5,'',0,.56],['tally',['عدّاد معدني','Hand counter'],-1]];
+const SHAPES=[['strand',['العقد المضيء','Luminous strand'],65.3,'',1,.62],['string',['الأصلي','Original'],0],['real',['مسبحة واقعية','Real misbaha'],33,'',1],['slide',['حبات كبيرة','Big beads'],72,'',1],['ring',['دائرة','Circle'],50,'',1],['spiral',['حلزون','Spiral'],50.5,'',1,.55],['dial',['قرص حديث','Modern dial'],50],['balloons',['بالونات','Balloons'],95,'',0,.62],['petals',['زهرة','Flower'],50,'#4a2a12',0,.62],['crescent',['هلال ونجوم','Moon & stars'],50,'#fff'],['star',['نجمة هندسية','Geometric star'],50,'#ffe9b0',0,.56],['orb',['كرة الماء','Water globe'],50,'#fff'],['lantern',['فانوس','Lantern'],96.5,'',0,.56],['tally',['عدّاد معدني','Hand counter'],-1]];
 function paint(x,w,h,o){ const q={ink:'#fff',accent:'#d9ab4c',mat:'olive',e:1,...o}; if(!MATS[q.mat]) q.mat='olive'; q.n=Math.max(0,q.n|0); q.N=Math.max(1,q.N|0); q.c=cells(q.N); q.done=q.n?lap(q.n,q.c)-1+q.e:0; const s=Math.min(w/W,h/H); q.k=s; x.clearRect(0,0,w,h); x.save(); x.translate((w-W*s)/2,(h-H*s)/2); x.scale(s,s); try{ (D[q.shape]||D.ring)(x,q); } finally { x.restore(); } }
-window.MSB={paint,ball:(x,s,k)=>x.drawImage(bead(k,1),2,2,s-4,s-4),SHAPES,MATS,W,H,cells};
+window.MSB={paint,strand,ball:(x,s,k)=>x.drawImage(bead(k,1),2,2,s-4,s-4),SHAPES,MATS,W,H,cells};
 })();
