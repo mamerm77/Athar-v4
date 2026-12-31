@@ -1,4 +1,8 @@
-/* ATHAR tasbih-simple (3.99.19): Arwa 2026-12-31 approved preview.
+/* ATHAR tasbih-simple (3.99.19; 3.99.22 shape/numerals fix): Arwa 2026-12-31
+   «شكل المسبحة لا يتغير والعداد لابد أن يكون بالأرقام الإنجليزية» — the tasbih
+   shape never changes (constant bead radius, no counter pop, ring size/position
+   fixed for short and long dhikr, one counter font size) and every counter
+   numeral is always English 0-9 in EN and AR. Approved preview:
    ALL tasbih / adhkar / dhikr pages are simple: dhikr + big centred counter
    only, one sidebar (☰) button at top, tap anywhere counts. Every existing
    feature is retained inside the sidebar as full-bleed artwork tiles
@@ -13,7 +17,8 @@ const boot = () => { const X = window.__AX;
   if (!X || !X.SCREENS || !document.getElementById('app')) return setTimeout(boot, 120);
 const L = X.L, esc = X.esc, S = () => X.S;
 const ARD = '٠١٢٣٤٥٦٧٨٩';
-const num = n => (S().lang === 'ar' ? String(n).replace(/\d/g, d => ARD[d]) : String(n));
+const num = n => String(n); /* counter numerals ALWAYS English 0-9, EN and AR */
+const eng = t => String(t).replace(/[٠-٩]/g, d => ARD.indexOf(d)); /* sidebar numbers too */
 const KEY = 'athar-tasbih-simple-v1';
 const pref = Object.assign({ vibe: true, font: 1, night: false, target: {} },
   (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
@@ -39,29 +44,31 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .ts-head{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;
  padding:calc(14px + env(safe-area-inset-top)) 16px 8px}
 .ts-title{font-size:14px;font-weight:600;margin:0}
-.tsimple.ts-longpage .ts-ringwrap{width:min(72vw,300px,42dvh);height:min(72vw,300px,42dvh)}
 .tsimple.ts-longpage .ts-dhikr{max-height:30dvh}
 .ts-menu{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
  background:color-mix(in srgb,var(--ink) 8%,transparent);backdrop-filter:blur(10px);color:inherit;
  font-size:19px;display:grid;place-items:center;cursor:pointer}
-.ts-main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.ts-main{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;
  text-align:center;z-index:2;padding:64px 20px 76px}
+.ts-text{grid-row:1;align-self:end;max-height:100%;width:100%;overflow-y:auto;scrollbar-width:none;
+ display:flex;flex-direction:column;align-items:center}
+.ts-text::-webkit-scrollbar{display:none}
 .ts-dhikr{font-size:calc(34px * var(--tsf,1));line-height:1.55;font-weight:600;max-height:34dvh;overflow-y:auto;
  scrollbar-width:none;padding:0 4px}
 .ts-dhikr::-webkit-scrollbar{display:none}
 .ts-dhikr.ts-long{font-size:calc(21px * var(--tsf,1));line-height:2;text-align:center}
 .ts-translit{font-size:13px;opacity:.85;margin-top:2px}
 .ts-meaning{font-size:11px;opacity:.62;margin-top:2px;max-width:92%}
-.ts-ringwrap{position:relative;width:min(88vw,350px,50dvh);height:min(88vw,350px,50dvh);margin-top:2.5dvh;flex:none}
+.ts-ringwrap{grid-row:2;position:relative;width:min(88vw,350px,50dvh);height:min(88vw,350px,50dvh);flex:none;container-type:inline-size}
 .ts-ring{position:absolute;inset:0;width:100%;height:100%}
 .ts-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ts-count{font-size:132px;font-weight:250;line-height:1;font-variant-numeric:tabular-nums;transition:transform .12s}
-.ts-count.ts-pop{transform:scale(1.07)}
+.ts-count{font-size:96px;font-size:31cqw;font-weight:250;line-height:1;direction:ltr;
+ font-variant-numeric:tabular-nums}
 .ts-of{font-size:15px;opacity:.75;margin-top:6px}
-.ts-dots{display:flex;gap:6px;margin-top:14px;min-height:6px}
+.ts-dots{grid-row:3;align-self:start;display:flex;gap:6px;margin-top:14px;min-height:6px}
 .ts-dots i{width:6px;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
 .tsimple.ts-night .ts-dots i{background:#ffffff45}
-.ts-dots i.on{width:20px;background:#e8c268}
+.ts-dots i.on{background:#e8c268}
 .ts-today{position:absolute;bottom:calc(44px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
  font-size:12px;opacity:.75;z-index:3;pointer-events:none}
 .ts-hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
@@ -106,7 +113,7 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .ts-search{width:100%;min-height:44px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff14;
  color:#fff;padding:0 12px;font-family:inherit;font-size:13px}
 .ts-search::placeholder{color:#ffffff88}
-@media (prefers-reduced-motion:reduce){.ts-count,.ts-side,.ts-scrim{transition:none}.ts-ripple{display:none}}`;
+@media (prefers-reduced-motion:reduce){.ts-side,.ts-scrim{transition:none}.ts-ripple{display:none}}`;
 document.head.appendChild(css);
 
 const route = () => (X.cur && X.cur.r) || '';
@@ -188,10 +195,9 @@ function beadsSVG(m) {
   const lit = Math.round(prog * N); let h = '';
   for (let i = 0; i < N; i++) { const a = -Math.PI / 2 + i / N * 2 * Math.PI;
     const x = 150 + 128 * Math.cos(a), y = 150 + 128 * Math.sin(a), on = i < lit;
-    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 11 : 8.5}" fill="${on ? 'url(#tsbg)' : 'url(#tsbd)'}" stroke="${on ? '#8a6414' : '#ffffff33'}" stroke-width="1"/>`; }
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="${on ? 'url(#tsbg)' : 'url(#tsbd)'}" stroke="${on ? '#8a6414' : '#ffffff33'}" stroke-width="1"/>`; }
   return h;
 }
-const countSize = n => String(n).length >= 4 ? '76px' : String(n).length === 3 ? '96px' : '132px';
 
 function sync(root, scr) {
   const m = model(scr); root._m = m;
@@ -201,8 +207,7 @@ function sync(root, scr) {
   root.classList.toggle('ts-longpage', m.ar.length > 60);
   q('.ts-translit').textContent = S().lang === 'ar' ? (m.en || '') : '';
   q('.ts-meaning').textContent = m.src || '';
-  const c = q('.ts-count'); c.textContent = num(m.n);
-  c.style.fontSize = countSize(m.n);
+  q('.ts-count').textContent = num(m.n);
   q('.ts-of').textContent = m.goal ? L('من ', 'of ') + num(m.goal) : L('عدّ حر', 'Free count');
   q('.ts-today').textContent = L('اليوم: ', 'Today: ') + num(m.today);
   q('.ts-title').textContent = m.title;
@@ -217,8 +222,6 @@ function sync(root, scr) {
 /* ── counting ── */
 function tap(root, scr, ev) {
   const m = root._m || model(scr), s = S(), k = todayKey();
-  const c = root.querySelector('.ts-count');
-  c.classList.remove('ts-pop'); void c.offsetWidth; c.classList.add('ts-pop');
   if (pref.vibe && navigator.vibrate) navigator.vibrate(12);
   if (ev && ev.clientX != null) { const r = document.createElement('div');
     r.className = 'ts-ripple'; const b = root.getBoundingClientRect();
@@ -238,7 +241,7 @@ function tap(root, scr, ev) {
         s.tas.hist.length = Math.min(s.tas.hist.length, 200); X.toast(X.T('done')); }
       X.save(); X.render(); return; }
     X.hapt(8); X.save();
-    const dn = scr.querySelector('[data-n]'); if (dn) dn.textContent = X.num(s.tas.n);
+    const dn = scr.querySelector('[data-n]'); if (dn) dn.textContent = num(s.tas.n);
     sync(root, scr); return;
   }
   if (m.kind === 'adh-list') { X.go('adhkar', { c: 0, tod: X.meAuto ? X.meAuto() : 'm' }); return; }
@@ -288,7 +291,7 @@ function buildSide(root, scr) {
   const origBtns = [...scr.querySelectorAll('button')].filter(b => !b.closest('.tsimple'));
   const used = new Set();
   const proxy = (secObj, b, glyph) => { used.add(b);
-    const label = (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44) ||
+    const label = eng((b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44)) ||
       b.getAttribute('aria-label') || '•';
     T(secObj, glyph || glyphFor(label), label, () => b.click(),
       { sel: b.classList.contains('on'), keep: true }); };
@@ -315,7 +318,7 @@ function buildSide(root, scr) {
   if (m.kind === 'adh-entry' && m.entries) {
     const x = sec(L('أذكار هذا الباب', 'In this chapter'));
     m.entries.forEach((e, i) => { const tx = e.querySelector('p.ar');
-      const label = (tx ? tx.textContent.trim().slice(0, 30) : '') + '…';
+      const label = eng(tx ? tx.textContent.trim().slice(0, 30) : '') + '…';
       T(x, '📿', label, () => { try { sessionStorage.setItem(
         'ts-adh-idx-' + X.cur.p.c, String(i)); } catch (err) {}
         sync(root, scr); openSide(root, false); }, { sel: i === m.idx }); });
@@ -419,10 +422,10 @@ function buildSide(root, scr) {
     const x = sec(L('الهدف', 'Target')); goalBtns.forEach(b => proxy(x, b, '🎯')); }
 
   /* history / tally text from the original page */
-  const logText = [...scr.querySelectorAll('.card')]
+  const logText = eng([...scr.querySelectorAll('.card')]
     .filter(c => !c.closest('.tsimple') && c.querySelector('[data-n],[data-ring]') == null)
     .map(c => (c.innerText || '').replace(/\n{2,}/g, '\n').trim())
-    .filter(t => t.length > 8).slice(0, 4).join('\n—\n');
+    .filter(t => t.length > 8).slice(0, 4).join('\n—\n'));
 
   side.innerHTML = `<h2>${L('كل الخصائص', 'All features')}</h2>
     <p class="ts-sub">${L('الصفحة نظيفة: الذكر والعدّاد في المنتصف، والضغط في أي مكان يعدّ. كل الخصائص هنا.',
@@ -432,7 +435,7 @@ function buildSide(root, scr) {
       (x.tiles.length ? `<div class="ts-grid">${x.tiles.map((t, ti) =>
         `<button type="button" class="ts-tile ${t.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-t="${ti}">${tileHTML(t.glyph, t.label)}</button>`).join('')}</div>` : '') +
       (x.chips.length ? `<div class="ts-row">${x.chips.map((c, ci) =>
-        `<button type="button" class="ts-chip ${c.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-c="${ci}">${esc(c.label)}</button>`).join('')}</div>` : '')
+        `<button type="button" class="ts-chip ${c.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-c="${ci}">${esc(eng(c.label))}</button>`).join('')}</div>` : '')
     ).join('') +
     (logText ? `<p class="ts-note ts-log" hidden>${esc(logText)}</p>` : '') +
     `<p class="ts-note">${L('اليوم: ', 'Today: ')}${num(m.today)} · ${L('كل خصائص المسبحة والأذكار والذكر الحالية محفوظة هنا، والعرض الكامل يعيد الصفحة الأصلية كما هي.',
@@ -455,20 +458,19 @@ function transform(scr) {
   scr.dataset.ts = '1'; scr.classList.add('ts-scr');
   const root = document.createElement('div');
   root.className = 'tsimple' + (pref.night ? ' ts-night' : '');
-  root.setAttribute('data-keepdig', ''); /* Arabic-Indic numerals stay (preview) */
   root.style.setProperty('--tsf', pref.font);
   root.innerHTML = `<div class="ts-stars" aria-hidden="true"></div>
     <header class="ts-head"><button type="button" class="ts-menu" aria-label="${L('القائمة الجانبية', 'Sidebar')}" aria-expanded="false">☰</button><div class="ts-title"></div><span style="width:44px"></span></header>
     <main class="ts-main" role="button" tabindex="0">
-      <div class="ts-dhikr" dir="rtl" lang="ar"></div>
-      <div class="ts-translit"></div><div class="ts-meaning"></div>
+      <div class="ts-text"><div class="ts-dhikr" dir="rtl" lang="ar"></div>
+      <div class="ts-translit"></div><div class="ts-meaning"></div></div>
       <div class="ts-ringwrap"><svg class="ts-ring" viewBox="0 0 300 300" aria-hidden="true">
         <defs><radialGradient id="tsbg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".65" stop-color="#e8c268"/><stop offset="1" stop-color="#b8862a"/></radialGradient>
         <radialGradient id="tsbd"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#8fb0e8" stop-opacity=".35"/></radialGradient></defs>
         <circle cx="150" cy="150" r="128" fill="none" stroke="#ffffff1c" stroke-width="1.5"/>
         <g class="ts-beads"></g>
         <path d="M150 282 l-7 14 h14 Z" fill="#e8c268"/><circle cx="150" cy="282" r="5" fill="url(#tsbg)"/></svg>
-        <div class="ts-center"><div class="ts-count" aria-live="polite">٠</div><div class="ts-of"></div></div>
+        <div class="ts-center"><div class="ts-count" aria-live="polite">0</div><div class="ts-of"></div></div>
       </div><div class="ts-dots" aria-hidden="true"></div>
     </main>
     <div class="ts-today"></div><div class="ts-hint">${L('اضغط في أي مكان للتسبيح', 'Tap anywhere to count')}</div>
@@ -508,7 +510,7 @@ const run = () => { queued = false;
 new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
   .observe(document.getElementById('app'), { childList: true, subtree: true });
 run();
-window.__tasbihSimple = { version: '3.99.19' };
+window.__tasbihSimple = { version: '3.99.22' };
 };
 boot();
 })();
