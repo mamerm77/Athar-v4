@@ -2,9 +2,10 @@
    mosque, which one, and when must I leave?
    MapLibre GL JS (self-hosted, BSD) + OpenFreeMap Liberty tiles (OSM data,
    ODbL, attribution on the map). The map library loads lazily, only when
-   this screen opens. Nothing is sent anywhere until the person searches;
-   then only an area rounded to about one kilometre goes to OpenStreetMap
-   (Overpass, with mirrors). Distances are worked out here on the device.
+   this screen opens. With a saved/granted place it searches at once (Arwa
+   2026-12-31: near masjids must display without hunting for a button);
+   only an area rounded to about one kilometre goes to OpenStreetMap
+   (Overpass, all mirrors tried, POST then GET). Distances are worked out here on the device.
    Iqamah and travel times are estimates, shown as a range and always
    called estimates. Facilities show only when OpenStreetMap records them;
    anything else says "not recorded". All classes use the nmos- prefix
@@ -16,7 +17,7 @@ const hm = t => { try { return new Date(t).toLocaleTimeString('en-GB', { hour: '
 const hav = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const brg = (a, b, c, d) => { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; };
 const brgName = deg => [L('شمال', 'N'), L('شمال شرق', 'NE'), L('شرق', 'E'), L('جنوب شرق', 'SE'), L('جنوب', 'S'), L('جنوب غرب', 'SW'), L('غرب', 'W'), L('شمال غرب', 'NW')][Math.round(deg / 45) % 8];
-const st = { km: 3, go: 'walk', f: new Set(), list: null, busy: 0, err: '', errKind: '', sel: '', sheet: 0, q: '', origin: null, locState: 'unknown', mapFail: 0, searched: 0 };
+const st = { km: 3, go: 'walk', f: new Set(), list: null, busy: 0, err: '', errKind: '', sel: '', sheet: 0, q: '', origin: null, locState: 'unknown', mapFail: 0, searched: 0, widened: 0, attempt: 0 };
 let map = null, markers = [], meMark = null, tick = 0, abortCtl = null, rootEl = null;
 /* the next iqamah that can be aimed at, today or tomorrow */
 const iq = k => { const v = (S().iqamahOff || {})[k]; return Number.isFinite(+v) && v !== null && v !== '' && v !== undefined ? Math.max(0, Math.min(60, Math.round(+v))) : k === 'fajr' ? 20 : 15; };
@@ -34,22 +35,30 @@ const plan = m => { const T = targets(); if (!T.length) return null; const [lo, 
   return { x, late, min: Math.round((lo + hi) / 2), lo, hi, leave: leaveHi, leaveLo, left: Math.round((leaveHi - Date.now()) / MIN) }; };
 const yes = v => /^(yes|only|designated|limited)$/i.test(v || '') ? 1 : /^no$/i.test(v || '') ? 0 : null;
 const FAC = [['women', L('مصلى نساء', 'Women’s section'), t => { const a = [t.female, t['female:prayer'], t.women, t['prayer_room:women'], t['women:prayer']].map(yes); return a.includes(1) ? 1 : a.includes(0) ? 0 : null; }], ['wheel', L('كرسي متحرك', 'Wheelchair'), t => yes(t.wheelchair)], ['wudu', L('وضوء', 'Wudu'), t => { const a = [t.ablution, t['ablution_facilities'], t.wudu].map(yes); return a.includes(1) ? 1 : a.includes(0) ? 0 : null; }], ['park', L('موقف سيارات', 'Parking'), t => { const a = [t.parking, t['amenity:parking']].map(yes); return a.includes(1) ? 1 : a.includes(0) ? 0 : null; }]];
-const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://lz4.overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.nchc.org.tw/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function search() { const o = st.origin, la = +o.lat.toFixed(2), lo = +o.lng.toFixed(2), key = la + ',' + lo + ',' + st.km; let raw = MEM.get(key);
-  if (!raw) { const q = `[out:json][timeout:18];nwr["amenity"="place_of_worship"]["religion"="muslim"](around:${Math.round(st.km * 1000 + 900)},${la},${lo});out center 250;`;
+  if (!raw) { const q = `[out:json][timeout:15];nwr["amenity"="place_of_worship"]["religion"="muslim"](around:${Math.round(st.km * 1000 + 900)},${la},${lo});out center 150;`;
     let lastErr = null, busySeen = 0;
-    for (let i = 0; i < Math.min(3, ENDPOINTS.length); i++) {
-      if (abortCtl && abortCtl.signal.aborted) throw new Error('cancelled');
+    /* every mirror, POST first then GET fallback: overpass-api.de/lz4 can
+       answer 406 without CORS, kumi/private.coffee intermittent 504, and
+       the old loop never reached the 4th mirror (min(3,...)) */
+    const attempts = [...ENDPOINTS.map(u => ['POST', u]), ...ENDPOINTS.map(u => ['GET', u])];
+    for (let i = 0; i < attempts.length; i++) {
+      if (st.cancelled) throw new Error('cancelled');
+      const [method, url] = attempts[i]; st.attempt = i + 1; if (st.busy) paint();
       const ctl = new AbortController(); abortCtl = ctl;
-      const tm = setTimeout(() => ctl.abort(), 14000);
-      try { const r = await fetch(ENDPOINTS[i], { method: 'POST', signal: ctl.signal, body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+      const tm = setTimeout(() => ctl.abort(), url.includes('mail.ru') ? 20000 : 10000);
+      try { const r = method === 'POST'
+          ? await fetch(url, { method: 'POST', signal: ctl.signal, body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
+          : await fetch(url + '?data=' + encodeURIComponent(q), { signal: ctl.signal });
         clearTimeout(tm);
         if (r.status === 429 || r.status === 504) { busySeen = 1; lastErr = new Error('busy'); continue; }
         if (!r.ok) { lastErr = new Error('http ' + r.status); continue; }
-        const j = await r.json(); raw = Array.isArray(j.elements) ? j.elements : []; MEM.set(key, raw); lastErr = null; break;
-      } catch (e) { clearTimeout(tm); if (e && e.name === 'AbortError' && st.cancelled) throw new Error('cancelled'); lastErr = e; }
+        const j = await r.json(); if (!Array.isArray(j.elements)) { lastErr = new Error('bad json'); continue; }
+        raw = j.elements; MEM.set(key, raw); lastErr = null; break;
+      } catch (e) { clearTimeout(tm); if (st.cancelled) throw new Error('cancelled'); lastErr = e; }
     }
-    if (lastErr) throw busySeen && lastErr.message === 'busy' ? lastErr : lastErr;
+    if (lastErr) throw busySeen && lastErr.message !== 'busy' ? new Error('busy') : lastErr;
   }
   const seen = new Set(); return raw.map(e => { const t = e.tags || {}, a = e.lat ?? (e.center || {}).lat, b = e.lon ?? (e.center || {}).lon; return a == null ? null : { id: e.type + e.id, lat: a, lon: b, name: (S().lang === 'ar' || S().lang === 'ur' ? t['name:ar'] || t.name : t['name:en'] || t.name) || L('مسجد (بلا اسم مسجّل)', 'Mosque (no name recorded)'), street: [t['addr:street'], t['addr:suburb'] || t['addr:city']].filter(Boolean).join('، '), hours: t.opening_hours || '', fac: Object.fromEntries(FAC.map(f => [f[0], f[2](t)])), km: hav(o.lat, o.lng, a, b), deg: brg(o.lat, o.lng, a, b) }; }).filter(m => m && m.km <= st.km && !seen.has(m.id) && seen.add(m.id)).sort((p, q2) => p.km - q2.km).slice(0, 60); }
 const dist = km => (st.origin && st.origin.acc > 500 ? '≈ ' : '') + (km < 1 ? num(Math.round(km * 100) * 10) + ' ' + L('م', 'm') : num(km.toFixed(1)) + ' ' + L('كم', 'km'));
@@ -62,7 +71,7 @@ const facs = m => FAC.map(f => { const v = m.fac[f[0]]; return `<span class="nmo
 const card = (m, i) => { const p = plan(m), [c, t] = say(p); return `<article class="card nmos-c ${m.id === st.sel ? 'on' : ''}" data-m="${esc(m.id)}"><div class="nmos-h"><i class="nmos-n">${num(i + 1)}</i><div class="grow"><b dir="auto">${esc(m.name)}</b><span class="note"><span class="nmos-brg" aria-hidden="true" style="transform:rotate(${Math.round(m.deg || 0)}deg)">↑</span> ${brgName(m.deg || 0)} · <span dir="ltr">${dist(m.km)}</span> · ${st.go === 'walk' ? L('مشيًا', 'walk') : L('بالسيارة', 'drive')} ${p ? '≈ ' + dur(p.lo) + '–' + dur(p.hi) : ''}${m.street ? ' · ' + esc(m.street) : ''}</span></div><button type="button" class="ib nmos-star" data-star aria-pressed="${isMine(m)}" aria-label="${esc(L('اجعله مسجدي: ', 'Make this my mosque: ') + m.name)}">${isMine(m) ? '★' : '☆'}</button></div>${t ? `<p class="nmos-l ${c}">${esc(t)} <span class="nmos-est">${L('(تقدير', '(estimate')}${st.go === 'drive' ? L('، دون حركة المرور', ', traffic not included') : ''})</span></p>` : ''}<div class="nmos-facrow">${facs(m)}</div><div class="row" style="gap:8px"><button type="button" class="btn sm grow" data-dir>${X.ic('compass', 16)} ${L('الاتجاهات', 'Directions')}</button><button type="button" class="btn s2 sm grow" data-onmap>${X.ic('pin', 16)} ${L('على الخريطة', 'On the map')}</button></div></article>`; };
 const CSS = `
 .nmos-fs{position:fixed;inset:0;z-index:70;background:#d8d4c8;overflow:hidden;height:100dvh;width:100vw}
-.nmos-map .maplibregl-ctrl-bottom-left{bottom:var(--sheetH,212px);transition:bottom .28s ease}
+.nmos-map .maplibregl-ctrl-bottom-left{bottom:var(--sheetH,318px);transition:bottom .28s ease}
 .nmos-map{position:absolute;inset:0;direction:ltr}
 .nmos-map .maplibregl-ctrl-attrib{font-size:11px}
 .nmos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -81,7 +90,7 @@ const CSS = `
 .nmos-pin.on span{background:#c2571a;scale:1.25}
 .nmos-me{width:18px;height:18px;border-radius:50%;background:#1f6feb;border:3px solid #fff;box-shadow:0 0 0 9px #1f6feb33}
 .nmos-sheet{position:absolute;inset-inline:0;bottom:0;z-index:6;background:var(--cardSolid,#fff);border-radius:24px 24px 0 0;box-shadow:0 -10px 36px #0004;display:flex;flex-direction:column;max-height:92dvh;transition:height .28s ease;padding-bottom:env(safe-area-inset-bottom)}
-.nmos-sheet.s0{height:212px}.nmos-sheet.s1{height:54dvh}.nmos-sheet.s2{height:92dvh}
+.nmos-sheet.s0{height:min(318px,44dvh)}.nmos-sheet.s1{height:54dvh}.nmos-sheet.s2{height:92dvh}
 .nmos-handle{flex:none;min-height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;width:100%}
 .nmos-handle i{width:44px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--ink) 28%,transparent);display:block}
 .nmos-deadline{flex:none;display:flex;align-items:center;gap:12px;padding:0 16px 10px}
@@ -129,22 +138,21 @@ function deadlineHTML() { const T = targets(), n = T[0]; if (!n) return '';
   return `<div class="nmos-deadline"><div><span class="note">${n.ad > Date.now() ? L('الصلاة القادمة', 'Next prayer') : L('حان وقت', 'It is time for')}</span><b>${esc(X.T(n.k))} <span dir="ltr">${hm(n.ad)}</span></b></div><div class="nmos-t"><span class="note">${L('الإقامة (تقدير)', 'Iqamah (estimate)')}</span><b dir="ltr">${hm(n.iq)}</b></div></div>`; }
 function ladderHTML() { const denied = st.locState === 'denied', timeout = st.locState === 'timeout' || st.locState === 'unavailable';
   return `<div class="card nmos-c"><b>${denied ? L('الموقع غير مسموح', 'Location is off') : timeout ? L('تعذّر تحديد موقعك', 'We could not get your location') : L('أين تبحث؟', 'Where should we look?')}</b>
-  <p class="note">${denied ? L('يمكنك تفعيل الموقع من إعدادات المتصفح أو الجهاز، أو اختر مكانًا بنفسك — لن نسأل مرة أخرى إلا إذا ضغطت الزر.', 'You can allow location in your browser or device settings, or choose a place yourself — we will not ask again unless you press the button.') : L('لترتيب المساجد حسب المسافة وحساب وقت الخروج. موقعك الدقيق يبقى على جهازك؛ تُرسل منطقة تقريبية (نحو 1 كم) فقط عند البحث.', 'To sort mosques by distance and work out when to leave. Your exact place stays on this device; only an approximate area (about 1 km) is sent when you search.')}</p>
   <button type="button" class="btn w" data-gps>${X.ic('compass', 18)} ${st.locState === 'asking' ? L('جارٍ تحديد الموقع…', 'Finding your location…') : L('استخدم موقعي', 'Use my location')}</button>
-  <button type="button" class="btn s2 w" data-goto="place">${L('اختر مكانًا بنفسك', 'Choose a place manually')}</button>
   <button type="button" class="btn s2 w" data-centre>${L('ابحث قرب مركز الخريطة', 'Search near the map centre')}</button>
-  <p class="note">${L('حرّك الخريطة ثم اضغط «ابحث قرب مركز الخريطة».', 'Move the map, then press “Search near the map centre”.')}</p></div>`; }
+  <button type="button" class="btn s2 w" data-goto="place">${L('اختر مكانًا بنفسك', 'Choose a place manually')}</button>
+  <p class="note">${denied ? L('يمكنك تفعيل الموقع من إعدادات المتصفح أو الجهاز، أو اختر مكانًا بنفسك — لن نسأل مرة أخرى إلا إذا ضغطت الزر.', 'You can allow location in your browser or device settings, or choose a place yourself — we will not ask again unless you press the button.') : L('لترتيب المساجد حسب المسافة وحساب وقت الخروج. موقعك الدقيق يبقى على جهازك؛ تُرسل منطقة تقريبية (نحو 1 كم) فقط عند البحث. حرّك الخريطة ثم اضغط «ابحث قرب مركز الخريطة».', 'To sort mosques by distance and work out when to leave. Your exact place stays on this device; only an approximate area (about 1 km) is sent when searching. Move the map, then press “Search near the map centre”.')}</p></div>`; }
 function bodyHTML() { const l = shown();
   if (!st.origin) return ladderHTML();
   const head = `<div class="nmos-r"><div class="seg">${[['walk', L('مشيًا', 'Walking')], ['drive', L('بالسيارة', 'Driving')]].map(x => `<button type="button" data-g="${x[0]}" class="${st.go === x[0] ? 'on' : ''}" aria-pressed="${st.go === x[0]}">${x[1]}</button>`).join('')}</div><button type="button" class="btn s2" data-gps>${st.locState === 'asking' ? L('جارٍ التحديد…', 'Locating…') : L('تحديث موقعي', 'Update my location')}</button></div>
   ${st.origin.acc > 500 ? `<p class="note" role="status">${L('موقع تقريبي — المسافات تقريبية.', 'Approximate location — distances are approximate.')}</p>` : ''}
   ${st.locState === 'denied' ? `<p class="note" role="status">${L('الموقع غير مسموح؛ نبحث حول المكان المختار. فعّله من الإعدادات إن أردت.', 'Location is off; searching around the chosen place. Allow it in settings if you wish.')}</p>` : ''}`;
-  if (st.busy) return head + `<div class="card note" aria-live="polite">${L('جارٍ البحث عن المساجد…', 'Looking for mosques…')}<button type="button" class="btn s2 w" data-cancel style="margin-top:10px">${L('إلغاء', 'Cancel')}</button></div>`;
+  if (st.busy) return head + `<div class="card note" aria-live="polite">${L('جارٍ البحث عن المساجد…', 'Looking for mosques…')}${st.attempt > 1 ? ' ' + L(`(محاولة خادم آخر ${num(st.attempt)})`, `(trying another server, attempt ${num(st.attempt)})`) : ''}<button type="button" class="btn s2 w" data-cancel style="margin-top:10px">${L('إلغاء', 'Cancel')}</button></div>`;
   if (st.err) return head + `<div class="card nmos-c" role="alert"><b>${esc(st.err)}</b><button type="button" class="btn w" data-go>${L('أعد المحاولة', 'Try again')}</button><button type="button" class="btn s2 w" data-goto="place">${L('اختر مكانًا آخر', 'Choose another place')}</button></div>`;
-  if (!st.list) return head + `<div class="card nmos-c"><b>${L('هل تدرك الجماعة؟', 'Can you make the congregation?')}</b><p class="note">${L('نبحث في OpenStreetMap عن المساجد حولك، ونحسب متى تخرج. تُرسل منطقة تقريبية (نحو 1 كم)، لا موقعك الدقيق.', 'We look in OpenStreetMap for mosques around you and work out when to leave. An approximate area (about 1 km) is sent, not your exact place.')}</p><button type="button" class="btn w" data-go>${X.ic('search', 18)} ${L('ابحث عن المساجد', 'Search for mosques')}</button></div>`;
+  if (!st.list) return head + `<div class="card nmos-c"><b>${L('هل تدرك الجماعة؟', 'Can you make the congregation?')}</b><button type="button" class="btn w" data-go>${X.ic('search', 18)} ${L('ابحث عن المساجد', 'Search for mosques')}</button><p class="note">${L('نبحث في OpenStreetMap عن المساجد حولك، ونحسب متى تخرج. تُرسل منطقة تقريبية (نحو 1 كم)، لا موقعك الدقيق.', 'We look in OpenStreetMap for mosques around you and work out when to leave. An approximate area (about 1 km) is sent, not your exact place.')}</p></div>`;
   const selM = l.find(m => m.id === st.sel) || l[0];
-  return head + `<p class="note" aria-live="polite">${st.f.size || st.q ? L(`${num(l.length)} من ${num(st.list.length)}`, `${num(l.length)} of ${num(st.list.length)}`) : L(`المساجد المسجّلة ضمن ${num(st.km)} كم: ${num(l.length)}`, `${num(l.length)} mosques within ${num(st.km)} km`)}</p>
-  ${st.sheet > 0 ? `<input class="field nmos-search" type="search" data-q value="${esc(st.q)}" placeholder="${L('ابحث باسم المسجد', 'Search by mosque name')}" aria-label="${L('ابحث باسم المسجد', 'Search by mosque name')}">` : ''}
+  return head + `<p class="note" aria-live="polite">${st.f.size || st.q ? L(`${num(l.length)} من ${num(st.list.length)}`, `${num(l.length)} of ${num(st.list.length)}`) : L(`المساجد المسجّلة ضمن ${num(st.km)} كم: ${num(l.length)}`, `${num(l.length)} mosques within ${num(st.km)} km`)}${st.widened ? ' · ' + L('وُسّعت المسافة تلقائيًا لعدم وجود نتائج أقرب', 'distance widened automatically, none nearer') : ''}</p>
+  ${`<input class="field nmos-search" type="search" data-q value="${esc(st.q)}" placeholder="${L('ابحث باسم المسجد', 'Search by mosque name')}" aria-label="${L('ابحث باسم المسجد', 'Search by mosque name')}">`}
   ${!st.list.length ? `<div class="card nmos-c"><b>${L('لا مساجد مسجّلة ضمن هذه المسافة', 'No mosques recorded within this distance')}</b><p class="note">${L('جرّب مسافة أكبر أو مكانًا آخر.', 'Try a greater distance or another place.')}</p></div>`
     : !l.length ? `<div class="card nmos-c"><b>${L('لا نتائج مطابقة', 'No matches')}</b><p class="note">${L('قد يتوفر ما اخترته دون أن يُسجَّل في OpenStreetMap.', 'What you chose may exist without being recorded in OpenStreetMap.')}</p></div>`
     : (st.sheet === 0 && selM ? card(selM, l.indexOf(selM)) : l.map(card).join(''))}
@@ -152,7 +160,7 @@ function bodyHTML() { const l = shown();
 function chipsHTML() { return [1, 3, 5, 10].map(k => `<button type="button" class="chip ${st.km === k ? 'on' : ''}" data-km="${k}" aria-pressed="${st.km === k}">${num(k)} ${L('كم', 'km')}</button>`).join('')
   + FAC.map(f => `<button type="button" class="chip ${st.f.has(f[0]) ? 'on' : ''}" data-f="${f[0]}" aria-pressed="${st.f.has(f[0])}">${esc(f[1])}</button>`).join(''); }
 function paint() { if (!rootEl) return;
-  rootEl.style.setProperty('--sheetH', (st.sheet===0?212:Math.round(innerHeight*(st.sheet===1?.54:.92)))+'px');
+  rootEl.style.setProperty('--sheetH', (st.sheet===0?318:Math.round(innerHeight*(st.sheet===1?.54:.92)))+'px');
   const sheet = $('.nmos-sheet', rootEl); if (sheet) { sheet.className = 'nmos-sheet s' + st.sheet; const h = $('.nmos-handle', rootEl); if (h) h.setAttribute('aria-expanded', st.sheet > 0 ? 'true' : 'false'); }
   const dl = $('[data-deadline]', rootEl); if (dl) dl.innerHTML = deadlineHTML();
   const bd = $('[data-body]', rootEl); if (bd) { const q = $('[data-q]', bd), focused = q && document.activeElement === q, val = q ? q.value : null; bd.innerHTML = bodyHTML(); if (focused) { const nq = $('[data-q]', bd); if (nq) { nq.focus(); nq.setSelectionRange(val.length, val.length); } } }
@@ -181,10 +189,12 @@ function fitAll() { if (!map || !st.origin) return; const l = shown(); if (!l.le
 async function run() { if (!st.origin) return paint();
   if (navigator.onLine === false) { st.err = L('لا يوجد اتصال بالإنترنت. القائمة والخريطة تحتاجان اتصالًا للبحث.', 'You are offline. Searching needs a connection.'); st.errKind = 'offline'; return paint(); }
   st.busy = 1; st.err = ''; st.cancelled = 0; paint();
-  try { st.list = await search(); st.searched = 1; st.sel = (shown()[0] || {}).id || ''; }
+  try { st.list = await search(); st.searched = 1;
+    while (!st.list.length && st.km < 10 && !st.cancelled) { st.km = st.km < 3 ? 3 : st.km < 5 ? 5 : 10; st.widened = 1; paint(); st.list = await search(); }
+    st.sel = (shown()[0] || {}).id || ''; }
   catch (e) { if (e && e.message === 'cancelled') { st.err = ''; }
     else if (e && e.message === 'busy') { st.err = L('خدمة البحث مشغولة الآن (حدّ الطلبات). حاول بعد قليل أو اختر مسافة أصغر.', 'The search service is busy right now (rate limit). Try again shortly or choose a smaller radius.'); st.errKind = 'busy'; }
-    else { st.err = L('تعذّر البحث الآن. تحقّق من الاتصال وحاول مجددًا.', 'The search did not work just now. Check your connection and try again.'); st.errKind = 'net'; } }
+    else { st.err = L('تعذّر البحث الآن بعد محاولة كل الخوادم. تحقّق من الاتصال وحاول مجددًا.', 'The search did not work just now, after trying every server. Check your connection and try again.'); st.errKind = 'net'; } }
   st.busy = 0; paint(); if (st.list) fitAll(); }
 function askGPS(autoSearch) { if (!navigator.geolocation) { st.locState = 'unavailable'; return paint(); }
   st.locState = 'asking'; paint();
@@ -226,8 +236,9 @@ X.SCREENS.nearm = (el, p = {}) => { clearInterval(tick); if (map) cleanup();
      <div data-deadline></div><div class="nmos-body" data-body></div>
    </section>`;
   paint(); initMap();
-  if (navigator.permissions && navigator.permissions.query && !st.origin) {
-    navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'denied' && st.locState === 'unknown') { st.locState = 'denied'; paint(); } }).catch(() => {}); }
+  if (st.origin && !st.list && !st.busy) run();
+  else if (navigator.permissions && navigator.permissions.query && !st.origin) {
+    navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'granted' && !st.origin) askGPS(true); else if (r.state === 'denied' && st.locState === 'unknown') { st.locState = 'denied'; paint(); } }).catch(() => {}); }
   fsRoot.onclick = e => { const q = z => e.target.closest(z); let b; if (q('[data-goto]')) cleanup();
     if (q('[data-back]')) { cleanup(); if (history.length > 1) history.back(); else X.go('today'); }
     else if (q('[data-handle]')) { st.sheet = (st.sheet + 1) % 3; paint(); }
@@ -238,7 +249,7 @@ X.SCREENS.nearm = (el, p = {}) => { clearInterval(tick); if (map) cleanup();
     else if (q('[data-go]')) run();
     else if (q('[data-cancel]')) { st.cancelled = 1; if (abortCtl) abortCtl.abort(); st.busy = 0; paint(); }
     else if ((b = q('[data-g]'))) { st.go = b.dataset.g; paint(); }
-    else if ((b = q('[data-km]'))) { st.km = +b.dataset.km; if (st.list || st.searched) run(); else paint(); }
+    else if ((b = q('[data-km]'))) { st.km = +b.dataset.km; st.widened = 0; if (st.list || st.searched) run(); else paint(); }
     else if ((b = q('[data-f]'))) { const k = b.dataset.f; st.f.has(k) ? st.f.delete(k) : st.f.add(k); if (!shown().some(m => m.id === st.sel)) st.sel = (shown()[0] || {}).id || ''; paint(); }
     else if ((b = q('[data-m]'))) { const m = (st.list || []).find(x => x.id === b.dataset.m); if (!m) return;
       if (q('[data-dir]')) directions(m);
