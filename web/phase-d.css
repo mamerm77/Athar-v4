@@ -1,0 +1,16 @@
+/* Phase D (3.99.7): desktop layout. Base 3.99.6/v309.
+   Was: #app capped at 680px on desktop (phone column in a gradient).
+   Now: content uses the width, grids (auto-fill) spread into columns,
+   sheets stay readable. Sacred reader (body.fullr) untouched.
+   SANAD untouched: no #snd-fab rule here. */
+@media (min-width:1024px){
+  body:not(.fullr) #app{max-width:1120px;margin-inline:auto}
+  body:not(.fullr) #app>.scr{padding-inline:32px}
+  .sheet>section{max-width:760px;margin-inline:auto}
+  /* two-column flow for card stacks on wide screens where the route
+     already uses a grid; single-column text routes keep measure */
+  body:not(.fullr) #app .scr :is(.yg,.eps .yg){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+}
+@media (min-width:768px) and (max-width:1023px){
+  body:not(.fullr) #app{max-width:860px;margin-inline:auto}
+}
