@@ -325,7 +325,8 @@ function open(ctx,at){
     else if(k==='+'||k==='='){ e.preventDefault(); zoomAt(1.25); } else if(k==='-'||k==='_'){ e.preventDefault(); zoomAt(.8); } else if(k==='0'){ e.preventDefault(); fitPage(); }
     else if(k===' '||k==='Enter'){ e.preventDefault(); togglePlay(); }
     else if(k==='ArrowDown'||k==='ArrowUp'){ if(st.z>1.001){ e.preventDefault(); st.oy+=k==='ArrowDown'?-60:60; clamp(); applyZ(); } } });
-  root.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey||st.dlg||e.defaultPrevented) return; if(e.target&&e.target.closest&&e.target.closest('input,select,textarea,[contenteditable],.qtdlg,dialog')) return; if(e.key==='ArrowLeft'||e.key==='PageDown'){ e.preventDefault(); turn(1); } else if(e.key==='ArrowRight'||e.key==='PageUp'){ e.preventDefault(); turn(-1); } });
+  const onWinKey=e=>{ if(!OPEN||OPEN.root!==root||st.dlg||e.defaultPrevented) return; if(e.altKey||e.ctrlKey||e.metaKey) return; if(e.target&&e.target.closest&&e.target.closest('input,select,textarea,[contenteditable],.qtdlg,dialog,.sheet')) return; if(document.querySelector('#layer .sheet,dialog[open]')) return; if(e.key==='ArrowLeft'||e.key==='PageDown'){ e.preventDefault(); turn(1); } else if(e.key==='ArrowRight'||e.key==='PageUp'){ e.preventDefault(); turn(-1); } };
+  window.addEventListener('keydown',onWinKey);
   const ro=new ResizeObserver(()=>{ if(store.layout==='page') layout(); }); ro.observe(host);
 
   /* ---------- painting state ---------- */
@@ -443,7 +444,7 @@ function open(ctx,at){
     else if(c==='loop'){ if(val==='range'&&!st.range){ C('loop').value=st.loop; memDialog(); return; } st.loop=val; paint(); }
     else if(c==='reciter'){ store.reciter=val; save(); if(A.cur&&A.playing) playAt(A.cur[0],A.cur[1],false); else if(A.cur){ A.el.removeAttribute('src'); } } });
 
-  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; st.loadSeq++; clearTimeout(tT); clearTimeout(A.sleepT); ro.disconnect();
+  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; st.loadSeq++; clearTimeout(tT); clearTimeout(A.sleepT); ro.disconnect(); window.removeEventListener('keydown',onWinKey);
     A.el.removeEventListener('ended',afterEnd); try{ A.el.pause(); }catch(_){} A.el.removeAttribute('src'); try{ A.el.load(); }catch(_){}
     if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); store.page=st.page; save(); root.remove(); if(swap!==true) try{ ctx.onClose&&ctx.onClose(); }catch(_){} }
   root.addEventListener('click',e=>{ if(e.target.closest('[data-x]')&&!e.defaultPrevented) close(); });
