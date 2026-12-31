@@ -1953,23 +1953,112 @@ const micSupported=()=>!!(window.Capacitor?.Plugins?.SpeechRecognition||window.a
 try{ if(window.claude&&window.claude.use) window.claude.use('dictation').then(d=>{ if(d){ window.__dict=d; if(['dhikr','adhkar','car','coach'].includes(cur.r)) render(); } }).catch(()=>{}); }catch(e){}
 
 /* ───────── QUICK SETUP ───────── */
-function quickSetup(){ let step=0; const lang0=S.lang; const w=sheet(T('qs_title'),'<div data-q></div>',()=>{ if(S.lang!==lang0) langReload(); }); const Q=$('[data-q]',w);
-  const draw=()=>{ const dots=`<div class="row" style="justify-content:center;gap:6px;margin-bottom:14px">${[0,1,2,3].map(i=>`<span style="width:${i===step?22:8}px;height:8px;border-radius:9px;background:var(--accent);opacity:${i<=step?1:.3}"></span>`).join('')}</div>`;
+function quickSetup(){ let step=0,msg=''; const lang0=S.lang; const w=sheet(T('qs_title'),'<div data-q></div>',()=>{ if(S.lang!==lang0) langReload(); }); const Q=$('[data-q]',w);
+  /* P0 slice 3: onboarding that acts. Persistent lantern arc + dots + Skip; every step writes the app's own
+     settings immediately (existing users keep theirs; Skip keeps choices made). No notification ask here:
+     that comes after the first logged prayer (quiet.js). Taste 3/3/4, hairline depth, glow only on lanterns. */
+  const LANT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 2.6a2.8 2.8 0 1 1 5.6 0"/><path d="M8 5.4h8l1.1 2.2H6.9zM7.6 7.6h8.8l.9 10.2H6.7zM6.2 17.8h11.6l-.7 2.4H6.9z"/><path class="qs-fl" d="M12 10.2c1.5 1.7 2.2 2.9 2.2 4.1a2.2 2.2 0 1 1-4.4 0c0-1.2.7-2.4 2.2-4.1z"/></svg>';
+  const NSTEPS=8;
+  const asrAt=han=>{ const o=S.asrHanafi; S.asrHanafi=han; const t=(ptimes(new Date())||[]).find(x=>x[0]==='asr'); S.asrHanafi=o; return t?hm(t[1]):'—'; };
+  const dueP=()=>{ const st=pstate(); if(!st) return 'isha'; const c=st.cur&&st.cur[0]; return c==='sunrise'?'fajr':(PKEYS.includes(c)&&c!=='sunrise'?c:'isha'); };
+  const GOALS=[['prayer',L('الصلاة في وقتها','Pray on time')],['quran',L('قراءة القرآن كل يوم','Read Qur’an daily')],['adhkar',L('أذكار الصباح والمساء','Morning & evening adhkar')],['tasbih',L('التسبيح والذكر','Tasbih & dhikr')],['hifz',L('حفظ القرآن','Memorise Qur’an')],['arabic',L('تعلّم العربية','Learn Arabic')]];
+  const AMTS=[['1ayah',L('آية واحدة','1 ayah')],['5ayah',L('5 آيات','5 ayat')],['1page',L('صفحة','1 page')],['2page',L('صفحتان','2 pages')],['4page',L('4 صفحات','4 pages')],['10page',L('10 صفحات','10 pages')]];
+  const amtLabel=()=>{ const a=AMTS.find(x=>x[0]===(S.niyyahAmt||'1ayah')); return a?a[1]:AMTS[0][1]; };
+  const niyyah=()=>{ const g=(S.goals||[]).map(id=>{ const x=GOALS.find(y=>y[0]===id); return x?x[1].toLowerCase():''; }).filter(Boolean);
+    return S.lang==='ar'
+      ? `أنوي لوجه الله أن أقرأ ${amtLabel()} من القرآن كل يوم${g.length?'، وأن أحرص على: '+g.join('، '):''} — على مهل، بلا سلاسل أخسرها.`
+      : `I intend, for Allah, to read ${amtLabel()} of the Qur’an each day${g.length?', and to keep to: '+g.join(', '):''} — gently, with no streaks to lose.`; };
+  const finish=()=>{ S.setupDone=true; S.qsDone=true; save(); w.close(); hist.length=0; cur={r:'today',p:{}}; render(); };
+  const head=()=>{ const litN=Math.round(step/(NSTEPS-1)*5);
+    return `<div class="qs-head"><div class="qs-arc" aria-hidden="true">${[0,1,2,3,4].map(i=>`<span class="qs-lant ${i<litN?'on':''}" style="--i:${i}">${LANT}</span>`).join('')}</div>
+    <div class="qs-dots" role="img" aria-label="${esc(L('الخطوة','Step')+' '+(step+1)+' / '+NSTEPS)}">${Array.from({length:NSTEPS},(_,i)=>`<span class="${i<=step?'on':''}"></span>`).join('')}</div>
+    <button type="button" class="qs-skip" data-qskip>${T('qs_skip')}</button></div>${msg?`<p class="qs-msg" role="status">${esc(msg)}</p>`:''}`; };
+  const opt=(attr,val,on,title,sub)=>`<button type="button" class="qs-opt ${on?'on':''}" ${attr}="${val}" aria-pressed="${!!on}"><span class="grow"><b>${title}</b>${sub?`<span class="note" style="display:block">${sub}</span>`:''}</span>${on?'<span aria-hidden="true">✓</span>':''}</button>`;
+  const draw=()=>{
+    const snd=S.qsSnd||((Object.values(S.alertSndBy||{})[0])||'chime');
     const steps=[
+      /* 0 language (existing) */
       `<div class="eyebrow" style="margin-bottom:8px">${T('lang')}</div>${langBtns('ql')}<p class="note" style="margin-top:10px">${L('الترجمات الأردية والإندونيسية مسودات بانتظار مراجعة متحدثين أصليين.','Urdu and Indonesian translations are drafts pending native-speaker review.')}</p>`,
-      `<div class="eyebrow" style="margin-bottom:8px">${T('loc')}</div><p style="margin-bottom:10px"><b>${esc(cityName())}</b></p><button class="btn s2 w" data-qloc>${ic('compass',18)} ${T('useloc')}</button><div class="eyebrow" style="margin:14px 0 8px">${T('method')}</div><select class="field" data-qm>${METHODS.map(m=>`<option value="${m}" ${S.method===m?'selected':''}>${mName(m)}</option>`).join('')}</select><label class="between" style="margin-top:10px;min-height:44px"><span>${T('hanafi')}</span><input type="checkbox" data-qh ${S.asrHanafi?'checked':''} style="width:22px;height:22px;accent-color:var(--accent)"></label><div class="note" data-prayer-note style="margin-top:6px">${esc(prayerNote())}</div>`,
-      `<div class="eyebrow" style="margin-bottom:8px">${T('al_title')}</div><div class="chips" style="flex-wrap:wrap">${PKEYS.filter(x=>x!=='sunrise').map(x=>`<button class="chip ${S.alerts[x]?'on':''}" data-qa="${x}">${ic('bell',14)} ${T(x)}</button>`).join('')}</div><div class="eyebrow" style="margin:14px 0 8px">${T('rp_goal')}</div><div class="chips" style="flex-wrap:wrap">${[1,2,4,10,20].map(g=>`<button class="chip ${(S.plan||{}).goal===g?'on':''}" data-qg="${g}">${num(g)} ${T(g===1?'rp_page':'rp_pages')}</button>`).join('')}</div>`,
-      `<div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['noor_emerald','golden','fiveskies','noor_midnight','glass','noor_desert'].filter(k=>PRESETS[k]).map(k=>{ const t=THEMES[PRESETS[k].theme]; return `<button class="card tap" data-qp="${k}" style="margin:0;text-align:start;background:${t.mesh&&t.mesh!=='none'?t.mesh:`linear-gradient(160deg,${t.bgTop},${t.bg})`} !important;color:${t.ink} !important;backdrop-filter:none;border:2px solid ${S.preset===k?t.accent:t.line}"><b>${esc(pLabel(PRESETS[k].label))}</b><div style="width:16px;height:16px;border-radius:50%;background:${t.accent};margin-top:8px"></div></button>`; }).join('')}</div>`];
-    Q.innerHTML=dots+steps[step]+`<div class="${step?'grid2':''}" style="margin-top:16px">${step?`<button class="btn s2" data-qb>${T('back')}</button>`:''}<button class="btn ${step?'':'w'}" data-qn style="${step?'':'width:100%'}">${step<3?T('qs_next'):T('start')}</button></div>`;
-    const m=$('[data-qm]',Q); m&&(m.onchange=e=>{ S.method=e.target.value; save(); draw(); }); const h=$('[data-qh]',Q); h&&(h.onchange=e=>{ S.asrHanafi=e.target.checked; save(); draw(); }); };
-  w.addEventListener('click',e=>{ const t=e.target.closest('[data-ql],[data-qloc],[data-qa],[data-qg],[data-qp],[data-qn],[data-qb]'); if(!t) return; hapt(8);
+      /* 1 city + plain location explanation */
+      `<div class="eyebrow" style="margin-bottom:8px">${T('loc')}</div><p style="margin-bottom:6px"><b>${esc(cityName())}</b></p>
+       <p class="note" style="line-height:1.65;margin-bottom:10px">${L('يُستخدم موقعك على هذا الجهاز لحساب مواقيت الصلاة والقبلة. لا يُرسَل لتتبّعك؛ الطقس يأخذ إحداثيات مقرّبة فقط عند فتحه، والمساجد القريبة تسأل خدمة الخرائط عند فتحها فقط. يمكنك اختيار مدينة يدويًا بدلًا من ذلك.','Your location is used on this device to calculate prayer times and the qibla. It is not sent to track you; weather takes rounded coordinates only when you open it, and mosques near me asks the map service only when you open it. You can choose a city by hand instead.')}</p>
+       <button class="btn s2 w" data-qloc>${ic('compass',18)} ${T('useloc')}</button>
+       <input class="field" type="search" data-qcity dir="auto" style="margin-top:10px" placeholder="${L('ابحث عن مدينتك…','Search for your city…')}" aria-label="${L('ابحث عن مدينتك','Search for your city')}">
+       <div data-qcityr></div><div class="note" data-prayer-note style="margin-top:8px">${esc(prayerNote())}</div>`,
+      /* 2 madhhab with live Asr preview + neutrality (method select kept) */
+      `<div class="eyebrow" style="margin-bottom:8px">${L('المذهب — وقت العصر','Madhhab — the time of Asr')}</div>
+       <p class="note" style="line-height:1.65;margin-bottom:10px">${L('المذاهب كلها معتبرة، وأثر لا يرتّبها ولا يفضّل واحدًا. الفرق هنا وقت العصر فقط: اختر ما يتبعه مسجدك ومجتمعك، ويمكنك التغيير في أي وقت من الإعدادات.','All the schools are valid; ATHAR does not rank or prefer one. The only difference here is the time of Asr: choose what your mosque and community follow, and change it any time in Settings.')}</p>
+       ${opt('data-qmd','standard',S.madhhabChoice==='standard'||(!S.madhhabChoice&&!S.asrHanafi),L('الجمهور (مالكي، شافعي، حنبلي)','Majority (Maliki, Shafi‘i, Hanbali)'),L('العصر اليوم','Asr today')+' · '+asrAt(false))}
+       ${opt('data-qmd','hanafi',S.madhhabChoice==='hanafi'||(!S.madhhabChoice&&S.asrHanafi),L('الحنفي','Hanafi'),L('العصر اليوم','Asr today')+' · '+asrAt(true))}
+       ${opt('data-qmd','mosque',S.madhhabChoice==='mosque',L('كما في مسجدي','As my mosque'),L('نبقي إعدادك الحالي — العصر','We keep your current setting — Asr')+' · '+asrAt(!!S.asrHanafi)+'. '+L('قارنه بجدول مسجدك.','Compare it with your mosque timetable.'))}
+       ${opt('data-qmd','unsure',S.madhhabChoice==='unsure',L('لست متأكدًا','Not sure'),L('نبقي الحالي دون تغيير — العصر','We keep the current time unchanged — Asr')+' · '+asrAt(!!S.asrHanafi))}
+       ${opt('data-qmd','show',S.madhhabChoice==='show',L('أرني كل رأي','Show each view'),L('الجمهور','Majority')+' · '+asrAt(false)+' — '+L('الحنفي','Hanafi')+' · '+asrAt(true)+'. '+L('المس أحد الخيارين أعلاه للاختيار.','Tap one of the two options above to choose.'))}
+       <div class="eyebrow" style="margin:14px 0 8px">${T('method')}</div><select class="field" data-qm>${METHODS.map(m=>`<option value="${m}" ${S.method===m?'selected':''}>${mName(m)}</option>`).join('')}</select>
+       <div class="note" data-prayer-note style="margin-top:6px">${esc(prayerNote())}</div>`,
+      /* 3 adhan choice + Listen (licensed only: chime/own recording) + Fajr wake honest gate */
+      `<div class="eyebrow" style="margin-bottom:8px">${T('al_title')}</div><div class="chips" style="flex-wrap:wrap">${PKEYS.filter(x=>x!=='sunrise').map(x=>`<button class="chip ${S.alerts[x]?'on':''}" data-qa="${x}" aria-pressed="${!!S.alerts[x]}">${ic('bell',14)} ${T(x)}</button>`).join('')}</div>
+       <div class="eyebrow" style="margin:14px 0 8px">${L('صوت التنبيه','Alert sound')}</div>
+       ${opt('data-qsnd','chime',snd==='chime',L('رنين لطيف','Gentle chime'),L('صوت مولّد في التطبيق','Generated in the app'))}
+       ${opt('data-qsnd','adhan',snd==='adhan',L('تسجيل أذاني الخاص','My own adhan recording'),L('من ملف تختاره أنت، يبقى على جهازك','From a file you choose, kept on your device'))}
+       ${opt('data-qsnd','silent',snd==='silent',L('صامت','Silent'),L('تنبيه بلا صوت','A reminder with no sound'))}
+       <button type="button" class="btn s2 w" data-qlisten style="margin-top:8px">${L('استمع','Listen')}</button>
+       <p class="note" style="line-height:1.65;margin-top:10px">${L('لا توجد أصوات أذان مرخّصة مضمّنة بعد، فلا نعرض صوتًا بلا حق. وإيقاظ الفجر كمنبّه مضمون يحتاج التطبيق الأصلي؛ على الويب قد لا يرنّ والهاتف مقفل أو التطبيق مغلق، فلا تعتمد عليه وحده.','No licensed adhan voices are bundled yet, so we offer none without rights. A guaranteed Fajr wake alarm needs the native app; on the web it may not sound while the phone is locked or the app closed, so do not rely on it alone.')}</p>`,
+      /* 4 growth goals ≤3, each lights a lantern */
+      `<div class="eyebrow" style="margin-bottom:8px">${L('أهدافك — اختر حتى ثلاثة','Your goals — pick up to three')}</div>
+       <div class="qs-goals">${GOALS.map(([id,label])=>{ const on=(S.goals||[]).includes(id); return `<button type="button" class="qs-goal ${on?'on':''}" data-qgoal="${id}" aria-pressed="${on}"><span class="qs-lant ${on?'on':''}">${LANT}</span><b>${label}</b></button>`; }).join('')}</div>
+       <p class="note" style="margin-top:10px">${L('كل هدف يضيء فانوسًا. ثلاثة تكفي للبدء، ويمكنك تغييرها متى شئت.','Each goal lights a lantern. Three is plenty to begin, and you can change them any time.')}</p>`,
+      /* 5 niyyah + amount chips incl. 1 ayah, no streaks */
+      `<div class="eyebrow" style="margin-bottom:8px">${L('نيّتك اليومية','Your daily intention')}</div>
+       <div class="chips" style="flex-wrap:wrap">${AMTS.map(([id,label])=>`<button class="chip ${(S.niyyahAmt||'1ayah')===id?'on':''}" data-qamt="${id}" aria-pressed="${(S.niyyahAmt||'1ayah')===id}">${label}</button>`).join('')}</div>
+       <p class="qs-niyyah">${esc(niyyah())}</p>
+       <p class="note" style="line-height:1.65">${L('يوم يفوت لا يكسر شيئًا. عد متى استطعت، ولو بآية واحدة.','A missed day breaks nothing. Come back when you can, even with one ayah.')}</p>`,
+      /* 6 style preset (existing) */
+      `<div class="eyebrow" style="margin-bottom:8px">${T('preset')}</div><div class="grid2">${['noor_emerald','golden','fiveskies','noor_midnight','glass','noor_desert'].filter(k=>PRESETS[k]).map(k=>{ const t=THEMES[PRESETS[k].theme]; return `<button class="card tap" data-qp="${k}" style="margin:0;text-align:start;background:${t.mesh&&t.mesh!=='none'?t.mesh:`linear-gradient(160deg,${t.bgTop},${t.bg})`} !important;color:${t.ink} !important;backdrop-filter:none;border:2px solid ${S.preset===k?t.accent:t.line}"><b>${esc(pLabel(PRESETS[k].label))}</b><div style="width:16px;height:16px;border-radius:50%;background:${t.accent};margin-top:8px"></div></button>`; }).join('')}</div>`,
+      /* 7 did you pray the current prayer? Yes logs, lights, flows into adhkar */
+      (()=>{ const p=dueP(), marked=!!((S.trk||{})[dayKey()]||{})[p];
+        return `<div class="qs-final"><span class="qs-lant big ${marked?'on':''}">${LANT}</span>
+        <p class="qs-ask">${marked?L(`سُجّلت ${T(p)} وأُضيء فانوسها` ,`${T(p)} is marked and its lantern is lit`):L(`هل صليت ${T(p)}؟`,`Did you pray ${T(p)}?`)}</p>
+        ${marked?'':`<button type="button" class="btn w" data-qyes>${L('نعم، صليت','Yes, I prayed')}</button>
+        <button type="button" class="btn s2 w" data-qnot style="margin-top:8px">${L('ليس بعد','Not yet')}</button>`}
+        <p class="note" style="line-height:1.65;margin-top:10px">${L('إن صليت، نسجّلها وننتقل بك إلى أذكار ما بعد الصلاة. وإن لم تصلِّ بعد، فلا بأس — ابدأ متى صليت.','If you have prayed, we mark it and take you to the adhkar after prayer. If not yet, that is fine — begin when you pray.')}</p></div>`; })()
+    ];
+    Q.innerHTML=head()+steps[step]+`<div class="${step?'grid2':''}" style="margin-top:16px">${step?`<button class="btn s2" data-qb>${T('back')}</button>`:''}${step<NSTEPS-1?`<button class="btn ${step?'':'w'}" data-qn style="${step?'':'width:100%'}">${T('qs_next')}</button>`:`<button class="btn" data-qnot>${T('start')}</button>`}</div>`;
+    const m=$('[data-qm]',Q); m&&(m.onchange=e=>{ const before=prayerNote(); S.method=e.target.value; save(); msg=L('تغيّرت طريقة الحساب، فتحدّثت المواقيت: ','Calculation method changed, so times updated: ')+prayerNote(); draw(); });
+    const ci=$('[data-qcity]',Q); ci&&(ci.oninput=()=>{ const q=ci.value.trim().toLowerCase(), box=$('[data-qcityr]',Q); if(!box) return;
+      if(q.length<2){ box.innerHTML=''; return; }
+      const hits=allPlaces().filter(x=>String(x[1]).toLowerCase().includes(q)||String(x[2]).includes(ci.value.trim())).slice(0,6);
+      box.innerHTML=hits.length?hits.map(x=>`<button type="button" class="qs-opt" data-qpick="${esc(x[1])}"><span class="grow"><b>${esc(S.lang==='ar'?x[2]:x[1])}</b></span></button>`).join(''):`<p class="note" style="margin-top:8px">${L('لا مدينة مطابقة — جرّب اسمًا آخر أو «استخدم موقعي».','No matching city — try another name or “Use my location”.')}</p>`; });
+  };
+  w.addEventListener('click',e=>{ const t=e.target.closest('[data-ql],[data-qloc],[data-qa],[data-qp],[data-qn],[data-qb],[data-qskip],[data-qmd],[data-qsnd],[data-qlisten],[data-qgoal],[data-qamt],[data-qpick],[data-qyes],[data-qnot]'); if(!t) return; hapt(8);
+    if(t.hasAttribute('data-qskip')){ S.setupDone=true; S.qsDone=true; save(); w.close(); if(S.lang!==lang0) langReload(); return; }
     if(t.dataset.ql){ S.lang=langPick(t.dataset.ql); S.trl=null; S.tf={ur:'ibnkathir_ur',id:'saadi_id',ar:'muyassar',en:'mukhtasar_en'}[S.lang]; save(); if((S.lang==='ur'||S.lang==='id')&&!window.__XL_PACK){ ensureXL(()=>{ applyTheme(); trLoad(); try{ render(); }catch(_){} }); } else { applyTheme(); trLoad(); } }
-    if(t.hasAttribute('data-qloc')) navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{ wxFetch&&setTimeout(()=>wxFetch(true),300); S.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),city:nearCity(p.coords.latitude,p.coords.longitude)}; S.locSet=true; save(); draw(); },()=>toast(T('locerr',{c:_cityName()})),{timeout:10000});
-    if(t.dataset.qa){ S.alerts[t.dataset.qa]=!S.alerts[t.dataset.qa]; save(); }
-    if(t.dataset.qg){ S.plan={goal:+t.dataset.qg}; save(); }
+    if(t.hasAttribute('data-qloc')) navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{ wxFetch&&setTimeout(()=>wxFetch(true),300); S.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),city:nearCity(p.coords.latitude,p.coords.longitude)}; S.locSet=true; save(); msg=L('حُدّد موقعك. المواقيت الآن لمدينتك: ','Location set. Times are now for your city: ')+cityName()+' · '+prayerNote(); draw(); },()=>{ msg=L('تعذّر تحديد الموقع، فبقيت المدينة كما هي: ','Location unavailable, so the city stays as it was: ')+cityName(); draw(); },{timeout:10000});
+    if(t.dataset.qpick){ const x=allPlaces().find(y=>y[1]===t.dataset.qpick); if(x){ S.loc={lat:x[3],lng:x[4],city:x[1]}; S.locSet=true; save(); try{ scheduleAlerts(); }catch(_){} msg=L('أصبحت المدينة ','City is now ')+cityName()+'. '+L('تحدّثت المواقيت لهذه المدينة: ','Times updated for this city: ')+prayerNote(); } }
+    if(t.dataset.qmd){ const v=t.dataset.qmd, before=asrAt(!!S.asrHanafi); S.madhhabChoice=v;
+      if(v==='standard') S.asrHanafi=false; if(v==='hanafi') S.asrHanafi=true; save(); try{ scheduleAlerts(); }catch(_){}
+      const after=asrAt(!!S.asrHanafi); msg=before!==after?L('تغيّر وقت العصر من ','Asr changed from ')+before+L(' إلى ',' to ')+after+'. '+prayerNote():L('وقت العصر كما هو: ','Asr stays as it was: ')+after+'.'; }
+    if(t.dataset.qa){ S.alerts[t.dataset.qa]=!S.alerts[t.dataset.qa]; save(); try{ scheduleAlerts(); }catch(_){} }
+    if(t.dataset.qsnd){ S.qsSnd=t.dataset.qsnd; S.alertSndBy=S.alertSndBy||{}; PKEYS.filter(x=>x!=='sunrise').forEach(x=>{ if(S.alerts[x]) S.alertSndBy[x]=t.dataset.qsnd; });
+      if(t.dataset.qsnd==='adhan'){ kv('adhan').then(b=>{ S.adhan=!!b; save(); if(!b) toast(L('اختر تسجيل الأذان من الإعدادات أولًا','Choose your adhan recording in Settings first')); }).catch(()=>{}); } else S.adhan=false;
+      save(); try{ scheduleAlerts(); }catch(_){} }
+    if(t.hasAttribute('data-qlisten')){ const snd=S.qsSnd||'chime';
+      if(snd==='chime') fsChime(); else if(snd==='adhan') kv('adhan').then(b=>b?playAdhan('dhuhr'):toast(L('اختر تسجيل الأذان من الإعدادات أولًا','Choose your adhan recording in Settings first'))).catch(()=>{});
+      else toast(L('الصامت لا صوت له','Silent has no sound')); return; }
+    if(t.dataset.qgoal){ const g=new Set(S.goals||[]); if(g.has(t.dataset.qgoal)) g.delete(t.dataset.qgoal);
+      else if(g.size>=3){ toast(L('ثلاثة أهداف تكفي للبدء','Three goals is plenty to begin')); return; } else g.add(t.dataset.qgoal);
+      S.goals=[...g]; save(); }
+    if(t.dataset.qamt){ S.niyyahAmt=t.dataset.qamt; const pages={'1page':1,'2page':2,'4page':4,'10page':10}[t.dataset.qamt];
+      if(pages) S.plan=Object.assign({},S.plan||{},{goal:pages}); save(); }
     if(t.dataset.qp){ (S.presetPicked=true,setPreset(t.dataset.qp)); }
-    if(t.hasAttribute('data-qb')) step--;
-    if(t.hasAttribute('data-qn')){ if(step<3) step++; else { S.setupDone=true; save(); if(Object.values(S.alerts).some(Boolean)) askNotify(); w.close(); hist.length=0; cur={r:'today',p:{}}; render(); return; } }
+    if(t.hasAttribute('data-qyes')){ const p=dueP(); S.setupDone=true; S.qsDone=true; save(); w.close();
+      if(window.ATHAR_QUIET&&ATHAR_QUIET.markAndAdhkar) ATHAR_QUIET.markAndAdhkar(p);
+      else { const st=pstate(), tm=st&&Object.fromEntries(st.L), yest=new Date(); yest.setDate(yest.getDate()-1);
+        const k=tm&&st.cur&&st.cur[0]===p&&+tm[p]>Date.now()?dayKey(yest):dayKey();
+        if(!((S.trk||{})[k]||{})[p]) fardMark(k,p); hist.length=0; cur={r:'today',p:{}}; render(); go('adhkar',{c:26}); }
+      return; }
+    if(t.hasAttribute('data-qnot')){ finish(); return; }
+    if(t.hasAttribute('data-qb')){ step--; msg=''; }
+    if(t.hasAttribute('data-qn')){ step++; msg=''; }
     $('h2',w).textContent=T('qs_title'); draw(); }); draw(); }
 
 /* ───────── DAY REMINDERS ───────── */
