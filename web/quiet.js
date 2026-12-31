@@ -20,12 +20,100 @@ const boot = () => {
   /* the prayer whose time it is now and that is not marked yet; quiet while the person has paused their record */
   const due = () => { const st = X.pstate(), p = st && st.cur && st.cur[0]; if (!p || !F.includes(p) || +st.cur[1] > Date.now() || lit().includes(p)) return ''; if (X.pauseNow && X.pauseNow()) return ''; return S().qtLater === X.dayKey() + p ? '' : p; };
   const done = p => { const w = X.sheet(name(p), `<div class="qt-done">${star()}<strong>${W('تقبّل الله منك', 'May Allah accept it from you', 'اللہ آپ سے قبول فرمائے', 'Semoga Allah menerimanya')}</strong><p>${W(`سُجّلت ${name(p)}. ${num(lit().length)} من ${num(5)} اليوم`, `${name(p)} is marked. ${lit().length} of 5 today`, `${name(p)} درج ہو گئی۔ آج 5 میں سے ${lit().length}`, `${name(p)} dicatat. ${lit().length} dari 5 hari ini`)}</p>
-      <button type="button" class="qt-b p" data-qa="ad">${W('أذكار بعد السلام', 'Adhkar after the prayer', 'نماز کے بعد کے اذکار', 'Zikir setelah salat')}</button><button type="button" class="qt-b" data-qa="ts">${W('التسبيح', 'Tasbih', 'تسبیح', 'Tasbih')}</button></div>`);
-    w.addEventListener('click', e => { const b = e.target.closest('[data-qa]'); if (!b) return; w.close(); b.dataset.qa === 'ad' ? X.go('adhkar', { c: 26 }) : X.go('tasbih'); }); };
-  const mark = p => { const st = X.pstate(), tm = st && Object.fromEntries(st.L), yest = new Date(); yest.setDate(yest.getDate() - 1);
-    const k = tm && st.cur && st.cur[0] === p && +tm[p] > Date.now() ? X.dayKey(yest) : X.dayKey();
-    const was = !!((S().trk || {})[k] || {})[p]; if (!X.fardMark(k, p)) return; X.hapt(12); paint(); if (was) X.toast(W(`أُلغي تسجيل ${name(p)}`, `${name(p)} unmarked`, `${name(p)}: نشان ہٹا دیا گیا`, `${name(p)} dibatalkan`)); else done(p); };
-  window.ATHAR_QUIET = { on, due, mark, name, W, later: p => { S().qtLater = X.dayKey() + p; X.save(); } };
+      <button type="button" class="qt-b p" data-qa="ad">${W('أذكار بعد السلام', 'Adhkar after the prayer', 'نماز کے بعد کے اذکار', 'Zikir setelah salat')}</button><button type="button" class="qt-b" data-qa="list">${W('القائمة الكاملة', 'Full list', 'مکمل فہرست', 'Daftar lengkap')}</button><button type="button" class="qt-b" data-qa="ts">${W('التسبيح', 'Tasbih', 'تسبیح', 'Tasbih')}</button></div>`);
+    w.addEventListener('click', e => { const b = e.target.closest('[data-qa]'); if (!b) return; w.close(); if (b.dataset.qa === 'ad') adhkarFlow(p); else if (b.dataset.qa === 'list') X.go('adhkar', { c: 26 }); else X.go('tasbih'); }); };
+  const markDay = p => { const st = X.pstate(), tm = st && Object.fromEntries(st.L), yest = new Date(); yest.setDate(yest.getDate() - 1);
+    return tm && st.cur && st.cur[0] === p && +tm[p] > Date.now() ? X.dayKey(yest) : X.dayKey(); };
+  /* notification permission is asked only after the first logged prayer (first value), never in onboarding */
+  const maybeAskNotify = () => { const s = S(); if (s.notifAsked) return;
+    const total = Object.values(s.trk || {}).reduce((n, d) => n + F.filter(p => d && d[p]).length, 0);
+    if (total !== 1 || !Object.values(s.alerts || {}).some(Boolean)) return;
+    s.notifAsked = 1; X.save(); setTimeout(() => { try { X.askNotify(); } catch (e) {} }, 700); };
+  const mark = (p, flow) => { const k = markDay(p);
+    const was = !!((S().trk || {})[k] || {})[p]; if (!X.fardMark(k, p)) return false; X.hapt(12); paint();
+    if (was) X.toast(W(`أُلغي تسجيل ${name(p)}`, `${name(p)} unmarked`, `${name(p)}: نشان ہٹا دیا گیا`, `${name(p)} dibatalkan`));
+    else { maybeAskNotify(); flow ? adhkarFlow(p) : done(p); } return true; };
+  const markAndAdhkar = p => { const k = markDay(p);
+    if (((S().trk || {})[k] || {})[p]) { paint(); adhkarFlow(p); return; } mark(p, true); };
+
+  /* P0 slice 4: post-prayer adhkar flow. Scholar gate: stages are Hisn al-Muslim ch.26 "After the salam"
+     exactly as already bundled in the app (order + counts from hisn-data.js; item 1 target 3 from its own
+     text "(three times)"). No religious text is invented; brief meanings are UI descriptions, labelled as
+     such, and Ayat al-Kursi uses the app's existing translation where available. Offered, never forced:
+     close/skip any time, partial counts kept. Completion credits today's tasbih once per prayer per day. */
+  const MEANINGS = [
+    W('طلب المغفرة ثلاثًا، ثم السلام من الله', 'Seeking forgiveness three times, then peace from Allah', 'تین بار مغفرت، پھر اللہ کی طرف سے سلامتی', 'Memohon ampun tiga kali, lalu kedamaian dari Allah'),
+    W('لا إله إلا الله وحده لا شريك له', 'There is no god but Allah alone, without partner', 'اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے', 'Tiada tuhan selain Allah, Maha Esa'),
+    W('لا إله إلا الله، ولا حول ولا قوة إلا بالله', 'No god but Allah; no power except by Allah', 'اللہ کے سوا کوئی معبود نہیں؛ طاقت صرف اللہ سے', 'Tiada tuhan selain Allah; tiada daya kecuali dengan Allah'),
+    W('سبحان الله، والحمد لله، والله أكبر — ثلاثًا وثلاثين', 'Glory to Allah, praise to Allah, Allah is Greatest — 33 times', 'سبحان اللہ، الحمد للہ، اللہ اکبر — 33 بار', 'Subhanallah, Alhamdulillah, Allahu Akbar — 33 kali'),
+    W('المعوّذات: الإخلاص والفلق والناس', 'The Mu‘awwidhat: Al-Ikhlas, Al-Falaq, An-Nas', 'معوذات: الاخلاص، الفلق، الناس', 'Muawwidzat: Al-Ikhlas, Al-Falaq, An-Nas'),
+    W('آية الكرسي (2:255)', 'Ayat al-Kursi (2:255)', 'آیت الکرسی (2:255)', 'Ayat Kursi (2:255)'),
+    W('لا إله إلا الله وحده لا شريك له — عشرًا', 'No god but Allah alone — ten times', 'اللہ کے سوا کوئی معبود نہیں — دس بار', 'Tiada tuhan selain Allah — sepuluh kali'),
+    W('دعاء: علمًا نافعًا ورزقًا طيبًا وعملًا متقبلًا', 'A supplication: beneficial knowledge, good provision, accepted deeds', 'دعا: نافع علم، پاک رزق، قبول عمل', 'Doa: ilmu bermanfaat, rezeki baik, amal diterima')];
+  let flowEl = null;
+  const adhkarFlow = p => {
+    const open = () => {
+      const ch = X.H && X.H[26]; if (!ch || !ch.i || !ch.i.length) { X.go('adhkar', { c: 26 }); return; }
+      const stages = ch.i.map((it, i) => ({ text: it[0], target: i === 0 ? 3 : (+it[1] || 1), meaning: MEANINGS[i] || '' }));
+      let idx = 0, counts = stages.map(() => 0), credited = false;
+      const opener = document.activeElement;
+      const el = document.createElement('div'); el.className = 'qt-flow'; el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', W('أذكار بعد السلام', 'Adhkar after the prayer', 'نماز کے بعد کے اذکار', 'Zikir setelah salat'));
+      document.body.appendChild(el); flowEl = el;
+      const close = () => { el.remove(); if (flowEl === el) flowEl = null; document.removeEventListener('keydown', onKey, true);
+        if (opener && opener.focus) opener.focus({ preventScroll: true }); };
+      const totalTaps = () => counts.reduce((a, b) => a + b, 0);
+      const creditOnce = () => { if (credited) return false; credited = true; const s = S(), dk = X.dayKey(), key = dk + ':' + p;
+        s.ppCredit = s.ppCredit || {}; if (s.ppCredit[key]) return false;
+        s.ppCredit[key] = totalTaps(); s.tasDay = s.tasDay || {}; s.tasDay[dk] = (s.tasDay[dk] || 0) + totalTaps(); X.save(); return true; };
+      const tally = (text, d) => { X.tallyAdd(text, d); const s = S(), dk = X.dayKey();
+        s.adDay = s.adDay || {}; s.adDay[dk] = Math.max(0, (s.adDay[dk] || 0) + d); s.adTotal = Math.max(0, (s.adTotal || 0) + d); X.save(); };
+      const beads = (n, target) => { const m = Math.min(target, 33), filled = Math.round(n / target * m);
+        return `<svg class="qt-beads" viewBox="0 0 200 64" aria-hidden="true">${Array.from({ length: m }, (_, i) => {
+          const a = Math.PI * (1 - (m === 1 ? .5 : i / (m - 1))), x = 100 + 88 * Math.cos(a), y = 58 - 50 * Math.sin(a);
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" class="${i < filled ? 'on' : ''}"/>`; }).join('')}</svg>`; };
+      const dots = () => `<div class="qt-fdots" aria-hidden="true">${stages.map((_, i) => `<span class="${i < idx ? 'done' : i === idx ? 'on' : ''}"></span>`).join('')}</div>`;
+      const drawDone = () => { const got = creditOnce();
+        el.innerHTML = `<div class="qt-fdone">${lantern()}<strong>${W('تقبّل الله منك', 'May Allah accept it from you', 'اللہ آپ سے قبول فرمائے', 'Semoga Allah menerimanya')}</strong>
+          <p>${W(`أتممت أذكار ${name(p)} — ${totalTaps()} تسبيحة`, `You completed the adhkar after ${name(p)} — ${totalTaps()} counts`, `${name(p)} کے اذکار مکمل — ${totalTaps()}`, `Zikir setelah ${name(p)} selesai — ${totalTaps()} hitungan`)}${got ? W('، وأُضيفت إلى تسبيح اليوم', ', added to today’s tasbih', '، آج کی تسبیح میں شامل', ', ditambah ke tasbih hari ini') : ''}</p>
+          <button type="button" class="qt-b p" data-fdone>${W('تم', 'Done', 'ہو گیا', 'Selesai')}</button>
+          <button type="button" class="qt-b" data-flist>${W('القائمة الكاملة', 'Full list', 'مکمل فہرست', 'Daftar lengkap')}</button></div>`;
+        el.querySelector('[data-fdone]').onclick = close;
+        el.querySelector('[data-flist]').onclick = () => { close(); X.go('adhkar', { c: 26 }); };
+        el.querySelector('[data-fdone]').focus({ preventScroll: true }); };
+      const draw = () => { if (idx >= stages.length) return drawDone();
+        const st = stages[idx], n = counts[idx];
+        el.innerHTML = `<div class="qt-fhead"><span class="qt-ey">${W('أذكار بعد السلام', 'Adhkar after the prayer', 'نماز کے بعد کے اذکار', 'Zikir setelah salat')} · ${esc(name(p))}</span>
+          <button type="button" class="qt-fx" data-fclose aria-label="${esc(W('إغلاق — يُحفظ العدّ الجزئي', 'Close — partial counts are kept', 'بند کریں — جزوی گنتی محفوظ', 'Tutup — hitungan sebagian disimpan'))}">×</button></div>
+          ${dots()}
+          <button type="button" class="qt-ftap" data-ftap aria-label="${esc(W('المس للعدّ', 'Tap to count', 'گنتی کے لیے چھوئیں', 'Ketuk untuk menghitung'))}: ${n} / ${st.target}">
+            ${beads(n, st.target)}
+            <span class="qt-fcount" aria-live="polite">${n}<small> / ${st.target}</small></span>
+            <span class="qt-far" lang="ar" dir="rtl">${esc(st.text)}</span>
+            ${st.meaning ? `<span class="qt-fmean">${esc(W('المعنى باختصار: ', 'Meaning in brief: ', 'مختصر معنی: ', 'Makna singkat: '))}${esc(st.meaning)}</span>` : ''}
+            <span class="qt-fsrc">${esc(W('المصدر: حصن المسلم · الأذكار بعد السلام من الصلاة', 'Source: Hisn al-Muslim · After the salam of the prayer', 'ماخذ: حصن المسلم', 'Sumber: Hisnul Muslim'))}</span>
+            <span class="qt-fhint">${esc(W('المس أي مكان للعدّ', 'Tap anywhere to count', 'کہیں بھی چھو کر گنیں', 'Ketuk di mana saja untuk menghitung'))}</span>
+          </button>
+          <div class="qt-ffoot"><button type="button" class="qt-b" data-fundo ${n === 0 && idx === 0 ? 'disabled' : ''}>${W('تراجع', 'Undo', 'واپس', 'Urungkan')}</button>
+          <button type="button" class="qt-b" data-fskip>${W('تخطَّ هذا الذكر', 'Skip this dhikr', 'یہ ذکر چھوڑیں', 'Lewati zikir ini')}</button></div>`;
+        el.querySelector('[data-ftap]').onclick = () => { if (counts[idx] >= st.target) return;
+          counts[idx]++; tally(st.text, 1); X.hapt(counts[idx] === st.target ? [16, 40, 16] : 8);
+          if (counts[idx] >= st.target) idx++; draw();
+          const b = el.querySelector('[data-ftap],[data-fdone]'); if (b) b.focus({ preventScroll: true }); };
+        el.querySelector('[data-fclose]').onclick = close;
+        el.querySelector('[data-fskip]').onclick = () => { idx++; draw(); const b = el.querySelector('[data-ftap],[data-fdone]'); if (b) b.focus({ preventScroll: true }); };
+        el.querySelector('[data-fundo]').onclick = () => { if (counts[idx] > 0) { counts[idx]--; tally(st.text, -1); }
+          else if (idx > 0) { idx--; } draw(); const b = el.querySelector('[data-ftap]'); if (b) b.focus({ preventScroll: true }); };
+        const tap = el.querySelector('[data-ftap]'); if (tap && !el.contains(document.activeElement)) tap.focus({ preventScroll: true }); };
+      const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } };
+      document.addEventListener('keydown', onKey, true);
+      draw();
+    };
+    if (X.H && X.H[26]) open();
+    else if (X.ensureHisn) X.ensureHisn().then(open).catch(() => X.go('adhkar', { c: 26 }));
+    else X.go('adhkar', { c: 26 });
+  };
+  window.ATHAR_QUIET = { on, due, mark, markAndAdhkar, adhkarFlow, name, W, later: p => { S().qtLater = X.dayKey() + p; X.save(); } };
 
   /* Fajr starts at the horizon, Dhuhr is the top, Isha is the other horizon */
   const PT = [[9, 66], [30, 32], [51, 22], [72, 34], [91, 66]];

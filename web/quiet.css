@@ -213,3 +213,64 @@ body.scrolling:not(:has(#snd-panel:not([hidden]))) #snd-fab:not(:focus-visible){
 .qt-frow.ok .qt-fbox{background:var(--accent);border-color:var(--accent)}
 .qt-frow.ok{color:var(--ink2)}
 @media (forced-colors:active){.qt-first,.qt-next{border:1px solid CanvasText}.qt-frow.ok .qt-fbox{background:Highlight}}
+
+/* P0 slices 3-4: onboarding that acts + post-prayer adhkar flow. Hairline depth, no shadows except lantern
+   glow, calm motion, >=44px targets, >=11px text, Arabic ls0/lh>=1.5, English tasbih numerals. Taste 3/3/4. */
+.qs-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.qs-arc{display:flex;align-items:flex-end;gap:.125rem;flex:1}
+.qs-lant{display:inline-grid;place-items:center;width:2rem;height:2rem;color:var(--ink2)}
+.qs-lant svg{width:1.5rem;height:1.5rem;overflow:visible}
+.qs-lant svg path{fill:none;stroke:color-mix(in srgb,var(--ink) 46%,transparent);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.qs-lant svg .qs-fl{fill:transparent;stroke:transparent}
+.qs-lant.on svg path{stroke:var(--accent)}
+.qs-lant.on svg .qs-fl{fill:var(--accent);stroke:transparent}
+.qs-lant.on svg{filter:drop-shadow(0 0 .5rem color-mix(in srgb,var(--accent) 62%,transparent))}
+.qs-lant.big{width:5.5rem;height:5.5rem}.qs-lant.big svg{width:5rem;height:5rem}
+.qs-dots{display:flex;gap:.375rem;align-items:center}
+.qs-dots span{width:.5rem;height:.5rem;border-radius:99px;background:var(--accent);opacity:.28}
+.qs-dots span.on{opacity:1}
+.qs-skip{white-space:nowrap;min-height:2.75rem;border:0;background:transparent;color:var(--accent);font:600 .875rem/1.5 inherit;font-family:inherit;cursor:pointer;padding:0 .5rem}
+.qs-msg{border:1px solid var(--q-hair,var(--line));border-radius:1rem;padding:.75rem 1rem;line-height:1.65;font-size:.875rem;margin:0 0 1rem}
+.qs-opt{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3.5rem;text-align:start;border:1px solid var(--q-hair,var(--line));border-radius:1rem;background:transparent;color:var(--ink);font:inherit;cursor:pointer;padding:.75rem 1rem;margin-top:.5rem;touch-action:manipulation}
+.qs-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.qs-opt b{line-height:1.5}
+.qs-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.625rem}
+.qs-goal{display:grid;justify-items:center;gap:.25rem;min-height:6rem;border:1px solid var(--q-hair,var(--line));border-radius:1.125rem;background:transparent;color:var(--ink);font:inherit;cursor:pointer;padding:.75rem;touch-action:manipulation}
+.qs-goal b{font-size:.875rem;line-height:1.5;text-align:center}
+.qs-goal.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.qs-niyyah{font-family:var(--q-serif,var(--display));font-size:1.25rem;line-height:1.7;margin:1rem 0 .5rem}
+html[dir=rtl] .qs-niyyah{letter-spacing:0}
+.qs-final{text-align:center}
+.qs-final .qs-lant{margin:0 auto}
+.qs-ask{font-family:var(--q-serif,var(--display));font-size:1.625rem;line-height:1.5;margin:.5rem 0 1rem}
+:is(.qs-skip,.qs-opt,.qs-goal):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.qt-flow{position:fixed;inset:0;z-index:90;background:var(--q-bg,var(--bg));color:var(--ink);display:flex;flex-direction:column;padding:max(1rem,env(safe-area-inset-top)) 1rem max(1rem,env(safe-area-inset-bottom));overflow-y:auto}
+.qt-fhead{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.qt-fx{width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:transparent;color:var(--ink2);font-size:1.375rem;cursor:pointer;flex:none}
+.qt-fdots{display:flex;gap:.375rem;justify-content:center;margin:.75rem 0}
+.qt-fdots span{width:.5rem;height:.5rem;border-radius:99px;background:var(--accent);opacity:.25}
+.qt-fdots span.on{opacity:1}.qt-fdots span.done{opacity:.6}
+.qt-ftap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.875rem;width:100%;max-width:36rem;margin:0 auto;border:1px solid var(--q-hair,var(--line));border-radius:1.375rem;background:var(--q-card,var(--cardSolid));color:var(--ink);font:inherit;cursor:pointer;padding:1.25rem 1rem;touch-action:manipulation}
+.qt-beads{width:min(17.5rem,80vw);height:auto}
+.qt-beads circle{fill:transparent;stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1}
+.qt-beads circle.on{fill:var(--accent);stroke:var(--accent)}
+.qt-fcount{font-size:2.75rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr}
+.qt-fcount small{font-size:1.125rem;color:var(--ink2)}
+.qt-far{font-size:1.5rem;line-height:2;letter-spacing:0;text-align:center;white-space:pre-line;max-height:38dvh;overflow-y:auto}
+.qt-fmean{font-size:.9375rem;line-height:1.65;color:var(--ink2);text-align:center}
+.qt-fsrc{font-size:.8125rem;line-height:1.5;color:var(--ink2);text-align:center}
+.qt-fhint{font-size:.8125rem;line-height:1.5;color:var(--accent);font-weight:600}
+.qt-ffoot{display:flex;gap:.625rem;justify-content:center;max-width:36rem;width:100%;margin:.875rem auto 0}
+.qt-ffoot .qt-b{flex:1}
+.qt-ffoot .qt-b:disabled{opacity:.45;cursor:default}
+.qt-fdone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;text-align:center;max-width:28rem;margin:0 auto;width:100%}
+.qt-fdone svg{width:5.5rem;height:5.5rem;overflow:visible;filter:drop-shadow(0 0 1.25rem color-mix(in srgb,var(--accent) 58%,transparent))}
+.qt-fdone svg path{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linejoin:round}
+.qt-fdone svg .qt-fl{fill:var(--accent);stroke:transparent}
+.qt-fdone strong{font-family:var(--q-serif,var(--display));font-size:1.875rem;line-height:1.5}
+.qt-fdone p{color:var(--ink2);line-height:1.7;margin:0 0 .5rem}
+.qt-fdone .qt-b{width:100%}
+:is(.qt-ftap,.qt-fx):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.qs-lant.on svg,.qt-fdone svg{animation:qtignite .55s cubic-bezier(.22,1,.36,1)}.qt-ftap{transition:border-color .3s ease}}
+@media (prefers-reduced-motion:reduce){.qt-flow *,.qs-head *{animation:none!important;transition:none!important}}
+@media (forced-colors:active){.qt-ftap,.qs-opt,.qs-goal{border:1px solid CanvasText}.qt-beads circle.on{fill:Highlight}}
