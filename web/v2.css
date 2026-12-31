@@ -1395,3 +1395,11 @@ body.nomotion #pmenu,body.nomotion #pmenu *{transition:none!important}@media(pre
 #pmenu .pm-rail{border-inline-start:1px solid color-mix(in srgb,var(--ink,#fff) 16%,transparent)}
 #pmenu .pm-pane{border-inline-start:1px solid color-mix(in srgb,var(--ink,#fff) 12%,transparent)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav .dock,#nav .pillnav,#nav .classic,#pmenu .pm-rail,#pmenu .pm-pane{background:var(--cardSolid,var(--card,#14202b))}}
+
+/* 3.99.3 printed mushaf: page number bottom-centre at the very bottom, in its own
+   reserved strip so it never sits on a word; immersive (chrome-off) page uses the
+   full height above that strip — no empty header/footer bands on the white page. */
+#app [data-root].chrome-off .mp-page{top:env(safe-area-inset-top)!important;bottom:calc(30px + env(safe-area-inset-bottom))!important}
+#app [data-root].chrome-off.mp-words-max .mp-page{inset:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom)) 0!important}
+#app [data-root] .mp-page img{transition:transform .22s ease}
+@media (prefers-reduced-motion:reduce){#app [data-root] .mp-page img{transition:none}}
