@@ -1,0 +1,93 @@
+/* Phase B (3.99.5): 44px targets + rem type + Arabic type rules.
+   Base live 3.99.4/cache v307. SANAD untouched: no #snd-fab / sanad rule here.
+   Sacred/mushaf reader (body.fullr) excluded from target/type forcing.
+   CSS font-size px->rem conversion was done in the source stylesheets
+   (457 declarations, 13px floor; sanad-agent.css excluded unchanged). */
+:root{
+  --fs-caption:.8125rem; /* 13px floor */
+  --fs-small:.875rem; --fs-body:1rem; --fs-lead:1.125rem;
+  --fs-title:1.375rem; --fs-display:1.75rem;
+  --lh-ar:1.6; --target:44px;
+}
+html{font-size:100%} /* OS/browser text scaling now flows through rem */
+body{font-size:var(--fs-body)}
+
+/* IBM Plex Sans Arabic explicitly in the ar/ur UI stack (bundled OFL,
+   already precached). Qur'an/adhkar chosen fonts keep their own stacks:
+   this only sets the UI body stack, sacred reader excluded. */
+html[lang^="ar"] body:not(.fullr),html[lang^="ur"] body:not(.fullr),
+html[dir="rtl"] body:not(.fullr){
+  font-family:'IBM Plex Sans Arabic',var(--uifont,var(--body,'Manrope')),system-ui,sans-serif;
+}
+
+/* Arabic: never tracked, body line-height >= 1.5 */
+html[dir="rtl"] body:not(.fullr) #app :is(p,li,label,button,a,small,.note,.mut,.chip,.btn){letter-spacing:0!important}
+html[dir="rtl"] body:not(.fullr) #app :is(p,li,.note,.mut){line-height:var(--lh-ar)}
+[data-ar-text]{letter-spacing:0!important;line-height:1.6!important}
+html[dir="rtl"] body:not(.fullr) #app :is(h1,h2,h3){line-height:1.55}
+#app .yc b,#app .yh b{line-height:1.5;letter-spacing:0}
+
+/* 44px hit areas (visual may stay smaller only for checkbox/radio/range,
+   whose painted control is centred inside a 44px hit box). */
+body:not(.fullr) #app :is(button,[role="button"],summary),
+body:not(.fullr) .sheet :is(button,[role="button"],summary),
+#nav button{min-height:var(--target)}
+body:not(.fullr) #app :is(.chip,.btn,.ib,.uae-btn,.gpill,.gico,a.chip),
+body:not(.fullr) .sheet :is(.chip,.btn,.ib){min-height:var(--target);min-width:var(--target)}
+body:not(.fullr) #app input:is([type="text"],[type="search"],[type="number"],[type="email"],[type="tel"],[type="password"]),body:not(.fullr) #app select,body:not(.fullr) #app textarea{min-height:var(--target)}
+body:not(.fullr) #app input[type="range"],body:not(.fullr) .sheet input[type="range"]{height:var(--target);min-height:var(--target)}
+body:not(.fullr) #app :is(input[type="checkbox"],input[type="radio"]),
+body:not(.fullr) .sheet :is(input[type="checkbox"],input[type="radio"]){
+  appearance:none;-webkit-appearance:none;width:var(--target);height:var(--target);
+  min-width:var(--target);min-height:var(--target);margin:0;flex:none;cursor:pointer;
+  background:transparent;border:0;position:relative;display:inline-grid;place-items:center;
+}
+body:not(.fullr) #app :is(input[type="checkbox"],input[type="radio"])::before,
+body:not(.fullr) .sheet :is(input[type="checkbox"],input[type="radio"])::before{
+  content:"";width:24px;height:24px;box-sizing:border-box;
+  border:2px solid color-mix(in srgb,var(--ink,#fff) 45%,transparent);
+  border-radius:7px;background:color-mix(in srgb,var(--ink,#fff) 6%,transparent);
+}
+body:not(.fullr) #app input[type="radio"]::before,
+body:not(.fullr) .sheet input[type="radio"]::before{border-radius:50%}
+body:not(.fullr) #app :is(input[type="checkbox"],input[type="radio"]):checked::before,
+body:not(.fullr) .sheet :is(input[type="checkbox"],input[type="radio"]):checked::before{
+  background:var(--accent,#d4af37);border-color:var(--accent,#d4af37);
+}
+body:not(.fullr) #app input[type="checkbox"]:checked::after,
+body:not(.fullr) .sheet input[type="checkbox"]:checked::after{
+  content:"";position:absolute;width:12px;height:7px;
+  border-inline-start:3px solid var(--accentInk,#14202b);
+  border-bottom:3px solid var(--accentInk,#14202b);
+  transform:rotate(-45deg) translate(1px,-1px);
+}
+body:not(.fullr) #app input[type="radio"]:checked::after,
+body:not(.fullr) .sheet input[type="radio"]:checked::after{
+  content:"";position:absolute;width:10px;height:10px;border-radius:50%;
+  background:var(--accentInk,#14202b);
+}
+body:not(.fullr) #app :is(input[type="checkbox"],input[type="radio"]):focus-visible,
+body:not(.fullr) .sheet :is(input[type="checkbox"],input[type="radio"]):focus-visible{
+  outline:3px solid var(--accent,#d4af37);outline-offset:2px;border-radius:12px;
+}
+
+/* Quran Preview/Download pills: full target, below-cover safe (no overlap
+   change to the cover itself; the pill row simply gets a real hit area). */
+.uae-btn{min-height:var(--target);padding-block:10px}
+
+/* Video cards: title one proportional line (auto-fit in phase-b.js),
+   person name much smaller (caption exception to the 13px floor). */
+#app .yc b,.yc b,#app .yh b,.yh b{
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  -webkit-line-clamp:1;max-height:none;
+}
+body.calm #app .yc small,#app .yc small,.yc small,
+body.calm #app .yh small,#app .yh small,.yh small{
+  font-size:.75rem!important;line-height:1.5!important;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+
+/* glyph->SVG replacement icons (phase-b.js) */
+.pb-ic{width:1.05em;height:1.05em;flex:none;vertical-align:-.18em;display:inline-block}
+
+body:not(.fullr) #app :is(.btn,.chip,.uae-btn,.gpill){min-height:var(--target)!important}

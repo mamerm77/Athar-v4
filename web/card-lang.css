@@ -46,7 +46,7 @@ body.uitrial.uitrial.uitrial.uitrial.uitrial #app .card .card:not(button,[role=b
 
 /* 6 large light numerals */
 body.uitrial.uitrial.uitrial.uitrial.uitrial #app :is(.hs-big,.trk-n){font-weight:300!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-body.uitrial.uitrial.uitrial.uitrial.uitrial #app .hs-big{font-size:44px!important;line-height:1.05}
+body.uitrial.uitrial.uitrial.uitrial.uitrial #app .hs-big{font-size:2.75rem!important;line-height:1.05}
 
 /* 7 windows that open over the page */
 body.uitrial.uitrial.uitrial.uitrial.uitrial .sheet>section{border-radius:36px 36px 0 0!important;border:0!important;box-shadow:0 -14px 40px rgba(0,0,0,.28)!important}

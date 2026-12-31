@@ -21,8 +21,8 @@
 .two .ai-k.ai-k .ai-t .ai-o{object-fit:contain}
 @media(hover:hover){.ai-k.ai-k:hover .ai-t{transform:translateY(-2px);box-shadow:0 10px 22px rgba(4,8,24,.3)}}
 .ai-k.ai-k:active .ai-t{transform:scale(.96)}.ai-k.ai-k:focus-visible .ai-t{outline:3px solid var(--accent);outline-offset:3px}
-.ai-k.ai-k>b,.ai-k.ai-k>span:not(.ai-t):not(.note):not(.gsub){font-size:15.5px!important;font-weight:600;line-height:1.4;color:var(--ink);text-align:center!important;margin:0!important;max-width:100%;overflow-wrap:anywhere}
-.ai-k.ai-k>.note,.ai-k.ai-k>.gsub{font-size:13.5px;line-height:1.55;color:var(--ink2);background:none;padding:0;margin:0;border:0;box-shadow:none;text-align:center}
+.ai-k.ai-k>b,.ai-k.ai-k>span:not(.ai-t):not(.note):not(.gsub){font-size:0.9688rem!important;font-weight:600;line-height:1.4;color:var(--ink);text-align:center!important;margin:0!important;max-width:100%;overflow-wrap:anywhere}
+.ai-k.ai-k>.note,.ai-k.ai-k>.gsub{font-size:0.8438rem;line-height:1.55;color:var(--ink2);background:none;padding:0;margin:0;border:0;box-shadow:none;text-align:center}
 @media(min-width:700px){.ai-g.ai-g.ai-g,.ai-g.two.two.two{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 @media(prefers-reduced-motion:reduce){.ai-k.ai-k .ai-t{transition:none}}
 .ai-k.ai-k.ai-k.ai-k{width:100%;justify-self:stretch;grid-template-columns:minmax(0,1fr)}
