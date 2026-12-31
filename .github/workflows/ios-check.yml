@@ -1,0 +1,18 @@
+name: iPhone check (Safari engine on a Mac)
+on:
+  push: { branches: ['claude/*-ios-check'] }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-26] } }
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm i --no-save playwright sharp >/dev/null
+          npx playwright install webkit >/dev/null
+          node .github/ios/serve.js > serve.out 2>&1 &
+          sleep 2
+          node .github/ios/paint.js
+          cd shots; for f in *.png; do sips -Z 700 $f -s format jpeg -s formatOptions 55 --out ${f%.png}.jpg >/dev/null; base64 -i ${f%.png}.jpg | fold -w 4000 | sed "s/^/IMG ${f%.png} /"; done
