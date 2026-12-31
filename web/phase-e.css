@@ -40,3 +40,117 @@ html[dir="rtl"] #app :is(.ys,.ls-v,.chips,.chiprow){
 @media (prefers-reduced-motion:reduce){
   #app[aria-busy="true"] .scr{transition:none}
 }
+
+/* ===== 3.99.16 Full-bleed 3D icon buttons/cards + quiet font scale (Arwa approved
+   2026-12-31, preview PRACTICAL_PREVIEW_FULLBLEED_ICON). Icon fills the whole
+   button/card edge-to-edge, name written ON the icon over a soft dark gradient
+   scrim at the bottom, white 13px/600 tile labels (17px wide cards), dock 12px.
+   Quiet type: h1 24, card title 17, body weight 400, hero numerals ~52 light.
+   Sacred Qur'an reader (body.fullr) and SANAD (#snd-*, outside #app/#nav) are
+   excluded; text-only controls untouched; touch targets unchanged (>=44px). */
+
+/* ---- quiet font scale ---- */
+body:not(.fullr) #app h1{font-size:1.5rem!important;font-weight:600;line-height:1.25}
+@media(min-width:700px){body:not(.fullr) #app h1{font-size:1.625rem!important}}
+@media(min-width:1100px){body:not(.fullr) #app h1{font-size:1.75rem!important}}
+body:not(.fullr) #app h2{font-size:1.1875rem!important;font-weight:600;line-height:1.35}
+body:not(.fullr) #app :is(p,li,.note,.mut,small){font-weight:400}
+body:not(.fullr) #app .hero .count,body:not(.fullr) #app .ut-daynum{font-size:3.25rem!important;font-weight:300!important;line-height:1.05}
+body:not(.fullr) #app .li .ar{font-size:1.0625rem!important;font-weight:600!important}
+body:not(.fullr) #app .mq-poster figcaption>div:first-child{font-size:1.0625rem!important;font-weight:600;line-height:1.3}
+body:not(.fullr) #app .xp-car button b{font-size:1.0625rem!important;font-weight:600}
+body:not(.fullr) #app .card .disp{font-size:1.25rem!important}
+body:not(.fullr) #app .ai-w{font-size:.9375rem;font-weight:600}
+
+/* ---- shared full-bleed label-on-icon ---- */
+#app .pt,#app .ai-k,#app .tile.t3,#app .tkeys.sheetk button,#app .wg-sc{position:relative;overflow:hidden;border-radius:18px}
+#app .pt::after,#app .ai-k::after,#app .tile.t3::after,#app .tkeys.sheetk button::after,#app .wg-sc::after,
+#nav .dock button::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,18,14,.82) 0%,rgba(8,18,14,.38) 42%,transparent 70%)}
+#app .pt>:is(b,span:not(.pt-p)),#app .ai-k>:is(b,span:not(.ai-t):not(.note):not(.gsub)),
+#app .tile.t3>span,#app .tkeys.sheetk button>span,#app .wg-sc>span{
+  position:absolute;z-index:2;inset-inline:5px;bottom:7px;margin:0!important;padding:0;
+  color:#fff!important;font-size:.8125rem!important;font-weight:600!important;line-height:1.3;
+  text-align:center!important;text-shadow:0 1px 5px rgba(0,0,0,.85);overflow-wrap:anywhere}
+#app .ai-k>.note,#app .ai-k>.gsub{position:absolute;z-index:2;inset-inline:6px;bottom:26px;margin:0!important;
+  color:rgba(255,255,255,.92)!important;font-size:.8125rem!important;text-align:center!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.85)}
+#app .ai-k:has(>.note,>.gsub)>:is(b,span:not(.ai-t):not(.note):not(.gsub)){bottom:7px}
+#app .ai-k:has(>.note,>.gsub)>.note,#app .ai-k:has(>.note,>.gsub)>.gsub{bottom:auto;top:8px}
+
+/* picture tiles: scene+object already fill the tile; label moves onto it */
+#app .pt .pt-p{border-radius:18px;box-shadow:none}
+#app .ai-k .ai-t{border-radius:18px;box-shadow:none}
+#app .pt:focus-visible,#app .ai-k:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* icon-only tiles (Quick Tools 28, Learn, widgets): deep scene gradient behind,
+   the real 3D artwork fills the whole tile edge-to-edge */
+#app .tkeys.sheetk button,#app .tile.t3,#app .wg-sc{
+  background:linear-gradient(160deg,#17463c,#0b2420 70%)!important;border:0!important;
+  box-shadow:0 6px 16px rgba(4,8,24,.25);padding:0!important;min-height:88px}
+#app .tkeys.sheetk button:nth-child(6n+2),#app .tile.t3:nth-child(6n+2){background:linear-gradient(160deg,#1d3a5f,#0d1c33 70%)!important}
+#app .tkeys.sheetk button:nth-child(6n+3),#app .tile.t3:nth-child(6n+3){background:linear-gradient(160deg,#4a2c50,#241129 70%)!important}
+#app .tkeys.sheetk button:nth-child(6n+4),#app .tile.t3:nth-child(6n+4){background:linear-gradient(160deg,#5c4218,#2e2008 70%)!important}
+#app .tkeys.sheetk button:nth-child(6n+5),#app .tile.t3:nth-child(6n+5){background:linear-gradient(160deg,#274d2a,#10240f 70%)!important}
+#app .tkeys.sheetk button:nth-child(6n),#app .tile.t3:nth-child(6n){background:linear-gradient(160deg,#37474f,#161e24 70%)!important}
+#app .tkeys.sheetk button>img,#app .tile.t3>img.r3,#app .wg-sc>img{
+  position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;
+  object-fit:cover;object-position:center 38%;margin:0;filter:none}
+#app .wg-sc{height:70px!important;min-height:70px!important;border-radius:16px!important}
+#app .tkeys.sheetk{gap:10px!important}
+#app .tile.t3{height:106px!important;min-height:106px!important;border-radius:18px!important}
+#app .tkeys.sheetk button{min-height:88px!important;border-radius:18px!important}
+
+/* dock: picture fills each dock button, 12px label on it */
+#nav .dock button{position:relative;overflow:hidden;border-radius:18px;padding:0}
+#nav .dock button .ai-t.ai-b{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:18px;box-shadow:none}
+#nav .dock button>span:not(.ai-t){position:absolute;z-index:2;inset-inline:2px;bottom:5px;
+  color:#fff!important;font-size:.75rem!important;font-weight:600;line-height:1.35;
+  text-shadow:0 1px 5px rgba(0,0,0,.9)}
+#nav .dock button.on{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* wide rows/cards with a picture: picture fills the row, text on scrim */
+#app .set-row:has(>.ai-t),#app .kidcard{position:relative;overflow:hidden;border-radius:18px;
+  border:0!important;margin:8px 0;padding:14px 16px;min-height:84px!important;box-shadow:0 6px 16px rgba(4,8,24,.22)}
+#app .set-row:has(>.ai-t)>.ai-t,#app .kidcard>.ai-t{position:absolute;inset:0;width:100%;height:100%;
+  border-radius:18px;box-shadow:none}
+#app .set-row:has(>.ai-t)::after,#app .kidcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,rgba(8,18,14,.84) 0%,rgba(8,18,14,.55) 55%,rgba(8,18,14,.18) 100%)}
+html[dir="rtl"] #app .set-row:has(>.ai-t)::after,html[dir="rtl"] #app .kidcard::after{
+  background:linear-gradient(to left,rgba(8,18,14,.84) 0%,rgba(8,18,14,.55) 55%,rgba(8,18,14,.18) 100%)}
+#app .set-row:has(>.ai-t)>.grow,#app .kidcard>.grow{position:relative;z-index:2}
+#app .set-row:has(>.ai-t) .grow b,#app .kidcard .grow b{color:#fff!important;
+  font-size:1.0625rem!important;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+#app .set-row:has(>.ai-t) .grow .note,#app .kidcard .grow>div{color:rgba(255,255,255,.92)!important;
+  font-size:.8125rem!important;font-weight:400;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+#app .set-row:has(>.ai-t)>.flip,#app .kidcard>.flip{position:relative;z-index:2;color:#fff}
+
+/* sidebar menu rows: 3D icon fills the row, label on the scrim */
+.sb-item,.sb-qt-btn{position:relative;overflow:hidden}
+.sb-item .sb-item-ico,.sb-qt-btn .sb-qt-ico{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;
+  padding:0;border:0;border-radius:inherit;background:linear-gradient(160deg,#17463c,#0b2420 75%)}
+.sb-item .sb-item-ico img,.sb-qt-btn .sb-qt-ico img{width:100%;height:100%;object-fit:cover;object-position:82% 38%}
+html[dir="rtl"] .sb-item .sb-item-ico img,html[dir="rtl"] .sb-qt-btn .sb-qt-ico img{object-position:18% 38%}
+.sb-item::after,.sb-qt-btn::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,rgba(8,18,14,.86) 0%,rgba(8,18,14,.58) 58%,rgba(8,18,14,.15) 100%)}
+html[dir="rtl"] .sb-item::after,html[dir="rtl"] .sb-qt-btn::after{
+  background:linear-gradient(to left,rgba(8,18,14,.86) 0%,rgba(8,18,14,.58) 58%,rgba(8,18,14,.15) 100%)}
+.sb-item .sb-item-lbl,.sb-qt-btn .sb-qt-lbl{position:relative;z-index:2;color:#fff!important;
+  font-size:.9375rem;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+.sb-item.active{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* settings tab chips with picture: picture fills chip, label on scrim */
+body.uitrial.uitrial.uitrial.uitrial.uitrial.uitrial #app .set-tabs .chip:has(>.ai-t){position:relative;isolation:isolate;overflow:hidden;border:0!important;color:#fff!important;
+  font-size:.9375rem;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.85);min-height:48px}
+#app .set-tabs .chip:has(>.ai-t)>.ai-t{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0;border-radius:inherit;box-shadow:none}
+#app .set-tabs .chip:has(>.ai-t)>.ai-t::after{background:linear-gradient(to right,rgba(8,18,14,.80),rgba(8,18,14,.38));box-shadow:none}
+html[dir="rtl"] #app .set-tabs .chip:has(>.ai-t)>.ai-t::after{background:linear-gradient(to left,rgba(8,18,14,.80),rgba(8,18,14,.38))}
+#app .set-tabs .chip.on:has(>.ai-t){outline:2px solid var(--accent);outline-offset:-2px}
+
+@media(prefers-reduced-motion:reduce){#app .pt .pt-p,#app .ai-k .ai-t{transition:none}}
+
+/* page-menu icon rail: 3D icon fills the whole button */
+.pm-i{position:relative;overflow:hidden;border-radius:16px!important;
+  background:linear-gradient(160deg,#17463c,#0b2420 75%)!important}
+.pm-i>img.r3{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;
+  object-fit:cover;object-position:center 38%;margin:0}
