@@ -1,0 +1,49 @@
+name: Phase A gates (contrast, counts, chrome safe-zone)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'web/themes.js'
+      - 'web/phase-a.css'
+      - 'web/app.js'
+      - 'web/yt-list.js'
+      - 'web/openiti-catalogue.json'
+      - 'web/quran-nav.js'
+      - 'web/golden-data.js'
+      - 'web/sw.js'
+      - 'web/index.html'
+      - 'tools/phase-a-gates.mjs'
+      - '.github/workflows/phase-a-gates.yml'
+  push:
+    branches: [main, 'phase-a-*']
+    paths:
+      - 'web/themes.js'
+      - 'web/phase-a.css'
+      - 'web/app.js'
+      - 'web/yt-list.js'
+      - 'web/openiti-catalogue.json'
+      - 'web/quran-nav.js'
+      - 'web/golden-data.js'
+      - 'web/sw.js'
+      - 'web/index.html'
+      - 'tools/phase-a-gates.mjs'
+      - '.github/workflows/phase-a-gates.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-a-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: Contrast / counts / safe-zone gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/phase-a-gates.mjs

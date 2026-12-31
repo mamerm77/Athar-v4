@@ -1,0 +1,48 @@
+/* Phase A (3.99.2): chrome safety + contrast. Approved preview 2026-12-31
+   (base live 3.99.0/cache v304). SANAD itself is untouched: no move, resize,
+   dock or restyle of #snd-fab anywhere in this file. The fix is space around
+   it, a readable dock, and consistent dock auto-hide. Sacred/mushaf reader
+   pages (body.fullr) keep their own chrome and are excluded. */
+
+/* 1. Safe-zone: every route can scroll its last card/chevron clear above
+   SANAD (64px, bottom:112px -> top edge 176px) and the dock (~70px).
+   190px scroll-end spacer + scroll-padding for focus/anchor scrolling. */
+#app{scroll-padding-bottom:calc(204px + env(safe-area-inset-bottom))} /* SANAD top edge sits 190px up when shown; 204 leaves 14px clearance on focus/anchor scroll */
+body:not(.fullr) #app>.scr{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+/* some routes append sections after .scr (More, Quran UAE catalogue) */
+body:not(.fullr) #app>:not(.scr):last-child{margin-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+/* mini-player / main-action bars already reserve more (210-290px, !important
+   in v2.css/calm.css/order.css) and still win over the rule above. */
+
+/* 2. Dock labels: white at full opacity on a dark scrim, >=4.5:1 over any
+   scene (was ~3.4:1 ink2 on 58% glass). Applies to every dock variant. */
+#nav :is(.dock,.pillnav,.classic,.cnav){
+  background:linear-gradient(180deg,rgba(9,15,27,.80),rgba(9,15,27,.86));
+  border-color:rgba(255,255,255,.18);
+}
+#nav :is(.dock,.pillnav,.classic,.cnav) button{color:#fff;opacity:1}
+#nav :is(.dock,.pillnav,.classic,.cnav) button span{color:#fff;opacity:1}
+#nav .cnav button::after{background:#fff;opacity:.55}
+#nav button[aria-selected=true],#nav button.on{
+  color:#fff!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06)),color-mix(in srgb,var(--accent) 34%,rgba(9,15,27,.94))!important;
+}
+#nav .cnav button[aria-selected=true]::after{background:var(--accent);opacity:1}
+/* ui-trial (on by default) paints the selected key with its own gradient and
+   dark ink via !important in ui-trial.css/card-lang.css; Phase A labels win. */
+body.uitrial.uitrial.uitrial.uitrial.uitrial.uitrial #nav button:is([aria-selected=true],[aria-current],.on,.active),
+body.uitrial.uitrial.uitrial.uitrial.uitrial.uitrial #nav button:is([aria-selected=true],[aria-current],.on,.active) :is(svg,span){color:#fff!important}
+body.uitrial #nav :is(.dock,.pillnav,.classic,.cnav){background:linear-gradient(180deg,rgba(9,15,27,.80),rgba(9,15,27,.86))!important}
+/* drawer variant: menu key gets the same scrim + white glyph; the mushaf
+   key already uses the (now contrast-fixed) CTA tokens. */
+#nav .drawer .menu{background:rgba(9,15,27,.82);color:#fff;border-color:rgba(255,255,255,.18)}
+
+/* 3. The blank "show menu" pill no longer floats over content when the dock
+   hides; the dock returns on scroll-up, route change, or focus (app.js). */
+.navpeek{display:none!important}
+
+/* 4. Reduced motion: dock hide/show is instant. */
+@media (prefers-reduced-motion:reduce){
+  #nav{transition:none!important}
+}
+body.nomotion #nav{transition:none!important}

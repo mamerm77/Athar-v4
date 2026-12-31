@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.0', APP_CACHE=window.ATHAR_CACHE='v304', APP_BUILD='236', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.2', APP_CACHE=window.ATHAR_CACHE='v305', APP_BUILD='236', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -1710,7 +1710,12 @@ function ambToggle(){ S.ambient=!S.ambient; save(); if(S.ambient){ ambStart(); i
 document.addEventListener('pointerdown',()=>{ if(S.ambient&&!AMB.ctx) ambStart(); else if(AMB.ctx&&AMB.ctx.state==='suspended') AMB.ctx.resume(); },{passive:true});
 /* Auto-hiding bars: scroll down to hide the bottom bar, scroll up (or tap the handle) to bring it back */
 (function(){ let last=0; const app=document.getElementById('app'); if(!app) return; const pk=document.createElement('button'); pk.type='button'; pk.className='navpeek'; pk.textContent=L('إظهار القائمة','Show menu'); pk.setAttribute('aria-label',L('إظهار القائمة','Show menu')); pk.onclick=()=>document.body.classList.remove('navhide'); document.body.appendChild(pk);
-  app.addEventListener('scroll',()=>{ if(S.navAuto===false){ document.body.classList.remove('navhide'); return; } const y=app.scrollTop, dy=y-last; if(y<30||dy<-8) document.body.classList.remove('navhide'); else if(dy>8) document.body.classList.add('navhide'); last=y; },{passive:true}); })();
+  const nav=document.getElementById('nav'), show=()=>document.body.classList.remove('navhide');
+  /* Phase A: never hide while the dock holds focus; show on focus/route change */
+  if(nav) nav.addEventListener('focusin',show);
+  addEventListener('hashchange',()=>{ last=0; show(); });
+  document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-tab],[data-go],[data-goto],[data-back]')){ last=0; show(); } });
+  app.addEventListener('scroll',()=>{ if(S.navAuto===false||(nav&&nav.contains(document.activeElement))){ show(); last=app.scrollTop; return; } const y=app.scrollTop, dy=y-last; if(y<30||dy<-8) show(); else if(dy>8) document.body.classList.add('navhide'); last=y; },{passive:true}); })();
 /* Live preview of a mosque: scrub through the day before applying it */
 
 
