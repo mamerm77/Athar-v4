@@ -80,3 +80,30 @@ body.calm #app .yc small,#app .yc small,.yc small{margin:3px 0 0;font-size:14px!
 body.calm #app .yc small,#app .yc small,.yc small{position:absolute;z-index:3;inset-inline:10px;bottom:8px;margin:0;font-size:12px!important;line-height:1.4!important;color:rgba(255,255,255,.88);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .ls-r.v>button:first-child>span{position:absolute;z-index:3;inset-inline:10px;bottom:8px;display:block}#app .ls-r.v b,.ls-r.v b{margin:0;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.65)}body.calm #app .ls-r.v small,.ls-r.v small{margin:0;font-size:12px!important;color:rgba(255,255,255,.88);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yc-p>:is(em,i,u){z-index:3}.yg,.eps .yg,.ls-l:has(.ls-r.v){gap:12px}.yc{contain-intrinsic-size:170px 96px}
+/* words on a picture: one line only, sized by the picture's own width */
+#app .yc b,.eps .yc b,.yc b,#app .ls-r.v b,.ls-r.v b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,6.4cqw,14px);line-height:1.45;font-weight:600}
+#app .yc b:has(+small),.yc b:has(+small){bottom:22px}
+body.calm #app .yc small,#app .yc small,.yc small,body.calm #app .ls-r.v small,.ls-r.v small{font-size:clamp(10px,5.2cqw,12px)!important;bottom:6px}
+.yc::after,.ls-r.v>button:first-child::after{inset-block-start:48%}
+#app .yh b,.yh b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,4.8cqw,22px);line-height:1.45}
+body.calm #app .yh small,#app .yh small,.yh small{display:block;font-size:clamp(11px,3.5cqw,15px)!important}
+.yh strong{font-size:14px;padding:6px 15px}.yh>span{padding-inline-end:92px}
+#app .yc-p>em,.yc-p>em{font-size:11px;line-height:1.5;padding:2px 8px;min-width:0;min-height:0;height:auto;width:auto}
+/* videos run down the page, two abreast (more on a wide screen); nothing slides sideways */
+#app .ys,.ys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible;margin-inline:0;padding-inline:0;scroll-snap-type:none;-webkit-mask:none;mask:none}
+#app .ys .yc,.ys .yc{width:auto;min-width:0;max-width:none;flex:none}
+/* sizes measured on the owner's reference picture: one video or two across the page */
+.yg,.eps .yg,#app .ys,.ys,.ls-l:has(.ls-r.v){grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+@media(min-width:700px){.yg,.eps .yg,#app .ys,.ys,.ls-l:has(.ls-r.v){grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+#app .yc b,.eps .yc b,.yc b,#app .ls-r.v b,.ls-r.v b{font-size:clamp(12px,7.9cqw,16px)}
+body.calm #app .yc small,#app .yc small,.yc small,body.calm #app .ls-r.v small,.ls-r.v small{font-size:clamp(11px,6.8cqw,13px)!important}
+#app .yc b:has(+small),.yc b:has(+small){bottom:24px}
+#app .yh b,.yh b{font-size:clamp(18px,6.2cqw,28px);font-weight:700}body.calm #app .yh small,#app .yh small,.yh small{font-size:clamp(12px,3.7cqw,16px)!important}
+.yh strong{font-size:14px;padding:8px 18px}.yh>span{padding-inline-end:100px}
+#app .yh,.yh{aspect-ratio:1.06;border-radius:17px;margin-top:14px}
+.yc,.eps .yc,#app .yc,.ls-r.v>button:first-child{aspect-ratio:1;border-radius:9px}.yc::after,.ls-r.v>button:first-child::after{border-radius:0 0 9px 9px;inset-block-start:58%}
+.yh img.hq,.yc-p img.hq,.ls-r.v i img.hq{height:133.4%!important;inset-block:-16.7% auto!important}
+.yh>span{padding:60px 17px 17px;padding-inline-end:108px}.yh strong{inset-inline-end:17px;bottom:17px;font-weight:600}
+#app :is(.vdk,.scr):has(.yc) h2,.eps h2{font-size:19px;font-weight:700;margin:32px 0 14px}
+.yc{contain-intrinsic-size:172px 172px}
+.yh>em.ser,.yc em.ser,#app .yc-p>em.ser{display:grid;place-items:center;width:30px;height:26px;padding:0}
