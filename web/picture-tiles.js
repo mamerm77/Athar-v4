@@ -23,6 +23,7 @@ let last = '';
 const look = (r, n) => { const p = P(); let [sc, sk] = (FIT[r] || '').split(' '); if (!sc) { const h = hash(r) + (n || 0); sc = GS[h % GS.length]; sk = GK[(h >>> 3) % GK.length]; if (sc + sk === last) sk = GK[((h >>> 3) + 1) % GK.length]; } last = sc + sk;
   if (p.v) { const h = hash(r + p.v); sc = SCN[h % 12][0]; sk = SKN[(h >>> 5) % 9][0]; }
   if (has(SCN, p.sc)) sc = p.sc; if (p.sk === 'now') sk = nowSky(); else if (has(SKN, p.sk)) sk = p.sk; return [sc, sk]; };
+window.ATHAR_PT = { look: r => look(r, 0) };
 const pic = (r, n, k, img) => { const w = document.createElement('span'), [sc, sk] = look(r, n); w.className = 'pt-p ' + (has(SHP, P().sh) ? P().sh : 'soft');
   const mk = (c, s) => { const f = new Image(288, 288); f.className = c; f.alt = ''; f.loading = 'lazy'; f.decoding = 'async'; f.src = s; return f; };
   const plain = () => { if (!img || w._pl) return; w._pl = 1; w.innerHTML = scene(k); w.append(img); };
