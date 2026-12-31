@@ -57,3 +57,7 @@ body.calm #app .yc small,#app .yc small,.yc small,.vc small,.ls-r.v small{positi
 .ls-r.v{display:block;container-type:inline-size}.ls-r.v>button:first-child{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0;border-radius:inherit}.ls-r.v button i svg{display:none}.ls-r.v button i:not(:has(img)){background:var(--c)}.ls-r.v button i:not(:has(img)) svg{display:block}.ls-r.v button>span{position:relative;z-index:1;flex:1;gap:0}.ls-r.v u{margin:0;height:5px;border-radius:0;background:rgba(255,255,255,.25)}.ls-r.v>.ib{position:absolute;z-index:2;top:10px;inset-inline-end:10px;background:rgba(8,12,18,.62)!important;color:#fff!important}
 /* the whole card opens the video, so nothing else covers the picture */
 .yh strong{display:none}.yh>span{padding-inline-end:16px}
+/* no line, frame or cover around a video picture */
+#app .yc,.eps .yc,.yc,#app .yh,.yh,#app .ls-r.v,.ls-r.v,#app .vc,.vc,.yc .yc-p,.vc .vc-p,.yh img,.yc img{border:0!important;box-shadow:none!important;outline:0;background-color:transparent}
+.eps .yc.on{box-shadow:0 0 0 3px #ecc676!important}
+#app :is(.yc,.yh,.vc):focus-visible,.eps .yc:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
