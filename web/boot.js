@@ -35,3 +35,24 @@
     }
   } catch (e) {}
 })();
+
+/* Phase C: honest cold-load progress on the splash (slow connections).
+   Indeterminate stages tied to real milestones, never a fake percentage:
+   scripts parsed -> DOMContentLoaded -> app rendered (splash replaced). */
+(function () {
+  var t0 = Date.now();
+  function set(w, msg) {
+    var f = document.getElementById('atharSplashFill');
+    var m = document.getElementById('atharSplashMsg');
+    if (f) f.style.width = w + '%';
+    if (m && msg) m.textContent = msg;
+  }
+  document.addEventListener('DOMContentLoaded', function () { set(55); });
+  window.addEventListener('load', function () { set(85); });
+  var iv = setInterval(function () {
+    if (!document.getElementById('atharSplash')) { clearInterval(iv); return; }
+    var s = Math.round((Date.now() - t0) / 1000);
+    if (s >= 4) set(70, 'Still loading on a slow connection… ' + s + 's · ما زال التحميل على اتصال بطيء…');
+    if (s >= 20) { set(90, 'Taking long — check your connection, ATHAR will open when ready · يستغرق وقتاً، تحقق من الاتصال'); clearInterval(iv); }
+  }, 1000);
+})();

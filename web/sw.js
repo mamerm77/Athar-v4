@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v308';
-const RUNTIME_CACHE = 'athar-v4-runtime-v308';
-const WARM_CACHE = 'athar-v4-warm-v308';
+const CACHE_NAME = 'athar-v4-shell-v309';
+const RUNTIME_CACHE = 'athar-v4-runtime-v309';
+const WARM_CACHE = 'athar-v4-warm-v309';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -30,7 +30,6 @@ const CORE_ASSETS = [
   './prayer-insights.js',
   './tools-hub.js',
   './page-menu.js',
-  './qiraat.js',
   './riyad-media.css',
   './manifest.webmanifest',
   './widget-contract.js',
@@ -40,9 +39,7 @@ const CORE_ASSETS = [
   './crystal-nav.css',
   './crystal-nav.js',
   './sanad-agent.css',
-  './sanad-mind.js',
   './sanad-ref.js',
-  './sanad-agent.js',
   './order.css',
   './calm.css',
   './order.js',
@@ -67,13 +64,10 @@ const CORE_ASSETS = [
   './art-icons.js',
   './art-icons.css',
   './discover.js',
-  './yt-list.js',
   './explore.css',
-  './lessons.js',
   './lessons.css',
   './float-marks.css',
   './qiraat-full.css',
-  './kids-world.js',
   './prayer-figure.js',
   './living-widgets.js',
   './living-widgets.css',
@@ -82,7 +76,6 @@ const CORE_ASSETS = [
   './hisn-audio.js',
   './menus.js',
   './competitor-plus.js',
-  './openiti-plus.js',
   './azkar-plus.js',
   './ui-trial.css',
   './card-lang.css',
@@ -95,9 +88,7 @@ const CORE_ASSETS = [
   './ui-trial.js',
   './tasbih-center.js',
   './uae-catalog.js',
-  './heritage.js',
   './competitor-v2.js',
-  './majeed-index.js',
   './gaps50-plus.js',
   './sanad-orb.js',
   './icons3d/icon-today.webp',
@@ -124,6 +115,16 @@ const CORE_ASSETS = [
   './icons/icon-180.png'
 ];
 const WARM_ASSETS = [
+  /* Phase C: lazy-route assets warmed on good connections, loaded on demand otherwise (not in shell precache) */
+  './qiraat.js',
+  './yt-list.js',
+  './lessons.js',
+  './kids-world.js',
+  './openiti-plus.js',
+  './heritage.js',
+  './majeed-index.js',
+  './sanad-mind.js',
+  './sanad-agent.js',
   './covers/q-all-1.webp',
   './covers/w2q-holy-quran-10-qiraat-dar-al-sahaba.webp',
   './covers/w2q-holy-quran-abu-al-harith-al-duri-an-al-kisai.webp',
