@@ -273,7 +273,7 @@ body:not(.fullr) #app .mq-poster figcaption>div:last-child{font-size:var(--fs-me
 .as-btn,.as-idx{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.15));background:var(--cardSolid,var(--bg,#fff));color:var(--ink,inherit);font:600 13px/1.2 inherit;cursor:pointer;touch-action:manipulation}
 .as-btn.on{background:var(--accent,#c9a227);color:#1b1408;border-color:transparent}
 .as-btn [data-as-sp]{font-variant-numeric:tabular-nums;opacity:.85}
-button.as-in-dock [data-as-sp]{font-size:11px;opacity:.85}
+button.as-in-dock [data-as-sp]{font-size:.6875rem;opacity:.85}
 .as-speeds{position:fixed;z-index:90;display:flex;gap:6px;padding:8px;border-radius:18px;background:color-mix(in srgb,var(--cardSolid,var(--bg,#fff)) 94%,transparent);border:1px solid var(--line,rgba(0,0,0,.15));box-shadow:0 14px 36px -12px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .as-speeds button{min-width:48px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.15));background:transparent;color:var(--ink,inherit);font:600 14px/1 inherit;cursor:pointer}
 .as-speeds button.on{background:var(--accent,#c9a227);color:#1b1408;border-color:transparent}
@@ -293,3 +293,41 @@ body.as-hide #qtsheet footer.qtplayer,body.as-hide #qtsheet .qtpill{transform:tr
 .ordbar:has(.as-in-dock)>button{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px}
 .mp-dock6:has(.as-in-dock){grid-template-columns:repeat(6,1fr)!important}
 .ordbar:has(.as-in-dock){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+
+/* ===== 3.99.22 Standard scale completion (Arwa approved 2026-12-31
+   21:44; rebased add-missing-only over competitor-scale 3.99.20 + auto-scroll 3.99.21, whose
+   phone sizes/weights are kept). Adds what 3.99.20 missed: Quick Tools
+   + mushaf grids in the column system, label-on-icon 13.5% of tile
+   width clamp 11-14, ~38% bottom gradient, small-icon 55% rule, list
+   row 56/thumb 44, iPad/desktop type table (834/1280 columns of the
+   standard study), desktop content measure. Sacred/SANAD excluded. */
+#app :is(.tkeys.sheetk,.shf){display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,120px))!important;
+  gap:12px!important;justify-content:center}
+@media(min-width:360px){#app :is(.tkeys.sheetk,.shf){
+  grid-template-columns:repeat(4,minmax(0,120px))!important}}
+@media(min-width:700px){#app :is(.tkeys.sheetk,.shf){
+  grid-template-columns:repeat(6,minmax(0,120px))!important}}
+@media(min-width:1100px){#app :is(.tkeys.sheetk,.shf){
+  grid-template-columns:repeat(8,minmax(0,120px))!important}}
+#app .pt>:is(b,span:not(.pt-p)),#app .ai-k>:is(b,span:not(.ai-t):not(.note):not(.gsub)),
+#app .tile.t3>span,#app .tkeys.sheetk button>span,#app .wg-sc>span{
+  font-size:clamp(.6875rem,13.5cqw,.875rem)!important}
+#app .pt::after,#app .ai-k::after,#app .tile.t3::after,#app .tkeys.sheetk button::after,
+#app .wg-sc::after,#nav .dock button::after{
+  background:linear-gradient(to top,rgba(8,18,14,.85) 0%,rgba(8,18,14,.5) 38%,transparent 62%)}
+body:not(.fullr) #app .ib{min-width:2.75rem;min-height:2.75rem}
+body:not(.fullr) #app .ib>:is(img,svg):not(.ai-t){width:55%;height:55%}
+body:not(.fullr) #app :is(.btn,.chip) :is(img,svg){width:1.25em;height:1.25em}
+body:not(.fullr) #app .li{min-height:3.5rem}
+body:not(.fullr) #app .li>img{width:2.75rem;height:2.75rem;object-fit:cover}
+@media(min-width:700px){
+  body:not(.fullr),body:not(.fullr):is([data-calm-route="today"],[data-calm-route="quran"],
+  [data-calm-route="learn"],[data-calm-route="explore"],[data-calm-route="more"]){
+  --fs-meta:.75rem;--fs-label:.8125rem;--fs-body:.9375rem;--fs-body-lg:1rem;
+  --fs-title:1.0625rem;--fs-h2:1.25rem;--fs-h1:1.5rem;--fs-display:3.25rem}}
+@media(min-width:1100px){
+  body:not(.fullr),body:not(.fullr):is([data-calm-route="today"],[data-calm-route="quran"],
+  [data-calm-route="learn"],[data-calm-route="explore"],[data-calm-route="more"]){
+  --fs-h1:1.625rem;--fs-display:3.5rem}
+  body:not(.fullr) #app>.scr{max-width:70rem;margin-inline:auto}}
