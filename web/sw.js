@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v290';
-const RUNTIME_CACHE = 'athar-v4-runtime-v290';
-const WARM_CACHE = 'athar-v4-warm-v290';
+const CACHE_NAME = 'athar-v4-shell-v291';
+const RUNTIME_CACHE = 'athar-v4-runtime-v291';
+const WARM_CACHE = 'athar-v4-warm-v291';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -499,6 +499,8 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    // Pages from before v291 cannot move to a new version by themselves, so they are reopened once here.
+    const early = (await caches.keys().catch(() => [])).some((k) => { const m = /^athar-v4-shell-v(\d+)$/.exec(k); return m && +m[1] < 291; });
     try {
       // Carry warm assets (covers/icons/art) forward locally — no network —
       // before the old warm cache is deleted below.
@@ -520,6 +522,7 @@ self.addEventListener('activate', (event) => {
       );
     } catch (_) { /* never let cache housekeeping block activation */ }
     await self.clients.claim();
+    if (early) for (const c of await self.clients.matchAll({ type: 'window' })) { try { c.navigate(c.url).catch(() => {}); } catch (_) {} }
   })());
 });
 
