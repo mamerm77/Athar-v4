@@ -1,8 +1,4 @@
-/* ATHAR tasbih-simple (3.99.19; 3.99.22 shape/numerals fix): Arwa 2026-12-31
-   «شكل المسبحة لا يتغير والعداد لابد أن يكون بالأرقام الإنجليزية» — the tasbih
-   shape never changes (constant bead radius, no counter pop, ring size/position
-   fixed for short and long dhikr, one counter font size) and every counter
-   numeral is always English 0-9 in EN and AR. Approved preview:
+/* ATHAR tasbih-simple (3.99.24 restore): Arwa 2026-12-31 approved preview.
    ALL tasbih / adhkar / dhikr pages are simple: dhikr + big centred counter
    only, one sidebar (☰) button at top, tap anywhere counts. Every existing
    feature is retained inside the sidebar as full-bleed artwork tiles
@@ -30,12 +26,19 @@ const PAL = [['#0e5c46','#083d2e'],['#7a3b12','#4d2408'],['#1c3d78','#0d1f45'],[
  ['#365314','#1f3007'],['#713f12','#452505']];
 const ROUTES = new Set(['dhikr', 'tasbih', 'athar', 'adhkar', 'gbeads', 'salawat', 'azkarset']);
 let wakeLock = null;
+let tsPanel = '', tsForm = null, tsQuery = '', tsSideRoute = '', tsCat = [];
+const DTK = 'athar.dhikrtouch.v1';
+const dtCfg = () => { try { const c = JSON.parse(localStorage.getItem(DTK)) || {};
+  return { sound: !!c.sound, haptic: c.haptic !== false, activeId: c.activeId || '',
+    sessions: Array.isArray(c.sessions) ? c.sessions : [] }; }
+  catch (e) { return { sound: false, haptic: true, activeId: '', sessions: [] }; } };
+const dtSave = c => { try { localStorage.setItem(DTK, JSON.stringify(c)); } catch (e) {} };
 
 const css = document.createElement('style'); css.id = 'ts-css'; css.textContent = `
 body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{display:none!important}
-#app>.scr.ts-scr{padding:0!important;max-width:none!important}
+#app>.scr.ts-scr,#app>.gapp.ts-scr{padding:0!important;max-width:none!important;width:100%;height:100dvh}
 .ts-scr>*:not(.tsimple){display:none!important}
-.tsimple{position:relative;height:100dvh;max-width:560px;margin:auto;overflow:hidden;cursor:pointer;
+.tsimple{position:relative;height:100dvh;width:100%;margin:auto;overflow:hidden;cursor:pointer;
  user-select:none;-webkit-user-select:none;touch-action:manipulation;color:var(--ink);
  background:radial-gradient(120% 70% at 50% 38%,color-mix(in srgb,var(--accent) 26%,var(--bg)) 0%,var(--bg) 72%)}
 .tsimple.ts-night{color:#fff;background:radial-gradient(120% 70% at 50% 38%,#17336b 0%,#0d2148 45%,#060f24 100%)}
@@ -73,6 +76,16 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
  font-size:12px;opacity:.75;z-index:3;pointer-events:none}
 .ts-hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
  font-size:11px;opacity:.5;z-index:3;pointer-events:none}
+.ts-canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.tsimple.ts-shaped .ts-canvas{display:block}
+.tsimple.ts-shaped .ts-ring{display:none}
+.ts-center.ts-low{justify-content:flex-end;padding-bottom:2%}
+.ts-center.ts-low .ts-count{font-size:64px!important}
+.ts-panel{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.7;white-space:pre-line}
+.ts-panel .ts-bars{display:flex;gap:5px;align-items:flex-end;height:52px;margin:6px 0}
+.ts-panel .ts-bars i{flex:1;background:#e8c268;border-radius:5px;min-height:4px}
+.ts-form input,.ts-form select{width:100%;min-height:44px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff14;color:#fff;padding:0 12px;font-family:inherit;font-size:13px;margin:4px 0}
+.ts-form select option{color:#111}
 .ts-ripple{position:absolute;width:90px;height:90px;border:2px solid #ffd97a88;border-radius:50%;
  transform:translate(-50%,-50%) scale(.3);animation:tsr .55s ease-out forwards;pointer-events:none;z-index:4}
 @keyframes tsr{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
@@ -138,7 +151,7 @@ function model(scr) {
     m.dots = R.steps.length; m.step = s.tas.step; m.routine = R;
   } else if (r === 'athar' || (r === 'dhikr' && t === 'ist')) {
     m.kind = 'ist'; const ph = X.phNow();
-    m.ar = ph.ar; m.en = ph.translit || ''; m.src = (s.lang === 'ar' ? ph.source_ar : ph.source) || '';
+    m.ar = ph.ar; m.en = ph.translit || ''; m.mean = ph.en || ''; m.src = (s.lang === 'ar' ? ph.source_ar : ph.source) || '';
     m.n = s.ist.day[k] || 0; m.goal = s.ist.goal; m.today = m.n;
     m.title = L('الاستغفار', 'Istighfar');
   } else if (r === 'dhikr' && t === 'msb') {
@@ -168,6 +181,7 @@ function model(scr) {
         : parseInt(String(leftB ? leftB.textContent : '0').replace(/[٠-٩]/g,
             d => ARD.indexOf(d))) || 0;
       m.n = Math.max(0, m.goal - left); m.entry = e;
+      const mn = e.querySelector('.menote'); m.note = mn ? mn.textContent.trim() : '';
       const src = e.querySelector('[data-adsrc]');
       m.src = src ? src.textContent.trim() : ''; }
     m.today = (s.adDay || {})[k] || 0; m.dots = entries.length; m.step = idx;
@@ -182,10 +196,14 @@ function model(scr) {
     m.kind = r;
     const arEl = scr.querySelector('.ar');
     m.ar = arEl ? arEl.textContent.trim() : m.title;
-    const nEl = scr.querySelector('[data-n],[data-sal-count],[data-left]');
+    const nEl = scr.querySelector('[data-gbn],[data-sal-today],[data-n],[data-left]');
     m.n = nEl ? parseInt(String(nEl.textContent).replace(/[٠-٩]/g,
       d => ARD.indexOf(d)).replace(/[^\d]/g, '')) || 0 : 0;
     m.today = m.n;
+    const gbOf = scr.querySelector('[data-gbn]') &&
+      scr.querySelector('[data-gbn]').parentElement.textContent.match(/(\d+)\D*$/);
+    const salT = scr.querySelector('[data-sal-target].on');
+    m.goal = gbOf ? +gbOf[1] : salT ? +salT.dataset.salTarget : 0;
   }
   return m;
 }
@@ -199,19 +217,36 @@ function beadsSVG(m) {
   return h;
 }
 
+const shapeOf = () => S().msbShape || 'string';
+function paintShape(root, m) {
+  const sh = shapeOf(), on = sh !== 'string' && window.MSB;
+  root.classList.toggle('ts-shaped', !!on);
+  const cv = root.querySelector('.ts-canvas'); if (!cv) return;
+  const Z = on && window.MSB.SHAPES.find(z => z[0] === sh);
+  root.querySelector('.ts-center').classList.toggle('ts-low', !!(Z && Z[2] > 85));
+  if (!on) return;
+  const w = cv.clientWidth || 350, d = Math.min(2.5, devicePixelRatio || 1);
+  if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(w * d); }
+  const cs = getComputedStyle(root);
+  try { window.MSB.paint(cv.getContext('2d'), cv.width, cv.height,
+    { shape: sh, mat: S().msbMat || 'olive', n: m.n, N: m.goal || 33,
+      total: m.today, ink: cs.color, accent: '#d9ab4c', e: 1 }); } catch (e) {}
+}
 function sync(root, scr) {
   const m = model(scr); root._m = m;
   const q = s => root.querySelector(s);
   q('.ts-dhikr').textContent = m.ar;
   q('.ts-dhikr').classList.toggle('ts-long', m.ar.length > 60);
   root.classList.toggle('ts-longpage', m.ar.length > 60);
-  q('.ts-translit').textContent = S().lang === 'ar' ? (m.en || '') : '';
-  q('.ts-meaning').textContent = m.src || '';
+  q('.ts-translit').textContent = m.en || '';
+  q('.ts-meaning').textContent = [m.note, m.mean && S().lang !== 'ar' ? m.mean : '', m.src]
+    .filter(Boolean).join(' · ');
   q('.ts-count').textContent = num(m.n);
   q('.ts-of').textContent = m.goal ? L('من ', 'of ') + num(m.goal) : L('عدّ حر', 'Free count');
   q('.ts-today').textContent = L('اليوم: ', 'Today: ') + num(m.today);
   q('.ts-title').textContent = m.title;
   q('.ts-beads').innerHTML = beadsSVG(m);
+  paintShape(root, m);
   q('.ts-dots').innerHTML = m.dots > 1 && m.dots <= 40
     ? Array.from({ length: m.dots }, (_, i) => `<i class="${i === m.step ? 'on' : ''}"></i>`).join('') : '';
   root.querySelector('.ts-main').setAttribute('aria-label',
@@ -240,6 +275,10 @@ function tap(root, scr, ev) {
           total: R.steps.reduce((a, x) => a + +x[2], 0) });
         s.tas.hist.length = Math.min(s.tas.hist.length, 200); X.toast(X.T('done')); }
       X.save(); X.render(); return; }
+    if (pref.dtId) { const cfg = dtCfg();
+      const ss = cfg.sessions.find(z => z.id === pref.dtId);
+      if (ss && s.tas.solo && s.tas.solo.id === ss.id) { ss.count = s.tas.n; dtSave(cfg);
+        if (cfg.sound && window.__tasbihSound) window.__tasbihSound.play(); } }
     X.hapt(8); X.save();
     const dn = scr.querySelector('[data-n]'); if (dn) dn.textContent = num(s.tas.n);
     sync(root, scr); return;
@@ -248,7 +287,11 @@ function tap(root, scr, ev) {
   if (m.kind === 'more') { openSide(root, true); return; }
   const target = m.kind === 'adh-entry' ? m.entry
     : scr.querySelector('[data-ring],[data-stage],[data-gtap],[data-sal-count],[data-count]');
-  if (target) target.click();
+  if (target && target.hasAttribute('data-stage')) {
+    /* misbaha counts on pointerdown/up, a plain click never counted */
+    target.dispatchEvent(new PointerEvent('pointerdown', { clientX: 0, bubbles: true }));
+    target.dispatchEvent(new PointerEvent('pointerup', { clientX: 0, bubbles: true }));
+  } else if (target) target.click();
   setTimeout(() => { if (root.isConnected) sync(root, scr); }, 60);
   setTimeout(() => { if (root.isConnected) sync(root, scr); }, 350);
 }
@@ -274,7 +317,7 @@ function openSide(root, open) {
   root.querySelector('.ts-side').classList.toggle('open', open);
   root.querySelector('.ts-scrim').classList.toggle('open', open);
   root.querySelector('.ts-menu').setAttribute('aria-expanded', String(open));
-  try { sessionStorage.setItem('ts-side-open', open ? '1' : ''); } catch (e) {}
+  try { sessionStorage.setItem('ts-side-open', open ? route() : ''); } catch (e) {}
   if (open) { const f = root.querySelector('.ts-side .ts-tile,.ts-side .ts-chip');
     if (f) f.focus({ preventScroll: true }); }
 }
@@ -300,7 +343,12 @@ function buildSide(root, scr) {
   const choice = origBtns.filter(b => ['ch','ph','pk','allx','new','ed','delr']
     .some(k => k in b.dataset));
   if (choice.length) { const x = sec(L('اختيار الذكر', 'Choose dhikr'));
-    choice.forEach(b => proxy(x, b)); }
+    choice.forEach(b => { if ('pk' in b.dataset) { used.add(b);
+        const label = (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44);
+        T(x, glyphFor(label), label, () => { const carried = model(scr).n; b.click();
+          setTimeout(() => { if (s.msb) { s.msb.n = carried; X.save(); X.render(); } }, 60); },
+          { sel: b.classList.contains('on') }); }
+      else proxy(x, b); }); }
 
   /* adhkar categories — always */
   { const x = sec(L('الأذكار', 'Adhkar'));
@@ -325,37 +373,94 @@ function buildSide(root, scr) {
   }
   /* adhkar list: search + all categories (original list, proxied) */
   if (m.kind === 'adh-list') {
-    const q = scr.querySelector('[data-q]');
-    if (q) { const x = sec(L('بحث', 'Search')); x.search = q; }
-    const rows = origBtns.filter(b => b.dataset.goto === 'adhkar');
-    if (rows.length) { const x = sec(L('كل الأبواب', 'All chapters'));
-      rows.slice(0, 60).forEach(b => proxy(x, b, '📿')); }
+    const x0 = sec(L('بحث', 'Search')); x0.search = true;
+    const H = X.H || [], favs = (s.hfav || []).filter(i => H[i]);
+    if (favs.length) { const x = sec('★ ' + L('المفضلة', 'Favourites'));
+      favs.forEach(i => T(x, '★', (S().lang === 'ar' ? H[i].ar : H[i].en),
+        () => X.go('adhkar', { c: i }))); }
+    const x = sec(L('كل الأبواب', 'All chapters') + ' · ' + H.length);
+    const q = tsQuery.trim().toLowerCase();
+    H.forEach((c, i) => { if (q && !((c.ar || '') + ' ' + (c.en || '')).toLowerCase().includes(q)) return;
+      T(x, '📿', (i + 1) + ' · ' + (S().lang === 'ar' ? c.ar : c.en),
+        () => X.go('adhkar', i === 0 ? { c: 0, tod: X.meAuto ? X.meAuto() : 'm' } : { c: i })); });
+    origBtns.filter(b => b.dataset.goto === 'adhkar').forEach(b => used.add(b));
   }
 
   /* targets */
   if (['tas', 'ist', 'msb'].includes(m.kind)) {
-    const x = sec(L('الهدف', 'Target'));
-    [33, 34, 100, 500, 1000].forEach(v => x.chips.push({
+    const x = sec(L('الهدف', 'Target')); x.customTarget = true;
+    ({ tas: [33, 34, 100, 500, 1000], ist: [33, 100, 300, 1000],
+       msb: [33, 99, 100] })[m.kind].forEach(v => x.chips.push({
       label: num(v), sel: m.goal === v, fn: () => {
         if (m.kind === 'tas') { pref.target.tas = v; savePref(); }
         else if (m.kind === 'ist') { s.ist.goal = v; X.save(); }
-        else { s.msb.size = v; s.msb.n = 0; X.save(); }
+        else { s.msb.size = v; X.save(); } /* one counter: count kept */
         X.render(); } }));
     x.chips.push({ label: L('الافتراضي', 'Default'),
       sel: m.kind === 'tas' && !pref.target.tas, fn: () => {
         if (m.kind === 'tas') { delete pref.target.tas; savePref(); }
         else if (m.kind === 'ist') { s.ist.goal = 100; X.save(); }
-        else { s.msb.size = 33; s.msb.n = 0; X.save(); }
+        else { s.msb.size = 33; X.save(); }
         X.render(); } });
   }
 
+  /* shape: every existing misbaha shape + bead material, on the ONE counter.
+     Default 'string' keeps the current centred bead ring unchanged. */
+  { const x = sec(L('شكل المسبحة', 'Misbaha shape'));
+    const setShape = (sh, mat) => { s.msbShape = sh; if (mat) s.msbMat = mat; X.save();
+      if (window.__tasbihSound && window.__tasbihSound.transition) window.__tasbihSound.transition();
+      sync(root, scr); buildSide(root, scr); };
+    [['📿', L('خيط', 'Beads'), 'string', null], ['⭕', L('دائري', 'Circular'), 'ring', null],
+     ['🟡', L('ذهبي', 'Golden'), 'ring', 'gold']].forEach(([g, lb, sh, mat]) =>
+      T(x, g, lb, () => setShape(sh, mat),
+        { sel: shapeOf() === sh && (!mat || s.msbMat === mat), keep: true }));
+    if (window.MSB) window.MSB.SHAPES.forEach(z =>
+      T(x, '📿', L(z[1][0], z[1][1]), () => setShape(z[0]),
+        { sel: shapeOf() === z[0], keep: true }));
+    origBtns.filter(b => 'mskin' in b.dataset || 'mshpick' in b.dataset ||
+      'tcshape' in b.dataset).forEach(b => used.add(b)); }
+  if (window.MSB) { const x = sec(L('خامة الحبات', 'Bead material'));
+    Object.entries(window.MSB.MATS).forEach(([k, mt]) =>
+      T(x, '🟠', L(mt.l[0], mt.l[1]), () => { s.msbMat = k;
+        if (!['real', 'slide', 'ring', 'spiral'].includes(shapeOf())) s.msbShape = 'real';
+        X.save(); sync(root, scr); buildSide(root, scr); },
+        { sel: (s.msbMat || 'olive') === k, keep: true })); }
+  /* tap sound: every user-chosen click sound, previewed on choice */
+  { const x = sec(L('صوت الضغطة', 'Tap sound'));
+    const cur = window.__tasbihSound ? window.__tasbihSound.sound : 'bead';
+    [['bead','خرزة','Bead'],['tick','تيك','Tick'],['wood','خشب','Wood'],
+     ['drop','قطرة','Drop'],['chime','جرس','Chime'],['off','صامت','Off']]
+    .forEach(([k, ar, en]) => T(x, '🔔', L(ar, en), () => {
+        const open = scr.querySelector('[data-tcopen]'); if (open) open.click();
+        const b = scr.querySelector('[data-tcs="' + k + '"]'); if (b) b.click();
+        else { try { localStorage.setItem('athar-tasbih-sound-v1',
+          JSON.stringify({ sound: k })); } catch (e) {} }
+        setTimeout(() => { if (root.isConnected) buildSide(root, scr); }, 250); },
+      { sel: cur === k, keep: true }));
+    origBtns.filter(b => 'tcopen' in b.dataset || 'tcs' in b.dataset)
+      .forEach(b => used.add(b)); }
+  /* voice counting + listen & repeat (original dlbar, proxied visibly) */
+  { const dlv = origBtns.find(b => 'dlv' in b.dataset);
+    const dlr = origBtns.find(b => 'dlr' in b.dataset);
+    if (dlv || dlr) { const x = sec(L('الصوت', 'Voice'));
+      [dlv, dlr].forEach(b => { if (!b) return; used.add(b);
+        T(x, '🎙️', (b.textContent || '').replace(/\s+/g, ' ').trim(),
+          () => { b.click(); setTimeout(() => { if (root.isConnected)
+            buildSide(root, scr); }, 700); },
+          { sel: b.classList.contains('on'), keep: true }); });
+      const h = scr.querySelector('[data-dlh]');
+      if (h && h.textContent.trim()) x.notes.push(h.textContent.trim()); } }
+  /* adhkar TTS on/off (real toggle) */
+  { const tts = origBtns.find(b => 'adhkarTts' in b.dataset);
+    if (tts) { used.add(tts);
+      const x = sections[sections.length - 1];
+      T(x, '🔊', (tts.textContent || '').replace(/\s+/g, ' ').trim(),
+        () => tts.click(), { sel: tts.classList.contains('on') }); } }
+
   /* sound / vibration / display */
   { const x = sec(L('الصوت والاهتزاز والعرض', 'Sound, vibration & display'));
-    const soundBtns = origBtns.filter(b => 'tcopen' in b.dataset || 'tcs' in b.dataset ||
-      'adhkarTts' in b.dataset);
-    soundBtns.forEach(b => { proxy(x, b, '🎵'); });
-    const skin = origBtns.filter(b => 'mskin' in b.dataset || 'mshpick' in b.dataset);
-    skin.forEach(b => proxy(x, b, '⭕'));
+    origBtns.filter(b => 'dtSound' in b.dataset || 'dtHaptic' in b.dataset)
+      .forEach(b => used.add(b));
     T(x, '📳', L('الاهتزاز', 'Vibration'), () => { pref.vibe = !pref.vibe; savePref();
       if (pref.vibe && navigator.vibrate) navigator.vibrate(20); buildSide(root, scr); },
       { sel: pref.vibe, keep: true });
@@ -382,8 +487,17 @@ function buildSide(root, scr) {
       if (m.kind === 'ist' && (s.ist.day[k] || 0) > 0) { s.ist.day[k]--;
         s.ist.total = Math.max(0, s.ist.total - 1); X.tallyAdd(m.ar, -1); }
       X.save(); X.render(); });
-    const act = origBtns.filter(b => ['undo','rs','zero','shtxt','ryShare','fav',
-      'sayz','shz','cpz','tod'].some(k => k in b.dataset) &&
+    if (m.kind === 'adh-entry') T(x, '↩️', L('تراجع', 'Undo'), () => {
+      const k = todayKey(), c = X.cur.p.c, tod = X.cur.p.tod;
+      const done = { ...(((s.adDone || {})[k] || {})[c + (tod ? ':' + tod : '')] || {}) };
+      const doneIdx = Object.keys(done).map(Number).filter(j => done[j] > 0);
+      const i = doneIdx.length ? Math.max(...doneIdx) : +(m.entry && m.entry.dataset.i);
+      if ((done[i] || 0) > 0) { done[i]--; s.adDay[k] = Math.max(0, (s.adDay[k] || 0) - 1);
+        s.adTotal = Math.max(0, (s.adTotal || 0) - 1); X.tallyAdd(m.ar, -1);
+        (s.adDone[k] = s.adDone[k] || {})[c + (tod ? ':' + tod : '')] = done;
+        X.save(); X.cur.p = { c, done, tod }; X.render(); } });
+    const act = origBtns.filter(b => ['undo','rs','zero','greset','salReset','reset',
+      'shtxt','ryShare','fav','sayz','shz','cpz','tod'].some(k => k in b.dataset) &&
       (!b.closest('[data-i]') || (m.entry && b.closest('[data-i]') === m.entry)));
     act.forEach(b => proxy(x, b));
     if (m.kind === 'adh-entry') {
@@ -395,16 +509,19 @@ function buildSide(root, scr) {
         try { sessionStorage.setItem('ts-adh-idx-' + X.cur.p.c, String(i)); } catch (e) {}
         sync(root, scr); }, { keep: true });
     }
-    T(x, '📊', L('سجل اليوم', "Today's log"), () => {
-      const note = side.querySelector('.ts-log'); if (note) note.hidden = !note.hidden; },
-      { keep: true });
+    T(x, '📊', L('السجل والأوسمة', 'History & badges'), () => {
+      tsPanel = tsPanel === 'hist' ? '' : 'hist'; buildSide(root, scr); },
+      { sel: tsPanel === 'hist', keep: true });
+    T(x, '✏️', L('جلسة مخصّصة', 'Custom session'), () => {
+      tsPanel = tsPanel === 'dt' ? '' : 'dt'; buildSide(root, scr); },
+      { sel: tsPanel === 'dt', keep: true });
     T(x, '🎯', L('هدف يومي', 'Daily goal'), () => {
       const el = side.querySelector('[data-ts-targets]');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       else X.go('dhikr', { t: 'ist' }); }, { keep: true });
-    const custom = origBtns.find(b => 'new' in b.dataset);
-    if (!custom) T(x, '✏️', L('ذكر مخصص', 'Custom dhikr'),
-      () => X.go('dhikr', { t: 'tas' }));
+    origBtns.filter(b => 'dtNew' in b.dataset).forEach(b => used.add(b));
+    T(x, '🏠', L('اليوم', 'Today'), () => X.go('today', {}));
+    T(x, '↩️', L('رجوع', 'Back'), () => { if (X.back) X.back(); else X.go('today', {}); });
     T(x, '⚙️', L('الإعدادات', 'Settings'), () => X.go('settings', {}));
     T(x, '🗔', L('العرض الكامل', 'Full view'), () => {
       scr.dataset.ts = 'off'; document.body.classList.remove('ts-simple-on');
@@ -413,30 +530,99 @@ function buildSide(root, scr) {
 
   /* everything else original (more grid, wird, gift/calm/walk, dtouch, dlbar…) */
   const rest = origBtns.filter(b => !used.has(b) &&
-    !['sz','g'].some(k => k in b.dataset) && b.dataset.goto !== 'adhkar' &&
+    !['sz','g','salTarget','ring','stage','gtap','salCount','count','back',
+      'sbTrigger'].some(k => k in b.dataset) && b.dataset.goto !== 'adhkar' &&
     (b.textContent || '').trim().length > 0);
   if (rest.length) { const x = sec(L('المزيد', 'More'));
-    rest.slice(0, 36).forEach(b => proxy(x, b)); }
-  const goalBtns = origBtns.filter(b => 'sz' in b.dataset || 'g' in b.dataset);
+    rest.forEach(b => proxy(x, b)); }
+  const goalBtns = origBtns.filter(b => 'sz' in b.dataset || 'g' in b.dataset ||
+    'salTarget' in b.dataset);
   if (goalBtns.length && !['tas','ist','msb'].includes(m.kind)) {
-    const x = sec(L('الهدف', 'Target')); goalBtns.forEach(b => proxy(x, b, '🎯')); }
+    const x = sec(L('الهدف', 'Target'));
+    goalBtns.forEach(b => { used.add(b); x.chips.push({
+      label: (b.textContent || '').replace(/\s+/g, ' ').trim(),
+      sel: b.classList.contains('on'), fn: () => b.click() }); }); }
+
+  /* history panel: 7 days, lifetime, rounds, finished routines, record, badges */
+  let panelHTML = '';
+  if (tsPanel === 'hist') {
+    const k = todayKey();
+    const days = [...Array(7)].map((_, i) => { const d = new Date();
+      d.setDate(d.getDate() - 6 + i); return (s.tasDay || {})[X.dayKey(d)] || 0; });
+    const mx = Math.max(1, ...days);
+    const rec = Object.entries(s.dtally || {})
+      .sort((a, b) => (b[1].day[k] || 0) - (a[1].day[k] || 0)).slice(0, 12)
+      .map(([kk, e]) => esc(e.ar.slice(0, 42)) + ' — ' + L('اليوم', 'today') + ' ' +
+        num(e.day[k] || 0) + ' · ' + L('الإجمالي', 'total') + ' ' + num(e.total)).join('\n');
+    const bt = X.bdTotals ? X.bdTotals() : {};
+    panelHTML = `<div class="ts-panel"><b>${L('السجل والأوسمة', 'History & badges')}</b>\n` +
+      L('اليوم', 'Today') + ': ' + num(m.today) + ' · ' +
+      L('الاستغفار مدى الحياة', 'Lifetime istighfar') + ': ' + num(s.ist.total || 0) + '\n' +
+      L('المسبحة: الدورة', 'Misbaha round') + ' ' +
+      num(Math.floor(Math.max(0, ((s.msb || {}).n || 0) - 1) / ((s.msb || {}).size || 33)) +
+        (((s.msb || {}).n) ? 1 : 0)) + ' · ' + L('الإجمالي', 'total') + ' ' +
+      num((s.msb || {}).total || 0) + '\n' +
+      L('الذهبية: الدورات', 'Golden rounds') + ' ' + num((s.gb || {}).rounds || 0) +
+      ' · ' + L('الإجمالي', 'total') + ' ' + num((s.gb || {}).total || 0) + '\n' +
+      L('الأوسمة — كل الأذكار', 'Badges — all dhikr') + ': ' + num(bt.all || 0) +
+      ' · ' + L('التسبيح', 'Tasbih') + ' ' + num(bt.tas || 0) + ' · ' +
+      L('الصلاة على النبي ﷺ', 'Salawat') + ' ' + num(bt.sal || 0) +
+      `<div class="ts-bars">${days.map(n =>
+        `<i style="height:${Math.max(8, n / mx * 100)}%" title="${n}"></i>`).join('')}</div>` +
+      L('آخر ٧ أيام (تسبيح)', 'Last 7 days (tasbih)') + ': ' + days.join(' · ') + '\n' +
+      ((s.tas.hist || []).slice(0, 5).map(h => esc(h.n) + ' · ' + num(h.total) + ' · ' +
+        new Date(h.at).toLocaleString()).join('\n') ||
+        L('لا ورد مكتمل بعد', 'No finished routine yet')) + '\n—\n' +
+      (rec || L('سيظهر هنا عدد كل ذكر تقوله', 'Each dhikr you count appears here')) +
+      `</div>`;
+  }
+  if (tsPanel === 'dt') {
+    const cfg = dtCfg();
+    const cat = [...(X.DHIKR || []).map(d => [d[0], d[1]]),
+      ...(X.PHRASES || []).map(ph => [ph.ar, ph.title_en || ph.translit || ''])];
+    panelHTML = `<div class="ts-panel ts-form"><b>${L('لمسة الذكر · جلسات مخصّصة',
+      'Dhikr Touch · Custom Sessions')}</b>\n` +
+      cfg.sessions.map(ss => `<button type="button" class="ts-chip ${cfg.activeId === ss.id ? 'sel' : ''}"
+        data-ts-dtsel="${esc(ss.id)}">${esc(ss.name)} · ${num(ss.count)}/${num(ss.target)}</button>
+        <button type="button" class="ts-chip" data-ts-dtdel="${esc(ss.id)}">✕</button>`).join(' ') +
+      `<input data-ts-dtname maxlength="48" placeholder="${L('اسم الجلسة', 'Session name')}"
+         value="${esc(tsForm ? tsForm.name : '')}">
+       <select data-ts-dtcat>${cat.map((c, i) =>
+         `<option value="${i}">${esc(c[0].slice(0, 54))}</option>`).join('')}</select>
+       <input data-ts-dtown maxlength="300" dir="auto"
+         placeholder="${L('أو نصك الخاص…', 'Or your own text…')}">
+       <input data-ts-dttarget type="number" min="1" max="9999" value="33"
+         aria-label="${L('العدد المستهدف', 'Target count')}">
+       <button type="button" class="ts-chip" data-ts-dtsave>${L('حفظ وتطبيق على العدّاد',
+         'Save & apply to counter')}</button>
+       <button type="button" class="ts-chip" data-ts-dtsound>${L('الصوت', 'Sound')}: ${
+         cfg.sound ? L('مفعّل', 'On') : L('متوقف', 'Off')}</button>
+       <button type="button" class="ts-chip" data-ts-dthaptic>${L('الاهتزاز', 'Haptic')}: ${
+         cfg.haptic ? L('مفعّل', 'On') : L('متوقف', 'Off')}</button></div>`;
+    tsCat = cat;
+  }
 
   /* history / tally text from the original page */
-  const logText = eng([...scr.querySelectorAll('.card')]
+  const logText = [...scr.querySelectorAll('.card')]
     .filter(c => !c.closest('.tsimple') && c.querySelector('[data-n],[data-ring]') == null)
     .map(c => (c.innerText || '').replace(/\n{2,}/g, '\n').trim())
-    .filter(t => t.length > 8).slice(0, 4).join('\n—\n'));
+    .filter(t => t.length > 8).slice(0, 4).join('\n—\n');
 
   side.innerHTML = `<h2>${L('كل الخصائص', 'All features')}</h2>
     <p class="ts-sub">${L('الصفحة نظيفة: الذكر والعدّاد في المنتصف، والضغط في أي مكان يعدّ. كل الخصائص هنا.',
       'The page stays clean: dhikr and counter centred, tap anywhere to count. Every feature is here.')}</p>` +
     sections.map((x, si) => `<div class="ts-sec" ${x.chips.length ? 'data-ts-targets' : ''}>${esc(x.title)}</div>` +
-      (x.search ? `<input class="ts-search" type="search" data-ts-search placeholder="${L('ابحث في الأذكار', 'Search adhkar')}">` : '') +
+      (x.search ? `<input class="ts-search" type="search" data-ts-search value="${esc(tsQuery)}" placeholder="${L('ابحث في الأذكار', 'Search adhkar')}">` : '') +
       (x.tiles.length ? `<div class="ts-grid">${x.tiles.map((t, ti) =>
         `<button type="button" class="ts-tile ${t.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-t="${ti}">${tileHTML(t.glyph, t.label)}</button>`).join('')}</div>` : '') +
       (x.chips.length ? `<div class="ts-row">${x.chips.map((c, ci) =>
-        `<button type="button" class="ts-chip ${c.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-c="${ci}">${esc(eng(c.label))}</button>`).join('')}</div>` : '')
-    ).join('') +
+        `<button type="button" class="ts-chip ${c.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-c="${ci}">${esc(c.label)}</button>`).join('')}</div>` : '') +
+      (x.customTarget ? `<div class="ts-row" style="margin-top:8px">
+        <input class="ts-search" style="width:110px" type="number" min="1" max="9999"
+          data-ts-ctarget placeholder="${L('هدف مخصص', 'Custom')}" aria-label="${L('هدف مخصص', 'Custom target')}">
+        <button type="button" class="ts-chip" data-ts-ctapply>${L('تطبيق', 'Apply')}</button></div>` : '') +
+      (x.notes && x.notes.length ? `<p class="ts-note">${esc(x.notes.join(' '))}</p>` : '')
+    ).join('') + panelHTML +
     (logText ? `<p class="ts-note ts-log" hidden>${esc(logText)}</p>` : '') +
     `<p class="ts-note">${L('اليوم: ', 'Today: ')}${num(m.today)} · ${L('كل خصائص المسبحة والأذكار والذكر الحالية محفوظة هنا، والعرض الكامل يعيد الصفحة الأصلية كما هي.',
       "All current tasbih, adhkar and dhikr features are kept here; Full view restores the original page exactly.")}</p>`;
@@ -446,11 +632,42 @@ function buildSide(root, scr) {
     if (!item) return; if (!item.keep) openSide(root, false);
     item.fn(); };
   const search = side.querySelector('[data-ts-search]');
-  if (search) search.oninput = () => { const q = scr.querySelector('[data-q]');
-    if (q) { q.value = search.value; q.dispatchEvent(new Event('input', { bubbles: true }));
-      setTimeout(() => { if (root.isConnected) { buildSide(root, scr);
-        const ns = side.querySelector('[data-ts-search]');
-        if (ns) { ns.value = search.value; ns.focus(); } } }, 120); } };
+  if (search) search.oninput = () => { tsQuery = search.value;
+    clearTimeout(search._t); search._t = setTimeout(() => { if (!root.isConnected) return;
+      buildSide(root, scr); const ns = side.querySelector('[data-ts-search]');
+      if (ns) { ns.focus(); ns.setSelectionRange(ns.value.length, ns.value.length); } }, 160); };
+  const ctApply = side.querySelector('[data-ts-ctapply]');
+  if (ctApply) ctApply.onclick = () => {
+    const v = Math.max(1, Math.min(9999,
+      parseInt(side.querySelector('[data-ts-ctarget]').value) || 0)); if (!v) return;
+    if (m.kind === 'tas') { pref.target.tas = v; savePref(); }
+    else if (m.kind === 'ist') { s.ist.goal = v; X.save(); }
+    else if (m.kind === 'msb') { s.msb.size = v; X.save(); }
+    X.render(); };
+  side.querySelectorAll('[data-ts-dtsel],[data-ts-dtdel],[data-ts-dtsave],' +
+    '[data-ts-dtsound],[data-ts-dthaptic]').forEach(b => b.onclick = () => {
+    const cfg = dtCfg();
+    if (b.dataset.tsDtsound != null) { cfg.sound = !cfg.sound; dtSave(cfg); buildSide(root, scr); return; }
+    if (b.dataset.tsDthaptic != null) { cfg.haptic = !cfg.haptic; dtSave(cfg); buildSide(root, scr); return; }
+    if (b.dataset.tsDtdel) { cfg.sessions = cfg.sessions.filter(z => z.id !== b.dataset.tsDtdel);
+      if (cfg.activeId === b.dataset.tsDtdel) cfg.activeId = '';
+      dtSave(cfg); buildSide(root, scr); return; }
+    let sess = cfg.sessions.find(z => z.id === b.dataset.tsDtsel);
+    if (b.dataset.tsDtsave != null) {
+      const catEl = side.querySelector('[data-ts-dtcat]');
+      const cat = tsCat;
+      const own = side.querySelector('[data-ts-dtown]').value.trim();
+      const picked = cat[+catEl.value] || ['', ''];
+      sess = { id: 'dt' + Date.now(), name: side.querySelector('[data-ts-dtname]').value.trim() ||
+          (own || picked[0]).slice(0, 32), ar: own || picked[0], en: own ? '' : picked[1],
+        src: '', target: Math.max(1, Math.min(9999,
+          parseInt(side.querySelector('[data-ts-dttarget]').value) || 33)), count: 0 };
+      if (!sess.ar) return; cfg.sessions.push(sess); }
+    if (!sess) return;
+    cfg.activeId = sess.id; dtSave(cfg); pref.dtId = sess.id; savePref();
+    s.tas.solo = { n: sess.name, id: sess.id, steps: [[sess.ar, sess.en || '', sess.target]] };
+    s.tas.chain = X.allRout().length - 1; s.tas.step = 0; s.tas.n = sess.count || 0;
+    delete pref.target.tas; savePref(); X.save(); X.go('tasbih', {}); });
 }
 
 function transform(scr) {
@@ -464,7 +681,7 @@ function transform(scr) {
     <main class="ts-main" role="button" tabindex="0">
       <div class="ts-text"><div class="ts-dhikr" dir="rtl" lang="ar"></div>
       <div class="ts-translit"></div><div class="ts-meaning"></div></div>
-      <div class="ts-ringwrap"><svg class="ts-ring" viewBox="0 0 300 300" aria-hidden="true">
+      <div class="ts-ringwrap"><canvas class="ts-canvas" aria-hidden="true"></canvas><svg class="ts-ring" viewBox="0 0 300 300" aria-hidden="true">
         <defs><radialGradient id="tsbg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".65" stop-color="#e8c268"/><stop offset="1" stop-color="#b8862a"/></radialGradient>
         <radialGradient id="tsbd"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#8fb0e8" stop-opacity=".35"/></radialGradient></defs>
         <circle cx="150" cy="150" r="128" fill="none" stroke="#ffffff1c" stroke-width="1.5"/>
@@ -486,6 +703,21 @@ function transform(scr) {
   root.addEventListener('pointerup', e => {
     if (e.target.closest('.ts-menu,.ts-side,.ts-scrim')) return;
     if (root.querySelector('.ts-side').classList.contains('open')) return;
+    if (downAt && Math.abs(e.clientX - downAt[0]) > 60 &&
+        Math.abs(e.clientY - downAt[1]) < 60) { /* swipe: next / previous dhikr */
+      const dir = e.clientX < downAt[0] ? 1 : -1, m = root._m || model(scr), s = S();
+      if (m.kind === 'tas') { const R = m.routine;
+        s.tas.step = (s.tas.step + dir + R.steps.length) % R.steps.length;
+        s.tas.n = 0; X.save(); X.render(); }
+      else if (m.kind === 'adh-entry') { const i = Math.max(0,
+          Math.min(m.entries.length - 1, m.idx + dir));
+        try { sessionStorage.setItem('ts-adh-idx-' + X.cur.p.c, String(i)); } catch (err) {}
+        sync(root, scr); }
+      else { const btns = [...scr.querySelectorAll('[data-pk],[data-ph],[data-gi]')];
+        const cur = btns.findIndex(b => b.classList.contains('on'));
+        if (btns.length && cur >= 0)
+          btns[(cur + dir + btns.length) % btns.length].click(); }
+      return; }
     if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 14) return;
     tap(root, scr, e); });
   root.querySelector('.ts-main').addEventListener('keydown', e => {
@@ -495,7 +727,7 @@ function transform(scr) {
   root.querySelector('.ts-scrim').addEventListener('click', () => openSide(root, false));
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape') openSide(root, false); });
-  try { if (sessionStorage.getItem('ts-side-open') === '1') openSide(root, true); } catch (e) {}
+  try { if (sessionStorage.getItem('ts-side-open') === route()) openSide(root, true); } catch (e) {}
 }
 
 let queued = false;
@@ -510,7 +742,7 @@ const run = () => { queued = false;
 new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
   .observe(document.getElementById('app'), { childList: true, subtree: true });
 run();
-window.__tasbihSimple = { version: '3.99.22' };
+window.__tasbihSimple = { version: '3.99.23' };
 };
 boot();
 })();
