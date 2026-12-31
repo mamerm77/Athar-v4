@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.97.0', APP_CACHE=window.ATHAR_CACHE='v302', APP_BUILD='236', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.98.0', APP_CACHE=window.ATHAR_CACHE='v303', APP_BUILD='236', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -6040,7 +6040,7 @@ function icsMonth(off=0){ const b=new Date(); b.setMonth(b.getMonth()+off); cons
 function addAlarmPreset(kind){ S.rems=S.rems||[]; const id=Date.now().toString(36); if(kind==='fajr') S.rems.push({id,t:L('استيقظ لصلاة الفجر','Wake up for Fajr'),ref:'fajr',dir:'before',min:20,days:'all',on:true}); else S.rems.push({id,t:L('الجمعة: استعد لصلاة الجمعة واقرأ الكهف','Friday: get ready for Jumu‘ah and read Al-Kahf'),ref:'dhuhr',dir:'before',min:45,days:'fri',on:true}); save(); try{ scheduleAlerts(); }catch(e){} toast(L('أُضيف التنبيه','Alarm added')); }
 /* ── Phase 6: voluntary prayers and statistics ── */
 
-SCREENS["nafl"]=lazyScreen("chunk-plans.js","nafl");
+SCREENS["nafl"]=lazyScreen("nawafil.js","nafl");
 SCREENS.stats=el=>{ const P=['fajr','dhuhr','asr','maghrib','isha'], y=new Date().getFullYear(), M=[...Array(12)].map((_,m)=>{ const n=new Date(y,m+1,0).getDate(); let c=0,t=0; for(let d=1;d<=n;d++){ const k=dayKey(new Date(y,m,d,12)); if(k>dayKey()) break; t+=5; c+=P.filter(p=>(S.trk[k]||{})[p]).length; } return [m,c,t]; });
   const all=M.reduce((a,x)=>a+x[1],0), nf=Object.values(S.nafl||{}).reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0), max=Math.max(1,...M.map(x=>x[2]));
   el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('إحصاءاتي','My statistics'),String(y))}
