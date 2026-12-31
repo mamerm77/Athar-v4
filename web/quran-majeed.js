@@ -378,7 +378,7 @@ function open(ctx,at){
   const topHTML=n=>{ const su=st.list[n-1]; if(!su) return '';
     const same=latin(su.en)===latin(su.mean);
     const prev=st.list[n-2], join=cont()&&n>1&&prev&&typeof secOf==='function'&&secOf(n-1);
-    const showJuz=!join||juzForPosition(n,1)!==juzForPosition(n-1,prev.count);
+    const showJuz=!(cont()&&n>1&&prev&&juzForPosition(n,1)===juzForPosition(n-1,prev.count));
     return `${showJuz?`<div class="qjz"><i></i><span>${esc(T('juz',{n:N(juzForPosition(n,1))}))}</span><i></i></div>`:''}
       <h1 class="qsn" lang="ar" dir="rtl">${esc(su.ar)}</h1><p class="qen"${document.documentElement.lang==='ar'?' hidden':''}>${esc(su.en)}${same?'':` · ${esc(su.mean)}`}</p><p class="qmeta">${esc(T('ayahs',{n:N(su.count)}))} · ${esc(T(su.type==='d'?'d':'k'))}</p>`; };
   function renderTop(){ $('[data-top]').innerHTML=cont()&&!st.loading&&!st.error?'':topHTML(st.surah); }
