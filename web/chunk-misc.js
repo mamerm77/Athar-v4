@@ -207,15 +207,40 @@ SCREENS.rhythm=el=>{ const days=[...Array(14)].map((_,i)=>{ const d=new Date(); 
   const rows=[['rh_pages',k=>((S.pread||{})[k]||[]).length],['rh_ist',k=>S.ist.day[k]||0],['tas',k=>(S.tas&&S.tas.log||{})[k]||0]];
   el.innerHTML=`<div class="scr">${title(TV('rh_title'))}${rows.map(([k,f])=>{ const v=days.map(f), mx=Math.max(1,...v); return `<div class="card"><div class="between"><b>${k==='tas'?T('tasbih')||'Tasbih':TV(k)}</b><span class="note">${num(v.reduce((a,b)=>a+b,0))}</span></div><div dir="ltr" role="img" aria-label="${esc(v.join(', '))}" style="display:flex;align-items:flex-end;gap:4px;height:80px;margin-top:8px">${v.map((x,i)=>`<div style="flex:1;height:${x?Math.max(6,x/mx*100):3}%;border-radius:6px 6px 2px 2px;background:${x?'var(--accent)':'var(--line)'};opacity:${i===13?1:.75}"></div>`).join('')}</div></div>`; }).join('')}
    <div dir="ltr" class="between note"><span>${new Date(days[0]).toLocaleDateString(LOC(),{day:'numeric',month:'short'})}</span><span>${new Date(days[13]).toLocaleDateString(LOC(),{day:'numeric',month:'short'})}</span></div><p class="note" style="margin-top:10px">${TV('rh_note')}</p></div>`; };
-SCREENS.kids=el=>{ const K=S.kd=S.kd||{lim:3}, has=!!K.h;
-  el.innerHTML=`<div class="scr">${title(TV('kd_t'))}<p style="line-height:1.6;margin:0 4px 10px">${TV('kd_about')}</p><div class="card note">${TV('kd_safe')}</div>
+SCREENS.kids=el=>{ const K=S.kd=S.kd||{lim:3}, has=!!K.h, grown=!!el._grown;
+  const ST=(window.ATHAR_KW&&window.ATHAR_KW.ST)||[];
+  if(!ST.length&&!el._kwLoad){ el._kwLoad=1; loadScript('kids-world.js').then(()=>{ if(el.isConnected&&cur.r==='kids') render(); }).catch(()=>{}); }
+  const stories=ST.length?`<div class="eyebrow" style="margin:4px 4px 8px">${L('قصص من القرآن','Stories from the Qur’an')}</div>
+   <div class="grid2" style="margin-bottom:12px">${ST.map(x=>`<button type="button" class="card tap" data-goto="kidw" data-p='{"st":"${x.id}"}' data-kstory="${x.id}" style="margin:0;min-height:72px;text-align:start;background:linear-gradient(135deg,${x.c[1]},${x.c[0]});color:#241C0F"><b style="font-size:16px">${esc(L(x.t[0],x.t[1]))}</b><span class="note" style="display:block;color:#3A2A12">${L('سورة','Surah')} ${num(x.ref[0])}</span></button>`).join('')}</div>`
+   :`<button type="button" class="btn w" data-goto="kidw" style="margin-bottom:12px;min-height:52px">${L('عالم الأطفال: قصص وألعاب وفيديو','Kids’ world: stories, games and videos')}</button>`;
+  const grownHTML=grown?`<div data-grown>
    <div class="card" data-kids-profile><b>${L('ملفات الأطفال (محلي فقط، بلا دردشة أو مشاركة)','Child profiles (local only, no chat/sharing)')}</b><div class="chips" style="margin-top:8px">${(K.profiles||[{id:'c1',n:L('طفل ١','Child 1')},{id:'c2',n:L('طفل ٢','Child 2')}]).map(p=>`<button type="button" class="chip ${(K.curProfile||'c1')===p.id?'on':''}" data-kp="${p.id}" style="min-height:44px">${esc(p.n)}</button>`).join('')}</div></div>
-   <div class="card" data-juz-quest><b>${L('رحلة جزء عمّ (محلي)','Juz Amma quest (local)')}</b><p class="note" style="margin-top:4px">${L('تقدّم محفوظ لكل طفل على هذا الجهاز فقط.','Progress saved per child on this device only.')}</p><div class="note" style="margin-top:6px">${num((K.juzDone&&K.juzDone[K.curProfile||'c1'])||0)} / ${num(37)} ${L('سورة','surahs')}</div></div>
-   <div class="card"><b>${L('أدلة الوضوء والصلاة (مسودة)','Wudu & Salah step guides (draft)')}</b><div class="chips" style="margin-top:8px"><button type="button" class="chip" data-kids-guide="wudu" data-goto="learn" style="min-height:44px">${L('خطوات الوضوء','Wudu steps')}</button><button type="button" class="chip" data-kids-guide="salah" data-goto="rakah" style="min-height:44px">${L('خطوات الصلاة','Salah steps')}</button></div></div>
    <div class="card">${!window.crypto?.subtle?`<p>${TV('kd_nocrypto')}</p>`:`<label class="eyebrow">${TV(has?'kd_change':'kd_pin1')}</label><input class="field" data-p1 inputmode="numeric" maxlength="4" type="password" dir="ltr" style="letter-spacing:8px;margin:6px 0 8px"><label class="eyebrow">${TV('kd_pin2')}</label><input class="field" data-p2 inputmode="numeric" maxlength="4" type="password" dir="ltr" style="letter-spacing:8px;margin:6px 0 8px">
    <div class="eyebrow" style="margin:6px 0">${TV('kd_lim')}</div><div class="chips">${[1,2,3,6].map(n=>`<button class="chip ${K.lim===n?'on':''}" data-lim="${n}">${FX('kd_lim_n',{n:num(n)})}</button>`).join('')}</div>
-   <button class="btn s2 w" data-sv style="margin-top:8px">${TV('kd_save')}</button>${has?`<button class="btn w" data-go style="margin-top:8px">${TV('kd_go')}</button>`:''}<p class="note" style="margin-top:8px">${TV('kd_forgot_note')}</p>`}</div></div>`;
-  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.kp){ K.curProfile=b.dataset.kp; save(); return render(); } if(b.dataset.lim){ K.lim=+b.dataset.lim; save(); return render(); }
+   <button class="btn s2 w" data-sv style="margin-top:8px">${TV('kd_save')}</button>
+   <button class="btn w" data-go style="margin-top:8px">${TV('kd_go')}</button>
+   ${has?'':`<p class="note" style="margin-top:8px">${L('لا رمز بعد: يمكن البدء الآن، والخروج من وضع الأطفال سيطلب سؤال حساب للكبار. عيّن رمزًا هنا إن أردت الخروج برمز بدلًا من ذلك.','No PIN yet: you can start now, and leaving kids mode will ask a grown-up maths question. Set a PIN here if you would rather leave with a PIN.')}</p>`}
+   <p class="note" style="margin-top:8px">${TV('kd_forgot_note')}</p>`}</div></div>`
+   :`<button type="button" class="btn s2 w" data-grown-open style="min-height:52px;margin-top:4px">${L('للكبار','For grown-ups')}</button>`;
+  el.innerHTML=`<div class="scr">${title(TV('kd_t'))}
+   ${stories}
+   <p style="line-height:1.6;margin:0 4px 10px">${TV('kd_about')}</p><div class="card note">${TV('kd_safe')}</div>
+   <div class="card" data-juz-quest><b>${L('رحلة جزء عمّ (محلي)','Juz Amma quest (local)')}</b><p class="note" style="margin-top:4px">${L('تقدّم محفوظ لكل طفل على هذا الجهاز فقط.','Progress saved per child on this device only.')}</p><div class="note" style="margin-top:6px">${num((K.juzDone&&K.juzDone[K.curProfile||'c1'])||0)} / ${num(37)} ${L('سورة','surahs')}</div></div>
+   <div class="card"><b>${L('أدلة الوضوء والصلاة (مسودة)','Wudu & Salah step guides (draft)')}</b><div class="chips" style="margin-top:8px"><button type="button" class="chip" data-kids-guide="wudu" data-goto="learn" style="min-height:44px">${L('خطوات الوضوء','Wudu steps')}</button><button type="button" class="chip" data-kids-guide="salah" data-goto="rakah" style="min-height:44px">${L('خطوات الصلاة','Salah steps')}</button></div></div>
+   ${grownHTML}</div>`;
+  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
+    if('grownOpen' in b.dataset){ /* PIN if one is set, otherwise the grown-up maths gate */
+      if(has){ const w=sheet(TV('kd_pin_t'),`<input class="field" data-pin inputmode="numeric" maxlength="4" type="password" dir="ltr" style="letter-spacing:10px;font-size:22px;text-align:center"><p class="note" data-er style="min-height:1.2em;margin:6px 0"></p><button class="btn w" data-ok style="min-height:48px">${L('فتح','Open')}</button>`);
+        w.addEventListener('click',async ev=>{ if(!ev.target.closest('[data-ok]')) return;
+          if((await kdHash($('[data-pin]',w).value,K.s))===K.h){ el._grown=true; w.close(); render(); }
+          else $('[data-er]',w).textContent=TV('kd_pin_wrong'); }); }
+      else { const a=6+Math.floor(Math.random()*7), b2=3+Math.floor(Math.random()*6);
+        const w=sheet(L('هذا الباب للكبار','This door is for grown-ups'),`<p style="font-size:18px;margin:0 0 10px">${FX('kd_gate',{a:num(a),b:num(b2)})}</p><input class="field" data-ga inputmode="numeric" dir="ltr"><p class="note" data-er style="min-height:1.2em;margin:6px 0"></p><button class="btn w" data-ok style="min-height:48px">${L('فتح','Open')}</button>`);
+        w.addEventListener('click',ev=>{ if(!ev.target.closest('[data-ok]')) return;
+          if(+$('[data-ga]',w).value===a*b2){ el._grown=true; w.close(); render(); }
+          else $('[data-er]',w).textContent=TV('kd_gate_bad'); }); }
+      return; }
+    if(b.dataset.kp){ K.curProfile=b.dataset.kp; save(); return render(); } if(b.dataset.lim){ K.lim=+b.dataset.lim; save(); return render(); }
     if('sv' in b.dataset){ const a=$('[data-p1]',el).value, c=$('[data-p2]',el).value; if(!/^\d{4}$/.test(a)||a!==c) return toast(TV('kd_pinbad')); K.s=Math.random().toString(36).slice(2); K.h=await kdHash(a,K.s); save(); toast(TV('kd_save')+' ✓'); return render(); }
     if('go' in b.dataset){ S.kids=true; S.kdDay={d:dayKey(),n:0}; save(); hist.length=0; go('stories',{}); toast(TV('kd_on')); } }; };
 SCREENS.fitr=el=>{ const F=S.fitr=S.fitr||{n:1,amt:'',days:1,famt:'',cur:''}; const v=(window.QURAN_DATA||[])[1]?.[4]?.[183];
