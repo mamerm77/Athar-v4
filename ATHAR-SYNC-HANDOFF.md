@@ -2,10 +2,9 @@
 
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
-- **Canonical `main` commit**: `315949e3d94c58f66efddfab7674b3d5189ca31e`
-- **Canonical `main` version**: `3.21.0` (Brief 108 merged)
-- **Canonical `main` SW cache**: `athar-v4-shell-v86` / `athar-v4-runtime-v86`
-- **Branch target**: Brief 107 Quran gestures (3.20.0 / v85)
+- **Canonical `main`**: always the tip of `origin/main`; read the version from `APP_VER` and `APP_CACHE` in `web/app.js`, never from this file.
+- **Last checked** (2027-01-01): `ff322dd1`, `3.99.28` / `v331`.
+- **Waiting for the owner's review**: `claude/307-majeed-fixes-ui`, `3.99.29` / `v332`, base `ff322dd1`. Take the next number after it.
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Claude Brief 137 — MERGED into `main` (2026-12-24, `3.38.3` / `v112`)

@@ -24,7 +24,7 @@ en:{ title:'Quran Majeed', tag:'The Noble Reading', close:'Close Quran Majeed', 
   tjOn:'Tajweed colours: On', tjOff:'Tajweed colours: Off',
   slpOff:'Sleep timer: Off', slpMin:'Sleep timer: {n} min', slpDone:'Sleep timer: recitation paused',
   study:'Ayah tafsir & actions', mush:'Switch mushaf', mem:'Memorise range', memOn:'Looping {a}–{b} ({n}×)', memOff:'Range loop off',
-  page:'Page {p}',
+  page:'Page {p}', tjErr:'Tajweed colours could not be loaded. Check your connection and try again.', spd:'Recitation speed', mFrom:'From ayah', mTo:'To ayah', mRep:'Repeat each', mGo:'Start',
   r0:'Murattal · Egypt', r1:'Murattal · Kuwait', r2:'Murattal · Makkah', r3:'Murattal · Egypt' },
 ar:{ title:'القرآن المجيد', tag:'التلاوة الكريمة', close:'إغلاق القرآن المجيد', juz:'الجزء {n}', juzL:'الجزء', juzSub:'{s} · {r}', rec:'القارئ', sur:'السورة',
   search:'ابحث عن سورة', nomatch:'لا نتائج', ayahs:'{n} آية', k:'مكية', d:'مدنية', loading:'جارٍ تحميل السورة…',
@@ -43,7 +43,7 @@ ar:{ title:'القرآن المجيد', tag:'التلاوة الكريمة', clo
   tjOn:'ألوان التجويد: تعمل', tjOff:'ألوان التجويد: متوقفة',
   slpOff:'مؤقت النوم: متوقف', slpMin:'مؤقت النوم: {n} دقيقة', slpDone:'مؤقت النوم: توقفت التلاوة',
   study:'تفسير وخيارات الآية', mush:'تبديل المصحف', mem:'حفظ مقطع (أ–ب)', memOn:'تكرار {a}–{b} ({n}×)', memOff:'توقف تكرار المقطع',
-  page:'صفحة {p}',
+  page:'صفحة {p}', tjErr:'تعذّر تحميل ألوان التجويد. تحقق من الاتصال وحاول مرة أخرى.', spd:'سرعة التلاوة', mFrom:'من الآية', mTo:'إلى الآية', mRep:'تكرار كل آية', mGo:'ابدأ',
   r0:'مرتّل · مصر', r1:'مرتّل · الكويت', r2:'مرتّل · مكة المكرمة', r3:'مرتّل · مصر' },
 ur:{ title:'قرآنِ مجید', tag:'باوقار تلاوت', close:'قرآنِ مجید بند کریں', juz:'پارہ {n}', juzL:'پارہ', juzSub:'{s} · {r}', rec:'قاری', sur:'سورت',
   search:'سورت تلاش کریں', nomatch:'کچھ نہیں ملا', ayahs:'{n} آیات', k:'مکی', d:'مدنی', loading:'سورت لوڈ ہو رہی ہے…',
@@ -57,6 +57,12 @@ ur:{ title:'قرآنِ مجید', tag:'باوقار تلاوت', close:'قرآن
   repOffT:'دہرانا بند', repAyahT:'یہ آیت دہرائی جا رہی ہے', repSurahT:'سورت دہرائی جا رہی ہے',
   listErr:'سورتوں کی فہرست لوڈ نہیں ہو سکی۔ صفحہ دوبارہ لوڈ کریں۔', audErr:(window.__ATHAR_ONCLAUDE?'Recitation plays in the installed ATHAR app (phone and Windows); the claude.ai page blocks audio from outside sites.':'تلاوت لوڈ نہیں ہو سکی۔ کنکشن دیکھ کر دوبارہ کوشش کریں۔'),
   noAud:'اس آیت کی تلاوت دستیاب نہیں۔', startErr:'تلاوت شروع نہیں ہو سکی۔ دوبارہ چلانے کے لیے دبائیں۔', trLang:'صحیح انٹرنیشنل (انگریزی)', bms:'نشانات', bmNone:'ابھی کوئی نشان نہیں۔',
+  layFlow:'ترتیب: مسلسل', layVerses:'ترتیب: آیت بہ آیت', layFocus:'ترتیب: ایک ایک آیت',
+  lh0:'سطروں کا فاصلہ: کم', lh1:'سطروں کا فاصلہ: معمول', lh2:'سطروں کا فاصلہ: زیادہ',
+  tjOn:'تجوید کے رنگ: چالو', tjOff:'تجوید کے رنگ: بند', tjErr:'تجوید کے رنگ لوڈ نہیں ہو سکے۔ کنکشن دیکھ کر دوبارہ کوشش کریں۔',
+  slpOff:'سونے کا ٹائمر: بند', slpMin:'سونے کا ٹائمر: {n} منٹ', slpDone:'سونے کا ٹائمر: تلاوت روک دی گئی',
+  study:'آیت کی تفسیر اور اختیارات', mush:'مصحف بدلیں', mem:'حصہ یاد کریں', memOn:'{a}–{b} دہرائی جا رہی ہے ({n}×)', memOff:'حصے کی تکرار بند',
+  page:'صفحہ {p}', spd:'تلاوت کی رفتار', mFrom:'آیت سے', mTo:'آیت تک', mRep:'ہر آیت کی تکرار', mGo:'شروع کریں',
   r0:'مرتل · مصر', r1:'مرتل · کویت', r2:'مرتل · مکہ مکرمہ', r3:'مرتل · مصر' },
 id:{ title:'Quran Majeed', tag:'Bacaan yang Mulia', close:'Tutup Quran Majeed', juz:'Juz {n}', juzL:'Juz', juzSub:'{s} · {r}', rec:'Qari', sur:'Surah',
   search:'Cari surah', nomatch:'Tidak ada hasil', ayahs:'{n} ayat', k:'Makkiyah', d:'Madaniyah', loading:'Memuat surah…',
@@ -70,6 +76,12 @@ id:{ title:'Quran Majeed', tag:'Bacaan yang Mulia', close:'Tutup Quran Majeed', 
   repOffT:'Pengulangan mati', repAyahT:'Mengulang ayat ini', repSurahT:'Mengulang surah',
   listErr:'Daftar surah tidak dapat dimuat. Muat ulang halaman lalu coba lagi.', audErr:(window.__ATHAR_ONCLAUDE?'Recitation plays in the installed ATHAR app (phone and Windows); the claude.ai page blocks audio from outside sites.':'Tilawah tidak dapat dimuat. Periksa koneksi lalu coba lagi.'),
   noAud:'Tidak ada tilawah untuk ayat ini.', startErr:'Pemutaran tidak dapat dimulai. Ketuk putar untuk mencoba lagi.', trLang:'Saheeh International (Inggris)', bms:'Tanda', bmNone:'Belum ada tanda.',
+  layFlow:'Tata letak: Bersambung', layVerses:'Tata letak: Per ayat', layFocus:'Tata letak: Kartu fokus',
+  lh0:'Jarak baris: Rapat', lh1:'Jarak baris: Standar', lh2:'Jarak baris: Longgar',
+  tjOn:'Warna tajwid: Aktif', tjOff:'Warna tajwid: Mati', tjErr:'Warna tajwid tidak dapat dimuat. Periksa koneksi lalu coba lagi.',
+  slpOff:'Timer tidur: Mati', slpMin:'Timer tidur: {n} menit', slpDone:'Timer tidur: tilawah dijeda',
+  study:'Tafsir & tindakan ayat', mush:'Ganti mushaf', mem:'Hafalkan rentang', memOn:'Mengulang {a}–{b} ({n}×)', memOff:'Pengulangan rentang mati',
+  page:'Halaman {p}', spd:'Kecepatan tilawah', mFrom:'Dari ayat', mTo:'Sampai ayat', mRep:'Ulangi tiap ayat', mGo:'Mulai',
   r0:'Murattal · Mesir', r1:'Murattal · Kuwait', r2:'Murattal · Makkah', r3:'Murattal · Mesir' }
 };
 
@@ -111,6 +123,8 @@ const P={ minus:'<path d="M5 12h14"/>', plus:'<path d="M5 12h14M12 5v14"/>', cl:
   bmc:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z" fill="currentColor"/><path d="m9 10 2 2 4-4" stroke="var(--q-surface)"/>',
   lang:'<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>', rep:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
   rep1:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/>',
+  pal:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-1.4-1-1.6-1-2.7 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.6" cy="11.5" r="1"/><circle cx="10.4" cy="7.6" r="1"/><circle cx="15" cy="7.8" r="1"/>',
+  lines:'<path d="M10 5h10M10 12h10M10 19h10M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
   coffee:'<path d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/>',
   moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', layers:'<path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
@@ -259,7 +273,7 @@ function open(ctx,at){
   const st={ D:null, list:[], surah:(at&&at[0])||(store.last&&store.last[0])||1, verses:[], loading:true, error:'', tr:store.layout==='verses'||!!(document.documentElement.lang==='ar'&&window.ENT&&window.ENT()), repeat:'off', pending:null, first:true, range:null, rangeRep:0 };
   if(at&&at[1]) st.pending=at[1]-1; else if(!at&&store.last&&store.last[0]===st.surah&&store.last[1]>1) st.pending=store.last[1]-1;
   const A={ el:null, idx:0, playing:false, buf:false, err:'', key:'', sleepT:0, sleepMin:0 };
-  let shown={s:st.surah,i:0}, suspendUntil=0, progUntil=0;
+  let shown={s:st.surah,i:0}, suspendUntil=0, progUntil=0; const openedAt=Date.now();
 
   const root=document.createElement('div'); root.id='qmjsheet'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label',T('title'));
   root.dir=RTL?'rtl':'ltr'; root.lang=lang;
@@ -289,7 +303,7 @@ function open(ctx,at){
   const applyTheme=()=>{ const th=THEMES[store.theme]; for(const k in th) if(k!=='meta') root.style.setProperty('--q-'+k,th[k]); root.dataset.theme=store.theme; if(meta) meta.setAttribute('content',th.meta); };
   applyTheme(); /* theme set before the first paint of the reader: no flash */
   root.style.setProperty('--ayah-size',SIZES[store.fontStep]+'px');
-  root.style.setProperty('--ayah-lh',String(LH_VALS[store.lh]||2.05));
+  root.style.setProperty('--ayah-lh',String(LH_VALS[store.lh]||2.05)); tjPaint();
 
   /* toast */
   let tT=0; function toast(msg){ const t=$('[data-toast]'); t.textContent=msg; t.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>{ t.classList.remove('on'); t.textContent=''; },2400); }
@@ -348,10 +362,10 @@ function open(ctx,at){
   bar.innerHTML=`<div class="qgrp"><button type="button" class="qb" data-a="smaller">${ico('minus')}</button><button type="button" class="qb" data-a="bigger">${ico('plus')}</button></div><span class="qdiv"></span>
     <div class="qgrp pl"><button type="button" class="qb" data-a="prevV">${ico('cl','qflip')}</button><button type="button" class="qb" data-a="prevA">${ico('sb','qflip')}</button>
       <button type="button" class="qb qpp" data-a="pp">${ico('play')}</button><button type="button" class="qb" data-a="nextA">${ico('sf','qflip')}</button><button type="button" class="qb" data-a="nextV">${ico('cr','qflip')}</button></div><span class="qdiv"></span>
-    <div class="qgrp"><button type="button" class="qb ord-l" data-a="spd" style="width:auto;padding:0 10px;font-weight:700"></button><button type="button" class="qb" data-a="bm" aria-pressed="false">${ico('bm')}</button><button type="button" class="qb" data-a="tr" aria-pressed="false">${ico('lang')}</button><button type="button" class="qb" data-a="lay" aria-pressed="false">${ico('layers')}</button><button type="button" class="qb" data-a="lh" aria-pressed="false">${ico('book')}</button><button type="button" class="qb" data-a="tj" aria-pressed="false">${ico('sun')}</button><button type="button" class="qb" data-a="rep" aria-pressed="false">${ico('rep')}</button><button type="button" class="qb" data-a="slp" aria-pressed="false">${ico('moon')}</button><button type="button" class="qb" data-a="mem" aria-pressed="false">${ico('rep1')}</button><button type="button" class="qb" data-a="study">${ico('search')}</button><button type="button" class="qb" data-a="mush">${ico('book')}</button><span data-theme-dd></span></div>
+    <div class="qgrp"><button type="button" class="qb ord-l" data-a="spd" style="width:auto;padding:0 10px;font-weight:700"></button><button type="button" class="qb" data-a="bm" aria-pressed="false">${ico('bm')}</button><button type="button" class="qb" data-a="tr" aria-pressed="false">${ico('lang')}</button><button type="button" class="qb" data-a="lay" aria-pressed="false">${ico('layers')}</button><button type="button" class="qb" data-a="lh" aria-pressed="false">${ico('lines')}</button><button type="button" class="qb" data-a="tj" aria-pressed="false">${ico('pal')}</button><button type="button" class="qb" data-a="rep" aria-pressed="false">${ico('rep')}</button><button type="button" class="qb" data-a="slp" aria-pressed="false">${ico('moon')}</button><button type="button" class="qb" data-a="mem" aria-pressed="false">${ico('rep1')}</button><button type="button" class="qb" data-a="study">${ico('search')}</button><button type="button" class="qb" data-a="mush">${ico('book')}</button><span data-theme-dd></span></div>
     <span class="qdiv"></span><div class="qread" data-read></div>`;
   const ddTheme=Dropdown({key:'theme',compact:true,icon:v=>({white:'sun',sepia:'coffee',dark:'moon'})[v],title:()=>T('theme'),value:()=>store.theme,label:v=>T(v),placement:'top',align:'right',width:'13rem',
-    items:()=>THEME_IDS.map(id=>({value:id,label:T(id),icon:({white:'sun',sepia:'coffee',dark:'moon'})[id]})),onSelect:v=>{ store.theme=v; persist(); applyTheme(); }});
+    items:()=>THEME_IDS.map(id=>({value:id,label:T(id),icon:({white:'sun',sepia:'coffee',dark:'moon'})[id]})),onSelect:v=>{ store.theme=v; persist(); applyTheme(); tjPaint(); }});
   $('[data-theme-dd]').replaceWith(ddTheme.el);
   const B=k=>bar.querySelector(`[data-a="${k}"]`);
   const RATES=[0.5,0.75,1,1.25,1.5,1.75,2];
@@ -378,7 +392,7 @@ function open(ctx,at){
     const mem=B('mem'); if(mem){ lab(mem,st.range?T('memOn',{a:N(st.range.from),b:N(st.range.to),n:N(st.range.rep)}):T('mem')); mem.setAttribute('aria-pressed',String(!!st.range)); }
     const study=B('study'); if(study){ lab(study,T('study')); study.disabled=!has; }
     const mush=B('mush'); if(mush){ lab(mush,T('mush')); }
-    const spd=B('spd'); if(spd){ spd.textContent='×'+rate(); spd.dataset.ol=RTL?'سرعة التلاوة':'Recitation speed'; lab(spd,(RTL?'سرعة التلاوة ':'Recitation speed ')+'×'+rate()); }
+    const spd=B('spd'); if(spd){ spd.textContent='×'+rate(); spd.dataset.ol=T('spd'); lab(spd,T('spd')+' ×'+rate()); }
     window.__qmjPlaying=!!A.playing;
     mini.innerHTML=ico(A.buf?'load':A.playing?'pause':'play',A.buf?'qspin':'');
     lab(mini,A.playing?T('pause'):T('play')); mini.setAttribute('aria-pressed',String(A.playing));
@@ -387,7 +401,7 @@ function open(ctx,at){
   bar.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; const a=b.dataset.a;
     if(a==='spd'){ const i=RATES.indexOf(rate()); store.rate=RATES[(i+1)%RATES.length]; persist();
       try{ if(window.__AX&&window.__AX.S){ window.__AX.S.aRate=store.rate; window.__AX.save&&window.__AX.save(); } }catch(e){}
-      applyRate(); toast((RTL?'سرعة التلاوة ':'Recitation speed ')+'×'+rate()); }
+      applyRate(); toast(T('spd')+' ×'+rate()); }
     else if(a==='smaller'||a==='bigger'){ const anch=nodeAt(A.idx), atop=anch?anch.getBoundingClientRect().top:0;
       store.fontStep=Math.max(0,Math.min(SIZES.length-1,store.fontStep+(a==='bigger'?1:-1))); persist(); root.style.setProperty('--ayah-size',SIZES[store.fontStep]+'px');
       requestAnimationFrame(()=>{ const n2=nodeAt(A.idx); if(n2&&anch) root.scrollTop+=n2.getBoundingClientRect().top-atop; }); }
@@ -395,22 +409,25 @@ function open(ctx,at){
     else if(a==='bm') toggleBm(); else if(a==='tr'){ st.tr=!st.tr; if(store.layout!=='focus') store.layout=st.tr?'verses':'flow'; persist(); renderBody(); toast(st.tr?T('trShown'):T('trHidden')); if(A.playing||A.idx>0) follow(A.idx,false); }
     else if(a==='lay'){ const LAYS=['flow','verses','focus']; store.layout=LAYS[(LAYS.indexOf(store.layout)+1)%LAYS.length]; st.tr=store.layout==='verses'; persist(); renderBody(); toast(T(store.layout==='focus'?'layFocus':store.layout==='verses'?'layVerses':'layFlow')); if(A.playing||A.idx>0) follow(A.idx,false); }
     else if(a==='lh'){ store.lh=(store.lh+1)%3; persist(); root.style.setProperty('--ayah-lh',String(LH_VALS[store.lh])); toast(T('lh'+store.lh)); }
-    else if(a==='tj'){ if(ctx.toggleTajweed){ const on=ctx.toggleTajweed(); VS.clear(); load(); toast(T(on?'tjOn':'tjOff')); } }
+    else if(a==='tj'){ if(ctx.toggleTajweed) Promise.resolve(ctx.toggleTajweed()).then(on=>{ if(!OPEN||OPEN.root!==root) return; tjPaint(); VS.clear(); const i=A.idx; toast(T(on?'tjOn':'tjOff')); return load().then(()=>follow(i,false,true)); },()=>{ toast(T('tjErr')); paintBar(); }); }
     else if(a==='slp'){ const idx=(SLEEPS.indexOf(A.sleepMin)+1)%SLEEPS.length; setSleep(SLEEPS[idx]); }
     else if(a==='mem'){ if(st.range){ st.range=null; st.rangeRep=0; toast(T('memOff')); } else openMemDialog(); }
     else if(a==='study'){ if(ctx.hold&&st.verses[A.idx]) ctx.hold(st.surah,st.verses[A.idx].n); }
     else if(a==='mush'){ if(ctx.switchMushaf) ctx.switchMushaf(st.surah,st.verses[A.idx]?st.verses[A.idx].n:1); }
     else if(a==='rep'){ st.repeat=st.repeat==='off'?'ayah':st.repeat==='ayah'?'surah':'off'; toast(T(st.repeat==='off'?'repOffT':st.repeat==='ayah'?'repAyahT':'repSurahT')); }
     paintBar(); });
+  /* tajweed colours follow this reader's own page (white, sepia or dark), not the app's theme */
+  function tjPaint(){ let c=$('style[data-tjc]'); if(!c){ c=document.createElement('style'); c.setAttribute('data-tjc',''); root.appendChild(c); } const I=ctx.tjInfo&&ctx.tjInfo()||{}, dk=store.theme==='dark'; c.textContent=Object.keys(I).map(k=>`#qmjsheet .tj-${k}{color:${dk?I[k][2]:I[k][3]}}`).join(''); }
   function setSleep(min){ clearTimeout(A.sleepT); A.sleepMin=min; if(min>0){ A.sleepT=setTimeout(()=>{ A.sleepMin=0; au.pause(); A.playing=false; paintBar(); toast(T('slpDone')); },min*60000); toast(T('slpMin',{n:N(min)})); } else toast(T('slpOff')); paintBar(); }
   function openMemDialog(){ const n=st.verses.length||7, cur=A.idx+1; const d=document.createElement('div'); d.className='qmem';
     d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${esc(T('mem'))}"><h3 style="margin:0;font-size:16px">${esc(T('mem'))}</h3>
-      <label>${RTL?'من الآية':'From ayah'}<input type="number" data-mf min="1" max="${n}" value="${cur}"></label>
-      <label>${RTL?'إلى الآية':'To ayah'}<input type="number" data-mt min="1" max="${n}" value="${Math.min(n,cur+4)}"></label>
-      <label>${RTL?'تكرار كل آية':'Repeat each'}<select data-mr><option value="1">1×</option><option value="3" selected>3×</option><option value="5">5×</option></select></label>
-      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="qbtn" style="background:var(--q-surface);color:var(--q-ink)" data-mx>${esc(T('dismiss'))}</button><button type="button" class="qbtn" data-mgo>${RTL?'ابدأ':'Start'}</button></div></div>`;
-    root.appendChild(d);
-    d.onclick=ev=>{ if(ev.target===d||ev.target.closest('[data-mx]')) return d.remove();
+      <label>${esc(T('mFrom'))}<input type="number" data-mf min="1" max="${n}" value="${cur}"></label>
+      <label>${esc(T('mTo'))}<input type="number" data-mt min="1" max="${n}" value="${Math.min(n,cur+4)}"></label>
+      <label>${esc(T('mRep'))}<select data-mr><option value="1">1×</option><option value="3" selected>3×</option><option value="5">5×</option></select></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="qbtn" style="background:var(--q-surface);color:var(--q-ink)" data-mx>${esc(T('dismiss'))}</button><button type="button" class="qbtn" data-mgo>${esc(T('mGo'))}</button></div></div>`;
+    root.appendChild(d); const shut=()=>{ d.remove(); const m=B('mem'); if(m&&m.offsetWidth) m.focus(); }; d.querySelector('[data-mf]').focus();
+    d.addEventListener('keydown',ev=>{ if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); shut(); return; } if(ev.key!=='Tab') return; const f=[...d.querySelectorAll('input,select,button')], n0=f.indexOf(document.activeElement); if(ev.shiftKey&&n0<=0){ ev.preventDefault(); f[f.length-1].focus(); } else if(!ev.shiftKey&&n0===f.length-1){ ev.preventDefault(); f[0].focus(); } });
+    d.onclick=ev=>{ if(ev.target===d||ev.target.closest('[data-mx]')) return shut();
       if(ev.target.closest('[data-mgo]')){ const from=Math.max(1,Math.min(n,+d.querySelector('[data-mf]').value||1)), to=Math.max(from,Math.min(n,+d.querySelector('[data-mt]').value||from)), rep=+d.querySelector('[data-mr]').value||1;
         st.range={s:st.surah,from,to,rep}; st.rangeRep=0; d.remove(); paintBar(); toast(T('memOn',{a:N(from),b:N(to),n:N(rep)})); playAt(from-1,true); } }; }
 
@@ -459,7 +476,7 @@ function open(ctx,at){
   /* make another surah the current one, without touching the page or the sound */
   function use(n,i,keepShown){ if(!VS.has(n)) return; st.surah=n; st.verses=VS.get(n); A.idx=Math.max(0,Math.min(st.verses.length-1,i||0)); if(!keepShown) shown={s:n,i:A.idx}; root.querySelectorAll('[id^="qmj-ayah-"]').forEach(e=>e.removeAttribute('id')); const s=secOf(n); if(s) s.querySelectorAll('[data-i]').forEach((e,k)=>{ e.id='qmj-ayah-'+(k+1); }); markActive(); ddSur.paint(); paintBar(); }
   const inView=()=>{ const y=root.getBoundingClientRect().top+Math.min(240,innerHeight*.3), s=secs().find(x=>x.getBoundingClientRect().bottom>y); if(!s) return null; const a=[...s.querySelectorAll('[data-i]')]; let lo=0, hi=a.length-1; while(lo<hi){ const m=(lo+hi)>>1; if(a[m].getBoundingClientRect().bottom>y) hi=m; else lo=m+1; } return [+s.dataset.sec,lo]; };
-  let syncT=0; const sync=()=>{ syncT=0; if(!cont()||st.loading) return; const p=inView(); if(p&&!A.playing&&!A.buf){ if(p[0]!==st.surah) use(p[0],p[1]); store.last=[p[0],p[1]+1]; persist(); } grow(); };
+  let syncT=0; const sync=()=>{ syncT=0; if(!cont()||st.loading) return; const p=inView(); if(p&&!A.playing&&!A.buf){ if(p[0]!==st.surah) use(p[0],p[1]); store.last=[p[0],p[1]+1]; persist(); if(Date.now()-openedAt>1500&&Date.now()>progUntil){ try{ ctx.onPos&&ctx.onPos(p[0],p[1]+1); }catch(e){} } } grow(); };
   root.addEventListener('scroll',()=>{ lastScroll=Date.now(); if(!syncT) syncT=setTimeout(sync,140); },{passive:true});
   root.addEventListener('touchstart',()=>{ touching=true; },{passive:true}); ['touchend','touchcancel'].forEach(k=>root.addEventListener(k,e=>{ touching=!!(e.touches&&e.touches.length); setTimeout(grow,240); },{passive:true}));
   /* go to the surah after (or before) this one, with or without the voice */
@@ -527,7 +544,7 @@ function open(ctx,at){
   function startPlayback(){ A.buf=true; paintBar(); let p; try{ p=au.play(); }catch(e){ p=Promise.reject(e); }
     return Promise.resolve(p).catch(e=>{ if(e&&e.name==='AbortError') return; A.playing=false; A.buf=false; A.err=T('startErr'); showAudioErr(); paintBar(); }); }
   let seq=0;
-  function playAt(i,autoplay,again){ const v=st.verses[i]; if(!v) return Promise.resolve(); if(!again&&st.repeat!=='ayah'&&autoplay&&A.playing&&A.idx===i&&A.key===keyFor(i)) return Promise.resolve(); A.idx=i; A.err=''; showAudioErr();
+  function playAt(i,autoplay,again){ const v=st.verses[i]; if(!v) return Promise.resolve(); if(!again) st.rangeRep=0; /* a skip by hand starts the count again */ if(!again&&st.repeat!=='ayah'&&autoplay&&A.playing&&A.idx===i&&A.key===keyFor(i)) return Promise.resolve(); A.idx=i; A.err=''; showAudioErr();
     if(!autoplay){ shown={s:st.surah,i}; } markActive(); markNext(); remember(); paintBar();
     if(typeof ctx.ayahAudio!=='function'){ A.err=T('noAud'); showAudioErr(); return Promise.resolve(); }
     const k=keyFor(i), my=++seq;

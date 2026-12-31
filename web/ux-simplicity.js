@@ -14,18 +14,8 @@ const boot = () => {
   const css = document.createElement('style');
   css.id = 'ux-simplicity-css';
   css.textContent = `
-.uxs-card{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:10px 0 12px;border-radius:18px;background:var(--cardSolid,var(--card));border:1px solid var(--line);box-shadow:0 4px 14px rgba(4,8,24,.12)}
-.uxs-body{flex:1;min-width:0;display:grid;gap:2px}
-.uxs-ey{font-size:var(--fs-meta,0.6875rem);color:var(--accent);font-weight:600;line-height:1.3}
-.uxs-ti{font-size:var(--fs-title,0.9375rem);color:var(--ink);font-weight:600;line-height:1.35}
-.uxs-sub{font-size:var(--fs-body,0.875rem);color:var(--ink2);line-height:1.4}
-.uxs-acts{display:flex;align-items:center;gap:6px;flex:none}
-.uxs-btn{min-height:44px;padding:0 14px;border-radius:99px;border:0;background:var(--accent);color:var(--accentInk,#111);font:600 var(--fs-body,0.875rem)/1 inherit;cursor:pointer;touch-action:manipulation;white-space:nowrap}
-.uxs-btn.s2{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
-.uxs-x{min-width:44px;min-height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink2);font-size:18px;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
-.uxs-btn:focus-visible,.uxs-x:focus-visible,.uxs-hint button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .uxs-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));z-index:80;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 14px;border-radius:99px;background:rgba(12,18,32,.88);color:#fff;font-size:var(--fs-label,0.75rem);line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100vw - 24px)}
-.uxs-hint button{all:unset;cursor:pointer;min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;touch-action:manipulation}
+.uxs-hint button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;touch-action:manipulation}
 `;
   if (!document.getElementById('ux-simplicity-css')) document.head.appendChild(css);
 
@@ -34,81 +24,32 @@ const boot = () => {
     return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   }
 
+  /* one card for this hour: [small line, heading, sentence, main button, second button]; a button is [label, route, params] */
+  const Q = () => window.ATHAR_QUIET || {}, W = (ar, en, ur, id) => ({ ar, ur, id })[S().lang] || en;
+  const lastRead = () => { const p = S().pos && S().pos.s ? S().pos : S().last; return p && p.s >= 1 && p.s <= 114 ? { s: p.s, v: p.v || 1 } : null; };
   function momentCardData() {
-    const now = new Date(), h = now.getHours(), isFri = now.getDay() === 5;
-    if (isFri && h >= 5 && h < 18) {
-      return {
-        ey: L('سنة الجمعة', 'Friday Sunnah'),
-        ti: L('سورة الكهف والصلاة على النبي ﷺ', 'Surah Al-Kahf & Salawat'),
-        sub: L('نورٌ ما بين الجمعتين · افتحها بضغطة واحدة', 'Light between two Fridays · 1 tap to read'),
-        route: 'reader',
-        param: '{"s":18,"v":1}',
-        cta: L('اقرأ الكهف', 'Read Kahf')
-      };
-    }
-    if (h >= 4 && h < 12) {
-      return {
-        ey: L('ورد الصباح', 'Morning Rhythm'),
-        ti: L('أذكار الصباح', 'Morning Adhkar'),
-        sub: L('ابدأ يومك بحصن المسلم والتسبيح الهادئ', 'Start your morning with calm remembrance'),
-        route: 'adhkar',
-        param: '',
-        cta: L('افتح الأذكار', 'Open Adhkar')
-      };
-    }
-    if (h >= 15 && h < 20) {
-      return {
-        ey: L('ورد المساء', 'Evening Rhythm'),
-        ti: L('أذكار المساء', 'Evening Adhkar'),
-        sub: L('سكينة المساء بضغطة واحدة', 'Calm evening remembrance in one tap'),
-        route: 'adhkar',
-        param: '',
-        cta: L('افتح الأذكار', 'Open Adhkar')
-      };
-    }
-    if (h >= 20 || h < 4) {
-      return {
-        ey: L('قبل النوم', 'Before Sleep'),
-        ti: L('سورة الملك وأذكار النوم', 'Surah Al-Mulk & Sleep Adhkar'),
-        sub: L('اختم يومك بسورة الملك والوتر', 'Close your day with Al-Mulk and Witr'),
-        route: 'reader',
-        param: '{"s":67,"v":1}',
-        cta: L('اقرأ الملك', 'Read Mulk')
-      };
-    }
-    return {
-      ey: L('وردك اليومي', 'Daily Qur’an'),
-      ti: L('أكمل قراءة القرآن', 'Continue Reading Qur’an'),
-      sub: L('عد مباشرةً إلى آخر موضع توقفت عنده', 'Jump straight back to where you left off'),
-      route: 'quran',
-      param: '',
-      cta: L('أكمل', 'Continue')
-    };
+    const now = new Date(), h = now.getHours(), day = now.getDay(), d = Q().due && Q().on() ? Q().due() : '';
+    const cont = () => { const r = lastRead(), D = window.QURAN_DATA, nm = r && D && D[r.s - 1] && X.SNM ? X.SNM(D[r.s - 1]) : ''; return r ? [nm, r] : null; };
+    const read = [W('أكمل القراءة', 'Continue reading', 'تلاوت جاری رکھیں', 'Lanjutkan membaca'), 'reader', lastRead() || { s: 1, v: 1 }];
+    if (d) { const n = Q().name(d); return { due: d, ey: W('دخل وقتها', 'It is time', 'وقت داخل ہو چکا', 'Sudah masuk waktu'), ti: W(`هل صليت ${n}؟`, `Have you prayed ${n}?`, `کیا آپ نے ${n} پڑھ لی؟`, `Sudahkah Anda salat ${n}?`), sub: W('سجّلها لتضيء نجمتها، ثم تنتقل إلى أذكار ما بعد الصلاة', 'Mark it to light its star, then go on to the adhkar after prayer', 'درج کریں تاکہ اس کا ستارہ روشن ہو، پھر نماز کے بعد کے اذکار', 'Catat agar bintangnya menyala, lalu lanjut ke zikir setelah salat'), a: [W('نعم، صليت', 'Yes, I prayed', 'جی، پڑھ لی', 'Ya, sudah'), '!yes'], b: [W('ليس بعد', 'Not yet', 'ابھی نہیں', 'Belum'), '!later'] }; }
+    if (day === 5 && h >= 5 && h < 18) return { kahf: 1, ey: W('سنن الجمعة', 'Friday', 'جمعہ', 'Jumat'), ti: W('سورة الكهف والصلاة على النبي ﷺ', 'Al-Kahf and salawat', 'سورۃ الکہف اور درود شریف', 'Al-Kahfi dan selawat'), sub: W('اقرأ الكهف وأكثِر من الصلاة على النبي ﷺ', 'Read Al-Kahf and send many blessings upon the Prophet ﷺ', 'سورۃ الکہف پڑھیں اور کثرت سے درود بھیجیں', 'Baca Al-Kahfi dan perbanyak selawat'), a: [W('اقرأ الكهف', 'Read Al-Kahf', 'الکہف پڑھیں', 'Baca Al-Kahfi'), 'reader', { s: 18, v: 1 }], b: [W('الصلاة على النبي ﷺ', 'Salawat', 'درود شریف', 'Selawat'), 'salawat'] };
+    if (h >= 4 && h < 12) return { ey: W('هذا الصباح', 'This morning', 'آج صبح', 'Pagi ini'), ti: W('ابدأ يومك بالذكر', 'Begin with remembrance', 'دن کا آغاز ذکر سے', 'Awali hari dengan zikir'), sub: W('أذكار الصباح من حصن المسلم', 'Morning adhkar from Hisn al-Muslim', 'حصن المسلم سے صبح کے اذکار', 'Zikir pagi dari Hisnul Muslim'), a: [W('أذكار الصباح', 'Morning adhkar', 'صبح کے اذکار', 'Zikir pagi'), 'adhkar', { c: 0 }], b: read };
+    if (h >= 15 && h < 20) return { ey: W('هذا المساء', 'This evening', 'آج شام', 'Sore ini'), ti: W('سكينة المساء', 'An evening of calm', 'شام کی سکینت', 'Ketenangan sore'), sub: W('أذكار المساء من حصن المسلم', 'Evening adhkar from Hisn al-Muslim', 'حصن المسلم سے شام کے اذکار', 'Zikir petang dari Hisnul Muslim'), a: [W('أذكار المساء', 'Evening adhkar', 'شام کے اذکار', 'Zikir petang'), 'adhkar', { c: 0 }], b: read };
+    if (h >= 20 || h < 4) return { ey: W('الليلة', 'Tonight', 'آج رات', 'Malam ini'), ti: W('اختم يومك بسكينة', 'Close your day calmly', 'دن کا اختتام سکینت سے', 'Tutup hari dengan tenang'), sub: W('سورة الملك، ثم أذكار النوم', 'Surah Al-Mulk, then the adhkar before sleep', 'سورۃ الملک، پھر سونے کے اذکار', 'Surah Al-Mulk, lalu zikir sebelum tidur'), a: [W('اقرأ الملك', 'Read Al-Mulk', 'الملک پڑھیں', 'Baca Al-Mulk'), 'reader', { s: 67, v: 1 }], b: [W('أذكار النوم', 'Sleep adhkar', 'سونے کے اذکار', 'Zikir tidur'), 'adhkar', { c: 1 }] };
+    const c = cont(); return { ey: W('وردك اليومي', 'Your daily Qur’an', 'آج کی تلاوت', 'Bacaan harian'), ti: c && c[0] ? W(`${c[0]}، الآية ${X.num(c[1].v)}`, `${c[0]}, ayah ${c[1].v}`, `${c[0]}، آیت ${c[1].v}`, `${c[0]}, ayat ${c[1].v}`) : W('أكمل قراءة القرآن', 'Continue the Qur’an', 'قرآن کی تلاوت جاری رکھیں', 'Lanjutkan Al-Qur’an'), sub: W('عُد إلى آخر موضع توقفت عنده', 'Back to the place where you stopped', 'وہیں سے جہاں آپ رکے تھے', 'Kembali ke tempat terakhir'), a: read, b: [W('كل المصاحف', 'All mushafs', 'تمام مصاحف', 'Semua mushaf'), 'mushafs'] };
   }
 
   function injectTodayMoment(el) {
-    try {
-      if (localStorage.getItem(KEY_DISM) === todayKey()) return;
-    } catch (e) {}
-    const scr = el && el.querySelector('.scr');
-    if (!scr || scr.querySelector('[data-uxs-moment]')) return;
-    const m = momentCardData();
-    const html = `<section class="uxs-card" data-uxs-moment aria-label="${esc(m.ey)}">
-      <div class="uxs-body">
-        <span class="uxs-ey">${esc(m.ey)}</span>
-        <span class="uxs-ti">${esc(m.ti)}</span>
-        <span class="uxs-sub">${esc(m.sub)}</span>
-      </div>
-      <div class="uxs-acts">
-        <button type="button" class="uxs-btn" data-goto="${esc(m.route)}"${m.param ? ` data-p='${m.param}'` : ''}>${esc(m.cta)}</button>
-        <button type="button" class="uxs-x" data-uxs-dismiss aria-label="${esc(L('إخفاء اليوم', 'Dismiss for today'))}">×</button>
-      </div>
-    </section>`;
-    const anchor = scr.querySelector('.tmore') || scr.querySelector('[data-quick-cards]') || scr.querySelector('.hero');
-    if (anchor && anchor.classList.contains('hero')) anchor.insertAdjacentHTML('afterend', html);
-    else if (anchor) anchor.insertAdjacentHTML('beforebegin', html);
-    else scr.insertAdjacentHTML('afterbegin', html);
+    const m = momentCardData(), scr = el && el.querySelector('.scr'), old = scr && scr.querySelector('[data-uxs-moment]');
+    let hid = false; try { hid = !m.due && localStorage.getItem(KEY_DISM) === todayKey(); } catch (e) {}
+    if (!scr) return; if (hid) { if (old) old.remove(); return; }
+    const btn = (b, p) => b ? `<button type="button" class="qt-b ${p}" ${b[1][0] === '!' ? `data-uxs-act="${b[1].slice(1)}"` : `data-goto="${esc(b[1])}"${b[2] ? ` data-p="${esc(JSON.stringify(b[2]))}"` : ''}`}>${esc(b[0])}</button>` : '';
+    const html = `<section class="qt-moment" data-uxs-moment ${m.due ? `data-due="${m.due}"` : ''} ${m.kahf ? 'data-kahf="1"' : ''} aria-label="${esc(m.ey)}"><span class="qt-ey">${esc(m.ey)}</span><span class="qt-ti">${esc(m.ti)}</span><span class="qt-sub">${esc(m.sub)}</span><div class="qt-acts">${btn(m.a, 'p')}${btn(m.b, '')}</div>${m.due ? '' : `<button type="button" class="qt-x" data-uxs-dismiss aria-label="${esc(W('إخفاء اليوم', 'Hide for today', 'آج کے لیے چھپائیں', 'Sembunyikan hari ini'))}">×</button>`}</section>`;
+    if (old) { old.outerHTML = html; return; }
+    const hero = scr.querySelector('.hero'), anchor = hero || scr.querySelector('.tmore') || scr.querySelector('[data-quick-cards]');
+    if (hero) hero.insertAdjacentHTML('afterend', html); else if (anchor) anchor.insertAdjacentHTML('beforebegin', html); else scr.insertAdjacentHTML('afterbegin', html);
   }
+  window.ATHAR_MOMENT = injectTodayMoment;
 
   const origToday = X.SCREENS.today;
   if (typeof origToday === 'function') {
@@ -136,6 +77,8 @@ const boot = () => {
 
   document.addEventListener('click', e => {
     if (!e.target || !e.target.closest) return;
+    const act = e.target.closest('[data-uxs-act]');
+    if (act) { const c = act.closest('[data-due]'), p = c && c.dataset.due; if (!p) return; if (act.dataset.uxsAct === 'yes') Q().mark(p); else { Q().later(p); injectTodayMoment(document.getElementById('app')); } return; }
     const d = e.target.closest('[data-uxs-dismiss]');
     if (d) {
       const c = d.closest('[data-uxs-moment]');

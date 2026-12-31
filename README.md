@@ -1,4 +1,4 @@
-# ATHAR | أثر — v3.24.0
+# ATHAR | أثر — v3.99.29
 
 A Qur'an, prayer and dhikr companion: local-first, guest mode by default, no sacred figures.
 Religious content is marked as a draft pending review by a qualified scholar; Qur'an text comes only from the verified data in `web/quran-data.js` (Tanzil).
@@ -39,6 +39,13 @@ Optional content (Warsh, coloured Warsh, Shuʿbah, Tajweed, tafsir & hadith libr
 - Native-speaker review of Urdu and Indonesian; scholar review of religious content.
 - $1 mosque pictures: the app side is built, but no money can be taken yet. Create one non-consumable product per picture (`athar.art.<picture id>`, $1) in App Store Connect and Google Play, add an in-app purchase plugin to the phone apps, and set `window.ATHAR_STORE` (see the comment above `ART_PRICE_USD` in `web/app.js`). Until a store is set, every picture stays free. Try the flow with `?store=test` (no money is taken).
 - Firebase is not configured (`web/firebase-config.js` is empty by design).
+
+## 3.99.29: Majeed fixes and the quiet look
+
+- Majeed: tajweed colours really draw (own switch, own page colours, other readers unchanged); moving in Majeed no longer erases the page saved for each mushaf; silent reading saves the place for the whole app; Urdu and Indonesian labels; Escape closes the memorise window; separate icons.
+- Quiet look (`web/quiet.css`, `web/quiet.js`), on by default, off in Settings > Appearance: flat cards, one gold accent, calligraphic headings, the day's prayer arc on Today, night hours and special prayers on Prayer, one rail per section on More.
+- Fixed: countdown digits ran backwards in Arabic and Urdu; Quran page chips overlapped; the page menu covered a Prayer tab; the week calendar overflowed; "Continue" on Today opens the last ayah read.
+- Gap list against Barakah Life: `docs/BARAKAH-LIFE-GAP-3.99.29.md`.
 
 ## 3.13.0: Brief 313 — sync to 3.12.0, Claude 3.7 features, qira'at drafts hidden
 

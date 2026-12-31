@@ -1,0 +1,99 @@
+/* ATHAR quiet look (3.99.29): one calm surface, one gold accent, one main button, calligraphic headings.
+   Additive. Every rule needs body.quiet, which Settings > Appearance turns off. Mushaf readers are untouched.
+   Colours come from the running theme, so all skies and themes keep their own hue. */
+body.quiet{--q-serif:'Amiri','Scheherazade New',var(--display);--q-bg:color-mix(in srgb,var(--bg) 90%,var(--ink));--q-card:var(--cardSolid);--q-tile:color-mix(in srgb,var(--ink) 6%,transparent);--q-hair:color-mix(in srgb,var(--ink) 11%,transparent);--q-gold:var(--accent);--q-r:1.375rem;--q-w:700}
+body.quiet.qdark{--q-bg:color-mix(in srgb,var(--bg) 38%,#090c17);--q-card:color-mix(in srgb,var(--cardSolid) 46%,#0f1424);--q-tile:color-mix(in srgb,var(--ink) 7%,transparent)}
+html[dir=ltr] body.quiet{--q-serif:var(--display);--q-w:600}
+
+/* the card language of 3.60 draws every control from these variables; the quiet look only gives them new values */
+body.quiet.quiet.quiet.quiet.quiet.quiet{--c-card:var(--q-card);--ut-accent:var(--q-gold);--ut-accent2:var(--q-gold);--ut-fill:var(--q-gold);--ut-surf:var(--q-tile);--ut-hole:var(--q-tile);--ut-raise:0 0 0 1px var(--q-hair);--ut-raise-sm:0 0 0 1px var(--q-hair);--ut-well:inset 0 0 0 1px var(--q-hair);--ut-ink:var(--accentInk)}
+body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.scr>.card,.scr>.dh-sub .card:not(.card .card),.scr>section>.card,.scr>[data-msh-slot]>.card,.scr>[data-l]>.card,#ut-cal,.g50-card):not(.skycard){background:var(--q-card)!important;border:1px solid var(--q-hair)!important;border-radius:var(--q-r)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app>:is(.card,section:not(.scr)){background:var(--q-card)!important;border:1px solid var(--q-hair)!important;border-radius:var(--q-r)!important;box-shadow:none!important}
+/* one main button: solid gold with dark words, no gradient */
+body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.btn:not(.s2):not(.ai-w):not(:disabled):not(.hero .btn),.chip.on,.psnd-btn.on,.ut-toggle .on){background:var(--q-gold)!important;color:var(--accentInk)!important;border-color:transparent!important;text-shadow:none!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.btn:not(.s2):not(.ai-w):not(:disabled):not(.hero .btn),.chip.on,.psnd-btn.on) :is(svg,b,span){color:inherit!important}
+/* a chosen tab: light on dark, dark on light */
+body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app .seg button.on{background:var(--ink)!important;color:var(--q-bg)!important;box-shadow:none!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app .dh-switch button.on,body.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app .dh-switch button.on *{color:var(--q-gold)!important}
+
+/* headings */
+body.quiet:not(.fullr) #app :is(.title h1,.hub-s h2,.scr>h2){font-family:var(--q-serif)!important;font-weight:var(--q-w)!important;line-height:1.35!important}
+html[dir=rtl] body.quiet:not(.fullr) #app .title h1{font-size:1.875rem!important}
+html[dir=rtl] body.quiet:not(.fullr) #app :is(.hub-s h2,.scr>h2){font-size:1.5rem!important}
+body.quiet:not(.fullr) #app .eyebrow{color:var(--q-gold)!important}
+
+/* a time is always read left to right, also inside Arabic and Urdu */
+html[dir=rtl] [data-cd]{direction:ltr;unicode-bidi:isolate;text-align:right}
+/* a row of choices swipes; its words never overlap */
+#app .chips>.chip{flex:none;white-space:nowrap}
+#app .chips[style*="flex-wrap:wrap"]:not(.ord-one)>.chip{max-width:100%;white-space:normal}
+/* the page menu keeps its own place beside the Prayer tabs */
+body.quiet #app .dh.dh4>.dh-switch{margin-inline-end:3.25rem}
+
+/* Today */
+body.quiet #app .fs-today{background:linear-gradient(180deg,transparent 0,transparent calc(100dvh - 9rem),var(--q-bg) calc(100dvh + 1rem),var(--q-bg) 100%)!important}
+body.quiet #app .scr.qt-on>.t5-row{display:none!important}
+body.quiet[data-calm-route=today] #app{background:var(--q-bg)!important}
+.qt-moment,.qt-arc,.qt-night,.qt-more{background:var(--q-card,var(--cardSolid));border:1px solid var(--q-hair,var(--line));border-radius:var(--q-r,1.375rem);padding:1.125rem;margin:0 0 .875rem;color:var(--ink)}
+.qt-moment{position:relative;overflow:hidden}
+.qt-moment::before{content:"";position:absolute;inset-block-start:-5.5rem;inset-inline-end:-4.5rem;width:13rem;height:13rem;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 20%,transparent),transparent 68%);pointer-events:none}
+.qt-ey{display:block;font-size:.8125rem;font-weight:600;color:var(--accent);line-height:1.5}
+.qt-ti{display:block;font-family:var(--q-serif,var(--display));font-size:1.625rem;font-weight:var(--q-w,600)!important;line-height:1.45;margin-top:.125rem;padding-inline-end:2.25rem;color:var(--ink)}
+.qt-sub{display:block;font-size:.875rem;color:var(--ink2);line-height:1.65;margin-top:.25rem}
+.qt-acts{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem;position:relative}
+.qt-b{min-height:2.875rem;padding:0 1.375rem;border-radius:99px;border:1px solid var(--q-hair,var(--line));background:var(--q-tile,transparent);color:var(--ink);font:600 .9375rem/1.2 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}
+.qt-b.p{background:var(--ink);color:var(--q-bg,var(--bg));border-color:transparent}
+.qt-x{position:absolute;inset-block-start:.375rem;inset-inline-end:.375rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:transparent;color:var(--ink2);font-size:1.25rem;cursor:pointer;z-index:1}
+.qt-b:active{transform:scale(.98)}
+:is(.qt-b,.qt-x,.qt-p,.qt-lk,.qt-rl a,.qt-rl button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.qt-h{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.qt-h b{font-family:var(--q-serif,var(--display));font-size:1.375rem;font-weight:var(--q-w,600)!important;line-height:1.4}
+.qt-lk{min-height:2.75rem;border:0;background:transparent;color:var(--accent);font:600 .875rem/1 inherit;font-family:inherit;cursor:pointer;padding:0 .25rem}
+
+body.quiet #app>.scr.qt-on:not(:last-child){padding-bottom:0!important}
+body.quiet #app>.scr.qt-on:not(:last-child)::after{display:none!important}
+#app .ut-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#app .ut-grid>*{min-width:0!important;max-width:100%}
+
+/* the day's arc: the five prayers on the sun's path, an eight-point star for each */
+.qt-sky{position:relative;height:10.25rem;margin-top:.25rem;direction:ltr}
+.qt-sky>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.qt-p{position:absolute;width:20%;min-width:3.5rem;transform:translate(-50%,-1.375rem);display:grid;justify-items:center;border:0;background:transparent;color:var(--ink2);font:inherit;cursor:pointer;touch-action:manipulation;padding:0}
+.qt-p i{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+.qt-p svg{width:1.75rem;height:1.75rem;overflow:visible}
+.qt-p svg path{fill:var(--q-card,var(--cardSolid));stroke:color-mix(in srgb,var(--ink) 46%,transparent);stroke-width:1.4}
+.qt-p b{font-size:.8125rem;font-weight:600;line-height:1.4}
+.qt-p small{font-size:.75rem;line-height:1.35;font-variant-numeric:tabular-nums;direction:ltr}
+.qt-p.nx{color:var(--ink)}.qt-p.nx svg path{stroke:var(--accent);stroke-width:1.8}
+.qt-p.on{color:var(--ink)}.qt-p.on svg path{fill:var(--accent);stroke:var(--accent)}
+.qt-p.on svg{filter:drop-shadow(0 0 .5rem color-mix(in srgb,var(--accent) 62%,transparent))}
+.qt-hint{font-size:.8125rem;color:var(--ink2);text-align:center;margin:.25rem 0 0;line-height:1.6}
+
+/* the moment after a prayer */
+.qt-done{text-align:center;padding:.5rem 0 .25rem}
+.qt-done svg{width:5.5rem;height:5.5rem;overflow:visible;filter:drop-shadow(0 0 1.25rem color-mix(in srgb,var(--accent) 58%,transparent))}
+.qt-done svg path{fill:var(--accent)}
+.qt-done strong{display:block;font-family:var(--q-serif,var(--display));font-size:1.875rem;font-weight:var(--q-w,600)!important;line-height:1.5;margin-top:.75rem}
+.qt-done p{color:var(--ink2);margin:.25rem 0 1.25rem;line-height:1.7}
+.qt-done .qt-b{width:100%;margin-top:.625rem}
+@media (prefers-reduced-motion:no-preference){.qt-done svg{animation:qtlit .7s cubic-bezier(.22,1,.36,1)}@keyframes qtlit{from{transform:scale(.55) rotate(-22deg);opacity:0}}}
+
+/* Prayer: the night's hours, then the special prayers */
+.qt-night{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;text-align:center;padding:1rem .5rem}
+.qt-night svg{width:1.375rem;height:1.375rem;color:var(--accent);margin:0 auto .25rem;display:block}
+.qt-night b{display:block;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
+.qt-night span{font-size:.75rem;color:var(--ink2);line-height:1.4}
+.qt-rl{display:flex;gap:.625rem;overflow-x:auto;scrollbar-width:none;margin:.75rem -1.125rem 0;padding:0 1.125rem;scroll-snap-type:x proximity;scroll-padding-inline:1.125rem}
+.qt-rl::-webkit-scrollbar{display:none}
+.qt-rl .qt-b{flex:none;scroll-snap-align:start}
+
+/* More: each section is one rail with its count, so no half-empty rows */
+body.quiet #app .hub-s[data-hs]{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:1.75rem}
+body.quiet #app .hub-s[data-hs]>h2{margin:0 .25rem}
+body.quiet.quiet.quiet.quiet.quiet.quiet #app .hub-s[data-hs]>.hub-m{box-shadow:none!important;grid-column:2;grid-row:1;width:auto;margin:0;min-height:2.75rem;padding:0 .875rem;font-size:.875rem;color:var(--accent)!important;background:transparent!important;border:0!important}
+body.quiet #app .hub-s[data-hs]>.grid4{grid-column:1/-1;margin-top:.5rem}
+body.quiet #app .hub-s[data-hs]:not(.open)>.grid4{display:flex!important;gap:.75rem!important;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding:0 1rem .25rem;scroll-snap-type:x proximity;scroll-padding-inline:1rem}
+body.quiet #app .hub-s[data-hs]:not(.open)>.grid4::-webkit-scrollbar{display:none}
+body.quiet #app .hub-s[data-hs]:not(.open)>.grid4>*{flex:0 0 6.5rem!important;width:6.5rem!important;scroll-snap-align:start}
+@media (max-width:340px){.qt-p b{font-size:.75rem}.qt-p small{font-size:.6875rem}.qt-moment,.qt-arc{padding:1rem .875rem}}
+@media (forced-colors:active){.qt-moment,.qt-arc,.qt-night,.qt-b{border:1px solid CanvasText}.qt-p.on svg path{fill:Highlight}}
