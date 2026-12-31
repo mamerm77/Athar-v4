@@ -314,16 +314,18 @@ function open(ctx,at){
   const up=e=>{ if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if(!g) return;
     if(g.pinch){ if(pts.size===0){ if(st.z<1.04) fitPage(); g=null; } return; }
     const dx=e.clientX-g.sx, dy=e.clientY-g.sy, dt=Date.now()-g.t;
-    if(g.moved){ if(st.z<=1.001&&Math.abs(dx)>60&&Math.abs(dy)<60&&dt<1500) turn(dx<0?1:-1); g=null; return; }
+    if(g.moved){ if(st.z<=1.001&&Math.abs(dx)>60&&Math.abs(dy)<60&&dt<1500) turn(dx>0?1:-1); g=null; return; }
     const t=document.elementFromPoint(e.clientX,e.clientY)||g.target, v=t&&t.closest&&t.closest('.qtv'); g=null;
     if(v&&host.contains(v)){ const [s,a]=v.getAttribute('data-k').split(':').map(Number); tapVerse(s,a); } };
   host.addEventListener('pointerup',up); host.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); g=null; });
   host.addEventListener('wheel',e=>{ if(!host.querySelector('.qtstage')) return; e.preventDefault(); zoomAt(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY); },{passive:false});
   host.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey) return; const k=e.key;
-    if(k==='ArrowLeft'||k==='ArrowRight'){ e.preventDefault(); const nextKey=ctx.rtl?'ArrowRight':'ArrowLeft'; turn(k===nextKey?1:-1); }
+    if(k==='ArrowLeft'||k==='PageDown'){ e.preventDefault(); turn(1); }
+    else if(k==='ArrowRight'||k==='PageUp'){ e.preventDefault(); turn(-1); }
     else if(k==='+'||k==='='){ e.preventDefault(); zoomAt(1.25); } else if(k==='-'||k==='_'){ e.preventDefault(); zoomAt(.8); } else if(k==='0'){ e.preventDefault(); fitPage(); }
     else if(k===' '||k==='Enter'){ e.preventDefault(); togglePlay(); }
     else if(k==='ArrowDown'||k==='ArrowUp'){ if(st.z>1.001){ e.preventDefault(); st.oy+=k==='ArrowDown'?-60:60; clamp(); applyZ(); } } });
+  root.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey||st.dlg||e.defaultPrevented) return; if(e.target&&e.target.closest&&e.target.closest('input,select,textarea,[contenteditable],.qtdlg,dialog')) return; if(e.key==='ArrowLeft'||e.key==='PageDown'){ e.preventDefault(); turn(1); } else if(e.key==='ArrowRight'||e.key==='PageUp'){ e.preventDefault(); turn(-1); } });
   const ro=new ResizeObserver(()=>{ if(store.layout==='page') layout(); }); ro.observe(host);
 
   /* ---------- painting state ---------- */
@@ -367,15 +369,15 @@ function open(ctx,at){
 
   /* ---------- audio: tap to play, repeat, loop, follow onto the next page ---------- */
   function tapVerse(s,v){ st.sel=[s,v]; st.target=null; hideTafsir(); playAt(s,v,true); }
-  function playAt(s,v,fresh){ if(fresh) A.rep=0; A.cur=[s,v]; store.last=[s,v]; save(); const p=versePage(s,v,st.M);
+  function playAt(s,v,fresh){ if(!fresh&&(store.rep||1)<=1&&A.playing&&A.cur&&A.cur[0]===s&&A.cur[1]===v) return Promise.resolve(); if(fresh) A.rep=0; const my=A.seq=(A.seq||0)+1; A.cur=[s,v]; store.last=[s,v]; save(); const p=versePage(s,v,st.M);
     if(p!==st.page){ st.page=p; store.page=p; save(); renderLayout(); }
     A.el.playbackRate=store.speed||1; paint(); scrollToVerse(s,v);
-    return Promise.resolve(ctx.ayahAudio(A.el,store.reciter,s,v)).then(()=>{ A.el.playbackRate=store.speed||1; return A.el.play(); }).then(()=>{ A.playing=true; paint(); })
-      .catch(err=>{ if(err&&err.name==='AbortError') return; A.playing=false; paint(); toast(T('audioErr')); }); }
+    return Promise.resolve(ctx.ayahAudio(A.el,store.reciter,s,v)).then(()=>{ if(my!==A.seq) return; A.el.playbackRate=store.speed||1; return A.el.play(); }).then(()=>{ if(my!==A.seq) return; A.playing=true; paint(); })
+      .catch(err=>{ if(my!==A.seq||(err&&err.name==='AbortError')) return; A.playing=false; paint(); toast(T('audioErr')); }); }
   function togglePlay(){ if(A.playing){ A.el.pause(); A.playing=false; paint(); return; } if(A.cur&&A.el.getAttribute('src')&&A.el.currentTime>0&&!A.el.ended){ A.el.play().then(()=>{ A.playing=true; paint(); }).catch(()=>{}); return; }
     const s=st.sel||A.cur||(st.verses[0]?[st.verses[0].s,st.verses[0].v]:[1,1]); playAt(s[0],s[1],true); }
   function step(d){ const c=A.cur||st.sel||(st.verses[0]?[st.verses[0].s,st.verses[0].v]:[1,1]); const n=d>0?nextVerse(c[0],c[1],st.D):prevVerse(c[0],c[1],st.D); if(!n) return; st.sel=n; playAt(n[0],n[1],true); }
-  function afterEnd(){ if(!A.cur) return; const [s,v]=A.cur; A.rep++;
+  function afterEnd(){ if(!A.cur||A.endSeq===A.seq) return; A.endSeq=A.seq; const [s,v]=A.cur; A.rep++;
     if(A.rep<(store.rep||1)) return playAt(s,v,false);
     A.rep=0; let n=nextVerse(s,v,st.D);
     if(st.loop==='range'&&st.range){ const R=st.range; if(!n||n[0]!==R.s||n[1]>R.to||n[1]<R.from) n=[R.s,R.from]; }

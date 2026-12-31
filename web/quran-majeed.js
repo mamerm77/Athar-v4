@@ -132,7 +132,7 @@ const CSS=`
 #qmjsheet .qhd{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--q-canvas) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--q-line)}
 #qmjsheet .qhi{max-width:72rem;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 #qmjsheet .qbr{display:flex;align-items:center;gap:10px;min-width:0}
-#qmjsheet .qbrand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:12px;min-width:0}
+#qmjsheet .qbrand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:12px;min-width:0;min-height:44px}
 #qmjsheet .qbm{width:40px;height:40px;flex:none;border-radius:11px}
 #qmjsheet .qbrand b{display:block;font-size:16px;font-weight:600;line-height:1.2}
 #qmjsheet .qbrand small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--q-muted);margin-top:2px}
@@ -469,14 +469,14 @@ function open(ctx,at){
       try{ window.dispatchEvent(new Event('athar:majeed-playing')); }catch(e){}
       applyRate(); follow(A.idx); preloadNext(); paintBar(); }, pause:()=>{ A.playing=false; paintBar(); }, waiting:()=>{ A.buf=true; paintBar(); }, canplay:()=>{ A.buf=false; paintBar(); },
     error:()=>{ if(!au.getAttribute('src')) return; A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); },
-    ended:()=>{ const n=st.verses.length; if(!n) return; if(st.repeat==='ayah') return playAt(A.idx,true,true); if(A.idx<n-1){ playAt(A.idx+1,true); return; }
+    ended:()=>{ if(A.endSeq===seq) return; A.endSeq=seq; const n=st.verses.length; if(!n) return; if(st.repeat==='ayah') return playAt(A.idx,true,true); if(A.idx<n-1){ playAt(A.idx+1,true); return; }
       if(st.repeat==='surah'){ playAt(0,true); return; } if(cont()&&st.surah<114){ A.buf=true; paintBar(); cross(1,true).then(ok=>{ if(!ok){ A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); } }); return; }
       A.playing=false; A.buf=false; paintBar(); toast(st.surah>=114?(RTL?'اكتملت قراءة القرآن':'Qur’an reading complete'):(RTL?'انتهت السورة — القراءة المستمرة متوقفة':'Surah ended — continuous reading is off')); } };
   for(const k in H) au.addEventListener(k,H[k]);
   function startPlayback(){ A.buf=true; paintBar(); let p; try{ p=au.play(); }catch(e){ p=Promise.reject(e); }
     return Promise.resolve(p).catch(e=>{ if(e&&e.name==='AbortError') return; A.playing=false; A.buf=false; A.err=T('startErr'); showAudioErr(); paintBar(); }); }
   let seq=0;
-  function playAt(i,autoplay,again){ const v=st.verses[i]; if(!v) return Promise.resolve(); A.idx=i; A.err=''; showAudioErr();
+  function playAt(i,autoplay,again){ const v=st.verses[i]; if(!v) return Promise.resolve(); if(!again&&st.repeat!=='ayah'&&autoplay&&A.playing&&A.idx===i&&A.key===keyFor(i)) return Promise.resolve(); A.idx=i; A.err=''; showAudioErr();
     if(!autoplay){ shown={s:st.surah,i}; } markActive(); markNext(); remember(); paintBar();
     if(typeof ctx.ayahAudio!=='function'){ A.err=T('noAud'); showAudioErr(); return Promise.resolve(); }
     const k=keyFor(i), my=++seq;

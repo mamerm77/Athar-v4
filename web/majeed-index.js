@@ -197,7 +197,7 @@ const boot = () => {
                 <span class="tag">${num(r.n)}</span>
                 <div class="grow">
                   <div class="between" style="gap:8px"><b>${esc(r.ar)}</b><span class="note">${esc(r.en)}</span></div>
-                  <div class="note">${num(r.count)} ${T('آية', 'ayahs')} · ${r.type === 'Meccan' || r.type === 'M' ? T('مكية', 'Meccan') : T('مدنية', 'Medinan')} · ${T('ص', 'p.')} ${num(r.pg)} · ${T('ج', 'Juz')} ${num(r.j)}</div>
+                  <div class="note">${num(r.count)} ${T('آية', 'ayahs')} · ${r.type === 'k' || r.type === 'Meccan' || r.type === 'M' ? T('مكية', 'Meccan') : T('مدنية', 'Medinan')} · ${T('ص', 'p.')} ${num(r.pg)} · ${T('ج', 'Juz')} ${num(r.j)}</div>
                 </div>
               </button>`).join('') : `<p class="note">${T('لا نتائج مطابقة', 'No matching surahs')}</p>`);
         };
@@ -305,6 +305,7 @@ const boot = () => {
           const idx = buildSearchIndex();
           const isLatin = /[a-zA-Z]/.test(raw);
           const nq = exactMode ? raw : normAr(raw);
+          const nqBare = !isLatin && !exactMode && nq.startsWith('ال') && nq.length >= 4 ? nq.slice(2) : '';
           const lq = raw.toLowerCase();
           const hits = [];
           for (let i = 0; i < idx.length; i++) {
@@ -314,7 +315,7 @@ const boot = () => {
             } else if (exactMode) {
               if (it.ar.includes(raw)) hits.push(it);
             } else {
-              if (it.nAr.includes(nq)) hits.push(it);
+              if (it.nAr.includes(nq) || (nqBare && it.nAr.includes(nqBare))) hits.push(it);
             }
           }
           const slice = hits.slice(0, searchLimit);
