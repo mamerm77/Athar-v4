@@ -1,0 +1,20 @@
+/* ATHAR ui-libs (branch preview, not deployed): shared motion tokens.
+   One easing/timing language for pages, sheets and buttons.
+   Qur'an text is never animated; reduced-motion turns everything off. */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.4,.64,1);
+  --dur-fast:140ms; --dur-med:240ms; --dur-slow:380ms;
+}
+#app button{transition:transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+#app button:active{transform:scale(.97)}
+.sheet,[role="dialog"],.sheetk{transition:transform var(--dur-med) var(--ease-out),opacity var(--dur-med) var(--ease-out)}
+number-flow{font-variant-numeric:tabular-nums}
+.tqx-grid button{touch-action:pan-y}
+.tqx-grid button[data-dragging="true"]{opacity:.85;z-index:5;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.tqx-grid button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  #app button,.sheet,[role="dialog"],.sheetk{transition:none!important}
+  #app button:active{transform:none}
+}
