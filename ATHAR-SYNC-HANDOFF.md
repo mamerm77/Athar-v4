@@ -1,9 +1,9 @@
 ﻿# ATHAR Sync Handoff
 
-## 3.99.35 / v338 — nothing from 31 December is missing (branch `claude/308-restore-31dec`)
+## 3.99.36 / v339 — nothing from 31 December is missing (branch `claude/308-restore-31dec`)
 - All 53 commits of 31 December (Claude, Muse, Antigravity, ATHAR) were compared line by line and page by page with 3.99.33.
 - Back: Family & Elder Mode among the first tiles of More; the Friday Al-Kahf reminder; this hour's reading beside "Have you prayed?"; the method line, Share & Support and Athar on Today.
-- Merged with Antigravity's 3.99.34 (lanterns, next prayer, Friday eve, first days); its Today card again offers the evening adhkar from Asr.
+- Merged with Antigravity's 3.99.34 and 3.99.35 (lanterns, next prayer, Friday eve, first days, onboarding, adhkar after prayer); its Today card again offers the evening adhkar from Asr.
 - Fixed: More and its search kept a list made before late files had started, so up to 20 tools could be left out (Hajj, Halal, Heritage, Explore, Kids' world and others).
 - `node tools/no-loss-gate.mjs` must pass before every merge. It fails if a page, tile, control, saved key or misbaha tile of 31 December goes. Remove a line from `docs/architecture/ledger-2026-12-31.json` only when the owner asks.
 
