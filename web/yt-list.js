@@ -284,3 +284,6 @@ window.ATHAR_YT.push(
 {"k":"pl:UUKEZl-LJ-NIfJbLEV_At1pw","t":"كل فيديوهات القناة الاحتياطية","by":"أحمد السيد","c":"ulama","s":"sayd"},
 {"k":"pl:PLZmiPrHYOIsQKAjv6rhq5clGlihS1Xlgu","t":"السيرة النبوية للمصلحين","by":"أحمد السيد","c":"ulama","s":"sayd"},
 {"k":"pl:PL56IcDjrf3YJr__TEOJ2UOv3jCzht1_yc","t":"رحلة اليقين","by":"إياد قنيبي","c":"ulama","s":"qnb"});
+
+/* pictures made for a series or video, in place of the one from YouTube: art/vid/<name>.webp */
+window.ATHAR_VART={'pl:PLC0875E279F4EB625':'book','pl:PL0E1AE0018C87AA4A':'desert','pl:PLE77E8C2333AABE77':'whale','yt:ifWKpmSrlTE':'minbar','yt:-1FGawKe0ag':'path','yt:yMCVLn63lXA':'stars','yt:6oLEdtipht0':'rug','yt:RAxgVXhDC30':'hoopoe','yt:F9cWKPKLxpc':'whale'};

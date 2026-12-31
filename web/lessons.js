@@ -110,14 +110,15 @@ const reg = i => { BYK.set(i.k, i); return i; }, sr = x => ({ k: x[0], t: L(...x
 const API = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? 'https://athar-v4-main.vercel.app' : '';
 /* YouTube's older pictures are 4:3 with black bands: the bands are pushed outside the card */
 document.addEventListener('load', e => { const m = e.target; if (m.tagName === 'IMG' && 'ytp' in m.dataset && m.naturalHeight / m.naturalWidth > .7) m.classList.add('hq'); }, true);
-const pic = k => /^(yt|pl):/.test(k) ? [''].map(c => `<img ${c}src="${API}/api/yt?k=${encodeURIComponent(k)}&img=1&v=2" alt="" loading="lazy" decoding="async" data-ytp>`).join('') : '';
+const own = k => (window.ATHAR_VART || {})[k];
+const pic = k => own(k) ? `<img src="art/vid/${own(k)}.webp" alt="" loading="lazy" decoding="async">` : /^(yt|pl):/.test(k) ? [''].map(c => `<img ${c}src="${API}/api/yt?k=${encodeURIComponent(k)}&img=1&v=2" alt="" loading="lazy" decoding="async" data-ytp>`).join('') : '';
 document.addEventListener('error', e => { if (e.target.matches && e.target.matches('img[data-ytp]')) e.target.remove(); }, true);
 /* a big picture card; several stand in a shelf that slides sideways, and one can lead the page */
 const pct = i => { const s = K().seen[i.k] || {}; return s.d ? 100 : s.l ? Math.min(98, Math.round(s.p / s.l * 100)) : 0; };
 const tag = i => i.k[0] === 'p' ? /^pl:UU/.test(i.k) ? `<em>${L('القناة كلها', 'Whole channel')}</em>` : `<em class="ser" role="img" aria-label="${L('سلسلة', 'Series')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8M5.5 6.5h13"/><rect x="3" y="10" width="18" height="11" rx="2.6"/><path d="M10.4 13.2v4.6l4-2.3z" fill="currentColor" stroke-linejoin="round"/></svg></em>` : '';
 const UL = () => window.ATHAR_ULAMA || [], uName = u => X.S.lang === 'ar' ? u[1] : u[2];
 /* the few words a small picture can carry: the full title stays in the label, the tooltip and the player */
-let HEADS = null; const SEP = /\s*(?:[:|｜–—]|\s-\s)\s*/, PART = /^(الجزء|الحلقة|المجلس|الدرس|جزء|حلقة|part|episode|lesson|\d)/i, bare = t => String(t).replace(/\s*[(\[][^)\]]*[)\]]\s*$/, '').trim();
+let HEADS = null; const SEP = /\s*(?:[:|｜–—]|\s-\s)\s*/, PART = /^(المقدمة|مقدمة|introduction|الجزء|الحلقة|المجلس|الدرس|جزء|حلقة|part|episode|lesson|\d)/i, bare = t => String(t).replace(/\s*[(\[][^)\]]*[)\]]\s*$/, '').trim();
 const brief = t => cutT(t).replace(/^(سلسلة|playlist:?)\s+(?=\S+\s+\S)/i, '');
 const cutT = t => { t = String(t || '').trim(); if (!HEADS) { HEADS = {}; (window.ATHAR_YT || []).forEach(x => { const b = bare(x.t); [...new Set([b, b.split(SEP)[0]])].forEach(k => { HEADS[k] = (HEADS[k] || 0) + 1; }); }); }
   const ch = t.match(/^كل فيديوهات قناة\s+(.+)$/); if (ch) return ch[1]; const b = bare(t); if (!b || (b !== t && HEADS[b] > 1)) return t; const p = b.split(SEP), h = p[0], q = p.slice(1).join(' '); if (!q) return b;
