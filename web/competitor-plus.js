@@ -102,27 +102,88 @@ let _gd = null; const loadBooks = () => _gd || (_gd = window.GOLDEN ? Promise.re
 const bookById = id => books().find(b => b.id === id);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-bk]');
   if (b && b.dataset.bk && bookById(b.dataset.bk)) { st.recent = [{ id: b.dataset.bk, at: Date.now() }, ...st.recent.filter(r => r.id !== b.dataset.bk)].slice(0, 12); save(st); } }, true);
-const bookRow = b => `<div class="card set-row" style="margin-bottom:8px"><button type="button" class="grow" data-bk="${esc(b.id)}" style="background:none;border:none;text-align:start;color:inherit;cursor:pointer">
-  <b>${esc(b.title)}</b><span class="note" style="display:block">${esc(b.author || '')}${b.language ? ' · ' + esc(b.language) : ''}</span></button>
-  <button type="button" class="chip" data-fav="${esc(b.id)}" aria-pressed="${st.fav.includes(b.id)}" aria-label="${L('المفضلة', 'Favourite')}" style="min-height:44px;min-width:44px">${st.fav.includes(b.id) ? '★' : '☆'}</button></div>`;
+/* Arabic title/author for every catalogue book (standard names; editor-made
+   items get a plain Arabic descriptive title). Kept here, not in the generated
+   golden-data.js, so a regeneration cannot drop the Arabic haystack. */
+const BOOK_AR = {
+ 'tafsir-1':['تفسير الميسر','مجمع الملك فهد'],'tafsir-2':['تفسير الجلالين','المحلي والسيوطي'],
+ 'tafsir-3':['تفسير البغوي','الحسين البغوي'],'tafsir-4':['تفسير ابن كثير (مختصر)','ابن كثير'],
+ 'tafsir-5':['تفسير السعدي','عبد الرحمن السعدي'],'tafsir-6':['تفسير الطبري','محمد بن جرير الطبري'],
+ 'tafsir-7':['تفسير القرطبي','محمد القرطبي'],'tafsir-8':['تفسير البيضاوي','ناصر الدين البيضاوي'],
+ 'tafsir-9':['تفسير النسفي','عبد الله النسفي'],'tafsir-10':['تفسير الكشاف','محمود الزمخشري'],
+ 'tafsir-11':['تفسير ابن عاشور — التحرير والتنوير','محمد الطاهر بن عاشور'],'tafsir-12':['تفسير المنار','محمد عبده ورشيد رضا'],
+ 'hadith-1':['صحيح البخاري','محمد البخاري'],'hadith-2':['صحيح مسلم','مسلم بن الحجاج'],
+ 'hadith-3':['سنن أبي داود','أبو داود السجستاني'],'hadith-4':['جامع الترمذي','محمد الترمذي'],
+ 'hadith-5':['سنن النسائي','أحمد النسائي'],'hadith-6':['سنن ابن ماجه','محمد بن ماجه'],
+ 'hadith-7':['موطأ مالك','مالك بن أنس'],'hadith-8':['مسند أحمد','أحمد بن حنبل'],
+ 'hadith-9':['رياض الصالحين','يحيى النووي'],'hadith-10':['الأربعون النووية','يحيى النووي'],
+ 'hadith-11':['بلوغ المرام','ابن حجر العسقلاني'],'hadith-12':['الأدب المفرد','محمد البخاري'],
+ 'causes-1':['أسباب النزول','الواحدي'],'causes-2':['لباب النقول','جلال الدين السيوطي'],
+ 'causes-3':['العجاب في بيان الأسباب','ابن حجر العسقلاني'],'causes-4':['أسباب النزول — فهرس موضوعي','محررو قرآن طيبة'],
+ 'causes-5':['الخط الزمني للنزول','محررو قرآن طيبة'],'causes-6':['بطاقات سياق السور','محررو قرآن طيبة'],
+ 'meanings-1':['مفردات ألفاظ القرآن','الراغب الأصفهاني'],'meanings-2':['لسان العرب (الاستعمال القرآني)','ابن منظور'],
+ 'meanings-3':['فهرس كلمات القرآن','محررو قرآن طيبة'],'meanings-4':['غريب القرآن','ابن قتيبة'],
+ 'meanings-5':['نزهة الأعين النواظر','ابن الجوزي'],'meanings-6':['معجم موضوعات القرآن','محررو قرآن طيبة'],
+ 'meanings-7':['الأسماء والأماكن في القرآن','محررو قرآن طيبة'],'meanings-8':['أمثال القرآن','محررو قرآن طيبة'],
+ 'grammar-1':['إعراب القرآن','أبو جعفر النحاس'],'grammar-2':['البحر المحيط (مختارات نحوية)','أبو حيان الأندلسي'],
+ 'grammar-3':['مثال إعراب محلول — الفاتحة ١:١','محررو قرآن طيبة'],'grammar-4':['أنماط الجملة العربية','محررو قرآن طيبة'],
+ 'grammar-5':['مدخل الحالات والإعراب','محررو قرآن طيبة'],'grammar-6':['الحروف في القرآن','محررو قرآن طيبة'],
+ 'grammar-7':['الضمائر واللواحق','محررو قرآن طيبة'],
+ 'morphology-1':['الصرف الواضح','محررو قرآن طيبة'],'morphology-2':['أوزان الفعل ١–١٠','محررو قرآن طيبة'],
+ 'morphology-3':['مستكشف الجذور','محررو قرآن طيبة'],'morphology-4':['شذا العرف في فن الصرف','أحمد الحملاوي'],
+ 'morphology-5':['الممتع في التصريف','ابن عصفور الإشبيلي'],'morphology-6':['مدخل الأفعال المعتلة','محررو قرآن طيبة'],
+ 'balaghah-1':['دلائل الإعجاز','عبد القاهر الجرجاني'],'balaghah-2':['أسرار البلاغة','عبد القاهر الجرجاني'],
+ 'balaghah-3':['الكشاف (مختارات بلاغية)','محمود الزمخشري'],'balaghah-4':['بلاغة الفاتحة','محررو قرآن طيبة'],
+ 'balaghah-5':['القسم في القرآن','محررو قرآن طيبة'],'balaghah-6':['القصص والتكرار','محررو قرآن طيبة'],
+ 'dua-1':['حصن المسلم','سعيد بن وهف القحطاني'],'dua-2':['الأذكار','يحيى النووي'],
+ 'dua-3':['أربعون دعاء ربنا','محررو قرآن طيبة'],'dua-4':['أدعية قرآنية حسب الموضوع','محررو قرآن طيبة'],
+ 'dua-5':['الأوراد اليومية','محررو قرآن طيبة'],'dua-6':['أدعية بعد الصلاة','محررو قرآن طيبة'],
+ 'dua-7':['أذكار الصباح والمساء','محررو قرآن طيبة'],'dua-8':['أذكار النوم','محررو قرآن طيبة'],
+ 'seerah-1':['الرحيق المختوم','صفي الرحمن المباركفوري'],'seerah-2':['سيرة ابن هشام','ابن هشام (عن ابن إسحاق)'],
+ 'seerah-3':['الشمائل المحمدية','محمد الترمذي'],'seerah-4':['الخط الزمني للسيرة','محررو قرآن طيبة'],
+ 'seerah-5':['الأنبياء في القرآن','محررو قرآن طيبة'],'seerah-6':['الصحابة — تراجم قصيرة','محررو قرآن طيبة'],
+ 'foundations-1':['أساسيات الإسلام','محررو قرآن طيبة'],'foundations-2':['كيف تصلي — خطوة بخطوة','محررو قرآن طيبة'],
+ 'foundations-3':['الكلمات الست','محررو قرآن طيبة'],'foundations-4':['القاعدة النورانية','محررو قرآن طيبة'],
+ 'foundations-5':['القرآن للأطفال — ١٠ عوالم','محررو قرآن طيبة'],'foundations-6':['رفيق رمضان','محررو قرآن طيبة'],
+ 'foundations-7':['دليل الزكاة','محررو قرآن طيبة'],'foundations-8':['مدخل الحج والعمرة','محررو قرآن طيبة']};
+const isAr = () => (X.S && X.S.lang) === 'ar';
+/* one shared normaliser: diacritics/tatweel off, letter folds, and matching
+   with or without leading ال (البخاري ≡ بخاري) for catalogue + page rows */
+const normAl = t => norm(t).split(' ').map(w => w.length > 4 && w.startsWith('ال') ? w.slice(2) : w).join(' ');
+const libMatch = (hay, q) => { const h = norm(hay), ha = normAl(hay); return h.includes(q) || ha.includes(normAl(q)); };
+const bookRow = b => { const ar = BOOK_AR[b.id] || [];
+  return `<div class="card set-row" style="margin-bottom:8px"><button type="button" class="grow" data-bk="${esc(b.id)}" style="background:none;border:none;text-align:start;color:inherit;cursor:pointer">
+  <b>${esc(isAr() && ar[0] ? ar[0] : b.title)}</b><span class="note" style="display:block">${esc(isAr() && ar[1] ? ar[1] : (b.author || ''))}${b.language ? ' · ' + esc(b.language) : ''}</span></button>
+  <button type="button" class="chip" data-fav="${esc(b.id)}" aria-pressed="${st.fav.includes(b.id)}" aria-label="${L('المفضلة', 'Favourite')}" style="min-height:44px;min-width:44px">${st.fav.includes(b.id) ? '★' : '☆'}</button></div>`; };
 const oldLib = SCREENS.library;
 if (typeof oldLib === 'function') SCREENS.library = (el, p = {}) => { oldLib(el, p);
   const scr = el.querySelector('.scr'); if (!scr || scr.querySelector('[data-plus-lib]') || p.col) return;
+  const dup = scr.querySelector('[data-lib-sbar]'); if (dup) dup.remove(); /* one library search box only (162c bar merged into this one) */
   const fav = st.fav.map(bookById).filter(Boolean), rec = st.recent.map(r => bookById(r.id)).filter(Boolean);
   const box = document.createElement('div'); box.dataset.plusLib = '1'; box.style.margin = '0 14px';
   box.innerHTML = `${head(L('ابحث في المكتبة', 'Search the library'))}
-    <input type="search" data-plus-q placeholder="${L('عنوان، مؤلف، موضوع…', 'Title, author, topic…')}" style="width:100%;min-height:52px" aria-label="${L('ابحث في المكتبة', 'Search the library')}">
+    <input type="search" data-plus-q placeholder="${L('ابحث عن كتاب أو مجموعة… (للبحث في نص الحديث افتح المجموعة)', 'Find a book or collection… (open a collection to search hadith text)')}" style="width:100%;min-height:52px" aria-label="${L('ابحث في المكتبة', 'Search the library')}">
+    <div class="note" data-plus-cnt style="margin:4px 4px 0;font-size:13px"></div>
     <div data-plus-res style="margin-top:10px"></div>
     ${rec.length ? head(L('تابع القراءة', 'Continue reading')) + rec.slice(0, 5).map(bookRow).join('') : ''}
     ${fav.length ? head(L('كتبي المفضلة', 'My favourite books')) + fav.map(bookRow).join('') : ''}`;
   const t = scr.querySelector('.title'); if (t && t.nextSibling) scr.insertBefore(box, t.nextSibling); else scr.prepend(box);
-  const q = box.querySelector('[data-plus-q]'), res = box.querySelector('[data-plus-res]');
+  const q = box.querySelector('[data-plus-q]'), res = box.querySelector('[data-plus-res]'), cnt = box.querySelector('[data-plus-cnt]');
   if (!books().length && (st.fav.length || st.recent.length)) loadBooks().then(() => { if (box.isConnected && X.cur && X.cur.r === 'library') SCREENS.library(el, p); });
-  q.oninput = () => { const n = norm(q.value); if (n.length < 2) { res.innerHTML = ''; return; }
+  const SYN = { tafsir: 'تفسير', hadith: 'حديث', fiqh: 'فقه', seerah: 'سيرة', dua: 'دعاء اذكار', quran: 'قران مصحف', history: 'تاريخ', aqeedah: 'عقيدة', kids: 'اطفال صغار',
+    causes: 'اسباب النزول', meanings: 'معاني مفردات غريب', grammar: 'اعراب نحو', morphology: 'صرف', balaghah: 'بلاغة', foundations: 'اساسيات' };
+  q.oninput = () => { const n = norm(q.value);
+    const rows = [...scr.querySelectorAll('.li, .set-row, .card')].filter(r => !box.contains(r) && !r.hasAttribute('data-hx-entry'));
+    if (n.length < 2) { res.innerHTML = ''; cnt.textContent = ''; rows.forEach(r => { r.style.display = ''; }); return; }
     const all = books(); if (!all.length) { res.innerHTML = `<p class="note">${L('جارٍ التحميل…', 'Loading…')}</p>`; loadBooks().then(() => q.oninput()); return; }
-    const SYN = { tafsir: 'تفسير', hadith: 'حديث', fiqh: 'فقه', seerah: 'سيرة', dua: 'دعاء اذكار', quran: 'قران مصحف', history: 'تاريخ', aqeedah: 'عقيدة', kids: 'اطفال صغار' };
-    const hits = all.filter(b => norm([b.title, b.author, b.category, SYN[b.category] || '', b.language, b.about, (b.contents || []).join(' ')].join(' ')).includes(n)).slice(0, 15);
-    res.innerHTML = hits.length ? hits.map(bookRow).join('') : `<p class="note">${L('لا نتائج', 'No results')}</p>`; };
+    const alias = /^(intentions?|niyyah|نية|النية|النيات|نيه|النيه|انما الاعمال)$/.test(n) ? ['bukhari', 'بخاري', 'muslim', 'مسلم'] : null;
+    const hitQ = hay => libMatch(hay, n) || (alias && alias.some(a => libMatch(hay, norm(a))));
+    const hits = all.filter(b => { const ar = BOOK_AR[b.id] || [];
+      return hitQ([b.title, ar[0] || '', b.author, ar[1] || '', b.category, SYN[b.category] || '', b.language, b.about, (b.contents || []).join(' ')].join(' ')); }).slice(0, 15);
+    let shown = 0; rows.forEach(r => { const ok = hitQ(r.textContent); r.style.display = ok ? '' : 'none'; if (ok) shown++; });
+    cnt.textContent = (hits.length || shown) ? `${num(hits.length + shown)} / ${num(all.length + rows.length)}` : '';
+    res.innerHTML = hits.length ? hits.map(bookRow).join('')
+      : shown ? '' : `<p class="note">${L('لا نتائج — جرّب اسمًا آخر، مثل: البخاري', 'No results — try another name, e.g. Bukhari or البخاري')}</p>`; };
   box.onclick = e => { const f = e.target.closest('[data-fav]'); if (!f) return;
     const id = f.dataset.fav; st.fav = st.fav.includes(id) ? st.fav.filter(x => x !== id) : [id, ...st.fav]; save(st); SCREENS.library(el, p); };
 };

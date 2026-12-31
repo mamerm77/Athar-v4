@@ -303,7 +303,7 @@ html[data-sf-text] #app .chips{flex-wrap:wrap;overflow-x:visible}`;
         const ev = new Event('input', { bubbles: true }); ev.__sfPass = 1;
         inp.dispatchEvent(ev);
       };
-      if (inp.matches('[data-plus-q]')) swapSearch(inp, LIB_SYN, fire); else fire();
+      fire(); /* library haystack now includes Arabic titles/authors — no script swap (would break row filtering) */
     }, 260);
   }, true);
 

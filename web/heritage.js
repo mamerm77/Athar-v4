@@ -71,17 +71,28 @@ if (!document.getElementById('hx-css')) { const c = document.createElement('styl
 .hx-pg{line-height:2.1;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}.hx-fn{font-size:16px;line-height:1.9;opacity:.85;border-top:1px solid var(--line);margin-top:12px;padding-top:8px;white-space:pre-wrap}`; document.head.appendChild(c); }
 
 SCREENS.heritage = (el, p = {}) => { let tab = p.tab || 'packs', tier = p.tier || 0, sub = p.sub || 0, q = p.q || '', limit = 40;
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث', 'Heritage Library'), L('OpenITI · تراث · الشاملة — ثلاثة مستويات حقوق', 'OpenITI · Turath · Shamela — three rights tiers'))}<p class="note" style="margin:0 16px 10px">${L('جارٍ تحميل الفهرس…', 'Loading the catalogue…')}</p></div>`;
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث', 'Heritage Library'), L('OpenITI · تراث · الشاملة — ثلاثة مستويات حقوق', 'OpenITI · Turath · Shamela — three rights tiers'))}<div style="margin:0 14px 12px"><input type="search" data-hx-q disabled placeholder="${L('ابحث بعنوان أو مؤلف في ٨٬٧٩٢ كتابًا…', 'Search 8,792 books by title or author…')}" style="width:100%;min-height:52px" aria-label="${L('ابحث في مكتبة التراث', 'Search the Heritage Library')}"></div><p class="note" style="margin:0 16px 10px">${L('جارٍ تحميل الفهرس…', 'Loading the catalogue…')}</p></div>`;
   loadAll().then(() => { if (!el.isConnected) return; refresh().then(paint); }).catch(() => { if (el.isConnected) el.querySelector('.note').textContent = L('تعذّر تحميل الفهرس. تحقق من الاتصال.', 'Could not load the catalogue. Check your connection.'); });
   const count = t => t === 1 ? (OI.ALL || []).length || CAT.books.filter(b => b.tier === 1).length : CAT.books.filter(b => b.tier === t).length;
+  let drawBooks = null;
   const paint = () => { const scr = el.querySelector('.scr');
+    const prevQ = scr.querySelector('[data-hx-q]'), wasFocus = prevQ && document.activeElement === prevQ;
+    const caret = wasFocus ? [prevQ.selectionStart, prevQ.selectionEnd] : null;
     scr.innerHTML = title(L('مكتبة التراث', 'Heritage Library'), L('OpenITI · تراث · الشاملة — ثلاثة مستويات حقوق', 'OpenITI · Turath · Shamela — three rights tiers')) +
-      `<div class="hx-tiers">${[1, 2, 3].map(t => `<button type="button" class="hx-t" data-hx-tier="${t}" aria-pressed="${tab === 'books' && tier === t}"><span style="font-size:22px">${TIERS[t].ic}</span><span><b>${L(TIERS[t].ar, TIERS[t].en)}</b><span class="note">${TIERS[t].d()}</span></span><span class="hx-n">${num(count(t))}</span></button>`).join('')}</div>
+      `<div style="margin:0 14px 12px"><input type="search" data-hx-q value="${esc(q)}" placeholder="${L('ابحث بعنوان أو مؤلف في ٨٬٧٩٢ كتابًا…', 'Search 8,792 books by title or author…')}" style="width:100%;min-height:52px" aria-label="${L('ابحث في مكتبة التراث', 'Search the Heritage Library')}"></div>
+      <div class="hx-tiers">${[1, 2, 3].map(t => `<button type="button" class="hx-t" data-hx-tier="${t}" aria-pressed="${tab === 'books' && tier === t}"><span style="font-size:22px">${TIERS[t].ic}</span><span><b>${L(TIERS[t].ar, TIERS[t].en)}</b><span class="note">${TIERS[t].d()}</span></span><span class="hx-n">${num(count(t))}</span></button>`).join('')}</div>
       <div class="hx-tabs"><button type="button" class="chip" data-hx-tab="packs" aria-pressed="${tab === 'packs'}">${L('حزم المواضيع', 'Subject packs')}</button><button type="button" class="chip" data-hx-tab="books" aria-pressed="${tab === 'books'}">${L('كل الكتب', 'All books')}</button><button type="button" class="chip" data-goto="openiti">${L('كتب OpenITI', 'OpenITI books')}</button></div>
       <div data-hx-body></div>`;
     scr.onclick = e => { const t = e.target.closest('[data-hx-tier]'); if (t) { tab = 'books'; tier = tier === +t.dataset.hxTier ? 0 : +t.dataset.hxTier; limit = 40; return paint(); }
       const tb = e.target.closest('[data-hx-tab]'); if (tb) { tab = tb.dataset.hxTab; return paint(); } };
-    (tab === 'packs' ? packs : books)(scr.querySelector('[data-hx-body]')); };
+    const qi = scr.querySelector('[data-hx-q]'); let tmr;
+    qi.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { q = qi.value; limit = 40;
+      if (q.trim().length >= 2 && tab !== 'books') { tab = 'books'; paint(); }
+      else if (!q.trim() && tab === 'books' && !tier && !sub) { tab = 'packs'; paint(); }
+      else if (tab === 'books' && drawBooks) drawBooks(); }, 200); };
+    drawBooks = null;
+    (tab === 'packs' ? packs : books)(scr.querySelector('[data-hx-body]'));
+    if (wasFocus) { const nq = scr.querySelector('[data-hx-q]'); if (nq) { nq.focus(); try { nq.setSelectionRange(caret[0], caret[1]); } catch (e) {} } } };
 
   const packs = box => { box.innerHTML = `<p class="note" style="margin:0 16px 10px">${L(`كل حزمة مجموعة من كتب المستوى المفتوح في موضوع واحد. تُنزَّل كتابًا كتابًا وتُحسب من حد ${num(OI.DL_MAX)} تنزيلًا في اليوم (بقي لك اليوم ${num(OI.dlLeft())})؛ إن توقفت عند الحد فأكملها غدًا من الزر نفسه.`, `Each pack is a set of open-tier books on one subject. Books download one by one and count toward ${OI.DL_MAX} downloads a day (${OI.dlLeft()} left today); if a pack stops at the limit, finish it tomorrow with the same button.`)}</p>` +
       PACKS.map(p => `<div class="card" style="margin:0 14px 10px" data-hx-pack="${p.id}"><div class="between"><b>${esc(L(p.ar, p.en))}</b><span class="hx-tier t1">🟢 ${L('مفتوح', 'Open')}</span></div>
@@ -103,11 +114,12 @@ SCREENS.heritage = (el, p = {}) => { let tab = p.tab || 'packs', tier = p.tier |
       g.disabled = have >= p.books.length; if (have >= p.books.length) { g.textContent = L('محفوظة ✓', 'Saved ✓'); c.querySelector('[data-hx-ps]').textContent = '✓ ' + L('محفوظة كاملة على جهازك', 'all saved on this device'); } if (X.toast && have >= p.books.length) X.toast(L('اكتملت الحزمة', 'Pack complete')); }; };
 
   const books = box => { const subs = Object.entries(CAT.cats);
-    box.innerHTML = `<div style="margin:0 14px"><input type="search" data-hx-q value="${esc(q)}" placeholder="${L('ابحث بعنوان أو مؤلف…', 'Search title or author…')}" style="width:100%;min-height:52px" aria-label="${L('ابحث', 'Search')}">
-      <select data-hx-sub style="width:100%;min-height:48px;margin-top:8px" aria-label="${L('الموضوع', 'Subject')}"><option value="0">${L('كل المواضيع', 'All subjects')}</option>${subs.map(([k, v]) => `<option value="${k}" ${+k === sub ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
+    box.innerHTML = `<div style="margin:0 14px">
+      <select data-hx-sub style="width:100%;min-height:48px" aria-label="${L('الموضوع', 'Subject')}"><option value="0">${L('كل المواضيع', 'All subjects')}</option>${subs.map(([k, v]) => `<option value="${k}" ${+k === sub ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
       <p class="note" data-hx-cnt style="margin:8px 2px"></p></div><div data-hx-list></div>`;
     const list = box.querySelector('[data-hx-list]'), cnt = box.querySelector('[data-hx-cnt]');
-    const draw = () => { const n = norm(q.trim()); const R = CAT.books.filter(b => (!tier || b.tier === tier) && (!sub || b.cat === sub) && (!n || b.n.includes(n)));
+    const draw = () => { const EN_SYN = [[/\bbukhari\b/gi,'البخاري'],[/\bmuslim\b/gi,'مسلم'],[/\btirmidhi\b/gi,'ترمذي'],[/\bnawawi\b/gi,'نووي'],[/\bibn kathir\b/gi,'ابن كثير'],[/\btafsir\b/gi,'تفسير'],[/\bhadith\b/gi,'حديث'],[/\bfiqh\b/gi,'فقه'],[/\b(seerah|sira)\b/gi,'سيرة'],[/\bquran\b/gi,'قرآن'],[/\bsahih\b/gi,'صحيح'],[/\bmalik\b/gi,'مالك'],[/\bghazali\b/gi,'غزالي'],[/\bshafi'?i\b/gi,'شافعي']];
+      const n = norm(EN_SYN.reduce((t,[re,to])=>t.replace(re,to), q.trim())); const R = CAT.books.filter(b => (!tier || b.tier === tier) && (!sub || b.cat === sub) && (!n || b.n.includes(n)));
       cnt.textContent = L(`${num(R.length)} كتابًا من تراث`, `${R.length} Turath books`) + (tier ? ' · ' + L(TIERS[tier].ar, TIERS[tier].en) : '') + (tier === 1 ? L(' — وكل كتب OpenITI في «كتب OpenITI»', ' — all OpenITI books are under “OpenITI books”') : '');
       list.innerHTML = R.slice(0, limit).map(card).join('') + (R.length > limit ? `<button type="button" class="btn s2" data-hx-more style="margin:4px 14px 12px;min-height:52px;width:calc(100% - 28px)">${L('المزيد', 'More')} · ${num(R.length - limit)}</button>` : ''); };
     const card = b => { const un = unlocked(b), sv = saved.has(b.id), sh = shamelaURL(b.id);
@@ -118,7 +130,7 @@ SCREENS.heritage = (el, p = {}) => { let tab = p.tab || 'packs', tier = p.tier |
           : un ? `<button type="button" class="btn sm" data-hx-dl="${b.id}">${L('نزّل', 'Download')} · ${mb(b.kb * 1024)}</button>`
           : `<button type="button" class="btn s2 sm" disabled title="${L('مقفل حتى يُسجَّل الإذن', 'Locked until permission is recorded')}">🔒 ${L('التنزيل بإذن', 'Download needs permission')}</button>`}
           ${b.tier > 1 ? `<a class="btn s2 sm" href="${turathURL(b.id)}" target="_blank" rel="noopener noreferrer">${L('اقرأ في تراث', 'Read on Turath')} ↗</a>${sh ? `<a class="btn s2 sm" href="${sh}" target="_blank" rel="noopener noreferrer">${L('في الشاملة', 'On Shamela')} ↗</a>` : ''}` : ''}<span class="note" data-hx-prog="${b.id}"></span></div></div>`; };
-    const qi = box.querySelector('[data-hx-q]'); let tmr; qi.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { q = qi.value; limit = 40; draw(); }, 200); };
+    drawBooks = draw;
     box.querySelector('[data-hx-sub]').onchange = e => { sub = +e.target.value; limit = 40; draw(); };
     box.onclick = async e => { const m = e.target.closest('[data-hx-more]'); if (m) { limit += 40; return draw(); }
       const oi = e.target.closest('[data-hx-oi]'); if (oi) return go('openitiRead', { id: oi.dataset.hxOi });
