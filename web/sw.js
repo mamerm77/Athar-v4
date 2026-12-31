@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v311';
-const RUNTIME_CACHE = 'athar-v4-runtime-v311';
-const WARM_CACHE = 'athar-v4-warm-v311';
+const CACHE_NAME = 'athar-v4-shell-v312';
+const RUNTIME_CACHE = 'athar-v4-runtime-v312';
+const WARM_CACHE = 'athar-v4-warm-v312';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -129,6 +129,8 @@ const WARM_ASSETS = [
   './majeed-index.js',
   './sanad-mind.js',
   './sanad-agent.js',
+  './vendor/maplibre-gl.js',
+  './vendor/maplibre-gl.css',
   './covers/q-all-1.webp',
   './covers/w2q-holy-quran-10-qiraat-dar-al-sahaba.webp',
   './covers/w2q-holy-quran-abu-al-harith-al-duri-an-al-kisai.webp',
