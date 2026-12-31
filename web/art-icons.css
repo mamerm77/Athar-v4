@@ -1,7 +1,28 @@
-.ai-t{position:relative;display:inline-block;flex:none;width:48px;height:48px;border-radius:15px;overflow:hidden;box-shadow:0 4px 10px rgba(4,8,24,.2);vertical-align:middle}
-.ai-t.ai-t img{position:absolute;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
-.ai-t.ai-t .ai-s{inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.ai-t.ai-t img:not(.ai-s){left:11%;top:11%;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(5,8,20,.35))}
-img.ai-b.ai-b{display:inline-block;flex:none;width:28px;height:28px;margin:-4px 0;padding:0;border:0;border-radius:0;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(5,8,20,.28));vertical-align:middle}
-.featrow .ai-t{width:40px;height:40px;border-radius:13px}
+/* a picture: a painted scene, and the object standing in it with its light and shadow */
+.ai-t{position:relative;display:inline-block;flex:none;width:76px;height:76px;border-radius:20px;overflow:hidden;box-shadow:0 5px 13px rgba(4,8,24,.22);vertical-align:middle}
+.ai-t::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.ai-t.ai-t img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;filter:none;object-fit:cover}
+.ai-t.ai-t .ai-f{inset:12%;width:76%;height:76%;object-fit:contain}
 .ai-t.ai-d{display:block;margin-bottom:8px}
+/* bars, tabs and chips: the same picture, smaller */
+.ai-t.ai-b{width:36px;height:36px;border-radius:12px;margin:-4px 0;box-shadow:0 2px 6px rgba(4,8,24,.24)}.ai-t.ai-b .ai-o{transform:scale(1.16)}
+/* round buttons are filled by the picture */
+.ai-r.ai-r{position:relative;overflow:hidden;padding:0}.ai-t.ai-full{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;margin:0;box-shadow:none}.ai-t.ai-full .ai-o{transform:scale(1.04)}
+/* wide buttons: the scene is the button's own background */
+.ai-w.ai-w.ai-w{color:#fff!important;gap:8px;text-shadow:0 1px 4px #0009;border:0;min-height:60px}.grid2>.ai-w.btn:not(.s2){outline:3px solid var(--accent);outline-offset:2px}
+.ai-w>.ai-o{width:52px;height:52px;margin:-8px 0;flex:none;object-fit:contain}
+/* walls of pictures */
+.ai-g.ai-g.ai-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}.ai-g.two.two.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ai-k.ai-k.ai-k.ai-k{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;gap:7px;justify-items:center;align-content:start;text-align:center;min-width:0;color:var(--ink)}
+.ai-k.ai-k.ai-k.ai-k.ai-k.ai-k{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ai-w.sm.sm.sm{min-height:48px}.ai-w.sm>.ai-o{width:42px;height:42px}
+.ai-k.ai-k.ai-k[hidden]{display:none}
+.ai-k.ai-k .ai-t{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:24px;margin:0;box-shadow:0 8px 18px rgba(4,8,24,.24);transition:transform .18s ease-out}.two .ai-k.ai-k .ai-t{aspect-ratio:1.18}
+.two .ai-k.ai-k .ai-t .ai-o{object-fit:contain}
+.ai-k.ai-k:active .ai-t{transform:scale(.96)}.ai-k.ai-k:focus-visible .ai-t{outline:3px solid var(--accent);outline-offset:3px}
+.ai-k.ai-k>b,.ai-k.ai-k>span:not(.ai-t):not(.note):not(.gsub){font-size:15.5px!important;font-weight:600;line-height:1.4;color:var(--ink);text-align:center!important;margin:0!important;max-width:100%;overflow-wrap:anywhere}
+.ai-k.ai-k>.note,.ai-k.ai-k>.gsub{font-size:13.5px;line-height:1.55;color:var(--ink2);background:none;padding:0;margin:0;border:0;box-shadow:none;text-align:center}
+@media(min-width:700px){.ai-g.ai-g.ai-g,.ai-g.two.two.two{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:reduce){.ai-k.ai-k .ai-t{transition:none}}
+.ai-k.ai-k.ai-k.ai-k{width:100%;justify-self:stretch;grid-template-columns:minmax(0,1fr)}
+.ai-g.ai-g.ai-g{margin-bottom:18px}
