@@ -41,3 +41,19 @@ body.calm #app .yh small,#app .yh small,.yh small{font-size:12px!important;line-
 #app .yc b:last-child,.yc b:last-child{margin-bottom:10px}
 body.calm #app .yc small,#app .yc small,.yc small{display:block;font-size:clamp(11px,4.4cqw,12px)!important;line-height:1.35!important;color:#a9adb3;margin:0 12px 10px;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 [dir=rtl] .yc :is(b,small),[dir=rtl] .yh :is(b,small){letter-spacing:0}
+/* ---------- every video card: the whole 16:9 picture, with the title written on it (no strip under it) ---------- */
+#app .yc,.eps .yc,.yc,.ls-r.v,.vc{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;position:relative;width:auto;aspect-ratio:16/9;padding:0;overflow:hidden;border-radius:20px;background:#15181d;contain-intrinsic-size:auto}
+.yc .yc-p,.eps .yc .yc-p,.vc .vc-p,.ls-r.v button i{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0;background:none}
+.yc .yc-p img,.vc .vc-p img,.ls-r.v button i img,.yh img{width:100%;height:100%;object-fit:cover}
+/* a light, see-through shade behind the words only */
+.yc::after,.vc::after,.ls-r.v>button:first-child::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(5,8,14,.34) 45%,rgba(5,8,14,.72));pointer-events:none}
+#app .yc b,.eps .yc b,.yc b,.vc b,.ls-r.v b{position:relative;z-index:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;margin:0 14px 3px;padding:0;max-height:none;font-size:clamp(13px,5.2cqw,18px);line-height:1.45;font-weight:700;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.75);text-align:start}
+#app .yc b:last-child,.yc b:last-child,.vc b:last-child{margin-bottom:11px}
+body.calm #app .yc small,#app .yc small,.yc small,.vc small,.ls-r.v small{position:relative;z-index:1;margin:0 14px 11px;font-size:13px!important;color:rgba(255,255,255,.88)!important;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc .yc-p u{z-index:2}.yc .yc-p>i{inset:10px auto auto auto;inset-inline-end:10px;width:32px;height:32px}
+.yh{aspect-ratio:16/9;max-height:none;border-radius:24px}.yh>span{padding:44px 16px 14px;padding-inline-end:104px;gap:2px;background:linear-gradient(transparent,rgba(5,8,14,.36) 45%,rgba(5,8,14,.74))}.yh b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:clamp(16px,5cqw,24px);text-shadow:0 1px 3px rgba(0,0,0,.75)}.yh strong{inset-inline-end:14px;bottom:14px;padding:8px 18px;font-size:15px}.yh>em{top:12px;inset-inline-start:12px}
+.ys .yc{flex:0 0 min(80%,340px)}.yg,.vc-g,.ls-l:has(.ls-r.v){grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}.eps .yg{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+/* my library and "carry on" */
+.ls-r.v{display:block;container-type:inline-size}.ls-r.v>button:first-child{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0;border-radius:inherit}.ls-r.v button i svg{display:none}.ls-r.v button i:not(:has(img)){background:var(--c)}.ls-r.v button i:not(:has(img)) svg{display:block}.ls-r.v button>span{position:relative;z-index:1;flex:1;gap:0}.ls-r.v u{margin:0;height:5px;border-radius:0;background:rgba(255,255,255,.25)}.ls-r.v>.ib{position:absolute;z-index:2;top:10px;inset-inline-end:10px;background:rgba(8,12,18,.62)!important;color:#fff!important}
+/* the whole card opens the video, so nothing else covers the picture */
+.yh strong{display:none}.yh>span{padding-inline-end:16px}
