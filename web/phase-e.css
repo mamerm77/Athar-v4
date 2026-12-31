@@ -190,3 +190,79 @@ body:not(.fullr) #app :is(.eyebrow,.tag,.pt-tm,.dtl-tm){font-size:.8125rem!impor
 body:not(.fullr) #app .dtl-name{font-size:.875rem!important}
 body:not(.fullr) #app .set-row .grow b{font-size:.875rem!important}
 body:not(.fullr) #app .li b{font-size:.875rem!important}
+
+/* ===== 3.99.20 Competitor font sizes + Standard Scale A-E (Arwa approved
+   2026-12-31: competitor sizes, KEEP IBM Plex Sans Arabic, main pages
+   320-scale, sub pages 390-scale, columns by device width).
+   8 rem tokens only; no fractional sizes; Arabic letter-spacing 0;
+   body weight 400 dominant, titles/h1 weight 600 (not 700).
+   Main (Today/Quran/Learn/Explore/More): h1 20, h2 17, title 15,
+   body 14, label/meta 11, display 40.
+   Sub (all other pages/lists/settings): h1 22, h2 18, title 16,
+   body 15, label/meta 12, display 44.
+   Sacred Qur'an reader (body.fullr), ayah/mushaf/dhikr Arabic text,
+   SANAD (outside #app/#nav), Fonts-page specimens unchanged.
+   Video titles: fractional auto-fit replaced by token (study phase B). */
+body:not(.fullr){--fs-meta:.75rem;--fs-label:.75rem;--fs-body:.9375rem;
+  --fs-body-lg:1rem;--fs-title:1rem;--fs-h2:1.125rem;--fs-h1:1.375rem;
+  --fs-display:2.75rem}
+body:not(.fullr):is([data-calm-route="today"],[data-calm-route="quran"],
+  [data-calm-route="learn"],[data-calm-route="explore"],[data-calm-route="more"]){
+  --fs-meta:.6875rem;--fs-label:.6875rem;--fs-body:.875rem;
+  --fs-body-lg:.9375rem;--fs-title:.9375rem;--fs-h2:1.0625rem;
+  --fs-h1:1.25rem;--fs-display:2.5rem}
+body:not(.fullr) #app h1{font-size:var(--fs-h1)!important;font-weight:600!important;line-height:1.5}
+body:not(.fullr) #app h2{font-size:var(--fs-h2)!important;font-weight:600!important;line-height:1.5}
+body:not(.fullr) #app :is(p,li,.note,.mut):not(.ar,.ayah){
+  font-size:var(--fs-body)!important;font-weight:400;line-height:1.5}
+html[dir="rtl"] body:not(.fullr) #app :is(p,li,.note,.mut):not(.ar,.ayah){line-height:1.7}
+html[dir="rtl"] body:not(.fullr) #app :is(h1,h2,p,li,.btn,.chip,.note,.mut){
+  font-family:"IBM Plex Sans Arabic",Manrope,sans-serif,system-ui,sans-serif;letter-spacing:0}
+body:not(.fullr) #app :is(.btn,.chip){font-size:var(--fs-body)!important;font-weight:600}
+body:not(.fullr) #app :is(b,strong){font-weight:600}
+/* repeated card/row titles -> title token (surah x114, mosque x47, books, rows) */
+body:not(.fullr) #app :is(.li .ar,.mq-poster figcaption>div:first-child,
+  .xp-car button b,.xp-b b,.set-row .grow b,.kidcard .grow b,.dtl-name,
+  .sl-next .grow b,.card .disp){
+  font-size:var(--fs-title)!important;font-weight:600!important;line-height:1.5}
+body:not(.fullr) #app .li b{font-size:var(--fs-body-lg)!important;font-weight:600}
+body:not(.fullr) #app :is(.eyebrow,.tag,.pt-tm,.dtl-tm,.cvb-f b,.ai-w){
+  font-size:var(--fs-meta)!important;font-weight:400}
+body:not(.fullr) #app .mut.ar{font-size:var(--fs-body)!important}
+body:not(.fullr) #app .hero .count,body:not(.fullr) #app .ut-daynum{
+  font-size:var(--fs-display)!important;font-weight:300}
+body:not(.fullr) #app .sl-next .count{font-size:var(--fs-h1)!important;font-weight:600}
+body:not(.fullr) #app .ut-wd{font-size:var(--fs-body-lg)!important}
+/* video titles: no fractional auto-fit sizes */
+body:not(.fullr) #app .yc b{font-size:var(--fs-body)!important;font-weight:600!important;line-height:1.5}
+body:not(.fullr) #app .yc span{font-size:var(--fs-meta)!important}
+/* full-bleed tiles: artwork fills button, name ON icon, label ~13.5%
+   of tile width clamped 11-14, weight 600, touch target unchanged */
+#app :is(.pt,.ai-k,.tile.t3,.tkeys.sheetk button){container-type:inline-size}
+#app .pt>:is(b,span:not(.pt-p)),#app .ai-k>:is(b,span:not(.ai-t):not(.note):not(.gsub)),
+#app .tile.t3>span,#app .tkeys.sheetk button>span,#app .wg-sc>span{
+  font-size:var(--fs-label)!important;font-weight:600!important;line-height:1.5}
+#app .ai-k>.note,#app .ai-k>.gsub{font-size:var(--fs-meta)!important}
+#nav .dock button>span:not(.ai-t){font-size:var(--fs-meta)!important;font-weight:600}
+.sb-item .sb-item-lbl,.sb-qt-btn .sb-qt-lbl{font-size:var(--fs-body)}
+/* columns by device width: 320=3, 390=4, 834=6, 1280=8; tile cap 120
+   (larger screens add columns, never enlarge tiles); content <=1120 */
+#app :is(.tqx-grid,.ai-g,.pt-g,.grid4){
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  max-width:calc(3*120px + 2*10px);margin-inline:auto}
+@media(min-width:360px){#app :is(.tqx-grid,.ai-g,.pt-g,.grid4){
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  max-width:calc(4*120px + 3*10px)}}
+@media(min-width:700px){#app :is(.tqx-grid,.ai-g,.pt-g,.grid4){
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  max-width:calc(6*120px + 5*10px)}}
+@media(min-width:1100px){#app :is(.tqx-grid,.ai-g,.pt-g,.grid4){
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  max-width:calc(8*120px + 7*10px)}}
+body:not(.fullr) #app h3{font-size:var(--fs-h2)!important;font-weight:600!important;line-height:1.5}
+body:not(.fullr) #app :is(.uae-m,.uae-btn,.pt-next,.pt-cur){font-size:var(--fs-body)!important}
+body:not(.fullr) #app :is(.uae-cov span,.qnv-st,figcaption,.ut-dow){font-size:var(--fs-meta)!important}
+body:not(.fullr) #app .shf-p>span:first-child{font-size:var(--fs-title)!important;font-weight:600}
+body:not(.fullr) #app .shf-p span{font-size:var(--fs-title)!important;font-weight:600}
+body:not(.fullr) #app .shf-p :is(.qnv-st,.shf-v){font-size:var(--fs-meta)!important;font-weight:400}
+body:not(.fullr) #app .mq-poster figcaption>div:last-child{font-size:var(--fs-meta)!important}
