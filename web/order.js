@@ -54,7 +54,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 /* ---- Majeed ---- */
 const majeed = root => { const q = $('.qbar[data-bar]', root); if (!q || !$('[data-a=pp]', q)) return; let n = $('.ordbar', root);
   if (!n) { n = bar(); root.appendChild(n);
-    ['smaller', 'bigger', 'tr'].forEach(k => $(`[data-a=${k}]`, q).classList.add('ord-l', 'ord-v')); ['prevV', 'prevA', 'nextA', 'nextV', 'rep'].forEach(k => $(`[data-a=${k}]`, q).classList.add('ord-l', 'ord-m'));
+    ['smaller', 'bigger', 'tr', 'lay', 'lh', 'tj'].forEach(k => { const b = $(`[data-a=${k}]`, q); if (b) b.classList.add('ord-l', 'ord-v'); }); ['prevV', 'prevA', 'nextA', 'nextV', 'rep', 'slp', 'mem', 'study', 'mush'].forEach(k => { const b = $(`[data-a=${k}]`, q); if (b) b.classList.add('ord-l', 'ord-m'); });
     const th = $('.qgrp:last-of-type .qb.sm', q) || $('.qb.sm', q), thw = th && th.closest('.qgrp>*'); if (thw) { thw.classList.add('ord-v'); th.classList.add('ord-l'); }
     const ctl = $('[data-ctl]', root), rec = ctl && ctl.children[1]; if (rec) { rec.classList.add('ord-m', 'ord-wide'); q.prepend(rec); }
     const set = k => { const on = k && root.dataset.op !== k; if (on) root.dataset.op = k; else delete root.dataset.op; if (k !== 'idx' || !on) root.classList.remove('qopen'); ['view', 'more'].forEach(x => $(`[data-ord=${x}]`, n).setAttribute('aria-expanded', String(root.dataset.op === x))); };
