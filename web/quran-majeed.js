@@ -152,7 +152,7 @@ const CSS=`
 #qmjsheet .qopt b{display:block;font-weight:500;font-size:14px} #qmjsheet .qopt small{display:block;color:var(--q-muted);font-size:13px;margin-top:2px}
 #qmjsheet .qopt .qok{margin-inline-start:auto;color:var(--q-forest);visibility:hidden} #qmjsheet .qopt[aria-selected="true"] .qok{visibility:visible}
 #qmjsheet .qempty{padding:14px;text-align:center;color:var(--q-muted);font-size:14px;margin:0}
-#qmjsheet .qmain{max-width:56rem;margin:0 auto;padding:24px 16px 12rem}
+#qmjsheet .qmain{max-width:56rem;margin:0 auto;padding:24px 16px 7rem}
 #qmjsheet .qtop{text-align:center;margin:8px 0 6px}
 #qmjsheet .qjz{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--q-gold);font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
 #qmjsheet .qjz i{display:block;width:44px;height:1px;background:color-mix(in srgb,var(--q-gold) 60%,transparent)}
@@ -160,15 +160,18 @@ const CSS=`
 #qmjsheet .qen{margin:0;font-size:14px;font-weight:500} #qmjsheet .qmeta{margin:4px 0 0;font-size:13px;color:var(--q-muted)}
 #qmjsheet .qaerr{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:36rem;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--q-crimson) 10%,var(--q-canvas));color:var(--q-crimson);border:1px solid color-mix(in srgb,var(--q-crimson) 30%,transparent);font-size:14px}
 #qmjsheet .qaerr p{margin:0;flex:1} #qmjsheet .qaerr button{border:0;background:transparent;color:inherit;min-width:36px;min-height:36px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-#qmjsheet .qbas{text-align:center;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:26px;margin:32px 0 16px;line-height:2}
-#qmjsheet .qflow,#qmjsheet .qtxt{-webkit-text-stroke:var(--qstroke,.2px) currentColor;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:calc(var(--ayah-size) * 5 / 6);line-height:2.45;text-align:justify;text-align-last:right;text-justify:inter-word;font-kerning:normal;font-feature-settings:"kern","liga","calt";transition:font-size .2s;color:var(--q-ink);margin:0}
-#qmjsheet .qflow.mt2{margin-top:8px} #qmjsheet .qflow.mt10{margin-top:40px}
-#qmjsheet .qa{border-radius:10px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;transition:background-color .2s}
-#qmjsheet .qa:hover{background:color-mix(in srgb,var(--q-active) 70%,transparent)} #qmjsheet .qa[data-active="true"]{background:var(--q-active);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--q-gold) 45%,transparent)}
+#qmjsheet .qbas{text-align:center;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:26px;margin:16px 0 8px;line-height:1.7}
+#qmjsheet .qflow,#qmjsheet .qtxt{-webkit-text-stroke:var(--qstroke,.2px) currentColor;font-family:var(--qfont,'Amiri Quran'),'Amiri Quran','Scheherazade New','Amiri',serif;font-size:calc(var(--ayah-size) * 5 / 6);line-height:2.05;text-align:justify;text-align-last:right;text-justify:inter-word;font-kerning:normal;font-feature-settings:"kern","liga","calt";color:var(--q-ink);margin:0}
+#qmjsheet .qflow.mt2{margin-top:4px} #qmjsheet .qflow.mt10{margin-top:16px}
+#qmjsheet .qa{border-radius:8px;padding:.34em .18em;margin:-.34em -.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;touch-action:manipulation}
+#qmjsheet .qflow,#qmjsheet .qv{touch-action:manipulation}
+#qmjsheet .qa[data-next="true"]{background:color-mix(in srgb,var(--q-active) 55%,transparent);animation:qnext 1s ease-in-out infinite}
+@keyframes qnext{50%{background:color-mix(in srgb,var(--q-active) 95%,transparent)}}
+#qmjsheet .qa:hover{background:color-mix(in srgb,var(--q-active) 70%,transparent)} #qmjsheet .qa[data-active="true"]{background:var(--q-active);box-shadow:inset 3px 0 0 var(--q-gold),inset 0 -2px 0 color-mix(in srgb,var(--q-gold) 55%,transparent)}
 #qmjsheet .qa:focus-visible{outline:2px solid var(--q-gold);outline-offset:1px}
 #qmjsheet .kfq{font-size:1.06em}
 @media (pointer:coarse){#qmjsheet .qflow,#qmjsheet .qtxt,#qmjsheet .qa,#qmjsheet .qv{-webkit-touch-callout:none;-webkit-user-select:none!important;user-select:none!important}}
-#qmjsheet .qros{width:1.9em;height:1.9em;vertical-align:middle;display:inline-block}
+#qmjsheet .qros{width:1.45em;height:1.45em;vertical-align:middle;display:inline-block}
 #qmjsheet .qvl{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 #qmjsheet .qv{position:relative;border-radius:16px;padding:12px 16px;cursor:pointer;transition:background-color .2s}
 #qmjsheet .qv:hover{background:color-mix(in srgb,var(--q-active) 60%,transparent)} #qmjsheet .qv[data-active="true"]{background:var(--q-active)}
@@ -212,7 +215,7 @@ const CSS=`
 }
 @media (min-width:768px){ #qmjsheet .qdiv{display:block} }
 @media (min-width:1024px){ #qmjsheet .qread{display:block} }
-@media (max-width:640px){ #qmjsheet .qflow{text-align:right!important;line-height:2.25} #qmjsheet .qros{width:1.55em!important;height:1.55em!important} }
+@media (max-width:640px){ #qmjsheet .qflow{text-align:right!important;line-height:1.98} #qmjsheet .qros{width:1.35em!important;height:1.35em!important} }
 @media (prefers-reduced-motion:reduce){ #qmjsheet *,#qmjsheet{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 `;
 
@@ -235,6 +238,7 @@ function open(ctx,at){
   const st={ D:null, list:[], surah:(at&&at[0])||(store.last&&store.last[0])||1, verses:[], loading:true, error:'', tr:!!(document.documentElement.lang==='ar'&&window.ENT&&window.ENT()), repeat:'off', pending:null, first:true };
   if(at&&at[1]) st.pending=at[1]-1; else if(!at&&store.last&&store.last[0]===st.surah&&store.last[1]>1) st.pending=store.last[1]-1;
   const A={ el:null, idx:0, playing:false, buf:false, err:'', key:'' };
+  let shown={s:st.surah,i:0}, suspendUntil=0, progUntil=0;
 
   const root=document.createElement('div'); root.id='qmjsheet'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label',T('title'));
   root.dir=RTL?'rtl':'ltr'; root.lang=lang;
@@ -252,14 +256,14 @@ function open(ctx,at){
     #qmjsheet .qbar{transition:transform .25s ease,opacity .25s}#qmjsheet.qhide .qbar{transform:translateY(160%);opacity:0;pointer-events:none}
     #qmjsheet .qhi{padding:calc(env(safe-area-inset-top) + 4px) 10px 4px;flex-wrap:nowrap}#qmjsheet .qbrand small{display:none}#qmjsheet .qbrand b{font-size:14px}#qmjsheet .qbrand svg{width:24px;height:24px}
     #qmjsheet .qctl{display:none}#qmjsheet.qopen .qctl{display:grid;position:absolute;top:100%;left:8px;right:8px;background:var(--q-surface);border:1px solid var(--q-line);border-radius:14px;padding:8px;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
-    #qmjsheet .qmain{padding:calc(env(safe-area-inset-top) + 58px) clamp(8px,3vw,32px) 6.5rem;max-width:min(56rem,100%)}#qmjsheet .qflow{text-align:justify}#qmjsheet .qbar{padding:4px 6px;border-radius:14px;margin-bottom:calc(4px + env(safe-area-inset-bottom))}#qmjsheet .qbar .qb{width:34px;height:34px;flex:0 0 auto}#qmjsheet .qbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;width:calc(100% - 16px);gap:2px}#qmjsheet .qbar .qgrp{flex:0 0 auto;display:flex;gap:0}#qmjsheet .qbar .qgrp.pl{order:0;width:auto}#qmjsheet .qbar .qb{width:30px;height:32px}#qmjsheet .qbar .qread{display:none}#qmjsheet .qbar{justify-content:center}
+    #qmjsheet .qmain{padding:calc(env(safe-area-inset-top) + 58px) clamp(8px,3vw,32px) 6.5rem;max-width:min(56rem,100%)}#qmjsheet .qbar{padding:4px 6px;border-radius:14px;margin-bottom:calc(4px + env(safe-area-inset-bottom))}#qmjsheet .qbar .qb{width:44px;height:44px;flex:0 0 auto}#qmjsheet .qbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;width:calc(100% - 16px);gap:2px}#qmjsheet .qbar .qgrp{flex:0 0 auto;display:flex;gap:0}#qmjsheet .qbar .qgrp.pl{order:0;width:auto}#qmjsheet .qbar .qread{display:none}#qmjsheet .qbar{justify-content:center}#qmjsheet .qmini{position:fixed;inset-inline-end:14px;bottom:calc(env(safe-area-inset-bottom) + 158px);z-index:46;display:none;min-width:52px;min-height:52px;border-radius:50%;border:1px solid var(--q-strong);background:var(--q-forest);color:#fff;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.35)}#qmjsheet.qhide .qmini{display:flex}#qmjsheet .qfollow{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 158px);z-index:46;display:none;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--q-strong);background:var(--q-surface);color:var(--q-ink);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3)}#qmjsheet .qfollow.on{display:block}
     #qmjsheet .qfs{margin-inline-start:auto;display:flex;gap:6px}`; root.appendChild(css);
     const hi=root.querySelector('.qhi'); const box=document.createElement('div'); box.className='qfs';
     box.innerHTML=`<button type="button" class="qb" data-qmore aria-label="${RTL?'الإعدادات':'Options'}">⋯</button><button type="button" class="qb" data-qfull aria-label="${RTL?'ملء الشاشة':'Full screen'}">⛶</button>`; hi.appendChild(box);
     let lastY=0, hidden=false; const setH=h=>{ hidden=h; root.classList.toggle('qhide',h); if(h) root.classList.remove('qopen'); };
-    root.addEventListener('scroll',()=>{ const y=root.scrollTop; if(Math.abs(y-lastY)<8) return; if(y>lastY&&y>80) setH(true); else if(y<lastY) setH(false); lastY=y; },{passive:true});
+    root.addEventListener('scroll',()=>{ const y=root.scrollTop; if(Math.abs(y-lastY)<8) return; if(y>lastY&&y>80&&Date.now()>(window.__qmjShowUntil||0)) setH(true); else if(y<lastY) setH(false); lastY=y; },{passive:true});
     root.addEventListener('click',e=>{ if(e.target.closest('[data-qmore]')){ root.classList.toggle('qopen'); return; } if(e.target.closest('[data-qfull]')){ const d=document; if(d.fullscreenElement) d.exitFullscreen&&d.exitFullscreen(); else (d.documentElement.requestFullscreen?d.documentElement.requestFullscreen().catch(()=>{}):0); setH(true); return; }
-      if(e.target.closest('button,a,input,select,.qmenu,.qhd,.qbar')) return; setH(!hidden); });
+      if(e.target.closest('button,a,input,select,.qmenu,.qhd,.qbar,[data-i],.qa,.qv,.qbas,.qmini,.qfollow')) return; if(window.__qmjPlaying&&!hidden) return; setH(!hidden); });
   })();
   const applyTheme=()=>{ const th=THEMES[store.theme]; for(const k in th) if(k!=='meta') root.style.setProperty('--q-'+k,th[k]); root.dataset.theme=store.theme; if(meta) meta.setAttribute('content',th.meta); };
   applyTheme(); /* theme set before the first paint of the reader: no flash */
@@ -322,12 +326,20 @@ function open(ctx,at){
   bar.innerHTML=`<div class="qgrp"><button type="button" class="qb" data-a="smaller">${ico('minus')}</button><button type="button" class="qb" data-a="bigger">${ico('plus')}</button></div><span class="qdiv"></span>
     <div class="qgrp pl"><button type="button" class="qb" data-a="prevV">${ico('cl','qflip')}</button><button type="button" class="qb" data-a="prevA">${ico('sb','qflip')}</button>
       <button type="button" class="qb qpp" data-a="pp">${ico('play')}</button><button type="button" class="qb" data-a="nextA">${ico('sf','qflip')}</button><button type="button" class="qb" data-a="nextV">${ico('cr','qflip')}</button></div><span class="qdiv"></span>
-    <div class="qgrp"><button type="button" class="qb" data-a="bm" aria-pressed="false">${ico('bm')}</button><button type="button" class="qb" data-a="tr" aria-pressed="false">${ico('lang')}</button><button type="button" class="qb" data-a="rep" aria-pressed="false">${ico('rep')}</button><span data-theme-dd></span></div>
+    <div class="qgrp"><button type="button" class="qb ord-l" data-a="spd" style="width:auto;padding:0 10px;font-weight:700"></button><button type="button" class="qb" data-a="bm" aria-pressed="false">${ico('bm')}</button><button type="button" class="qb" data-a="tr" aria-pressed="false">${ico('lang')}</button><button type="button" class="qb" data-a="rep" aria-pressed="false">${ico('rep')}</button><span data-theme-dd></span></div>
     <span class="qdiv"></span><div class="qread" data-read></div>`;
   const ddTheme=Dropdown({key:'theme',compact:true,icon:v=>({white:'sun',sepia:'coffee',dark:'moon'})[v],title:()=>T('theme'),value:()=>store.theme,label:v=>T(v),placement:'top',align:'right',width:'13rem',
     items:()=>THEME_IDS.map(id=>({value:id,label:T(id),icon:({white:'sun',sepia:'coffee',dark:'moon'})[id]})),onSelect:v=>{ store.theme=v; persist(); applyTheme(); }});
   $('[data-theme-dd]').replaceWith(ddTheme.el);
   const B=k=>bar.querySelector(`[data-a="${k}"]`);
+  const RATES=[0.5,0.75,1,1.25,1.5,1.75,2];
+  const rate=()=>{ const r=+(store.rate||(window.__AX&&window.__AX.S&&window.__AX.S.aRate)||1); return RATES.includes(r)?r:1; };
+  const applyRate=()=>{ try{ au.playbackRate=rate(); au.preservesPitch=true; }catch(e){} };
+  const mini=document.createElement('button'); mini.type='button'; mini.className='qmini'; root.appendChild(mini);
+  mini.addEventListener('click',e=>{ e.stopPropagation(); togglePlayback(); });
+  const followPill=document.createElement('button'); followPill.type='button'; followPill.className='qfollow';
+  followPill.textContent=RTL?'استئناف المتابعة':'Resume follow'; root.appendChild(followPill);
+  followPill.addEventListener('click',e=>{ e.stopPropagation(); suspendUntil=0; followPill.classList.remove('on'); follow(A.idx,true,true); });
   const lab=(b,t)=>{ b.setAttribute('aria-label',t); b.title=t; };
   function paintBar(){ const n=st.verses.length, has=n>0&&!st.loading;
     lab(B('smaller'),T('smaller')); lab(B('bigger'),T('bigger')); B('smaller').disabled=store.fontStep<=0; B('bigger').disabled=store.fontStep>=SIZES.length-1;
@@ -337,10 +349,19 @@ function open(ctx,at){
     const bm=isBm(A.idx); const b=B('bm'); b.innerHTML=ico(bm?'bmc':'bm'); b.setAttribute('aria-pressed',String(bm)); lab(b,bm?T('bmRm'):T('bm')); b.disabled=!has;
     const t=B('tr'); t.setAttribute('aria-pressed',String(st.tr)); lab(t,st.tr?T('trHide'):T('trShow'));
     const r=B('rep'); r.innerHTML=ico(st.repeat==='ayah'?'rep1':'rep'); r.setAttribute('aria-pressed',String(st.repeat!=='off')); lab(r,T('rep',{m:T(st.repeat==='off'?'repOff':st.repeat==='ayah'?'repAyah':'repSurah')}));
+    const spd=B('spd'); if(spd){ spd.textContent='×'+rate(); spd.dataset.ol=RTL?'سرعة التلاوة':'Recitation speed'; lab(spd,(RTL?'سرعة التلاوة ':'Recitation speed ')+'×'+rate()); }
+    window.__qmjPlaying=!!A.playing;
+    mini.innerHTML=ico(A.buf?'load':A.playing?'pause':'play',A.buf?'qspin':'');
+    lab(mini,A.playing?T('pause'):T('play')); mini.setAttribute('aria-pressed',String(A.playing));
     $('[data-read]').innerHTML=has?`${esc(T('ayahOf',{a:N(A.idx+1),t:N(n)}))}<br>${esc(T('juz',{n:N(curJuz())}))}`:'';
     ddJuz.paint(); }
   bar.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; const a=b.dataset.a;
-    if(a==='smaller'||a==='bigger'){ store.fontStep=Math.max(0,Math.min(SIZES.length-1,store.fontStep+(a==='bigger'?1:-1))); persist(); root.style.setProperty('--ayah-size',SIZES[store.fontStep]+'px'); }
+    if(a==='spd'){ const i=RATES.indexOf(rate()); store.rate=RATES[(i+1)%RATES.length]; persist();
+      try{ if(window.__AX&&window.__AX.S){ window.__AX.S.aRate=store.rate; window.__AX.save&&window.__AX.save(); } }catch(e){}
+      applyRate(); toast((RTL?'سرعة التلاوة ':'Recitation speed ')+'×'+rate()); }
+    else if(a==='smaller'||a==='bigger'){ const anch=nodeAt(A.idx), atop=anch?anch.getBoundingClientRect().top:0;
+      store.fontStep=Math.max(0,Math.min(SIZES.length-1,store.fontStep+(a==='bigger'?1:-1))); persist(); root.style.setProperty('--ayah-size',SIZES[store.fontStep]+'px');
+      requestAnimationFrame(()=>{ const n2=nodeAt(A.idx); if(n2&&anch) root.scrollTop+=n2.getBoundingClientRect().top-atop; }); }
     else if(a==='prevV') stepAyah(-1); else if(a==='nextV') stepAyah(1); else if(a==='prevA') previousAyah(); else if(a==='nextA') nextAyah(); else if(a==='pp') togglePlayback();
     else if(a==='bm') toggleBm(); else if(a==='tr'){ st.tr=!st.tr; renderBody(); toast(st.tr?T('trShown'):T('trHidden')); if(A.playing||A.idx>0) follow(A.idx,false); }
     else if(a==='rep'){ st.repeat=st.repeat==='off'?'ayah':st.repeat==='ayah'?'surah':'off'; toast(T(st.repeat==='off'?'repOffT':st.repeat==='ayah'?'repAyahT':'repSurahT')); }
@@ -356,7 +377,9 @@ function open(ctx,at){
   /* ---------- canvas ---------- */
   const topHTML=n=>{ const su=st.list[n-1]; if(!su) return '';
     const same=latin(su.en)===latin(su.mean);
-    return `<div class="qjz"><i></i><span>${esc(T('juz',{n:N(juzForPosition(n,1))}))}</span><i></i></div>
+    const prev=st.list[n-2], join=cont()&&n>1&&prev&&typeof secOf==='function'&&secOf(n-1);
+    const showJuz=!join||juzForPosition(n,1)!==juzForPosition(n-1,prev.count);
+    return `${showJuz?`<div class="qjz"><i></i><span>${esc(T('juz',{n:N(juzForPosition(n,1))}))}</span><i></i></div>`:''}
       <h1 class="qsn" lang="ar" dir="rtl">${esc(su.ar)}</h1><p class="qen"${document.documentElement.lang==='ar'?' hidden':''}>${esc(su.en)}${same?'':` · ${esc(su.mean)}`}</p><p class="qmeta">${esc(T('ayahs',{n:N(su.count)}))} · ${esc(T(su.type==='d'?'d':'k'))}</p>`; };
   function renderTop(){ $('[data-top]').innerHTML=cont()&&!st.loading&&!st.error?'':topHTML(st.surah); }
   function renderBody(){ const body=$('[data-body]');
@@ -366,7 +389,7 @@ function open(ctx,at){
     VS.set(st.surah,st.verses); flowGen++; body.innerHTML=secHTML(st.surah); setTimeout(grow,60); }
   const surahHTML=(n,vs)=>{ const showBas=n!==1&&n!==9, act=i=>n===st.surah&&i===A.idx, id=v=>n===st.surah?`id="qmj-ayah-${v.n}" `:'';
     const bas=showBas?`<p class="qbas" lang="ar" dir="rtl">${BASMALA}</p>`:'';
-    if(!st.tr) return bas+`<div class="qflow ${showBas?'mt2':'mt10'}" dir="rtl" lang="ar" data-flow>${vs.map((v,i)=>`<span class="qa" role="button" tabindex="0" ${id(v)}data-i="${i}" data-active="${act(i)}">${v.h||esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</span>`).join(' ')}</div>`;
+    if(!st.tr) return bas+`<div class="qflow ${showBas?'mt2':'mt10'}" dir="rtl" lang="ar" data-flow>${vs.map((v,i)=>`<span class="qa" role="button" tabindex="${act(i)?0:-1}" aria-label="${esc(T('ayahL',{n:N(v.n)}))}" ${id(v)}data-i="${i}" data-active="${act(i)}">${v.h||esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</span>`).join(' ')}</div>`;
     return bas+`<ol class="qvl" data-verses>${vs.map((v,i)=>`<li class="qv" ${id(v)}data-i="${i}" data-active="${act(i)}"><button type="button" class="qvp" data-vp="${i}">${esc(T('playAyah',{n:N(v.n)}))}</button><p class="qtxt" dir="rtl" lang="ar">${v.h||esc(v.ar)}&nbsp;${rosette(v.n,esc(T('ayahL',{n:N(v.n)})))}</p><p class="qtr" dir="ltr" lang="en">${esc(v.en)}</p></li>`).join('')}</ol>`; };
   /* ---------- continuous reading, the default: surahs join one another in one scroll, in both directions.
      The surah under the reader's eye is the current one, so every button works on it. Only the surahs near the screen are kept drawn. ---------- */
@@ -385,55 +408,85 @@ function open(ctx,at){
     if(!job){ if(idle) steady(()=>secs().forEach(s=>{ const q=s.getBoundingClientRect(); if(+s.dataset.sec!==st.surah&&(q.bottom<-9000||q.top>H1+9000)) s.remove(); })); return; }
     growing=1; job.then(more=>{ growing=0; if(more) setTimeout(grow,30); },()=>{ growing=0; }); }
   /* make another surah the current one, without touching the page or the sound */
-  function use(n,i){ if(!VS.has(n)) return; st.surah=n; st.verses=VS.get(n); A.idx=Math.max(0,Math.min(st.verses.length-1,i||0)); root.querySelectorAll('[id^="qmj-ayah-"]').forEach(e=>e.removeAttribute('id')); const s=secOf(n); if(s) s.querySelectorAll('[data-i]').forEach((e,k)=>{ e.id='qmj-ayah-'+(k+1); }); markActive(); ddSur.paint(); paintBar(); }
+  function use(n,i,keepShown){ if(!VS.has(n)) return; st.surah=n; st.verses=VS.get(n); A.idx=Math.max(0,Math.min(st.verses.length-1,i||0)); if(!keepShown) shown={s:n,i:A.idx}; root.querySelectorAll('[id^="qmj-ayah-"]').forEach(e=>e.removeAttribute('id')); const s=secOf(n); if(s) s.querySelectorAll('[data-i]').forEach((e,k)=>{ e.id='qmj-ayah-'+(k+1); }); markActive(); ddSur.paint(); paintBar(); }
   const inView=()=>{ const y=root.getBoundingClientRect().top+Math.min(240,innerHeight*.3), s=secs().find(x=>x.getBoundingClientRect().bottom>y); if(!s) return null; const a=[...s.querySelectorAll('[data-i]')]; let lo=0, hi=a.length-1; while(lo<hi){ const m=(lo+hi)>>1; if(a[m].getBoundingClientRect().bottom>y) hi=m; else lo=m+1; } return [+s.dataset.sec,lo]; };
   let syncT=0; const sync=()=>{ syncT=0; if(!cont()||st.loading) return; const p=inView(); if(p&&!A.playing&&!A.buf){ if(p[0]!==st.surah) use(p[0],p[1]); store.last=[p[0],p[1]+1]; persist(); } grow(); };
   root.addEventListener('scroll',()=>{ lastScroll=Date.now(); if(!syncT) syncT=setTimeout(sync,140); },{passive:true});
   root.addEventListener('touchstart',()=>{ touching=true; },{passive:true}); ['touchend','touchcancel'].forEach(k=>root.addEventListener(k,e=>{ touching=!!(e.touches&&e.touches.length); setTimeout(grow,240); },{passive:true}));
   /* go to the surah after (or before) this one, with or without the voice */
-  function cross(d,play){ const n=st.surah+d; if(n<1||n>114) return Promise.resolve(false); const g=flowGen; return versesOf(n).then(v=>{ if(g!==flowGen) return false; if(!secOf(n)){ const s=secOf(st.surah); if(!s) return false; if(d>0) s.insertAdjacentHTML('afterend',secHTML(n)); else steady(()=>s.insertAdjacentHTML('beforebegin',secHTML(n))); } use(n,d>0?0:v.length-1); if(play) playAt(A.idx,true); else remember(); follow(A.idx); grow(); return true; }); }
+  function cross(d,play){ const n=st.surah+d; if(n<1||n>114) return Promise.resolve(false); const g=flowGen; return versesOf(n).then(v=>{ if(g!==flowGen) return false; if(!secOf(n)){ const s=secOf(st.surah); if(!s) return false; if(d>0) s.insertAdjacentHTML('afterend',secHTML(n)); else steady(()=>s.insertAdjacentHTML('beforebegin',secHTML(n))); } use(n,d>0?0:v.length-1,!!play); if(play) playAt(A.idx,true); else { remember(); follow(A.idx); } grow(); return true; }); }
   const nodeAt=i=>$(cont()&&secOf(st.surah)?`[data-body]>[data-sec="${st.surah}"] [data-i="${i}"]`:`[data-body] [data-i="${i}"]`);
   const secNum=n=>{ const s=n.closest('[data-sec]'); return s?+s.dataset.sec:st.surah; };
-  function markActive(){ root.querySelectorAll('[data-body] [data-active="true"]').forEach(n=>n.dataset.active='false'); const n=nodeAt(A.idx); if(n) n.dataset.active='true'; }
+  const nodeShown=()=>{ const sec=secOf(shown.s); return sec?sec.querySelector(`[data-i="${shown.i}"]`):nodeAt(shown.i); };
+  function markActive(){ root.querySelectorAll('[data-body] [data-active="true"]').forEach(n=>{ n.dataset.active='false'; if(n.classList.contains('qa')) n.tabIndex=-1; });
+    const n=nodeShown(); if(n){ n.dataset.active='true'; if(n.classList.contains('qa')) n.tabIndex=0; } }
+  function markNext(){ root.querySelectorAll('[data-body] [data-next="true"]').forEach(n=>n.removeAttribute('data-next'));
+    const n=nodeAt(A.idx); if(n&&(shown.s!==st.surah||shown.i!==A.idx)) n.dataset.next='true'; }
   /* bring the ayah's first line to about 30% of the screen; never centre a long ayah */
-  function follow(i,smooth){ const n=nodeAt(i); if(!n) return; const r=(n.getClientRects()[0])||n.getBoundingClientRect();
-    const top=r.top+root.scrollTop-root.getBoundingClientRect().top-Math.max(96,innerHeight*.3); const far=Math.abs(top-root.scrollTop)>innerHeight*2.5; root.scrollTo({top:Math.max(0,top),behavior:smooth!==false&&!far&&!rm()?'smooth':'auto'}); }
+  function follow(i,smooth,force){ const n=nodeAt(i); if(!n) return;
+    if(!force&&Date.now()<suspendUntil){ if(A.playing) followPill.classList.add('on'); return; }
+    const rects=n.getClientRects(), r0=rects[0]||n.getBoundingClientRect(), r1=rects[rects.length-1]||r0, H=innerHeight;
+    if(!force&&r0.top>=H*.18&&r1.bottom<=H*.72) return; /* comfort band: already readable, do not move */
+    const top=r0.top+root.scrollTop-root.getBoundingClientRect().top-Math.max(96,H*.3);
+    const far=Math.abs(top-root.scrollTop)>H*2.5; progUntil=Date.now()+900;
+    root.scrollTo({top:Math.max(0,top),behavior:smooth!==false&&!far&&!rm()?'smooth':'auto'}); }
+  const suspendFollow=()=>{ if(!A.playing) return; suspendUntil=Date.now()+15000; followPill.classList.add('on');
+    clearTimeout(suspendFollow._t); suspendFollow._t=setTimeout(()=>followPill.classList.remove('on'),15000); };
+  root.addEventListener('wheel',suspendFollow,{passive:true});
+  root.addEventListener('touchmove',e=>{ if(e.touches&&e.touches.length===1) suspendFollow(); },{passive:true});
   /* press and hold an ayah: ATHAR's own ayah card, the same in every mushaf */
   function holdable(box,find,pause){ if(!ctx.hold) return; let t=0,x0=0,y0=0,eat=0; const off=()=>{ clearTimeout(t); t=0; };
     box.addEventListener('pointerdown',e=>{ off(); if(e.button>0||e.isPrimary===false) return off(); const a=find(e.target); if(!a) return; x0=e.clientX; y0=e.clientY; t=setTimeout(()=>{ t=0; eat=Date.now(); pause(); ctx.hold(a[0],a[1]); },480); },true);
     box.addEventListener('pointermove',e=>{ if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>9) off(); },true); ['pointerup','pointercancel','scroll'].forEach(k=>box.addEventListener(k,off,true));
     box.addEventListener('click',e=>{ if(eat&&Date.now()-eat<1500){ eat=0; e.stopPropagation(); e.preventDefault(); } },true); box.addEventListener('contextmenu',e=>{ if(find(e.target)) e.preventDefault(); }); }
   holdable(root,x=>{ const n=x.closest&&x.closest('[data-body] [data-i]'); return n?[secNum(n),+n.dataset.i+1]:null; },()=>{ if(A.playing){ A.playing=false; au.pause(); } });
+  let downAt=null;
+  $('[data-body]').addEventListener('pointerdown',e=>{ downAt={x:e.clientX,y:e.clientY,t:Date.now(),y0:root.scrollTop}; },true);
+  function tapAyah(i,sn){ if(sn===st.surah&&i===A.idx&&(A.playing||A.buf)){ au.pause(); A.playing=false; A.buf=false; window.__qmjShowUntil=Date.now()+3000; root.classList.remove('qhide'); paintBar(); return; }
+    if(sn===st.surah&&i===A.idx&&au.getAttribute('src')&&A.key===keyFor(i)&&au.currentTime>0){ shown={s:st.surah,i}; markActive(); startPlayback(); return; }
+    if(sn!==st.surah) use(sn,i,true); playAt(i,true); }
   $('[data-body]').addEventListener('click',e=>{ if(e.target.closest('[data-retry]')){ st.error=''; load(); return; }
     const vp=e.target.closest('[data-vp]'); const n=vp||e.target.closest('[data-i]'); if(!n) return;
+    if(downAt&&(Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>10||Math.abs(root.scrollTop-downAt.y0)>8)&&Date.now()-downAt.t<900) return; /* scroll-drag ending on an ayah is not a tap */
     try{ if(!vp&&String(getSelection()||'').trim()) return; }catch(err){}
-    const i=+(vp?vp.dataset.vp:n.dataset.i), sn=secNum(n); if(sn!==st.surah) use(sn,i); playAt(i,true); follow(i); });
-  $('[data-body]').addEventListener('keydown',e=>{ const n=e.target.closest&&e.target.closest('.qa'); if(!n||(e.key!=='Enter'&&e.key!==' ')) return; e.preventDefault(); const i=+n.dataset.i, sn=secNum(n); if(sn!==st.surah) use(sn,i); playAt(i,true); follow(i); });
+    tapAyah(+(vp?vp.dataset.vp:n.dataset.i),secNum(n)); });
+  $('[data-body]').addEventListener('keydown',e=>{ const n=e.target.closest&&e.target.closest('.qa'); if(!n||(e.key!=='Enter'&&e.key!==' ')) return; e.preventDefault(); tapAyah(+n.dataset.i,secNum(n)); });
   $('[data-aerrx]').addEventListener('click',()=>{ A.err=''; showAudioErr(); });
   $('[data-brand]').addEventListener('click',e=>{ e.preventDefault(); root.scrollTo({top:0,behavior:rm()?'auto':'smooth'}); $('#qmj-top').focus({preventScroll:true}); });
   function showAudioErr(){ const b=$('[data-aerr]'); b.style.display=A.err?'flex':'none'; $('[data-aerrm]').textContent=A.err; }
 
   /* ---------- audio engine: one element, state read through refs so "ended" never sees stale data ---------- */
   const au=A.el=new Audio(); au.preload='auto';
+  const preAu=new Audio(); preAu.preload='auto'; preAu.muted=true; let preKey='';
+  function preloadNext(){ if(typeof ctx.ayahAudio!=='function') return;
+    let s=st.surah, v=null;
+    if(A.idx<st.verses.length-1) v=st.verses[A.idx+1].n;
+    else if(cont()&&st.surah<114){ s=st.surah+1; v=1; versesOf(s).catch(()=>{}); }
+    if(!v) return; const k=store.reciter+'|'+s+'|'+v; if(k===preKey) return; preKey=k;
+    try{ Promise.resolve(ctx.ayahAudio(preAu,store.reciter,s,v)).then(()=>{ preAu.onerror=null; try{ preAu.pause(); }catch(e){} }).catch(()=>{}); }catch(e){} }
   const keyFor=i=>{ const v=st.verses[i]; return v?`${store.reciter}|${st.surah}|${v.n}`:''; };
-  const H={ playing:()=>{ A.playing=true; A.buf=false; paintBar(); }, pause:()=>{ A.playing=false; paintBar(); }, waiting:()=>{ A.buf=true; paintBar(); }, canplay:()=>{ A.buf=false; paintBar(); },
+  const H={ playing:()=>{ A.playing=true; A.buf=false; shown={s:st.surah,i:A.idx}; markActive(); markNext();
+      try{ window.dispatchEvent(new Event('athar:majeed-playing')); }catch(e){}
+      applyRate(); follow(A.idx); preloadNext(); paintBar(); }, pause:()=>{ A.playing=false; paintBar(); }, waiting:()=>{ A.buf=true; paintBar(); }, canplay:()=>{ A.buf=false; paintBar(); },
     error:()=>{ if(!au.getAttribute('src')) return; A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); },
-    ended:()=>{ const n=st.verses.length; if(!n) return; if(st.repeat==='ayah') return playAt(A.idx,true,true); if(A.idx<n-1){ playAt(A.idx+1,true); follow(A.idx); return; }
-      if(st.repeat==='surah'){ playAt(0,true); follow(0); return; } if(cont()&&st.surah<114){ A.buf=true; cross(1,true).then(ok=>{ if(!ok){ A.playing=false; A.buf=false; paintBar(); } }); return; } A.playing=false; A.buf=false; paintBar(); } };
+    ended:()=>{ const n=st.verses.length; if(!n) return; if(st.repeat==='ayah') return playAt(A.idx,true,true); if(A.idx<n-1){ playAt(A.idx+1,true); return; }
+      if(st.repeat==='surah'){ playAt(0,true); return; } if(cont()&&st.surah<114){ A.buf=true; paintBar(); cross(1,true).then(ok=>{ if(!ok){ A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); } }); return; }
+      A.playing=false; A.buf=false; paintBar(); toast(st.surah>=114?(RTL?'اكتملت قراءة القرآن':'Qur’an reading complete'):(RTL?'انتهت السورة — القراءة المستمرة متوقفة':'Surah ended — continuous reading is off')); } };
   for(const k in H) au.addEventListener(k,H[k]);
   function startPlayback(){ A.buf=true; paintBar(); let p; try{ p=au.play(); }catch(e){ p=Promise.reject(e); }
     return Promise.resolve(p).catch(e=>{ if(e&&e.name==='AbortError') return; A.playing=false; A.buf=false; A.err=T('startErr'); showAudioErr(); paintBar(); }); }
   let seq=0;
-  function playAt(i,autoplay,again){ const v=st.verses[i]; if(!v) return Promise.resolve(); A.idx=i; A.err=''; showAudioErr(); markActive(); remember(); paintBar();
+  function playAt(i,autoplay,again){ const v=st.verses[i]; if(!v) return Promise.resolve(); A.idx=i; A.err=''; showAudioErr();
+    if(!autoplay){ shown={s:st.surah,i}; } markActive(); markNext(); remember(); paintBar();
     if(typeof ctx.ayahAudio!=='function'){ A.err=T('noAud'); showAudioErr(); return Promise.resolve(); }
     const k=keyFor(i), my=++seq;
     const ready=k!==A.key?(A.key=k, Promise.resolve(ctx.ayahAudio(au,store.reciter,st.surah,v.n))):Promise.resolve();
     return ready.then(()=>{ if(my!==seq) return; if(!au.getAttribute('src')){ A.err=T('noAud'); showAudioErr(); return; } if(k===A.key){ try{ au.currentTime=0; }catch(e){} }
-      if(autoplay) return startPlayback(); A.buf=false; paintBar(); }).catch(()=>{ A.err=T('audErr'); showAudioErr(); }); }
-  function togglePlayback(){ if(A.playing){ au.pause(); return; } if(!au.getAttribute('src')||A.key!==keyFor(A.idx)) { playAt(A.idx,true); follow(A.idx); } else startPlayback(); }
-  function select(i){ if(!st.verses[i]) return; A.idx=i; markActive(); remember(); paintBar(); }
-  function nextAyah(){ const n=st.verses.length; if(A.idx<n-1){ playAt(A.idx+1,true); follow(A.idx); } else if(cont()) cross(1,true); }
-  function previousAyah(){ if(A.idx<=0&&cont()&&st.surah>1) return cross(-1,true); const i=Math.max(0,A.idx-1); playAt(i,true); follow(i); }
+      applyRate(); if(autoplay) return startPlayback(); A.buf=false; paintBar(); }).catch(()=>{ A.err=T('audErr'); showAudioErr(); paintBar(); }); }
+  function togglePlayback(){ if(A.playing){ au.pause(); window.__qmjShowUntil=Date.now()+3000; root.classList.remove('qhide'); return; } if(!au.getAttribute('src')||A.key!==keyFor(A.idx)) playAt(A.idx,true); else { shown={s:st.surah,i:A.idx}; markActive(); startPlayback(); } }
+  function select(i){ if(!st.verses[i]) return; A.idx=i; shown={s:st.surah,i}; markActive(); remember(); paintBar(); }
+  function nextAyah(){ const n=st.verses.length; if(A.idx<n-1) playAt(A.idx+1,true); else if(cont()) cross(1,true); }
+  function previousAyah(){ if(A.idx<=0&&cont()&&st.surah>1) return cross(-1,true); playAt(Math.max(0,A.idx-1),true); }
   function stepAyah(d){ const i=A.idx+d; if((i<0||i>=st.verses.length)&&cont()&&st.verses.length) return cross(d,A.playing); if(i<0||i>=st.verses.length) return; if(A.playing) playAt(i,true); else select(i); follow(i); }
   function resetAudio(){ seq++; try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){} A.key=''; A.idx=0; A.playing=false; A.buf=false; }
   function remember(){ const v=st.verses[A.idx]; if(!v) return; store.last=[st.surah,v.n]; persist(); }
@@ -443,7 +496,7 @@ function open(ctx,at){
     const p=st.D?Promise.resolve(st.D):Promise.resolve(ctx.loadQuran?ctx.loadQuran():window.QURAN_DATA);
     return p.then(D=>{ if(!D||!D.length) throw new Error('no data'); st.D=D; if(!st.list.length){ st.list=surahList(D); ddSur.paint(); }
       const n0=st.surah; return Promise.resolve(ctx.ayText?ctx.ayText(n0).catch(()=>null):null).then(X=>{ if(n0!==st.surah) return; st.verses=surahVerses(D,st.surah); if(X) st.verses.forEach((v,i)=>{ v.h=X[i]; }); st.loading=false; st.error=''; renderTop(); renderBody();
-      if(st.pending!=null){ const i=Math.max(0,Math.min(st.verses.length-1,st.pending)); st.pending=null; A.idx=i; markActive(); requestAnimationFrame(()=>follow(i,false)); }
+      if(st.pending!=null){ const i=Math.max(0,Math.min(st.verses.length-1,st.pending)); st.pending=null; A.idx=i; shown={s:st.surah,i}; markActive(); requestAnimationFrame(()=>follow(i,false,true)); }
       paintBar(); ddSur.paint(); }); })
       .catch(()=>{ st.loading=false; st.error=T('errM'); if(!st.list.length) toast(T('listErr')); renderBody(); paintBar(); }); }
   function setSurah(n){ if(!(n>=1&&n<=114)) return; resetAudio(); flowGen++; st.surah=n; st.verses=[]; renderTop(); const p=load(); if(st.pending==null) root.scrollTo({top:0}); remember(); return p; }
@@ -453,7 +506,7 @@ function open(ctx,at){
     if(js===st.surah&&st.verses.length){ const i=ja-1; if(A.playing) playAt(i,true); else select(i); follow(i); }
     else { st.pending=ja-1; setSurah(js); } }
 
-  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; clearTimeout(tT); for(const k in H) au.removeEventListener(k,H[k]); try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){}
+  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; window.__qmjPlaying=false; try{ preAu.removeAttribute('src'); preAu.load(); }catch(e){} clearTimeout(tT); for(const k in H) au.removeEventListener(k,H[k]); try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){}
     if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); root.remove(); if(swap!==true) try{ ctx.onClose&&ctx.onClose(); }catch(e){} }
   root.addEventListener('click',e=>{ if(e.target.closest('[data-x]')&&!e.defaultPrevented) close(); });
 
@@ -461,7 +514,7 @@ function open(ctx,at){
   setTimeout(()=>{ const x=root.querySelector('[data-x]'); if(x&&!root.contains(document.activeElement)) x.focus({preventScroll:true}); },60);
 
   /* ∞ : continuous (the default) or one surah at a time */
-  const cbtn=document.createElement('button'); cbtn.type='button'; cbtn.className='qb'; cbtn.setAttribute('data-qcont',''); const contBtn=()=>{ cbtn.textContent='∞'; cbtn.title=cbtn.ariaLabel=cont()?(RTL?'عرض سورة واحدة':'One surah at a time'):(RTL?'عرض كل القرآن بشكل مستمر':'Read the whole Qur’an continuously'); cbtn.setAttribute('aria-pressed',String(cont())); };
+  const cbtn=document.createElement('button'); cbtn.type='button'; cbtn.className='qb'; cbtn.style.width='auto'; cbtn.style.padding='0 12px'; cbtn.style.fontWeight='700'; cbtn.style.whiteSpace='nowrap'; cbtn.style.fontSize='13px'; cbtn.setAttribute('data-qcont',''); const contBtn=()=>{ cbtn.textContent=cont()?(RTL?'مستمرة ∞':'Continuous ∞'):(RTL?'سورة واحدة':'One surah'); cbtn.title=cbtn.ariaLabel=(RTL?'قراءة مستمرة: ':'Continuous reading: ')+(cont()?(RTL?'تعمل':'on'):(RTL?'متوقفة':'off')); cbtn.setAttribute('aria-pressed',String(cont())); };
   contBtn(); (root.querySelector('.qfs')||root.querySelector('.qhi')).prepend(cbtn); cbtn.addEventListener('click',e=>{ e.stopPropagation(); const p=inView()||[st.surah,A.idx]; store.cont2=!cont(); persist(); flowGen++; if(!A.playing&&VS.has(p[0])){ st.surah=p[0]; st.verses=VS.get(p[0]); A.idx=p[1]; } renderBody(); renderTop(); follow(A.idx,false); ddSur.paint(); paintBar(); contBtn(); toast(cont()?(RTL?'قراءة مستمرة: كل سورة تليها التي بعدها':'Continuous: each surah leads into the next'):(RTL?'سورة واحدة في كل مرة':'One surah at a time')); });
   OPEN={ root, close, cont, sections:()=>secs().map(s=>+s.dataset.sec), inView, state:()=>({surah:st.surah,idx:A.idx,playing:A.playing,buf:A.buf,repeat:st.repeat,tr:st.tr,err:A.err,key:A.key,juz:curJuz(),count:st.verses.length,loading:st.loading,error:st.error,store:JSON.parse(JSON.stringify(store))}),
     setSurah, setReciter, jumpJuz, playAt, togglePlayback, stepAyah, nextAyah, previousAyah, select, audio:au, follow };
