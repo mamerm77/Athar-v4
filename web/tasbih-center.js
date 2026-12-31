@@ -135,7 +135,7 @@ document.head.appendChild(css);
 /* one button that names the chosen tap sound; touching it opens the list, choosing closes it again */
 const soundBar = () => { const d = document.createElement('div'); d.className = 'tc-sound'; let open = false;
   const draw = focus => { const cur = SOUNDS.find(x => x[0] === st.sound) || SOUNDS[0];
-    d.innerHTML = `<button type="button" class="tc-pick" data-tcopen aria-haspopup="listbox" aria-expanded="${open}">🔊 <span>${L('صوت الضغطة', 'Tap sound')}: <b>${L(cur[1], cur[2])}</b></span><i class="tc-chev" aria-hidden="true"></i></button>` +
+    d.innerHTML = `<button type="button" class="tc-pick" data-tcopen aria-haspopup="listbox" aria-expanded="${open}">${X.ic("speaker", 18)} <span>${L('صوت الضغطة', 'Tap sound')}: <b>${L(cur[1], cur[2])}</b></span><i class="tc-chev" aria-hidden="true"></i></button>` +
       (open ? `<div class="tc-list" role="listbox" aria-label="${L('صوت الضغطة', 'Tap sound')}">${SOUNDS.map(([k, ar, en]) => `<button type="button" role="option" aria-selected="${st.sound === k}" class="${st.sound === k ? 'on' : ''}" data-tcs="${k}">${L(ar, en)}</button>`).join('')}</div>` : '');
     if (open) { const l = d.querySelector('.tc-list'); l.scrollIntoView && l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     if (focus) { const x = d.querySelector(open ? '[data-tcs].on' : '[data-tcopen]'); x && x.focus({ preventScroll: true }); } };

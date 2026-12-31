@@ -14,15 +14,25 @@ const row=(e,c,lit,star)=>{ const o={e,lit,star}; c.split(' ').forEach((h,i)=>o[
 const NIGHT=row(-19,'0e1537 1d2b5f 35487f 293a6f 1f2c5b 121a3d 0a102a 243168 46568c',1,1);
 const DAY=[row(18,'539fc9 a6d1d6 ecead2 aecac4 8db0ac 35606a 1f424d cbe3dd fff4e0',0,0),row(48,'56a8d6 a6d8e0 def1ee 9dcbd1 81b3bc 2a5c67 1a424c bfe3e7 ffffff',0,0)];
 const PM=[NIGHT,row(-11,'1b1e4d 3d3b7b 74609a 3f3d75 2d2d5f 1b1b45 101130 39386f 6b689f',1,.7),row(-5,'3b2a66 80437a e27b63 8c4769 5b3059 322049 1e1334 5f3a70 bd8798',1,.22),
-  row(-.5,'523f80 b96579 f99d61 c66d66 8c4b63 48294f 2a1939 7d4a72 ffbd96',.85,.04),row(6,'6387b6 c9b3ac fcc985 d2a386 b28373 5b4a55 372e42 ead0b2 ffdfb4',.25,0),...DAY];
+  row(-.5,'523f80 b96579 f99d61 c66d66 8c4b63 48294f 2a1939 7d4a72 ffbd96',.85,.04),row(6,'6b86b8 d3ae9c fdbf74 d89d74 b27c61 5b4a55 372e42 ead0b2 ffdca6',.25,0),
+  /* 3.99.31: the afternoon has its own colours again. 28 stands for the moment of Asr, wherever you are (see asrE): the sky turns dusty sage over cream gold
+     before the adhan, honey gold after it. These are the Asr colours ATHAR had before the new sky engine. */
+  row(15,'7a9ab4 d6c4a0 fbd084 d3aa78 b48c63 65503f 3e3028 eedab4 ffe4ac',.05,0),row(27,'7ba5b1 c8cfb8 f3dea0 cbb984 b3a07b 6b5b48 42382d e6dcc2 fff0c8',0,0),
+  row(34,'6ea6ba bdd2c4 f0e2b2 bfc09a a3a383 56604f 36433a dfdec6 fff3d4',0,0),row(42,'58a5cc a8d6da e4eedb a4c9c4 87b2b1 33616a 1e434d c8e2dc fffaf0',0,0),DAY[1]];
 const AM=[NIGHT,row(-11,'22306a 505c97 9382ab 4e4f86 393a6d 22244f 131636 3f4680 7679ab',.9,.55),row(-5,'5a79ae aaa1bf efb99c b89aaa 8e7b97 5a4a72 392f54 c6b8d8 ccb8ca',.6,.18),
-  row(-.5,'719dc9 cfc7ca fdd2a4 d1ad9e ad9092 685569 423750 e6d7d8 f5d6c0',.25,0),row(6,'69a8cf c1d8db fbe4c0 c2c6ba 9eaea8 48636b 2d4751 dde7e0 fff0da',0,0),...DAY];
+  row(-.5,'6d90ca e2b4b6 ffb878 d89c86 a87f86 654f68 402f4d eccfca ffcfa0',.35,0),
+  row(3.5,'76a3d6 f2ccb2 ffcd78 e2b388 b99679 5f5760 3a3a4e f3dcc2 ffdfae',.12,0),row(9,'69a9d3 cbdfdc fde3b2 c9c7b4 a2aea4 48636b 2d4751 e2e8dc fff0d6',0,0),...DAY];
 const base=(T,e)=>{ let i=0; while(i<T.length-2&&e>T[i+1].e) i++; const a=T[i],b=T[i+1],t=cl((e-a.e)/(b.e-a.e)), o={lit:lp(a.lit,b.lit,t),star:lp(a.star,b.star,t)}; K.forEach(k=>o[k]=mix(a[k],b[k],t)); return o; };
 const WXT={cloud:[.5,.1,[150,160,172]],part:[.14,.02,[170,182,194]],rain:[.62,.24,[112,124,142]],drizzle:[.5,.16,[132,143,158]],storm:[.72,.36,[88,98,120]],fog:[.62,-.03,[192,192,188]],snow:[.55,-.06,[205,213,224]],dust:[.6,.02,[206,172,124]]};
 /* ink = the text colour that reads best on this sky; every surface is then nudged until text on it is readable */
 function fit(c,ink,min){ const to=lum(ink)>.4?[6,9,24]:[255,255,255]; let r=c,t=0; while(con(r,ink)<min&&t<1){ t+=.04; r=mix(c,to,t); } return r; }
 function fitInk(c,onA,min,to){ let r=c,t=0; while(Math.min(...onA.map(o=>con(r,o)))<min&&t<1){ t+=.05; r=mix(c,to,t); } return r; }
-function palette(e,am,wx,cover,soft){ const p=base(am?AM:PM,e), w=WXT[wx], day=cl((e+8)/16);
+/* Asr is a shadow length, not a sun height: 28 on the afternoon scale is the sun's height at Asr for this place and day, 50 its height at noon */
+const asrE=(e,q)=>!q||q.asr<9||e<=6?e:e<q.asr?6+(e-6)*22/(q.asr-6):28+(e-q.asr)*22/Math.max(1,q.noon-q.asr);
+/* q.pm: 0 at noon, 1 an hour and twenty minutes later, so morning colours pass into afternoon colours with no jump */
+function palette(e,am,wx,cover,soft,q){ let p=base(am?AM:PM,am?e:asrE(e,q)); if(!am&&q&&q.pm<1){ const a=base(AM,e), t=q.pm*q.pm*(3-2*q.pm); K.forEach(k=>p[k]=mix(a[k],p[k],t)); p.lit=lp(a.lit,p.lit,t); p.star=lp(a.star,p.star,t); }
+  /* far north the sun may stay near the horizon all night: evening and dawn colours meet at midnight */
+  if(q&&q.mid<1){ const a=base(am?PM:AM,e), t=.5+q.mid/2; K.forEach(k=>p[k]=mix(a[k],p[k],t)); p.lit=lp(a.lit,p.lit,t); p.star=lp(a.star,p.star,t); } const w=WXT[wx], day=cl((e+8)/16);
   if(w){ const s=(wx==='cloud'||wx==='part')?Math.max(w[0]*.6,w[0]*(cover||0)):w[0], L=.16+.84*day; ['top','mid','hor','far','city','gnd','gnd2','card'].forEach((k,i)=>{ const g=w[2].map(v=>v*L*({far:.92,city:.8,gnd:.45,gnd2:.3,top:.86,hor:1.08}[k]||1)), q=k==='gnd'||k==='gnd2'?s*.5:s; p[k]=mix(p[k],g,q).map(v=>cl(v*(1-w[1]*(k==='card'?.5:1)),0,255)); });
     p.tint=mix(p.tint,w[2].map(v=>v*1.1*L),s*.55).map(v=>cl(v*(1-w[1]*.7),0,255)); p.lit=Math.max(p.lit,({rain:.55,storm:.8,fog:.35,drizzle:.3,dust:.25})[wx]||0); p.star*=1-Math.min(.95,s*1.4); }
   if(soft){ K.forEach(k=>{ const g=p[k][0]*.3+p[k][1]*.55+p[k][2]*.15; p[k]=mix(p[k],[g,g,g],.28); }); }

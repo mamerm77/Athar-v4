@@ -85,7 +85,7 @@ SCREENS.azkarset = (el, p = {}) => {
       <div class="between" style="margin-top:8px;flex-wrap:wrap;gap:8px">
         <button type="button" class="chip" data-count="${n}" style="min-height:48px;min-width:96px" aria-label="${L('عدّ', 'Count')}">×${num(e.rep)} · <b data-left>${n === cur ? num(left) : num(e.rep)}</b></button>
         <button type="button" class="chip" data-rich="${n}" style="min-height:48px">${L('المعنى والنطق والمصدر', 'Meaning, transliteration & source')}</button>
-        <button type="button" class="chip" data-tts="${n}" style="min-height:48px">🔊 ${L('استمع', 'Listen')}</button>
+        <button type="button" class="chip" data-tts="${n}" style="min-height:48px">${X.ic('speaker', 16)} ${L('استمع', 'Listen')}</button>
       </div><div data-rich-slot></div>
       <p class="note" style="margin-top:6px">${L('المصدر: حصن المسلم', 'Source: Hisn al-Muslim')} · ${esc(chName(c))}</p>
     </div>`).join('')}</div>

@@ -17,7 +17,7 @@ const SAME = { salah: 'prayers', masjid: 'prayers', reminders: 'prayers', spread
 const NAME = r => { const m = H.all().get(r); if (m) return H.short(m[1]); return ({ spread: L('صفحتان', 'Two pages'), qtafsir: L('تفسير الآية', 'Ayah tafsir'), prayers: L('الصلاة', 'Prayer') })[r] || r; };
 const grp = r => { const g = H.groups().find(x => x[2].includes(r)); return g && g[0]; };
 const near = r0 => { let r = r0 === 'salah' && 0 ? '' : r0; if (/^ry/.test(r)) r = 'riyad'; const k = NEAR[r] ? r : SAME[r] || (/^q[a-z]/.test(r) && !grp(r) ? 'qiraat' : ''); let xs = k && NEAR[k] ? NEAR[k].split(' ') : []; const g = grp(r) || grp(k); if (xs.length < 6 && g) xs = xs.concat(H.groups().find(x => x[0] === g)[2]); if (!xs.length) xs = NEAR.today.split(' '); return [...new Set(xs)].filter(x => x !== r && X.SCREENS[x]).slice(0, k === 'today' ? 9 : 7); };
-const pic = (r, z) => X.r3d(r, z), sec = (k, z) => `<img class="r3" src="icons3d/${SEC[k] || 'icon-more'}.webp" alt="" width="${z}" height="${z}" decoding="async">`;
+const art = (h, r, z) => (window.ATHAR_ART && window.ATHAR_ART((h.match(/icons3d\/([\w-]+)\.webp/) || [])[1] || '', r, z)) || h, pic = (r, z) => art(X.r3d(r, z), r, z), sec = (k, z) => art(flat(k, z), 'sec-' + k, z), flat = (k, z) => `<img class="r3" src="icons3d/${SEC[k] || 'icon-more'}.webp" alt="" width="${z}" height="${z}" decoding="async">`;
 let ov = null, back = null, view = '', page = '', q = '';
 const seen = () => +(S().pmSeen || 0), title = () => { const h = document.querySelector('#app h1'); return (h && h.textContent.trim()) || NAME(page) || L('أثر', 'ATHAR'); };
 const row = r => `<button type="button" class="pm-row" data-pg="${r}">${pic(r, 40)}<span>${esc(NAME(r))}</span></button>`;

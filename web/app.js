@@ -27,7 +27,7 @@ const H_ORDER=()=>{ const o=H.map((_,i)=>i).filter(i=>i!==KHATM_I); if(KHATM_I>=
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.30', APP_CACHE=window.ATHAR_CACHE='v333', APP_BUILD='253', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.31', APP_CACHE=window.ATHAR_CACHE='v334', APP_BUILD='254', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -835,7 +835,7 @@ function nearCity(la,lo){ try{ let best=null,bd=1e9; for(const c of allPlaces())
 let PLACES=null; const allPlaces=()=>PLACES||(PLACES=PRAYER_CITIES.map(c=>[...c,PL_OF[c[0]]||'']).concat(PL_MORE.trim().split(';').filter(Boolean).map(r=>{ const a=r.trim().split('|'); return [a[0],a[1],a[2],+a[3],+a[4],a[5],a[6]]; })));
 function sunAt(lat,lon,date){ const R=Math.PI/180, d=date.getTime()/864e5-10957.5, g=(357.529+.98560028*d)*R, q=280.459+.98564736*d, L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R, e=(23.439-3.6e-7*d)*R;
   const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R, dec=Math.asin(Math.sin(e)*Math.sin(L)), gmst=((18.697374558+24.06570982441908*d)%24+24)%24, ha=(((gmst*15+lon-ra)%360)+540)%360-180, la=lat*R;
-  return {el:Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha*R))/R,am:ha<0}; }
+  return {el:Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha*R))/R,am:ha<0,ha,dec:dec/R}; }
 
 
 SCREENS["fajrmap"]=lazyScreen("chunk-misc.js","fajrmap");
@@ -1767,7 +1767,7 @@ function misbaha(el){ const M=S.msb=S.msb||{ph:0,size:33,n:0,day:{},total:0}, CU
       <path d="M20 70 Q180 250 340 70" fill="none" stroke="color-mix(in srgb,var(--ink) 35%,transparent)" stroke-width="2"/>
       <g data-beads></g></svg>
      <div class="msb-count"><b data-n>${num(pos)}</b><span>/ ${num(N)}</span></div></div>
-   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px">${[33,99,100].map(z=>`<button class="chip ${N===z?'on':''}" data-sz="${z}">${num(z)}</button>`).join('')}<button class="chip" data-undo>↶ ${L('تراجع','Undo')}</button><button class="chip" data-zero>${L('تصفير','Reset')}</button></div>
+   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px">${[33,99,100].map(z=>`<button class="chip ${N===z?'on':''}" data-sz="${z}">${num(z)}</button>`).join('')}<button class="chip" data-undo>${ic('undo',16)} ${L('تراجع','Undo')}</button><button class="chip" data-zero>${L('تصفير','Reset')}</button></div>
    <div class="grid2"><div class="card" style="margin:0;text-align:center"><div class="note">${L('اليوم','Today')}</div><b style="font-size:1.375rem">${num((M.day||{})[k]||0)}</b></div><div class="card" style="margin:0;text-align:center"><div class="note">${L('الدورة','Round')}</div><b style="font-size:1.375rem">${num(round)}</b></div></div>
    <p class="note" style="text-align:center;margin-top:10px">${UH(L('اضغط في أي مكان على المسبحة أو اسحبها. اهتزاز خفيف مع كل حبة، وأقوى عند كل دورة. الاستغفار يُضاف إلى عدّاد الاستغفار.','Tap anywhere on the misbaha or swipe it. A light buzz with each bead, a stronger one each round. Istighfar also counts towards your istighfar total.'))}</p></div>`;
   const G=$('[data-beads]',el), nb=Math.min(N,33), pts=i=>{ const t=i/(nb-1), x=20+320*t, y=70+((1-(2*t-1)**2)*90); return [x,y]; };
@@ -3776,7 +3776,7 @@ function mountDhikrTouch(host){
           `:''}
 
           <div class="row" style="gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap">
-            <button type="button" class="btn s2 sm" data-dtouch-undo style="min-height:44px">↶ ${L('تراجع','Undo')}</button>
+            <button type="button" class="btn s2 sm" data-dtouch-undo style="min-height:44px">${ic('undo',16)} ${L('تراجع','Undo')}</button>
             <button type="button" class="btn s2 sm" data-dtouch-reset style="min-height:44px">${T('reset')}</button>
           </div>
         </div>
@@ -7735,7 +7735,7 @@ document.addEventListener('error',e=>{ const t=e.target; if(t&&t.tagName==='IMG'
 /* ───────── 3.0.0: living environment ─────────
    env-sky.js works out one palette from the sun's real height, the weather and the hour. It colours the sky, the mosque,
    cards, text, buttons and the bottom bar on every page of the Skies style, and moves them together through the day. */
-function envPal(now,e,am){ const wx=wxKind(), cv=Math.round(wxCover()*10)/10, k=(e==null?'':e.toFixed(2)+am)+wx+cv+!!S.sakinah; if(envPal.k===k) return envPal.v; if(e==null){ const s=sunAt(S.loc?.lat??25.2,S.loc?.lng??55.3,now||skyT()); return envPal(now,s.el,s.am); } const v=ENVSKY.palette(e,am,wx,cv,!!S.sakinah); envPal.k=k; envPal.v=v; return v; }
+function envPal(now,e,am){ const wx=wxKind(), cv=Math.round(wxCover()*10)/10, k=(e==null?'':e.toFixed(2)+am)+wx+cv+!!S.sakinah+(S.loc?S.loc.lat:'')+!!S.asrHanafi+(+(now||skyT())/12e4|0); if(envPal.k===k) return envPal.v; if(e==null){ const s=sunAt(S.loc?.lat??25.2,S.loc?.lng??55.3,now||skyT()); return envPal(now,s.el,s.am); } const la=S.loc?.lat??25.2, sn=sunAt(la,S.loc?.lng??55.3,now||skyT()), zn=Math.abs(la-sn.dec), q={noon:90-zn,asr:Math.atan(1/((S.asrHanafi?2:1)+Math.tan(Math.min(89,zn)*Math.PI/180)))*180/Math.PI,pm:Math.max(0,Math.min(1,sn.ha/20)),mid:Math.min(1,(180-Math.abs(sn.ha))/14)}, v=ENVSKY.palette(e,am,wx,cv,!!S.sakinah,q); v.asrE=q.asr; envPal.k=k; envPal.v=v; return v; }
 const envOn=()=>!!window.ENVSKY&&S.theme==='fiveskies'&&S.envApp!==false&&!document.body.classList.contains('hcforce');
 function envTheme(t){ if(t.id!=='fiveskies'||!window.ENVSKY||S.envApp===false) return null; const n=+skyT(), tk=(n/15e3|0)+'|'+wxKind()+wxCover()+!!S.sakinah+(S.loc?S.loc.lat+','+S.loc.lng:''); if(envTheme.k===tk) return envTheme.v;
   const p=envPal(new Date(n)), h=ENVSKY.hex, c=ENVSKY.css; envTheme.k=tk;
@@ -7774,7 +7774,7 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ envTick
 const SIM=window.SIM={play:false,speed:1,min:0,raf:0};
 const SIM_SC=[['gulf',['غبار خليجي','Gulf dust'],'dust',930,34],['rainy',['فجر ممطر','Rainy dawn'],'rain','fajr',18],['ram',['ليلة رمضان','Ramadan night'],'clear','isha',6],['storm',['مغرب عاصف','Stormy Maghrib'],'storm','maghrib',40],['fogm',['صباح ضبابي','Foggy morning'],'fog','sunrise',4]];
 const simDate=m=>{ const d=new Date(); d.setHours(0,0,0,0); return +d+m*6e4; }, simMin=ms=>{ const d=new Date(ms); return d.getHours()*60+d.getMinutes(); };
-function simPhase(ms){ const e=skyNow(new Date(ms)), d=e.e, a=e.am; return d<-18?L('ليل','Night'):d<-6?(a?L('ضوء الفجر','Dawn light'):L('الشفق الأخير','Late dusk')):d<0?(a?L('قبيل الشروق','Before sunrise'):L('الغروب','Sunset glow')):d<8?(a?L('الشروق','Sunrise'):L('قبيل المغرب','Golden hour')):d<25?(a?L('الضحى','Morning'):L('العصر','Afternoon')):L('الظهيرة','Midday'); }
+function simPhase(ms){ const e=skyNow(new Date(ms)), d=e.e, a=e.am, q=e.p&&e.p.asrE; if(!a&&q>9&&d>=8) return d<=q?L('العصر','Asr'):d<q+9?L('قبيل العصر','Before Asr'):L('الظهيرة','Midday'); return d<-18?L('ليل','Night'):d<-6?(a?L('ضوء الفجر','Dawn light'):L('الشفق الأخير','Late dusk')):d<0?(a?L('قبيل الشروق','Before sunrise'):L('الغروب','Sunset glow')):d<8?(a?L('الشروق','Sunrise'):L('قبيل المغرب','Golden hour')):d<25?(a?L('الضحى','Morning'):L('العصر','Afternoon')):L('الظهيرة','Midday'); }
 function simSet(m,fast){ SIM.min=((m%1440)+1440)%1440; const ms=simDate(SIM.min); SKYPV={...(SKYPV||{}),at:ms}; delete SKYPV.ph; envTheme.k=''; envTick(fast); simLbl(); }
 function simLbl(){ const b=document.getElementById('simbar'); if(!b) return; const ms=simDate(SIM.min); const t=b.querySelector('[data-simt]'); t.textContent=hm(new Date(ms))+' · '+simPhase(ms); const r=b.querySelector('[data-simr]'); if(document.activeElement!==r||SIM.play) r.value=SIM.min; r.setAttribute('aria-valuetext',t.textContent); }
 function simPlay(on){ SIM.play=on; cancelAnimationFrame(SIM.raf); const b=document.querySelector('#simbar [data-simp]'); if(b){ b.innerHTML=ic(on?'pause':'play',20); b.setAttribute('aria-label',on?L('إيقاف مؤقت','Pause'):L('تشغيل','Play')); } if(!on){ envTick(false); return; } let last=performance.now(), acc=0; const f=ts=>{ if(!SIM.play) return; const dt=Math.min(120,ts-last); last=ts; acc+=dt; if(acc>=80){ simSet(SIM.min+acc/1000*1440/36*SIM.speed,true); acc=0; } SIM.raf=requestAnimationFrame(f); }; SIM.raf=requestAnimationFrame(f); }
@@ -7863,12 +7863,12 @@ function mshPaint(cv,o){ const d=Math.min(2.5,devicePixelRatio||1), w=cv.clientW
 function mshDraw(host,k,n,N,total){ let b=$('.mshp',host); if(!b){ host.classList.add('shaped'); host.insertAdjacentHTML('beforeend','<div class="mshp" aria-hidden="true"><canvas></canvas><p><b></b><span></span></p></div>'); b=$('.mshp',host); }
   const Z=MSB.SHAPES.find(z=>z[0]===S.msbShape), p=$('p',b), cv=$('canvas',b), step=MSHL.k===k&&n===MSHL.n+1; MSHL.k=k; MSHL.n=n; p.hidden=Z[2]<0; p.style.top=Z[2]+'%'; { const lo=Z[2]>90; p.classList.toggle('low',lo); lo?b.prepend(p):b.append(p); } p.style.color=Z[3]||''; p.style.fontSize=(Z[5]||1)+'em'; $('b',p).textContent=num(n); $('span',p).textContent='/ '+num(N);
   cancelAnimationFrame(b._r); const o={n,N,total}; if(!step||document.body.classList.contains('nomotion')||matchMedia('(prefers-reduced-motion:reduce)').matches) return mshPaint(cv,{...o,e:1}); const t0=performance.now(); const f=t=>{ if(!cv.isConnected) return; const e=Math.min(1,Math.max(0,(t-t0)/340)); mshPaint(cv,{...o,e}); if(e<1) b._r=requestAnimationFrame(f); }; mshPaint(cv,{...o,e:0}); b._r=requestAnimationFrame(f); }
-const mshBtn=()=>`<button class="chip mshb" data-mshpick>${ic('beads',15)} ${L('شكل المسبحة','Misbaha shape')}: ${(z=>L(z[1][0],z[1][1]))(MSB.SHAPES.find(z=>z[0]===(S.msbShape||'strand'))||MSB.SHAPES[0])}</button>`;
-function mshPicker(){ const w=sheet(L('شكل المسبحة','Misbaha shape'),`<div class="mshg">${MSB.SHAPES.map(z=>`<button data-msh="${z[0]}" aria-pressed="${(S.msbShape||'strand')===z[0]}"><canvas data-c="${z[0]}"></canvas><span>${L(z[1][0],z[1][1])}</span></button>`).join('')}</div>
+const mshBtn=()=>`<button class="chip mshb" data-mshpick>${ic('beads',15)} ${L('شكل المسبحة','Misbaha shape')}: ${(z=>L(z[1][0],z[1][1]))(MSB.SHAPES.find(z=>z[0]===(S.msbShape||'string'))||MSB.SHAPES[0])}</button>`;
+function mshPicker(){ const w=sheet(L('شكل المسبحة','Misbaha shape'),`<div class="mshg">${MSB.SHAPES.map(z=>`<button data-msh="${z[0]}" aria-pressed="${(S.msbShape||'string')===z[0]}"><canvas data-c="${z[0]}"></canvas><span>${L(z[1][0],z[1][1])}</span></button>`).join('')}</div>
    <div class="eyebrow" style="margin:16px 2px 8px">${L('خامة الحبات','Bead material')}</div><div class="mshm">${Object.entries(MSB.MATS).map(([k,m])=>`<button data-mat="${k}" aria-pressed="${(S.msbMat||'olive')===k}"><canvas data-m="${k}"></canvas><span>${L(m.l[0],m.l[1])}</span></button>`).join('')}</div>
    <p class="note" style="margin-top:12px">${L('الخامة للأشكال ذات الحبات: الواقعية والكبيرة والدائرة والحلزون. تغيير الشكل لا يمسّ عددك.','The material is for the shapes with beads: real, big, circle and spiral. Changing the shape never touches your count.')}</p>`);
   let turn=0; /* one small picture per frame, drawn by the processor: thirteen at once could freeze a phone's graphics chip */ const soft=c=>c.getContext('2d',{willReadFrequently:true}), each=(q,f)=>{ const my=q==='[data-c]'?++turn:0, l=[...w.querySelectorAll(q)]; const step=()=>{ const c=l.shift(); if(!c||!w.isConnected||(my&&my!==turn)) return; try{ soft(c); f(c); }catch(e){} requestAnimationFrame(step); }; requestAnimationFrame(step); }; const thumbs=()=>each('[data-c]',c=>mshPaint(c,{shape:c.dataset.c,n:c.dataset.c==='slide'?16:21,N:33,e:1,total:1021})); thumbs(); each('[data-m]',c=>{ c.width=c.height=96; MSB.ball(soft(c),96,c.dataset.m); });
-  w.addEventListener('click',e=>{ const a=e.target.closest('[data-msh]'), b=e.target.closest('[data-mat]'); if(a){ S.msbShape=a.dataset.msh; save(); hapt(8); w.close(); render(); } if(b){ S.msbMat=b.dataset.mat; if(!['strand','real','slide','ring','spiral'].includes(S.msbShape||'strand')) S.msbShape='real'; save(); hapt(8); w.querySelectorAll('[data-mat]').forEach(z=>z.setAttribute('aria-pressed',z===b)); w.querySelectorAll('[data-msh]').forEach(z=>z.setAttribute('aria-pressed',z.dataset.msh===S.msbShape)); thumbs(); render(); } }); }
+  w.addEventListener('click',e=>{ const a=e.target.closest('[data-msh]'), b=e.target.closest('[data-mat]'); if(a){ S.msbShape=a.dataset.msh; save(); hapt(8); w.close(); render(); } if(b){ S.msbMat=b.dataset.mat; if(!['strand','real','slide','ring','spiral'].includes(S.msbShape||'string')) S.msbShape='real'; save(); hapt(8); w.querySelectorAll('[data-mat]').forEach(z=>z.setAttribute('aria-pressed',z===b)); w.querySelectorAll('[data-msh]').forEach(z=>z.setAttribute('aria-pressed',z.dataset.msh===S.msbShape)); thumbs(); render(); } }); }
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-mshpick]')){ e.stopPropagation(); mshPicker(); } },true);
 { const a=SCREENS.dhikr; SCREENS.dhikr=(el,p)=>{ a(el,p); mshFit(el); };
   const b=SCREENS.tasbih; SCREENS.tasbih=(el,p)=>{ b(el,p); mshFit(el); };

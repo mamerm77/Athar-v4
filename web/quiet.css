@@ -97,3 +97,22 @@ body.quiet #app .hub-s[data-hs]:not(.open)>.grid4::-webkit-scrollbar{display:non
 body.quiet #app .hub-s[data-hs]:not(.open)>.grid4>*{flex:0 0 6.5rem!important;width:6.5rem!important;scroll-snap-align:start}
 @media (max-width:340px){.qt-p b{font-size:.75rem}.qt-p small{font-size:.6875rem}.qt-moment,.qt-arc{padding:1rem .875rem}}
 @media (forced-colors:active){.qt-moment,.qt-arc,.qt-night,.qt-b{border:1px solid CanvasText}.qt-p.on svg path{fill:Highlight}}
+
+/* 3.99.31: things newer layers had covered on the older pages */
+body.scenebg:not(.fullr) #app>.gapp.gapp.gapp.gapp,body:not(.fullr) #app>.gapp.gapp.gapp.gapp{margin:0!important}
+#app .gapp~*,body:has(.gq.gapp) .sb-trigger{color:#2f2412}
+.gq{--ink:#2f2412;--ink2:#5d4a2c;--line:#3a2d1826;--accent:#8a5a14;--cta2:#fbf5e8;--cta2Ink:#2f2412}
+body.uitrial.uitrial.uitrial.uitrial.uitrial.uitrial.uitrial #app .gq :is(.btn.s2,.chip:not(.on),.tc-sound button){background:#fbf5e8!important;color:#2f2412!important;box-shadow:0 0 0 1px #3a2d181f!important}
+#app .gq .gchips.scroll .gpill{flex:none;min-height:44px;padding-inline:16px;font-size:1rem}
+/* the floating menu button stands beside the tabs, never on one */
+#app .dh>.dh-switch{margin-inline-end:3.5rem!important}
+/* morning and evening: the picture clear, the words large and white */
+body:not(.fullr) #app .grid2>.btn.ai-w[data-goto=adhkar],body:not(.fullr) #app .row>.btn.ai-w[data-goto=adhkar]{min-height:60px;font-size:1rem!important;font-weight:600;color:#fff!important;text-shadow:0 1px 3px #000a;border-radius:20px;opacity:1}
+.ai-m{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}
+.ai-m.ai-m>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover!important;object-position:50% 50%!important;filter:none!important}
+.ai-m.ai-m>.ai-o{inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important}
+.sb-panel:not(.sb-icon-min) .sb-item .ai-m>.ai-o,.sb-qt-btn .ai-m>.ai-o{inset-block:3px!important;inset-inline:auto 6px!important;width:64px!important;height:calc(100% - 6px)!important}
+.qt-ico{position:relative}
+.sb-leaf.ai-lf{display:flex!important;align-items:center;gap:12px;min-height:52px}
+.ai-m.lf{position:relative;inset:auto;flex:none;width:40px;height:40px;border-radius:12px}
+.ai-t.ai-p{border-radius:14px;margin:0}.pm-row .ai-p.ai-p.ai-p{flex:none!important;width:44px!important;height:44px!important}#pmenu .pm-i{background:none}#pmenu .pm-i .ai-p.ai-p{width:100%!important;height:100%!important;border-radius:inherit;display:block}

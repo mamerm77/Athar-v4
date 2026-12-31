@@ -64,7 +64,7 @@ const boot = () => {
   function checkTasbihHint() {
     const old = document.querySelector('[data-uxs-hint]');
     const r = (X.cur || {}).r || (location.hash || '').replace(/^#/, '').split('/')[0];
-    if (!TASBIH_ROUTES.has(r)) { if (old) old.remove(); return; }
+    if (!TASBIH_ROUTES.has(r) || !document.querySelector('.tsimple')) { if (old) old.remove(); return; }
     try { if (localStorage.getItem(KEY_HINT) === '1') return; } catch (e) {}
     if (old) return;
     const div = document.createElement('div');

@@ -70,3 +70,7 @@ All 13 earlier shapes stay in the side menu, and a shape already chosen stays ch
 ## Where ATHAR is already ahead
 
 57 mushafs, tajweed colours, i'rab, the ten readings, recitation checking, 8,792 heritage books, and voluntary-prayer tracking. The recordings show none of these. Barakah Life does claim 165 reciters; ATHAR's main reciter list has 46.
+
+## Update, 3.99.31
+
+**3.99.31 / v334**: the original dhikr and misbaha pages open first again, whole, as in 3.88.0. The full-screen misbaha (Luminous strand, all shapes, materials, sounds) is a button on the counting pages, closed with ✕. Page menu, misbaha sidebar, quick tools and the older menu use ATHAR's scene + 3D object pictures instead of emoji and flat plates. The sky has a coral-gold sunrise, sage-gold before Asr and honey after Asr; the afternoon scale follows the real Asr for the place, the season and the school. Golden beads page colours repaired. Checked against 3.88.0: 24 dhikr pages keep every control, 132 chapters / 287 displayed entries identical, same counts after the same taps.
