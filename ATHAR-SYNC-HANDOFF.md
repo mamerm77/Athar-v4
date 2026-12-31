@@ -1,5 +1,11 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.34 / v337 — nothing from 31 December is missing (branch `claude/308-restore-31dec`)
+- All 53 commits of 31 December (Claude, Muse, Antigravity, ATHAR) were compared line by line and page by page with 3.99.33.
+- Back: Family & Elder Mode among the first tiles of More; the Friday Al-Kahf reminder; this hour's reading beside "Have you prayed?"; the method line, Share & Support and Athar on Today.
+- Fixed: More and its search kept a list made before late files had started, so up to 20 tools could be left out (Hajj, Halal, Heritage, Explore, Kids' world and others).
+- `node tools/no-loss-gate.mjs` must pass before every merge. It fails if a page, tile, control, saved key or misbaha tile of 31 December goes. Remove a line from `docs/architecture/ledger-2026-12-31.json` only when the owner asks.
+
 ## Canonical Repository
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
 - **Canonical `main`**: always the tip of `origin/main`; read the version from `APP_VER` and `APP_CACHE` in `web/app.js`, never from this file.

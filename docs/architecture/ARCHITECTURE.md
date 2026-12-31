@@ -48,4 +48,4 @@ Repaired here: the backup used to hold only `athar.v2`. Awrad, salawat counts, h
 A feature reaches another through `go()` or a named `window.ATHAR_*` object, never by reading its store. `app.js` is 1.5 MB; it shrinks by moving pages into chunks, one release at a time.
 
 ## Before every release
-`node tools/architecture-gates.mjs`, `node tools/phase-a-gates.mjs`, `node tools/standard-scale-gates.mjs`, `python3 tools/flow-check.py`.
+`node tools/no-loss-gate.mjs`, `node tools/architecture-gates.mjs`, `node tools/phase-a-gates.mjs`, `node tools/standard-scale-gates.mjs`, `python3 tools/flow-check.py`.

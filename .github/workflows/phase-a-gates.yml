@@ -47,3 +47,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node tools/phase-a-gates.mjs
+      - run: node tools/no-loss-gate.mjs

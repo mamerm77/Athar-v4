@@ -12,7 +12,7 @@ const SECTIONS = [
   ['hadith', 'more', w('mhadith library openiti heritage hadith inspire glib')],
   ['dhikr', 'dhikr', w('adhkar tasbih athar azkarplus moods names ruqyah rabbana heartdua calm salawat awradplus dualist prayfor nightly flow walk car planner azkarcol gbeads')],
   ['ram', 'more', w('ramadan zakat fasting hajj qada gsadaqa excusedMode fitr ramadanplus halal hconv pause letter')],
-  ['learn', 'more', w('explore learn courses paths lessons newmuslim kids kidw stories tales qaida seerah creation family gkids watch dawah askq')],
+  ['learn', 'more', w('learn kids qaida stories seerah family gkids courses paths watch dawah askq explore lessons newmuslim kidw tales creation')],
   ['prog', 'more', w('stats goals journal reflect badges habit tinygoal gaps levels history quests grove boards gstats gdash gbadges race reports')],
   ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy gvideo')],
   ['set', 'more', w('settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc pstyle')]];

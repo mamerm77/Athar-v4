@@ -27,8 +27,10 @@ const boot = () => {
   /* one card for this hour: [small line, heading, sentence, main button, second button]; a button is [label, route, params] */
   const Q = () => window.ATHAR_QUIET || {}, W = (ar, en, ur, id) => ({ ar, ur, id })[S().lang] || en;
   const lastRead = () => { const p = S().pos && S().pos.s ? S().pos : S().last; return p && p.s >= 1 && p.s <= 114 ? { s: p.s, v: p.v || 1 } : null; };
-  function momentCardData() {
-    const now = new Date(), h = now.getHours(), day = now.getDay(), d = Q().due && Q().on() ? Q().due() : '';
+  /* when a prayer is due that comes first; what this hour offers stays as the third button, never lost */
+  const momentCardData = () => { const m = momentAt(true); if (m.due) m.c = momentAt(false).a; return m; };
+  function momentAt(ask) {
+    const now = new Date(), h = now.getHours(), day = now.getDay(), d = ask && Q().due && Q().on() ? Q().due() : '';
     const cont = () => { const r = lastRead(), D = window.QURAN_DATA, nm = r && D && D[r.s - 1] && X.SNM ? X.SNM(D[r.s - 1]) : ''; return r ? [nm, r] : null; };
     const read = [W('أكمل القراءة', 'Continue reading', 'تلاوت جاری رکھیں', 'Lanjutkan membaca'), 'reader', lastRead() || { s: 1, v: 1 }];
     if (d) { const n = Q().name(d); return { due: d, ey: W('دخل وقتها', 'It is time', 'وقت داخل ہو چکا', 'Sudah masuk waktu'), ti: W(`هل صليت ${n}؟`, `Have you prayed ${n}?`, `کیا آپ نے ${n} پڑھ لی؟`, `Sudahkah Anda salat ${n}?`), sub: W('سجّلها لتضيء نجمتها، ثم تنتقل إلى أذكار ما بعد الصلاة', 'Mark it to light its star, then go on to the adhkar after prayer', 'درج کریں تاکہ اس کا ستارہ روشن ہو، پھر نماز کے بعد کے اذکار', 'Catat agar bintangnya menyala, lalu lanjut ke zikir setelah salat'), a: [W('نعم، صليت', 'Yes, I prayed', 'جی، پڑھ لی', 'Ya, sudah'), '!yes'], b: [W('ليس بعد', 'Not yet', 'ابھی نہیں', 'Belum'), '!later'] }; }
@@ -44,7 +46,7 @@ const boot = () => {
     let hid = false; try { hid = !m.due && localStorage.getItem(KEY_DISM) === todayKey(); } catch (e) {}
     if (!scr) return; if (hid) { if (old) old.remove(); return; }
     const btn = (b, p) => b ? `<button type="button" class="qt-b ${p}" ${b[1][0] === '!' ? `data-uxs-act="${b[1].slice(1)}"` : `data-goto="${esc(b[1])}"${b[2] ? ` data-p="${esc(JSON.stringify(b[2]))}"` : ''}`}>${esc(b[0])}</button>` : '';
-    const html = `<section class="qt-moment" data-uxs-moment ${m.due ? `data-due="${m.due}"` : ''} ${m.kahf ? 'data-kahf="1"' : ''} aria-label="${esc(m.ey)}"><span class="qt-ey">${esc(m.ey)}</span><span class="qt-ti">${esc(m.ti)}</span><span class="qt-sub">${esc(m.sub)}</span><div class="qt-acts">${btn(m.a, 'p')}${btn(m.b, '')}</div>${m.due ? '' : `<button type="button" class="qt-x" data-uxs-dismiss aria-label="${esc(W('إخفاء اليوم', 'Hide for today', 'آج کے لیے چھپائیں', 'Sembunyikan hari ini'))}">×</button>`}</section>`;
+    const html = `<section class="qt-moment" data-uxs-moment ${m.due ? `data-due="${m.due}"` : ''} ${m.kahf ? 'data-kahf="1"' : ''} aria-label="${esc(m.ey)}"><span class="qt-ey">${esc(m.ey)}</span><span class="qt-ti">${esc(m.ti)}</span><span class="qt-sub">${esc(m.sub)}</span><div class="qt-acts">${btn(m.a, 'p')}${btn(m.b, '')}${btn(m.c, '')}</div>${m.due ? '' : `<button type="button" class="qt-x" data-uxs-dismiss aria-label="${esc(W('إخفاء اليوم', 'Hide for today', 'آج کے لیے چھپائیں', 'Sembunyikan hari ini'))}">×</button>`}</section>`;
     if (old) { old.outerHTML = html; return; }
     const hero = scr.querySelector('.hero'), anchor = hero || scr.querySelector('.tmore') || scr.querySelector('[data-quick-cards]');
     if (hero) hero.insertAdjacentHTML('afterend', html); else if (anchor) anchor.insertAdjacentHTML('beforebegin', html); else scr.insertAdjacentHTML('afterbegin', html);
