@@ -4,7 +4,7 @@
 - **Repo**: `mamerm77/Athar-v4` (`https://github.com/mamerm77/Athar-v4.git`)
 - **Canonical `main`**: always the tip of `origin/main`; read the version from `APP_VER` and `APP_CACHE` in `web/app.js`, never from this file.
 - **Last checked** (2027-01-01): `ff322dd1`, `3.99.28` / `v331`.
-- **Live**: `3.99.31` / `v334`, `main` = `a3d79f5b`. **Waiting for the owner's review**: `claude/307-majeed-fixes-ui`, `3.99.32` / `v335`. Take the next number after it.
+- **Live**: `3.99.33` / `v336` on `main`. New pages and new stored keys must be added to `web/map.js`; `tools/architecture-gates.mjs` fails otherwise. Take the next number after it.
 - **Local workspace**: `c:\projects\Athar-v4-canonical`
 
 ## Claude Brief 137 — MERGED into `main` (2026-12-24, `3.38.3` / `v112`)

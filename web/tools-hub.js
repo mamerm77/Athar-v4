@@ -1,18 +1,20 @@
 /* 3.65: "More" by purpose. Every tool ATHAR has, in eleven groups; six show first and the rest open in place.
    Nothing is removed: a tool that no group names still appears in the last group, and search covers them all. */
 (() => { 'use strict';
+/* which page is in which section is written once, in map.js */
+const sec = k => ((window.ATHAR_MAP.SECTIONS.find(x => x[0] === k) || [])[2] || []).join(' ');
 const G = L => [
- ['pray', L('الصلاة', 'Prayer'), 'prayers tracker qibla timetable reminders mosques salahdua nafl qadasalah sunnahs forbidden daytimes masjid bless sacred hcal place gqmap fajrmap rakah madhab takbir fastcd galerts batt'],
- ['quran', L('القرآن', 'Qur’an'), 'quran printed mushafs khatmah audio search plan majeed tayiba golden reader khplans qsearch voiceSearch notes playlist gmedia gaudio stream gplayer gkhatmah rhythm qpage fawasil compare readprefs heart qullib gw2q'],
- ['hifz', L('الحفظ والتسميع', 'Memorise'), 'recite hifzstudio review recall mistakes srs reciteb hifzcomp coach wordbank learnq atrace trace qalign'],
- ['sci', L('التفسير وعلوم القرآن', 'Tafsir and sciences'), 'mtafsir irab wbw tajweed roots qiraat topics qsci itafsir qsim qpath qlib qcmp qlisten qdrill qmutoon qmushafs qfind qbm'],
- ['hadith', L('الحديث والمكتبة', 'Hadith and library'), 'mhadith library openiti heritage hadith inspire glib'],
- ['dhikr', L('الذكر والدعاء', 'Dhikr and du‘a'), 'adhkar tasbih athar azkarplus moods names ruqyah rabbana heartdua calm salawat awradplus dualist prayfor nightly flow walk car planner azkarcol gbeads'],
- ['ram', L('رمضان والزكاة والحج', 'Ramadan, zakat, hajj'), 'ramadan zakat fasting hajj qada gsadaqa excusedMode fitr ramadanplus halal hconv pause letter'],
- ['learn', L('التعلّم والأسرة', 'Learning and family'), 'learn kids qaida stories seerah family gkids courses paths watch dawah askq'],
- ['prog', L('تقدّمي', 'My progress'), 'stats goals journal reflect badges habit tinygoal gaps levels history quests grove boards gstats gdash gbadges race reports'],
- ['share', L('البطاقات والمشاركة', 'Cards and sharing'), 'studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy gvideo'],
- ['set', L('الإعدادات والمساعدة', 'Settings and help'), 'settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc today gtools gapp']];
+ ['pray', L('الصلاة', 'Prayer'), sec('pray')],
+ ['quran', L('القرآن', 'Qur’an'), sec('quran')],
+ ['hifz', L('الحفظ والتسميع', 'Memorise'), sec('hifz')],
+ ['sci', L('التفسير وعلوم القرآن', 'Tafsir and sciences'), sec('sci')],
+ ['hadith', L('الحديث والمكتبة', 'Hadith and library'), sec('hadith')],
+ ['dhikr', L('الذكر والدعاء', 'Dhikr and du‘a'), sec('dhikr')],
+ ['ram', L('رمضان والزكاة والحج', 'Ramadan, zakat, hajj'), sec('ram')],
+ ['learn', L('التعلّم والأسرة', 'Learning and family'), sec('learn')],
+ ['prog', L('تقدّمي', 'My progress'), sec('prog')],
+ ['share', L('البطاقات والمشاركة', 'Cards and sharing'), sec('share')],
+ ['set', L('الإعدادات والمساعدة', 'Settings and help'), sec('set')]];
 /* tools that had no tile of their own in More */
 const NAMES = L => ({ tracker: ['tracker', L('صلواتي', 'My prayers')], mosques: ['masjid', L('المساجد', 'Mosques')], forbidden: ['timetable', L('أوقات النهي', 'Forbidden times')], batt: ['reminders', L('الأذان لا يعمل؟', 'Adhan not ringing?')], mushafs: ['printed', L('كل المصاحف', 'Every mushaf')], reader: ['quran', L('النص والتفسير', 'Text and tafsir')], gplayer: ['audio', L('مشغّل الاستماع', 'Player')], srs: ['review', L('كلمات القرآن', 'Qur’an words')], reciteb: ['mistakes', L('دفتر الأخطاء', 'Mistakes notebook')], trace: ['qaida', L('تتبّع الحروف', 'Letter tracing')], irab: ['roots', L('الإعراب', 'I‘rab')], wbw: ['quran', L('كلمة بكلمة', 'Word by word')], qsci: ['qiraat', L('علوم الآية', 'Ayah sciences')], qsim: ['review', L('المتشابهات', 'Similar ayahs')], qlib: ['library', L('مكتبة القراءات', 'Qira’at library')], qcmp: ['qiraat', L('مقارنة الروايات', 'Compare riwayat')], qlisten: ['audio', L('استمع بالروايات', 'Listen by riwayah')], qdrill: ['tajweed', L('تدريب أوجه القراءة', 'Qira’at drill')], qmutoon: ['library', L('المتون', 'Mutun')], qmushafs: ['printed', L('مصاحف الروايات', 'Mushafs by riwayah')], qfind: ['qiraat', L('البحث في القراءات', 'Search the qira’at')], qbm: ['qiraat', L('علاماتي في الروايات', 'My riwayah bookmarks')], hadith: ['hadith', L('كتب الحديث', 'Hadith books')], glib: ['library', L('مكتبة المصحف الذهبي', 'Golden library')], ruqyah: ['adhkar', L('الرقية الشرعية', 'Ruqyah')], azkarcol: ['adhkar', L('جوامع الدعاء', 'Comprehensive du‘as')], ramadanplus: ['ramadan', L('مركز رمضان', 'Ramadan centre')], paths: ['learn', L('مسارات منظمة', 'Learning paths')], habit: ['badges', L('عادة اليوم', 'Habit of the day')], gaps: ['review', L('سدّ الفجوات', 'Fill the gaps')], gbadges: ['badges', L('التقدّم والأوسمة', 'Progress and badges')], gvideo: ['studio', L('مقاطعي', 'My clips')], langpacks: ['downloads', L('حزم اللغات', 'Language packs')], packs: ['downloads', L('تنزيل المحتوى', 'Content downloads')], qsrc: ['library', L('المصادر والتراخيص', 'Sources and licences')], heritage: ['library', L('مستويات التراث', 'Heritage levels')] });
 const boot = () => { const X = window.__AX; if (!X || !X.SCREENS || !X.SCREENS.more || !window.__COMP2 || !X.r3d || !document.getElementById('app')) return setTimeout(boot, 150);

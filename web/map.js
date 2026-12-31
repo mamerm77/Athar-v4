@@ -1,0 +1,52 @@
+/* ATHAR map: the one place that says where every page belongs, what its address carries, and where each kind of data is kept.
+   app.js reads it for addresses, the lit tab and the way back; tools-hub.js for the sections of More and the page menu;
+   the backup for what belongs to the person. tools/architecture-gates.mjs fails when a page or a store is missing here. */
+(() => { 'use strict';
+const w = s => s.split(' ');
+/* 1 · sections: every page a person can open by itself, in the order people look for it */
+const SECTIONS = [
+  ['pray', 'salah', w('prayers tracker qibla timetable reminders mosques nearm salahdua nafl qadasalah sunnahs forbidden daytimes masjid bless sacred hcal place gqmap fajrmap rakah madhab takbir fastcd galerts batt today gtools gapp')],
+  ['quran', 'quran', w('quran printed mushafs khatmah audio search plan majeed tayiba golden reader khplans qsearch voiceSearch notes playlist gmedia gaudio stream gplayer gkhatmah rhythm qpage fawasil compare readprefs heart qullib gw2q')],
+  ['hifz', 'quran', w('recite hifzstudio review recall mistakes srs reciteb hifzcomp coach wordbank learnq atrace trace qalign')],
+  ['sci', 'quran', w('mtafsir irab wbw tajweed roots qiraat topics qsci itafsir qsim qpath qlib qcmp qlisten qdrill qmutoon qmushafs qfind qbm')],
+  ['hadith', 'more', w('mhadith library openiti heritage hadith inspire glib')],
+  ['dhikr', 'dhikr', w('adhkar tasbih athar azkarplus moods names ruqyah rabbana heartdua calm salawat awradplus dualist prayfor nightly flow walk car planner azkarcol gbeads')],
+  ['ram', 'more', w('ramadan zakat fasting hajj qada gsadaqa excusedMode fitr ramadanplus halal hconv pause letter')],
+  ['learn', 'more', w('explore learn courses paths lessons newmuslim kids kidw stories tales qaida seerah creation family gkids watch dawah askq')],
+  ['prog', 'more', w('stats goals journal reflect badges habit tinygoal gaps levels history quests grove boards gstats gdash gbadges race reports')],
+  ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy gvideo')],
+  ['set', 'more', w('settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc pstyle')]];
+/* 2 · detail pages: opened from another page, never listed in More. page: its parent */
+const DETAIL = { salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio',
+  azkarset: 'azkarplus', find: 'search', gbook: 'glib', gcat: 'glib', openitiRead: 'openiti', heritageRead: 'heritage', qbinfo: 'qlib', qbook: 'qlib', qconv: 'qiraat', qdiff: 'qiraat', qimam: 'qiraat', qmatn: 'qmutoon', qpages: 'qmushafs', qread: 'qiraat', qtimed: 'qlisten',
+  rych: 'riyad', rydm: 'riyad', ryg: 'riyad', rymod: 'riyad', ryn: 'riyad', rypg: 'riyad', ryr: 'riyad', ryt: 'riyad', ryu: 'riyad', notfound: 'today' };
+/* 3 · one page under two names. The second name keeps working; new links should use the first */
+const SAME = { gw2q: 'mushafs', hadith: 'library', lessons: 'watch', qbinfo: 'qlib' };
+/* 4 · what the address keeps, in order. A number is a number again when the link is opened. Refresh, share and bookmark land on the same place */
+const URLP = { dhikr: ['t'], salah: ['t'], adhkar: ['c', 'tod'], azkarset: ['c', 'tod'], azkarcol: ['k'], settings: ['sec'], heart: ['f'], courses: ['c'], greciter: ['r'], timetable: ['m'], kidw: ['st'], quran: ['tab'] };
+const OK = { t: /^[a-z]{2,8}$/, c: /^[a-z0-9_-]{1,24}$/i, tod: /^[me]$/, k: /^[a-z0-9_-]{1,24}$/i, sec: /^[a-z]{2,12}$/, f: /^[a-z]{2,14}$/, r: /^[\w.-]{1,60}$/, m: /^-?\d{1,2}$/, st: /^[a-z]{2,14}$/, tab: /^[a-z]{2,14}$/ };
+/* 5 · where data lives. yours: made by the person, goes into the backup. device: a convenience, may be lost. session: this visit only */
+const STORES = {
+  'athar.v2': ['yours', 'app.js', 'the main record: prayers, dhikr, reading, settings'],
+  'athar-azkar-plus-v1': ['yours', 'azkar-plus.js', 'personal awrad and salawat counts'], 'athar-gaps50-v1': ['yours', 'gaps50-plus.js', 'daily habit, word review, mistakes notebook'],
+  'athar-comp2-v1': ['yours', 'competitor-v2.js', 'competitor set two'], 'athar-plus-v1': ['yours', 'competitor-plus.js', 'competitor set one'],
+  'athar.dhikrtouch.v1': ['yours', 'app.js', 'custom dhikr sessions'], 'athar.flow.v1': ['yours', 'app.js', 'calm sessions'], 'athar.profile.v1': ['yours', 'chunk-people.js', 'display name and avatar'],
+  'athar.share.schedules.v1': ['yours', 'share-scheduler.js', 'planned shares'], 'athar.rules': ['yours', 'app.js', 'reading rules'], 'athar.series': ['yours', 'yt', 'place in a lesson series'],
+  'athar-tasbih-simple-v1': ['yours', 'tasbih-simple.js', 'full-screen misbaha choices'], 'athar-tasbih-sound-v1': ['yours', 'tasbih-center.js', 'bead sound'], 'athar.qt.favs': ['yours', 'sidebar-pilot.js', 'favourite tools'],
+  'athar.qmj': ['yours', 'quran-majeed.js', 'Majeed reader place and look'], 'athar.ry.draft': ['device', 'riyad', 'unfinished post'], 'athar.asMult': ['device', 'app.js', 'scroll speed'], 'athar.dial.k': ['device', 'crystal-nav.js', 'dial place'],
+  'athar.qt.recent': ['device', 'sidebar-pilot.js', 'recent tools'], 'athar.sb.tree': ['device', 'sidebar-pilot.js', 'open branches'], 'athar.sb.labeled': ['device', 'sidebar-pilot.js', 'menu width'], 'athar.sb.labeled.v2': ['device', 'sidebar-pilot.js', 'menu width'],
+  'athar-uitrial': ['device', 'ui-trial.js', 'card look'], 'athar-utcal': ['device', 'ui-trial.js', 'calendar open'], 'athar-ux-tasbih-hint-v1': ['device', 'ux-simplicity.js', 'tip seen'], 'athar-ux-today-nudge-day': ['device', 'ux-simplicity.js', 'card dismissed'],
+  'athar-miclog': ['device', 'app.js', 'microphone log'], 'athar.warmed.v230': ['device', 'app.js', 'offline copy made'], 'athar.reopen': ['session', 'app.js', 'page to reopen'], 'ts-side-open': ['session', 'tasbih-simple.js', 'sidebar open'], 'ts-adh-idx-': ['session', 'tasbih-simple.js', 'dhikr in a chapter'] };
+
+const SEC = {}, TAB = {}; SECTIONS.forEach(([k, t, xs]) => xs.forEach(r => { SEC[r] = k; TAB[r] = t; }));
+const parent = r => DETAIL[r] || (SEC[r] && TAB[r] !== r ? TAB[r] : 'today');
+const tab = r => { for (let i = 0; i < 6 && r; i++) { if (TAB[r]) return TAB[r]; if (/^(salah|dhikr|more|today|riyad|quran)$/.test(r)) return r; r = DETAIL[r]; } return ''; };
+const path = (r, p) => { const f = URLP[r], out = []; if (!f || !p) return ''; for (const k of f) { const v = p[k]; if (v == null || v === '' || !OK[k].test(String(v))) break; out.push(encodeURIComponent(v)); } return out.length ? '/' + out.join('/') : ''; };
+const params = (r, parts) => { const f = URLP[r], p = {}; if (!f) return p; for (let i = 0; i < f.length && i < parts.length; i++) { if (!OK[f[i]].test(parts[i])) break; p[f[i]] = /^-?\d+$/.test(parts[i]) ? +parts[i] : parts[i]; } return p; };
+const LIM = 2e6, yours = () => Object.keys(STORES).filter(k => STORES[k][0] === 'yours' && k !== 'athar.v2');
+/* the smaller stores travel with the backup; only names listed above are ever written back, and only as valid JSON or a short word */
+const pack = () => { const o = {}; yours().forEach(k => { try { const v = localStorage.getItem(k); if (v != null && v.length < LIM) o[k] = v; } catch (e) {} }); return o; };
+const good = v => { if (typeof v !== 'string' || v.length > LIM) return false; if (/^[\w.:\/ -]{0,80}$/.test(v)) return true; try { const j = JSON.parse(v); return !/"(__proto__|constructor|prototype)"\s*:/.test(v) && j !== undefined; } catch (e) { return false; } };
+const unpack = o => { let n = 0; if (!o || typeof o !== 'object' || Array.isArray(o)) return 0; yours().forEach(k => { if (Object.prototype.hasOwnProperty.call(o, k) && good(o[k])) try { localStorage.setItem(k, o[k]); n++; } catch (e) {} }); return n; };
+window.ATHAR_MAP = { SECTIONS, DETAIL, SAME, URLP, STORES, sec: r => SEC[r] || '', known: r => !!(SEC[r] || DETAIL[r]), parent, tab, path, params, pack, unpack };
+})();
