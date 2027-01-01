@@ -1,5 +1,41 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.63 / v366 / 286: Muse's language and video-name branch joined, final review of 3.99.60 to 3.99.62
+
+- Joined `muse/ur-id-guidance-video-names` (guidance in Urdu and Indonesian, dictionary fixes, longer video titles). Its title rule was overridden in phase-b.css, fixed there.
+- Qur'an page with its twenty doors: names and tips in Urdu and Indonesian (drafts). The qira'at tile says "seven riwayat" again.
+- New `node tools/loss-compare.mjs <older ref>`: lists files, screens, helpers, controls, words and saved keys an older version had and this one lacks. Run against 3.99.48, 3.99.53 to 3.99.62 and the tools' branches: no file, screen, helper or saved key is gone; the eye button became a tap on the mushaf.
+- All branches of this round are in main. Waiting for a native reader: Urdu and Indonesian.
+## 3.99.62 / v365 / 285: Qur'an organised into 20 doors (Arwa approved, اعتماد التنظيم الكامل)
+
+- Qur'an page now shows ONLY 20 doors (full-bleed ATHAR artwork, name on the artwork, columns 3/4/6/8, EN+AR RTL): Standard Text Mushaf, Quran Majeed, Golden Quran, Tayiba Mushaf (separate, never merged), Printed Mushaf (New Madinah > Green), Qira'at, Tafsir, I'rab, Downloaded Mushafs, Mushaf Library (57, 4 per row on phones, first-pages preview, downloaded state), Listening, Hifz & Repetition, Khatmah & Wird (separate from hifz), Kids Mushaf/Noorani (parental gate), Text & Translation, Search & Go To, Bookmarks, Download Mushafs, Ayah of the Day, Qur'an Library. No surah/text/search directly under Qur'an.
+- Each door interior lists ONLY its related existing functions; nothing removed, everything within 2 taps. Standard/Text still open the original interior unchanged; #quran/<tab> and #quran/<tab>/standard|text keep working, #quran/door/<key> opens a door. Living Tree gains the 20 door leaves. Guidance quran steps updated.
+- Files: `web/quran-hub.js`, `web/map.js`, `web/sidebar-pilot.js`, `web/guidance.js`, this handoff (+ join-check version files). No `sanad-*` file; SANAD exactly unchanged; 28 Quick Tools unchanged; counts intact.
+- Not done: real-device proof owed (headless Playwright only).
+
+## 3.99.61 / v364 / 284: Mushaf preview fix, 4 per row (Arwa approved)
+
+- Mushaf tiles now show the real first-page/cover image filling the whole button (`object-fit: cover`), with a simple dark background, no big background card, and no eye icon anywhere.
+- Badge shows 📖 Open/مفتوح when downloaded/ready and 🔒 Closed/مغلق when not (not-downloaded desaturated at `saturate(.55)`), with name + existing status/size on a small bottom gradient strip.
+- Grid is 4 per row on phones (320/390), 6 on iPad, 8 on desktop, shared across the All-mushafs grid and the downloaded shelf on the Qur'an page. Tapping the tile (`data-m-open` / `data-qm`, recorded as replacements for `data-m-look` / `data-qm-look` in the no-loss ledger) opens the existing first-pages preview sheet unchanged; order New Madinah → Green Hafs → Warsh and all counts preserved.
+- Files: `web/covers.js`, `web/order.css`, `web/phase-e.css`, `web/quiet.css`, `web/quran-nav.js`, `web/stress-fixes.js`, `web/tasbih-center.js`, `docs/architecture/ledger-2026-12-31.json`, `web/app.js`, `web/sw.js`, `mobile/android/app/build.gradle`, this handoff. No `sanad-*` file; SANAD exactly unchanged.
+- Not done: real-device (Android/iPhone) proof is owed (headless Playwright only so far).
+
+## 3.99.60 / v363 / 283: Qur'an page hub, both entries (Arwa approved)
+
+- Qur'an page is now a general hub of 12 collections only (full-bleed ATHAR artwork tiles, name on the artwork, columns 3/4/6/8): Standard Mushaf, Mushaf Editions, Text & Translation, Library, Listening, Download Mushafs, Khatmah, Repetition & Hifz, Noorani Qaida, Kids, Tafsir & I'rab, Qira'at. No surah list or text directly under Qur'an.
+- Both entries kept: Standard Mushaf (reading home) and Text & Translation (search/study home) open the same interior — the original Qur'an screen unchanged plus an interior bar (surahs/juz/bookmarks, Go to, word search, qira'at, translation, tafsir, i'rab, editions, downloads, listening, repetition, hifz). Nothing removed; old #quran/<tab> addresses open the interior, #quran/<tab>/standard|text name the entry (map.js URLP). Living Tree gains both entry leaves. Guidance quran steps updated.
+- Files: `web/quran-hub.js` + `web/quran-hub.css` (new), `web/index.html`, `web/sw.js`, `web/map.js`, `web/sidebar-pilot.js`, `web/guidance.js`, this handoff. No sanad-* file; SANAD exactly unchanged; counts intact.
+- Not done: Arwa's generated tile images not yet supplied (existing ATHAR art/obj + art/scene used; prompts in athar-testing quran-page-artworks); real-device proof owed.
+## Muse branch: Urdu/Indonesian guidance, lang-xl fixes, video card long names
+
+- Reviewed `web/lang-xl.js` Urdu and Indonesian drafts and fixed 8 clear errors (wrong words `Reader` in `ur` and `Due now` in `id`, archaic `Built-in` in `ur`, Urdu gender grammar in TTS note, leftover English `Downloads`/`Files` in `ur` and `Timer` in `id`, and duplicate object-literal keys `Search settings`/`Search tools` in `ur` and `id`). Draft/native-review-owed status kept.
+- Added Urdu (`ur`, RTL) and Indonesian (`id`, LTR) translations for all 25 page guidance entries and UI chrome in `web/guidance.js`, and wired `txt()` and `dock.dir` so `ur`/`id` are selected directly when active. Native `ur`/`id` review is still owed.
+- Updated cinematic video card titles and person names in `web/lessons.css` (`.yc b`, `.yh b`, `.ls-r.v b` up to 3-line clamp; `.yc small`, `.yh small`, `.ls-r.v small` up to 2-line clamp with `bottom: 34px` title clearance and higher `34%` gradient start) so the longest real EN/AR titles and person names fit inside the reserved height without overlap or dots, keeping card height identical (`aspect-ratio: 1` / `1.06`) and cinematic card preserved.
+- Fixed Windows `fileURLToPath` path handling in `tools/architecture-gates.mjs` (gate repair only, no logic change) so all 5 gates run and pass on Windows.
+- Files: `web/lang-xl.js`, `web/guidance.js`, `web/lessons.css`, `tools/architecture-gates.mjs`, `web/app.js`, `web/sw.js`, `mobile/android/app/build.gradle`, `ATHAR-SYNC-HANDOFF.md`.
+- Not done: native-speaker review of Urdu and Indonesian strings (`web/lang-xl.js`, `web/guidance.js`) is still owed; real-device visual/overflow proof (iPhone/Android) and headless Playwright screenshot proof (Playwright not installed in this environment) are still owed.
+
 ## 3.99.59 / v362 / 282: P2 bundle 1 (rebased on 3.99.58)
 
 - Ships adaptive `--gold-text` contrast + 40-theme contrast sweep in `phase-a-gates.mjs`, after-Isha "Fajr tomorrow" labelling, printed mushaf loading skeleton/preload-swap/retry + guidance yield, bounded 4s-per-base `qget`/`qBin` timeout + retry on `qlex`/`qpage`, and clearer tool-count + zakat entry-date labels.

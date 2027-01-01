@@ -114,27 +114,13 @@ const css = document.createElement('style'); css.id = 'tc-css'; css.textContent 
 .tqx-grid img{filter:none!important}
 .tqx-grid button{contain:layout style paint}
 #app .scr.today5>.card:not(.tqx){content-visibility:auto;contain-intrinsic-size:auto 240px}
-/* All mushafs: real cover on every card + a visible labelled preview icon */
-.shf-p{bottom:auto!important;top:12px;inset-inline-end:12px;width:auto!important;height:38px!important;
-  padding:0 12px;border-radius:999px;background:rgba(8,20,18,.72)!important;color:#fff!important;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;font-weight:700;
-  display:flex!important;gap:5px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}
+/* All mushafs: the real first page fills the tile; no eye, tap opens the preview */
 .cv.tc-fallback{display:grid;place-items:center;background:linear-gradient(160deg,#14532d,#0b2e2a);
   color:#f3e3bb;text-align:center;padding:10px;font:700 16px/1.6 Amiri,serif}
 .shf-l .cv{position:relative}
 .tc-zoom{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;
   border:0;background:rgba(8,20,18,.72);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
-/* every mushaf edition: its own 3D book image (real cover, unique depth/colour) */
-.shf-i .cv{transform:perspective(520px) rotateY(-13deg) rotateX(3deg);transform-origin:50% 60%;
-  box-shadow:14px 18px 24px -10px rgba(0,0,0,.55),inset 6px 0 10px -4px rgba(0,0,0,.45);
-  transition:transform .35s cubic-bezier(.2,1.2,.3,1);border-inline-start:5px solid hsl(var(--tc-h,150) 55% 32%)}
-[dir=rtl] .shf-i .cv{transform:perspective(520px) rotateY(13deg) rotateX(3deg);
-  box-shadow:-14px 18px 24px -10px rgba(0,0,0,.55),inset -6px 0 10px -4px rgba(0,0,0,.45)}
-.shf-i:active .cv,.shf-i:focus-within .cv{transform:perspective(520px) rotateY(0) rotateX(0) scale(1.03)}
-.shf-i .cv::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(105deg,rgba(255,255,255,.34),transparent 42%),
-             linear-gradient(to top,hsla(var(--tc-h,150),60%,28%,.28),transparent 45%)}
-@media (prefers-reduced-motion:reduce){.shf-i .cv{transition:none;transform:none}}`;
+`;
 document.head.appendChild(css);
 
 /* one button that names the chosen tap sound; touching it opens the list, choosing closes it again */
@@ -234,27 +220,11 @@ function enhance(root) {
   });
   /* all mushafs: real covers + preview icons on every card */
   root.querySelectorAll('.shf-i').forEach(card => {
-    const btn = card.querySelector('[data-m-look]');
-    if (btn && !btn.dataset.tc) { btn.dataset.tc = '1';
-      btn.insertAdjacentHTML('beforeend', `<span>${L('معاينة', 'Preview')}</span>`); }
     const cv = card.querySelector('.cv'), img = cv && cv.querySelector('img');
-    const mid = card.dataset.mid || '';
-    let hash = 0; for (const ch of mid) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
-    card.style.setProperty('--tc-h', hash); card.dataset.tcEdition = mid;
+    card.dataset.tcEdition = card.dataset.mid || '';
     if (img && !img.dataset.tc) { img.dataset.tc = '1'; img.loading = 'lazy'; img.decoding = 'async';
-      const bad = () => { if (!cv.isConnected) return; cv.classList.add('tc-fallback');
-        const name = (card.querySelector('.shf-o>b') || {}).textContent || '';
-        /* unique generated 3D cover art for this edition (own hue + pattern) */
-        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 425'>`
-          + `<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>`
-          + `<stop offset='0' stop-color='hsl(${hash},58%,34%)'/><stop offset='1' stop-color='hsl(${(hash + 40) % 360},62%,16%)'/></linearGradient></defs>`
-          + `<rect width='300' height='425' fill='url(#g)'/>`
-          + `<rect x='22' y='22' width='256' height='381' fill='none' stroke='#e8cf8f' stroke-width='3'/>`
-          + `<rect x='34' y='34' width='232' height='357' fill='none' stroke='#e8cf8f' stroke-width='1.2'/>`
-          + `<circle cx='150' cy='150' r='${44 + (hash % 26)}' fill='none' stroke='#f3e3bb' stroke-width='2.5'/>`
-          + `<path d='M150 ${96 + (hash % 20)} l14 34 36 2 -28 22 9 35 -31 -20 -31 20 9 -35 -28 -22 36 -2z' fill='#f3e3bb' opacity='.92'/>`
-          + `<text x='150' y='300' text-anchor='middle' font-family='Amiri,serif' font-size='27' font-weight='700' fill='#fbf3dc'>${name.replace(/[<>&]/g, '')}</text></svg>`;
-        cv.innerHTML = `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" alt="">`; };
+      /* no invented cover: a missing real page leaves the plain tile and its name strip */
+      const bad = () => { if (cv.isConnected) { cv.classList.add('tc-fallback'); img.remove(); } };
       img.addEventListener('error', bad); if (img.complete && !img.naturalWidth) bad(); }
     /* printed copies without a cover file: fetch the real first page now,
        even on a metered line — Arwa asked for real covers on all mushafs */

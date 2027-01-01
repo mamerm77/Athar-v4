@@ -44,7 +44,6 @@ const boot = () => {
      clearance so the blob never sits on the Settings tile. */
   const css = document.createElement('style'); css.dataset.stressFix = 'v247';
   css.textContent = `
-#app .shf-p{min-height:44px!important;height:44px!important}
 #app input[type="checkbox"]{width:24px;height:24px;flex:none}
 #app [class*="cal"] button,#app [data-cal-day]{min-width:44px;min-height:44px}
 #snd-fab:not(.tuck){transform:none!important}

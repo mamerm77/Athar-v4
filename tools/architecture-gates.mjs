@@ -1,6 +1,6 @@
 // Architecture gates: map.js must know every page, every stored key and every script. Run: node tools/architecture-gates.mjs
-import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path';
-const W = path.join(path.dirname(new URL(import.meta.url).pathname), '../web'); let bad = 0;
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const W = path.join(path.dirname(fileURLToPath(import.meta.url)), '../web'); let bad = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
 const files = fs.readdirSync(W).filter(f => f.endsWith('.js')), src = Object.fromEntries(files.map(f => [f, fs.statSync(path.join(W, f)).size < 2.2e6 ? fs.readFileSync(path.join(W, f), 'utf8') : '']));
 const ctx = { window: {}, localStorage: { getItem: () => null } }; vm.runInNewContext(src['map.js'], ctx); const M = ctx.window.ATHAR_MAP;
