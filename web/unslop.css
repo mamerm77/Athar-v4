@@ -48,3 +48,6 @@ body.quiet.quiet.quiet #app [data-qlib] .grid4::-webkit-scrollbar{display:none}
 body.quiet.quiet.quiet #app [data-qlib] .grid4>*{flex:0 0 6.5rem!important;width:6.5rem!important;height:6.5rem!important;aspect-ratio:auto!important;scroll-snap-align:start}
 /* "/ 33" reads the same way in every language */
 #app .ring .mut{direction:ltr;unicode-bidi:isolate}
+
+/* 3.99.41: two tabs, المسبحة and الأذكار */
+.dh:not(.dh4)>.dh-switch{grid-template-columns:repeat(2,1fr)!important}

@@ -1,6 +1,6 @@
 /* ATHAR UX Simplicity Layer:
    1) Time-aware daily worship strip on Today (Morning/Evening Adhkar, Friday Al-Kahf, Nightly Al-Mulk/Sleep + 1-tap Continue Qur'an)
-   2) One-time dismissible micro-hint on minimal Tasbih/Adhkar ("Tap anywhere to count · ☰ for Adhkar & settings")
+   2) One-time dismissible micro-hint on minimal Tasbih/Adhkar ("Tap anywhere to count · ⋮ for Adhkar & settings")
    Zero changes to SANAD, sacred Qur'an text, or counts. Uses Standard Scale tokens and >=44px touch targets. */
 (() => { 'use strict';
 const KEY_HINT = 'athar-ux-tasbih-hint-v1';
@@ -90,7 +90,7 @@ const boot = () => {
     div.className = 'uxs-hint';
     div.setAttribute('data-uxs-hint', '1');
     div.setAttribute('role', 'status');
-    div.innerHTML = `<span>${esc(L('المس أي مكان للتسبيح · ☰ للأذكار والإعدادات', 'Tap anywhere to count · ☰ for Adhkar & settings'))}</span><button type="button" data-uxs-hint-close aria-label="${esc(L('حسناً', 'Got it'))}">✕</button>`;
+    div.innerHTML = `<span>${esc(L('المس أي مكان للتسبيح · ⋮ للأذكار والإعدادات', 'Tap anywhere to count · ⋮ for Adhkar & settings'))}</span><button type="button" data-uxs-hint-close aria-label="${esc(L('حسناً', 'Got it'))}">✕</button>`;
     document.body.appendChild(div);
   }
 

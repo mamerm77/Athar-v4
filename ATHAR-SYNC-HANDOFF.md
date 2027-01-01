@@ -1,5 +1,14 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.41 / v344 / 264: one misbaha
+
+- Istighfar, misbaha and dhikr are one counter named **المسبحة**. `ONE` in `app.js` is the only code that counts for it. Do not add another counter, and do not write to `S.tas`, `S.ist`, `S.msb`, `S.tasDay` for a count anywhere else: call `ONE.add()`, `ONE.undo()`, `ONE.pick(x)`.
+- Istighfar goes to `S.ist` only, other dhikr to `S.tasDay` only, both to `S.dtally` and `S.msb`. Old totals are kept and never recounted.
+- `#athar`, `#tasbih`, `#dhikr/ist`, `#dhikr/msb`, `#dhikr/tas`, `#dhikr/more` all open it. Full screen is the default; the full page is a tile inside the three dots.
+- The three dots hold four parts: dhikr list, counting, look, More (`DH_MORE`).
+- The adhkar tab, its list and chapters are unchanged by the user's order. Leave them so.
+- Every shape has a free middle for the number: `MSB.SEAT` in `misbaha-shapes.js`. A new shape needs a seat and must draw nothing inside it.
+
 ## 3.99.40 / v343 — fast start and one book reader (branch `claude/310-fast-start`)
 - Start: index.html paints a frame first; styles and sync scripts load after it, all at once. boot.js keeps a start log, retries once, then offers Try again / Repair. New stylesheets also need a `<link rel="preload">` line in the head.
 - Addresses: `#/{ar|en|ur|id}/{section}/{page}`; `/ar/today` and the like go through open.html. Read an address with `ATHAR_MAP.hash()`, never `location.hash`.

@@ -13,7 +13,7 @@ async def main():
         await load(); await ev("()=>{const s=JSON.parse(localStorage.getItem('athar.v2'));s.lang='en';s.seenWelcome=1;s.locSet=true;localStorage.setItem('athar.v2',JSON.stringify(s))}")
         cur = lambda: ev("()=>[__AX.cur.r,JSON.stringify(__AX.cur.p||{}),location.hash,document.title,(document.querySelector('#nav .on')||{}).textContent]")
         # addresses: open, refresh, bad values
-        for h, r, want in (('#adhkar/26', 'adhkar', '"c":26'), ('#adhkar/0/e', 'adhkar', '"tod":"e"'), ('#dhikr/msb', 'dhikr', '"t":"msb"'), ('#salah/alerts', 'salah', '"t":"alerts"'), ('#settings/read', 'settings', '"sec":"read"'), ('#heart/sad', 'heart', '"f":"sad"'), ('#explore', 'explore', ''), ('#adhkar', 'dhikr', ''), ('#adhkar/%3Cscript%3E', None, ''), ('#nosuchpage', 'notfound', '')):
+        for h, r, want in (('#adhkar/26', 'adhkar', '"c":26'), ('#adhkar/0/e', 'adhkar', '"tod":"e"'), ('#dhikr/msb', 'dhikr', '"t":"tas"'), ('#athar', 'dhikr', '"t":"tas"'), ('#dhikr/more', 'dhikr', '"t":"tas"'), ('#salah/alerts', 'salah', '"t":"alerts"'), ('#settings/read', 'settings', '"sec":"read"'), ('#heart/sad', 'heart', '"f":"sad"'), ('#explore', 'explore', ''), ('#adhkar', 'dhikr', ''), ('#adhkar/%3Cscript%3E', None, ''), ('#nosuchpage', 'notfound', '')):
             await load(h); x = await cur(); ok((r is None and '<' not in x[1]) or (x[0] == r or (h == '#adhkar' and x[0] in ('adhkar', 'dhikr'))) and want in x[1], 'opens ' + h, x)
             if h == '#adhkar/26':
                 await pg.reload(wait_until='domcontentloaded'); await W(4500); y = await cur(); ok(y[:2] == x[:2], 'refresh keeps the chapter', y)
@@ -25,8 +25,8 @@ async def main():
         async def tap(sel, m): 
             e = await pg.query_selector(sel); ok(bool(e), m); 
             if e: await e.evaluate("e=>e.click()"); await W(1100)
-        await tap('#nav [data-tab=dhikr]', 'journey 1: Today to Athar'); await tap('#app [data-dt=msb]', '  misbaha tab'); x = await cur(); ok(x[2] == '#/en/dhikr/msb', '  address follows the tab', x)
-        await tap('.ts-door', '  full-screen misbaha'); await tap('.ts-x', '  closed'); await tap('#app [data-dt=adh]', '  adhkar tab'); await tap('#app [data-goto=adhkar]', '  morning adhkar'); x = await cur(); ok(x[0] == 'adhkar' and x[2].startswith('#/en/dhikr/adhkar/0'), '  chapter open', x)
+        await tap('#nav [data-tab=dhikr]', 'journey 1: Today to Athar'); x = await cur(); ok(x[2] == '#/en/dhikr/tas', '  address of the misbaha', x); ok(await ev("()=>!!document.querySelector('.tsimple')&&document.querySelectorAll('.ts-views').length===1"), '  opens full screen with its menu'); n0 = await ev("()=>{const t=()=>Object.values(__AX.S.dtally||{}).reduce((a,x)=>a+x.total,0),b=t(),m=document.querySelector('.ts-main');for(const e of ['pointerdown','pointerup'])m.dispatchEvent(new PointerEvent(e,{bubbles:true}));return t()-b}"); ok(n0 == 1, '  one tap is one count', n0)
+        await tap('.ts-x', '  closed'); x = await cur(); ok(x[0] == 'today', '  close returns to Today', x); await tap('#nav [data-tab=dhikr]', '  opened again'); await tap('[data-ts-adh]', '  adhkar tab'); await tap('#app [data-goto=adhkar]', '  morning adhkar'); x = await cur(); ok(x[0] == 'adhkar' and x[2].startswith('#/en/dhikr/adhkar/0'), '  chapter open', x)
         await ev("__AX.back()"); await W(700); x = await cur(); ok(x[0] == 'dhikr' and 'adh' in x[1], '  back returns to the adhkar tab', x)
         await tap('#nav [data-tab=salah]', 'journey 2: Prayer'); await tap('#app [data-goto=nafl]', '  voluntary prayers'); x = await cur(); ok('Pray' in (x[4] or ''), '  the Prayers tab stays lit', x); ok('Voluntary' in x[3], '  browser tab names the page', x)
         await tap('#nav [data-tab=quran]', 'journey 3: Quran'); await ev("__athar2.go('mtafsir',{})"); await W(1200); x = await cur(); ok('Quran' in (x[4] or ''), '  tafsir lights the Quran tab', x)

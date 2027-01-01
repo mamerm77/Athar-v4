@@ -1,4 +1,6 @@
-/* 3.99.31: the original dhikr pages are what opens again, whole, as they were before 3.89.0: tabs, dhikr chips, search,
+/* 3.99.41: istighfar, misbaha and dhikr are one counter named المسبحة. It opens full screen; everything else, its settings and its More, is behind the three dots.
+   The adhkar keep their own list and pages exactly as they were, with the full-screen button they had.
+   3.99.31: the original dhikr pages are what opens again, whole, as they were before 3.89.0: tabs, dhikr chips, search,
    chapters, meanings, sounds, voice, share. This layer is now the full-screen misbaha, opened from a button on the
    counting pages and closed with its ✕. It never covers a page unasked.
    ATHAR tasbih-simple (3.99.24 restore): Arwa 2026-12-31 approved preview.
@@ -23,9 +25,13 @@ const pref = Object.assign({ vibe: true, font: 1, night: false, target: {} },
   (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
 const savePref = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
 const ROUTES = new Set(['dhikr', 'tasbih', 'athar', 'adhkar', 'gbeads', 'salawat']);
-let focus = false; /* full screen is open */
+let focus = false; /* full screen is open on a page that opens as a list */
+let plain = false; /* the misbaha's full page was asked for, until the person leaves it */
+let view = 'dhikr', query = '', sideOn = ''; /* the part of the three-dots menu that is open */
+const one = () => { const r = route(); return r === 'tasbih' || r === 'athar' || (r === 'dhikr' && tab() !== 'adh'); };
+const full = () => one() ? !plain : focus;
 /* pages with one counter; lists, chapters' menus and the More page always stay as they are */
-const counts = () => { const r = route(), t = tab(); return ROUTES.has(r) && !(r === 'dhikr' && !['ist', 'tas', 'msb'].includes(t)) && !(r === 'adhkar' && !(X.cur.p && X.cur.p.c != null)); };
+const counts = () => { const r = route(), t = tab(); return ROUTES.has(r) && !(r === 'dhikr' && t === 'adh') && !(r === 'adhkar' && !(X.cur.p && X.cur.p.c != null)); };
 let wakeLock = null;
 let tsPanel = '', tsForm = null, tsQuery = '', tsSideRoute = '', tsCat = [];
 const DTK = 'athar.dhikrtouch.v1';
@@ -36,6 +42,7 @@ const dtCfg = () => { try { const c = JSON.parse(localStorage.getItem(DTK)) || {
 const dtSave = c => { try { localStorage.setItem(DTK, JSON.stringify(c)); } catch (e) {} };
 
 const css = document.createElement('style'); css.id = 'ts-css'; css.textContent = `
+body.ts-menu-open .uxs-hint{display:none!important}
 body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{display:none!important}
 #app>.scr.ts-scr,#app>.gapp.ts-scr{padding:0!important;max-width:none!important;width:100%;height:100dvh}
 .ts-scr>*:not(.tsimple){display:none!important}
@@ -53,6 +60,17 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .ts-menu{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);
  background:color-mix(in srgb,var(--ink) 8%,transparent);backdrop-filter:blur(10px);color:inherit;
  font-size:19px;display:grid;place-items:center;cursor:pointer}
+.ts-two{display:flex;gap:2px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.ts-two button{min-height:38px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;font-size:14px;opacity:.78;cursor:pointer}
+.ts-two .on{background:color-mix(in srgb,var(--ink) 16%,transparent);opacity:1}
+.ts-views{display:flex;gap:4px;position:sticky;top:-2px;z-index:2;margin:10px -4px 6px;padding:4px;border-radius:16px;background:#12275a}
+.ts-views button{flex:1;min-height:44px;border:0;border-radius:12px;background:none;color:#fff;font:inherit;font-size:13px;opacity:.8;cursor:pointer}
+.ts-views .on{background:#ffffff24;opacity:1;font-weight:600}
+.ts-dl{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ts-dl button{display:block;width:100%;text-align:start;border:1px solid #ffffff1f;border-radius:14px;background:#ffffff0d;color:#fff;padding:10px 14px;min-height:52px;cursor:pointer;font-family:inherit}
+.ts-dl b{display:block;font-family:'Amiri','Scheherazade New',serif;font-weight:400;font-size:19px;line-height:1.9}
+.ts-dl small{display:block;font-size:12px;opacity:.75;line-height:1.6}
+.ts-dl .sel{border-color:#e8c268;background:#e8c26822}
 .ts-main{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;
  text-align:center;z-index:2;padding:64px 20px 76px}
 .ts-text{grid-row:1;align-self:end;max-height:100%;width:100%;overflow-y:auto;scrollbar-width:none;
@@ -81,8 +99,11 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .ts-canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
 .tsimple.ts-shaped .ts-canvas{display:block}
 .tsimple.ts-shaped .ts-ring{display:none}
-.ts-center.ts-low{justify-content:flex-end;padding-bottom:2%}
-.ts-center.ts-low .ts-count{font-size:64px!important}
+.ts-center.ts-seat{inset:auto;transform:translate(-50%,-50%);border-radius:50%;text-shadow:none}
+.ts-center.ts-seat .ts-count{font-size:var(--sf);font-weight:400;line-height:1}
+.ts-center.ts-seat .ts-of{font-size:var(--so);margin-top:.15em;opacity:.9;white-space:nowrap}
+.ts-center.ts-tally .ts-count{opacity:0;height:0;overflow:hidden}
+.ts-center.ts-tally .ts-of{margin-top:7.2em;font-size:13px}
 .ts-strand-cv,.ts-cap{display:none}
 /* the luminous strand: ATHAR's own live sky shows through, the lower half falls into quiet dark */
 .tsimple.ts-strand{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 34%,transparent) 0,color-mix(in srgb,var(--bg) 40%,#070b18c0) 46%,#060a16f2 78%,#050812 100%)}
@@ -93,9 +114,9 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .ts-strand .ts-main{grid-template-rows:minmax(0,1fr) auto minmax(3.5rem,auto);padding-inline:0}
 .ts-strand .ts-text{padding-inline:20px;align-self:center}
 .ts-strand .ts-center{inset:auto 0 auto;top:65.5%;transform:translateY(-50%)}
-.ts-strand .ts-cap{display:block;font-size:.75rem;opacity:.7;line-height:1.4}
-.ts-strand .ts-count{font-family:var(--display);font-size:clamp(3.25rem,8.5dvh,4.5rem);font-weight:400;line-height:1.1}
-.ts-strand .ts-of{font-size:.875rem;margin-top:0}
+.ts-strand .ts-cap{display:block;font-size:min(.75rem,var(--so,.75rem));opacity:.7;line-height:1.4}
+.ts-strand .ts-count{font-family:var(--display);font-size:var(--sf,4rem);font-weight:400;line-height:1.1}
+.ts-strand .ts-of{font-size:var(--so,.875rem);margin-top:0}
 .ts-strand .ts-dhikr:not(.ts-long){font-family:'Amiri','Scheherazade New',serif;font-weight:400;font-size:calc(clamp(2rem,5.6dvh,2.75rem) * var(--tsf,1));line-height:1.6;padding:.42em .3em .18em;margin-top:-.2em;overflow:visible;max-height:none}
 .ts-strand .ts-text{max-height:none}
 .ts-strand .ts-dhikr.ts-long{padding-top:.3em}
@@ -106,7 +127,11 @@ body.ts-simple-on #nav,body.ts-simple-on .navpeek,body.ts-simple-on .sb-trigger{
 .ts-strand.ts-longpage .ts-ringwrap{height:min(84vw,330px,42dvh)}
 body.ts-simple-on:not(.fullr) #app>.ts-scr{max-width:none!important}
 @media (min-width:1100px){.tsimple.ts-strand{position:fixed;inset:0;width:auto;z-index:1}}
-@media (max-height:640px){.ts-strand .ts-main{padding-top:3.25rem}.ts-strand .ts-ringwrap{height:48dvh}.ts-strand .ts-translit{line-height:1.3;margin-top:0}}
+@media (max-height:640px){.ts-strand .ts-main{padding-top:4.25rem}.ts-strand .ts-ringwrap{height:48dvh}.ts-strand .ts-translit{line-height:1.3;margin-top:0}}
+/* a phone on its side: the words on one half, the beads and their number on the other */
+@media (max-height:480px) and (orientation:landscape){.tsimple .ts-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:center;padding:3.75rem 1rem 3rem!important}
+.tsimple .ts-text{grid-area:1/1;align-self:center!important;height:auto!important;max-height:100%!important}.tsimple .ts-ringwrap{grid-area:1/2;justify-self:center;width:min(44vw,70dvh);height:min(44vw,70dvh)}.tsimple.ts-strand .ts-ringwrap{width:48vw;height:74dvh}
+.tsimple .ts-dots{grid-area:1/1;align-self:end}.tsimple .ts-today,.tsimple .ts-hint{inset-inline-end:50%;bottom:.375rem}.tsimple .ts-today{bottom:1.5rem}}
 .ts-strand .ts-dhikr.ts-long{font-family:'Amiri','Scheherazade New',serif;font-weight:400}
 .ts-panel{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.7;white-space:pre-line}
 .ts-panel .ts-bars{display:flex;gap:5px;align-items:flex-end;height:52px;margin:6px 0}
@@ -168,27 +193,9 @@ function model(scr) {
   const r = route(), t = tab(), s = S(), k = todayKey();
   const m = { kind: r, ar: '', en: '', src: '', n: 0, goal: 0, today: 0, dots: 0, step: 0,
     title: L('المسبحة', 'Tasbih') };
-  if (r === 'tasbih' || (r === 'dhikr' && t === 'tas')) {
-    m.kind = 'tas'; const RS = X.allRout();
-    if (s.tas.chain >= RS.length) s.tas.chain = 0;
-    const R = RS[s.tas.chain]; if (s.tas.step >= R.steps.length) s.tas.step = 0;
-    const [ar, en, goal] = R.steps[s.tas.step];
-    m.ar = ar; m.en = en; m.goal = pref.target.tas || goal; m.goal0 = goal;
-    m.n = s.tas.n; m.today = (s.tasDay || {})[k] || 0;
-    m.dots = R.steps.length; m.step = s.tas.step; m.routine = R;
-  } else if (r === 'athar' || (r === 'dhikr' && t === 'ist')) {
-    m.kind = 'ist'; const ph = X.phNow();
-    m.ar = ph.ar; m.en = ph.translit || ''; m.mean = ph.en || ''; m.src = (s.lang === 'ar' ? ph.source_ar : ph.source) || '';
-    m.n = s.ist.day[k] || 0; m.goal = s.ist.goal; m.today = m.n;
-    m.title = L('الاستغفار', 'Istighfar');
-  } else if (r === 'dhikr' && t === 'msb') {
-    m.kind = 'msb'; const M = s.msb || { size: 33, n: 0, day: {} };
-    const ph = scr.querySelector('.msb-phrase');
-    m.ar = ph ? (ph.querySelector('.ar') || {}).textContent || '' : '';
-    m.en = ph ? (ph.querySelector('.mut') || {}).textContent || '' : '';
-    m.src = ph ? (ph.querySelector('.note') || {}).textContent || '' : '';
-    m.goal = M.size; m.n = M.n % M.size || (M.n ? M.size : 0);
-    m.today = (M.day || {})[k] || 0; m.title = L('المسبحة', 'Misbaha');
+  if (one()) { m.kind = 'tas'; const c = X.ONE.now(), d = X.ONE.today();
+    Object.assign(m, { ar: c.ar, en: s.lang === 'ar' ? '' : c.en, mean: c.mean, src: c.src, n: c.n, goal: c.daily ? c.goal : pref.target.tas || c.goal, daily: c.daily, routine: c.R, id: c.id,
+      dots: c.R.steps.length, step: c.step, today: d.one, all: d.all, life: d.life, note: s.niyNow ? X.TV('niy_for').replace('{i}', X.TV('niy_' + s.niyNow)) : '' });
   } else if (r === 'adhkar' && X.cur.p && X.cur.p.c != null) {
     m.kind = 'adh-entry'; m.title = L('الأذكار', 'Adhkar');
     const entries = [...scr.querySelectorAll('[data-i]')];
@@ -277,26 +284,30 @@ function strandDraw(root) {
   /* the strand leaves the screen softly on both sides */
   { const e = Math.min(w / 2, 250 * u), mk = x.createLinearGradient(w / 2 - e, 0, w / 2 + e, 0); [[0, 0], [.17, 1], [.83, 1], [1, 0]].forEach(q => mk.addColorStop(q[0], `rgba(0,0,0,${q[1]})`)); x.globalCompositeOperation = 'destination-in'; x.fillStyle = mk; x.fillRect(0, -T0, w, h + T0); x.globalCompositeOperation = 'source-over'; }
   const cy = 262 * u, R = 96 * u, g = x.createRadialGradient(w / 2, cy, R * .2, w / 2, cy, R * 1.5), L0 = root.classList.contains('ts-day'); g.addColorStop(0, L0 ? 'rgba(255,255,255,.35)' : 'rgba(6,10,24,.55)'); g.addColorStop(.66, L0 ? 'rgba(255,255,255,.22)' : 'rgba(6,10,24,.38)'); g.addColorStop(1, L0 ? 'rgba(255,255,255,0)' : 'rgba(6,10,24,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h - T0);
+  { const ce = root.querySelector('.ts-center'), dg = Math.max(2, String((root._m || {}).n || 0).length); ce.style.setProperty('--sf', Math.min(R * .74, 1.5 * R / (dg * .52)).toFixed(1) + 'px'); ce.style.setProperty('--so', Math.max(10, Math.min(14, R * .17)).toFixed(1) + 'px'); } /* the number always fits inside its ring */
   x.lineWidth = 3 * u; x.strokeStyle = L0 ? 'rgba(20,24,40,.16)' : 'rgba(255,255,255,.15)'; x.beginPath(); x.arc(w / 2, cy, R, 0, Math.PI * 2); x.stroke();
   if (ST.p > .002) { const cs = getComputedStyle(root); x.strokeStyle = cs.getPropertyValue('--accent').trim() || '#e8c268'; x.lineCap = 'round'; x.shadowColor = 'rgba(255,205,120,.55)'; x.shadowBlur = 10 * d; x.beginPath(); x.arc(w / 2, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, ST.p)); x.stroke(); x.shadowBlur = 0; }
 }
 function paintShape(root, m) {
   const sh = shapeOf(), str = sh === 'strand' && window.MSB && !['adh-list', 'more'].includes(m.kind), on = !str && sh !== 'string' && sh !== 'strand' && window.MSB;
   root.classList.toggle('ts-strand', !!str);
-  if (str) { root.classList.remove('ts-shaped'); root.querySelector('.ts-center').classList.remove('ts-low');
+  if (str) { root.classList.remove('ts-shaped'); { const ce = root.querySelector('.ts-center'); ce.classList.remove('ts-seat', 'ts-tally'); ce.style.cssText = ''; }
     const c = (getComputedStyle(root).color.match(/[\d.]+/g) || [255, 255, 255]).map(Number); root.classList.toggle('ts-day', (c[0] * 2 + c[1] * 5 + c[2]) / 8 < 128);
     strandMove(root, m); return; }
   root.classList.toggle('ts-shaped', !!on);
   const cv = root.querySelector('.ts-canvas'); if (!cv) return;
-  const Z = on && window.MSB.SHAPES.find(z => z[0] === sh);
-  root.querySelector('.ts-center').classList.toggle('ts-low', !!(Z && Z[2] > 85));
+  const ce = root.querySelector('.ts-center'), seat = on && window.MSB.SEAT[sh]; ce.classList.toggle('ts-seat', !!seat); ce.classList.toggle('ts-tally', sh === 'tally' && !!seat); ce.style.cssText = '';
   if (!on) return;
-  const w = cv.clientWidth || 350, d = Math.min(2.5, devicePixelRatio || 1);
+  const w = cv.clientWidth || 350;
+  if (seat) { /* the number and its goal sit inside the free middle of the shape, sized to fit it however many digits there are */
+    const u = w / 360, r = seat[2] * u, dg = Math.max(2, String(m.n).length); ce.style.left = seat[0] * u + 'px'; ce.style.top = (seat[1] + 10) * u + 'px'; ce.style.width = ce.style.height = 2 * r + 'px';
+    ce.style.setProperty('--sf', Math.min(r * .98, 1.5 * r / (dg * .56), 104).toFixed(1) + 'px'); ce.style.setProperty('--so', Math.max(11, Math.min(15, r * .22)).toFixed(1) + 'px'); if (seat[3]) ce.style.color = seat[3]; }
+  const d = Math.min(2.5, devicePixelRatio || 1);
   if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(w * d); }
   const cs = getComputedStyle(root);
   try { window.MSB.paint(cv.getContext('2d'), cv.width, cv.height,
     { shape: sh, mat: S().msbMat || 'olive', n: m.n, N: m.goal || 33,
-      total: m.today, ink: cs.color, accent: '#d9ab4c', e: 1 }); } catch (e) {}
+      total: m.n, ink: cs.color, accent: '#d9ab4c', e: 1 }); } catch (e) {}
 }
 function sync(root, scr) {
   const m = model(scr); root._m = m;
@@ -309,9 +320,11 @@ function sync(root, scr) {
     .filter(Boolean).join(' · ');
   q('.ts-count').textContent = num(m.n);
   q('.ts-of').textContent = m.goal ? L('من ', 'of ') + num(m.goal) : L('عدّ حر', 'Free count');
-  q('.ts-today').textContent = L('اليوم: ', 'Today: ') + num(m.today);
+  q('.ts-today').textContent = L('اليوم: ', 'Today: ') + num(m.today) + (m.kind === 'tas' && m.all > m.today ? ' · ' + L('كل الأذكار: ', 'all dhikr: ') + num(m.all) : '');
+  root.classList.toggle('ts-wide', m.goal > 999);
   q('.ts-hint').textContent = m.kind === 'tas' ? L('المس أي مكان للعد · اضغط مطوّلًا للتراجع', 'Tap anywhere to count · hold to take one back') : L('اضغط في أي مكان للتسبيح', 'Tap anywhere to count');
-  q('.ts-title').textContent = m.title;
+  { const t = q('.ts-title'), k = one() ? 'one' : m.title; if (t.dataset.k !== k) { t.dataset.k = k; if (one()) t.innerHTML = `<div class="ts-two" role="tablist"><button type="button" role="tab" aria-selected="true" class="on">${L('المسبحة', 'Misbaha')}</button><button type="button" role="tab" aria-selected="false" data-ts-adh>${L('الأذكار', 'Adhkar')}</button></div>`; else t.textContent = m.title; } }
+  if (m.kind === 'tas') { const sh = scr.querySelector('[data-ry-share]'); if (sh) { sh.dataset.ryRef = `Mesbaha ${num(m.n)}/${num(m.goal)}`; sh.dataset.ryTx = `${m.ar} (${num(m.n)}/${num(m.goal)})`; } }
   q('.ts-beads').innerHTML = beadsSVG(m);
   paintShape(root, m);
   q('.ts-dots').innerHTML = m.dots > 1 && m.dots <= 40
@@ -331,23 +344,12 @@ function tap(root, scr, ev) {
     root.appendChild(r); setTimeout(() => r.remove(), 600); }
   if (m.kind === 'tas') { /* direct count so a chosen target keeps the sequence */
     if (window.__tasbihSound) window.__tasbihSound.play();
-    X.tallyAdd(m.ar, 1); s.tasDay = s.tasDay || {};
-    s.tasDay[k] = (s.tasDay[k] || 0) + 1; s.tas.n++;
-    if (s.tas.n >= m.goal) { ST.done = 1; if (pref.vibe && navigator.vibrate) navigator.vibrate([40, 60, 40]);
-      const R = m.routine;
-      if (s.tas.step < R.steps.length - 1) { s.tas.step++; s.tas.n = 0;
-        X.toast(X.T('next', { x: R.steps[s.tas.step][1] || R.steps[s.tas.step][0] })); }
-      else { s.tas.step = 0; s.tas.n = 0;
-        (s.tas.hist = s.tas.hist || []).unshift({ n: R.n, at: Date.now(),
-          total: R.steps.reduce((a, x) => a + +x[2], 0) });
-        s.tas.hist.length = Math.min(s.tas.hist.length, 200); X.toast(X.T('done')); }
-      X.save(); X.render(); return; }
+    const hit = X.ONE.add(pref.target.tas);
+    if (hit) { ST.done = 1; if (pref.vibe && navigator.vibrate) navigator.vibrate([40, 60, 40]); X.render(); return; }
     if (pref.dtId) { const cfg = dtCfg();
       const ss = cfg.sessions.find(z => z.id === pref.dtId);
       if (ss && s.tas.solo && s.tas.solo.id === ss.id) { ss.count = s.tas.n; dtSave(cfg);
         if (cfg.sound && window.__tasbihSound) window.__tasbihSound.play(); } }
-    X.hapt(8); X.save();
-    const dn = scr.querySelector('[data-n]'); if (dn) dn.textContent = num(s.tas.n);
     sync(root, scr); return;
   }
   if (m.kind === 'adh-list') { X.go('adhkar', { c: 0, tod: X.meAuto ? X.meAuto() : 'm' }); return; }
@@ -390,10 +392,11 @@ const SPARE = ['bless', 'tinygoal', 'reflect', 'inspire', 'heartdua', 'names', '
 const glyphFor = label => { for (const [re, g] of GLYPH) if (re.test(label)) return g === 'mount' ? 'bless' : g; let h = 7; for (const c of label) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SPARE[h % SPARE.length]; };
 
 function openSide(root, open) {
+  document.body.classList.toggle('ts-menu-open', open);
   root.querySelector('.ts-side').classList.toggle('open', open);
   root.querySelector('.ts-scrim').classList.toggle('open', open);
   root.querySelector('.ts-menu').setAttribute('aria-expanded', String(open));
-  try { sessionStorage.setItem('ts-side-open', open ? route() : ''); } catch (e) {}
+  sideOn = open ? route() : '';
   if (open) { const f = root.querySelector('.ts-side .ts-tile,.ts-side .ts-chip');
     if (f) f.focus({ preventScroll: true }); }
 }
@@ -401,24 +404,40 @@ function openSide(root, open) {
 function buildSide(root, scr) {
   pi = 0; const m = root._m || model(scr), s = S();
   const side = root.querySelector('.ts-side');
-  const sections = []; const sec = title => { const x = { title, tiles: [], chips: [], notes: [] };
+  const sections = []; const sec = (title, v = 'more') => { const x = { title, v, tiles: [], chips: [], rows: [], notes: [] };
     sections.push(x); return x; };
   const T = (secObj, glyph, label, fn, opts = {}) =>
     secObj.tiles.push({ glyph, label, fn, sel: !!opts.sel, keep: !!opts.keep });
 
+  /* the whole list of dhikr: istighfar first, then the sets, then every other group, each in full with its source */
+  function dhikrList() { const Ls = X.msbList(), N = X.normQ, q = query.trim(), Q = N(q), ql = q.toLowerCase(), ok = x => !q || (Q && N(x.ar).includes(Q)) || String(x.en).toLowerCase().includes(ql) || (X.PHRASES.find(y => N(y.ar) === N(x.ar) && (N(y.title_ar || '').includes(Q) && Q || String(y.title_en || '').toLowerCase().includes(ql))));
+    const x0 = sec(L('كل الأذكار', 'All dhikr') + ' · ' + num(Ls.length), 'dhikr'); x0.search = true;
+    if (!q) { const RS = X.allRout().filter(r => r !== s.tas.solo), nb = X.ROUT.length, x = sec(L('الأوراد', 'Sets'), 'dhikr');
+      RS.forEach((r, i) => x.chips.push({ label: X.AL(r.n), sel: s.tas.chain === i, fn: () => { X.ONE.routine(i); X.render(); } }));
+      x.chips.push({ label: '＋ ' + X.T('tb_new'), fn: () => X.routineSheet(-1) });
+      x.notes.push(L('ورد اليوم', 'Wird of today') + ': 33 · 33 · 34 — ' + L('اقتراح يومي من أثر، ليس فريضة', 'ATHAR daily suggestion, not a religious prescription'));
+      if (s.tas.chain >= nb && s.tas.chain < RS.length) { x.chips.push({ label: X.T('tb_edit'), fn: () => X.routineSheet(s.tas.chain - nb) });
+        x.chips.push({ label: X.T('au_del'), fn: () => { const b = scr.querySelector('[data-delr]'); if (b) b.click(); } }); } }
+    const named = z => { const p = z.ist && X.PHRASES.find(y => N(y.ar) === N(z.ar)); return p ? (s.lang === 'ar' ? p.title_ar : p.title_en) || '' : ''; };
+    const gs = [...new Set(Ls.map(z => z.g))]; gs.sort((a, b) => (Ls.find(z => z.g === b).ist ? 1 : 0) - (Ls.find(z => z.g === a).ist ? 1 : 0));
+    gs.forEach(g => { const it = Ls.filter(z => z.g === g && ok(z)); if (!it.length) return; const x = sec(g + ' · ' + num(it.length), 'dhikr');
+      it.forEach(z => x.rows.push({ ar: z.ar, sub: [named(z), s.lang === 'ar' ? '' : z.en, z.src].filter(Boolean).join(' · '), sel: N(z.ar) === N(m.ar) && m.routine === s.tas.solo, fn: () => { X.ONE.pick(z); X.render(); } })); });
+    if (sections.every(z => !z.rows.length)) x0.notes.push(L('لا نتائج', 'No results')); }
   /* tabs / dhikr choice (original controls, proxied) */
   const origBtns = [...scr.querySelectorAll('button')].filter(b => !b.closest('.tsimple'));
-  const used = new Set();
+  const used = new Set(), O = m.kind === 'tas';
   const proxy = (secObj, b, glyph) => { used.add(b);
     const label = eng([...b.childNodes].map(z => z.textContent).join(' ').replace(/\s+/g, ' ').trim().slice(0, 44)) ||
       b.getAttribute('aria-label') || '•';
     T(secObj, glyph || glyphFor(label), label, () => b.click(),
       { sel: b.classList.contains('on'), keep: true }); };
   const tabs = origBtns.filter(b => b.dataset.dt);
-  if (tabs.length) { const x = sec(L('الذكر', 'Dhikr')); tabs.forEach(b => proxy(x, b)); }
+  if (O) { tabs.forEach(b => used.add(b)); dhikrList(); }
+  else if (tabs.length) { const x = sec(L('الذكر', 'Dhikr')); tabs.forEach(b => proxy(x, b)); }
   const choice = origBtns.filter(b => ['ch','ph','pk','allx','new','ed','delr']
     .some(k => k in b.dataset));
-  if (choice.length) { const x = sec(L('اختيار الذكر', 'Choose dhikr'));
+  if (O) choice.forEach(b => used.add(b));
+  else if (choice.length) { const x = sec(L('اختيار الذكر', 'Choose dhikr'));
     choice.forEach(b => { if ('pk' in b.dataset) { used.add(b);
         const label = (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 44);
         T(x, glyphFor(label), label, () => { const carried = model(scr).n; b.click();
@@ -427,7 +446,7 @@ function buildSide(root, scr) {
       else proxy(x, b); }); }
 
   /* adhkar categories — always */
-  { const x = sec(L('الأذكار', 'Adhkar'));
+  { const x = sec(L('الأذكار', 'Adhkar'), 'dhikr');
     const cats = [
       ['lantern', L('أذكار الصباح', 'Morning'), { c: 0, tod: 'm' }],
       ['adhkar', L('أذكار المساء', 'Evening'), { c: 0, tod: 'e' }],
@@ -463,26 +482,17 @@ function buildSide(root, scr) {
   }
 
   /* targets */
-  if (['tas', 'ist', 'msb'].includes(m.kind)) {
-    const x = sec(L('الهدف', 'Target')); x.customTarget = true;
-    ({ tas: [33, 34, 100, 500, 1000], ist: [33, 100, 300, 1000],
-       msb: [33, 99, 100] })[m.kind].forEach(v => x.chips.push({
-      label: num(v), sel: m.goal === v, fn: () => {
-        if (m.kind === 'tas') { pref.target.tas = v; savePref(); }
-        else if (m.kind === 'ist') { s.ist.goal = v; X.save(); }
-        else { s.msb.size = v; X.save(); } /* one counter: count kept */
-        X.render(); } }));
-    x.chips.push({ label: L('الافتراضي', 'Default'),
-      sel: m.kind === 'tas' && !pref.target.tas, fn: () => {
-        if (m.kind === 'tas') { delete pref.target.tas; savePref(); }
-        else if (m.kind === 'ist') { s.ist.goal = 100; X.save(); }
-        else { s.msb.size = 33; X.save(); }
-        X.render(); } });
+  if (O) {
+    const x = sec(m.daily ? L('هدف الاستغفار اليومي', 'Daily istighfar goal') : L('الهدف', 'Target'), 'count'); x.customTarget = true;
+    const put = v => { if (m.daily) { s.ist.goal = v || 100; X.save(); } else { if (v) pref.target.tas = v; else delete pref.target.tas; savePref(); } X.render(); };
+    x.put = put; (m.daily ? [33, 100, 300, 500, 1000] : [33, 34, 99, 100, 300, 500, 1000]).forEach(v => x.chips.push({ label: num(v), sel: m.goal === v && (m.daily || !!pref.target.tas), fn: () => put(v) }));
+    x.chips.push({ label: L('الافتراضي', 'Default'), sel: !m.daily && !pref.target.tas, fn: () => put(0) });
+    if (m.daily) x.notes.push(L('الاستغفار يُعدّ ليومك كله، كما كان في صفحته.', 'Istighfar counts for your whole day, as its page did.'));
   }
 
   /* shape: every existing misbaha shape + bead material, on the ONE counter.
      Default 'string' keeps the current centred bead ring unchanged. */
-  { const x = sec(L('شكل المسبحة', 'Misbaha shape'));
+  { const x = sec(L('شكل المسبحة', 'Misbaha shape'), 'look');
     const setShape = (sh, mat) => { s.msbShape = sh; if (mat) s.msbMat = mat; X.save();
       if (window.__tasbihSound && window.__tasbihSound.transition) window.__tasbihSound.transition();
       sync(root, scr); buildSide(root, scr); };
@@ -495,14 +505,14 @@ function buildSide(root, scr) {
         { sel: shapeOf() === z[0], keep: true }));
     origBtns.filter(b => 'mskin' in b.dataset || 'mshpick' in b.dataset ||
       'tcshape' in b.dataset).forEach(b => used.add(b)); }
-  if (window.MSB) { const x = sec(L('خامة الحبات', 'Bead material'));
+  if (window.MSB) { const x = sec(L('خامة الحبات', 'Bead material'), 'look');
     Object.entries(window.MSB.MATS).forEach(([k, mt]) =>
       T(x, 'mat:' + k, L(mt.l[0], mt.l[1]), () => { s.msbMat = k;
         if (!['strand', 'real', 'slide', 'ring', 'spiral'].includes(shapeOf())) s.msbShape = 'real';
         X.save(); sync(root, scr); buildSide(root, scr); },
         { sel: (s.msbMat || (shapeOf() === 'strand' ? 'emerald' : 'olive')) === k, keep: true })); }
   /* tap sound: every user-chosen click sound, previewed on choice */
-  { const x = sec(L('صوت الضغطة', 'Tap sound'));
+  { const x = sec(L('صوت الضغطة', 'Tap sound'), 'look');
     const cur = window.__tasbihSound ? window.__tasbihSound.sound : 'bead';
     const SND = { bead: 'gbeads', tick: 'timetable', wood: 'grove', drop: 'flow', chime: 'galerts', off: 'pause' };
     [['bead','خرزة','Bead'],['tick','تيك','Tick'],['wood','خشب','Wood'],
@@ -519,7 +529,7 @@ function buildSide(root, scr) {
   /* voice counting + listen & repeat (original dlbar, proxied visibly) */
   { const dlv = origBtns.find(b => 'dlv' in b.dataset);
     const dlr = origBtns.find(b => 'dlr' in b.dataset);
-    if (dlv || dlr) { const x = sec(L('الصوت', 'Voice'));
+    if (dlv || dlr) { const x = sec(L('الصوت', 'Voice'), 'count');
       [dlv, dlr].forEach(b => { if (!b) return; used.add(b);
         T(x, 'dlv' in b.dataset ? 'voiceSearch' : 'recite', (b.textContent || '').replace(/\s+/g, ' ').trim(),
           () => { b.click(); setTimeout(() => { if (root.isConnected)
@@ -535,7 +545,7 @@ function buildSide(root, scr) {
         () => tts.click(), { sel: tts.classList.contains('on') }); } }
 
   /* sound / vibration / display */
-  { const x = sec(L('الصوت والاهتزاز والعرض', 'Sound, vibration & display'));
+  { const x = sec(L('الصوت والاهتزاز والعرض', 'Sound, vibration & display'), 'look');
     origBtns.filter(b => 'dtSound' in b.dataset || 'dtHaptic' in b.dataset)
       .forEach(b => used.add(b));
     T(x, 'reminders', L('الاهتزاز', 'Vibration'), () => { pref.vibe = !pref.vibe; savePref();
@@ -556,14 +566,10 @@ function buildSide(root, scr) {
   }
 
   /* actions */
-  { const x = sec(L('إجراءات', 'Actions'));
-    if (m.kind === 'tas' || m.kind === 'ist') T(x, 'review', L('تراجع', 'Undo'), () => {
-      const k = todayKey();
-      if (m.kind === 'tas' && s.tas.n > 0) { s.tas.n--;
-        s.tasDay[k] = Math.max(0, (s.tasDay[k] || 0) - 1); X.tallyAdd(m.ar, -1); }
-      if (m.kind === 'ist' && (s.ist.day[k] || 0) > 0) { s.ist.day[k]--;
-        s.ist.total = Math.max(0, s.ist.total - 1); X.tallyAdd(m.ar, -1); }
-      X.save(); X.render(); });
+  { const x = sec(L('إجراءات', 'Actions'), 'count');
+    if (O) { T(x, 'review', L('تراجع', 'Undo'), () => { if (X.ONE.undo()) X.render(); }, { keep: true });
+      T(x, 'srs', L('تصفير', 'Reset'), () => { X.ONE.reset(); X.render(); });
+      origBtns.filter(b => 'rs' in b.dataset).forEach(b => used.add(b)); }
     if (m.kind === 'adh-entry') T(x, 'review', L('تراجع', 'Undo'), () => {
       const k = todayKey(), c = X.cur.p.c, tod = X.cur.p.tod;
       const done = { ...(((s.adDone || {})[k] || {})[c + (tod ? ':' + tod : '')] || {}) };
@@ -573,7 +579,7 @@ function buildSide(root, scr) {
         s.adTotal = Math.max(0, (s.adTotal || 0) - 1); X.tallyAdd(m.ar, -1);
         (s.adDone[k] = s.adDone[k] || {})[c + (tod ? ':' + tod : '')] = done;
         X.save(); X.cur.p = { c, done, tod }; X.render(); } });
-    const act = origBtns.filter(b => ['undo','rs','zero','greset','salReset','reset',
+    const act = origBtns.filter(b => !used.has(b) && ['undo','rs','zero','greset','salReset','reset',
       'shtxt','ryShare','fav','sayz','shz','cpz','tod'].some(k => k in b.dataset) &&
       (!b.closest('[data-i]') || (m.entry && b.closest('[data-i]') === m.entry)));
     act.forEach(b => proxy(x, b));
@@ -596,6 +602,7 @@ function buildSide(root, scr) {
       const el = side.querySelector('[data-ts-targets]');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       else X.go('dhikr', { t: 'ist' }); }, { keep: true });
+    if (O) T(x, 'heart', L('النية', 'Intention'), () => { const was = s.niyAsk; s.niyAsk = true; X.withNiyyah(() => { s.niyAsk = was; X.save(); X.render(); }); s.niyAsk = was; });
     origBtns.filter(b => 'dtNew' in b.dataset).forEach(b => used.add(b));
     T(x, 'today', L('اليوم', 'Today'), () => X.go('today', {}));
     T(x, 'history', L('رجوع', 'Back'), () => { if (X.back) X.back(); else X.go('today', {}); });
@@ -608,11 +615,13 @@ function buildSide(root, scr) {
     !['sz','g','salTarget','ring','stage','gtap','salCount','count','back',
       'sbTrigger'].some(k => k in b.dataset) && b.dataset.goto !== 'adhkar' &&
     (b.textContent || '').trim().length > 0);
-  if (rest.length) { const x = sec(L('المزيد', 'More'));
-    rest.forEach(b => proxy(x, b)); }
+  if (rest.length || O) { const x = sec(L('المزيد', 'More'));
+    /* everything that stood under More, then whatever else the full page offers */
+    const have = new Set(); if (O) X.DH_MORE().forEach(([r, , l]) => { have.add(r); T(x, ({ calm: 'calm', walk: 'walk', levels: 'path', gbadges: 'badges', gstats: 'stats' })[r] && r !== 'levels' ? ({ gbadges: 'badges', gstats: 'stats' })[r] || r : glyphFor(l), l, () => X.go(r, {})); });
+    rest.forEach(b => { if (!have.has(b.dataset.goto)) proxy(x, b); }); }
   const goalBtns = origBtns.filter(b => 'sz' in b.dataset || 'g' in b.dataset ||
     'salTarget' in b.dataset);
-  if (goalBtns.length && !['tas','ist','msb'].includes(m.kind)) {
+  if (goalBtns.length && !O) {
     const x = sec(L('الهدف', 'Target'));
     goalBtns.forEach(b => { used.add(b); x.chips.push({
       label: (b.textContent || '').replace(/\s+/g, ' ').trim(),
@@ -623,7 +632,7 @@ function buildSide(root, scr) {
   if (tsPanel === 'hist') {
     const k = todayKey();
     const days = [...Array(7)].map((_, i) => { const d = new Date();
-      d.setDate(d.getDate() - 6 + i); return (s.tasDay || {})[X.dayKey(d)] || 0; });
+      d.setDate(d.getDate() - 6 + i); const q = X.dayKey(d); return ((s.tasDay || {})[q] || 0) + ((s.ist || {}).day[q] || 0); });
     const mx = Math.max(1, ...days);
     const rec = Object.entries(s.dtally || {})
       .sort((a, b) => (b[1].day[k] || 0) - (a[1].day[k] || 0)).slice(0, 12)
@@ -631,7 +640,7 @@ function buildSide(root, scr) {
         num(e.day[k] || 0) + ' · ' + L('الإجمالي', 'total') + ' ' + num(e.total)).join('\n');
     const bt = X.bdTotals ? X.bdTotals() : {};
     panelHTML = `<div class="ts-panel"><b>${L('السجل والأوسمة', 'History & badges')}</b>\n` +
-      L('اليوم', 'Today') + ': ' + num(m.today) + ' · ' +
+      L('اليوم', 'Today') + ': ' + num(m.all != null ? m.all : m.today) + ' · ' +
       L('الاستغفار مدى الحياة', 'Lifetime istighfar') + ': ' + num(s.ist.total || 0) + '\n' +
       L('المسبحة: الدورة', 'Misbaha round') + ' ' +
       num(Math.floor(Math.max(0, ((s.msb || {}).n || 0) - 1) / ((s.msb || {}).size || 33)) +
@@ -683,11 +692,15 @@ function buildSide(root, scr) {
     .map(c => (c.innerText || '').replace(/\n{2,}/g, '\n').trim())
     .filter(t => t.length > 8).slice(0, 4).join('\n—\n');
 
-  side.innerHTML = `<h2>${L('كل الخصائص', 'All features')}</h2>
+  const VIEWS = [['dhikr', L('الأذكار', 'Dhikr')], ['count', L('العدّ', 'Counting')], ['look', L('الشكل', 'Look')], ['more', L('المزيد', 'More')]];
+  if (tsPanel && O) view = 'count';
+  const at = side.scrollTop, row = (t, si, ti) => `<button type="button" class="${t.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-r="${ti}"><b dir="rtl" lang="ar">${esc(t.ar)}</b><small>${esc(t.sub)}</small></button>`;
+  side.innerHTML = O ? `<h2>${L('المسبحة', 'Misbaha')}</h2><div class="ts-views" role="tablist">${VIEWS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${view === k}" class="${view === k ? 'on' : ''}" data-ts-view="${k}">${l}</button>`).join('')}</div>` : `<h2>${L('كل الخصائص', 'All features')}</h2>
     <p class="ts-sub">${L('الصفحة نظيفة: الذكر والعدّاد في المنتصف، والضغط في أي مكان يعدّ. كل الخصائص هنا.',
       'The page stays clean: dhikr and counter centred, tap anywhere to count. Every feature is here.')}</p>` +
-    sections.map((x, si) => `<div class="ts-sec" ${x.chips.length ? 'data-ts-targets' : ''}>${esc(x.title)}</div>` +
-      (x.search ? `<input class="ts-search" type="search" data-ts-search value="${esc(tsQuery)}" placeholder="${L('ابحث في الأذكار', 'Search adhkar')}">` : '') +
+    ''; side.innerHTML += sections.map((x, si) => O && x.v !== view ? '' : `<div class="ts-sec" ${x.chips.length ? 'data-ts-targets' : ''}>${esc(x.title)}</div>` +
+      (x.search ? `<input class="ts-search" type="search" data-ts-search value="${esc(O ? query : tsQuery)}" placeholder="${L('ابحث في الأذكار', 'Search adhkar')}">` : '') +
+      (x.rows.length ? `<div class="ts-dl">${x.rows.map((t, ti) => row(t, si, ti)).join('')}</div>` : '') +
       (x.tiles.length ? `<div class="ts-grid">${x.tiles.map((t, ti) =>
         `<button type="button" class="ts-tile ${t.sel ? 'sel' : ''}" data-ts-s="${si}" data-ts-t="${ti}">${tileHTML(t.glyph, t.label)}</button>`).join('')}</div>` : '') +
       (x.chips.length ? `<div class="ts-row">${x.chips.map((c, ci) =>
@@ -697,29 +710,27 @@ function buildSide(root, scr) {
           data-ts-ctarget placeholder="${L('هدف مخصص', 'Custom')}" aria-label="${L('هدف مخصص', 'Custom target')}">
         <button type="button" class="ts-chip" data-ts-ctapply>${L('تطبيق', 'Apply')}</button></div>` : '') +
       (x.notes && x.notes.length ? `<p class="ts-note">${esc(x.notes.join(' '))}</p>` : '')
-    ).join('') + panelHTML +
+    ).join('') + (!O || view === 'count' ? panelHTML : '') +
     (logText ? `<p class="ts-note ts-log" hidden>${esc(logText)}</p>` : '') +
-    `<p class="ts-note">${L('اليوم: ', 'Today: ')}${num(m.today)} · ${L('كل خصائص المسبحة والأذكار والذكر الحالية محفوظة هنا، والعرض الكامل يعيد الصفحة الأصلية كما هي.',
-      "All current tasbih, adhkar and dhikr features are kept here; Full view restores the original page exactly.")}</p>`;
+    (O ? '' : `<p class="ts-note">${L('اليوم: ', 'Today: ')}${num(m.today)} · ${L('كل خصائص المسبحة والأذكار والذكر الحالية محفوظة هنا، والعرض الكامل يعيد الصفحة الأصلية كما هي.',
+      "All current tasbih, adhkar and dhikr features are kept here; Full view restores the original page exactly.")}</p>`);
+  side.scrollTop = at;
   drawTiles(side);
-  side.onclick = e => { const b = e.target.closest('[data-ts-t],[data-ts-c]');
+  side.onclick = e => { const v = e.target.closest('[data-ts-view]'); if (v) { view = v.dataset.tsView; if (view !== 'count') tsPanel = ''; buildSide(root, scr); side.scrollTop = 0; return; }
+    const b = e.target.closest('[data-ts-t],[data-ts-c],[data-ts-r]');
     if (!b) return; const x = sections[+b.dataset.tsS];
-    const item = b.dataset.tsT != null ? x.tiles[+b.dataset.tsT] : x.chips[+b.dataset.tsC];
+    const item = b.dataset.tsT != null ? x.tiles[+b.dataset.tsT] : b.dataset.tsR != null ? x.rows[+b.dataset.tsR] : x.chips[+b.dataset.tsC];
     if (!item) return; if (!item.keep) openSide(root, false);
     item.fn(); };
   const search = side.querySelector('[data-ts-search]');
-  if (search) search.oninput = () => { tsQuery = search.value;
+  if (search) search.oninput = () => { if (O) query = search.value; else tsQuery = search.value;
     clearTimeout(search._t); search._t = setTimeout(() => { if (!root.isConnected) return;
       buildSide(root, scr); const ns = side.querySelector('[data-ts-search]');
       if (ns) { ns.focus(); ns.setSelectionRange(ns.value.length, ns.value.length); } }, 160); };
   const ctApply = side.querySelector('[data-ts-ctapply]');
   if (ctApply) ctApply.onclick = () => {
-    const v = Math.max(1, Math.min(9999,
-      parseInt(side.querySelector('[data-ts-ctarget]').value) || 0)); if (!v) return;
-    if (m.kind === 'tas') { pref.target.tas = v; savePref(); }
-    else if (m.kind === 'ist') { s.ist.goal = v; X.save(); }
-    else if (m.kind === 'msb') { s.msb.size = v; X.save(); }
-    X.render(); };
+    const v = Math.min(9999, parseInt(side.querySelector('[data-ts-ctarget]').value) || 0); if (v < 1) return;
+    const x = sections.find(z => z.put); if (x) x.put(v); };
   side.querySelectorAll('[data-ts-dtsel],[data-ts-dtdel],[data-ts-dtsave],' +
     '[data-ts-dtsound],[data-ts-dthaptic]').forEach(b => b.onclick = () => {
     const cfg = dtCfg();
@@ -741,7 +752,7 @@ function buildSide(root, scr) {
       if (!sess.ar) return; cfg.sessions.push(sess); }
     if (!sess) return;
     cfg.activeId = sess.id; dtSave(cfg); pref.dtId = sess.id; savePref();
-    s.tas.solo = { n: sess.name, id: sess.id, steps: [[sess.ar, sess.en || '', sess.target]] };
+    X.ONE.keep(); s.tas.solo = { n: sess.name, id: sess.id, steps: [[sess.ar, sess.en || '', sess.target]] };
     s.tas.chain = X.allRout().length - 1; s.tas.step = 0; s.tas.n = sess.count || 0;
     delete pref.target.tas; savePref(); X.save(); X.go('tasbih', {}); });
 }
@@ -753,7 +764,7 @@ function transform(scr) {
   root.className = 'tsimple' + (pref.night ? ' ts-night' : '');
   root.style.setProperty('--tsf', pref.font);
   root.innerHTML = `<div class="ts-stars" aria-hidden="true"></div>
-    <header class="ts-head"><button type="button" class="ts-menu" aria-label="${L('القائمة الجانبية', 'Sidebar')}" aria-expanded="false">☰</button><div class="ts-title"></div><button type="button" class="ts-menu ts-x" aria-label="${L('إغلاق ملء الشاشة', 'Close full screen')}">✕</button></header>
+    <header class="ts-head"><button type="button" class="ts-menu" aria-label="${L('كل الأذكار والإعدادات', 'All dhikr and settings')}" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><div class="ts-title"></div><button type="button" class="ts-menu ts-x" aria-label="${L('إغلاق ملء الشاشة', 'Close full screen')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <main class="ts-main" role="button" tabindex="0">
       <div class="ts-text"><div class="ts-dhikr" dir="rtl" lang="ar"></div>
       <div class="ts-translit"></div><div class="ts-meaning"></div></div>
@@ -777,23 +788,19 @@ function transform(scr) {
   let downAt = null;
   /* press and hold: take back the last count (tasbih routines) */
   let held = 0, hold = 0;
-  const undo = () => { const m = root._m || model(scr), s = S(), k = todayKey(); if (m.kind !== 'tas' || s.tas.n < 1) return; held = 1;
-    s.tas.n--; X.tallyAdd(m.ar, -1); s.tasDay = s.tasDay || {}; s.tasDay[k] = Math.max(0, (s.tasDay[k] || 0) - 1); X.save();
-    if (pref.vibe && navigator.vibrate) navigator.vibrate([8, 40, 8]); sync(root, scr); X.toast(L('تراجعت عن آخر عدّة', 'Last count taken back')); };
+  const undo = () => { const m = root._m || model(scr), s = S(), k = todayKey(); if (m.kind !== 'tas') return; const at = s.tas.step; if (!X.ONE.undo()) return; held = 1; if (s.tas.step !== at) X.render(); if (pref.vibe && navigator.vibrate) navigator.vibrate([8, 40, 8]); sync(root, scr); X.toast(L('تراجعت عن آخر عدّة', 'Last count taken back')); };
   const drop = () => { clearTimeout(hold); hold = 0; };
   root.addEventListener('contextmenu', e => { if (!e.target.closest('.ts-side')) e.preventDefault(); });
   root.addEventListener('pointercancel', drop);
   root.addEventListener('pointermove', e => { if (hold && downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 12) drop(); });
-  root.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; held = 0; drop(); if (!e.target.closest('.ts-menu,.ts-side,.ts-scrim')) hold = setTimeout(undo, 620); });
+  root.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; held = 0; drop(); if (!e.target.closest('.ts-head,.ts-side,.ts-scrim')) hold = setTimeout(undo, 620); });
   root.addEventListener('pointerup', e => { drop(); if (held) { held = 0; return; }
-    if (e.target.closest('.ts-menu,.ts-side,.ts-scrim')) return;
+    if (e.target.closest('.ts-head,.ts-side,.ts-scrim')) return;
     if (root.querySelector('.ts-side').classList.contains('open')) return;
     if (downAt && Math.abs(e.clientX - downAt[0]) > 60 &&
         Math.abs(e.clientY - downAt[1]) < 60) { /* swipe: next / previous dhikr */
       const dir = e.clientX < downAt[0] ? 1 : -1, m = root._m || model(scr), s = S();
-      if (m.kind === 'tas') { const R = m.routine;
-        s.tas.step = (s.tas.step + dir + R.steps.length) % R.steps.length;
-        s.tas.n = 0; X.save(); X.render(); }
+      if (m.kind === 'tas') { X.ONE.swipe(dir); X.render(); }
       else if (m.kind === 'adh-entry') { const i = Math.max(0,
           Math.min(m.entries.length - 1, m.idx + dir));
         try { sessionStorage.setItem('ts-adh-idx-' + X.cur.p.c, String(i)); } catch (err) {}
@@ -807,22 +814,25 @@ function transform(scr) {
     tap(root, scr, e); });
   root.querySelector('.ts-main').addEventListener('keydown', e => {
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap(root, scr, null); } });
-  root.querySelector('.ts-x').addEventListener('click', e => { e.stopPropagation(); leave(); });
+  root.querySelector('.ts-x').addEventListener('click', e => { e.stopPropagation(); if (one()) { shut(); const h = X.hist || [], up = h[h.length - 1]; if (up && up.r !== 'dhikr') X.back(); else X.go('today', {}); } else leave(); });
+  root.querySelector('.ts-head').addEventListener('click', e => { if (e.target.closest('[data-ts-adh]')) { e.stopPropagation(); shut(); X.go('dhikr', { t: 'adh' }); } });
   root.querySelector('.ts-menu').addEventListener('click', e => {
     e.stopPropagation(); buildSide(root, scr); openSide(root, true); });
   root.querySelector('.ts-scrim').addEventListener('click', () => openSide(root, false));
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape') openSide(root, false); });
-  try { if (sessionStorage.getItem('ts-side-open') === route()) openSide(root, true); } catch (e) {}
+  if (X.cur.p && X.cur.p.menu) { view = X.cur.p.menu; delete X.cur.p.menu; buildSide(root, scr); openSide(root, true); }
+  else if (sideOn && sideOn === route()) openSide(root, true);
 }
 
-function leave() { focus = false; ST.n = null; try { sessionStorage.removeItem('ts-side-open'); } catch (e) {} document.body.classList.remove('ts-simple-on'); X.render(); }
+const shut = () => { sideOn = ''; };
+function leave() { if (one()) plain = true; focus = false; ST.n = null; sideOn = ''; document.body.classList.remove('ts-simple-on'); X.render(); }
 /* the way in: a picture button beside the counter's own controls */
 function door(scr) {
   if (scr.querySelector('.ts-door')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'ts-door';
   b.innerHTML = `${pic('tasbih', 'tasbih')}<span><b>${L('المسبحة بملء الشاشة', 'Full-screen misbaha')}</b><i>${L('حبات مضيئة، والمس أي مكان للعد', 'Luminous beads, tap anywhere to count')}</i></span>`;
-  b.onclick = e => { e.stopPropagation(); focus = true; ST.n = null; X.render(); };
+  b.onclick = e => { e.stopPropagation(); focus = true; plain = false; ST.n = null; X.render(); };
   /* the page keeps its own order: the button comes after the counter and its controls, or after the last dhikr */
   const all = [...scr.querySelectorAll('[data-i]')], ch = route() === 'adhkar' ? all[all.length - 1] : null;
   const at = scr.querySelector('[data-gtap],[data-sal-reset]') || scr.querySelector('.tc-foot,.dlbar,.mshr');
@@ -830,17 +840,20 @@ function door(scr) {
 }
 let queued = false;
 const run = () => { queued = false;
-  if (focus && !counts()) focus = false;
-  document.body.classList.toggle('ts-simple-on', focus);
+  if (focus && !counts()) focus = false; if (!one()) plain = false; if (sideOn !== route()) sideOn = '';
+  if (!document.querySelector('#app .ts-side.open')) document.body.classList.remove('ts-menu-open');
+  const on = full(); document.body.classList.toggle('ts-simple-on', on && counts());
   if (!counts()) return;
   const scr = document.querySelector('#app>.scr,#app>.gapp'); if (!scr) return;
-  if (focus) { if (!scr.dataset.ts) transform(scr); } else door(scr);
+  if (on) { if (!scr.dataset.ts) transform(scr); } else door(scr);
 };
 new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
   .observe(document.getElementById('app'), { childList: true, subtree: true });
 run();
 window.ATHAR_GLYPH = glyphFor;
-window.__tasbihSimple = { version: '3.99.31', open: () => { focus = true; X.render(); }, close: leave };
+window.__tasbihSimple = { version: '3.99.41', open: () => { focus = true; plain = false; X.render(); }, close: leave,
+  /* one count from the voice or from SANAD; false when the full screen is not open */
+  count: () => { const r = document.querySelector('#app .tsimple'), sc = r && r.closest('.ts-scr'); if (!r || !one()) return false; tap(r, sc, null); return true; } };
 };
 boot();
 })();
