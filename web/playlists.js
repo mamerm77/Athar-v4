@@ -13,7 +13,7 @@ function all() { const s = S(); if (!Array.isArray(s.lists)) { const out = [];
     (Array.isArray(s.gpl) ? s.gpl : []).forEach(x => { const it = (x && Array.isArray(x.s) ? x.s : []).map(clean).filter(Boolean); if (it.length) out.push({ id: nid(), n: name(X.AL(x.n)) || L('قائمة', 'Playlist'), items: it }); });
     const old = (Array.isArray(s.pls) ? s.pls : []).map(x => x && clean({ s: x.s, a: x.a, b: x.b, each: x.ra, range: x.rr, gap: x.gap })).filter(Boolean); if (old.length) out.push({ id: 'hifz', n: L('مقاطع الحفظ', 'Memorising'), items: old });
     s.lists = out; X.save(); } return s.lists; }
-const PRE = () => window.ATHAR_PRESETS || [], preset = id => { const m = /^p(\d+)$/.exec(id), p = m && PRE()[+m[1]]; return p ? { id, n: L(p[0], p[1]), items: p[2].map(s => ({ s })), fixed: 1 } : null; };
+const PRE = () => window.ATHAR_PRESETS || [], preset = id => { const m = /^p(\d+)$/.exec(id), p = m && PRE()[+m[1]]; return p ? { id, n: L(p[0], p[1]), items: p[2].map(s => ({ s })), fixed: 1, at: (S().lat || {})[id] } : null; };
 const get = id => all().find(x => x.id === id) || preset(id);
 const keep = () => X.save(), again = () => { if (/^(glist|gmedia|playlist)$/.test(X.cur.r)) { const a = document.querySelector('#app'), y = a.scrollTop; X.render(); a.scrollTop = y; } };
 function make(n, items) { if (all().length >= MAXL) { X.toast(L('وصلت إلى 200 قائمة. احذف قائمة لا تحتاجها أولًا.', 'You have 200 playlists. Delete one you don’t need first.')); return null; } const l = { id: nid(), n: name(n) || L('قائمة', 'Playlist'), items: (items || []).map(clean).filter(Boolean).slice(0, MAXI) }; all().unshift(l); keep(); return l; }
@@ -92,7 +92,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   else if ('plNow' in d) { if (sh) sh.close(true); const x = nowItem(); if (MP.rec && MP.pl == null) x.rec = MP.rec; addSheet([x]); } else if ('plQueue' in d) { if (sh) sh.close(true); addSheet((S().recQ || []).slice()); } }); });
 /* the row that plays is marked, and its place is kept for next time */
 const mark = () => { if (X.cur.r !== 'glist') return; document.querySelectorAll('#app .pl-row[data-r]').forEach(r => r.classList.toggle('now', !!(MP.active && MP.pl && MP.pl.id === String(X.cur.p.id) && MP.plAt === +r.dataset.r))); };
-window.ATHAR_LISTS = { all, get, make, add, hifz, play, page, section, addSheet, itemSheet, clean, out, into, sub, mark, place(id, at) { const l = all().find(x => x.id === id); if (l) { if (at) l.at = at; else delete l.at; } } };
+window.ATHAR_LISTS = { all, get, make, add, hifz, play, page, section, addSheet, itemSheet, clean, out, into, sub, mark, place(id, at) { const l = all().find(x => x.id === id); if (l) { if (at) l.at = at; else delete l.at; } else if (preset(id)) { const m = S().lat = S().lat || {}; if (at) m[id] = at; else delete m[id]; } } };
 if (/^(glist|gmedia|playlist)$/.test(X.cur.r)) X.ensureQuran().then(again).catch(() => {});
 };
 boot();

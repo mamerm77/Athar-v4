@@ -1,5 +1,13 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.44 / v347 / 267: listening, steps 3 and 4 (Listening home, full-screen player)
+- Branch `claude/314-listening`, on top of steps 1 and 2. Not merged, not deployed.
+- New file `web/listening.js` (`window.ATHAR_HOME`). `#gmedia` is now the Listening home: continue, four sessions (Sleep, Study, Work, Reflection; each starts a playlist the user can change, `S.lcards`), reciters, random reciter, history, playlists. Every old link of the page is kept under "More listening".
+- `#gplayer` is the full-screen player on the same engine (`MP`). With nothing playing it opens the home. Hold next/previous = surah. Swipe up on the small player opens it; swipe down closes it only when paused.
+- The session purpose (`MP.ctx`) is only what the user picked; never guessed, never sent. Favourites are an ordinary playlist with id `fav`.
+- Classes are `lhm-*` and `gpx-*`; `ls-*` belongs to lessons.css. The Qur'an text is read only and not animated. SANAD is untouched; the seek bar leaves room for it.
+- Urdu and Indonesian strings are drafts and need a native check.
+
 ## 3.99.43 / v346 / 266: listening, step 2 (one playlist system)
 
 - `playlists.js` (`ATHAR_LISTS`) owns every list, in `S.lists`. Item: `{s, a?, b?, each?, range?, gap?, rec?}`. Every item, typed or from a file, goes through `clean()`.
