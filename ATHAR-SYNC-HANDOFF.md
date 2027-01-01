@@ -1,6 +1,6 @@
 ﻿# ATHAR Sync Handoff
 
-## 3.99.53 / v356 / 276: Claude's work joined with Antigravity's 3.99.50 to 3.99.52, and an audit of it
+## 3.99.54 / v357 / 277: Claude's work joined with Antigravity's 3.99.50 to 3.99.53, and an audit of it
 
 On main, not published from here. Start the next change from this version.
 - Misbaha swipe goes through the owner's whole list and then the 12 additions (it reached only the 12); inside a set it moves between the set's steps again.
@@ -10,6 +10,7 @@ On main, not published from here. Start the next change from this version.
 - Texts: the healing du'a has the wording of Bukhari 5743; the three Qur'an du'as use the app's own Tanzil text; a count of 100 says it is for keeping count only. All 12 still await a scholar.
 - The additions are one row until opened, can be searched and have 3D icons. The second ring is hidden where the counter has one.
 - Explore tiles use the app's painted pictures (objects were cropped). Names in Urdu and Indonesian are drafts.
+- After-prayer adhkar: a count made in the chapter is no longer set back to zero by the added card (the chapter's record is the truth, __adhkarAdd.mirror/onChange); its tap handler is on the page, not on #app, where it piled up; a button starts them again for the next prayer and keeps all counts.
 - 24 new 3D objects in art/obj (rug, door, suitcase, raincloud and others), used in adhkar-icons.js.
 
 ## 3.99.50 / v353 / 273: playlists finished, small listening items, video pictures

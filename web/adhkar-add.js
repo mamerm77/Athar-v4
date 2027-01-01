@@ -49,20 +49,23 @@ const boot = () => {
     s.adTotal = Math.max(0, (s.adTotal || 0) + d); };
   /* one tap is written in one place only: the misbaha's day when counted there, the adhkar's day when counted on the card */
   const credit = (a, d, tas) => { try { if (tas) X.ONE.credit(a.text, X.ONE.isIst(a.text), d); else { X.tallyAdd(a.text, d); creditStats(a, d); } } catch (e) {} };
+  const changed = a => { const h = window.__adhkarAdd && window.__adhkarAdd.onChange; if (h) h(a); };
+  /* the same dhikr counted in its chapter: show it here too, with nothing counted again */
+  const mirror = (id, n) => { if (doneOf(id) !== n) { st.done[id] = n; persist(); if (current() && current().id === id) S().tas.n = n; } };
   function addShared(a, tas) { if (!a) return false; if (doneOf(a.id) >= a.repeat) { X.toast && X.toast(L('اكتمل', 'Complete')); return false; }
     st.done[a.id] = doneOf(a.id) + 1; persist();
     credit(a, 1, tas); const end = doneOf(a.id) >= a.repeat; X.hapt && X.hapt(end ? [20, 40, 20] : 8); if (end && X.toast) X.toast(L('اكتمل', 'Complete'));
     if (current() && current().id === a.id) { S().tas.n = doneOf(a.id); }
-    X.save(); paint(); return true; }
+    X.save(); changed(a); paint(); return true; }
   function undoShared(a, tas) { if (!a || doneOf(a.id) <= 0) return false;
     st.done[a.id] = doneOf(a.id) - 1; persist();
     credit(a, -1, tas);
     if (current() && current().id === a.id) { S().tas.n = doneOf(a.id); }
-    X.save(); paint(); return true; }
+    X.save(); changed(a); paint(); return true; }
   function resetShared(a) { if (!a) return false;
     st.done[a.id] = 0; persist();
     if (current() && current().id === a.id) { S().tas.n = 0; }
-    X.save(); paint(); return true; }
+    X.save(); changed(a); paint(); return true; }
   function pick(a) { if (!a) return;
     X.ONE.pick({ ar: a.text, en: a.en, n: a.repeat, id: 'adhadd:' + a.id });
     S().tas.n = doneOf(a.id); X.save(); }
@@ -229,7 +232,7 @@ const boot = () => {
   window.addEventListener('resize', paint);
   paint();
   window.__adhkarAdd = { A, doneOf, remainOf, addShared, undoShared, resetShared, pick, move, current,
-    showCard, version: '3.99.53' };
+    showCard, mirror, onChange: null, version: '3.99.54' };
 };
 boot();
 })();
