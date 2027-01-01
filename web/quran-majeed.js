@@ -542,6 +542,7 @@ function open(ctx,at){
       if(st.repeat==='surah'){ playAt(0,true); return; } if(cont()&&st.surah<114){ A.buf=true; paintBar(); cross(1,true).then(ok=>{ if(!ok){ A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); } }); return; }
       A.playing=false; A.buf=false; paintBar(); toast(st.surah>=114?(RTL?'اكتملت قراءة القرآن':'Qur’an reading complete'):(RTL?'انتهت السورة — القراءة المستمرة متوقفة':'Surah ended — continuous reading is off')); } };
   au.addEventListener('timeupdate',()=>ZZ.tick());
+  au._heard=()=>({s:st.surah,v:(st.verses[A.idx]||{}).n,n:st.verses.length,rec:store.reciter});
   for(const k in H) au.addEventListener(k,H[k]);
   function startPlayback(){ A.buf=true; paintBar(); let p; try{ p=au.play(); }catch(e){ p=Promise.reject(e); }
     return Promise.resolve(p).catch(e=>{ if(e&&e.name==='AbortError') return; A.playing=false; A.buf=false; A.err=T('startErr'); showAudioErr(); paintBar(); }); }

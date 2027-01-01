@@ -1,5 +1,14 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.46 / v349 / 269: listening, step 6 (insights), and no nature sound under recitation
+- Branch `claude/316-insights`, on top of `claude/315-reciters`. Not merged, not deployed.
+- New file `web/listen-log.js` (`window.ATHAR_HEARD`), page `#heard` (child of `#gmedia`). **Off until the person turns it on.**
+- Its own IndexedDB store `athar-heard` (`days`, `kv`). Never in `S`, `ATHAR_MAP.STORES` or the backup, and never sent. Keep it that way.
+- A player is counted when its audio element has `_heard()` returning `{s,v,n,rec,ctx}`: the main engine, the stream, Majeed, Tayiba, and the qira'at player (time and surah only). Practice clips (Hifz Studio, word by word) are not counted.
+- Only heard seconds count. An ayah counts after four fifths of it; a surah when all its ayahs were heard within 7 days.
+- `app.js`: `ambQuiet()` silences nature sounds as soon as any voice plays (`__audioClaim`) and brings them back about 4 seconds after it ends.
+- Urdu and Indonesian strings are drafts.
+
 ## 3.99.45 / v348 / 268: listening, step 5 (reciter pages)
 - Branch `claude/315-reciters`. Not merged, not deployed.
 - New file `web/reciters.js` (`window.ATHAR_RECS`): `#gaudio` is the list of all 46 recitations (search, filters, favourites), `#greciter` the page of one (continue, shuffle, 114 surahs, downloads). `chunk-golden.js` only delegates. Both routes left the `FULL` set, so the app's own bar shows.

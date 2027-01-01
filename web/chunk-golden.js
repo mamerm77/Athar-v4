@@ -127,6 +127,7 @@ SCREENS.gw2qOld=(el,p)=>gdWait(el,X=>{ const f=p.f||'all', A=X.w2q.WAY2QURAN_MUS
 const GPRESETS=[['قصيرة','Short',[112,113,114]],['جزء عمّ','Juz Amma',[...Array(37)].map((_,i)=>78+i)],['الأربع اليومية','Daily four',[36,56,67,78]],['القلاقل','The three Quls',[109,112,113,114]],['كهف الجمعة','Friday Kahf',[18]],['قبل النوم','Before sleep',[67,112,113,114]],['الرقية','Ruqyah',[1,112,113,114]],['الليل','Night',[67,73]],['قراءة الجمعة','Friday reading',[18,36]]];
 window.ATHAR_PRESETS=GPRESETS; /* the lists themselves live in playlists.js */
 SCREENS.glist=(el,p={})=>{ if(!(D&&D.length)||!window.ATHAR_LISTS){ el.innerHTML=`<div class="scr">${title(L('القوائم','Playlists'),'')}<div class="card note">${T('loading')}</div></div>`; ensureQuran().then(()=>{ if(cur.r==='glist'&&window.ATHAR_LISTS) render(); }).catch(()=>_dataFail(el,()=>render())); return; } window.ATHAR_LISTS.page(el,p); };
+SCREENS.heard=(el,p={})=>{ if(window.ATHAR_HEARD&&window.ATHAR_HEARD.page&&D&&D.length) return window.ATHAR_HEARD.page(el); el.innerHTML=`<div class="scr">${title(L('ملخص استماعك','Listening insights'),'')}<div class="card note">${T('loading')}</div></div>`; ensureQuran().then(()=>{ if(cur.r==='heard'&&window.ATHAR_HEARD&&window.ATHAR_HEARD.page) render(); }).catch(()=>_dataFail(el,()=>render())); };
 SCREENS.gmedia=el=>gdWait(el,X=>{
   el.innerHTML=`<div class="scr lhm">${title(L('الاستماع','Listening'),'')}
    ${window.ATHAR_HOME?window.ATHAR_HOME.home():''}
@@ -134,6 +135,7 @@ SCREENS.gmedia=el=>gdWait(el,X=>{
    ${window.ATHAR_LISTS?window.ATHAR_LISTS.section():''}
    <div class="eyebrow" style="margin:16px 4px 8px">${L('المزيد من الاستماع','More listening')}</div>
    <button type="button" class="btn s2 w" data-lt-sleep style="margin-bottom:8px">${L('مؤقت النوم','Sleep timer')}</button>
+   ${gRow('heard','list',L('ملخص استماعك','Listening insights'),L('على جهازك فقط، ومتوقف حتى تشغّله','On your device only, and off until you turn it on'))}
    ${gRow('playlist','list',L('التكرار للحفظ','Repeat for memorising'),L('تكرار كل آية وتكرار المقطع','Repeat each ayah and the range'))}
    ${gRow('audio','download',L('التلاوات دون اتصال','Offline recitations'),L('تنزيل السور للقارئ المختار','Download surahs for your reciter'))}
    ${gRow('stream','headphones',L('البث المتواصل','Continuous stream'),L('من الفاتحة إلى الناس بلا توقف','From Al-Fatihah to An-Nas without stopping'))}
