@@ -147,26 +147,9 @@ SCREENS.heritageRead = (el, p = {}) => { const id = +p.id;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث', 'Heritage Library'))}<p class="note" style="margin:16px">${L('جارٍ فتح الكتاب…', 'Opening the book…')}</p></div>`;
   Promise.all([loadAll(), bookOf(id)]).then(([, d]) => { if (!el.isConnected) return; const b = CAT.books.find(x => x.id === id);
     if (!d || !b) { el.querySelector('.note').textContent = L('هذا الكتاب غير محفوظ على جهازك.', 'This book is not saved on this device.'); return; }
-    const pages = d.pages || [], meta = Object.values(d).find(v => v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).some(x => Array.isArray(x) && x[0] && x[0].title)) || {};
-    const toc = (Object.values(meta).find(x => Array.isArray(x) && x[0] && x[0].title) || []);
-    let i = Math.min(pages.length - 1, Math.max(0, p.at != null ? +p.at : (st.pos[id] || 0)));
-    const scr = el.querySelector('.scr');
-    const show = () => { const pg = pages[i] || { text: '' }, raw = strip(pg.text), cut = raw.indexOf('\n_________'), body = cut >= 0 ? raw.slice(0, cut) : raw, fn = cut >= 0 ? raw.slice(cut).replace(/^\n_+\n?/, '') : '';
-      st.pos[id] = i; save();
-      scr.innerHTML = title(b.title, (b.author || '') + (b.death ? ' · ' + L('ت', 'd.') + ' ' + yr(b.death) + ' ' + L('هـ', 'AH') : '')) +
-        `<p class="note" style="margin:0 16px">${badge(b, true)} · ${L('المصدر', 'Source')}: <a href="${turathURL(id)}" target="_blank" rel="noopener noreferrer">turath.io/${id}</a></p>
-        <div class="row" style="gap:8px;margin:10px 14px"><input type="search" data-hr-q placeholder="${L('ابحث داخل الكتاب', 'Search in this book')}" style="flex:1;min-height:50px"><button type="button" class="btn s2 sm" data-hr-toc style="min-height:50px">${L('الفهرس', 'Contents')}</button></div>
-        <div data-hr-res style="margin:0 14px"></div>
-        <div class="card" style="margin:0 14px"><p class="note" style="margin:0 0 8px">${L('ج', 'Vol.')} ${esc(pg.vol || '')} · ${L('ص', 'p.')} ${num(pg.page || i + 1)}</p><div class="hx-pg">${esc(body)}</div>${fn ? `<div class="hx-fn">${esc(fn)}</div>` : ''}</div>
-        <div class="row" style="gap:8px;margin:12px 14px"><button type="button" class="btn s2" data-hr-prev ${i ? '' : 'disabled'} style="flex:1;min-height:52px">${L('السابق', 'Previous')}</button><button type="button" class="btn" data-hr-next ${i < pages.length - 1 ? '' : 'disabled'} style="flex:1;min-height:52px">${L('التالي', 'Next')} · ${num(i + 1)} / ${num(pages.length)}</button></div>`;
-      const res = scr.querySelector('[data-hr-res]'), go1 = j => { i = Math.max(0, Math.min(pages.length - 1, j)); show(); window.scrollTo(0, 0); };
-      scr.querySelector('[data-hr-prev]').onclick = () => go1(i - 1); scr.querySelector('[data-hr-next]').onclick = () => go1(i + 1);
-      scr.querySelector('[data-hr-toc]').onclick = () => { res.innerHTML = res.innerHTML ? '' : (toc.length ? toc.slice(0, 400).map(t => `<button type="button" class="set-row" data-hr-at="${(t.page || 1) - 1}" style="width:100%;min-height:46px;text-align:start;padding-inline-start:${(t.level || 1) * 10}px">${esc(strip(t.title))}</button>`).join('') : `<p class="note">${L('لا فهرس لهذا الكتاب', 'No contents for this book')}</p>`); };
-      const qi = scr.querySelector('[data-hr-q]'); qi.oninput = () => { const n = norm(qi.value.trim()); if (n.length < 3) { res.innerHTML = ''; return; } const hits = [];
-        for (let k = 0; k < pages.length && hits.length < 25; k++) { const t = strip(pages[k].text), j = norm(t).indexOf(n); if (j >= 0) hits.push([k, t.slice(Math.max(0, j - 40), j + 120)]); }
-        res.innerHTML = hits.length ? hits.map(([k, t]) => `<button type="button" class="set-row" data-hr-at="${k}" style="width:100%;min-height:50px;text-align:start"><span class="note">${L('ص', 'p.')} ${num(pages[k].page || k + 1)}</span> ${esc(t)}…</button>`).join('') : `<p class="note">${L('لا نتائج', 'No results')}</p>`; };
-      res.onclick = e => { const a = e.target.closest('[data-hr-at]'); if (a) go1(+a.dataset.hrAt); }; };
-    show(); }).catch(() => { const n = el.querySelector('.note'); if (n) n.textContent = L('تعذّر فتح الكتاب.', 'Could not open the book.'); }); };
+    const B = window.ATHAR_BOOK, K = B.fromTurath(d), key = 'tr:' + id;
+    B.open(el, { id: key, title: b.title, author: (b.author || '') + (b.death ? ' · ' + L('ت', 'd.') + ' ' + yr(b.death) + ' ' + L('هـ', 'AH') : ''), ...K, at: p.at != null ? +p.at : !B.at(key) && st.pos[id] ? st.pos[id] : null, cite: 'turath.io/' + id, onAt: i => { st.pos[id] = i; save(); },
+      source: `<p>${badge(b, true)}</p><p>${L('المصدر', 'Source')}: <a href="${turathURL(id)}" target="_blank" rel="noopener noreferrer">turath.io/${id}</a></p>` }); }).catch(() => { const n = el.querySelector('.note'); if (n) n.textContent = L('تعذّر فتح الكتاب.', 'Could not open the book.'); }); };
 
 /* reachability: a card at the top of the OpenITI library, and in Library / More */
 const card = () => `<button type="button" class="card" data-goto="heritage" data-hx-entry style="display:block;width:calc(100% - 28px);margin:0 14px 12px;text-align:start;cursor:pointer;font:inherit;color:inherit"><b>${L('المستويات الثلاثة وحزم المواضيع', 'Three rights tiers and subject packs')} ←</b><span class="note" style="display:block;margin-top:4px">${L('حزم تنزيل حسب الموضوع، وكتب تراث والشاملة مع مستوى حقوق كل كتاب.', 'Downloadable subject packs, and Turath/Shamela books with each book’s rights tier.')}</span></button>`;

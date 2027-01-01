@@ -1,5 +1,10 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.40 / v343 — fast start and one book reader (branch `claude/310-fast-start`)
+- Start: index.html paints a frame first; styles and sync scripts load after it, all at once. boot.js keeps a start log, retries once, then offers Try again / Repair. New stylesheets also need a `<link rel="preload">` line in the head.
+- Addresses: `#/{ar|en|ur|id}/{section}/{page}`; `/ar/today` and the like go through open.html. Read an address with `ATHAR_MAP.hash()`, never `location.hash`.
+- Books: every library opens in `web/book-reader.js` (`ATHAR_BOOK.open`). Do not build another reader; give it pages or chapters. It never changes a book's words.
+
 ## 3.99.39 / v342 — one calm system (branch `claude/309-unslop`)
 - `web/unslop.css` loads last. Gold-brown = the action, ink = what is chosen, lantern = prayed. Six text sizes a page, weights 400-600, small Arabic never under 13px. Put new button, chip and size rules there or reuse its classes.
 - Fixed from 3.99.37: blocks added above a page's first `.seg` or first `input` made other files attach to the wrong place (Qira'at tab, Go to, Picture style). Select by a data attribute, not by "the first one".

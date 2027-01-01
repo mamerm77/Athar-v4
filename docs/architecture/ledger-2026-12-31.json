@@ -2557,5 +2557,25 @@
   "Today",
   "Undo",
   "Vibration"
- ]
+ ],
+ "replaced": {
+  "data-hr-at": "data-bk-to",
+  "data-hr-next": "data-bk-nx",
+  "data-hr-prev": "data-bk-pv",
+  "data-hr-q": "data-bk-q",
+  "data-hr-res": "data-bk-ls",
+  "data-hr-toc": "data-bk-toc",
+  "data-oi-at": "data-bk-to",
+  "data-oi-copy": "data-bk-cpp",
+  "data-oi-copyplain": "data-bk-cpt",
+  "data-oi-next": "data-bk-nx",
+  "data-oi-prev": "data-bk-pv",
+  "data-oi-rq": "data-bk-q",
+  "data-oi-rres": "data-bk-ls",
+  "data-oi-toc": "data-bk-toc",
+  "data-qnx": "data-bk-nx",
+  "data-qpv": "data-bk-pv",
+  "data-qtoc": "data-bk-ls",
+  "data-qtocb": "data-bk-toc"
+ }
 }

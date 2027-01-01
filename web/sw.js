@@ -47,6 +47,8 @@ const CORE_ASSETS = [
   './hints.js',
   './map.js',
   './unslop.css',
+  './book-reader.css',
+  './book-reader.js',
   './boot-lang.js',
   './tokens.css',
   './open.html',

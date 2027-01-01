@@ -13,5 +13,5 @@ const w = { location: { hash: '' } }; vm.runInNewContext(read('map.js'), { windo
 const listed = new Set(M.SECTIONS.flatMap(x => x[2])), replaced = L.replaced || {};
 for (const r of L.routes) if (!M.known(r) && !M.DETAIL[r]) bad.push('page gone: ' + r);
 for (const [k, l] of Object.entries(L.sections)) { const n = (M.SECTIONS.find(x => x[0] === k) || [])[2] || []; for (const r of l) if (!listed.has(r)) bad.push(`not in More any more: ${r}`); if (l.slice(0, 6).join() !== n.slice(0, 6).join()) bad.push(`first tiles of "${k}" changed: ${n.slice(0, 6).join(' ')}`); }
-for (const k of ['controls', 'keys', 'misbaha']) for (const x of L[k]) if (!now[k].includes(x) && !replaced[x] && !src.includes(x)) bad.push(`${k}: ${x} is gone`);
+for (const k of ['controls', 'keys', 'misbaha']) for (const x of L[k]) if (!now[k].includes(x) && !(replaced[x] && src.includes(replaced[x].replace(/^data-/, 'data-'))) && !src.includes(x)) bad.push(`${k}: ${x} is gone`);
 console.log(bad.length ? bad.join('\n') : `no-loss: ${L.routes.length} pages, ${Object.keys(L.sections).length} sections, ${L.controls.length} controls, ${L.keys.length} saved keys, ${L.misbaha.length} misbaha tiles of 31 December all present`); process.exit(bad.length ? 1 : 0);

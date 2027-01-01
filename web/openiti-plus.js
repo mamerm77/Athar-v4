@@ -146,9 +146,7 @@ SCREENS.openitiRead = (el, p = {}) => { const b = byId(p.id);
     return; }
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L(b.ar,b.en), L(b.aAr,b.aEn) + ' · ' + L('ت','d.') + ' ' + num(b.death) + ' ' + L('هـ','AH'))}
   <p class="note" style="margin:0 16px">${rights(b)} · ${mb(b.size)}</p>
-  <div style="margin:12px 14px" class="row"><input type="search" data-oi-rq aria-label="${L('ابحث داخل هذا الكتاب','Search in this book')}" placeholder="${L('ابحث داخل هذا الكتاب','Search in this book')}" style="flex:1;min-height:52px">
-  <button type="button" class="btn s2 sm" data-oi-toc style="min-height:52px">${L('الفهرس','Contents')}</button></div>
-  <div data-oi-rres style="margin:0 14px"></div><div data-oi-body style="margin:0 14px"><p class="note">${L('جارٍ تحميل الكتاب…','Loading book…')}</p></div></div>`;
+  <div data-oi-body style="margin:0 14px"><p class="note">${L('جارٍ تحميل الكتاب…','Loading book…')}</p></div></div>`;
   const loadBook = () => textOf(b).then(raw => { if (!el.isConnected) return;
     if (!raw) { const body0 = el.querySelector('[data-oi-body]');
       body0.innerHTML = `<div class="card" style="margin:8px 0"><b>${L('هذا المصدر غير محفوظ على جهازك بعد','This source is not saved on your device yet')}</b>
@@ -160,40 +158,11 @@ SCREENS.openitiRead = (el, p = {}) => { const b = byId(p.id);
         try { await download(b, pc => { pr.textContent = num(pc) + '%'; }); loadBook(); }
         catch (e) { pr.textContent = e && e.code === 'quota' ? L('بلغت حد ٦٠ تنزيلًا اليوم؛ يتجدد غدًا','Daily limit of 60 downloads reached; it resets tomorrow') : L('تعذّر التنزيل، حاول مجددًا','Download failed, try again'); btn.disabled = false; } };
       return; }
-    const paras = parse(raw);
-    const body = el.querySelector('[data-oi-body]'); let shown = 0; const PAGE = 160;
-    let start = (p.at != null ? +p.at : (st.pos[b.id] || 0)); if (start >= paras.length) start = 0;
-    const renderChunk = from => { const slice = paras.slice(from, from + PAGE);
-      body.innerHTML = slice.map((x,i)=> x.h
-        ? `<h${x.h+1} data-pi="${from+i}" style="margin:18px 0 8px">${esc(x.t)}</h${x.h+1}>`
-        : `<p data-pi="${from+i}" style="line-height:2;font-size:18px;margin:0 0 10px">${esc(x.t)}${x.pg?` <span class="note">[${esc(x.pg)}]</span>`:''}</p>`).join('')
-        + `<div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0">
-           ${from>0?`<button type="button" class="btn s2" data-oi-prev style="min-height:52px">${L('السابق','Previous')}</button>`:''}
-           ${from+PAGE<paras.length?`<button type="button" class="btn" data-oi-next style="min-height:52px">${L('التالي','Next')} · ${num(from+PAGE)} / ${num(paras.length)}</button>`:''}
-           <button type="button" class="btn s2" data-oi-copy style="min-height:52px">${L('انسخ مع الإسناد','Copy with citation')}</button>
-           <button type="button" class="btn s2" data-oi-copyplain style="min-height:52px">${L('انسخ النص فقط','Copy text only')}</button></div>`;
-      shown = from; st.pos[b.id] = from; save(st); window.scrollTo(0,0);
-      const nx = body.querySelector('[data-oi-next]'), pv = body.querySelector('[data-oi-prev]'), cp = body.querySelector('[data-oi-copy]'), cp2 = body.querySelector('[data-oi-copyplain]');
-      if (nx) nx.onclick = () => renderChunk(from + PAGE);
-      if (pv) pv.onclick = () => renderChunk(Math.max(0, from - PAGE));
-      if (cp) cp.onclick = async () => { const txt = slice.filter(x=>!x.h).slice(0,3).map(x=>x.t).join('\n')
-        + '\n— ' + L(b.ar,b.en) + '، ' + L(b.aAr,b.aEn) + ' · OpenITI ' + b.id + ' · CC BY-NC-SA 4.0';
-        try { await navigator.clipboard.writeText(txt); cp.textContent = L('تم النسخ ✓','Copied ✓'); } catch (e) {} };
-      if (cp2) cp2.onclick = async () => { const txt = slice.filter(x=>!x.h).slice(0,3).map(x=>x.t).join('\n');
-        try { await navigator.clipboard.writeText(txt); cp2.textContent = L('تم النسخ ✓','Copied ✓'); } catch (e) {} }; };
-    renderChunk(Math.floor(start / PAGE) * PAGE);
-    const rq = el.querySelector('[data-oi-rq]'), rres = el.querySelector('[data-oi-rres]');
-    let rqT = null;
-    rq.oninput = () => { clearTimeout(rqT); rqT = setTimeout(() => { const n = norm(rq.value); if (n.length < 3) { rres.innerHTML=''; return; }
-      const hits = []; for (let i=0;i<paras.length && hits.length<20;i++) if (norm(paras[i].t).includes(n)) hits.push(i);
-      rres.innerHTML = hits.length ? hits.map(i=>`<button type="button" class="set-row" data-oi-at="${i}" style="min-height:52px;width:100%;text-align:start">
-        <span class="note">${esc(paras[i].pg||'')}</span> ${esc(paras[i].t.slice(0,160))}…</button>`).join('')
-        : `<p class="note">${L('لا نتائج','No results')}</p>`;
-      rres.onclick = ev => { const j = ev.target.closest('[data-oi-at]'); if (j) { rres.innerHTML=''; renderChunk(Math.floor(+j.dataset.oiAt / PAGE) * PAGE); } }; }, 220); };
-    el.querySelector('[data-oi-toc]').onclick = () => { const heads = paras.map((x,i)=>({x,i})).filter(o=>o.x.h && o.x.h<=2).slice(0,300);
-      rres.innerHTML = heads.length ? heads.map(o=>`<button type="button" class="set-row" data-oi-at="${o.i}" style="min-height:48px;width:100%;text-align:start">${esc(o.x.t)}</button>`).join('')
-        : `<p class="note">${L('لا فهرس معنون في هذه النسخة','No headed contents in this version')}</p>`;
-      rres.onclick = ev => { const j = ev.target.closest('[data-oi-at]'); if (j) { rres.innerHTML=''; renderChunk(Math.floor(+j.dataset.oiAt / PAGE) * PAGE); } }; };
+    /* the one reader for every book; places saved by the older reader are found again by their words */
+    const B = window.ATHAR_BOOK, K = B.fromOpenITI(raw), id = 'oi:' + b.id, old = p.at != null ? +p.at : !B.at(id) ? st.pos[b.id] : null; let at = null;
+    if (old) { const q = parse(raw).slice(old).find(x => x.t.length > 20); if (q) at = B.pageOf(K.pages, q.t); }
+    B.open(el, { id, title: L(b.ar, b.en).split(' :: ')[0], author: L(b.aAr, b.aEn) + ' · ' + L('ت', 'd.') + ' ' + num(b.death) + ' ' + L('هـ', 'AH'), ...K, at, cite: 'OpenITI ' + b.id + ' · CC BY-NC-SA 4.0', source: `<p>${rights(b)}</p><p>${L('الحجم', 'Size')}: ${mb(b.size)}</p>`,
+      flags: [String(b.flags || '').includes('o') && L('هذا النص مأخوذ بالتعرّف الضوئي ولم يُصحَّح، فقد تجد فيه أخطاء.', 'This text came from optical recognition and is uncorrected, so it may contain mistakes.'), String(b.flags || '').includes('i') && L('هذه النسخة غير مكتملة.', 'This copy is incomplete.')].filter(Boolean) });
   }).catch(() => { const body = el.querySelector('[data-oi-body]');
     if (body) body.innerHTML = `<p class="note">${L('تعذّر تحميل الكتاب. تحقق من الاتصال وحاول مجددًا.','Could not load the book. Check connection and retry.')}</p>`; });
   loadBook();

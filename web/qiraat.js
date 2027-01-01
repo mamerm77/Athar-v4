@@ -632,30 +632,10 @@ SCREENS.qbook = (el, p) => {
     return J('books/' + id + '.json.gz');
   }).then(D => {
     if (!D || !$('[data-qbody]', el)) return;
-    $('.title h1', el).textContent = L(D.t, D.te || D.t); const sub = $('.title p', el); if (sub) sub.textContent = `${L(D.a, D.ae || D.a)} · ${yr(D.d)}${L(' هـ', ' AH')}`;
-    const H = D.h.length ? D.h : [[1, D.t, 0]], PER = 40;
-    const rangeOf = i => [H[i][2], i + 1 < H.length ? H[i + 1][2] : D.p.length];
-    if (pi >= 0) { hi = 0; H.forEach((h, i) => { if (h[2] <= pi) hi = i; }); page = Math.floor((pi - H[hi][2]) / 40); }
-    const saved = Q.lib[id];
-    const toc = () => `<div class="card"><p class="note">${esc(D.ed ? L('تحقيق: ', 'Edited by: ') + D.ed : '')}${D.pub ? ' · ' + esc(D.pub) : ''}</p><p class="note">${L('النص من مدونة OpenITI (CC BY-NC-SA 4.0)، دون الحواشي والمقدمات الحديثة.', 'Text from the OpenITI corpus (CC BY-NC-SA 4.0), without modern footnotes and introductions.')}</p>${saved ? `<button type="button" class="btn w" data-qh="${saved.h}" data-qpg="${saved.pg || 0}" style="margin-top:8px">${L('تابع من حيث توقفت', 'Continue where you stopped')}</button>` : ''}</div>
-      <input class="field" type="search" data-qq placeholder="${L('ابحث في الكتاب', 'Search the book')}" aria-label="${L('ابحث في الكتاب', 'Search the book')}" style="margin-bottom:10px">
-      <div data-qtoc>${H.slice(0, 600).map((h, i) => `<button type="button" class="li" data-qh="${i}" style="padding-inline-start:${(h[0] - 1) * 14}px;min-height:44px"><div class="grow ar" dir="rtl">${esc(h[1])}</div></button>`).join('')}${H.length > 600 ? `<p class="note">${L('اعرض باقي الأبواب بالبحث.', 'Use search to reach the other chapters.')}</p>` : ''}</div>`;
-    const read = () => {
-      const [a, z] = rangeOf(hi), from = a + page * PER, to = Math.min(z, from + PER);
-      Q.lib[id] = { h: hi, pg: page, at: Date.now() }; save();
-      if (pi >= 0 && !read.done) { read.done = 1; setTimeout(() => { const t = el.querySelector(`[data-pi="${pi}"]`); if (t) { t.scrollIntoView({ block: 'start' }); t.style.background = 'rgba(201,162,39,.16)'; t.style.borderRadius = '8px'; } }, 80); }
-      $('[data-qbody]', el).innerHTML = `<button type="button" class="chip" data-qtocb>${ic('list', 14)} ${L('الفهرس', 'Contents')}</button><h2 class="ar" dir="rtl" style="margin:12px 0 8px">${esc(H[hi][1])}</h2>${D.p.slice(from, to).map((t, k) => `<p data-pi="${from + k}" dir="rtl" lang="ar" class="ar" style="font-size:${Math.max(17, (Q.size || 26) - 8)}px;line-height:2;margin-bottom:10px">${esc(t)}</p>`).join('')}
-        <div class="grid2" style="margin-top:10px"><button type="button" class="btn s2" data-qpv>${L('السابق', 'Previous')}</button><button type="button" class="btn s2" data-qnx>${L('التالي', 'Next')}</button></div><p class="note" style="margin-top:8px">${L(`الفقرات ${num(from + 1)}–${num(to)} من ${num(D.p.length)}`, `Paragraphs ${from + 1}–${to} of ${D.p.length}`)}</p>`;
-      top();
-    };
-    const showToc = () => { hi = -1; $('[data-qbody]', el).innerHTML = toc(); const qq = $('[data-qq]', el); qq.onchange = () => { q = qq.value.trim(); if (!q) return showToc(); const f = fold(q), hits = []; for (let i = 0; i < D.p.length && hits.length < 80; i++) if (fold(D.p[i]).includes(f)) hits.push(i); const secOf = i => { let s = 0; for (let k = 0; k < H.length; k++) if (H[k][2] <= i) s = k; return s; }; $('[data-qtoc]', el).innerHTML = hits.length ? hits.map(i => { const s = secOf(i); return `<button type="button" class="li" data-qh="${s}" data-qpg="${Math.floor((i - H[s][2]) / PER)}"><div class="grow"><b class="ar" dir="rtl">${esc(H[s][1])}</b><div class="note ar" dir="rtl">${esc(D.p[i].slice(0, 160))}…</div></div></button>`; }).join('') : `<p class="note">${L('لا نتائج', 'No results')}</p>`; }; };
-    $('[data-qbody]', el).addEventListener('click', e => {
-      const h = e.target.closest('[data-qh]'); if (h) { hi = +h.dataset.qh; page = +(h.dataset.qpg || 0); return read(); }
-      if (e.target.closest('[data-qtocb]')) return showToc();
-      if (e.target.closest('[data-qnx]')) { const [a, z] = rangeOf(hi); if (a + (page + 1) * PER < z) page++; else if (hi + 1 < H.length) { hi++; page = 0; } return read(); }
-      if (e.target.closest('[data-qpv]')) { if (page > 0) page--; else if (hi > 0) { hi--; const [a, z] = rangeOf(hi); page = Math.max(0, Math.ceil((z - a) / PER) - 1); } return read(); }
-    });
-    if (hi >= 0 && hi < H.length) read(); else showToc();
+    const H = D.h.length ? D.h : [[1, D.t, 0]], B = window.ATHAR_BOOK, K = B.fromParas(H, D.p), key = 'qb:' + id, old = Q.lib[id];
+    const para = pi >= 0 ? pi : hi >= 0 && H[hi] ? H[hi][2] + page * 40 : !B.at(key) && old && H[old.h] ? H[old.h][2] + (old.pg || 0) * 40 : -1;
+    B.open(el, { id: key, title: L(D.t, D.te || D.t), author: `${L(D.a, D.ae || D.a)} · ${yr(D.d)}${L(' هـ', ' AH')}`, ...K, at: para >= 0 ? B.pageOf(K.pages, D.p.slice(para).find(x => x.length > 20)) : null, cite: 'OpenITI · CC BY-NC-SA 4.0', onAt: () => { Q.lib[id] = { ...(Q.lib[id] || { h: 0, pg: 0 }), at: Date.now() }; save(); },
+      source: `<p>${esc(D.ed ? L('تحقيق: ', 'Edited by: ') + D.ed : '')}${D.pub ? ' · ' + esc(D.pub) : ''}</p><p>${L('النص من مدونة OpenITI (CC BY-NC-SA 4.0)، دون الحواشي والمقدمات الحديثة.', 'Text from the OpenITI corpus (CC BY-NC-SA 4.0), without modern footnotes and introductions.')}</p>${DRAFT()}` });
   }).catch(e => { const B = $('[data-qbody]', el); if (B) B.innerHTML = fail(e); });
 };
 
