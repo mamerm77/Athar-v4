@@ -1,5 +1,11 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.59 / v362 / 282: P2 bundle 1 (rebased on 3.99.58)
+
+- Ships adaptive `--gold-text` contrast + 40-theme contrast sweep in `phase-a-gates.mjs`, after-Isha "Fajr tomorrow" labelling, printed mushaf loading skeleton/preload-swap/retry + guidance yield, bounded 4s-per-base `qget`/`qBin` timeout + retry on `qlex`/`qpage`, and clearer tool-count + zakat entry-date labels.
+- Files: `tools/phase-a-gates.mjs`, `web/app.js`, `web/chunk-misc.js`, `web/chunk-qtools.js`, `web/guidance.css`, `web/guidance.js`, `web/quiet.js`, `web/sw.js`, `web/tokens.css`, `web/tools-hub.js`, `web/v2.css`, `mobile/android/app/build.gradle`, `ATHAR-SYNC-HANDOFF.md`.
+- Not done: real-device (iPhone) proof is still owed (headless Playwright only so far).
+
 ## 3.99.58 / v361 / 281: Antigravity's 3.99.57 checked
 
 - Its 17 new lesson and children's items had no stored picture and could be black without a connection or in the Android app: they now use the app's own pictures.
