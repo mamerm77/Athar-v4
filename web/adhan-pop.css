@@ -1,0 +1,90 @@
+/* ATHAR Adhan Pop A: floating widget above the dock/mini-player; never takes the screen.
+   Brand tokens only (emerald/gold/ivory), IBM Plex Sans Arabic via --f-arabic, targets >=44px. */
+#adhan-pop{position:fixed;z-index:30;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 92px);
+  max-width:520px;margin-inline:auto;pointer-events:none;font-family:var(--f-latin,system-ui,sans-serif)}
+body.has-mp #adhan-pop{bottom:calc(env(safe-area-inset-bottom) + 168px)}
+body.navhide #adhan-pop{bottom:calc(env(safe-area-inset-bottom) + 16px)}
+body.kidsmode #adhan-pop,body.ap-sheet-open #adhan-pop{display:none}
+#adhan-pop[hidden]{display:none}
+#adhan-pop .ap-pop{pointer-events:auto;border-radius:26px;padding:14px;color:var(--ivory,#fbf5e8);
+  background:color-mix(in srgb,var(--emerald-deep,#0b2a22) 94%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold,#e8c268) 55%,transparent);
+  box-shadow:0 16px 44px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+#adhan-pop .ap-pop.ap-anim{animation:ap-in .45s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes ap-in{from{transform:translateY(24px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#adhan-pop .ap-pop.ap-anim{animation:none}}
+#adhan-pop .ap-row{display:flex;gap:12px;align-items:center}
+#adhan-pop .ap-art{width:54px;height:54px;flex:0 0 54px;border-radius:16px;object-fit:cover}
+#adhan-pop .ap-grow{flex:1;min-width:0}
+#adhan-pop h2{margin:0;font-size:1.0625rem;line-height:1.45}
+#adhan-pop h2 small{font-size:.75rem;opacity:.75;font-weight:500}
+#adhan-pop p{margin:2px 0 0;font-size:.8125rem;opacity:.85;line-height:1.5}
+#adhan-pop .ap-play{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--gold,#e8c268);color:#1d1608;display:grid;place-items:center}
+#adhan-pop .ap-play[disabled]{opacity:.38;cursor:default}
+#adhan-pop .ap-x{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;cursor:pointer;
+  background:transparent;color:inherit;display:grid;place-items:center}
+#adhan-pop .ap-bar{height:4px;border-radius:99px;margin:12px 0 4px;overflow:hidden;background:rgba(251,245,232,.22)}
+#adhan-pop .ap-bar i{display:block;height:100%;width:0;background:var(--gold,#e8c268);transition:width .4s}
+#adhan-pop .ap-times{display:flex;justify-content:space-between;font-size:.75rem;opacity:.8;font-variant-numeric:tabular-nums}
+#adhan-pop .ap-note{font-size:.8125rem}
+#adhan-pop .ap-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;border:0;background:transparent;color:var(--gold,#e8c268);
+  font:inherit;font-weight:700;cursor:pointer;padding:0 6px}
+#adhan-pop .ap-acts{display:flex;gap:8px;margin-top:12px}
+#adhan-pop .ap-acts button{flex:1;min-height:48px;border-radius:999px;padding:6px 8px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--gold,#e8c268) 40%,transparent);
+  background:color-mix(in srgb,var(--emerald,#0f6b53) 55%,transparent);color:var(--ivory,#fbf5e8);
+  font:inherit;font-size:.875rem;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#adhan-pop .ap-acts button.main{background:var(--gold,#e8c268);color:#1d1608;font-weight:700;border:0}
+#adhan-pop .ap-chip{pointer-events:auto;display:flex;align-items:center;gap:2px;width:fit-content;
+  margin-inline-start:auto;border-radius:999px;color:var(--ivory,#fbf5e8);
+  background:color-mix(in srgb,var(--emerald-deep,#0b2a22) 92%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold,#e8c268) 60%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#adhan-pop .ap-chip-main{min-height:44px;border:0;background:transparent;color:inherit;cursor:pointer;
+  font:inherit;font-size:.875rem;display:inline-flex;align-items:center;gap:8px;padding:0 6px 0 16px}
+[dir=rtl] #adhan-pop .ap-chip-main{padding:0 16px 0 6px}
+#adhan-pop:has(.ap-chip){top:calc(env(safe-area-inset-top) + 74px);bottom:auto}
+#adhan-pop .ap-lant{display:inline-grid;place-items:center;width:44px;height:44px;flex:0 0 44px}
+#adhan-pop .ap-lant svg,.ap-sheet .ap-lant svg,.ap-week .ap-wl svg{width:28px;height:28px;overflow:visible}
+.ap-lant svg path,.ap-week .ap-wl svg path{fill:transparent;stroke:currentColor;stroke-width:1.4;opacity:.55}
+.ap-lant.on svg path,.ap-week .ap-wl.on svg path{fill:var(--gold,#e8c268);stroke:var(--gold,#e8c268);opacity:1}
+.ap-lant.on svg,.ap-week .ap-wl.on svg{filter:drop-shadow(0 0 8px rgba(232,194,104,.75))}
+.ap-week .ap-wl.h-jam svg{filter:drop-shadow(0 0 12px rgba(232,194,104,.95))}
+.ap-week .ap-wl.h-on svg path{opacity:.92}.ap-week .ap-wl.h-tardy svg path,.ap-week .ap-wl.h-late svg path{opacity:.65}
+.ap-week .ap-wl.qada svg path{stroke-dasharray:3 3;opacity:.6}
+.ap-week .ap-wl.rest{opacity:.45}
+/* log sheet */
+.ap-sheet{font-family:var(--f-latin,system-ui,sans-serif)}
+:lang(ar) .ap-sheet,:lang(ar) #adhan-pop{font-family:var(--f-arabic,'IBM Plex Sans Arabic',sans-serif)}
+.ap-sheet .ap-note{opacity:.8;font-size:.875rem;line-height:1.6;margin:0 0 12px}
+.ap-sheet .ap-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 8px}
+.ap-sheet .ap-opts button{min-height:64px;border-radius:16px;padding:10px;cursor:pointer;font:inherit;
+  display:flex;align-items:center;gap:8px;text-align:start;color:inherit;
+  border:1px solid var(--line,rgba(127,127,127,.35));background:var(--cardSolid,transparent)}
+.ap-sheet .ap-opts button.sel,.ap-sheet .ap-rowbtn.sel{border-color:var(--gold,#e8c268);
+  box-shadow:inset 0 0 0 1px var(--gold,#e8c268)}
+.ap-sheet .ap-rowbtn,.ap-week .ap-rowbtn{width:100%;min-height:52px;margin:8px 0;border-radius:16px;
+  padding:10px 14px;cursor:pointer;font:inherit;display:flex;justify-content:space-between;align-items:center;
+  color:inherit;border:1px solid var(--line,rgba(127,127,127,.35));background:var(--cardSolid,transparent)}
+.ap-sheet .ap-cta{width:100%;min-height:54px;border:0;border-radius:999px;margin-top:12px;cursor:pointer;
+  background:var(--gold,#e8c268);color:#1d1608;font:inherit;font-size:1rem;font-weight:700}
+/* week lantern rows */
+.ap-week{margin-top:14px}
+.ap-week>b{display:block;margin-bottom:6px}
+.ap-week .ap-wrow{display:flex;align-items:center;gap:10px;min-height:44px}
+.ap-week .ap-wday{flex:0 0 64px;font-size:.8125rem;opacity:.8}
+.ap-week .ap-wcells{display:flex;gap:6px;flex:1}
+.ap-week .ap-wl{display:inline-grid;place-items:center;width:36px;height:36px;color:inherit}
+.ap-week .ap-wl svg{width:24px;height:24px}
+.ap-week .ap-wrest{font-size:.8125rem;opacity:.7}
+.ap-weekcard{padding:16px}
+/* Today arc brightness by how it was prayed (decorated, existing lanterns) */
+#app [data-qp][data-ap-how="jam"] svg{filter:drop-shadow(0 0 14px rgba(232,194,104,.95))}
+#app [data-qp][data-ap-how="on"] svg{filter:drop-shadow(0 0 9px rgba(232,194,104,.7))}
+#app [data-qp][data-ap-how="tardy"] svg,#app [data-qp][data-ap-how="late"] svg{opacity:.72}
+#adhan-pop button:focus-visible,.ap-sheet button:focus-visible{outline:3px solid var(--gold,#e8c268);outline-offset:2px}
+@media(max-width:360px){#adhan-pop .ap-acts button{font-size:.8125rem;padding:6px 4px}
+  .ap-week .ap-wday{flex-basis:48px}.ap-week .ap-wl{width:32px}}
+
+/* 3.99.53: sits above the reader's own bar, and that bar steps back while the prayer sheet is open */
+body:has(.as-pill:not(.as-in-bar)) #adhan-pop{bottom:calc(env(safe-area-inset-bottom) + 168px)}body.ap-sheet-open .as-pill{visibility:hidden}

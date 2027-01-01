@@ -1,5 +1,17 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.53 / v356 / 276: Claude's work joined with Antigravity's 3.99.50 to 3.99.52, and an audit of it
+
+On main, not published from here. Start the next change from this version.
+- Misbaha swipe goes through the owner's whole list and then the 12 additions (it reached only the 12); inside a set it moves between the set's steps again.
+- One tap is counted once: in the misbaha's day (ONE.credit) or the adhkar's day (adDay), not both. The day changes at midnight with the app open. The count is in the backup (map.js STORES).
+- Qada: each prayer has its own mark (trkHow = qada), so marking twice no longer adds twice, and a prayer then logged as prayed leaves the list. apQadaKey is no longer used.
+- Adhan window redraws only on change (focus was lost every 20 s), is silent in masjid mode, uses the adhan volume, stops an adhan already playing, knows yesterday's isha after midnight, and sits above the reader's bar.
+- Texts: the healing du'a has the wording of Bukhari 5743; the three Qur'an du'as use the app's own Tanzil text; a count of 100 says it is for keeping count only. All 12 still await a scholar.
+- The additions are one row until opened, can be searched and have 3D icons. The second ring is hidden where the counter has one.
+- Explore tiles use the app's painted pictures (objects were cropped). Names in Urdu and Indonesian are drafts.
+- 24 new 3D objects in art/obj (rug, door, suitcase, raincloud and others), used in adhkar-icons.js.
+
 ## 3.99.50 / v353 / 273: playlists finished, small listening items, video pictures
 - Branch `claude/321-pictures-playlists`. Includes Antigravity's 3.99.50 (Explore shelves, `debf85c8`). The playlists part was started as 3.99.47 on `claude/317-playlists-full`; no 3.99.47 was released.
 - 110 pictures made for lessons and series (`web/art/vid/v001…v111.webp`, 800x800, 6 MB, loaded only when seen), mapped in `ATHAR_VART`. v018 is missing, v034 is to be made again (five pillars). In v094 (seerah) the small human figures were removed.
