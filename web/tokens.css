@@ -3,7 +3,7 @@
 @layer tokens {
   :root {
     /* brand: the same five materials in every theme */
-    --emerald: #0f6b53; --emerald-deep: #0b2a22; --gold: #e8c268; --gold-deep: #7e5200; --ivory: #fbf5e8; --ivory-deep: #f4ecd9; --walnut: #2f2412; --walnut-soft: #5d4a2c; --navy: #0e1537; --navy-soft: #24376f;
+    --emerald: #0f6b53; --emerald-deep: #0b2a22; --gold: #e8c268; --gold-deep: #7e5200; --gold-text: #7e5200; --ivory: #fbf5e8; --ivory-deep: #f4ecd9; --walnut: #2f2412; --walnut-soft: #5d4a2c; --navy: #0e1537; --navy-soft: #24376f;
     /* shape and room */
     --r-card: 1.375rem; --r-tile: 1.125rem; --r-field: 1rem; --r-pill: 999px; --tap: 2.75rem;
     --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-6: 1.5rem; --s-8: 2rem;

@@ -8,10 +8,10 @@
   font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
 .guide-dock h2{font-size:1.125rem;margin:.25rem 0;line-height:1.5}
 .guide-dock p{line-height:1.65;margin:.25rem 0 .75rem;font-size:1rem}
-.guide-eyebrow{font-size:.8125rem;letter-spacing:0;opacity:.85;color:#D8BE7E}
+.guide-eyebrow{font-size:.8125rem;letter-spacing:0;font-weight:600;color:var(--gold-text,#7e5200)}
 .guide-dots{display:flex;gap:.375rem;margin:.5rem 0}
 .guide-dots i{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.3}
-.guide-dots i.on{opacity:1;background:#D8BE7E}
+.guide-dots i.on{opacity:1;background:var(--gold-text,#7e5200)}
 .guide-row{display:flex;gap:.5rem;flex-wrap:wrap}
 .guide-row button{min-height:2.75rem;flex:1}
 .guide-help-grid{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -21,6 +21,8 @@
   @keyframes guide-in{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 }
 body.nomotion .guide-dock{animation:none}
+/* P2: on printed mushaf keep dock compact and clear of folio/lower page */
+.guide-dock[data-guide-route="printed"]{max-height:38dvh;bottom:calc(env(safe-area-inset-bottom) + 6rem)}
 /* adhkar full-screen door after its guide is seen: quiet feature button,
    no repeating instructional banner; entry itself is retained */
 .ts-door.guide-quiet-door{max-width:440px;padding:6px 12px;min-height:44px}
