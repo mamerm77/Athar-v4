@@ -9,8 +9,8 @@ android {
         applicationId "app.athar.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 39954
-        versionName "3.99.54"
+        versionCode 39956
+        versionName "3.99.56"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

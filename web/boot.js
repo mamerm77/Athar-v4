@@ -31,6 +31,16 @@
   window.addEventListener('unhandledrejection', function (e) { if (!ready()) note('promise', e.reason && e.reason.message || e.reason); });
   window.addEventListener('load', function () { setTimeout(function () { if (!ready()) help('fail'); else try { sessionStorage.removeItem('athar.boot.try'); } catch (e) {} }, 4000); });
   setTimeout(function () { if (!ready()) help('slow'); }, 15000);
+  /* P1 boot nav race: remember the last route/tab chosen while the app is still
+     starting, so boot honours it instead of overwriting it with Today. */
+  window.addEventListener('hashchange', function () { if (!ready()) window.__atharEarlyHash = location.hash; });
+  document.addEventListener('click', function (e) {
+    if (ready()) return;
+    var b = e.target && e.target.closest && e.target.closest('[data-tab],[data-goto],[data-go]');
+    if (!b) return;
+    var r = b.getAttribute('data-tab') || b.getAttribute('data-goto') || b.getAttribute('data-go');
+    if (r) window.__atharEarlyHash = '#/' + (d.lang || 'en') + '/' + r;
+  }, true);
 })();
 
 /* 3.62.3: Android's own date library has no Hijri month names (it writes "July ... BC" for Rajab). Where that is so, and only there,

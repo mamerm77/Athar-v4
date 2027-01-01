@@ -28,10 +28,12 @@
     [/^#\/?(openiti|openitiRead|library|books)(?:[/?]|$)/i, ['openiti-plus.js']],
     [/^#\/?(video|videos|gvideo|yt|riyad|explore|discover|scholars)/i, ['yt-list.js']],
     [/^#\/?(majeed|mushaf|printed)/i, ['majeed-index.js']],
-    [/^#\/?sanad/i, ['sanad-mind.js', 'sanad-agent.js']]
+    [/^#\/?sanad/i, ['sanad-mind.js', 'sanad-agent.js']],
+    [/^#\/?(nearm|mosques|masjid|halal)(?:[/?]|$)/i, ['near-mosques.js']]
   ];
 
   var REDISPATCH = {
+    nearm: ['near-mosques.js'], mosques: ['near-mosques.js'],
     heritage: ['openiti-plus.js', 'heritage.js'],
     heritageRead: ['openiti-plus.js', 'heritage.js'],
     openiti: ['openiti-plus.js'],
@@ -122,6 +124,21 @@
     return REST.reduce(function (p, src) { return p.then(function () { return load(src); }).catch(function () {}); }, Promise.resolve());
   }
   document.addEventListener('athar:rest', loadRest);
+  /* P1 payload: counter/countdown enhancement + near-masjid map load after
+     the first screen (idle), or at once on their routes above. On save-data
+     or 2g they wait until actually opened. Precached for offline either way. */
+  function loadIdleExtras() {
+    var c = navigator.connection;
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    var run = function () {
+      load('vendor/ui-libs.bundle.js').then(function () { return load('ui-libs.js'); }).catch(function () {});
+      load('near-mosques.js').catch(function () {});
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 6000 });
+    else setTimeout(run, 3500);
+  }
+  if (document.readyState === 'complete') loadIdleExtras();
+  else window.addEventListener('load', loadIdleExtras, { once: true });
   function openLate(route, params) {
     var n = 0;
     (function tick() {

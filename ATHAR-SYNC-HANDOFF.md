@@ -1,5 +1,20 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.56 / v359 / 279: Antigravity's 3.99.55 (audit, guidance) joined with Claude's audit
+
+On main, not published from here. Start the next change from this version.
+- From Antigravity: start-up keeps the page you touched while loading, lighter start (Arabic names, map and counter extras load when needed), page guidance (guidance.js) with replay in Settings.
+- Fixed in it: Urdu got the guidance in Arabic (now English until translated); a new person met a guide on every page (now one a visit); a language chosen in the welcome had no Arabic names or Urdu and Indonesian words until a restart (langData).
+- Waiting: Urdu and Indonesian text for the guidance.
+
+## Claude's part of 3.99.56: audit of every page, and one set of rules for all tools
+
+**Read `AGENTS.md` first: it says how Claude, Antigravity and Muse join their work.**
+- All 233 pages opened at 360, 390 and 1280 px in Arabic, English and Urdu: no page error and no blank page.
+- Fixed: buttons squeezed to one letter a line in Prayer settings (360 px, English); file rows of the library with words squeezed beside the buttons.
+- `tools/join-check.mjs` and its GitHub check: versions agree, no conflict marks, no missing or unlisted files, no double exports, and faults fixed before have not come back.
+- Left as it is: long names on video cards end in dots on one line (the full name is read by screen readers).
+
 ## 3.99.54 / v357 / 277: Claude's work joined with Antigravity's 3.99.50 to 3.99.53, and an audit of it
 
 On main, not published from here. Start the next change from this version.

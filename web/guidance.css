@@ -1,0 +1,29 @@
+/* Guidance dock: bottom sheet, never a full-screen modal, never a scrim
+   over Qur'an text. Page stays visible/scrollable behind it. */
+.guide-dock{position:fixed;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:90;
+  max-width:520px;margin-inline:auto;max-height:55dvh;overflow:auto;
+  background:var(--cardSolid,#0f352b);color:var(--ink,#faf8f2);
+  border:1px solid var(--line,rgba(216,190,126,.45));border-radius:20px;
+  padding:14px 16px;box-shadow:0 18px 48px rgba(0,0,0,.38);
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.guide-dock h2{font-size:1.125rem;margin:.25rem 0;line-height:1.5}
+.guide-dock p{line-height:1.65;margin:.25rem 0 .75rem;font-size:1rem}
+.guide-eyebrow{font-size:.8125rem;letter-spacing:0;opacity:.85;color:#D8BE7E}
+.guide-dots{display:flex;gap:.375rem;margin:.5rem 0}
+.guide-dots i{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.3}
+.guide-dots i.on{opacity:1;background:#D8BE7E}
+.guide-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.guide-row button{min-height:2.75rem;flex:1}
+.guide-help-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+.guide-help-btn{min-height:2.75rem}
+@media (prefers-reduced-motion:no-preference){
+  .guide-dock{animation:guide-in .28s ease-out}
+  @keyframes guide-in{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+}
+body.nomotion .guide-dock{animation:none}
+/* adhkar full-screen door after its guide is seen: quiet feature button,
+   no repeating instructional banner; entry itself is retained */
+.ts-door.guide-quiet-door{max-width:440px;padding:6px 12px;min-height:44px}
+.ts-door.guide-quiet-door .ts-pic{display:none}
+.ts-door.guide-quiet-door i{display:none}
+.ts-door.guide-quiet-door b{font-size:14px;font-weight:500}
