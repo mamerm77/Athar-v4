@@ -1,5 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.62 / v365 / 285: Qur'an organised into 20 doors (Arwa approved, اعتماد التنظيم الكامل)
+
+- Qur'an page now shows ONLY 20 doors (full-bleed ATHAR artwork, name on the artwork, columns 3/4/6/8, EN+AR RTL): Standard Text Mushaf, Quran Majeed, Golden Quran, Tayiba Mushaf (separate, never merged), Printed Mushaf (New Madinah > Green), Qira'at, Tafsir, I'rab, Downloaded Mushafs, Mushaf Library (57, 4 per row on phones, first-pages preview, downloaded state), Listening, Hifz & Repetition, Khatmah & Wird (separate from hifz), Kids Mushaf/Noorani (parental gate), Text & Translation, Search & Go To, Bookmarks, Download Mushafs, Ayah of the Day, Qur'an Library. No surah/text/search directly under Qur'an.
+- Each door interior lists ONLY its related existing functions; nothing removed, everything within 2 taps. Standard/Text still open the original interior unchanged; #quran/<tab> and #quran/<tab>/standard|text keep working, #quran/door/<key> opens a door. Living Tree gains the 20 door leaves. Guidance quran steps updated.
+- Files: `web/quran-hub.js`, `web/map.js`, `web/sidebar-pilot.js`, `web/guidance.js`, this handoff (+ join-check version files). No `sanad-*` file; SANAD exactly unchanged; 28 Quick Tools unchanged; counts intact.
+- Not done: real-device proof owed (headless Playwright only).
+
 ## 3.99.61 / v364 / 284: Mushaf preview fix, 4 per row (Arwa approved)
 
 - Mushaf tiles now show the real first-page/cover image filling the whole button (`object-fit: cover`), with a simple dark background, no big background card, and no eye icon anywhere.
