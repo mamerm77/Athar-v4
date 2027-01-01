@@ -1,5 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.62 / v365 / 285: Muse's language and video-name branch joined, final review of 3.99.60 and 3.99.61
+
+- Joined `muse/ur-id-guidance-video-names` (guidance in Urdu and Indonesian, dictionary fixes, longer video titles). Its title rule was overridden in phase-b.css, fixed there.
+- Qur'an page: names and tips in Urdu and Indonesian (drafts). The qira'at tile says "seven riwayat" again.
+- New `node tools/loss-compare.mjs <older ref>`: lists files, screens, helpers, controls, words and saved keys an older version had and this one lacks. Run against 3.99.48, 3.99.53 to 3.99.61 and the tools' branches: no file, screen, helper or saved key is gone; the eye button became a tap on the mushaf.
+- All branches of this round are in main. Waiting for a native reader: Urdu and Indonesian.
+
 ## 3.99.61 / v364 / 284: Mushaf preview fix, 4 per row (Arwa approved)
 
 - Mushaf tiles now show the real first-page/cover image filling the whole button (`object-fit: cover`), with a simple dark background, no big background card, and no eye icon anywhere.
@@ -14,6 +21,14 @@
 - Both entries kept: Standard Mushaf (reading home) and Text & Translation (search/study home) open the same interior — the original Qur'an screen unchanged plus an interior bar (surahs/juz/bookmarks, Go to, word search, qira'at, translation, tafsir, i'rab, editions, downloads, listening, repetition, hifz). Nothing removed; old #quran/<tab> addresses open the interior, #quran/<tab>/standard|text name the entry (map.js URLP). Living Tree gains both entry leaves. Guidance quran steps updated.
 - Files: `web/quran-hub.js` + `web/quran-hub.css` (new), `web/index.html`, `web/sw.js`, `web/map.js`, `web/sidebar-pilot.js`, `web/guidance.js`, this handoff. No sanad-* file; SANAD exactly unchanged; counts intact.
 - Not done: Arwa's generated tile images not yet supplied (existing ATHAR art/obj + art/scene used; prompts in athar-testing quran-page-artworks); real-device proof owed.
+## Muse branch: Urdu/Indonesian guidance, lang-xl fixes, video card long names
+
+- Reviewed `web/lang-xl.js` Urdu and Indonesian drafts and fixed 8 clear errors (wrong words `Reader` in `ur` and `Due now` in `id`, archaic `Built-in` in `ur`, Urdu gender grammar in TTS note, leftover English `Downloads`/`Files` in `ur` and `Timer` in `id`, and duplicate object-literal keys `Search settings`/`Search tools` in `ur` and `id`). Draft/native-review-owed status kept.
+- Added Urdu (`ur`, RTL) and Indonesian (`id`, LTR) translations for all 25 page guidance entries and UI chrome in `web/guidance.js`, and wired `txt()` and `dock.dir` so `ur`/`id` are selected directly when active. Native `ur`/`id` review is still owed.
+- Updated cinematic video card titles and person names in `web/lessons.css` (`.yc b`, `.yh b`, `.ls-r.v b` up to 3-line clamp; `.yc small`, `.yh small`, `.ls-r.v small` up to 2-line clamp with `bottom: 34px` title clearance and higher `34%` gradient start) so the longest real EN/AR titles and person names fit inside the reserved height without overlap or dots, keeping card height identical (`aspect-ratio: 1` / `1.06`) and cinematic card preserved.
+- Fixed Windows `fileURLToPath` path handling in `tools/architecture-gates.mjs` (gate repair only, no logic change) so all 5 gates run and pass on Windows.
+- Files: `web/lang-xl.js`, `web/guidance.js`, `web/lessons.css`, `tools/architecture-gates.mjs`, `web/app.js`, `web/sw.js`, `mobile/android/app/build.gradle`, `ATHAR-SYNC-HANDOFF.md`.
+- Not done: native-speaker review of Urdu and Indonesian strings (`web/lang-xl.js`, `web/guidance.js`) is still owed; real-device visual/overflow proof (iPhone/Android) and headless Playwright screenshot proof (Playwright not installed in this environment) are still owed.
 
 ## 3.99.59 / v362 / 282: P2 bundle 1 (rebased on 3.99.58)
 
