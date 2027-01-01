@@ -1,11 +1,17 @@
 ﻿# ATHAR Sync Handoff
 
-## 3.99.62 / v365 / 285: Muse's language and video-name branch joined, final review of 3.99.60 and 3.99.61
+## 3.99.63 / v366 / 286: Muse's language and video-name branch joined, final review of 3.99.60 to 3.99.62
 
 - Joined `muse/ur-id-guidance-video-names` (guidance in Urdu and Indonesian, dictionary fixes, longer video titles). Its title rule was overridden in phase-b.css, fixed there.
-- Qur'an page: names and tips in Urdu and Indonesian (drafts). The qira'at tile says "seven riwayat" again.
-- New `node tools/loss-compare.mjs <older ref>`: lists files, screens, helpers, controls, words and saved keys an older version had and this one lacks. Run against 3.99.48, 3.99.53 to 3.99.61 and the tools' branches: no file, screen, helper or saved key is gone; the eye button became a tap on the mushaf.
+- Qur'an page with its twenty doors: names and tips in Urdu and Indonesian (drafts). The qira'at tile says "seven riwayat" again.
+- New `node tools/loss-compare.mjs <older ref>`: lists files, screens, helpers, controls, words and saved keys an older version had and this one lacks. Run against 3.99.48, 3.99.53 to 3.99.62 and the tools' branches: no file, screen, helper or saved key is gone; the eye button became a tap on the mushaf.
 - All branches of this round are in main. Waiting for a native reader: Urdu and Indonesian.
+## 3.99.62 / v365 / 285: Qur'an organised into 20 doors (Arwa approved, اعتماد التنظيم الكامل)
+
+- Qur'an page now shows ONLY 20 doors (full-bleed ATHAR artwork, name on the artwork, columns 3/4/6/8, EN+AR RTL): Standard Text Mushaf, Quran Majeed, Golden Quran, Tayiba Mushaf (separate, never merged), Printed Mushaf (New Madinah > Green), Qira'at, Tafsir, I'rab, Downloaded Mushafs, Mushaf Library (57, 4 per row on phones, first-pages preview, downloaded state), Listening, Hifz & Repetition, Khatmah & Wird (separate from hifz), Kids Mushaf/Noorani (parental gate), Text & Translation, Search & Go To, Bookmarks, Download Mushafs, Ayah of the Day, Qur'an Library. No surah/text/search directly under Qur'an.
+- Each door interior lists ONLY its related existing functions; nothing removed, everything within 2 taps. Standard/Text still open the original interior unchanged; #quran/<tab> and #quran/<tab>/standard|text keep working, #quran/door/<key> opens a door. Living Tree gains the 20 door leaves. Guidance quran steps updated.
+- Files: `web/quran-hub.js`, `web/map.js`, `web/sidebar-pilot.js`, `web/guidance.js`, this handoff (+ join-check version files). No `sanad-*` file; SANAD exactly unchanged; 28 Quick Tools unchanged; counts intact.
+- Not done: real-device proof owed (headless Playwright only).
 
 ## 3.99.61 / v364 / 284: Mushaf preview fix, 4 per row (Arwa approved)
 
