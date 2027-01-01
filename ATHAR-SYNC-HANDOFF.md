@@ -1,5 +1,13 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.42 / v345 / 265: listening, step 1 (sleep timer, random reciter)
+
+- `sleep-timer.js` (`ATHAR_SLEEP.make`) is the only sleep timer: the main engine (`SLP` in app.js), Majeed and the stream page use it. Do not use `setTimeout` for sleep: it counts while paused.
+- It counts heard seconds only. Ends: minutes, `ayah`, `surah`, `juz`, `list`. Where the volume cannot be changed (iPhone), it rests at the end of an ayah.
+- `listen-tools.js`: both windows. Open them with `data-lt-sleep` / `data-lt-random` on any button.
+- Random reciter keeps the ayah and the riwaya, and never changes `S.reciter` until the person asks for it.
+- Order agreed for the listening work: 1 this, 2 one playlist system, 3 listening home, 4 full-screen player, 5 reciter pages, 6 insights (off until turned on).
+
 ## 3.99.41 / v344 / 264: one misbaha
 
 - Istighfar, misbaha and dhikr are one counter named **المسبحة**. `ONE` in `app.js` is the only code that counts for it. Do not add another counter, and do not write to `S.tas`, `S.ist`, `S.msb`, `S.tasDay` for a count anywhere else: call `ONE.add()`, `ONE.undo()`, `ONE.pick(x)`.

@@ -129,6 +129,7 @@ SCREENS.gmedia=el=>gdWait(el,X=>{ const PL=S.gpl=S.gpl||[];
   el.innerHTML=`<div class="scr">${title(L('مكتبة الصوتيات','My Media Library'),L('التلاوة حسب الأسلوب، ومقاطع الفيديو، والقوائم','Recitation by style, videos and playlists'))}
    ${gRow('gvideo','image',L('مقاطعي','My generations'),L('حوّل الآيات وتلاوتها إلى فيديو للمشاركة','Turn verses and their recitation into a video to share'))}
    ${gRow('gplayer','headphones',L('مشغّل الاستماع والمشاهدة','Listen / Watch player'),L('تكرار المقطع، السرعة، التضخيم، متابعة الآية','Repeat range, speed, amplifier, follow the verse'))}
+   <div class="grid2" style="margin:4px 0 8px"><button type="button" class="btn s2" data-lt-random>${L('قارئ عشوائي','Random reciter')}</button><button type="button" class="btn s2" data-lt-sleep>${L('مؤقت النوم','Sleep timer')}</button></div>
    ${gRow('playlist','list',L('التكرار للحفظ','Repeat for memorising'),L('تكرار كل آية وتكرار المقطع','Repeat each ayah and the range'))}
    ${gRow('audio','download',L('التلاوات دون اتصال','Offline recitations'),L('تنزيل السور للقارئ المختار','Download surahs for your reciter'))}
    <div class="eyebrow" style="margin:12px 4px 6px">${L('قوائم جاهزة','Preset playlists')}</div>

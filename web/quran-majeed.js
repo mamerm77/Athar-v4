@@ -272,7 +272,8 @@ function open(ctx,at){
 
   const st={ D:null, list:[], surah:(at&&at[0])||(store.last&&store.last[0])||1, verses:[], loading:true, error:'', tr:store.layout==='verses'||!!(document.documentElement.lang==='ar'&&window.ENT&&window.ENT()), repeat:'off', pending:null, first:true, range:null, rangeRep:0 };
   if(at&&at[1]) st.pending=at[1]-1; else if(!at&&store.last&&store.last[0]===st.surah&&store.last[1]>1) st.pending=store.last[1]-1;
-  const A={ el:null, idx:0, playing:false, buf:false, err:'', key:'', sleepT:0, sleepMin:0 };
+  const A={ el:null, idx:0, playing:false, buf:false, err:'', key:'', sleepMin:0 };
+  const ZZ=window.ATHAR_SLEEP.make({el:()=>au,fade:()=>{ try{ const v=window.__AX.S.slpFade; return v==null?30:v; }catch(e){ return 30; } },change:()=>{ A.sleepMin=ZZ.left>0?Math.ceil(ZZ.left/60):0; if(OPEN&&OPEN.root===root) paintBar(); },stop:()=>{ A.sleepMin=0; au.pause(); A.playing=false; paintBar(); toast(T('slpDone')); }});
   let shown={s:st.surah,i:0}, suspendUntil=0, progUntil=0; const openedAt=Date.now();
 
   const root=document.createElement('div'); root.id='qmjsheet'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label',T('title'));
@@ -410,7 +411,7 @@ function open(ctx,at){
     else if(a==='lay'){ const LAYS=['flow','verses','focus']; store.layout=LAYS[(LAYS.indexOf(store.layout)+1)%LAYS.length]; st.tr=store.layout==='verses'; persist(); renderBody(); toast(T(store.layout==='focus'?'layFocus':store.layout==='verses'?'layVerses':'layFlow')); if(A.playing||A.idx>0) follow(A.idx,false); }
     else if(a==='lh'){ store.lh=(store.lh+1)%3; persist(); root.style.setProperty('--ayah-lh',String(LH_VALS[store.lh])); toast(T('lh'+store.lh)); }
     else if(a==='tj'){ if(ctx.toggleTajweed) Promise.resolve(ctx.toggleTajweed()).then(on=>{ if(!OPEN||OPEN.root!==root) return; tjPaint(); VS.clear(); const i=A.idx; toast(T(on?'tjOn':'tjOff')); return load().then(()=>follow(i,false,true)); },()=>{ toast(T('tjErr')); paintBar(); }); }
-    else if(a==='slp'){ const idx=(SLEEPS.indexOf(A.sleepMin)+1)%SLEEPS.length; setSleep(SLEEPS[idx]); }
+    else if(a==='slp'){ const idx=A.slpSet?(SLEEPS.indexOf(A.slpSet)+1)%SLEEPS.length:1; setSleep(SLEEPS[idx]); }
     else if(a==='mem'){ if(st.range){ st.range=null; st.rangeRep=0; toast(T('memOff')); } else openMemDialog(); }
     else if(a==='study'){ if(ctx.hold&&st.verses[A.idx]) ctx.hold(st.surah,st.verses[A.idx].n); }
     else if(a==='mush'){ if(ctx.switchMushaf) ctx.switchMushaf(st.surah,st.verses[A.idx]?st.verses[A.idx].n:1); }
@@ -418,7 +419,7 @@ function open(ctx,at){
     paintBar(); });
   /* tajweed colours follow this reader's own page (white, sepia or dark), not the app's theme */
   function tjPaint(){ let c=$('style[data-tjc]'); if(!c){ c=document.createElement('style'); c.setAttribute('data-tjc',''); root.appendChild(c); } const I=ctx.tjInfo&&ctx.tjInfo()||{}, dk=store.theme==='dark'; c.textContent=Object.keys(I).map(k=>`#qmjsheet .tj-${k}{color:${dk?I[k][2]:I[k][3]}}`).join(''); }
-  function setSleep(min){ clearTimeout(A.sleepT); A.sleepMin=min; if(min>0){ A.sleepT=setTimeout(()=>{ A.sleepMin=0; au.pause(); A.playing=false; paintBar(); toast(T('slpDone')); },min*60000); toast(T('slpMin',{n:N(min)})); } else toast(T('slpOff')); paintBar(); }
+  function setSleep(min){ A.slpSet=min; if(min>0) ZZ.set(min); else ZZ.off(); A.sleepMin=min; if(min>0){ toast(T('slpMin',{n:N(min)})); } else toast(T('slpOff')); paintBar(); }
   function openMemDialog(){ const n=st.verses.length||7, cur=A.idx+1; const d=document.createElement('div'); d.className='qmem';
     d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${esc(T('mem'))}"><h3 style="margin:0;font-size:16px">${esc(T('mem'))}</h3>
       <label>${esc(T('mFrom'))}<input type="number" data-mf min="1" max="${n}" value="${cur}"></label>
@@ -535,11 +536,12 @@ function open(ctx,at){
       try{ window.dispatchEvent(new Event('athar:majeed-playing')); }catch(e){}
       applyRate(); follow(A.idx); preloadNext(); paintBar(); }, pause:()=>{ A.playing=false; paintBar(); }, waiting:()=>{ A.buf=true; paintBar(); }, canplay:()=>{ A.buf=false; paintBar(); },
     error:()=>{ if(!au.getAttribute('src')) return; A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); },
-    ended:()=>{ if(A.endSeq===seq) return; A.endSeq=seq; const n=st.verses.length; if(!n) return;
+    ended:()=>{ if(A.endSeq===seq) return; A.endSeq=seq; const n=st.verses.length; if(!n) return; if(ZZ.ended({})){ A.sleepMin=0; A.playing=false; A.buf=false; paintBar(); toast(T('slpDone')); return; }
       if(st.range&&st.range.s===st.surah){ const R=st.range; st.rangeRep++; if(st.rangeRep<R.rep) return playAt(A.idx,true,true); st.rangeRep=0; const curN=A.idx+1; return playAt(curN<R.to?A.idx+1:R.from-1,true,true); }
       if(st.repeat==='ayah') return playAt(A.idx,true,true); if(A.idx<n-1){ playAt(A.idx+1,true); return; }
       if(st.repeat==='surah'){ playAt(0,true); return; } if(cont()&&st.surah<114){ A.buf=true; paintBar(); cross(1,true).then(ok=>{ if(!ok){ A.playing=false; A.buf=false; A.err=T('audErr'); showAudioErr(); paintBar(); } }); return; }
       A.playing=false; A.buf=false; paintBar(); toast(st.surah>=114?(RTL?'اكتملت قراءة القرآن':'Qur’an reading complete'):(RTL?'انتهت السورة — القراءة المستمرة متوقفة':'Surah ended — continuous reading is off')); } };
+  au.addEventListener('timeupdate',()=>ZZ.tick());
   for(const k in H) au.addEventListener(k,H[k]);
   function startPlayback(){ A.buf=true; paintBar(); let p; try{ p=au.play(); }catch(e){ p=Promise.reject(e); }
     return Promise.resolve(p).catch(e=>{ if(e&&e.name==='AbortError') return; A.playing=false; A.buf=false; A.err=T('startErr'); showAudioErr(); paintBar(); }); }
@@ -585,7 +587,7 @@ function open(ctx,at){
     if(js===st.surah&&st.verses.length){ const i=ja-1; if(A.playing) playAt(i,true); else select(i); follow(i); }
     else { st.pending=ja-1; setSurah(js); } }
 
-  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; window.__qmjPlaying=false; window.removeEventListener('keydown',onWinKey); clearTimeout(A.sleepT); try{ preAu.removeAttribute('src'); preAu.load(); }catch(e){} clearTimeout(tT); for(const k in H) au.removeEventListener(k,H[k]); try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){}
+  function close(swap){ if(!OPEN||OPEN.root!==root) return; OPEN=null; window.__qmjPlaying=false; window.removeEventListener('keydown',onWinKey); ZZ.off(); try{ preAu.removeAttribute('src'); preAu.load(); }catch(e){} clearTimeout(tT); for(const k in H) au.removeEventListener(k,H[k]); try{ au.pause(); }catch(e){} au.removeAttribute('src'); try{ au.load(); }catch(e){}
     if(meta&&metaWas!=null) meta.setAttribute('content',metaWas); root.remove(); if(swap!==true) try{ ctx.onClose&&ctx.onClose(); }catch(e){} }
   root.addEventListener('click',e=>{ if(e.target.closest('[data-x]')&&!e.defaultPrevented) close(); });
 
