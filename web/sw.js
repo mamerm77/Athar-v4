@@ -45,6 +45,7 @@ const CORE_ASSETS = [
   './order.js',
   './quran-nav.js',
   './mushaf-plus.js',
+  './today-listen.js',
   './hints.js',
   './map.js',
   './unslop.css',

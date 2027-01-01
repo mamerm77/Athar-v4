@@ -1,5 +1,5 @@
 {
- "note": "Everything the app had at the end of 31 December 2026 (3.99.28). tools/no-loss-gate.mjs fails if any of it goes. Add to it; remove only when the owner asks.",
+ "note": "Everything the app had at the end of 31 December 2026 (3.99.28). tools/no-loss-gate.mjs fails if any of it goes. Add to it; remove only when the owner asks. The same day the owner asked that Closing the gaps be dissolved; its parts live in their own sections.",
  "routes": [
   "account",
   "adhkar",
@@ -395,7 +395,6 @@
    "badges",
    "habit",
    "tinygoal",
-   "gaps",
    "levels",
    "history",
    "quests",

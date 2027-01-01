@@ -331,3 +331,6 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - `map.js` section `exp`; `khutbah` page; `r-explore`, `khutbah`/`explore` objects are original drawings. Ledger: stories and watch moved from learn to exp at the owner's request.
 - Speed: `pageVerses` indexed once; surah rows built once; the surah behind the Majeed index rests while it is open.
 - 3.99.47 (playlists) is a separate branch, not in this one.
+- More: eight sections (`BIG` in `tools-hub.js`), each opened by `go('more',{s})`; "Stories and lessons" opens the `explore` page. Every page sits in exactly one place; unknown new pages join the last heading of their map.js section. `gaps` now opens More; its links moved to Hajj and Halal, its "not claimed yet" note to Setup check.
+- `today-listen.js`: "Listen today" on Today, chosen by date only.
+- 111 videos still have no picture; scene list and code-to-video map were given to the owner (v001 to v111).

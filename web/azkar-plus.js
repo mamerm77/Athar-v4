@@ -309,7 +309,7 @@ SCREENS.azkarplus = el => {
 const grid = items => `<div class="grid4 tglass m3" style="grid-template-columns:repeat(3,minmax(0,1fr))">${items.map(([r, n]) =>
   `<button type="button" class="tile t3" data-goto="${r}">${X.r3d ? X.r3d(r, 58) : ''}<span>${esc(n)}</span></button>`).join('')}</div>`;
 const oldMore = SCREENS.more;
-if (typeof oldMore === 'function') SCREENS.more = el => { oldMore(el);
+if (typeof oldMore === 'function') SCREENS.more = (el, p) => { oldMore(el, p); if (p && p.s) return;
   const scr = el.querySelector('.scr'); if (!scr || scr.querySelector('[data-azkar-more]')) return;
   const box = document.createElement('div'); box.dataset.azkarMore = '1';
   box.innerHTML = head(L('الأذكار والدعاء', 'Adhkar & du‘a')) + grid([

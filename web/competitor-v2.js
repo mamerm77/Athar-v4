@@ -209,8 +209,8 @@ const boot = () => {
   /* ── Reachability: Add tiles to More screen ── */
   const oldMore = SCREENS.more;
   if (typeof oldMore === 'function') {
-    SCREENS.more = el => {
-      oldMore(el);
+    SCREENS.more = (el, p) => {
+      oldMore(el, p); if (p && p.s) return;
       const scr = el.querySelector('.scr');
       if (!scr || scr.querySelector('[data-comp2-more]')) return;
       const box = document.createElement('div');

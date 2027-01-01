@@ -153,7 +153,7 @@ SCREENS.heritageRead = (el, p = {}) => { const id = +p.id;
 
 /* reachability: a card at the top of the OpenITI library, and in Library / More */
 const card = () => `<button type="button" class="card" data-goto="heritage" data-hx-entry style="display:block;width:calc(100% - 28px);margin:0 14px 12px;text-align:start;cursor:pointer;font:inherit;color:inherit"><b>${L('المستويات الثلاثة وحزم المواضيع', 'Three rights tiers and subject packs')} ←</b><span class="note" style="display:block;margin-top:4px">${L('حزم تنزيل حسب الموضوع، وكتب تراث والشاملة مع مستوى حقوق كل كتاب.', 'Downloadable subject packs, and Turath/Shamela books with each book’s rights tier.')}</span></button>`;
-const wrap = (name, where) => { const f = SCREENS[name]; if (typeof f !== 'function' || f.__hx) return; SCREENS[name] = function (el, p) { f.apply(this, arguments);
+const wrap = (name, where) => { const f = SCREENS[name]; if (typeof f !== 'function' || f.__hx) return; SCREENS[name] = function (el, p) { f.apply(this, arguments); if (name === 'more' && p && p.s) return;
   const scr = el.querySelector('.scr'); if (!scr || scr.querySelector('[data-hx-entry]')) return; const t = document.createElement('div'); t.innerHTML = card();
   const at = where(scr); if (at) at.insertAdjacentElement('afterend', t.firstElementChild); else scr.appendChild(t.firstElementChild); }; SCREENS[name].__hx = 1; };
 wrap('openiti', scr => scr.querySelector('.ttl, h1, header') && scr.firstElementChild);

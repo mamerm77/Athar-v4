@@ -1403,3 +1403,5 @@ body.nomotion #pmenu,body.nomotion #pmenu *{transition:none!important}@media(pre
 #app [data-root].chrome-off.mp-words-max .mp-page{inset:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom)) 0!important}
 #app [data-root] .mp-page img{transition:transform .22s ease}
 @media (prefers-reduced-motion:reduce){#app [data-root] .mp-page img{transition:none}}
+
+.hub-b{font-size:1.5rem;margin:30px 4px 0;padding-top:16px;border-top:1px solid var(--line)}[data-big] .pt>span:last-child{line-height:1.3}

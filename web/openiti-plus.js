@@ -179,7 +179,7 @@ if (typeof oldLib === 'function') SCREENS.library = (el, p = {}) => { oldLib(el,
   box.innerHTML = `<div class="eyebrow" style="margin:18px 18px 8px">${L('مكتبة التراث · كل الكتب','Heritage Library · all books')}</div>` + tile;
   scr.appendChild(box); };
 const oldMore = SCREENS.more;
-if (typeof oldMore === 'function') SCREENS.more = el => { oldMore(el);
+if (typeof oldMore === 'function') SCREENS.more = (el, p) => { oldMore(el, p); if (p && p.s) return;
   const scr = el.querySelector('.scr'); if (!scr || scr.querySelector('[data-oi-more]')) return;
   const box = document.createElement('div'); box.dataset.oiMore = '1';
   box.innerHTML = `<div class="eyebrow" style="margin:18px 18px 8px">${L('مكتبة التراث','Heritage Library')}</div>` + tile;

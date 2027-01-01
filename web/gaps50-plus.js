@@ -62,27 +62,9 @@ function fixUae() {
 }
 new MutationObserver(() => fixUae()).observe(document.body, { childList: true, subtree: true });
 
-/* ── Hub ── */
-SCREENS.gaps = el => {
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('سدّ الفجوات', 'Closing the gaps'),
-    L('كل ما أضافته مقارنة الخمسين تطبيقًا — بهدوء وبلا إعلانات ولا دفع', 'Everything the 50-app comparison added — calm, no ads, no paywall'))}
-  ${head(L('ابدأ هنا', 'Start here'))}
-  ${tileGrid([['habit', L('عادة اليوم', 'Daily habit'), 'today'], ['srs', L('كلمات القرآن', "Qur'anic words"), 'word'],
-    ['qaida', L('القاعدة', 'Qaida'), 'qaida'], ['paths', L('مسارات منظمة', 'Structured paths'), 'learn'],
-    ['reciteb', L('دفتر الأخطاء', 'Mistake notebook'), 'recite'], ['ramadanplus', L('رمضان والزكاة', 'Ramadan & zakat'), 'ramadan'],
-    ['langpacks', L('حزم اللغات', 'Language packs'), 'library'], ['learn', L('تعلّم', 'Learn'), 'learn'],
-    ['openiti', L('مكتبة التراث', 'Heritage Library'), 'library']])}
-  ${head(L('روابط رسمية — لا نبنيها، نصلها', 'Official links — we link, not build'))}
-  ${card(`<div style="display:grid;gap:8px">
-    ${[['https://www.nusuk.sa', L('نسك — تصاريح العمرة والروضة الرسمية', 'Nusuk — official Umrah/Rawdah permits')],
-       ['https://www.zabihah.com', L('Zabihah — مطاعم حلال', 'Zabihah — halal restaurants')],
-       ['https://www.halaltrip.com', L('HalalTrip — سفر حلال', 'HalalTrip — halal travel')]]
-      .map(([u, n]) => `<a class="set-row" href="${u}" target="_blank" rel="noopener" style="min-height:48px;text-decoration:none;color:inherit"><span class="grow">${n} ↗</span></a>`).join('')}
-    <p class="note">${L('تحذير: التصاريح من نسك فقط؛ احذر المواقع المقلدة. أثر لا يبيع تصاريح ولا يدّعي اعتمادًا رسميًا.', 'Warning: permits only via Nusuk; beware fake sites. ATHAR sells no permits and claims no official endorsement.')}</p></div>`)}
-  ${note(L('ما زال بوّابًا بصراحة: تطبيقات المتاجر والأذان على شاشة القفل، تصحيح التلاوة الكامل بمعيار دقة ومراجعة عالم، إثبات سند على آيفونك، وحزم اللغات بحقوق ومراجعة ناطق أصلي. لا ندّعيها قبل إثباتها.',
-    'Still honestly gated: store apps + lock-screen athan, full recitation correction (accuracy benchmark + scholar), SANAD proof on your iPhone, language packs (rights + native review). We do not claim them before proving them.'))}</div>`;
-  wireGoto(el);
-};
+/* the old hub page is gone: its shortcuts are in their own sections of More, its official links on the Hajj and Halal pages,
+   and what ATHAR does not claim yet is said on Setup check. Old links to it open More. */
+SCREENS.gaps = () => { setTimeout(() => go('more', {}, false), 0); };
 
 /* ── 2) Habit loop: adaptive micro-goal, streak with mercy, prayer tracker ── */
 SCREENS.habit = el => {
@@ -273,21 +255,8 @@ SCREENS.reciteb = el => {
     SCREENS.reciteb(el); };
 };
 
-/* entry points: card on More + Today */
-function injectEntry() {
-  const h = window.ATHAR_MAP.hash();
-  if (!/^#(more|today)?$/.test(h) && h !== '') return;
-  const app = document.getElementById('app');
-  if (!app || app.querySelector('[data-g50-entry]')) return;
-  const d = document.createElement('div');
-  d.dataset.g50Entry = '1'; d.className = 'card'; d.style.margin = '12px 14px';
-  d.innerHTML = `<button type="button" class="set-row" style="min-height:52px;width:100%;text-align:start">
-    <span class="grow"><b>${L('سدّ الفجوات', 'Closing the gaps')}</b><br>
-    <span class="note">${L('عادة اليوم · كلمات القرآن · القاعدة · دفتر الأخطاء', 'Daily habit · Qur’anic words · Qaida · Mistake notebook')}</span></span></button>`;
-  d.querySelector('button').onclick = () => go('gaps');
-  app.appendChild(d);
-}
-new MutationObserver(() => { fixUae(); injectEntry(); }).observe(document.body, { childList: true, subtree: true });
+/* the entry card (data-g50-entry) went with the hub page */
+new MutationObserver(() => { fixUae(); }).observe(document.body, { childList: true, subtree: true });
 window.__GAPS50 = { screens: ['gaps', 'habit', 'srs', 'qaida', 'paths', 'ramadanplus', 'langpacks', 'reciteb'] };
 const startRoute = (window.ATHAR_MAP.hash() || '').replace('#', '').split('/')[0];
 if (window.__GAPS50.screens.includes(startRoute)) setTimeout(() => { try { go(startRoute); } catch (e) {} }, 60);

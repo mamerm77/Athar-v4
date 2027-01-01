@@ -190,7 +190,7 @@ if (typeof oldLib === 'function') SCREENS.library = (el, p = {}) => { oldLib(el,
 
 /* ── reachability: More section ── */
 const oldMore = SCREENS.more;
-if (typeof oldMore === 'function') SCREENS.more = el => { oldMore(el);
+if (typeof oldMore === 'function') SCREENS.more = (el, p) => { oldMore(el, p); if (p && p.s) return;
   const scr = el.querySelector('.scr'); if (!scr || scr.querySelector('[data-plus-more]')) return;
   const box = document.createElement('div'); box.dataset.plusMore = '1';
   box.innerHTML = head(L('تعلّم وسمّع', 'Learn & recite')) + grid([
