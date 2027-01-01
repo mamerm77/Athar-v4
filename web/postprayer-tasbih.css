@@ -1,0 +1,35 @@
+/* ATHAR post-prayer adhkar, tasbih method: one centred dhikr, list hidden
+   («كل الأذكار» restores it), ring around the counter numeral only.
+   IBM Plex Sans Arabic inherited; targets >=44px; ring absolute +
+   pointer-events:none, no layout change. */
+.pp-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.pp-pos{font-size:.875rem;opacity:.8}
+.pp-toggle{min-height:44px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line,#2a4a3e);background:var(--card,#10241e);
+  color:inherit;font:inherit;cursor:pointer}
+.pp-single .pp-stage>[data-i].card{display:none}
+.pp-single .pp-stage>[data-i].card.pp-current{display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  min-height:min(540px,62dvh);touch-action:pan-y;user-select:none;
+  -webkit-user-select:none;cursor:pointer}
+.pp-single .pp-current p.ar{text-align:center;margin:auto 0;max-width:560px;
+  max-height:40dvh;overflow-y:auto;scrollbar-width:none}
+.pp-single .pp-current .adfoot{width:100%;margin-top:auto}
+.pp-single .pp-current [data-adsrc],.pp-single .pp-current .menote{text-align:center}
+.pp-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.pp-nav button,.pp-tools button{min-height:44px;min-width:44px;padding:10px 16px;
+  border-radius:999px;border:1px solid var(--line,#2a4a3e);
+  background:var(--card,#10241e);color:inherit;font:inherit;cursor:pointer}
+.pp-done{text-align:center;font-weight:700;color:var(--accent,#d8be7e)}
+.pp-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pp-hint{text-align:center;font-size:.8125rem;opacity:.75;line-height:1.8}
+.pp-scr:not(.pp-single) .pp-nav,.pp-scr:not(.pp-single) .pp-tools,
+.pp-scr:not(.pp-single) .pp-hint{display:none}
+/* ring: overlay inside the existing counter box, encircles the numeral */
+.pp-ring{position:absolute;left:50%;top:50%;width:96px;height:96px;
+  pointer-events:none;z-index:2;transform:translate(-50%,-50%) rotate(-90deg)}
+.pp-ring circle{fill:none;stroke-width:3.5}
+.pp-ring-track{stroke:rgba(216,190,126,.22)}
+.pp-ring-arc{stroke:#c9a94e;stroke-linecap:round;transition:stroke-dashoffset .3s ease}
+@media(prefers-reduced-motion:reduce){.pp-ring-arc{transition:none}}
+.pp-single .pp-current .adcnt{min-height:96px;min-width:96px}
