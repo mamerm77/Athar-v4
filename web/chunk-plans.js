@@ -873,7 +873,7 @@ SCREENS.qalign=async(el,p={})=>{
   el.innerHTML=`<div class="scr" style="padding-bottom:110px">
     ${title(L('مطابقة نص القرآن','Match Qur’an text'),L('الصور تبقى على جهازك','Images stay on your device'))}
     <div class="card noshx" data-qa-honest style="background:var(--soft);border-color:var(--line)">
-      <p class="note" style="margin:0">${L('لا يقرأ أثر النص من الصور بعد. الصق النص من تطبيق آخر، والصورة تبقى على جهازك. النتائج تقديرية وليست اعتمادًا.','ATHAR can’t read text from photos yet. Paste the text from another app; your photo stays on your device. Results are estimates, not certification.')}</p>
+      <p class="note" style="margin:0">${L('لا يقرأ أثر طيّب النص من الصور بعد. الصق النص من تطبيق آخر، والصورة تبقى على جهازك. النتائج تقديرية وليست اعتمادًا.','Athar Tayyib can’t read text from photos yet. Paste the text from another app; your photo stays on your device. Results are estimates, not certification.')}</p>
     </div>
     <div class="card">
       <label class="eyebrow" for="qa-in" style="display:block;margin-bottom:6px">${L('الصق النص المتعرَّف عليه أو جزء الآية','Paste recognized text or ayah fragment')}</label>
@@ -930,7 +930,7 @@ SCREENS.hifzcomp=async(el,p={})=>{
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">
       ${title(L('رفيق الحفظ','Hifz Companion'),L('تقييم ذاتي محلي · بلا إجازة أو ذكاء اصطناعي','Self-rated local SRS · no AI scoring or ijaza'))}
       <div class="card noshx" data-hc-gate style="background:var(--soft);border-color:var(--line)">
-        <p class="note" style="margin:0">${L('لا يصحّح أثر التسميع أو التجويد آليًا. الإجازة تكون من شيخ مؤهل فقط.','ATHAR doesn’t grade recitation or tajweed by machine. An ijaza only comes from a qualified teacher.')}</p>
+        <p class="note" style="margin:0">${L('لا يصحّح أثر طيّب التسميع أو التجويد آليًا. الإجازة تكون من شيخ مؤهل فقط.','Athar Tayyib doesn’t grade recitation or tajweed by machine. An ijaza only comes from a qualified teacher.')}</p>
       </div>
       <div class="card" data-hc-presets>
         <div class="eyebrow" style="margin-bottom:6px">${L('قوالب طرق الحفظ','Method presets')}</div>
@@ -971,7 +971,7 @@ SCREENS.hifzcomp=async(el,p={})=>{
         toast(L('تم تسجيل التقييم الذاتي محليًا','Self-rated grade saved locally')); draw(); return;
       }
       if('hcCopy' in d){
-        const txt=`ATHAR Hifz Progress (private local copy) · ${sName} ${st.s}:${st.v} · Due: ${due.length} · Self-rated only (not ijaza).`;
+        const txt=`Athar Tayyib Hifz Progress (private local copy) · ${sName} ${st.s}:${st.v} · Due: ${due.length} · Self-rated only (not ijaza).`;
         try{ navigator.clipboard?.writeText(txt); }catch(_){}
         toast(L('تم نسخ بطاقة المعلم (خاصة)','Teacher progress card copied (private)'));
       }

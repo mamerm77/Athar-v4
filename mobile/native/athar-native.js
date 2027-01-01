@@ -85,7 +85,7 @@
   if (AND && Pl.Share && Pl.Filesystem) {
     def(navigator, 'canShare', d => !!d && !!(d.text || d.url || d.title || (d.files && d.files.length)));
     def(navigator, 'share', async d => { const files = []; for (const f of d.files || []) { const w = await Pl.Filesystem.writeFile({ path: 'share/' + String(f.name || 'athar').replace(/[^\w.\-]+/g, '-'), data: await b64(f), directory: 'CACHE', recursive: true }); files.push(w.uri); }
-      try { await Pl.Share.share(Object.assign({ title: d.title || 'ATHAR', dialogTitle: ar() ? 'مشاركة' : 'Share' }, d.text ? { text: d.text } : {}, d.url ? { url: d.url } : {}, files.length ? { files } : {})); } catch (e) { throw new DOMException(String(e && e.message || e), /cancel/i.test(String(e && e.message)) ? 'AbortError' : 'NotAllowedError'); } });
+      try { await Pl.Share.share(Object.assign({ title: d.title || 'أثر طيّب', dialogTitle: ar() ? 'مشاركة' : 'Share' }, d.text ? { text: d.text } : {}, d.url ? { url: d.url } : {}, files.length ? { files } : {})); } catch (e) { throw new DOMException(String(e && e.message || e), /cancel/i.test(String(e && e.message)) ? 'AbortError' : 'NotAllowedError'); } });
   }
 
   if (AND && navigator.geolocation) {
@@ -95,8 +95,8 @@
 
   if (AND) {
     /* ── printing ── */
-    window.print = () => { N.print({ name: 'ATHAR' }).catch(() => {}); };
-    document.addEventListener('load', e => { const f = e.target; if (!f || f.tagName !== 'IFRAME' || !f.srcdoc) return; try { f.contentWindow.print = () => { N.printHtml({ html: f.srcdoc, name: 'ATHAR' }).catch(() => {}); }; } catch (x) {} }, true);
+    window.print = () => { N.print({ name: 'أثر طيّب' }).catch(() => {}); };
+    document.addEventListener('load', e => { const f = e.target; if (!f || f.tagName !== 'IFRAME' || !f.srcdoc) return; try { f.contentWindow.print = () => { N.printHtml({ html: f.srcdoc, name: 'أثر طيّب' }).catch(() => {}); }; } catch (x) {} }, true);
     /* ── keep the screen on ── */
     if (!navigator.wakeLock) { let n = 0; def(navigator, 'wakeLock', { request: async () => { n++; await N.keepAwake({ on: true }); const s = new EventTarget(); s.type = 'screen'; s.released = false; s.onrelease = null; s.release = async () => { if (s.released) return; s.released = true; if (--n <= 0) { n = 0; await N.keepAwake({ on: false }); } const e = new Event('release'); typeof s.onrelease === 'function' && s.onrelease(e); s.dispatchEvent(e); }; return s; } }); }
     /* ── full screen ── */
@@ -104,10 +104,10 @@
     Element.prototype.requestFullscreen = function () { return fs(this); }; document.exitFullscreen = () => fs(null); try { Object.defineProperty(document, 'fullscreenElement', { get: () => full, configurable: true }); } catch (e) {}
     /* ── playback controls on the lock screen, and sound that continues with the screen off ── */
     if (!('mediaSession' in navigator)) {
-      const H = {}, st = { playing: false, title: 'ATHAR', artist: '', position: 0, duration: 0, rate: 1 }; let t = 0, meta = null, ps = 'none';
+      const H = {}, st = { playing: false, title: 'أثر طيّب', artist: '', position: 0, duration: 0, rate: 1 }; let t = 0, meta = null, ps = 'none';
       const push = () => { clearTimeout(t); t = setTimeout(() => N.media(Object.assign({ state: ps, next: !!H.nexttrack, prev: !!H.previoustrack }, st)).catch(() => {}), 80); };
       if (!window.MediaMetadata) window.MediaMetadata = class { constructor(o) { Object.assign(this, { title: '', artist: '', album: '', artwork: [] }, o); } };
-      def(navigator, 'mediaSession', { get metadata() { return meta; }, set metadata(m) { meta = m; if (m) { st.title = m.title || 'ATHAR'; st.artist = m.artist || ''; } push(); }, get playbackState() { return ps; }, set playbackState(s) { if (s !== ps) { ps = s; push(); } }, setActionHandler(a, f) { if (f) H[a] = f; else delete H[a]; }, setPositionState(p) { if (!p) return; const jump = Math.abs((p.position || 0) - st.position) > 4 || p.duration !== st.duration; st.duration = p.duration || 0; st.position = p.position || 0; st.rate = p.playbackRate || 1; if (jump) push(); } });
+      def(navigator, 'mediaSession', { get metadata() { return meta; }, set metadata(m) { meta = m; if (m) { st.title = m.title || 'أثر طيّب'; st.artist = m.artist || ''; } push(); }, get playbackState() { return ps; }, set playbackState(s) { if (s !== ps) { ps = s; push(); } }, setActionHandler(a, f) { if (f) H[a] = f; else delete H[a]; }, setPositionState(p) { if (!p) return; const jump = Math.abs((p.position || 0) - st.position) > 4 || p.duration !== st.duration; st.duration = p.duration || 0; st.position = p.position || 0; st.rate = p.playbackRate || 1; if (jump) push(); } });
       N.addListener('media', d => { const f = H[d.action]; if (f) f(Object.assign({ action: d.action }, d)); else if (d.action === 'pause') document.querySelectorAll('audio').forEach(a => a.pause()); });
       /* pages that play sound without announcing it still keep playing with the screen off */
       const live = new Set(), play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { const m = this; if (!m._anat) { m._anat = 1; const off = () => { live.delete(m); setTimeout(() => { if (!live.size && ps === 'playing') { ps = 'paused'; push(); } }, 1500); }; m.addEventListener('playing', () => { if (m.muted || (isFinite(m.duration) && m.duration < 4)) return; live.add(m); if (ps !== 'playing') { ps = 'playing'; push(); } }); m.addEventListener('pause', off); m.addEventListener('ended', off); } return play.call(m); };

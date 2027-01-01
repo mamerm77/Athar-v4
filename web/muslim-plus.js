@@ -33,11 +33,11 @@ const askCard = (x, i) => `<div class="card"><div class="between"><b dir="auto" 
   <button class="btn s2 sm" data-goto="tguide" data-p='${esc(JSON.stringify({ q: x.q }))}' style="margin-top:10px;display:inline-flex">${ic('search', 14)} ${L('المصادر في هذا الموضوع', 'Sources on this topic')}</button></div>`;
 SCREENS.askq = async (el, p = {}) => {
   const H = S.askH = S.askH || [];
-  el.innerHTML = `<div class="scr">${title(L('اسأل أثر', 'Ask ATHAR'))}<p class="note">${T('loading')}</p></div>`;
+  el.innerHTML = `<div class="scr">${title(L('اسأل أثر طيّب', 'Ask Athar Tayyib'))}<p class="note">${T('loading')}</p></div>`;
   const qReady = Promise.resolve().then(() => ensureQuran()).catch(() => {}); const st = await askState(); if (cur().r !== 'askq') return; /* 3.38.3: the form shows without waiting for the Qur'an text */
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('اسأل أثر', 'Ask ATHAR'), st.on ? L('إجابات بالذكاء الاصطناعي مع مصادرها، وليست فتوى', 'AI answers with their sources. Not a fatwa') : L('يدلّك على الآيات والأدعية والسنن بمصادرها', 'Points you to ayahs, du‘as and sunnahs with their sources'))}
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('اسأل أثر طيّب', 'Ask Athar Tayyib'), st.on ? L('إجابات بالذكاء الاصطناعي مع مصادرها، وليست فتوى', 'AI answers with their sources. Not a fatwa') : L('يدلّك على الآيات والأدعية والسنن بمصادرها', 'Points you to ayahs, du‘as and sunnahs with their sources'))}
    <form data-af class="card"><label class="note" for="askin">${L('سؤالك', 'Your question')}</label><textarea id="askin" class="field" data-aq rows="3" maxlength="500" dir="auto" style="margin:6px 0 10px;width:100%" placeholder="${L('مثلًا: كيف أصبر عند البلاء؟', 'For example: how do I stay patient in hardship?')}">${esc(p.q || '')}</textarea><button class="btn w" data-ago>${ic('sparkle', 16)} ${st.on ? L('اسأل', 'Ask') : L('اعرض المصادر', 'Show sources')}</button>
-   <p class="note" style="margin-top:8px">${st.on ? L('يُرسَل سؤالك وحده إلى خادم أثر ليكتب الإجابة، ولا يُحفظ هناك. تُحفظ أسئلتك على جهازك فقط.', 'Only your question is sent to ATHAR’s server to write the answer, and it is not kept there. Your questions are saved on this device only.') : L('إجابات الذكاء الاصطناعي غير مفعّلة في هذه النسخة، فتظهر لك المصادر نفسها. لا يكتب التطبيق فتوى.', 'AI-written answers are switched off in this version, so you get the sources themselves. The app never writes a fatwa.')}</p></form>
+   <p class="note" style="margin-top:8px">${st.on ? L('يُرسَل سؤالك وحده إلى خادم أثر طيّب ليكتب الإجابة، ولا يُحفظ هناك. تُحفظ أسئلتك على جهازك فقط.', 'Only your question is sent to Athar Tayyib’s server to write the answer, and it is not kept there. Your questions are saved on this device only.') : L('إجابات الذكاء الاصطناعي غير مفعّلة في هذه النسخة، فتظهر لك المصادر نفسها. لا يكتب التطبيق فتوى.', 'AI-written answers are switched off in this version, so you get the sources themselves. The app never writes a fatwa.')}</p></form>
    <div data-ar aria-live="polite"></div>
    ${H.length ? `<div class="eyebrow" style="margin:16px 4px 8px">${L('أسئلتك السابقة', 'Your earlier questions')}</div>${H.map(askCard).join('')}` : ''}</div>`;
   const R = $('[data-ar]', el);
@@ -101,8 +101,8 @@ function drawCert(o) {
   ar('أتمّ جميع دروس الدورة', 700, '400 36px Amiri, serif'); en('completed every lesson of the course', 748, '400 32px "Cormorant Garamond", Georgia, serif');
   const now = new Date(); let hij = ''; try { hij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(now); } catch (e) {}
   if (hij) ar(hij, 835, '400 30px Amiri, serif'); en(now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 878, '400 28px "Cormorant Garamond", Georgia, serif');
-  g.fillStyle = gold; ar('أثر', 960, '700 52px Amiri, serif'); g.fillStyle = ink; en('ATHAR', 995, '600 22px "Cormorant Garamond", Georgia, serif');
-  g.globalAlpha = .7; en('A free course in ATHAR. A record of personal study, not an ijazah.', 1050, '400 20px "Cormorant Garamond", Georgia, serif'); g.globalAlpha = 1; return c;
+  g.fillStyle = gold; ar('أثر طيّب', 960, '700 52px Amiri, serif'); g.fillStyle = ink; en('Athar Tayyib', 995, '600 22px "Cormorant Garamond", Georgia, serif');
+  g.globalAlpha = .7; en('A free course in Athar Tayyib. A record of personal study, not an ijazah.', 1050, '400 20px "Cormorant Garamond", Georgia, serif'); g.globalAlpha = 1; return c;
 }
 async function courseCert(c) {
   const Q = S.qz = S.qz || { name: '', hist: [] };
@@ -125,7 +125,7 @@ SCREENS.courses = async (el, p = {}) => {
     el.onchange = e => { const j = e.target.dataset.cl; if (j == null) return; const P = S.crs[c.id]; if (e.target.checked) P[j] = Date.now(); else delete P[j]; save(); hapt(10); SCREENS.courses(el, p); };
     return; } }
   let body = '';
-  if (tab === 'courses') body = COURSES.map(c => { const pr = cprog(c), n = pr.filter(Boolean).length; return `<button class="card" data-goto="courses" data-p='${esc(JSON.stringify({ c: c.id }))}' style="width:100%;text-align:start;display:block"><div class="between"><span style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">${ic(n === c.l.length ? 'check' : c.i, 20)}</span><b>${esc(L(...c.t))}</b></span><span class="pill">${num(n)} / ${num(c.l.length)}</span></div><p class="note" style="margin:6px 0 8px">${esc(L(...c.d))}</p><div class="prog"><i style="width:${Math.round(n / c.l.length * 100)}%"></i></div></button>`; }).join('') + `<p class="note" style="margin-top:8px">${L('كل الدورات مجانية، ومبنية من دروس أثر نفسها.', 'Every course is free and built from ATHAR’s own lessons.')}</p>`;
+  if (tab === 'courses') body = COURSES.map(c => { const pr = cprog(c), n = pr.filter(Boolean).length; return `<button class="card" data-goto="courses" data-p='${esc(JSON.stringify({ c: c.id }))}' style="width:100%;text-align:start;display:block"><div class="between"><span style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent)">${ic(n === c.l.length ? 'check' : c.i, 20)}</span><b>${esc(L(...c.t))}</b></span><span class="pill">${num(n)} / ${num(c.l.length)}</span></div><p class="note" style="margin:6px 0 8px">${esc(L(...c.d))}</p><div class="prog"><i style="width:${Math.round(n / c.l.length * 100)}%"></i></div></button>`; }).join('') + `<p class="note" style="margin-top:8px">${L('كل الدورات مجانية، ومبنية من دروس أثر طيّب نفسها.', 'Every course is free and built from Athar Tayyib’s own lessons.')}</p>`;
   else {
     if (!CLS) { el.innerHTML = `<div class="scr">${title(L('الدورات والدروس المباشرة', 'Courses & live classes'))}<p class="note">${T('loading')}</p></div>`; const j = await getJSON('data/classes.json', { classes: [] }); CLS = (Array.isArray(j.classes) ? j.classes : []).filter(x => x && x.start && !isNaN(new Date(x.start))); if (cur().r !== 'courses') return; }
     const now = Date.now(), up = CLS.filter(x => new Date(x.start).getTime() + (+x.mins || 60) * 6e4 > now).sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -179,7 +179,7 @@ if (SCREENS.journal && window.indexedDB) { const _jo = SCREENS.journal; SCREENS.
 
 /* ───────── entries in More ───────── */
 if (Array.isArray(P280)) {
-  [['askq', 'sparkle', lbl('اسأل أثر', 'Ask ATHAR')], ['watch', 'play', lbl('شاهد', 'Watch')], ['courses', 'book', lbl('الدورات والدروس المباشرة', 'Courses & live classes')]]
+  [['askq', 'sparkle', lbl('اسأل أثر طيّب', 'Ask Athar Tayyib')], ['watch', 'play', lbl('شاهد', 'Watch')], ['courses', 'book', lbl('الدورات والدروس المباشرة', 'Courses & live classes')]]
     .forEach(x => { if (!P280.some(y => y[0] === x[0])) P280.push(x); });
 }
 return { routes: ROUTES, _test: { ytId, COURSES, cprog, refOK } };

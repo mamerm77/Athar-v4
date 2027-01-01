@@ -64,7 +64,7 @@ SCREENS.greet=(el,p)=>{ const O0=[['fitr',L('عيد الفطر','Eid al-Fitr'),'
     
     x.textAlign='center'; x.direction='rtl'; x.fillStyle='#e9cf86'; x.font='bold 120px Amiri, "Noto Naskh Arabic", serif'; x.shadowColor='rgba(0,0,0,.6)'; x.shadowBlur=16; let fz=120; while(fz>56){ x.font='bold '+fz+'px Amiri, "Noto Naskh Arabic", serif'; if(x.measureText(o[2]).width<900) break; fz-=8; } x.fillText(o[2],540,330); x.font='56px Amiri, "Noto Naskh Arabic", serif'; x.fillStyle='#f3e6c4'; if(o[3]) x.fillText(o[3],540,440);
     if(wish){ x.direction='ltr'; x.font='500 38px Manrope, sans-serif'; x.fillStyle='#fffaf0'; const ws=wish.split(/\s+/), WLs=[]; let ln=''; for(const w2 of ws){ const t2=ln?ln+' '+w2:w2; if(x.measureText(t2).width>840&&ln){ WLs.push(ln); ln=w2; } else ln=t2; } if(ln) WLs.push(ln); WLs.slice(0,5).forEach((l2,i2)=>x.fillText(l2,540,550+i2*54)); x.direction='rtl'; }
-    const n=$('[data-n]',el).value.trim(), to=$('[data-to]',el).value.trim(); if(to){ x.font='46px Amiri, serif'; x.fillStyle='#f3e6c4'; x.fillText(to,540,190); } if(n){ x.font='40px Amiri, serif'; x.fillStyle='#e9cf86aa'; x.fillText(n,540,880); } x.font='26px sans-serif'; x.fillStyle='#e9cf8666'; x.fillText('ATHAR · أثر',540,980); };
+    const n=$('[data-n]',el).value.trim(), to=$('[data-to]',el).value.trim(); if(to){ x.font='46px Amiri, serif'; x.fillStyle='#f3e6c4'; x.fillText(to,540,190); } if(n){ x.font='40px Amiri, serif'; x.fillStyle='#e9cf86aa'; x.fillText(n,540,880); } x.font='26px sans-serif'; x.fillStyle='#e9cf8666'; x.fillText('أثر طيّب · Athar Tayyib',540,980); };
   draw(); (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ draw(); const ln=$('[data-greet-loading]',el); if(ln) ln.remove(); }); el.oninput=draw; if(GIM) GIM.onload=()=>draw();
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b||!$('[data-n]',el)) return; const keep={k,n:$('[data-n]',el).value,to:$('[data-to]',el).value,b:p.b||0,m:!!p.m};
     if(b.dataset.k){ cur.p={...keep,k:b.dataset.k,b:0}; return render(); } if('bl' in b.dataset){ cur.p={...keep,b:(p.b||0)+1}; return render(); } if('mp' in b.dataset){ cur.p={...keep,m:!p.m}; return render(); }
@@ -84,7 +84,7 @@ SCREENS.gvideo=el=>{ const st=el._v=el._v||{cat:0,s:1,a:1,b:3,fmt:'916'}; const 
   const draw=v=>{ const g=x.createLinearGradient(0,0,0,Hh); g.addColorStop(0,'#13243f'); g.addColorStop(1,'#0b1527'); x.fillStyle=g; x.fillRect(0,0,W,Hh); x.strokeStyle='#c9a54a'; x.lineWidth=6; x.strokeRect(24,24,W-48,Hh-48);
     x.textAlign='center'; x.direction='rtl'; x.fillStyle='#e9cf86'; x.font='bold 30px Amiri, serif'; x.fillText(CATS[st.cat],W/2,90); x.font='40px Amiri, serif'; x.fillText(SNM(D[st.s-1]),W/2,150);
     const t=D[st.s-1][4][(v||st.a)-1][0]+' ﴿'+arN(v||st.a)+'﴾'; x.fillStyle='#f3e6c4'; x.font='44px Amiri, "Noto Naskh Arabic", serif'; const words=t.split(' '), lines=[]; let ln=''; words.forEach(w=>{ const tt=ln?ln+' '+w:w; if(x.measureText(tt).width>W-110){ lines.push(ln); ln=w; } else ln=tt; }); lines.push(ln);
-    const y0=Hh/2-lines.length*36; lines.forEach((l,i)=>x.fillText(l,W/2,y0+i*72)); x.font='22px sans-serif'; x.fillStyle='#e9cf8699'; x.fillText(`${SNM(D[st.s-1])} ${st.s}:${v||st.a} · ATHAR · أثر`,W/2,Hh-60); };
+    const y0=Hh/2-lines.length*36; lines.forEach((l,i)=>x.fillText(l,W/2,y0+i*72)); x.font='22px sans-serif'; x.fillStyle='#e9cf8699'; x.fillText(`${SNM(D[st.s-1])} ${st.s}:${v||st.a} · أثر طيّب · Athar Tayyib`,W/2,Hh-60); };
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>draw());
   el.onchange=e=>{ if(e.target.matches('[data-s]')){ st.s=+e.target.value; st.a=1; st.b=Math.min(3,D[st.s-1][4].length); return render(); } if(e.target.matches('[data-a],[data-b]')){ st.a=Math.max(1,+$('[data-a]',el).value|0); st.b=Math.max(st.a,+$('[data-b]',el).value|0); draw(); } };
   el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ct){ st.cat=+b.dataset.ct; return render(); } if(b.dataset.fm){ st.fmt=b.dataset.fm; return render(); } if(b.dataset.del){ V.splice(+b.dataset.del,1); save(); return render(); }
@@ -275,12 +275,12 @@ SCREENS.widgets=(el)=>{
       <div class="card wg-install">
         <details class="uh-how"><summary>${L('ضعه على شاشتك الرئيسية','Get it on your home screen')}</summary>
         <ol class="wg-steps">
-          <li>${L('في آيفون: افتح أثر في Safari، ثم مشاركة، ثم «إضافة إلى الشاشة الرئيسية».','iPhone: open ATHAR in Safari, tap Share, then Add to Home Screen.')}</li>
+          <li>${L('في آيفون: افتح أثر طيّب في Safari، ثم مشاركة، ثم «إضافة إلى الشاشة الرئيسية».','iPhone: open Athar Tayyib in Safari, tap Share, then Add to Home Screen.')}</li>
           <li>${L('في أندرويد: افتحه في Chrome، ثم ⋮، ثم «تثبيت التطبيق».','Android: open it in Chrome, tap ⋮, then Install app.')}</li>
-          <li>${L('اضغط مطوّلًا على أيقونة أثر لتصل مباشرة إلى:','Long-press the ATHAR icon to jump straight to:')}</li>
+          <li>${L('اضغط مطوّلًا على أيقونة أثر طيّب لتصل مباشرة إلى:','Long-press the Athar Tayyib icon to jump straight to:')}</li>
         </ol></details>
         <div class="wg-shortcuts">${[['today','icon-today.webp',L('اليوم','Today')],['quran','icon-quran-3d.webp',L('القرآن','Qur’an')],['salah','icon-prayers-3d.webp',L('الصلاة','Prayers')],['tasbih','icon-tasbih-3d.webp',L('التسبيح','Tasbih')],['widgets','icon-downloads-storage-3d.webp',L('الأدوات','Widgets')]].map(([r,ico,lb])=>`<button type="button" class="wg-sc" data-goto="${r}"><img src="icons3d/${ico}" alt="" width="40" height="40" loading="lazy"><span>${esc(lb)}</span></button>`).join('')}</div>
-        <p class="note" style="margin:8px 0 0">${L('أدوات الشاشة الرئيسية تُضاف من تطبيق أثر على أندرويد: افتح «إضافة» ثم «شاشة الهاتف». ومن أي متصفح يمكنك وضع أيقونة أثر واختصاراتها. كل شيء يبقى على جهازك.','Home-screen widgets are added from the ATHAR app on Android: open Add, then Phone home screen. From any browser you can place the ATHAR icon and its shortcuts. Everything stays on your device.')}</p>
+        <p class="note" style="margin:8px 0 0">${L('أدوات الشاشة الرئيسية تُضاف من تطبيق أثر طيّب على أندرويد: افتح «إضافة» ثم «شاشة الهاتف». ومن أي متصفح يمكنك وضع أيقونة أثر طيّب واختصاراتها. كل شيء يبقى على جهازك.','Home-screen widgets are added from the Athar Tayyib app on Android: open Add, then Phone home screen. From any browser you can place the Athar Tayyib icon and its shortcuts. Everything stays on your device.')}</p>
       </div>
 
       <div class="card">
@@ -470,7 +470,7 @@ SCREENS.dawah=(el,q)=>{
 
   const FAQS=[
     {id:'allah',q:L('من هو الله في الإسلام؟','Who is Allah in Islam?'),a:L('الله هو الإله الواحد الأحد الذي لا شريك له، الخالق الرحيم الذي لم يلد ولم يولد ولم يكن له كفواً أحد.','Allah is the One, unique Creator, merciful and transcendent — with no partners, equals, or children.'),s:L('سورة الإخلاص 112:1-4','Qur’an 112:1-4'),go:'reader',p:{s:112,v:1}},
-    {id:'prophet',q:L('من هو محمد ﷺ؟','Who is Prophet Muhammad ﷺ?'),a:L('هو آخر الأنبياء والمرسلين، أُرسل رحمةً للعالمين. لا نُصوّر الأنبياء في أثر احتراماً لهم.','He is the final prophet sent as a mercy to all worlds. Athar never depicts prophets.'),s:L('سورة الأنبياء 21:107','Qur’an 21:107'),go:'reader',p:{s:21,v:107}},
+    {id:'prophet',q:L('من هو محمد ﷺ؟','Who is Prophet Muhammad ﷺ?'),a:L('هو آخر الأنبياء والمرسلين، أُرسل رحمةً للعالمين. لا نُصوّر الأنبياء في أثر طيّب احتراماً لهم.','He is the final prophet sent as a mercy to all worlds. Athar never depicts prophets.'),s:L('سورة الأنبياء 21:107','Qur’an 21:107'),go:'reader',p:{s:21,v:107}},
     {id:'whypray',q:L('لماذا يصلي المسلم خمس مرات يومياً؟','Why do Muslims pray five times a day?'),a:L('لتجديد الصلة بالله، وطمأنينة القلب، وتنظيم اليوم حول الذكر والشكر.','To renew connection with Allah, steady the heart, and anchor the day in remembrance and gratitude.'),s:L('سورة طه 20:14','Qur’an 20:14'),go:'salah'},
     {id:'quran',q:L('ما هو القرآن الكريم؟','What is the Qur’an?'),a:L('كلام الله المنزل على نبيه محمد ﷺ هدايةً للناس، محفوظ نصاً وتلاوةً عبر الأجيال.','The revealed word of God to Prophet Muhammad ﷺ, preserved and recited across generations.'),s:L('سورة البقرة 2:2','Qur’an 2:2'),go:'quran'},
     {id:'women',q:L('ما مكانة المرأة في الإسلام؟','What is the status of women in Islam?'),a:L('كرّم الإسلام المرأة إنساناً متساويةً في الكرامة والأجر والمسؤولية، وحفظ حقوقها في العلم والمال والأسرة.','Islam honors women with equal spiritual worth, dignity, and accountability, alongside protected rights.'),s:L('سورة النحل 16:97','Qur’an 16:97'),go:'reader',p:{s:16,v:97}},
@@ -620,7 +620,7 @@ SCREENS.dawah=(el,q)=>{
         <div style="display:grid;gap:10px;margin-top:8px">${items.map(x=>`<div class="dw-card"><b>${esc(x.q)}</b><p style="margin:0">${esc(x.a)}</p><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="dw-src">${esc(x.s)}</span>${x.go?`<button type="button" class="chip" data-goto="${x.go}" ${x.p?`data-p='${esc(JSON.stringify(x.p))}'`:''} style="min-height:44px">${L('اقرأ المصدر','Open source')}</button>`:''}</div></div>`).join('')||`<p class="note">${L('لا نتائج مطابقة.','No matching items.')}</p>`}</div>
         <div class="dw-card" style="margin-top:10px">
           <b>${L('سؤال فقهي أو حكم خاص؟','Personal ruling or fatwa question?')}</b>
-          <p class="note" style="margin:0">${L('لا يقدّم أثر أي فتاوى أو إجابات ذكاء اصطناعي. تواصل مع عالم مؤهل أو إمام مسجدك المحلي.','Athar does NOT provide AI fatwas or personal rulings. Please consult a qualified scholar or local imam.')}</p>
+          <p class="note" style="margin:0">${L('لا يقدّم أثر طيّب أي فتاوى أو إجابات ذكاء اصطناعي. تواصل مع عالم مؤهل أو إمام مسجدك المحلي.','Athar does NOT provide AI fatwas or personal rulings. Please consult a qualified scholar or local imam.')}</p>
         </div>
       </div>`;
     }
@@ -971,7 +971,7 @@ SCREENS.studio=(el,q)=>{
     }
     // Locked source chip burned into export
     g.fillStyle=tpl.acc; g.font=_cf?`bold 26px '${_cf}',sans-serif`:'bold 26px sans-serif';
-    g.fillText(`🔒 ${item.source} · ATHAR`,sz.w/2,sz.h-98);
+    g.fillText(`🔒 ${item.source} · Athar Tayyib`,sz.w/2,sz.h-98);
     if(opts.progress!==undefined){
       g.fillStyle=tpl.acc;
       g.fillRect(64,sz.h-68,(sz.w-128)*Math.max(0,Math.min(1,opts.progress)),6);
@@ -1045,7 +1045,7 @@ SCREENS.studio=(el,q)=>{
             ${it.noTr?'':`<p style="font-size:13px;margin:6px 0;opacity:.92">${esc(it.en)}</p>`}
             ${it.reflection?`<p style="font-size:13px;margin:6px 0;color:${tpl.acc};font-style:italic">${esc(it.reflection)}</p>`:''}
           </div>
-          <div data-st-source style="font-size:13px;color:${tpl.acc};font-weight:700;${tpl.art?'margin-top:auto;':''}${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${ic('lock',14)} ${esc(it.source)} · ATHAR</div>
+          <div data-st-source style="font-size:13px;color:${tpl.acc};font-weight:700;${tpl.art?'margin-top:auto;':''}${cardFontFam()?`font-family:'${cardFontFam()}',Amiri,serif`:''}">${ic('lock',14)} ${esc(it.source)} · Athar Tayyib</div>
         </div>
         <div class="eyebrow" style="text-align:center;margin-top:6px">${L('القالب','Template')}</div>
         <div class="chips st-tpls" style="justify-content:center;margin:8px 0">
@@ -1274,7 +1274,7 @@ SCREENS.studio=(el,q)=>{
         const it=getActive();
         if(!it) return;
         const txt=`${it.caption||it.en}\n— ${it.source}`;
-        if(navigator.share) navigator.share({title:it.titleEn||'ATHAR',text:txt}).catch(()=>{});
+        if(navigator.share) navigator.share({title:it.titleEn||'Athar Tayyib',text:txt}).catch(()=>{});
         else toast(L('المشاركة غير مدعومة هنا — استخدم تنزيل PNG','Share unavailable — use Download PNG'));
         return;
       }
@@ -1402,8 +1402,8 @@ SCREENS.fonts=(el)=>{
   const SMP={
     reader:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     adhkar:'أستغفر الله وأتوب إليه',
-    ui:'أثر ATHAR ١٢٣',
-    headings:'أثر رفيقك',
+    ui:'أثر طيّب Athar Tayyib ١٢٣',
+    headings:'أثر طيّب رفيقك',
     cards:'بطاقة مشاركة'
   };
   const SEC_META=[
@@ -1554,8 +1554,8 @@ SCREENS.fonts=(el)=>{
         </div>
         ${pvOpen?`<div style="max-height:38vh;overflow:auto;padding-top:6px;border-top:1px solid var(--line);margin-bottom:6px">
           <div class="chips" style="gap:6px;margin-bottom:6px"><button type="button" class="chip ${sample==='fatiha'?'on':''}" data-fn-smp="fatiha" style="min-height:44px">${L('الفاتحة','Al-Fatihah')}</button><button type="button" class="chip ${sample==='kursi'?'on':''}" data-fn-smp="kursi" style="min-height:44px">${L('آية الكرسي','Ayat al-Kursi')}</button></div>
-          <div data-fn-pv-ui style="font-family:${draft.ui?`'${draft.ui}',system-ui`:'inherit'};font-size:${14*draft.z/100}px;font-weight:${draft.w};margin-bottom:4px">${L('واجهة التطبيق · أثر ١٢٣','App UI · ATHAR 123')}</div>
-          <div data-fn-pv-h dir="rtl" style="font-family:${draft.h?`'${draft.h}',serif`:'inherit'};font-size:18px;font-weight:700;margin-bottom:4px">أثر — رفيقك اليومي</div>
+          <div data-fn-pv-ui style="font-family:${draft.ui?`'${draft.ui}',system-ui`:'inherit'};font-size:${14*draft.z/100}px;font-weight:${draft.w};margin-bottom:4px">${L('واجهة التطبيق · أثر طيّب ١٢٣','App UI · Athar Tayyib 123')}</div>
+          <div data-fn-pv-h dir="rtl" style="font-family:${draft.h?`'${draft.h}',serif`:'inherit'};font-size:18px;font-weight:700;margin-bottom:4px">أثر طيّب — رفيقك اليومي</div>
           <div data-fn-pv-card-title dir="rtl" style="font-family:'${cardFam}',serif;font-size:14px;font-weight:700;color:var(--accent)">${L('بطاقة مشاركة','Card Studio default')}</div>
           <div data-fn-pv-card-ayah dir="rtl" style="font-family:'${draft.q}',serif;font-size:16px;margin-bottom:4px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
           <div data-fn-pv-ar dir="rtl" style="font-family:'${draft.ar}',serif;line-height:${draft.arlh};font-weight:${(draft.arb&&FONT_BOLD_WEIGHT[draft.ar])||400};margin-bottom:4px">أستغفر الله وأتوب إليه</div>

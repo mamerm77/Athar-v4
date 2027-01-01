@@ -28,7 +28,7 @@ SCREENS.learn = el => {
     ['hajj', L('الحج والعمرة', 'Hajj & Umrah')], ['seerah', L('السيرة', 'Seerah')], ['tajweed', L('التجويد', 'Tajweed')],
     ['qaida', L('القاعدة للأطفال', 'Qaida for kids')], ['kids', L('الصغار', 'Kids')], ['courses', L('الدورات', 'Courses')],
     ['adhkar', L('الأذكار', 'Adhkar')], ['madhab', L('المذاهب', 'Madhhabs')], ['dawah', L('التعريف بالإسلام', 'Discover Islam')]];
-  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('تعلّم', 'Learn'), L('طريق هادئ خطوة بخطوة، من صفحات أثر الموثّقة', 'A calm step-by-step path, from ATHAR’s own sourced pages'))}
+  el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('تعلّم', 'Learn'), L('طريق هادئ خطوة بخطوة، من صفحات أثر طيّب الموثّقة', 'A calm step-by-step path, from Athar Tayyib’s own sourced pages'))}
   ${head(L('الوضوء خطوة بخطوة', 'Wudu, step by step'))}
   <div class="card" style="margin:0 14px"><div class="between" style="margin-bottom:6px"><b>${L('قائمة الوضوء (٧ خطوات)', 'Wudu checklist (7 steps)')}</b>
   <span class="note">${num(steps.filter((_, i) => done[i]).length)} / ${num(7)}</span></div>
@@ -86,7 +86,7 @@ SCREENS.recite = (el, p = {}) => {
         no, { recite: 1, best });
       if (!me) return no(''); me.start().catch(e => no(String((e && (e.code || e.message)) || ''))); };
     listening = true; MIC.textContent = L('أستمع… اضغط للإيقاف', 'Listening… tap to stop'); ST.textContent = L('اقرأ من حفظك', 'Recite from memory'); ear();
-    setTimeout(() => { if (listening && !got) ST.textContent = L('لم يصلني صوتك. في الآيفون أغلق أثر تمامًا وافتحه، ثم ابدأ التسميع مباشرة.', 'Your voice did not reach me. On iPhone, close ATHAR fully, open it again and start reciting straight away.'); }, 12000); };
+    setTimeout(() => { if (listening && !got) ST.textContent = L('لم يصلني صوتك. في الآيفون أغلق أثر طيّب تمامًا وافتحه، ثم ابدأ التسميع مباشرة.', 'Your voice did not reach me. On iPhone, close Athar Tayyib fully, open it again and start reciting straight away.'); }, 12000); };
   el.querySelector('[data-peek]').onclick = () => { if (shown < words.length) { shown++; draw(); } };
   el.querySelector('[data-all]').onclick = () => { shown = words.length; draw(); stop(); };
   el.querySelector('[data-again]').onclick = () => { shown = 0; draw(); };

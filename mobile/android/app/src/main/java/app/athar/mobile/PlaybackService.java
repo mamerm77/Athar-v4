@@ -50,7 +50,7 @@ public class PlaybackService extends Service {
         Bundle x = in.getExtras() == null ? new Bundle() : in.getExtras();
         boolean on = x.getBoolean("playing");
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel ch = new NotificationChannel("athar_play", "ATHAR", NotificationManager.IMPORTANCE_LOW);
+            NotificationChannel ch = new NotificationChannel("athar_play", "أثر طيّب", NotificationManager.IMPORTANCE_LOW);
             ch.setShowBadge(false);
             ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(ch);
         }

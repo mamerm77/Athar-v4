@@ -24,7 +24,7 @@ public class AtharWidgetPlugin extends Plugin {
         ctx.getSharedPreferences(AtharWidget.PREFS, Context.MODE_PRIVATE).edit()
             .putInt("today", call.getInt("today", 0))
             .putInt("goal", call.getInt("goal", 0))
-            .putString("title", call.getString("title", "ATHAR"))
+            .putString("title", call.getString("title", "أثر طيّب"))
             .putString("line", call.getString("line", ""))
             .putString("next", call.getString("next", ""))
             .putString("times", call.getString("times", "[]"))
@@ -103,7 +103,7 @@ public class AtharWidgetPlugin extends Plugin {
         Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
         PendingIntent pi = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(ctx, "athar_countdown") : new Notification.Builder(ctx);
-        b.setSmallIcon(ctx.getApplicationInfo().icon).setContentTitle(call.getString("title", "ATHAR"))
+        b.setSmallIcon(ctx.getApplicationInfo().icon).setContentTitle(call.getString("title", "أثر طيّب"))
          .setContentText(call.getString("text", "")).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(true)
          .setWhen(at).setUsesChronometer(true).setContentIntent(pi).setVisibility(Notification.VISIBILITY_PUBLIC);
         if (Build.VERSION.SDK_INT >= 24) b.setChronometerCountDown(true);

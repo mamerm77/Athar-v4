@@ -63,7 +63,7 @@ SCREENS.more = (el, p = {}) => { if (p && p.s && section(el, p.s)) return; old(e
       ${use.length >= 4 ? `<section class="hub-s"><h2>${L('الأكثر استخدامًا عندك', 'You use these most')}</h2>${grid(use)}</section>` : `<section class="hub-s"><h2>${L('تبدأ منها', 'Good places to start')}</h2>${grid(['quran', 'adhkar', 'qibla', 'khatmah', 'mtafsir', 'mhadith', 'stories', 'reminders'].filter(r => m.has(r)))}</section>`}
       <button type="button" class="btn s2 w" data-hm="all" aria-expanded="${!!open.all}" style="margin-top:18px">${open.all ? L('إخفاء القائمة الكاملة', 'Hide the full list') : L(`كل الصفحات في قائمة واحدة (${num(tot)})`, `Every page in one list (${tot})`)}</button>
       ${open.all ? B.map(b => `<div data-hs="${b.k}"><h2 class="hub-b">${b.n}</h2>${subs(b)}</div>`).join('') : ''}
-      <p class="note" data-hub-free style="margin:16px 4px 0;line-height:1.6">${L('كل شيء في أثر مجاني للجميع، بلا اشتراك ولا محتوى مقفل.', 'Everything in ATHAR is free, for everyone: no subscription, nothing locked.')}</p>`; };
+      <p class="note" data-hub-free style="margin:16px 4px 0;line-height:1.6">${L('كل شيء في أثر طيّب مجاني للجميع، بلا اشتراك ولا محتوى مقفل.', 'Everything in Athar Tayyib is free, for everyone: no subscription, nothing locked.')}</p>`; };
   /* the study-mode card is a setting, so it comes after the sections */
   { const c = [...scr.children].find(n => n !== hub && n !== box && !n.contains(inp) && !n.matches('.title,input') && !n.hidden); if (c) hub.after(c); }
   inp.addEventListener('input', draw); draw();

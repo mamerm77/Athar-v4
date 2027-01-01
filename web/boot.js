@@ -72,6 +72,6 @@
     if (!document.getElementById('atharSplash')) { clearInterval(iv); return; }
     var s = Math.round((Date.now() - t0) / 1000);
     if (s >= 4) set(70, 'Still loading on a slow connection… ' + s + 's · ما زال التحميل على اتصال بطيء…');
-    if (s >= 20) { set(90, 'Taking long — check your connection, ATHAR will open when ready · يستغرق وقتاً، تحقق من الاتصال'); clearInterval(iv); }
+    if (s >= 20) { set(90, 'Taking long — check your connection, Athar Tayyib will open when ready · يستغرق وقتاً، تحقق من الاتصال'); clearInterval(iv); }
   }, 1000);
 })();

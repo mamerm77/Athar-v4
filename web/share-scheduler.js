@@ -24,8 +24,8 @@
 
   function sampleText(item) {
     if (item.occasion === 'jumuah') return 'جمعة مباركة 🌿 — تقبل الله طاعتكم، ولا تنسوا قراءة سورة الكهف والصلاة على النبي ﷺ.\n#أثر #ATHAR';
-    if (item.occasion === 'ramadan') return 'رمضان كريم 🌙 — آية وذكر يومي من تطبيق أثر.\n#رمضان #أثر #ATHAR';
-    return '﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾ — الرعد 28\nمشاركة من تطبيق أثر · ATHAR';
+    if (item.occasion === 'ramadan') return 'رمضان كريم 🌙 — آية وذكر يومي من تطبيق أثر طيّب.\n#رمضان #أثر #ATHAR';
+    return '﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾ — الرعد 28\nمشاركة من تطبيق أثر طيّب · Athar Tayyib';
   }
 
   function render() {

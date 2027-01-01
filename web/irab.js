@@ -202,8 +202,8 @@ window.irabPane=async function(box,s,v){
   try{const W=await qul('wbw/'+s+'.json');if(W&&W[v]&&W[v].length===atharWords.length)roots=W[v].map(x=>x[3]||'');}catch(e){}
   if(!live())return;
   const srcNote='<p class="note" data-ir-src style="margin-top:12px;line-height:1.7">'+
-    esc(L('الإعراب والصرف من MASAQ (جامعة الأردن) بترخيص CC BY 4.0 مع ذكر المصدر؛ أُعيد تقطيعه سورةً سورة. الأقواس المتقطعة علاقات مستنتجة بقواعد معلنة في أثر، وليست من المصدر. أداة دراسة، وبعض الأوجه تختلف بين المعربين.',
-          'I‘rab and morphology from MASAQ (University of Jordan), CC BY 4.0 with attribution; re-split by surah. Dashed arcs are relations inferred by ATHAR’s declared rules, not from the source. A study aid; grammarians differ on some analyses.'))+
+    esc(L('الإعراب والصرف من MASAQ (جامعة الأردن) بترخيص CC BY 4.0 مع ذكر المصدر؛ أُعيد تقطيعه سورةً سورة. الأقواس المتقطعة علاقات مستنتجة بقواعد معلنة في أثر طيّب، وليست من المصدر. أداة دراسة، وبعض الأوجه تختلف بين المعربين.',
+          'I‘rab and morphology from MASAQ (University of Jordan), CC BY 4.0 with attribution; re-split by surah. Dashed arcs are relations inferred by Athar Tayyib’s declared rules, not from the source. A study aid; grammarians differ on some analyses.'))+
     (L('a','e')==='a'?'':'<br><span dir="ltr" style="font-size:12px">'+esc(SRC_LINE)+' · https://creativecommons.org/licenses/by/4.0</span>')+'</p>';
   function wordCard(i){
     const w=words[i];if(!w)return '<p class="note">'+esc(L('لا إعراب متاح من المصدر لهذه الكلمة.','No i‘rab available from the source for this word.'))+'</p>';

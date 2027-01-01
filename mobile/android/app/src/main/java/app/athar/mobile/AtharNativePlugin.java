@@ -229,14 +229,14 @@ public class AtharNativePlugin extends Plugin {
 
     @PluginMethod
     public void print(PluginCall call) {
-        getActivity().runOnUiThread(() -> { try { doPrint(getBridge().getWebView(), call.getString("name", "ATHAR")); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); } });
+        getActivity().runOnUiThread(() -> { try { doPrint(getBridge().getWebView(), call.getString("name", "أثر طيّب")); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); } });
     }
 
     @PluginMethod
     public void printHtml(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             paper = new WebView(getActivity());
-            paper.setWebViewClient(new WebViewClient() { @Override public void onPageFinished(WebView v, String u) { try { doPrint(v, call.getString("name", "ATHAR")); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); } } });
+            paper.setWebViewClient(new WebViewClient() { @Override public void onPageFinished(WebView v, String u) { try { doPrint(v, call.getString("name", "أثر طيّب")); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); } } });
             paper.loadDataWithBaseURL(null, call.getString("html", ""), "text/html", "utf-8", null);
         });
     }

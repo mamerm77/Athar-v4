@@ -21,7 +21,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const DAY=864e5;
 const today=()=>C.dayKey();
 const ayFont=px=>`font-family:'Amiri Quran','Amiri',serif;font-size:${px}px;line-height:2.25;direction:rtl;text-align:center`;
-const NEW=()=>`<span class="hs-new">${L('جديد في أثر','New in ATHAR')}</span>`;
+const NEW=()=>`<span class="hs-new">${L('جديد في أثر طيّب','New in Athar Tayyib')}</span>`;
 const STRICT={lenient:.6,normal:.7,strict:.82};
 
 /* ───────── style (once) ───────── */
@@ -104,7 +104,7 @@ function screen(el,p={}){ style(); LS(); const m=p.m||'home';
 setInterval(()=>{ if(!C) return; const r=C.cur(); if(r.r==='hifzstudio') return; if(ST.lv&&ST.lv.on){ stopAll(ST.lv); } if(ST.Estop){ ST.Estop(); ST.Estop=null; } ST.lastM=null; },700);
 
 const TILES=()=>[
- ['free','sparkle',L('سمّع من أي موضع','Recite from anywhere'),L('ابدأ القراءة مباشرة، وأثر يعرف موضعك ويتابعك كلمة كلمة','Just start reciting; ATHAR finds your place and follows word by word'),1],
+ ['free','sparkle',L('سمّع من أي موضع','Recite from anywhere'),L('ابدأ القراءة مباشرة، وأثر طيّب يعرف موضعك ويتابعك كلمة كلمة','Just start reciting; Athar Tayyib finds your place and follows word by word'),1],
  ['live','mic',L('تسميع حيّ','Live tasmee’'),L('سمّع سورة أو صفحة أو جزءًا من حفظك، والتطبيق يتابع كلمة كلمة','Recite a surah, page or juz from memory; the app follows word by word'),0],
  ['partner','users',L('مُسمِّع (معلّم أو صديق)','Listener mode (teacher or friend)'),L('شخص آخر يمسك الجوال ويعلّم أخطاءك بلمسة','Someone else holds the phone and marks your slips with a tap'),0],
  ['plan','calendar',L('خطة اليوم: جديد وقريب وقديم','Today’s plan: new, recent, old'),L('السبق والسبقي والمنزل، مع موعد الختم المتوقع','Sabaq, sabqi and manzil, with your expected finish date'),0],
@@ -125,7 +125,7 @@ MODES.home=el=>{ const h=LS(), mem=memKeys(), due=C.hzDue?C.hzDue().length:0, la
    <div class="note">${L('قوة الحفظ اليوم','Strength today')}: <b style="color:${colFor(avg)}">${num(Math.round(avg*100))}%</b> · ${L('مراجعة مستحقة','due for review')}: ${num(due)} · ${L('كلمات ضعيفة','weak words')}: ${num(weakDue)}</div></div>${ring(avg)}</div>
    ${last?`<p class="note" style="margin-top:8px">${L('آخر جلسة','Last session')}: ${esc(last.title)} · ${num(Math.round(last.acc*100))}% · ${new Date(last.at).toLocaleDateString(C.LOC())}</p>`:''}
    <div class="grid2" style="margin-top:10px"><button class="btn" data-go="plan">${C.ic('calendar',16)} ${L('ابدأ خطة اليوم','Start today’s plan')}</button><button class="btn s2" data-go="live">${C.ic('mic',16)} ${L('تسميع الآن','Recite now')}</button></div></div>
-   ${C.micSupported()?'':`<div class="hs-alert">${L('هذا المتصفح لا يدعم التعرّف على الكلام. يعمل التسميع الحيّ في تطبيق أثر على الجوال وWindows وفي Chrome وEdge وSafari. يمكنك هنا استعمال وضع المُسمِّع أو التصحيح الذاتي.','This browser has no speech recognition. Live tasmee’ works in the ATHAR phone and Windows apps and in Chrome, Edge and Safari. Here you can use listener mode or check yourself.')}</div>`}
+   ${C.micSupported()?'':`<div class="hs-alert">${L('هذا المتصفح لا يدعم التعرّف على الكلام. يعمل التسميع الحيّ في تطبيق أثر طيّب على الجوال وWindows وفي Chrome وEdge وSafari. يمكنك هنا استعمال وضع المُسمِّع أو التصحيح الذاتي.','This browser has no speech recognition. Live tasmee’ works in the Athar Tayyib phone and Windows apps and in Chrome, Edge and Safari. Here you can use listener mode or check yourself.')}</div>`}
    <div class="hs-grid" style="margin-top:10px">${TILES().map(([m,i,t,d,n])=>`<button class="hs-tile" data-go="${m}"><span class="hs-ic">${C.ic(i,22)}</span><b>${t}${n?NEW():''}</b><span class="note">${d}</span></button>`).join('')}</div>
    <div class="grid2" style="margin-top:12px"><button class="btn s2" data-goto="review">${C.ic('layers',16)} ${L('مراجعة الآيات','Ayah review')}</button><button class="btn s2" data-goto="recall">${C.ic('book',16)} ${L('صفحة التسميع','Recall page')}</button></div>
    <p class="note" style="margin-top:12px">${L('التصحيح الآلي قد يخطئ، ولا يغني عن التلقي من معلّم متقن.','Automatic checking can be wrong and does not replace reciting to a qualified teacher.')}</p></div>`;
@@ -236,7 +236,7 @@ const redraw=V=>V.W.length||!V.free?drawLive(V):drawFind(V);
 /* in Safari on iPhone only the first listening after opening ATHAR hears, so a pause keeps that one open and ignores it */
 const EARS=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))&&!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition);
 const PHONE=EARS||/Android/.test(navigator.userAgent)||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const DEAF=()=>L('لم يصلني صوتك. في الآيفون أغلق أثر تمامًا وافتحه، ثم ابدأ التسميع مباشرة.','Your voice did not reach me. On iPhone, close ATHAR fully, open it again and start reciting straight away.');
+const DEAF=()=>L('لم يصلني صوتك. في الآيفون أغلق أثر طيّب تمامًا وافتحه، ثم ابدأ التسميع مباشرة.','Your voice did not reach me. On iPhone, close Athar Tayyib fully, open it again and start reciting straight away.');
 function listen(V){ const seedless=V.free&&!V.W.length; if(!seedless){ V.cur=[]; V.hc=0; }
   const onT=t=>{ V.heard=1; const H=letters(String(t||'').split(/\s+/).filter(w=>C.normQ(w))); V.cur=V.pre?V.pre.concat(H):H; if(V.hold){ V.hc=V.cur.length; return; } feed(V,false); };
   const onE=()=>{ if(!V.W.length&&V.free){ V.committed=V.committed.concat(V.cur); V.cur=[]; V.pre=null; V.L=null; if(V.on) setTimeout(()=>{ if(V.on&&!V.L) listen(V); },250); return; } feed(V,true); V.pre=null; V.committed=V.committed.concat(V.cur.slice(V.hc)); V.cur=[]; V.L=null; if(V.on&&!V.done&&V.pos<V.W.length) setTimeout(()=>{ if(V.on&&!V.L&&!V.done) listen(V); },250); };
@@ -298,7 +298,7 @@ function saveSession(V){ if(V.saved) return C.toast(L('حُفظت النتيجة
   V.W.forEach(w=>{ if(w.st==='wrong'||w.st==='missed'||w.hes||w.hint||w.mark){ const a=V.A[w.ai], k=a.k+':'+w.wi, o=h.weak[k]=h.weak[k]||{n:0,iv:0}; o.n++; o.kind=w.mark||(w.st==='wrong'?'wrong':w.st==='missed'?'forgot':w.hes?'hesitate':'forgot'); o.at=Date.now(); o.iv=0; o.due=Date.now(); } });
   h.ses.push({at:Date.now(),title:V.title,keys:V.keys.length>80?V.keys.slice(0,80):V.keys,acc:+s.acc.toFixed(3),n:s.n,wrong:s.wrong,missed:s.missed,hes:s.hes,hints:V.hints,peeks:V.peeks,dur:V.dur,who:V.partner?'partner':V.self?'self':'mic',ay});
   if(h.ses.length>300) h.ses.splice(0,h.ses.length-300); C.save(); C.toast(L('حُفظت النتيجة وأُضيفت الأخطاء إلى كلماتك الضعيفة.','Saved. Your slips were added to your weak words.')); }
-function reportText(V){ const s=stats(V), lines=[`ATHAR · ${L('تقرير تسميع','Tasmee’ report')}`,`${V.title}`,`${L('الدقة','Accuracy')}: ${Math.round(s.acc*100)}% (${s.grade})`,`${L('أخطاء','Wrong')}: ${s.wrong} · ${L('سقط','Left out')}: ${s.missed} · ${L('تردد','Pauses')}: ${s.hes} · ${L('تلقين','Prompts')}: ${V.hints}`];
+function reportText(V){ const s=stats(V), lines=[`Athar Tayyib · ${L('تقرير تسميع','Tasmee’ report')}`,`${V.title}`,`${L('الدقة','Accuracy')}: ${Math.round(s.acc*100)}% (${s.grade})`,`${L('أخطاء','Wrong')}: ${s.wrong} · ${L('سقط','Left out')}: ${s.missed} · ${L('تردد','Pauses')}: ${s.hes} · ${L('تلقين','Prompts')}: ${V.hints}`];
   V.W.forEach(w=>{ if(w.st==='wrong'||w.st==='missed'||w.mark==='tajweed'){ const a=V.A[w.ai]; lines.push(`• ${a.s}:${a.v} «${w.w}»`); } }); lines.push(new Date().toLocaleString(C.LOC())); return lines.join('\n'); }
 async function shareReport(V){ const t=reportText(V); try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ if(e&&e.name==='AbortError') return; } try{ await navigator.clipboard.writeText(t); C.toast(L('نُسخ التقرير.','Report copied.')); }catch(e){ C.sheet(L('التقرير','Report'),`<pre style="white-space:pre-wrap;font-family:inherit">${esc(t)}</pre>`); } }
 

@@ -27,7 +27,7 @@ public class AtharWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         guard #available(iOS 16.2, *) else { call.resolve(["ok": false]); return }
         let on = call.getBool("on") ?? false
         let at = Date(timeIntervalSince1970: (call.getDouble("at") ?? 0) / 1000)
-        let state = AtharCountdownAttributes.ContentState(prayer: call.getString("title") ?? "ATHAR", at: at)
+        let state = AtharCountdownAttributes.ContentState(prayer: call.getString("title") ?? "أثر طيّب", at: at)
         Task {
             let live = Activity<AtharCountdownAttributes>.activities
             if !on || at <= Date() { for a in live { await a.end(nil, dismissalPolicy: .immediate) }; call.resolve(["ok": true]); return }

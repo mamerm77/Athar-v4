@@ -19,13 +19,13 @@ ipcMain.handle('alerts:set', (e, list, adhan) => { alerts = Array.isArray(list) 
 function showWin() { if (!win || win.isDestroyed()) { createWindow(); return; } if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
 function makeTray() {
   const img = nativeImage.createFromPath(path.join(__dirname, 'build', 'icon.png')).resize({ width: 16, height: 16 });
-  tray = new Tray(img); tray.setToolTip('ATHAR | أثر');
+  tray = new Tray(img); tray.setToolTip('أثر طيّب | Athar Tayyib');
   const menu = () => Menu.buildFromTemplate([
-    { label: 'Open ATHAR', click: showWin },
+    { label: 'Open Athar Tayyib', click: showWin },
     { label: 'Start with Windows (in the tray)', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin,
       click: i => { app.setLoginItemSettings({ openAtLogin: i.checked, args: ['--hidden'] }); tray.setContextMenu(menu()); } },
     { type: 'separator' },
-    { label: 'Quit ATHAR', click: () => { quitting = true; app.quit(); } }]);
+    { label: 'Quit Athar Tayyib', click: () => { quitting = true; app.quit(); } }]);
   tray.setContextMenu(menu()); tray.on('click', showWin); tray.on('double-click', showWin);
 }
 function createWindow() {
@@ -33,7 +33,7 @@ function createWindow() {
   const wa = require('electron').screen.getPrimaryDisplay().workAreaSize;
   win = new BrowserWindow({
     width: 412, height: Math.min(892, wa.height - 24), minWidth: 360, minHeight: 640, center: true,
-    title: 'ATHAR | أثر', backgroundColor: '#0B2A22', autoHideMenuBar: true,
+    title: 'أثر طيّب | Athar Tayyib', backgroundColor: '#0B2A22', autoHideMenuBar: true,
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' }
   });
@@ -41,7 +41,7 @@ function createWindow() {
   win.on('close', e => { if (quitting) return;
     // with the adhan on, the page must stay alive to play it; otherwise close it fully and let the tray send reminders (much less memory)
     if (keepWindow) { e.preventDefault(); win.hide(); }
-    if (!trayTold && Notification.isSupported()) { trayTold = true; new Notification({ title: 'ATHAR | أثر', body: 'ATHAR is still running in the tray so your prayer reminders arrive. Right-click the tray icon to quit.' }).show(); } });
+    if (!trayTold && Notification.isSupported()) { trayTold = true; new Notification({ title: 'أثر طيّب | Athar Tayyib', body: 'Athar Tayyib is still running in the tray so your prayer reminders arrive. Right-click the tray icon to quit.' }).show(); } });
   Menu.setApplicationMenu(null);
   win.loadURL('athar://app/index.html');
   // open any external link in the default browser, never inside the app

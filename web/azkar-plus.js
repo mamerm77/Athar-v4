@@ -89,7 +89,7 @@ SCREENS.azkarset = (el, p = {}) => {
       </div><div data-rich-slot></div>
       <p class="note" style="margin-top:6px">${L('المصدر: حصن المسلم', 'Source: Hisn al-Muslim')} · ${esc(chName(c))}</p>
     </div>`).join('')}</div>
-  <p class="note" style="margin:16px">${L('نصوص حصن المسلم كما هي في أثر؛ المعنى والنطق والتلاوة المسجلة من OpenDua برخصة CC BY 4.0 عند الطلب وتُحفظ على جهازك. الترجمة الإنجليزية فقط حاليًا؛ الأردية والإندونيسية بانتظار مراجعة أهل اللغة.', 'Hisn texts as in ATHAR; meaning, transliteration and recorded recitation from OpenDua (CC BY 4.0) on request, cached on your device. English only for now; Urdu/Indonesian await native review.')}</p></div>`;
+  <p class="note" style="margin:16px">${L('نصوص حصن المسلم كما هي في أثر طيّب؛ المعنى والنطق والتلاوة المسجلة من OpenDua برخصة CC BY 4.0 عند الطلب وتُحفظ على جهازك. الترجمة الإنجليزية فقط حاليًا؛ الأردية والإندونيسية بانتظار مراجعة أهل اللغة.', 'Hisn texts as in Athar Tayyib; meaning, transliteration and recorded recitation from OpenDua (CC BY 4.0) on request, cached on your device. English only for now; Urdu/Indonesian await native review.')}</p></div>`;
   const prog = el.querySelector('[data-prog]');
   const persist = () => { st.prog[pkey] = { i: cur, left, day: today() }; save();
     prog.textContent = num(Math.min(cur + 1, list.length)) + ' / ' + num(list.length); };
@@ -143,7 +143,7 @@ SCREENS.azkarcol = (el, p = {}) => {
     items = [...fromCh([131, 25]), ...(X.PHRASES || []).filter(q => q.long)]; }
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(ttl, num(items.length) + ' ' + L('دعاءً بمصدره', 'du‘as, each with its source'))}
   ${items.map(phraseCard).join('')}
-  <p class="note" style="margin:16px">${L('مجموعة من بيانات أثر الموثقة (حصن المسلم والعبارات الموثقة)؛ لا تُعرض فضائل بلا مصدر، وبانتظار مراجعة عالم.', 'Built from ATHAR’s sourced data (Hisn al-Muslim and sourced phrases); no virtue is shown without a source; scholar review pending.')}</p></div>`;
+  <p class="note" style="margin:16px">${L('مجموعة من بيانات أثر طيّب الموثقة (حصن المسلم والعبارات الموثقة)؛ لا تُعرض فضائل بلا مصدر، وبانتظار مراجعة عالم.', 'Built from Athar Tayyib’s sourced data (Hisn al-Muslim and sourced phrases); no virtue is shown without a source; scholar review pending.')}</p></div>`;
 };
 
 /* ── Salawat counter + Laylat al-Qadr / Ramadan ── */
@@ -233,7 +233,7 @@ const armChosenReminders = () => { clearInterval(_remTimer); if (!st.rem.on) ret
     if (!hit || st.rem._fired === today() + hm) return; st.rem._fired = today() + hm; save();
     if (X.toast) X.toast(hit, true, { ms: 8000, onClick: () => go('azkarset', { c: 0, tod: hm === st.rem.mTime ? 'm' : 'e' }) });
     if (st.rem.voice) speak(hit);
-    try { if (window.Notification && Notification.permission === 'granted') new Notification('ATHAR', { body: hit }); } catch (e) {}
+    try { if (window.Notification && Notification.permission === 'granted') new Notification('Athar Tayyib', { body: hit }); } catch (e) {}
   }, 20000); };
 armChosenReminders(); syncCondRem();
 
@@ -285,7 +285,7 @@ SCREENS.azkarplus = el => {
     `<button type="button" class="card set-row" data-goto="azkarset" data-p='{"c":${c}}' style="text-align:start;cursor:pointer;color:inherit">
       <span class="grow"><b>${esc(chName(c))}</b><span class="note" style="display:block">${num(H[c].i.length)} ${L('ذكرًا', 'entries')} · ${L('حصن المسلم', 'Hisn al-Muslim')}</span></span><span>›</span></button>`).join('')}</div>`).join('')}
   <div class="card" style="margin:16px 14px"><b>${L('مطابقة أعداد المجموعات', 'Set-count reconciliation')}</b>
-    <p class="note">${L('أثر (حصن المسلم): الصباح 23، المساء 21، بعد السلام 8، النوم 13. تطبيقات أخرى تعرض 30/29/16/15 من تجميعات مختلفة؛ لم ننسخها. الإكمال مقابل أصل الحصن بانتظار مراجعة عالم، والفرق مُعلن هنا لا مخفي.', 'ATHAR (Hisn al-Muslim): morning 23, evening 21, after salam 8, sleep 13. Other apps show 30/29/16/15 from different compilations; we did not copy them. Completion against the Hisn original awaits scholar review, and the difference is declared here, not hidden.')}</p>
+    <p class="note">${L('أثر طيّب (حصن المسلم): الصباح 23، المساء 21، بعد السلام 8، النوم 13. تطبيقات أخرى تعرض 30/29/16/15 من تجميعات مختلفة؛ لم ننسخها. الإكمال مقابل أصل الحصن بانتظار مراجعة عالم، والفرق مُعلن هنا لا مخفي.', 'Athar Tayyib (Hisn al-Muslim): morning 23, evening 21, after salam 8, sleep 13. Other apps show 30/29/16/15 from different compilations; we did not copy them. Completion against the Hisn original awaits scholar review, and the difference is declared here, not hidden.')}</p>
     <p class="note">${L('المعنى والنطق والتلاوة المسجلة: OpenDua برخصة CC BY 4.0 (التلاوة محمد جمعة) عند الطلب. الأردية والإندونيسية بانتظار مراجعة أهل اللغة.', 'Meaning, transliteration & recorded recitation: OpenDua CC BY 4.0 (recitation Muhammad Jumah), on request. Urdu/Indonesian await native review.')}</p></div>
   </div>`;
   const q = el.querySelector('[data-az-q]'), res = el.querySelector('[data-az-res]');

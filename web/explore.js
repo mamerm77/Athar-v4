@@ -50,7 +50,7 @@ const data = async () => { await Promise.all([window.ATHAR_KIDS ? 0 : X.loadScri
     { id: 'hajj', t: L('محطات الحج', 'The stations of Hajj'), s: L('بالترتيب الذي يمر به الحاج', 'In the order pilgrims reach them'), pal: 'day', th: 'tents', items: route('hajj') }];
   ALL.forEach(c => { c.items = c.items.filter(Boolean); c.items.forEach(i => { i.min = Math.max(1, Math.round(i.p.join(' ').split(/\s+/).length / 130)); }); }); return ALL; };
 const mins = n => L(`${num(n)} د`, `${n} min`), count = n => L(X.S.lang === 'ar' && n > 2 && n < 11 ? `${num(n)} قصص` : `${num(n)} قصة`, `${n} stories`);
-const draft = () => `<p class="note">${L('النصوص من إعداد أثر من القرآن والحديث، وهي مسودة بانتظار مراجعة عالم مؤهل.', 'Texts written by ATHAR from the Qur’an and hadith; drafts awaiting review by a qualified scholar.')}</p>`;
+const draft = () => `<p class="note">${L('النصوص من إعداد أثر طيّب من القرآن والحديث، وهي مسودة بانتظار مراجعة عالم مؤهل.', 'Texts written by Athar Tayyib from the Qur’an and hadith; drafts awaiting review by a qualified scholar.')}</p>`;
 const go = (c, i) => ({ c, ...(i === undefined ? {} : { i }) });
 /* collections and stories wear the same posters as the lessons */
 const VP = { prophets: 'ark', hijrah: 'road', quran: 'hoopoe', madinah: 'medina', sunnah: 'lantern', hajj: 'tents' }, post = (c, big) => window.ATHAR_COVERS.poster({ p: VP[c.id] || 'path', t: c.t, s: `${c.s} · ${count(c.items.length)}`, at: `data-goto="tales" data-p='${JSON.stringify(go(c.id))}'` }, big);

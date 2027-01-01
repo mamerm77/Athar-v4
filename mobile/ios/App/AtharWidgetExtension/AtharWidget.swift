@@ -49,7 +49,7 @@ struct PrayerView: View {
     @Environment(\.widgetFamily) var family
     var body: some View {
         VStack(alignment: e.rtl ? .trailing : .leading, spacing: 4) {
-            if family != .systemSmall || true { Text(e.city.isEmpty ? "ATHAR | أثر" : "ATHAR · \(e.city)").font(.caption2.bold()).foregroundColor(gold) }
+            if family != .systemSmall || true { Text(e.city.isEmpty ? "أثر طيّب" : "أثر طيّب · \(e.city)").font(.caption2.bold()).foregroundColor(gold) }
             if let n = e.next {
                 HStack { Text(n.name).font(.headline).foregroundColor(ink); Text(n.at, style: .time).font(.headline).foregroundColor(gold) }
                 Text(n.at, style: .relative).font(.caption).foregroundColor(muted)
@@ -82,7 +82,7 @@ struct AyahView: View {
     var body: some View {
         VStack(spacing: 6) {
             Text(e.rtl ? "آية اليوم" : "Ayah of the day").font(.caption2.bold()).foregroundColor(gold)
-            Text(e.ayah.isEmpty ? (e.rtl ? "افتح أثر مرة واحدة لتظهر آية اليوم" : "Open ATHAR once to show today's ayah") : e.ayah)
+            Text(e.ayah.isEmpty ? (e.rtl ? "افتح أثر طيّب مرة واحدة لتظهر آية اليوم" : "Open Athar Tayyib once to show today's ayah") : e.ayah)
                 .font(.system(size: 17)).foregroundColor(ink).multilineTextAlignment(.center).minimumScaleFactor(0.6)
             Text(e.ayahRef).font(.caption2).foregroundColor(muted)
         }.padding(12).widgetBackground(bg)
@@ -98,7 +98,7 @@ extension View {
 struct AtharPrayerWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "AtharPrayer", provider: Provider()) { PrayerView(e: $0) }
-            .configurationDisplayName("ATHAR · Prayer").description("Next prayer, today's prayers and istighfar.")
+            .configurationDisplayName("أثر طيّب · Prayer").description("Next prayer, today's prayers and istighfar.")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
@@ -106,7 +106,7 @@ struct AtharPrayerWidget: Widget {
 struct AtharAyahWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "AtharAyah", provider: Provider()) { AyahView(e: $0) }
-            .configurationDisplayName("ATHAR · Ayah").description("The ayah of the day.")
+            .configurationDisplayName("أثر طيّب · Ayah").description("The ayah of the day.")
             .supportedFamilies([.systemMedium, .systemLarge])
     }
 }

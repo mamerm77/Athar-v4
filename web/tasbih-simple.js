@@ -416,7 +416,7 @@ function buildSide(root, scr) {
     if (!q) { const RS = X.allRout().filter(r => r !== s.tas.solo), nb = X.ROUT.length, x = sec(L('الأوراد', 'Sets'), 'dhikr');
       RS.forEach((r, i) => x.chips.push({ label: X.AL(r.n), sel: s.tas.chain === i, fn: () => { X.ONE.routine(i); X.render(); } }));
       x.chips.push({ label: '＋ ' + X.T('tb_new'), fn: () => X.routineSheet(-1) });
-      x.notes.push(L('ورد اليوم', 'Wird of today') + ': 33 · 33 · 34 — ' + L('اقتراح يومي من أثر، ليس فريضة', 'ATHAR daily suggestion, not a religious prescription'));
+      x.notes.push(L('ورد اليوم', 'Wird of today') + ': 33 · 33 · 34 — ' + L('اقتراح يومي من أثر طيّب، ليس فريضة', 'Athar Tayyib daily suggestion, not a religious prescription'));
       if (s.tas.chain >= nb && s.tas.chain < RS.length) { x.chips.push({ label: X.T('tb_edit'), fn: () => X.routineSheet(s.tas.chain - nb) });
         x.chips.push({ label: X.T('au_del'), fn: () => { const b = scr.querySelector('[data-delr]'); if (b) b.click(); } }); } }
     const named = z => { const p = z.ist && X.PHRASES.find(y => N(y.ar) === N(z.ar)); return p ? (s.lang === 'ar' ? p.title_ar : p.title_en) || '' : ''; };
