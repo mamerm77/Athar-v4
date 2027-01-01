@@ -1,5 +1,16 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.50 / v353 / 273: playlists finished, small listening items, video pictures
+- Branch `claude/321-pictures-playlists`. Not merged yet. The playlists part was started as 3.99.47 on `claude/317-playlists-full`; no 3.99.47 was released.
+- 110 pictures made for lessons and series (`web/art/vid/v001…v111.webp`, 800x800, 6 MB, loaded only when seen), mapped in `ATHAR_VART`. v018 is missing, v034 is to be made again (five pillars). In v094 (seerah) the small human figures were removed.
+- New app icon from the owner's artwork (night sky), for web, Android and iOS. `icons/brand-{dawn,day,dusk,night}.webp` = the same emblem by prayer time (`brandNow()`), on the welcome step, the About card and the lock screen. The start-up splash has the same emblem on its old background.
+- Playlist items can be duas: `{s:0,h:'chapter:item',each}` of Hisn al-Muslim, only those with one plain human recording in `hisn-audio.js`. In the engine: `MP.dua` (set by `mpItem`, cleared by `mpLoadAyah`). While it is set `MP.s`/`MP.v` are the last ayah and must not be shown or saved.
+- Covers: `list.c`, one of `COVERS` in `playlists.js`. Automatic lists `a-recent`, `a-saved` are made on the spot and never stored. New preset `p9` (Ruqyah verses, the same as the Ruqyah page).
+- Downloads on the playlist page: size, what is left, remove. `S.duaDl` = sizes of saved duas (cache `athar-hisn-audio`).
+- `audioVerify()`: once a visit, saved surahs the device has cleared are no longer called saved. `keepStore()` asks for lasting storage at the first download.
+- Also: surahs to play or add in search; recitation link in the player's Share (a link only, no file is copied); hold "Random reciter" for the choices; favourite reciters in the person's own order; "In your playlists" on a reciter's page.
+- Urdu and Indonesian strings are drafts.
+
 ## 3.99.46 / v349 / 269: listening, step 6 (insights), and no nature sound under recitation
 - Branch `claude/316-insights`, on top of `claude/315-reciters`. Merged to `main` and released 2027-01-01.
 - New file `web/listen-log.js` (`window.ATHAR_HEARD`), page `#heard` (child of `#gmedia`). **Off until the person turns it on.**
@@ -330,7 +341,7 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - Golden's tab bar is gone; its tools are ordinary pages (`gHead` = `title`). Sidebar entries moved to the app's own groups.
 - `map.js` section `exp`; `khutbah` page; `r-explore`, `khutbah`/`explore` objects are original drawings. Ledger: stories and watch moved from learn to exp at the owner's request.
 - Speed: `pageVerses` indexed once; surah rows built once; the surah behind the Majeed index rests while it is open.
-- 3.99.47 (playlists) is a separate branch, not in this one.
+- 3.99.47 (playlists) was a separate branch; it is released as 3.99.50.
 - More: eight sections (`BIG` in `tools-hub.js`), each opened by `go('more',{s})`; "Stories and lessons" opens the `explore` page. Every page sits in exactly one place; unknown new pages join the last heading of their map.js section. `gaps` now opens More; its links moved to Hajj and Halal, its "not claimed yet" note to Setup check.
 - `today-listen.js`: "Listen today" on Today, chosen by date only.
 - 111 videos still have no picture; scene list and code-to-video map were given to the owner (v001 to v111).

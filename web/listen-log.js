@@ -26,7 +26,7 @@ function flush() { const b = buf; buf = null; if (!b || (!b.sec && !b.ay.length)
 /* a player is watched through what its own sound element says. el._heard tells what it is playing: {s, v, rec, ctx} */
 function watch(a) { if (!a || a._hw) return; a._hw = 1; let lt = 0, ln = 0, got = 0, was = '';
   const base = () => { lt = a.currentTime || 0; ln = performance.now(); }, now = () => { try { return a._heard() || {}; } catch (e) { return {}; } }, id = i => (i.s || 0) + ':' + (i.v || 0);
-  const tick = () => { const t = a.currentTime || 0, n = performance.now(), w = (n - ln) / 1000, m = (t - lt) / (a.playbackRate || 1); lt = t; ln = n; if (a.seeking || a.muted || !(m > 0) || m > w + .75) return; const i = now(), k = id(i); if (k !== was) { was = k; got = 0; } got += m; note(m, i); };
+  const tick = () => { const t = a.currentTime || 0, n = performance.now(), w = (n - ln) / 1000, m = (t - lt) / (a.playbackRate || 1); lt = t; ln = n; if (a.seeking || a.muted || !(m > 0) || m > w + .75) return; const i = now(), k = id(i); if (i.no) return; if (k !== was) { was = k; got = 0; } got += m; note(m, i); };
   a.addEventListener('playing', base); a.addEventListener('seeking', base); a.addEventListener('seeked', base); a.addEventListener('ratechange', base); a.addEventListener('loadstart', () => { base(); got = 0; was = ''; }); a.addEventListener('timeupdate', () => { if (!a.paused && !a.seeking) tick(); });
   a.addEventListener('pause', () => { if (!a.seeking && !a.ended) tick(); flush(); });
   a.addEventListener('ended', () => { tick(); const i = now(), d = (a.duration || 0) / (a.playbackRate || 1); if (i.s && i.v && id(i) === was && d > 0 && got >= d * .8) heardAyah(i.s, i.v, i.n); got = 0; }, true);
@@ -44,7 +44,7 @@ addEventListener('pagehide', () => flush()); document.addEventListener('visibili
 /* ── the page ── */
 const boot = () => { const X = window.__AX; if (!X || !X.MP || !X.mpEl || !window.ATHAR_HOME) return setTimeout(boot, 120);
 const L = X.L, num = X.num, esc = X.esc, MP = X.MP, $ = (q, e) => (e || document).querySelector(q), count = s => (X.D && X.D[s - 1] ? X.D[s - 1][4].length : 0);
-const el0 = X.mpEl(); el0._heard = () => ({ s: MP.s, v: MP.v, n: count(MP.s), rec: X.mpRec(), ctx: MP.ctx || '' }); watch(el0);
+const el0 = X.mpEl(); el0._heard = () => MP.dua ? { no: 1 } : ({ s: MP.s, v: MP.v, n: count(MP.s), rec: X.mpRec(), ctx: MP.ctx || '' }); watch(el0);
 const claim = window.__audioClaim; window.__audioClaim = x => { if (claim) claim(x); if (x && x._heard) watch(x); }; if (window.__auNow && window.__auNow._heard) watch(window.__auNow);
 const css = document.createElement('style'); css.textContent = `
 .hd-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.hd-big>div{padding:16px;border-radius:20px;background:#0e2f27;border:1px solid rgba(246,241,228,.14)}.hd-big small{display:block;font-size:.875rem;line-height:1.6;color:#d5cfbd}.hd-big b{display:block;margin:2px 0;font-size:1.5rem;font-weight:600;line-height:1.5;color:#f6f1e4}
