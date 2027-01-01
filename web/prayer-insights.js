@@ -21,7 +21,7 @@ const hero = k => { const t = tr(k), today = k === dayKey(), left = P5.filter(p 
   return `<div class="card pi-hero" data-pi-hero>${ring(k)}<div class="grow"><b>${noon(k).toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'long' })}</b><p>${esc(line)}</p><div class="pi-key">${P5.map(p => `<span><i style="background:${COL[p]};opacity:${t[p] ? 1 : .3}"></i>${T(p)}</span>`).join('')}</div><span class="note">${L('الحلقة الداخلية: السنن الرواتب', 'Inner ring: the regular sunnahs')}</span></div></div>`; };
 
 /* the week: a table that can be filled by touch */
-const HOW = () => ({ jam: L('جماعة', 'Congregation'), on: L('في وقتها', 'On time'), late: L('قضاء', 'Made up'), x: L('صُلّيت', 'Prayed') });
+const HOW = () => ({ jam: L('جماعة', 'Congregation'), on: L('في وقتها', 'On time'), tardy: L('متأخرة', 'Late'), late: L('قضاء', 'Made up'), qada: L('قضاء لاحقًا', 'Qada later'), x: L('صُلّيت', 'Prayed') });
 const week = end => { const D = [...Array(7)].map((_, i) => add(end, i - 6)), tk = dayKey(), ks = D.map(d => dayKey(d));
   const now = rate(span(7, end)), last = rate(span(7, add(end, -7))), diff = now.due && last.due ? now.pc - last.pc : null;
   return `<div class="card"><div class="between"><button type="button" class="ib" data-pw="-7" aria-label="${L('الأسبوع السابق', 'Previous week')}"><span class="flip">${ic('back', 18)}</span></button><b>${esc(D[0].toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }) + ' – ' + D[6].toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }))}</b><button type="button" class="ib" data-pw="7" ${ks[6] >= tk ? 'disabled' : ''} aria-label="${L('الأسبوع التالي', 'Next week')}"><span class="flip-next">${ic('back', 18)}</span></button></div>

@@ -1,0 +1,54 @@
+/* ATHAR adhkar additions: centred card, categories, counter ring overlay.
+   IBM Plex Sans Arabic inherited from app; targets >=44px; ring is absolute
+   and pointer-events:none so layout/taps/swipes are unchanged. */
+.aa-section{margin:0 0 14px}
+.aa-head{display:flex;flex-direction:column;gap:2px;margin:4px 4px 8px}
+.aa-head b{font-size:1rem}
+.aa-head span{font-size:.8125rem;opacity:.75;line-height:1.6}
+.aa-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:359px){.aa-cats{grid-template-columns:1fr}}
+.aa-catbtn{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;border-radius:14px;border:1px solid var(--line,#2a4a3e);
+  background:var(--card,#10241e);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.aa-catbtn small{opacity:.75;font-size:.8125rem;white-space:nowrap}
+.aa-wrap{padding:4px 0 20px}
+.aa-back{min-height:44px;padding:8px 14px;margin-bottom:10px;border-radius:999px;
+  border:1px solid var(--line,#2a4a3e);background:var(--card,#10241e);color:inherit;font:inherit;cursor:pointer}
+.aa-card{position:relative;min-height:min(620px,80dvh);border:1px solid var(--line,#2a4a3e);
+  border-radius:24px;background:var(--card,#10241e);display:flex;flex-direction:column;
+  overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.aa-cat{position:absolute;top:16px;inset-inline:16px;text-align:center;font-size:.9375rem;font-weight:700;color:var(--accent,#d8be7e)}
+.aa-pos{position:absolute;top:44px;inset-inline:0;text-align:center;font-size:.8125rem;opacity:.7;direction:ltr}
+.aa-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:140px 26px}
+.aa-dhikr{font-size:1.75rem;line-height:1.85;font-weight:600;max-width:560px;text-align:center}
+.aa-en{margin-top:14px;font-size:.9375rem;line-height:1.7;opacity:.8;max-width:520px}
+.aa-src{position:absolute;bottom:76px;inset-inline:16px;text-align:center;font-size:.8125rem;line-height:1.7;opacity:.8}
+.aa-also,.aa-pend{opacity:.85}
+.aa-nav{position:absolute;bottom:14px;inset-inline:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.aa-nav button{min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line,#2a4a3e);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.aa-count{text-align:center;font-size:1.0625rem;font-weight:700;color:var(--accent,#d8be7e);direction:ltr;min-width:96px}
+.aa-count small{display:block;font-size:.75rem;font-weight:400;opacity:.8;direction:inherit}
+.aa-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.aa-tools button{min-height:44px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line,#2a4a3e);background:var(--card,#10241e);color:inherit;font:inherit;cursor:pointer}
+.aa-hint{text-align:center;font-size:.8125rem;opacity:.75;line-height:1.8}
+/* existing Hisn entry cards: dhikr centred horizontally and vertically */
+.aa-hisn-card{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;min-height:200px}
+.aa-hisn-card p.ar{text-align:center;margin:auto 0}
+.aa-hisn-card .adfoot{width:100%;margin-top:auto}
+.aa-hisn-card .menote,.aa-hisn-card [data-adsrc]{text-align:center}
+/* counter ring: overlay only, encircles the numeral, never intercepts */
+.aa-ring{position:absolute;pointer-events:none;z-index:2;transform:rotate(-90deg)}
+.aa-ring circle{fill:none;stroke-width:3.5}
+.aa-ring-track{stroke:rgba(216,190,126,.22)}
+.aa-ring-arc{stroke:#c9a94e;stroke-linecap:round;transition:stroke-dashoffset .3s ease}
+@media(prefers-reduced-motion:reduce){.aa-ring-arc{transition:none}}
+
+/* 3.99.53: one row until opened, a painted 3D object on each group, and no second ring where the counter already has its own */
+.aa-section{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 12px}.aa-section[open]{padding-bottom:12px}.aa-section[hidden]{display:none}
+.aa-section>summary{min-height:56px;justify-content:center;cursor:pointer;list-style:none;position:relative;padding-inline-end:28px}.aa-section>summary::-webkit-details-marker{display:none}.aa-section>summary::after{content:"";position:absolute;inset-inline-end:6px;top:50%;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}.aa-section[open]>summary::after{transform:translateY(-20%) rotate(225deg)}
+.aa-catbtn{justify-content:flex-start;padding:8px 10px}.aa-cn{flex:1;min-width:0}.aa-card .aa-center{padding:88px 22px 150px}.aa-card .az-d{margin-bottom:14px}
+.tsimple:not(.ts-shaped) .aa-ring,.tsimple.ts-strand .aa-ring,[data-ring]>.aa-ring,[data-ring] .aa-ring{display:none}

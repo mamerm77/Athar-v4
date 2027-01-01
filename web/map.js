@@ -30,7 +30,7 @@ const OK = { s: /^\w{2,8}$/, t: /^[a-z]{2,8}$/, c: /^[a-z0-9_-]{1,24}$/i, tod: /
 const STORES = {
   'athar.v2': ['yours', 'app.js', 'the main record: prayers, dhikr, reading, settings'],
   'athar.book.v1': ['yours', 'book-reader.js', 'place in every book, letter size and paper'],
-  'athar-azkar-plus-v1': ['yours', 'azkar-plus.js', 'personal awrad and salawat counts'], 'athar-gaps50-v1': ['yours', 'gaps50-plus.js', 'daily habit, word review, mistakes notebook'],
+  'athar-adhkar-add-v1': ['yours', 'adhkar-add.js', 'today’s count of the added adhkar'], 'athar-azkar-plus-v1': ['yours', 'azkar-plus.js', 'personal awrad and salawat counts'], 'athar-gaps50-v1': ['yours', 'gaps50-plus.js', 'daily habit, word review, mistakes notebook'],
   'athar-comp2-v1': ['yours', 'competitor-v2.js', 'competitor set two'], 'athar-plus-v1': ['yours', 'competitor-plus.js', 'competitor set one'],
   'athar.dhikrtouch.v1': ['yours', 'app.js', 'custom dhikr sessions'], 'athar.flow.v1': ['yours', 'app.js', 'calm sessions'], 'athar.profile.v1': ['yours', 'chunk-people.js', 'display name and avatar'],
   'athar.share.schedules.v1': ['yours', 'share-scheduler.js', 'planned shares'], 'athar.rules': ['yours', 'app.js', 'reading rules'], 'athar.series': ['yours', 'yt', 'place in a lesson series'],
