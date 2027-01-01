@@ -28,7 +28,7 @@ const TASB_I=()=>H.findIndex(c=>c.k==='tasabih');
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.55', APP_CACHE=window.ATHAR_CACHE='v358', APP_BUILD='278', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.56', APP_CACHE=window.ATHAR_CACHE='v359', APP_BUILD='279', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -214,6 +214,10 @@ function lazyScreen(f,name){ const stub=(el,p)=>{ el.innerHTML='<div class="scr"
   stub.__lazy=f; return stub; }
 
 /* loads the Urdu/Indonesian strings mid-session (Quick setup picks a language before any reload); pack entries win, as when it loads first */
+/* a language chosen without a restart (the first welcome): bring the words that boot-lang.js would have loaded */
+function langData(cb){ const l=S.lang, go=()=>{ if(window.STR_V2) Object.assign(STR,STR_V2); cb(); };
+  if(l==='ar'&&!window.ATHAR_HD_AR){ const old=window.ATHAR_AR_X||{}; loadScript('arabic-names.js').then(()=>{ window.ATHAR_AR_X=Object.assign(old,window.ATHAR_AR_X); go(); }).catch(go); }
+  else if((l==='ur'||l==='id')&&!window.STR_V2) loadScript('lang-v2.js').then(go).catch(go); else go(); }
 function ensureXL(cb){ if(window.__XL_PACK){ cb&&cb(); return; } const sc=document.createElement('script'); sc.src='lang-xl.js';
   sc.onload=()=>{ const P=window.__XL_PACK||{}, V=window.__XL_V62||{}; for(const k of ['ur','id']){ XL[k]=Object.assign(XL[k]||{},P[k]||{}); if(typeof V62!=='undefined'&&V[k]) Object.assign(V62[k],V[k]); } cb&&cb(); };
   sc.onerror=()=>langReload(); document.head.appendChild(sc); }
@@ -2098,7 +2102,7 @@ function quickSetup(){ let step=0,msg=''; const lang0=S.lang; const w=sheet(T('q
   };
   w.addEventListener('click',e=>{ const t=e.target.closest('[data-ql],[data-qloc],[data-qa],[data-qp],[data-qn],[data-qb],[data-qskip],[data-qmd],[data-qsnd],[data-qlisten],[data-qgoal],[data-qamt],[data-qpick],[data-qyes],[data-qnot]'); if(!t) return; hapt(8);
     if(t.hasAttribute('data-qskip')){ S.setupDone=true; S.qsDone=true; save(); w.close(); if(S.lang!==lang0) langReload(); return; }
-    if(t.dataset.ql){ S.lang=langPick(t.dataset.ql); S.trl=null; S.tf={ur:'ibnkathir_ur',id:'saadi_id',ar:'muyassar',en:'mukhtasar_en'}[S.lang]; save(); if((S.lang==='ur'||S.lang==='id')&&!window.__XL_PACK){ ensureXL(()=>{ applyTheme(); trLoad(); try{ render(); }catch(_){} }); } else { applyTheme(); trLoad(); } }
+    if(t.dataset.ql){ S.lang=langPick(t.dataset.ql); S.trl=null; S.tf={ur:'ibnkathir_ur',id:'saadi_id',ar:'muyassar',en:'mukhtasar_en'}[S.lang]; save(); const fin=()=>{ applyTheme(); trLoad(); try{ render(); }catch(_){} }; if((S.lang==='ur'||S.lang==='id')&&!window.__XL_PACK) ensureXL(()=>langData(fin)); else { applyTheme(); trLoad(); langData(fin); } }
     if(t.hasAttribute('data-qloc')) navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{ wxFetch&&setTimeout(()=>wxFetch(true),300); S.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),city:nearCity(p.coords.latitude,p.coords.longitude)}; S.locSet=true; save(); msg=L('حُدّد موقعك. المواقيت الآن لمدينتك: ','Location set. Times are now for your city: ')+cityName()+' · '+prayerNote(); draw(); },()=>{ msg=L('تعذّر تحديد الموقع، فبقيت المدينة كما هي: ','Location unavailable, so the city stays as it was: ')+cityName(); draw(); },{timeout:10000});
     if(t.dataset.qpick){ const x=allPlaces().find(y=>y[1]===t.dataset.qpick); if(x){ S.loc={lat:x[3],lng:x[4],city:x[1]}; S.locSet=true; save(); try{ scheduleAlerts(); }catch(_){} msg=L('أصبحت المدينة ','City is now ')+cityName()+'. '+L('تحدّثت المواقيت لهذه المدينة: ','Times updated for this city: ')+prayerNote(); } }
     if(t.dataset.qmd){ const v=t.dataset.qmd, before=asrAt(!!S.asrHanafi); S.madhhabChoice=v;
@@ -4575,7 +4579,7 @@ if(!localStorage.getItem(KEY)) setPreset('fiveskies');
 if(!S.v204){ S.v204=true; S.frame='minimal'; save(); }
 if(!S.v278){ S.v278=true; if(!S.presetPicked){ const _pc=S.pageColor; setPreset('fiveskies'); if(_pc) S.pageColor=_pc; } save(); } /* migration never overwrites an explicit page colour */
 if(!S.v203){ S.v203=true; if(S.nav==='drawer'||S.preset==='golden'){ const _pc=S.pageColor; setPreset('noor_emerald'); if(_pc) S.pageColor=_pc; } save(); }
-queueMicrotask(()=>{ if(!syncHash()) render(); }); /* after the whole module (incl. live sky and packs) is defined */
+queueMicrotask(()=>{ try{ const eh=window.__atharEarlyHash; if(eh&&eh!==location.hash) location.hash=eh; }catch(_){} if(!syncHash()) render(); }); /* after the whole module (incl. live sky and packs) is defined */
 if(!S.locSet&&navigator.geolocation){ try{ navigator.geolocation.getCurrentPosition(p=>{ const c=nearCity(p.coords.latitude,p.coords.longitude); S.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),city:c}; S.locSet=true; save(); try{ wxFetch&&wxFetch(true); }catch(e){} if(cur.r==='today') render(); },()=>{},{timeout:8000}); }catch(e){} }
 const _isDeepHash=()=>{ const h=(window.ATHAR_MAP?ATHAR_MAP.hash():location.hash||'').trim(); return !!h&&!/^#\/?(today)?$/i.test(h); };
 const _initialDeep=_isDeepHash();

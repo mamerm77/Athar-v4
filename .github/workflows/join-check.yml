@@ -13,3 +13,5 @@ jobs:
       - run: git fetch origin main
       - run: node tools/join-check.mjs
       - run: node tools/no-loss-gate.mjs
+      - run: node tools/architecture-gates.mjs
+      - run: node tools/standard-scale-gates.mjs

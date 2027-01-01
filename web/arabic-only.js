@@ -19,7 +19,7 @@ const W = [ /* longest first */
   [/^#[0-9a-f]{6}$/i, 'لون'], [/\bIsnaad\b/g, 'الإسناد:'], [/عنوان URL/g, 'عنوان ويب'], [/\bWaqf\b/g, 'وقف'], [/Open Mushaf Native/g, 'مشروع المصحف المفتوح'], [/spa5k\/tafsir_api|spa5k/g, 'واجهة التفاسير المفتوحة'], [/fawazahmed0\/hadith-api|fawazahmed0/g, 'واجهة الأحاديث المفتوحة'], [/\bAl-Muyassar\b/g, 'التفسير الميسر'], [/\s?\.txt\b/g, ' نص'],
   [/\bSahih\b/g, 'صحيح'], [/\bHasan\b/g, 'حسن'], [/\bDa[‘’'ʿ]?if\b/g, 'ضعيف'], [/\b(?:At|Al)-Tirmidhi\b/gi, 'الترمذي'], [/\bAl-Bukhari\b/gi, 'البخاري'], [/\bAbu Dawud\b/gi, 'أبو داود'], [/\bIbn Majah\b/gi, 'ابن ماجه'], [/\bAn-Nasa[’'i]*\b/gi, 'النسائي'], [/\bMuslim\b/g, 'مسلم'], [/\bAhmad\b/g, 'أحمد']];
 const PAR = /\s*[(\[][^()\[\]\u0600-\u06ff]*[A-Za-z][^()\[\]\u0600-\u06ff]*[)\]]/g;
-const X0 = window.ATHAR_AR_X || {}, has = k => Object.prototype.hasOwnProperty.call(X0, k);
+const X0 = window.ATHAR_AR_X = window.ATHAR_AR_X || {}, has = k => Object.prototype.hasOwnProperty.call(X0, k);
 const known = s => { const t = s.trim(); if (has(t)) return s.replace(t, () => X0[t]); if (!/\s·\s/.test(s)) return s; return s.split(' · ').map(p => { const q = p.trim(); return has(q) ? p.replace(q, () => X0[q]) : p; }).join(' · '); };
 const tr = (s0, words) => { if (!s0 || !LAT.test(s0)) return s0; const s = words ? s0 : known(s0); if (!LAT.test(s) || (!AR.test(s) && s.trim().length > 70)) return s; /* an English passage the reader opened stays whole */ let x = s; for (const [r, v] of W) x = x.replace(r, v);
   if (words || !AR.test(s) || !LAT.test(x)) return x;
