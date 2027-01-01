@@ -225,7 +225,7 @@ const boot = () => {
   }
 
   window.__COMP2 = { st, norm };
-  const c = X.cur, hm = location.hash.match(/^#\/?(voiceSearch|excusedMode)\b/);
+  const c = X.cur, hm = window.ATHAR_MAP.hash().match(/^#\/?(voiceSearch|excusedMode)\b/);
   if (hm && (!c || c.r !== hm[1])) go(hm[1], {});
   else if (c && c.r === 'more') X.render();
 };

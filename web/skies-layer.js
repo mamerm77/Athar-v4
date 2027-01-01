@@ -324,7 +324,7 @@
     }
 
     // Show congregation (men/women moving & praying) on Today page ONLY when a mosque is visible
-    const isTodayHash = !location.hash || /^#\/?(today|home)?$/i.test(location.hash);
+    const isTodayHash = !window.ATHAR_MAP.hash() || /^#\/?(today|home)?$/i.test(window.ATHAR_MAP.hash());
     const hasVisibleMosque = !!document.querySelector('#bg .art, .mosque, [data-mosque], #todayMosqueStage, #todayMosqueCardBackdrop');
     const showCongregation = isTodayHash && hasVisibleMosque;
 

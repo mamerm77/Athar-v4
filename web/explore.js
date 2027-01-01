@@ -96,5 +96,5 @@ X.SCREENS.explore = el => { hush(); const F = [['mosques', L('مساجد الع�
   if (!el._xpn && SEC.some(s => s[1].split(' ').some(r => !X.SCREENS[r]))) { el._xpn = 1; setTimeout(() => { if ((X.cur || {}).r === 'explore' && $('[data-car]', el)) X.SCREENS.explore(el); }, 1600); } };
 X.P280.unshift(['explore', 'sparkle', L('استكشف', 'Explore')], ['tales', 'headphones', L('القصص', 'Stories')]);
 { const a = X.SCREENS.more; X.SCREENS.more = (el, p) => { const x = a(el, p); if (!el._all && !$('[data-xp-in]', el)) { const t = $('.title', el); t && t.insertAdjacentHTML('afterend', `<button type="button" class="xp-b w in" data-xp-in data-goto="explore">${cover('dawn', 'masjid', 1)}<b>${L('استكشف', 'Explore')}</b></button>`); } return x; }; }
-window.ATHAR_XP = { data, cover, hush }; const h = (location.hash.match(/^#(explore|tales)$/) || [])[1]; if (h && (X.cur || {}).r === 'notfound') X.go(h, {}, false); };
+window.ATHAR_XP = { data, cover, hush }; const h = (window.ATHAR_MAP.hash().match(/^#(explore|tales)$/) || [])[1]; if (h && (X.cur || {}).r === 'notfound') X.go(h, {}, false); };
 boot(); })();

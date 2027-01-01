@@ -380,7 +380,7 @@ const boot = () => {
   mo.observe(document.body, { childList: true, subtree: true });
 
   window.ATHAR_MAJEED_INDEX = { open: (t = 'browse') => go('majeedIndex', { tab: t }), computeJuzRows, juzOf, normAr };
-  const c = X.cur, hm = location.hash.match(/^#\/?(majeedIndex)\b/);
+  const c = X.cur, hm = window.ATHAR_MAP.hash().match(/^#\/?(majeedIndex)\b/);
   if (hm && (!c || c.r !== 'majeedIndex')) go('majeedIndex', {});
 };
 boot();

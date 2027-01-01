@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v342';
-const RUNTIME_CACHE = 'athar-v4-runtime-v342';
-const WARM_CACHE = 'athar-v4-warm-v342';
+const CACHE_NAME = 'athar-v4-shell-v343';
+const RUNTIME_CACHE = 'athar-v4-runtime-v343';
+const WARM_CACHE = 'athar-v4-warm-v343';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -47,6 +47,10 @@ const CORE_ASSETS = [
   './hints.js',
   './map.js',
   './unslop.css',
+  './boot-lang.js',
+  './tokens.css',
+  './open.html',
+  './open.js',
   './shell.js',
   './arabic-names.js',
   './arabic-only.js',
@@ -573,6 +577,8 @@ self.addEventListener('fetch', (event) => {
     // Stale-while-revalidate for the page itself: serve the precached index
     // instantly, refresh it in the background for the next load. Updates
     // still arrive via the sw.js update check + versioned shell precache.
+    /* any other address is only a signpost (open.html) to a place inside the app; it is never kept as the app's own page */
+    if (event.request.mode === 'navigate' && !/^\/(index\.html)?$/.test(url.pathname.slice(new URL('./', self.location.href).pathname.length - 1))) { event.respondWith((async () => (/\.\w+$/.test(url.pathname) ? null : await matchShell(new Request('./open.html'))) || fetch(event.request).catch(() => new Response('', { status: 503 })))()); return; }
     event.respondWith((async () => {
       const cached = await matchShell(new Request('./index.html', { headers: event.request.headers }));
       const network = fetch(event.request)

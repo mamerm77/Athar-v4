@@ -275,7 +275,7 @@ SCREENS.reciteb = el => {
 
 /* entry points: card on More + Today */
 function injectEntry() {
-  const h = location.hash;
+  const h = window.ATHAR_MAP.hash();
   if (!/^#(more|today)?$/.test(h) && h !== '') return;
   const app = document.getElementById('app');
   if (!app || app.querySelector('[data-g50-entry]')) return;
@@ -289,7 +289,7 @@ function injectEntry() {
 }
 new MutationObserver(() => { fixUae(); injectEntry(); }).observe(document.body, { childList: true, subtree: true });
 window.__GAPS50 = { screens: ['gaps', 'habit', 'srs', 'qaida', 'paths', 'ramadanplus', 'langpacks', 'reciteb'] };
-const startRoute = (location.hash || '').replace('#', '').split('/')[0];
+const startRoute = (window.ATHAR_MAP.hash() || '').replace('#', '').split('/')[0];
 if (window.__GAPS50.screens.includes(startRoute)) setTimeout(() => { try { go(startRoute); } catch (e) {} }, 60);
 };
 boot();

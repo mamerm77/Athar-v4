@@ -53,7 +53,7 @@ function enhanceCountdown(el){
 var SACRED=/(quran|majeed|tayiba|reader|printed|spread|golden|qpages|qread)/i;
 var lastHash='';
 function pageEnter(){
-  if(reduced||SACRED.test(location.hash)) return;
+  if(reduced||SACRED.test(window.ATHAR_MAP.hash())) return;
   var app=document.getElementById('app'); if(!app||!app.firstElementChild) return;
   try{ libs.animate(app.firstElementChild,{opacity:[0,1],transform:['translateY(8px)','translateY(0)']},{duration:.24,easing:[.22,1,.36,1]}); }catch(e){}
 }
@@ -90,7 +90,7 @@ function scan(){
   });
   document.querySelectorAll('[data-cd]').forEach(enhanceCountdown);
   document.querySelectorAll('.tqx-grid').forEach(enhanceGrid);
-  if(location.hash!==lastHash){ lastHash=location.hash; pageEnter(); }
+  if(window.ATHAR_MAP.hash()!==lastHash){ lastHash=window.ATHAR_MAP.hash(); pageEnter(); }
 }
 new MutationObserver(function(){ requestAnimationFrame(scan); })
   .observe(document.getElementById('app')||document.body,{childList:true,subtree:true});

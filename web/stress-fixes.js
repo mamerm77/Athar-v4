@@ -34,7 +34,7 @@ const boot = () => {
   const L = X.L, go = X.go;
   const ar = () => document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
   const app = () => document.getElementById('app');
-  const route = () => (location.hash || '').replace(/^#\/?/, '').split(/[/?]/)[0];
+  const route = () => (window.ATHAR_MAP.hash() || '').replace(/^#\/?/, '').split(/[/?]/)[0];
 
   /* ── 1 · CSS ─────────────────────────────────────────────────────────
      Preview pills were 99×38 (all 57); Settings checkboxes 22px;
@@ -82,7 +82,7 @@ html[data-sf-text] #app .chips{flex-wrap:wrap;overflow-x:visible}`;
     'rypg','ryr','ryt','ryu','watch'];
   let redispatchedFor = '';
   const tryRedispatch = () => {
-    const h = (location.hash || '').replace(/^#\/?/, '');
+    const h = (window.ATHAR_MAP.hash() || '').replace(/^#\/?/, '');
     const parts = h.split('/').filter(Boolean);
     const cand = parts[0];
     if (!cand || !LATE21.includes(cand) || !X.SCREENS[cand]) return;

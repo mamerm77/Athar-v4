@@ -196,6 +196,6 @@ if (typeof oldMore === 'function') SCREENS.more = el => { oldMore(el);
   box.innerHTML = head(L('تعلّم وسمّع', 'Learn & recite')) + grid([
     ['learn', L('تعلّم', 'Learn')], ['recite', L('سمّع عليّ', 'Recite to SANAD')], ['library', L('المكتبة والمفضلة', 'Library & favourites')]]);
   scr.appendChild(box); };
-const c = X.cur, hm = location.hash.match(/^#\/?(learn|recite)\b/);
+const c = X.cur, hm = window.ATHAR_MAP.hash().match(/^#\/?(learn|recite)\b/);
 if (hm && (!c || c.r !== hm[1])) go(hm[1], {}); else if (c && /^(more|library|learn|recite)$/.test(c.r)) X.render();
 }; boot(); })();

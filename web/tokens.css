@@ -1,0 +1,23 @@
+/* ATHAR tokens. One layer that names the brand's colours, sizes and letters. It is a CSS layer, so every older rule still wins over it:
+   it gives defaults and safety for Arabic, and new styles take their values from here instead of writing new ones. */
+@layer tokens {
+  :root {
+    /* brand: the same five materials in every theme */
+    --emerald: #0f6b53; --emerald-deep: #0b2a22; --gold: #e8c268; --gold-deep: #7e5200; --ivory: #fbf5e8; --ivory-deep: #f4ecd9; --walnut: #2f2412; --walnut-soft: #5d4a2c; --navy: #0e1537; --navy-soft: #24376f;
+    /* shape and room */
+    --r-card: 1.375rem; --r-tile: 1.125rem; --r-field: 1rem; --r-pill: 999px; --tap: 2.75rem;
+    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-6: 1.5rem; --s-8: 2rem;
+    /* letters: Latin and Arabic are two families of faces, never one list for both */
+    --f-latin: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; --f-arabic: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', sans-serif; --f-dhikr: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+    --lh-latin: 1.55; --lh-arabic: 1.8; --lh-dhikr: 2;
+  }
+  /* Arabic letters join: space between them breaks the word, and a drawn-on bold or slant spoils the pen */
+  :is(:lang(ar), :lang(ur)):not(:lang(en) *):not([dir=ltr]) { letter-spacing: 0 !important; font-synthesis: none; }
+  :is(:lang(ar), :lang(ur)) :is(em, i, cite, address) { font-style: normal !important; }
+  :is(:lang(ar), :lang(ur)) :is(p, li, dd) { line-height: var(--lh-arabic); }
+  .ar { unicode-bidi: isolate; }
+  /* numbers that change or stand under each other keep one width */
+  :is([data-cd], [data-n], [data-gbn], [data-sal-today], [data-left], .ts-count, .gbn b, .adcnt b, .msb-n, time, table, input[type=number], input[type=time], .num) { font-variant-numeric: tabular-nums; }
+  /* pictures that point somewhere turn with the reading direction; pictures of things never do */
+  [dir=rtl] .flip-rtl { transform: scaleX(-1); }
+}

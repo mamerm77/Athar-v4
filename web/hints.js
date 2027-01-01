@@ -4,7 +4,7 @@
 (() => { 'use strict';
 const ALL = new Set(), Q = []; let seen = new Set(), at = '', box = null, busy = 0, tm = 0;
 window.UH = s => { if (typeof s === 'string' && s.trim()) ALL.add(s); return s; };
-const here = () => { const c = (window.__AX && window.__AX.cur) || {}; return c.r || location.hash; };
+const here = () => { const c = (window.__AX && window.__AX.cur) || {}; return c.r || window.ATHAR_MAP.hash(); };
 const next = () => { clearTimeout(tm); if (!Q.length) { busy = 0; if (box) box.classList.remove('in'); return; } busy = 1; const { s, r } = Q.shift(); if (r !== here()) return next();
   if (!box || !box.isConnected) { box = document.createElement('div'); box.className = 'uh-pop'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box); }
   box.textContent = s; void box.offsetWidth; box.classList.add('in'); tm = setTimeout(() => { box.classList.remove('in'); setTimeout(next, 260); }, s.length < 45 ? 2200 : 2900); };

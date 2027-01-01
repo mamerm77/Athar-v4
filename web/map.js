@@ -36,7 +36,7 @@ const STORES = {
   'athar.qmj': ['yours', 'quran-majeed.js', 'Majeed reader place and look'], 'athar.ry.draft': ['device', 'riyad', 'unfinished post'], 'athar.asMult': ['device', 'app.js', 'scroll speed'], 'athar.dial.k': ['device', 'crystal-nav.js', 'dial place'],
   'athar.qt.recent': ['device', 'sidebar-pilot.js', 'recent tools'], 'athar.sb.tree': ['device', 'sidebar-pilot.js', 'open branches'], 'athar.sb.labeled': ['device', 'sidebar-pilot.js', 'menu width'], 'athar.sb.labeled.v2': ['device', 'sidebar-pilot.js', 'menu width'],
   'athar-uitrial': ['device', 'ui-trial.js', 'card look'], 'athar-utcal': ['device', 'ui-trial.js', 'calendar open'], 'athar-ux-tasbih-hint-v1': ['device', 'ux-simplicity.js', 'tip seen'], 'athar-ux-today-nudge-day': ['device', 'ux-simplicity.js', 'card dismissed'],
-  'athar-miclog': ['device', 'app.js', 'microphone log'], 'athar.warmed.v230': ['device', 'app.js', 'offline copy made'], 'athar.reopen': ['session', 'app.js', 'page to reopen'], 'ts-side-open': ['session', 'tasbih-simple.js', 'sidebar open'], 'ts-adh-idx-': ['session', 'tasbih-simple.js', 'dhikr in a chapter'] };
+  'athar-miclog': ['device', 'app.js', 'microphone log'], 'athar.warmed.v230': ['device', 'app.js', 'offline copy made'], 'athar.boot': ['device', 'shell.js', 'first colours of the next start'], 'athar.boot.try': ['session', 'boot.js', 'start tried again'], 'athar.reopen': ['session', 'app.js', 'page to reopen'], 'ts-side-open': ['session', 'tasbih-simple.js', 'sidebar open'], 'ts-adh-idx-': ['session', 'tasbih-simple.js', 'dhikr in a chapter'] };
 
 const SEC = {}, TAB = {}; SECTIONS.forEach(([k, t, xs]) => xs.forEach(r => { SEC[r] = k; TAB[r] = t; }));
 const parent = r => DETAIL[r] || (SEC[r] && TAB[r] !== r ? TAB[r] : 'today');
@@ -48,5 +48,13 @@ const LIM = 2e6, yours = () => Object.keys(STORES).filter(k => STORES[k][0] === 
 const pack = () => { const o = {}; yours().forEach(k => { try { const v = localStorage.getItem(k); if (v != null && v.length < LIM) o[k] = v; } catch (e) {} }); return o; };
 const good = v => { if (typeof v !== 'string' || v.length > LIM) return false; if (/^[\w.:\/ -]{0,80}$/.test(v)) return true; try { const j = JSON.parse(v); return !/"(__proto__|constructor|prototype)"\s*:/.test(v) && j !== undefined; } catch (e) { return false; } };
 const unpack = o => { let n = 0; if (!o || typeof o !== 'object' || Array.isArray(o)) return 0; yours().forEach(k => { if (Object.prototype.hasOwnProperty.call(o, k) && good(o[k])) try { localStorage.setItem(k, o[k]); n++; } catch (e) {} }); return n; };
-window.ATHAR_MAP = { SECTIONS, DETAIL, SAME, URLP, STORES, sec: r => SEC[r] || '', known: r => !!(SEC[r] || DETAIL[r]), parent, tab, path, params, pack, unpack };
+/* 6 · the public address: #/{language}/{section}/{page}/{value}. Sections are the words people see on the bar; /mushaf/255 is a page of the mushaf.
+   Inside the app the short form (#page/value) stays the working form; both open. hash() gives the short form to any file that reads the address */
+const LOC = /^(ar|en|ur|id)$/, SHOW = { today: 'today', quran: 'quran', salah: 'prayers', dhikr: 'dhikr', riyad: 'riyad', more: 'more' }, BACK = Object.fromEntries(Object.entries(SHOW).map(([a, b]) => [b, a])), OWN = { salah: /^(times|alerts|masjid|more)$/, dhikr: /^(ist|msb|tas|adh|more)$/ };
+const split = h => String(h || '').replace(/^#\/?/, '').split('/').filter(Boolean);
+const known = r => !!(SEC[r] || DETAIL[r] || SHOW[r]);
+const pub = (h, lang) => { const a = split(h), r = a[0] || 'today', l = LOC.test(lang) ? lang : 'en'; if (LOC.test(r)) return '#/' + a.join('/'); let o; if (r === 'printed') o = ['mushaf', ...(a[1] === 'new' && a[2] ? a.slice(2) : a.slice(1))]; else if (SHOW[r]) o = [SHOW[r], ...a.slice(1)]; else if (known(r)) o = [SHOW[tab(r)] || 'more', ...a]; else return '#' + a.join('/'); return '#/' + [l, ...o].join('/'); };
+const inner = h => { let a = split(h); if (!LOC.test(a[0])) return a.length ? '#' + a.join('/') : ''; a = a.slice(1); const s = a[0]; if (!s) return '#today'; if (s === 'mushaf') return '#printed' + (a[1] ? (/^\d+$/.test(a[1]) ? '/new/' : '/') + a.slice(1).join('/') : ''); const t = BACK[s]; if (!t) return '#' + a.join('/'); const x = a[1]; if (!x) return '#' + t; if (OWN[t] && OWN[t].test(x) || !known(x)) return '#' + [t, ...a.slice(1)].join('/'); return '#' + a.slice(1).join('/'); };
+const locale = h => { const l = split(h)[0]; return LOC.test(l) ? l : ''; };
+window.ATHAR_MAP = { pub, inner, locale, hash: () => inner(location.hash), SECTIONS, DETAIL, SAME, URLP, STORES, sec: r => SEC[r] || '', known: r => !!(SEC[r] || DETAIL[r]), parent, tab, path, params, pack, unpack };
 })();

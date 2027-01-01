@@ -60,7 +60,7 @@
     var needLS = route === 'watch' || route === 'lessons';
     var tries = 0;
     function tick() {
-      if (fromHash && routeNameOf(location.hash) !== route) return;
+      if (fromHash && routeNameOf(window.ATHAR_MAP.hash()) !== route) return;
       var ax = window.__AX;
       var ready = ax && ax.SCREENS && typeof ax.SCREENS[route] === 'function' && (!needLS || !!window.ATHAR_LS);
       if (ready) {
@@ -77,7 +77,7 @@
   }
 
   function checkHash() {
-    var h = (location.hash || '').trim();
+    var h = (window.ATHAR_MAP.hash() || '').trim();
     if (!h) return;
     var route = routeNameOf(h);
     var needLS = route === 'watch' || route === 'lessons';
@@ -139,8 +139,8 @@
     var p = {}; try { p = JSON.parse(b.getAttribute('data-p') || '{}'); } catch (_) {}
     loadRest(); openLate(r, p);
   }, true);
-  var first = routeNameOf(location.hash);
-  if (AFTER.test(first)) { loadRest(); openLate(first, hashParamsOf(location.hash)); }
+  var first = routeNameOf(window.ATHAR_MAP.hash());
+  if (AFTER.test(first)) { loadRest(); openLate(first, hashParamsOf(window.ATHAR_MAP.hash())); }
   else if (document.readyState === 'complete') setTimeout(loadRest, 900);
   else window.addEventListener('load', function () { setTimeout(loadRest, 900); });
 

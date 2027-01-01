@@ -66,7 +66,7 @@ document.addEventListener('input', e => {
 const fixDom = () => {
   labelPreviews(document);
   const app = document.getElementById('app'); if (!app) return;
-  const route = (location.hash || '').replace(/^#/, '').split(/[/?]/)[0];
+  const route = (window.ATHAR_MAP.hash() || '').replace(/^#/, '').split(/[/?]/)[0];
   if (route === 'today' || route === '') {
     const sec = app.querySelector('section.tqx');
     if (sec && app.lastElementChild !== sec) { sec.dataset.p1Qt = '1'; app.appendChild(sec); }

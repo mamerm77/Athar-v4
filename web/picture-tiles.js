@@ -52,5 +52,5 @@ const settings = el => { const c = el.querySelector('.scr'), t = el.querySelecto
 const DO = { explore, more, settings }; let q = 0;
 const run = () => { q = 0; const r = (X.cur || {}).r, el = document.getElementById('app'); if (DO[r] && el) try { DO[r](el); } catch (e) {} };
 new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.getElementById('app'), { childList: true, subtree: true }); run();
-if (location.hash === '#pstyle' && (X.cur || {}).r === 'notfound') X.go('pstyle', {}, false); };
+if (window.ATHAR_MAP.hash() === '#pstyle' && (X.cur || {}).r === 'notfound') X.go('pstyle', {}, false); };
 boot(); })();

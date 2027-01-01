@@ -7,7 +7,7 @@
     : (icn || '');
 
   function routeName() {
-    const h = (location.hash || '').replace(/^#/, '').split('?')[0].split('/')[0].trim();
+    const h = (window.ATHAR_MAP.hash() || '').replace(/^#/, '').split('?')[0].split('/')[0].trim();
     return h || 'today';
   }
   const SB_MODE_KEY = 'athar.sb.labeled.v2';

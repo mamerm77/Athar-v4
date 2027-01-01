@@ -100,7 +100,7 @@
       if (typeof c === 'function') return String(c() || '');
       if (c && typeof c === 'object' && c.r) return String(c.r);
     } catch {}
-    return (location.hash || '').replace(/^#/, '').split('?')[0];
+    return (window.ATHAR_MAP.hash() || '').replace(/^#/, '').split('?')[0];
   }
 
   function findHost() {

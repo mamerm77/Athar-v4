@@ -30,5 +30,5 @@ X.SCREENS.creation = (el, p = {}) => { const d = Math.floor(Date.now() / 864e5),
    ${shelf(L('السماء والكون', 'The heavens and the universe'), 'cru')}<div class="card" data-aq="${VERSES[i]}" style="margin-top:22px"></div><button type="button" class="btn s2 w" data-nx>${L('آية أخرى', 'Another verse')}</button>${shelf(L('البحار والطبيعة', 'Seas and nature'), 'crn')}${shelf(L('دروس في التفكر', 'Talks on reflecting'), 'crs')}${foot()}</div>`;
   wire(el); const base = el.onclick; el.onclick = e => { if (!e.target.closest('[data-nx]')) return base(e); X.hapt(6); const c = $('[data-aq]', el), n = (VERSES.indexOf(c.dataset.aq) + 1) % VERSES.length; c.dataset.aq = VERSES[n]; ayahs(el); }; ayahs(el); };
 X.P280.unshift(['newmuslim', 'heart', L('المسلم الجديد', 'New to Islam')], ['creation', 'sparkle', L('آيات الله في الكون', 'Signs in creation')]);
-const h = (location.hash.match(/^#(newmuslim|creation)$/) || [])[1]; if (h && (X.cur || {}).r === 'notfound') X.go(h, {}, false); };
+const h = (window.ATHAR_MAP.hash().match(/^#(newmuslim|creation)$/) || [])[1]; if (h && (X.cur || {}).r === 'notfound') X.go(h, {}, false); };
 boot(); })();

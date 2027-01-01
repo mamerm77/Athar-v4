@@ -1,17 +1,36 @@
+/* Runs before the first pixel: the language and direction of the page, its first colours, and a way out if the start fails. */
 (function () {
+  var d = document.documentElement, KEY = 'athar.v2', L = ['ar', 'ur', 'id', 'en'];
   try {
-    var s = JSON.parse(localStorage.getItem('athar.v2') || '{}');
-    var l = s && s.lang;
-    if (!['ar', 'ur', 'id', 'en'].includes(l)) {
-      var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
-      l = ['ar', 'ur', 'id'].includes(n) ? n : 'en';
-    }
-    var d = document.documentElement;
-    d.lang = l;
-    d.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
-    /* 3.39.45: Urdu and Indonesian strings load only for those languages (about 630 KB that English and Arabic users skip) */
-    if (l === 'ur' || l === 'id') document.write('<script src="lang-xl.js"><\/script>');
-  } catch (e) {}
+    var s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, l = s.lang, m = /^#\/(ar|en|ur|id)(?=\/|$)/.exec(location.hash || '');
+    /* the language in the address wins, and is remembered, so the page never starts in one language and turns into another */
+    if (m && m[1] !== l) { l = m[1]; if (localStorage.getItem(KEY)) { s.lang = l; s.trl = null; s.tf = { ur: 'ibnkathir_ur', id: 'saadi_id', ar: 'muyassar', en: 'mukhtasar_en' }[l]; localStorage.setItem(KEY, JSON.stringify(s)); } else window.ATHAR_LANG0 = l; }
+    if (L.indexOf(l) < 0) { var n = (navigator.language || 'en').slice(0, 2).toLowerCase(); l = L.indexOf(n) >= 0 ? n : 'en'; }
+    d.lang = l; d.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr'; if (/^#\/?(?!(?:(?:ar|en|ur|id)\/?)?(?:today)?\/?$)/.test(location.hash)) d.dataset.b = 'page'; window.ATHAR_XL = l === 'ur' || l === 'id';
+    var c = JSON.parse(localStorage.getItem('athar.boot') || 'null'); /* the colours the app had last time: no flash of another theme */
+    if (c) ['top', 'mid', 'ink'].forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(c[k])) d.style.setProperty('--b-' + k, c[k]); });
+  } catch (e) { d.lang = d.lang || 'en'; }
+
+  /* what went wrong while starting is kept, shown under "Details", and never sent anywhere */
+  var log = window.__bootlog = [], up = false, t0 = Date.now(), CORE = /(^|\/)(app|map|themes|lang-v2|art|env-sky|widget-contract|lang-xl)\.js(\?|$)/;
+  var note = function (k, t) { if (log.length < 40) log.push(Math.round((Date.now() - t0) / 100) / 10 + 's ' + k + ' ' + String(t).slice(0, 200)); };
+  var ready = function () { return up || (up = !!document.querySelector('#app .scr,#app .hero,#app .gapp,#app .insw') && !document.getElementById('atharSplash')); };
+  var T = function (a, e) { return d.dir === 'rtl' ? a : e; };
+  var again = function () { try { sessionStorage.setItem('athar.boot.try', '9'); } catch (e) {} location.reload(); };
+  /* a broken offline copy is the one thing a reload cannot repair: drop the saved files (never the person's data) and start again */
+  var fresh = function () { var w = []; try { if (navigator.serviceWorker) w.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); })); if (window.caches) w.push(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^athar-v4-(shell|runtime|warm)-v\d+$/.test(x); }).map(function (x) { return caches.delete(x); })); })); } catch (e) {} Promise.all(w).catch(function () {}).then(again); };
+  var help = function (why) {
+    var h = document.getElementById('atharHelp'), box = document.getElementById('atharSplash'); if (h || !box || ready()) return; h = document.createElement('div'); h.id = 'atharHelp'; h.className = 'b-help'; h.setAttribute('role', 'alert');
+    var p = document.createElement('p'), b1 = document.createElement('button'), b2 = document.createElement('button'), de = document.createElement('details'), su = document.createElement('summary'), pre = document.createElement('pre');
+    p.textContent = why === 'fail' ? T('تعذّر تحميل جزء من التطبيق. تحقّق من الاتصال ثم حاول مرة أخرى.', 'Part of the app did not load. Check the connection and try again.') : T('التحميل أبطأ من المعتاد. سيفتح التطبيق وحده، أو حاول مرة أخرى.', 'This is slower than usual. The app will open by itself, or try again.');
+    b1.textContent = T('حاول مرة أخرى', 'Try again'); b1.onclick = again; b2.textContent = T('إصلاح النسخة المحفوظة', 'Repair the saved copy'); b2.onclick = fresh; su.textContent = T('تفاصيل', 'Details'); pre.textContent = log.join('\n') || '-'; pre.dir = 'ltr'; de.append(su, pre); h.append(p, b1, b2, de); box.append(h); };
+  window.addEventListener('error', function (e) {
+    var t = e.target; if (t && t !== window && (t.src || t.href)) { var u = t.src || t.href; if (/^(SCRIPT|LINK)$/.test(t.tagName)) note('file', u.split('/').slice(3).join('/')); if (ready() || t.tagName !== 'SCRIPT' || !CORE.test(u)) return;
+      var n = 0; try { n = +(sessionStorage.getItem('athar.boot.try') || 0); sessionStorage.setItem('athar.boot.try', n + 1); } catch (x) { n = 9; } if (n < 1 && navigator.onLine !== false) setTimeout(function () { location.reload(); }, 1200); else help('fail'); return; }
+    if (!ready()) note('error', (e.message || '') + ' ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '')); }, true);
+  window.addEventListener('unhandledrejection', function (e) { if (!ready()) note('promise', e.reason && e.reason.message || e.reason); });
+  window.addEventListener('load', function () { setTimeout(function () { if (!ready()) help('fail'); else try { sessionStorage.removeItem('athar.boot.try'); } catch (e) {} }, 4000); });
+  setTimeout(function () { if (!ready()) help('slow'); }, 15000);
 })();
 
 /* 3.62.3: Android's own date library has no Hijri month names (it writes "July ... BC" for Rajab). Where that is so, and only there,

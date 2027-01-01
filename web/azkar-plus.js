@@ -325,6 +325,6 @@ const moodsBanner = () => { if (!X.cur || X.cur.r !== 'moods') return;
   const t = scr.querySelector('.title'); if (t && t.nextSibling) scr.insertBefore(b, t.nextSibling); else scr.prepend(b); };
 new MutationObserver(() => moodsBanner()).observe(document.getElementById('app'), { childList: true, subtree: false });
 moodsBanner();
-const c = X.cur, hm = location.hash.match(/^#\/?(azkarplus|azkarset|azkarcol|salawat|awradplus)\b/);
+const c = X.cur, hm = window.ATHAR_MAP.hash().match(/^#\/?(azkarplus|azkarset|azkarcol|salawat|awradplus)\b/);
 if (hm && (!c || c.r !== hm[1])) go(hm[1], {}); else if (c && /^(more|moods|azkarplus|salawat|awradplus)$/.test(c.r)) X.render();
 }; boot(); })();

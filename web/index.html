@@ -5,20 +5,89 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://upload.wikimedia.org https://tiles.openfreemap.org; font-src 'self' data: blob:; media-src 'self' blob: data: https://audio-cdn.tarteel.ai https://audio.qurancdn.com https://cdn.islamic.network https://everyayah.com https://audio.opendua.org https://cdn.jsdelivr.net https://raw.githubusercontent.com https://*.mp3quran.net https://audio.opendua.org https://archive.org https://*.archive.org; connect-src 'self' https://audio.opendua.org https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://athar-v4-main.vercel.app https://api.open-meteo.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://everyayah.com https://cdn.islamic.network https://overpass-api.de https://tile.openstreetmap.org https://tiles.openfreemap.org https://lz4.overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://overpass.nchc.org.tw https://maps.mail.ru https://media.way2quran.com https://files.turath.io https://api.islamic.app https://api.opendua.org https://hadeethenc.com https://api.quran.com https://mp3quran.net https://www.mp3quran.net https://*.mp3quran.net; worker-src 'self' blob:; frame-src 'self' https://*.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com https://www.youtube-nocookie.com https://player.vimeo.com https://w.soundcloud.com https://archive.org; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="boot.js"></script>
-<script src="hints.js"></script>
-<script src="map.js"></script>
-<script src="arabic-names.js"></script>
-<script src="arabic-only.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2A22">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>ATHAR | أثر</title>
-<style>html,body{background:#0B2A22;color:#f8fafc}</style>
+<style>
+/* the app's frame, painted before any other file arrives. Colours: last visit's sky, else midnight navy */
+:root{--b-top:#0e1537;--b-mid:#24376f;--b-ink:#faf8f2}
+html,body{margin:0;background:var(--b-top);color:var(--b-ink)}
+#atharSplash{min-height:100dvh;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 20px) 18px 120px;background:linear-gradient(180deg,var(--b-top),var(--b-mid));color:var(--b-ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+#atharSplash i{display:block;border-radius:20px;background:color-mix(in srgb,var(--b-ink) 10%,transparent);animation:b-sk 1.3s ease-in-out infinite alternate}
+@keyframes b-sk{from{opacity:.5}to{opacity:1}}@media(prefers-reduced-motion:reduce){#atharSplash i{animation:none}}
+.b-name{font-size:28px;font-weight:600;line-height:1.5}.b-name::after{content:"ATHAR"}:lang(ar) .b-name::after,:lang(ur) .b-name::after{content:"أثر"}
+#atharSplashMsg{font-size:14px;opacity:.8;min-height:1.5em}
+html[data-b=page] .b-today,html:not([data-b=page]) .b-page{display:none}
+.b-nav{position:fixed;z-index:2;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;border-radius:30px;background:#070c1cd9}
+.b-nav a{display:grid;place-items:end center;height:50px;border-radius:18px;background:#ffffff14;color:#fff;text-decoration:none;font:600 11px/1.6 system-ui,sans-serif}
+.b-nav a::after{content:attr(data-en)}:lang(ar) .b-nav a::after,:lang(ur) .b-nav a::after{content:attr(data-ar)}
+.b-help{position:relative;z-index:3;margin-top:18px;padding:18px;border-radius:20px;background:#0b1230f2;color:#fff;border:1px solid #ffffff2e;font-size:16px;line-height:1.6}.b-help p{margin:0 0 12px}
+.b-help button{font:600 16px/1.4 inherit;font-family:inherit;min-height:48px;padding:0 18px;margin-block-end:8px;margin-inline-end:8px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer}.b-help button:first-of-type{background:#e8c268;color:#1d1608;border-color:transparent}
+.b-help pre{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}.b-help summary{min-height:44px;line-height:44px;cursor:pointer}
+</style>
+<link rel="modulepreload" href="app.js">
+<!-- all at once, instead of one after another -->
+<link rel="preload" as="style" href="tokens.css">
+<link rel="preload" as="style" href="v2.css">
+<link rel="preload" as="style" href="sidebar-pilot.css">
+<link rel="preload" as="style" href="crystal-nav.css">
+<link rel="preload" as="style" href="sanad-agent.css">
+<link rel="preload" as="style" href="order.css">
+<link rel="preload" as="style" href="living-widgets.css">
+<link rel="preload" as="style" href="float-marks.css">
+<link rel="preload" as="style" href="qiraat-full.css">
+<link rel="preload" as="style" href="lessons.css">
+<link rel="preload" as="style" href="ui-type.css">
+<link rel="preload" as="style" href="explore.css">
+<link rel="preload" as="style" href="picture-tiles.css">
+<link rel="preload" as="style" href="art-icons.css">
+<link rel="preload" as="style" href="nawafil.css">
+<link rel="preload" as="style" href="calm.css">
+<link rel="preload" as="style" href="fonts-local.css">
+<link rel="preload" as="style" href="fonts-arabic.css">
+<link rel="preload" as="style" href="ui-trial.css">
+<link rel="preload" as="style" href="card-lang.css">
+<link rel="preload" as="style" href="phase-a.css">
+<link rel="preload" as="style" href="ui-libs.css">
+<link rel="preload" as="style" href="phase-b.css">
+<link rel="preload" as="style" href="phase-d.css">
+<link rel="preload" as="style" href="phase-e.css">
+<link rel="preload" as="style" href="quiet.css">
+<link rel="preload" as="style" href="unslop.css">
+<link rel="preload" as="script" href="hints.js">
+<link rel="preload" as="script" href="map.js">
+<link rel="preload" as="script" href="arabic-names.js">
+<link rel="preload" as="script" href="arabic-only.js">
+<link rel="preload" as="script" href="art/art.js">
+<link rel="preload" as="script" href="lang-v2.js">
+<link rel="preload" as="script" href="themes.js">
+<link rel="preload" as="script" href="themes-noor.js">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main id="app">
+  <div id="atharSplash" data-boot-shell aria-busy="true">
+    <div class="b-name" aria-hidden="true"></div><div id="atharSplashMsg" role="status"></div>
+    <div class="b-today" aria-hidden="true"><i style="width:42%;height:22px;margin-top:26px;border-radius:11px"></i><i style="width:64%;height:58px;margin-top:12px"></i><i style="width:50%;height:18px;margin-top:14px;border-radius:9px"></i><i style="height:min(34dvh,300px);margin-top:28px;border-radius:26px"></i><i style="height:64px;margin-top:16px;border-radius:32px"></i></div>
+    <div class="b-page" aria-hidden="true"><i style="width:56%;height:34px;margin-top:22px"></i><i style="height:112px;margin-top:24px"></i><i style="height:84px;margin-top:14px"></i><i style="height:84px;margin-top:14px"></i><i style="width:70%;height:84px;margin-top:14px"></i></div>
+  </div>
+</main>
+<nav id="nav" aria-label="التنقل · Navigation"><div class="b-nav"><a href="#today" data-en="Today" data-ar="اليوم" aria-label="Today · اليوم"></a><a href="#quran" data-en="Quran" data-ar="القرآن" aria-label="Quran · القرآن"></a><a href="#salah" data-en="Prayers" data-ar="الصلاة" aria-label="Prayers · الصلاة"></a><a href="#dhikr" data-en="Athar" data-ar="أثر" aria-label="Athar · أثر"></a><a href="#riyad" data-en="Riyad" data-ar="رياض" aria-label="Riyad · رياض"></a><a href="#more" data-en="More" data-ar="المزيد" aria-label="More · المزيد"></a></div></nav>
+<div id="layer"></div>
+<div id="toast" role="status"></div>
+<!-- everything below paints over the frame above, so none of it can hold the first picture back -->
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="sidebar-pilot.css">
 <link rel="stylesheet" href="crystal-nav.css">
 <link rel="stylesheet" href="sanad-agent.css">
-<link rel="stylesheet" href="order.css"><link rel="stylesheet" href="living-widgets.css"><link rel="stylesheet" href="float-marks.css"><link rel="stylesheet" href="qiraat-full.css"><link rel="stylesheet" href="lessons.css"><link rel="stylesheet" href="ui-type.css">
+<link rel="stylesheet" href="order.css">
+<link rel="stylesheet" href="living-widgets.css">
+<link rel="stylesheet" href="float-marks.css">
+<link rel="stylesheet" href="qiraat-full.css">
+<link rel="stylesheet" href="lessons.css">
+<link rel="stylesheet" href="ui-type.css">
 <link rel="stylesheet" href="explore.css">
 <link rel="stylesheet" href="picture-tiles.css">
 <link rel="stylesheet" href="art-icons.css">
@@ -35,20 +104,11 @@
 <link rel="stylesheet" href="phase-e.css">
 <link rel="stylesheet" href="quiet.css">
 <link rel="stylesheet" href="unslop.css">
-</head>
-<body>
-<div id="bg" aria-hidden="true"></div>
-<main id="app">
-  <div id="atharSplash" style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0B2A22;color:#f8fafc;font-family:system-ui,sans-serif;">
-    <div style="font-size:42px;font-weight:700;letter-spacing:0.04em;">أثر</div>
-    <div style="font-size:14px;letter-spacing:0.22em;text-transform:uppercase;opacity:0.75;">ATHAR</div>
-    <div id="atharSplashBar" role="progressbar" aria-label="Loading ATHAR" style="width:min(220px,60vw);height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden"><div id="atharSplashFill" style="height:100%;width:12%;border-radius:99px;background:#d4af37;transition:width .6s ease"></div></div>
-    <div id="atharSplashMsg" style="font-size:13px;opacity:0.8;">Loading… · جارٍ التحميل…</div>
-  </div>
-</main>
-<nav id="nav" aria-label="التنقل · Navigation"></nav>
-<div id="layer"></div>
-<div id="toast" role="status"></div>
+<script src="boot-lang.js"></script>
+<script src="hints.js"></script>
+<script src="map.js"></script>
+<script src="arabic-names.js"></script>
+<script src="arabic-only.js"></script>
 <script src="art/art.js"></script>
 <script src="lang-v2.js"></script>
 <script src="themes.js"></script>
@@ -68,39 +128,39 @@
 <script defer src="env-sky.js"></script>
 <script defer src="misbaha-shapes.js"></script>
 <script defer src="tajweed-paint.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" fetchpriority="high"></script>
 <script type="module" src="skies-layer.js"></script>
-<script defer src="competitor-plus.js"></script>
-<script defer src="azkar-plus.js"></script>
-<script defer src="ui-trial.js"></script>
-<script defer src="tasbih-center.js"></script>
-<script defer src="tasbih-simple.js"></script>
-<script defer src="uae-catalog.js"></script>
-<script defer src="competitor-v2.js"></script>
-<script defer src="gaps50-plus.js"></script>
-<script defer src="p1-fixes.js"></script>
-<script defer src="stress-fixes.js"></script>
-<script defer src="prayer-insights.js"></script>
-<script defer src="tools-hub.js"></script>
-<script defer src="page-menu.js"></script>
-<script defer src="flow.js"></script>
-<script defer src="near-mosques.js"></script>
-<script defer src="float-marks.js"></script>
-<script defer src="view-guard.js"></script>
-<script defer src="explore.js"></script>
-<script defer src="discover.js"></script>
-<script defer src="picture-tiles.js"></script>
-<script defer src="art-icons.js"></script>
-<script defer src="prayer-figure.js"></script>
-<script defer src="living-widgets.js"></script>
-<script defer src="vendor/ui-libs.bundle.js"></script>
-<script defer src="ui-libs.js"></script>
-<script defer src="phase-b.js"></script>
-<script defer src="phase-d.js"></script>
-<script defer src="phase-e.js"></script>
-<script defer src="ux-simplicity.js"></script>
-<script defer src="quiet.js"></script>
-<script defer src="shell.js"></script>
-<script defer src="sw-register.js"></script>
+<script defer fetchpriority="low" src="competitor-plus.js"></script>
+<script defer fetchpriority="low" src="azkar-plus.js"></script>
+<script defer fetchpriority="low" src="ui-trial.js"></script>
+<script defer fetchpriority="low" src="tasbih-center.js"></script>
+<script defer fetchpriority="low" src="tasbih-simple.js"></script>
+<script defer fetchpriority="low" src="uae-catalog.js"></script>
+<script defer fetchpriority="low" src="competitor-v2.js"></script>
+<script defer fetchpriority="low" src="gaps50-plus.js"></script>
+<script defer fetchpriority="low" src="p1-fixes.js"></script>
+<script defer fetchpriority="low" src="stress-fixes.js"></script>
+<script defer fetchpriority="low" src="prayer-insights.js"></script>
+<script defer fetchpriority="low" src="tools-hub.js"></script>
+<script defer fetchpriority="low" src="page-menu.js"></script>
+<script defer fetchpriority="low" src="flow.js"></script>
+<script defer fetchpriority="low" src="near-mosques.js"></script>
+<script defer fetchpriority="low" src="float-marks.js"></script>
+<script defer fetchpriority="low" src="view-guard.js"></script>
+<script defer fetchpriority="low" src="explore.js"></script>
+<script defer fetchpriority="low" src="discover.js"></script>
+<script defer fetchpriority="low" src="picture-tiles.js"></script>
+<script defer fetchpriority="low" src="art-icons.js"></script>
+<script defer fetchpriority="low" src="prayer-figure.js"></script>
+<script defer fetchpriority="low" src="living-widgets.js"></script>
+<script defer fetchpriority="low" src="vendor/ui-libs.bundle.js"></script>
+<script defer fetchpriority="low" src="ui-libs.js"></script>
+<script defer fetchpriority="low" src="phase-b.js"></script>
+<script defer fetchpriority="low" src="phase-d.js"></script>
+<script defer fetchpriority="low" src="phase-e.js"></script>
+<script defer fetchpriority="low" src="ux-simplicity.js"></script>
+<script defer fetchpriority="low" src="quiet.js"></script>
+<script defer fetchpriority="low" src="shell.js"></script>
+<script defer fetchpriority="low" src="sw-register.js"></script>
 </body>
 </html>

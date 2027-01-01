@@ -175,6 +175,6 @@ const wrap = (name, where) => { const f = SCREENS[name]; if (typeof f !== 'funct
   const at = where(scr); if (at) at.insertAdjacentElement('afterend', t.firstElementChild); else scr.appendChild(t.firstElementChild); }; SCREENS[name].__hx = 1; };
 wrap('openiti', scr => scr.querySelector('.ttl, h1, header') && scr.firstElementChild);
 wrap('library', () => null); wrap('more', () => null);
-const c = X.cur, hm = location.hash.match(/^#\/?(heritage)\b/);
+const c = X.cur, hm = window.ATHAR_MAP.hash().match(/^#\/?(heritage)\b/);
 if (hm && (!c || c.r !== 'heritage')) go('heritage', {}); else if (c && /^(more|library|openiti)$/.test(c.r)) X.render();
 }; boot(); })();

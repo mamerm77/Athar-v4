@@ -215,6 +215,6 @@ if (typeof oldMore === 'function') SCREENS.more = el => { oldMore(el);
   box.innerHTML = `<div class="eyebrow" style="margin:18px 18px 8px">${L('مكتبة التراث','Heritage Library')}</div>` + tile;
   scr.appendChild(box); };
 window.__OPENITI = { CAT, get ALL(){ return ALL; }, loadCatalogue, DL_MAX, dlToday, dlLeft, parse, download, textOf, remove, refreshSaved };
-const c = X.cur, hm = location.hash.match(/^#\/?(openiti)\b/);
+const c = X.cur, hm = window.ATHAR_MAP.hash().match(/^#\/?(openiti)\b/);
 if (hm && (!c || c.r !== 'openiti')) go('openiti', {}); else if (c && /^(more|library)$/.test(c.r)) X.render();
 }; boot(); })();

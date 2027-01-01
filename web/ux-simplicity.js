@@ -82,7 +82,7 @@ const boot = () => {
   const TASBIH_ROUTES = new Set(['dhikr', 'tasbih', 'athar', 'adhkar', 'gbeads', 'salawat', 'azkarset']);
   function checkTasbihHint() {
     const old = document.querySelector('[data-uxs-hint]');
-    const r = (X.cur || {}).r || (location.hash || '').replace(/^#/, '').split('/')[0];
+    const r = (X.cur || {}).r || (window.ATHAR_MAP.hash() || '').replace(/^#/, '').split('/')[0];
     if (!TASBIH_ROUTES.has(r) || !document.querySelector('.tsimple')) { if (old) old.remove(); return; }
     try { if (localStorage.getItem(KEY_HINT) === '1') return; } catch (e) {}
     if (old) return;
