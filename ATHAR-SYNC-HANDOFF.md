@@ -1,5 +1,28 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.44 / v347 / 267: listening, steps 3 and 4 (Listening home, full-screen player)
+- Branch `claude/314-listening`, on top of steps 1 and 2. Not merged, not deployed.
+- New file `web/listening.js` (`window.ATHAR_HOME`). `#gmedia` is now the Listening home: continue, four sessions (Sleep, Study, Work, Reflection; each starts a playlist the user can change, `S.lcards`), reciters, random reciter, history, playlists. Every old link of the page is kept under "More listening".
+- `#gplayer` is the full-screen player on the same engine (`MP`). With nothing playing it opens the home. Hold next/previous = surah. Swipe up on the small player opens it; swipe down closes it only when paused.
+- The session purpose (`MP.ctx`) is only what the user picked; never guessed, never sent. Favourites are an ordinary playlist with id `fav`.
+- Classes are `lhm-*` and `gpx-*`; `ls-*` belongs to lessons.css. The Qur'an text is read only and not animated. SANAD is untouched; the seek bar leaves room for it.
+- Urdu and Indonesian strings are drafts and need a native check.
+
+## 3.99.43 / v346 / 266: listening, step 2 (one playlist system)
+
+- `playlists.js` (`ATHAR_LISTS`) owns every list, in `S.lists`. Item: `{s, a?, b?, each?, range?, gap?, rec?}`. Every item, typed or from a file, goes through `clean()`.
+- `S.gpl` and `S.pls` are copied in once and never written again. Do not delete them, do not read them elsewhere. `S.recQ` is the queue, not a list; it may hold numbers or items.
+- The engine plays them: `mpList(items, i, {id, loop, mix, v})`, `mpItem(x)`, `mpNextItem()`. A list stops at its own end; a pinned reciter is for his item only.
+- Page: `#glist/{id}` (`p0`…`p8` are the ready lists, read-only). Any button with `data-pl-play`, `data-pl-now`, `data-pl-new` works anywhere.
+
+## 3.99.42 / v345 / 265: listening, step 1 (sleep timer, random reciter)
+
+- `sleep-timer.js` (`ATHAR_SLEEP.make`) is the only sleep timer: the main engine (`SLP` in app.js), Majeed and the stream page use it. Do not use `setTimeout` for sleep: it counts while paused.
+- It counts heard seconds only. Ends: minutes, `ayah`, `surah`, `juz`, `list`. Where the volume cannot be changed (iPhone), it rests at the end of an ayah.
+- `listen-tools.js`: both windows. Open them with `data-lt-sleep` / `data-lt-random` on any button.
+- Random reciter keeps the ayah and the riwaya, and never changes `S.reciter` until the person asks for it.
+- Order agreed for the listening work: 1 this, 2 one playlist system, 3 listening home, 4 full-screen player, 5 reciter pages, 6 insights (off until turned on).
+
 ## 3.99.41 / v344 / 264: one misbaha
 
 - Istighfar, misbaha and dhikr are one counter named **المسبحة**. `ONE` in `app.js` is the only code that counts for it. Do not add another counter, and do not write to `S.tas`, `S.ist`, `S.msb`, `S.tasDay` for a count anywhere else: call `ONE.add()`, `ONE.undo()`, `ONE.pick(x)`.

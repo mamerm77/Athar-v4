@@ -17,13 +17,13 @@ const SECTIONS = [
   ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy gvideo')],
   ['set', 'more', w('settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc pstyle')]];
 /* 2 · detail pages: opened from another page, never listed in More. page: its parent */
-const DETAIL = { salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio',
+const DETAIL = { salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio', glist: 'gmedia',
   azkarset: 'azkarplus', find: 'search', gbook: 'glib', gcat: 'glib', openitiRead: 'openiti', heritageRead: 'heritage', qbinfo: 'qlib', qbook: 'qlib', qconv: 'qiraat', qdiff: 'qiraat', qimam: 'qiraat', qmatn: 'qmutoon', qpages: 'qmushafs', qread: 'qiraat', qtimed: 'qlisten',
   rych: 'riyad', rydm: 'riyad', ryg: 'riyad', rymod: 'riyad', ryn: 'riyad', rypg: 'riyad', ryr: 'riyad', ryt: 'riyad', ryu: 'riyad', notfound: 'today' };
 /* 3 · one page under two names. The second name keeps working; new links should use the first */
 const SAME = { gw2q: 'mushafs', hadith: 'library', lessons: 'watch', qbinfo: 'qlib' };
 /* 4 · what the address keeps, in order. A number is a number again when the link is opened. Refresh, share and bookmark land on the same place */
-const URLP = { dhikr: ['t'], salah: ['t'], adhkar: ['c', 'tod'], azkarset: ['c', 'tod'], azkarcol: ['k'], settings: ['sec'], heart: ['f'], courses: ['c'], greciter: ['r'], timetable: ['m'], kidw: ['st'], quran: ['tab'], openitiRead: ['id'], heritageRead: ['id'], qbook: ['id'] };
+const URLP = { dhikr: ['t'], salah: ['t'], adhkar: ['c', 'tod'], azkarset: ['c', 'tod'], azkarcol: ['k'], settings: ['sec'], heart: ['f'], courses: ['c'], greciter: ['r'], timetable: ['m'], kidw: ['st'], quran: ['tab'], openitiRead: ['id'], heritageRead: ['id'], qbook: ['id'], glist: ['id'] };
 const OK = { t: /^[a-z]{2,8}$/, c: /^[a-z0-9_-]{1,24}$/i, tod: /^[me]$/, k: /^[a-z0-9_-]{1,24}$/i, sec: /^[a-z]{2,12}$/, f: /^[a-z]{2,14}$/, r: /^[\w.-]{1,60}$/, m: /^-?\d{1,2}$/, st: /^[a-z]{2,14}$/, tab: /^[a-z]{2,14}$/, id: /^[\w.-]{1,120}$/ };
 /* 5 · where data lives. yours: made by the person, goes into the backup. device: a convenience, may be lost. session: this visit only */
 const STORES = {

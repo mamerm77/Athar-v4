@@ -51,3 +51,5 @@ body.quiet.quiet.quiet #app [data-qlib] .grid4>*{flex:0 0 6.5rem!important;width
 
 /* 3.99.41: two tabs, المسبحة and الأذكار */
 .dh:not(.dh4)>.dh-switch{grid-template-columns:repeat(2,1fr)!important}
+/* 3.99.42: the chosen and the main button in every window: words that can be read on the action colour, by day and by night */
+body.uitrial.uitrial.uitrial.uitrial.uitrial #layer .sheet :is(.chip.on,.btn:not(.s2)){background:var(--accent)!important;color:var(--accentInk)!important}
