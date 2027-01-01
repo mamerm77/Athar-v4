@@ -72,6 +72,7 @@ const CORE_ASSETS = [
   './picture-tiles.css',
   './nawafil.js',
   './nawafil.css',
+  './adhkar-icons.js',
   './art-icons.js',
   './art-icons.css',
   './discover.js',
