@@ -91,12 +91,49 @@ const NM = { stories: L('قصص الأطفال', 'Children’s stories'), watch:
 X.SCREENS.khutbah = el => { el.innerHTML = `<div class="scr">${X.title(L('الخطب', 'Khutbahs'))}<p class="note" role="status">${X.T('loading')}</p></div>`; let n = 0; const f = () => { if ((X.cur || {}).r !== 'khutbah') return; if (X.SCREENS.watch) return X.go('watch', { c: 'khutbah' }, false); if (n++ === 2) document.dispatchEvent(new Event('athar:rest')); if (n < 60) setTimeout(f, 200); }; setTimeout(f, 0); };
 /* a wide picture in the app's own style: a painted sky with the page's object standing in it */
 const wide = (r, a, b) => `<img class="xp-art" src="art/scene/${a}-${b}.webp" alt="" loading="lazy"><img class="xp-ob" src="art/obj/${r}.webp" alt="" loading="lazy">`;
-X.SCREENS.explore = el => { hush(); const F = [['mosques', L('مساجد العالم', 'Mosques of the world'), L('اختر مسجدًا يظهر تحت سمائك', 'Choose the mosque under your sky'), `<img class="xp-art" src="art/m02.webp" style="object-position:50% 72%" alt="" loading="lazy">`], ['tales', L('القصص', 'Stories'), L('الأنبياء والهجرة ومعالم المدينة', 'Prophets, the Hijrah and Madinah'), wide('tales', 'night', 'violet')], ['watch', L('الدروس المرئية والصوتية', 'Video and audio lessons'), L('حديث وسيرة وخطب', 'Hadith, seerah and khutbahs'), wide('watch', 'hall', 'plum')]];
-  el.innerHTML = `<div class="scr xp" style="padding-bottom:110px">${X.title(L('قصص ودروس', 'Stories and lessons'), L('للأطفال والكبار: قصص ودروس وخطب', 'For children and grown-ups: stories, lessons, khutbahs'))}<div class="xp-car" data-car>${F.map(([r, t, s, a]) => `<button type="button" data-goto="${r}">${a}<span><b>${t}</b><small>${s}</small></span></button>`).join('')}</div><div class="xp-dt" aria-hidden="true">${F.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
-   ${(h => h ? h.big().find(b => b.k === 'st').subs.map(([t, rs]) => `<h2>${t}</h2><div class="xp-i">${rs.map(r => `<button type="button" data-goto="${r}"><span>${X.r3d(r, 54)}</span><b>${NM[r] || esc(h.short(h.all().get(r)[1]))}</b></button>`).join('')}</div>`).join('') : '')(window.ATHAR_HUB)}<button type="button" class="btn s2 w" data-goto="more" style="margin-top:20px">${L('كل الصفحات والأدوات', 'Every page and tool')}</button></div>`;
-  const car = $('[data-car]', el), dots = el.querySelectorAll('.xp-dt i'); car.addEventListener('scroll', () => { const w = car.firstElementChild.offsetWidth + 10, i = Math.min(dots.length - 1, Math.round(Math.abs(car.scrollLeft) / w)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
-  /* opened by address, this page can be drawn before some pages have joined the app */
-  if (!el._xpn && (!window.ATHAR_HUB || ['stories', 'watch', 'kidw', 'creation', 'newmuslim'].some(r => !X.SCREENS[r]))) { el._xpn = 1; setTimeout(() => { if ((X.cur || {}).r === 'explore' && $('[data-car]', el)) X.SCREENS.explore(el); }, 1600); } };
+/* Explore presentation slice (Arwa approved 2027-01-01): four clear shelves,
+   large calm full-bleed tiles with the name ON the artwork, top search pill.
+   99 Names sits in Prayer & Remembrance, Calendar in Year & Giving.
+   Every destination the old Explore reached is still a tile here; the story
+   audio library/player stays gated (scholar/depiction/audio rights). */
+const XP_SHELVES = [
+  [L('القراءة والاستماع', 'Read & Listen'), [
+    ['quran', 'القرآن', 'Qur’an'], ['audio', 'الصوتيات', 'Audio'], ['recite', 'التسميع', 'Recite'],
+    ['mhadith', 'الحديث', 'Hadith'], ['library', 'المكتبة', 'Library'], ['tales', 'القصص', 'Stories'],
+    ['watch', 'الدروس', 'Lessons'], ['khutbah', 'الخطب', 'Khutbahs'], ['seerah', 'السيرة', 'Seerah'],
+    ['stories', 'قصص الأطفال', 'Children’s stories'], ['creation', 'آيات الله في الكون', 'Signs in creation'],
+    ['askq', 'اسأل القرآن', 'Ask the Qur’an'], ['qaida', 'القاعدة', 'Qaida'],
+    ['kidw', 'عالم الأطفال', 'Kids’ world'], ['kids', 'وضع الأطفال', 'Kids mode'],
+    ['gkids', 'القرآن للأطفال', 'Qur’an for kids']]],
+  [L('الصلاة والذكر', 'Prayer & Remembrance'), [
+    ['prayers', 'مواقيت الصلاة', 'Prayer times'], ['tracker', 'صلواتي', 'My prayers'],
+    ['names', 'أسماء الله الحسنى', '99 Names'], ['tasbih', 'التسبيح', 'Tasbih'],
+    ['adhkar', 'الأذكار', 'Adhkar'], ['qibla', 'القبلة', 'Qibla'],
+    ['mosques', 'مساجد العالم', 'Mosques of the world']]],
+  [L('السنة والعطاء', 'Year & Giving'), [
+    ['ramadan', 'رمضان', 'Ramadan'], ['hcal', 'التقويم', 'Calendar'], ['zakat', 'الزكاة', 'Zakat'],
+    ['fitr', 'زكاة الفطر', 'Zakat al-Fitr'], ['hajj', 'الحج', 'Hajj'], ['fasting', 'الصيام', 'Fasting']]],
+  [L('كل يوم', 'Every Day'), [
+    ['reminders', 'التذكيرات', 'Reminders'], ['nearm', 'المساجد القريبة', 'Mosques near you'],
+    ['greet', 'بطاقات التهنئة', 'Greeting cards'], ['studio', 'استوديو البطاقات', 'Card studio'],
+    ['halal', 'طعام حلال', 'Halal food'], ['learn', 'تعلّم', 'Learn'], ['courses', 'الدورات', 'Courses'],
+    ['paths', 'مسارات منظمة', 'Learning paths'], ['family', 'وضع العائلة', 'Family mode'],
+    ['newmuslim', 'المسلم الجديد', 'New to Islam'], ['dawah', 'الدعوة', 'Dawah'],
+    ['gvideo', 'مقاطعي', 'My clips'], ['widgets', 'الودجت', 'Widgets']]]];
+X.SCREENS.explore = el => { hush();
+  const ar = S().lang === 'ar';
+  const OBJ = { tales: 1, khutbah: 1, creation: 1, kidw: 1, nearm: 1, learn: 1, paths: 1, newmuslim: 1, gvideo: 1 };
+  const tile = ([r, a, e]) => `<button type="button" class="xp2-t" data-goto="${r}" data-xp-q="${esc((r + ' ' + a + ' ' + e).toLowerCase())}" aria-label="${esc(ar ? a : e)}">${OBJ[r] ? `<img class="r3" src="art/obj/${r}.webp" alt="" loading="lazy" decoding="async">` : X.r3d(r, 152)}<b>${esc(ar ? a : e)}</b></button>`;
+  el.innerHTML = `<div class="scr xp xp2" style="padding-bottom:150px">${X.title(L('استكشف', 'Explore'), L('قصص ودروس وكل ما تحتاجه كل يوم', 'Stories, lessons and everything for every day'))}<label class="xp2-s">${ic('search', 20)}<input type="search" data-xp-search autocomplete="off" enterkeyhint="search" placeholder="${esc(L('ما الذي تبحث عنه؟', 'What are you looking for?'))}" aria-label="${esc(L('ابحث في استكشف', 'Search Explore'))}"></label><p class="xp2-n" data-xp-count role="status" aria-live="polite"></p>${XP_SHELVES.map(([t, rs]) => `<section class="xp2-sh" data-xp-shelf><h2>${esc(t)}</h2><div class="xp2-g">${rs.map(tile).join('')}</div></section>`).join('')}<p class="xp2-n" data-xp-none hidden>${L('لا نتائج هنا. جرّب كلمة أخرى أو افتح كل الصفحات والأدوات.', 'Nothing here matches. Try another word, or open every page and tool.')}</p><button type="button" class="btn s2 w" data-goto="more" style="margin-top:20px">${L('كل الصفحات والأدوات', 'Every page and tool')}</button></div>`;
+  const inp = $('[data-xp-search]', el), none = $('[data-xp-none]', el), count = $('[data-xp-count]', el);
+  const nz = s => String(s || '').toLowerCase().replace(/[ً-ٰٟـ’‘']/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+  inp.addEventListener('input', () => { const q = nz(inp.value); let shown = 0;
+    el.querySelectorAll('[data-xp-shelf]').forEach(sh => { let vis = 0;
+      sh.querySelectorAll('.xp2-t').forEach(b => { const hit = !q || nz(b.dataset.xpQ).includes(q); b.hidden = !hit; if (hit) vis++; });
+      sh.hidden = !vis; shown += vis; });
+    none.hidden = shown > 0; count.textContent = q ? (ar ? shown + ' نتيجة' : shown + (shown === 1 ? ' result' : ' results')) : ''; });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; inp.dispatchEvent(new Event('input')); }
+    if (e.key === 'Enter') { const first = el.querySelector('.xp2-t:not([hidden])'); if (first) first.click(); } }); };
 X.P280.unshift(['explore', 'sparkle', L('قصص ودروس', 'Stories and lessons')], ['tales', 'headphones', L('القصص', 'Stories')]);
 /* More opens with its own Explore section (map.js, tools-hub.js) instead of one wide button here (data-xp-in) */
 window.ATHAR_XP = { data, cover, hush }; const h = (window.ATHAR_MAP.hash().match(/^#(explore|tales)$/) || [])[1]; if (h && (X.cur || {}).r === 'notfound') X.go(h, {}, false); };

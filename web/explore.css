@@ -21,3 +21,33 @@
 .vc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 12px}.vc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;align-content:start;min-width:0}.vc-p{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#22303f;margin-bottom:4px}.vc-p img{width:100%;height:100%;object-fit:cover;display:block}.vc-p i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,20,.66);color:#fff}.vc-p em{position:absolute;top:8px;inset-inline-end:8px;font-style:normal;font-size:0.8125rem;font-weight:700;color:#fff;background:rgba(10,14,20,.78);border-radius:8px;padding:2px 9px}.vc b{font-size:1rem;line-height:1.5;color:var(--ink);text-align:start}.vc small{font-size:0.875rem;line-height:1.5;color:var(--ink2);text-align:start}
 .dsc h2 small{font-size:1rem;font-weight:500;color:var(--ink2)}.nm-s{display:flex;align-items:center;gap:13px;padding:10px 0;color:var(--ink)}.nm-s+.nm-s{border-top:1px solid var(--line)}.nm-c{all:unset;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:600;box-sizing:border-box;align-self:start;margin-top:4px}.nm-s.ok .nm-c{background:var(--accent);color:var(--accentInk);border-color:transparent}.nm-t{flex:1;min-width:0}button.nm-t{all:unset;cursor:pointer;flex:1;min-width:0;min-height:52px;display:grid;align-content:center}.nm-t summary{cursor:pointer;list-style:none;min-height:52px;display:grid;align-content:center}.nm-t b{display:block;font-size:1.125rem;line-height:1.5}.nm-t small{font-size:0.875rem;line-height:1.5;color:var(--ink2)}
 .dsc [data-aq] .chip{margin-top:12px}
+
+/* Explore presentation slice: 4 shelves, large calm full-bleed tiles, name ON
+   the artwork, top search pill. Emerald/gold identity, quiet, IBM Plex Sans
+   Arabic inherited. Columns by device width 3/4/6/8, tile capped. The
+   recitation mini-player keeps its global has-mp bottom padding, so it never
+   covers tile names. */
+.xp2{font-family:inherit}
+.xp2-s{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 18px;margin:4px 0 6px;border-radius:99px;background:var(--cardSolid,var(--card));border:1.5px solid color-mix(in srgb,var(--accent,#0e5c46) 55%,transparent);color:var(--ink2);box-shadow:0 6px 18px rgba(4,20,14,.12)}
+.xp2-s:focus-within{outline:3px solid color-mix(in srgb,#c9a227 70%,transparent);outline-offset:2px}
+.xp2-s input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;outline:none}
+.xp2-s input::placeholder{color:var(--ink2);opacity:.85}
+.xp2-n{margin:2px 4px 0;color:var(--ink2);font-size:.875rem;line-height:1.5;min-height:1.2em}
+.xp2-sh{margin-top:26px}
+.xp2-sh h2{display:flex;align-items:center;gap:10px;font-size:1.1875rem;margin:0 4px 12px;color:var(--ink)}
+.xp2-sh h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,#c9a227 65%,transparent),transparent)}
+[dir=rtl] .xp2-sh h2::after{background:linear-gradient(270deg,color-mix(in srgb,#c9a227 65%,transparent),transparent)}
+.xp2-g{display:grid;grid-template-columns:repeat(3,minmax(0,152px));gap:12px 10px;justify-content:center}
+@media(min-width:600px){.xp2-g{grid-template-columns:repeat(4,minmax(0,152px))}}
+@media(min-width:900px){.xp2-g{grid-template-columns:repeat(6,minmax(0,152px))}}
+@media(min-width:1200px){.xp2-g{grid-template-columns:repeat(8,minmax(0,152px))}}
+.xp2-t{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:relative;display:block;width:100%;aspect-ratio:.94;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#0e5c46,#083528);box-shadow:0 8px 18px rgba(4,20,14,.22)}
+.xp2-t[hidden]{display:none}
+.xp2-t img.r3{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp2-t::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.xp2-t b{position:absolute;inset:auto 0 0;z-index:1;padding:26px 8px 9px;color:#fff;font-size:.9375rem;font-weight:700;line-height:1.35;text-align:center;background:linear-gradient(transparent,rgba(4,26,19,.86));overflow-wrap:anywhere}
+.xp2-t:focus-visible{outline:3px solid #c9a227;outline-offset:3px}
+@media(hover:hover){.xp2-t:hover{transform:translateY(-2px)}}
+.xp2-t{transition:transform .18s ease-out}
+.xp2-t:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.xp2-t{transition:none}}
