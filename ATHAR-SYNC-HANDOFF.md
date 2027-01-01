@@ -1,5 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.60 / v363 / 283: Qur'an page hub, both entries (Arwa approved)
+
+- Qur'an page is now a general hub of 12 collections only (full-bleed ATHAR artwork tiles, name on the artwork, columns 3/4/6/8): Standard Mushaf, Mushaf Editions, Text & Translation, Library, Listening, Download Mushafs, Khatmah, Repetition & Hifz, Noorani Qaida, Kids, Tafsir & I'rab, Qira'at. No surah list or text directly under Qur'an.
+- Both entries kept: Standard Mushaf (reading home) and Text & Translation (search/study home) open the same interior — the original Qur'an screen unchanged plus an interior bar (surahs/juz/bookmarks, Go to, word search, qira'at, translation, tafsir, i'rab, editions, downloads, listening, repetition, hifz). Nothing removed; old #quran/<tab> addresses open the interior, #quran/<tab>/standard|text name the entry (map.js URLP). Living Tree gains both entry leaves. Guidance quran steps updated.
+- Files: `web/quran-hub.js` + `web/quran-hub.css` (new), `web/index.html`, `web/sw.js`, `web/map.js`, `web/sidebar-pilot.js`, `web/guidance.js`, this handoff. No sanad-* file; SANAD exactly unchanged; counts intact.
+- Not done: Arwa's generated tile images not yet supplied (existing ATHAR art/obj + art/scene used; prompts in athar-testing quran-page-artworks); real-device proof owed.
+
 ## 3.99.59 / v362 / 282: P2 bundle 1 (rebased on 3.99.58)
 
 - Ships adaptive `--gold-text` contrast + 40-theme contrast sweep in `phase-a-gates.mjs`, after-Isha "Fajr tomorrow" labelling, printed mushaf loading skeleton/preload-swap/retry + guidance yield, bounded 4s-per-base `qget`/`qBin` timeout + retry on `qlex`/`qpage`, and clearer tool-count + zakat entry-date labels.

@@ -20,8 +20,9 @@
         S_('المس الفانوس لتسجيل الصلاة، واختر كيف صلّيتها: جماعة، في وقتها، متأخرة، أو قضاء.', 'Touch a lantern to log the prayer, then choose how you prayed it: in congregation, on time, late, or made up.'),
         S_('المس مرة أخرى للتراجع. لا سلاسل ولا نسب ولا لوم هنا.', 'Touch again to undo. No streaks, percentages, or blame here.'),
         S_('إن اختلف وقت عن مسجدك، عدّل الطريقة والدقائق من إعدادات المواقيت.', 'If a time differs from your mosque, adjust the method and minutes in prayer settings.')] },
-      quran: { routes: ['quran'], changedIn: VER, title: S_('القرآن', 'Qur’an'), steps: [
-        S_('أربعة أوضاع مسماة في الأعلى، ومكتبة المصاحف تحتها، و«تابع القراءة» يعيدك إلى مكانك.', 'Four named modes at the top, the mushaf library below, and Continue reading returns you to your place.'),
+      quran: { routes: ['quran'], changedIn: '3.99.60', title: S_('القرآن', 'Qur’an'), steps: [
+        S_('صفحة القرآن مجموعات فقط، والاسم على الصورة. المس أي مجموعة للدخول إلى ما بداخلها — لا سور ولا نص هنا مباشرة.', 'The Qur’an page is collections only, each name on its artwork. Tap any collection to enter what is inside it — no surahs or text here directly.'),
+        S_('«المصحف القياسي» بيت القراءة و«النص والترجمة» بيت البحث والدراسة، والداخل نفسه في الاثنين: بحث، انتقال، سور، أجزاء، علامات، قراءات، ترجمة، تفسير، إعراب.', '“Standard Mushaf” is the reading home and “Text & Translation” the search & study home, with the same inside in both: search, Go to, surahs, juz, bookmarks, qira’at, translation, tafsir, i‘rab.'),
         S_('المصحف الجديد (المدينة) أولاً ودائماً متاح، ثم الأخضر، ثم ورش — والتبديل يحفظ مكانك.', 'The New Madinah Mushaf is first and always available, then Green, then Warsh — switching keeps your place.')] },
       mushaf: { routes: ['printed', 'reader', 'qread', 'spread', 'majeed', 'tayiba', 'golden', 'qpages'], changedIn: VER, title: S_('المصحف', 'Mushaf'), steps: [
         S_('اسحب أو المس طرف الصفحة لقلبها، ومكانك محفوظ عند تبديل النسخة.', 'Swipe or touch the page edge to turn the page; your place is kept when you switch editions.'),

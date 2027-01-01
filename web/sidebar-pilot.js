@@ -87,6 +87,8 @@
 
   // Brief 184b: Living Tree complete route registry (145 orphan routes mapped, orphan=0)
   const LIVING_TREE_EXTRAS = [
+    { id: 'quran-standard', route: 'quran', p: { tab: 'surah', in: 'standard' }, ar: 'المصحف القياسي', en: 'Standard Mushaf', icn: '•', cat: 'quran', sec: 'quran', syn: 'standard mushaf reading home المصحف القياسي قراءة السور الأجزاء العلامات', treeOnly: true },
+    { id: 'quran-text', route: 'quran', p: { tab: 'surah', in: 'text' }, ar: 'النص والترجمة', en: 'Text & Translation', icn: '•', cat: 'quran', sec: 'quran', syn: 'text translation search study النص والترجمة بحث دراسة تفسير إعراب', treeOnly: true },
     { id: 'askq', route: 'askq', ar: 'اسأل القرآن', en: 'Ask the Qur’an', icn: '•', cat: 'quran', sec: 'quran', syn: 'askq ask the qur’an اسأل القرآن', treeOnly: true },
     { id: 'compare', route: 'compare', ar: 'مقارنة الترجمات', en: 'Compare Translations', icn: '•', cat: 'quran', sec: 'quran', syn: 'compare compare translations مقارنة الترجمات', treeOnly: true },
     { id: 'fawasil', route: 'fawasil', ar: 'الفواصل والعلامات', en: 'Bookmarks & Fawasil', icn: '•', cat: 'quran', sec: 'quran', syn: 'fawasil bookmarks & fawasil الفواصل والعلامات', treeOnly: true },
@@ -477,8 +479,8 @@
     const seen = new Set(canon); base.forEach(g => g.items.forEach(x => seen.add(x.r)));
     const byId = new Map(base.map(g => [g.id, g]));
     const itemByR = new Map(); base.forEach(g => g.items.forEach(x => { if (!itemByR.has(x.r)) itemByR.set(x.r, x); }));
-    LIVING_TREE_EXTRAS.forEach(e => { if (seen.has(e.route)) { const ex = itemByR.get(e.route); if (ex) ex.syn = [ex.syn, e.syn, e.ar, e.en].filter(Boolean).join(' '); return; } seen.add(e.route); const bid = e.sec || e.cat || 'tools'; let g = byId.get(bid); if (!g) { const sl = SEC_LBL[bid] || [bid, bid]; g = { id: bid, label: t(sl[0], sl[1]), items: [] }; base.push(g); byId.set(bid, g); } const it = { r: e.route, label: isAr() ? e.ar : e.en, syn: [e.syn, e.ar, e.en].filter(Boolean).join(' ') }; g.items.push(it); itemByR.set(e.route, it); });
-    const groups = base.map(g => ({ ...g, items: g.items.filter(x => !canon.has(x.r) && (!q || (x.label + ' ' + x.r + ' ' + (x.syn || '')).toLowerCase().includes(q))) })).filter(g => g.items.length);
+    LIVING_TREE_EXTRAS.forEach(e => { const key = e.route + JSON.stringify(e.p || {}); if (seen.has(key)) { const ex = itemByR.get(e.route); if (ex) ex.syn = [ex.syn, e.syn, e.ar, e.en].filter(Boolean).join(' '); return; } seen.add(key); const bid = e.sec || e.cat || 'tools'; let g = byId.get(bid); if (!g) { const sl = SEC_LBL[bid] || [bid, bid]; g = { id: bid, label: t(sl[0], sl[1]), items: [] }; base.push(g); byId.set(bid, g); } const it = { r: e.route, p: e.p || {}, label: isAr() ? e.ar : e.en, syn: [e.syn, e.ar, e.en].filter(Boolean).join(' ') }; g.items.push(it); itemByR.set(e.route, it); });
+    const groups = base.map(g => ({ ...g, items: g.items.filter(x => (!canon.has(x.r) || (x.p && x.p.in)) && (!q || (x.label + ' ' + x.r + ' ' + (x.syn || '')).toLowerCase().includes(q))) })).filter(g => g.items.length);
     if (!groups.length) return '';
     return `<div class="sb-tree" data-sb-tree><div class="sb-group-lbl">${t('كل الصفحات', 'Every page')}</div>${groups.map(g => {
       const isOpen = q ? true : (open[g.id] === 1 || g.items.some(x => x.r === r));
