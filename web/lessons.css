@@ -107,3 +107,11 @@ body.calm #app .yc small,#app .yc small,.yc small,body.calm #app .ls-r.v small,.
 #app :is(.vdk,.scr):has(.yc) h2,.eps h2{font-size:1.1875rem;font-weight:700;margin:32px 0 14px}
 .yc{contain-intrinsic-size:172px 172px}
 .yh>em.ser,.yc em.ser,#app .yc-p>em.ser{display:grid;place-items:center;width:30px;height:26px;padding:0}
+
+/* starter 26 cinematic cards: real picture fills the card, gradual dark deep-emerald to charcoal to black, title one proportional line, person/channel much smaller, no description */
+.yc,.yh{background:linear-gradient(180deg,#06392b 0%,#17201d 55%,#000 100%)}
+.yc::after,.yh::after,.ls-r.v>button:first-child::after{background:linear-gradient(180deg,rgba(6,57,43,0) 0%,rgba(23,32,29,.55) 45%,rgba(0,0,0,.94) 100%)!important}
+.yc-p img,.yh img{object-fit:cover;width:100%;height:100%}
+#app .yc b,.yc b,#app .yh b,.yh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#app .yc small,.yc small{font-size:clamp(.6875rem,5.2cqw,.75rem)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#app .yh small,.yh small{font-size:clamp(.75rem,2.8cqw,.875rem)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

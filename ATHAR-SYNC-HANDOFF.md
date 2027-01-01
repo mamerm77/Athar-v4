@@ -1,5 +1,11 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.58 / v361 / 281: Antigravity's 3.99.57 checked
+
+- Its 17 new lesson and children's items had no stored picture and could be black without a connection or in the Android app: they now use the app's own pictures.
+- `node tools/join-check.mjs --fix` sets the version everywhere (3.99.57 had left Android behind).
+- Waiting for the owner: watch the children's stories about prophets (Luqmay, Zaky, Buyut Munawwara) and confirm that no prophet is drawn in them. Not checked here.
+
 ## 3.99.56 / v359 / 279: Antigravity's 3.99.55 (audit, guidance) joined with Claude's audit
 
 On main, not published from here. Start the next change from this version.

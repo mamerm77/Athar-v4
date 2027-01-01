@@ -1,6 +1,10 @@
 /* Run before every push to main: finds what goes wrong when several tools join their work. */
 import fs from 'fs'; import { execSync } from 'child_process';
 const rd = f => fs.readFileSync(f, 'utf8'), bad = [], sh = c => { try { return execSync(c, { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 28 }).toString(); } catch (e) { return ''; } };
+/* node tools/join-check.mjs --fix : one higher than main everywhere, or only makes the others agree with app.js if it is already higher */
+if (process.argv.includes('--fix')) { const A = 'web/app.js', B = 'web/sw.js', G = 'mobile/android/app/build.gradle', m = sh('git show origin/main:web/app.js'), g = (s, r) => (s.match(r) || [])[1]; let a = rd(A);
+  const V = /ATHAR_VER='([\d.]+)'/, C = /ATHAR_CACHE='v(\d+)'/, D = /APP_BUILD='(\d+)'/; if (m && !(+g(a, C) > +g(m, C))) { const p = g(m, V).split('.').map(Number); p[2]++; a = a.replace(V, `ATHAR_VER='${p.join('.')}'`).replace(C, `ATHAR_CACHE='v${+g(m, C) + 1}'`).replace(D, `APP_BUILD='${+g(m, D) + 1}'`); fs.writeFileSync(A, a); }
+  const v = g(a, V), p = v.split('.'); fs.writeFileSync(B, rd(B).replace(/(athar-v4-(?:shell|runtime|warm)-v)\d+/g, '$1' + g(a, C))); fs.writeFileSync(G, rd(G).replace(/versionCode \d+/, 'versionCode ' + (p[0] + p[1] + p[2])).replace(/versionName "[^"]*"/, `versionName "${v}"`)); }
 const app = rd('web/app.js'), sw = rd('web/sw.js'), html = rd('web/index.html'), gradle = rd('mobile/android/app/build.gradle');
 const ver = s => (s.match(/ATHAR_VER='([\d.]+)'/) || [])[1], cache = s => +(s.match(/ATHAR_CACHE='v(\d+)'/) || [])[1], build = s => +(s.match(/APP_BUILD='(\d+)'/) || [])[1];
 const v = ver(app), c = cache(app);
