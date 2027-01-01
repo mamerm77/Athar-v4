@@ -12,7 +12,7 @@ const css = document.createElement('style'); css.textContent = `
 const chip = (k, v, t, on, dis) => `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${!!on}" data-${k}="${v}" ${dis ? 'disabled' : ''}>${t}</button>`;
 const mins = s => { const m = Math.max(1, Math.ceil(s / 60)); return S().lang === 'ar' ? (m === 1 ? 'دقيقة واحدة' : m === 2 ? 'دقيقتان' : num(m) + (m % 100 > 2 && m % 100 < 11 ? ' دقائق' : ' دقيقة')) : num(m) + ' ' + L('د', 'min'); };
 const ENDS = () => [['ayah', L('نهاية الآية', 'End of ayah')], ['surah', L('نهاية السورة', 'End of surah')], ['juz', L('نهاية الجزء', 'End of juz')], ['list', L('نهاية القائمة', 'End of playlist')]];
-const hasList = () => !!((MP.qq && MP.qq.length) || (S().recQ || []).length);
+const hasList = () => !!(MP.pl || (MP.qq && MP.qq.length) || (S().recQ || []).length);
 
 /* ── sleep timer ── */
 function sleepSheet() { const s = S(), w = X.sheet(L('مؤقت النوم', 'Sleep timer'), '<div data-lt></div>'), box = w.querySelector('[data-lt]'); let last = '';

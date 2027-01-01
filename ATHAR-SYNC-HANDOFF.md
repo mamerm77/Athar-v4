@@ -1,5 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.43 / v346 / 266: listening, step 2 (one playlist system)
+
+- `playlists.js` (`ATHAR_LISTS`) owns every list, in `S.lists`. Item: `{s, a?, b?, each?, range?, gap?, rec?}`. Every item, typed or from a file, goes through `clean()`.
+- `S.gpl` and `S.pls` are copied in once and never written again. Do not delete them, do not read them elsewhere. `S.recQ` is the queue, not a list; it may hold numbers or items.
+- The engine plays them: `mpList(items, i, {id, loop, mix, v})`, `mpItem(x)`, `mpNextItem()`. A list stops at its own end; a pinned reciter is for his item only.
+- Page: `#glist/{id}` (`p0`…`p8` are the ready lists, read-only). Any button with `data-pl-play`, `data-pl-now`, `data-pl-new` works anywhere.
+
 ## 3.99.42 / v345 / 265: listening, step 1 (sleep timer, random reciter)
 
 - `sleep-timer.js` (`ATHAR_SLEEP.make`) is the only sleep timer: the main engine (`SLP` in app.js), Majeed and the stream page use it. Do not use `setTimeout` for sleep: it counts while paused.
