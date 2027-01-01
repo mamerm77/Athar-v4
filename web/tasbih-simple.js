@@ -320,7 +320,7 @@ function sync(root, scr) {
     .filter(Boolean).join(' · ');
   q('.ts-count').textContent = num(m.n);
   q('.ts-of').textContent = m.goal ? L('من ', 'of ') + num(m.goal) : L('عدّ حر', 'Free count');
-  q('.ts-today').textContent = L('اليوم: ', 'Today: ') + num(m.today) + (m.kind === 'tas' && m.all > m.today ? ' · ' + L('كل الأذكار: ', 'all dhikr: ') + num(m.all) : '');
+  q('.ts-today').textContent = m.daily ? L('كل أذكار اليوم: ', 'All dhikr today: ') + num(Math.max(m.all, m.n)) : L('اليوم: ', 'Today: ') + num(m.today) + (m.kind === 'tas' && m.all > m.today ? ' · ' + L('كل الأذكار: ', 'all dhikr: ') + num(m.all) : '');
   root.classList.toggle('ts-wide', m.goal > 999);
   q('.ts-hint').textContent = m.kind === 'tas' ? L('المس أي مكان للعد · اضغط مطوّلًا للتراجع', 'Tap anywhere to count · hold to take one back') : L('اضغط في أي مكان للتسبيح', 'Tap anywhere to count');
   { const t = q('.ts-title'), k = one() ? 'one' : m.title; if (t.dataset.k !== k) { t.dataset.k = k; if (one()) t.innerHTML = `<div class="ts-two" role="tablist"><button type="button" role="tab" aria-selected="true" class="on">${L('المسبحة', 'Misbaha')}</button><button type="button" role="tab" aria-selected="false" data-ts-adh>${L('الأذكار', 'Adhkar')}</button></div>`; else t.textContent = m.title; } }
