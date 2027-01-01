@@ -50,6 +50,23 @@ for (const t of themes) {
   const accent = contrast(parse(t.accent), card);
   check(accent >= 3.0, `${t.id} accent vs card >= 3.0`, accent.toFixed(2));
 }
+/* ---- 1b. P2 contrast sweep: gold text + ink on every theme (40 + violetstudy shape) ---- */
+sandbox.THEMES = sandbox.window.THEMES; sandbox.PRESETS = new Proxy({}, { get: (t,k) => t[k] || (t[k] = {}) }); /* theme files also use the bare global, as in browser */
+for (const f of ['web/themes-noor.js', 'web/themes-x.js']) vm.runInNewContext(read(f), sandbox);
+const allThemes = Object.values(sandbox.window.THEMES || {});
+check(allThemes.length >= 40, 'contrast sweep themes >= 40', `${allThemes.length} themes`);
+for (const t of allThemes) {
+  const goldText = t.dark ? '#D8BE7E' : '#7e5200'; /* must match applyTheme --gold-text */
+  for (const [name, ground] of [['cardSolid', t.cardSolid], ['bg', t.bg]]) {
+    const r = contrast(parse(goldText), over(parse(ground), parse(t.bg)));
+    check(r >= 4.5, `${t.id} gold-text vs ${name} >= 4.5`, r.toFixed(2));
+  }
+  const inkR = contrast(parse(t.ink), parse(t.cardSolid));
+  check(inkR >= 4.5, `${t.id} ink vs cardSolid >= 4.5`, inkR.toFixed(2));
+}
+check(read('web/app.js').includes("setProperty('--gold-text',t.dark?'#D8BE7E':'#7e5200')"), 'applyTheme sets adaptive --gold-text');
+check(read('web/guidance.css').includes('color:var(--gold-text'), 'guidance eyebrow uses --gold-text');
+check(!/guide-eyebrow\{[^}]*#D8BE7E/.test(read('web/guidance.css')), 'guidance eyebrow has no fixed gold');
 /* dock: white label on the Phase A scrim over a worst-case white scene */
 const scrim = over(parse('rgba(9,15,27,.80)'), parse('#FFFFFF'));
 check(contrast(parse('#FFFFFF'), scrim) >= 4.5, 'dock label white on scrim (worst scene) >= 4.5',
@@ -61,7 +78,7 @@ const videos = (yt.match(/\{"k":/g) || []).length;
 const scholarsSeg = yt.slice(yt.indexOf('Scholars and speakers'));
 const scholars = (scholarsSeg.match(/\{"k":/g) || []).length;
 const speakers = new Set([...scholarsSeg.matchAll(/"s":"([^"]*)"/g)].map(m => m[1])).size;
-check(videos === 266, 'videos = 266', String(videos));
+check(videos === 266, 'videos = 266 (249 + starter-26 17)', String(videos));
 check(scholars === 107, 'scholars items = 107', String(scholars));
 check(speakers === 30, 'speakers = 30', String(speakers));
 

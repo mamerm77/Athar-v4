@@ -177,6 +177,10 @@
         if (visible(snd)) return true; /* SANAD open/listening */
         if (document.querySelector('[data-as-btn][aria-pressed="true"]')) return true; /* mushaf autoscroll */
         if (document.body.classList.contains('fullr') && !document.querySelector('#app .scr')) return true;
+        var pl = document.querySelector('[data-pg-loading]');
+        if (pl && !pl.hidden && visible(pl)) return true; /* P2: never cover a mushaf page still loading */
+        var pimg = document.querySelector('#app [data-pg] img[data-img]');
+        if (pimg && !pimg.naturalWidth) return true; /* printed page not decoded yet */
       } catch (e) {}
       return false;
     }
@@ -234,6 +238,7 @@
         dock = document.createElement('section');
         dock.className = 'guide-dock';
         dock.dataset.guideDock = id;
+        try { dock.dataset.guideRoute = (ax() && ax().cur && ax().cur.r) || ''; } catch (e) {}
         dock.setAttribute('role', 'dialog');
         dock.setAttribute('aria-modal', 'false');
         dock.setAttribute('aria-label', txt(GUIDE[id].title) + ' — ' + (ar() ? 'إرشاد، يظهر مرة واحدة' : 'guidance, shown once'));
@@ -245,6 +250,7 @@
           else if (e.target.closest('[data-guide-next]')) { curStep++; draw(); }
         });
         draw();
+        try { var arc = document.querySelector('#app [data-qt-arc]'); if ((id === 'today' || id === 'prayers') && arc) arc.scrollIntoView({ block: 'center' }); } catch (e) {} /* P2: do not cover lanterns taught */
         return true;
       } catch (e) { dock = null; curId = null; return false; }
     }
@@ -262,7 +268,8 @@
         if (!id || !shouldShow(id)) return;
         var g = guideState();
         if (sessionAutoUsed()) return; /* one guide a visit for everyone, so a new person is not met by one on every page; the rest wait in Settings */
-        if (busy()) return; /* re-queued on next route/visit */
+        if (busy()) { if ((maybeShow._r = (maybeShow._r || 0) + 1) <= 25) timer = setTimeout(maybeShow, 1200); return; } /* P2: re-queue until page decoded / sheet closes */
+        maybeShow._r = 0;
         if ((id === 'today' || id === 'prayers') && nearPrayer()) return;
         if (id === 'today' && state() && !state().coachSeen && !has(state().trk)) return; /* coach tour teaches Today first */
         if (show(id, false)) sessionAutoMark();
