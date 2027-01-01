@@ -6,15 +6,16 @@ const w = s => s.split(' ');
 /* 1 · sections: every page a person can open by itself, in the order people look for it */
 const SECTIONS = [
   ['pray', 'salah', w('prayers tracker qibla timetable reminders mosques nearm salahdua nafl qadasalah sunnahs forbidden daytimes masjid bless sacred hcal place gqmap fajrmap rakah madhab takbir fastcd galerts batt today gtools gapp')],
+  ['exp', 'more', w('explore stories watch khutbah tales kidw gvideo')],
   ['quran', 'quran', w('quran printed mushafs khatmah audio search plan majeed tayiba golden reader khplans qsearch voiceSearch notes playlist gmedia gaudio stream gplayer gkhatmah rhythm qpage fawasil compare readprefs heart qullib gw2q')],
   ['hifz', 'quran', w('recite hifzstudio review recall mistakes srs reciteb hifzcomp coach wordbank learnq atrace trace qalign')],
   ['sci', 'quran', w('mtafsir irab wbw tajweed roots qiraat topics qsci itafsir qsim qpath qlib qcmp qlisten qdrill qmutoon qmushafs qfind qbm')],
   ['hadith', 'more', w('mhadith library openiti heritage hadith inspire glib')],
   ['dhikr', 'dhikr', w('adhkar tasbih athar azkarplus moods names ruqyah rabbana heartdua calm salawat awradplus dualist prayfor nightly flow walk car planner azkarcol gbeads')],
   ['ram', 'more', w('ramadan zakat fasting hajj qada gsadaqa excusedMode fitr ramadanplus halal hconv pause letter')],
-  ['learn', 'more', w('learn kids qaida stories seerah family gkids courses paths watch dawah askq explore lessons newmuslim kidw tales creation')],
+  ['learn', 'more', w('learn kids qaida seerah family gkids courses paths dawah askq lessons newmuslim creation')],
   ['prog', 'more', w('stats goals journal reflect badges habit tinygoal gaps levels history quests grove boards gstats gdash gbadges race reports')],
-  ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy gvideo')],
+  ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy')],
   ['set', 'more', w('settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc pstyle')]];
 /* 2 · detail pages: opened from another page, never listed in More. page: its parent */
 const DETAIL = { salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio', glist: 'gmedia', heard: 'gmedia',

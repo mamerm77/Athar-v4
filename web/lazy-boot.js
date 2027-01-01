@@ -121,6 +121,7 @@
   function loadRest() {
     return REST.reduce(function (p, src) { return p.then(function () { return load(src); }).catch(function () {}); }, Promise.resolve());
   }
+  document.addEventListener('athar:rest', loadRest);
   function openLate(route, params) {
     var n = 0;
     (function tick() {

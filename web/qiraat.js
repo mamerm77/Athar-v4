@@ -421,12 +421,13 @@ function reciterSheet(rc, s0) {
 }
 
 /* ── mutoon ── */
+const BKT = o => window.__AX.BKT(o);
 const MUTOON = [['tuhfa', 1], ['jazariyya', 1], ['shatibiyya', 2], ['durra', 3], ['tayyiba', 4]];
 let CAT = null; const cat = () => CAT || (CAT = J('catalog.json').then(c => { c.byId = {}; c.books.forEach(b => c.byId[b.id] = b); return c; }));
 SCREENS.qmutoon = el => {
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('المتون', 'Mutoon'), L('منظومات التجويد والقراءات، بيتًا بيتًا', 'The poems of tajweed and qiraʾat, line by line'))}<div data-qbody>${loading()}</div>${DRAFT()}</div>`;
   cat().then(C => {
-    $('[data-qbody]', el).innerHTML = MUTOON.map(([id]) => { const b = C.byId[id], m = Q.mt[id] || {}; return `<button type="button" class="card tap" data-goto="qmatn" data-p='{"id":"${id}"}' style="width:100%;text-align:start"><div class="cv-row">${window.ATHAR_COVERS ? window.ATHAR_COVERS.book(b.ar, b.author_ar, b.subject) : ''}<div class="grow"><div class="between"><b>${esc(L(b.ar, b.en))}</b>${m.mem ? `<span class="tag">${L(`حُفظ ${num(Object.keys(m.mem).length)}`, `${Object.keys(m.mem).length} memorised`)}</span>` : ''}</div><div class="note">${esc(L(b.author_ar, b.author_en))} · ${yr(b.died)}${L(' هـ', ' AH')}</div></div></div></button>`; }).join('') + `<p class="note">${L('المتن نفسه من التراث العام. نُقلت الشاطبية مشكولة من مستودع me7me7/shatibiya، والبقية من مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية).', 'The poems are public domain. The vowelled Shatibiyyah is from me7me7/shatibiya; the others are from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial).')}</p>`;
+    $('[data-qbody]', el).innerHTML = '<div class="bkg">' + MUTOON.map(([id]) => { const b = C.byId[id], m = Q.mt[id] || {}; const n = m.mem ? Object.keys(m.mem).length : 0; return BKT({ t: L(b.ar, b.en), by: L(b.author_ar, b.author_en), sub: [yr(b.died) + L(' هـ', ' AH'), n ? L(`حُفظ ${num(n)}`, `${n} memorised`) : ''].filter(Boolean).join(' · '), tone: 'tajweed', tag: n ? L('حُفظ ', '') + num(n) : '', at: `data-goto="qmatn" data-p='{"id":"${id}"}'` }); }).join('') + `</div><p class="note">${L('المتن نفسه من التراث العام. نُقلت الشاطبية مشكولة من مستودع me7me7/shatibiya، والبقية من مدونة OpenITI (رخصة CC BY-NC-SA 4.0 — غير تجارية).', 'The poems are public domain. The vowelled Shatibiyyah is from me7me7/shatibiya; the others are from the OpenITI corpus (CC BY-NC-SA 4.0 — non-commercial).')}</p>`;
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 SCREENS.qmatn = (el, p) => {
@@ -605,7 +606,7 @@ SCREENS.qlib = (el, p) => {
     const show = B.filter(b => f === 'all' || b.subject === f || (f === 'listed' && b.status !== 'saved'));
     $('[data-qbody]', el).innerHTML = `<div class="chips">${[['all', L('الكل', 'All')], ...Object.entries(SUBJ), ['listed', L('مذكور فقط', 'Listed only')]].map(([k, n]) => `<button type="button" class="chip ${k === f ? 'on' : ''}" data-goto="qlib" data-p='{"f":"${k}"}' aria-pressed="${k === f}">${n}</button>`).join('')}</div>
       <p class="note" style="margin-bottom:8px">${L(`${num(B.filter(b => b.status === 'saved').length)} كتابًا في التطبيق، و${num(B.filter(b => b.status !== 'saved').length)} مذكورة بمواضعها`, `${B.filter(b => b.status === 'saved').length} books in the app, ${B.filter(b => b.status !== 'saved').length} listed with where they live`)}</p>
-      ${show.sort((a, b) => (a.died || 9999) - (b.died || 9999)).map(b => `<button type="button" class="li" data-goto="${b.status === 'saved' ? 'qbook' : 'qbinfo'}" data-p='{"id":"${b.id}"}'>${window.ATHAR_COVERS ? window.ATHAR_COVERS.book(b.ar, b.author_ar, b.subject) : ic(b.status === 'saved' ? 'book' : 'flag', 18)}<div class="grow"><b>${esc(L(b.ar, b.en))}</b><div class="note">${[L(b.author_ar, b.author_en), b.died ? yr(b.died) + L(' هـ', ' AH') : '', SUBJ[b.subject] || ''].filter(Boolean).map(esc).join(' · ')}</div></div><span class="flip">${ic('chev', 16)}</span></button>`).join('')}`;
+      <div class="bkg">${show.sort((a, b) => (a.died || 9999) - (b.died || 9999)).map(b => BKT({ t: L(b.ar, b.en), by: L(b.author_ar, b.author_en), sub: [b.died ? yr(b.died) + L(' هـ', ' AH') : '', SUBJ[b.subject] || '', b.status === 'saved' ? '' : L('مذكور فقط', 'Listed only')].filter(Boolean).join(' · '), tone: b.subject, tag: b.status === 'saved' ? '' : L('مذكور', 'Listed'), at: `data-goto="${b.status === 'saved' ? 'qbook' : 'qbinfo'}" data-p='{"id":"${b.id}"}'` })).join('')}</div>`;
   }).catch(e => { $('[data-qbody]', el).innerHTML = fail(e); });
 };
 SCREENS.qbinfo = (el, p) => {

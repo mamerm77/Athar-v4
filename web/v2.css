@@ -507,8 +507,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .gqsplash.out{opacity:0}
 @media (prefers-reduced-motion:reduce){.gqrf,.gqsplash{transition:none}}
 /* ── Golden app shell (cream, brown) ── */
-.gapp{position:fixed;inset:0;overflow-y:auto;background:#f4ecd9;color:#3a2d18;z-index:5}
-.gscr{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 14px calc(110px + env(safe-area-inset-bottom))}
+/* Golden's tools are ordinary pages of ATHAR: its sky behind, its bar below (3.99.48) */
+#app .gq.gapp{background:none;color:var(--ink)}.gapp .gcard{color:#3a2d18}.gapp .gscr>:is(.ggrid2,.gcard,.gstrip){margin-bottom:10px}
+.gscr{max-width:720px;margin:0 auto;padding:0}
 .ghead{display:flex;align-items:center;gap:8px;margin:4px 0 10px}.ghead b{flex:1;text-align:end;font-size:1.25rem;font-family:Amiri,serif;color:#3a2d18}
 .gapp .gico{width:40px;height:40px;border-radius:50%;background:#fbf5e8;border:0;color:#3a2d18;display:inline-grid;place-items:center;box-shadow:0 1px 4px rgba(120,90,20,.12)}
 .gsec{font-weight:800;font-size:1.125rem;margin:18px 2px 8px;font-family:Amiri,serif}

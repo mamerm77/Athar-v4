@@ -141,7 +141,7 @@ function previewMosque(id){ const old=document.getElementById('pv'); old&&old.re
     if('pvtoday' in b.dataset){ (S.pageArt=S.pageArt||{}).today=id; S.art=id; save(); d.remove(); toast(L('سيظهر في شاشة اليوم','Now showing on Today')); render(); } }); }
 function flowWrite(cfg){ try{ localStorage.setItem(FLOW_KEY,JSON.stringify(cfg)); }catch(_){} }
 SCREENS.qada=el=>{ const Q=S.qada=S.qada||{}, hy=+((hp?hp(new Date()):{y:1448}).y)||1448; const yr=el._y||hy-1; const Y=Q[yr]=Q[yr]||{owed:0,done:[]};
-  el.innerHTML=`${gqStyle}<div class="gq gapp" data-root><div class="gscr">${gHead(L('قضاء رمضان','Ramadan make-up'))}
+  el.innerHTML=`${gqStyle}<div class="gq gapp scr"><div class="gscr">${gHead(L('قضاء رمضان','Ramadan make-up'))}
    <div class="gchips scroll">${[hy-3,hy-2,hy-1,hy].map(y=>`<button class="gpill sm ${y===yr?'on':''}" data-qy="${y}">${S.lang==="ar"&&S.arDigits?arN(y):y} ${L("هـ","AH")}</button>`).join('')}</div>
    <div class="gcard"><div class="between"><b>${L('أيام عليّ قضاؤها','Days I owe')}</b><span class="gchips"><button class="gico" data-qo="-1">−</button><b style="min-width:2ch;text-align:center">${num(Y.owed)}</b><button class="gico" data-qo="1">+</button></span></div>
     <p class="gsub" style="margin-top:6px">${Y.owed?L(`قضيت ${num(Y.done.length)} من ${num(Y.owed)}`,`Made up ${Y.done.length} of ${Y.owed}`):L('لا يوجد عليك قضاء لهذا العام.','Nothing to make up for this year.')}</p>

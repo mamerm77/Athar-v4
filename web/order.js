@@ -108,8 +108,7 @@ const calm = () => { const on = !PLAIN[(X.cur || {}).r] && !$('#app .gq,#app .mp
 let t = 0; const sync = () => { t = 0; try { calm(); } catch (e) { console.warn('order: calm', e); } try { strip(); } catch (e) { console.warn('order: strip', e); }
   try { let r; if ((r = document.getElementById('qmjsheet'))) majeed(r); if ((r = document.getElementById('qtsheet'))) tayiba(r); if ((r = $('#app .gq[data-root]'))) golden(r); } catch (e) { console.warn('order: bar', e); }
   const dk = $('#app .mp-dock6'); document.body.classList.toggle('ord-dock', !!dk); document.body.classList.toggle('ord-dockup', !!dk && !dk.closest('.chrome-off'));
-  /* the golden section's inner pages had no way back at the top */
-  const G = ['gapp', 'gqmap', 'gbeads', 'gaudio', 'qada']; if (G.includes((X.cur || {}).r) && !$('#app [data-back]')) { const row = $('#app .gq .ghead'); if (row && row.querySelector(':scope>b')) { const t = row.querySelector(':scope>b'), w = document.createElement('span'); w.className = 'ord-gb'; row.insertBefore(w, t); w.innerHTML = `<button type="button" class="gico" data-back aria-label="${L('رجوع', 'Back')}"><span class="flip">${ic('back', 20)}</span></button>`; w.appendChild(t); } } };
+};
 const ask = () => { if (!t) t = requestAnimationFrame(sync); };
 new MutationObserver(ask).observe(app, { childList: true, subtree: true }); new MutationObserver(ask).observe(document.body, { childList: true });
 setInterval(() => { if (!document.hidden) sync(); }, 600); addEventListener('resize', ask); sync(); window.ATHAR_ORDER = { sync, routes: Object.keys(PN) }; };

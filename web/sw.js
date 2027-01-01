@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v349';
-const RUNTIME_CACHE = 'athar-v4-runtime-v349';
-const WARM_CACHE = 'athar-v4-warm-v349';
+const CACHE_NAME = 'athar-v4-shell-v351';
+const RUNTIME_CACHE = 'athar-v4-runtime-v351';
+const WARM_CACHE = 'athar-v4-warm-v351';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -44,6 +44,7 @@ const CORE_ASSETS = [
   './calm.css',
   './order.js',
   './quran-nav.js',
+  './mushaf-plus.js',
   './hints.js',
   './map.js',
   './unslop.css',
@@ -231,6 +232,7 @@ const WARM_ASSETS = [
   './icons3d/r-galerts.webp',
   './icons3d/r-gallery.webp',
   './icons3d/r-gapp.webp',
+  './icons3d/r-explore.webp',
   './icons3d/r-gaudio.webp',
   './icons3d/r-gbeads.webp',
   './icons3d/r-gdash.webp',

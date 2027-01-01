@@ -379,13 +379,11 @@
    "learn",
    "kids",
    "qaida",
-   "stories",
    "seerah",
    "family",
    "gkids",
    "courses",
    "paths",
-   "watch",
    "dawah",
    "askq"
   ],
@@ -439,6 +437,14 @@
    "today",
    "gtools",
    "gapp"
+  ],
+  "exp": [
+   "explore",
+   "stories",
+   "watch",
+   "khutbah",
+   "tales",
+   "kidw"
   ]
  },
  "controls": [

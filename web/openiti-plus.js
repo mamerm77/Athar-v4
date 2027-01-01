@@ -73,8 +73,8 @@ function parse(raw) { const out = []; let meta = true, pg = '';
     else out.push({ h:0, t, pg }); }
   return out; }
 
-const bookCard = b => { const saved = savedSet.has(b.id);
-  return `<div class="card" style="margin:0 14px 8px"><div class="between" style="align-items:flex-start;gap:8px">
+/* a tile; its details and buttons open under the row */
+const bookCard = b => { const saved = savedSet.has(b.id), CT = CATS.find(c => c[0] === b.cat) || []; return window.__AX.BKT({ t: L(b.ar, b.en), by: L(b.aAr, b.aEn), sub: L(CT[1] || '', CT[2] || ''), ok: saved, tone: TONE[b.cat] || 'other', at: 'data-bkx aria-expanded="false"' }) + `<div class="bkx" hidden><div class="card" style="margin:0 14px 8px"><div class="between" style="align-items:flex-start;gap:8px">
   <button type="button" class="grow" data-oi-open="${esc(b.id)}" style="background:none;border:none;text-align:start;color:inherit;cursor:pointer;min-height:52px">
   <b>${esc(L(b.ar,b.en))}</b><span class="note" style="display:block">${esc(L(b.aAr,b.aEn))} · ${L('ت','d.')} ${num(b.death)} ${L('هـ','AH')} · ${esc((CATS.find(c=>c[0]===b.cat)||[])[L('x','y')==='x'?1:2]||b.cat)}</span>
   <span class="note" style="display:block">${saved ? '✓ ' + L('محفوظ على الجهاز','Saved on device') : L('متاح للتنزيل','Available to download')} · ${mb(b.size)}${b.flags && b.flags.includes('o') ? ' · ' + L('نص OCR غير مصحح','uncorrected OCR') : ''}${b.flags && b.flags.includes('i') ? ' · ' + L('نسخة غير مكتملة','incomplete version') : ''}</span></button>
@@ -84,7 +84,8 @@ const bookCard = b => { const saved = savedSet.has(b.id);
   ${saved ? `<button type="button" class="btn s2 sm" data-oi-del="${esc(b.id)}" style="min-height:48px">${L('احذف من الجهاز','Remove')}</button>`
           : `<button type="button" class="btn s2 sm" data-oi-dl="${esc(b.id)}" style="min-height:48px">${L('نزّل','Download')} · ${mb(b.size)}</button>`}
   <span class="note" data-oi-prog="${esc(b.id)}"></span></div>
-  <p class="note" style="margin:6px 0 0">${rights(b)}</p></div>`; };
+  <p class="note" style="margin:6px 0 0">${rights(b)}</p></div></div>`; };
+const TONE = { hadith: 'hadith', tafsir: 'tafsir', fiqh: 'adad', seerah: 'adab', history: 'tabaqat', tazkiya: 'tawjih', aqida: 'waqf', adhkar: 'tajweed', usul: 'rasm', quran: 'qiraat' };
 
 SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث','Heritage Library'), L('كل الكتب متاحة · OpenITI · مجانًا','All books available · OpenITI · free'))}
@@ -102,7 +103,7 @@ SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60
     let rows = ALL.filter(b => (cat==='all' || (cat==='featured' ? coreIds.has(b.id) : cat==='saved' ? savedSet.has(b.id) : cat==='fav' ? st.fav.includes(b.id) : b.cat===cat))
       && (!n || n.split(' ').every(t => (b._s || (b._s = norm([b.ar,b.en,b.aAr,b.aEn,b.cat,b.id].join(' ')))).includes(t))));
     const total = rows.length, page = rows.slice(0, limit);
-    list.innerHTML = (page.length ? page.map(bookCard).join('') : `<p class="note" style="margin:16px">${L('لا نتائج','No results')}</p>`)
+    list.innerHTML = (page.length ? '<div class="bkg" style="margin:0 14px 14px">' + page.map(bookCard).join('') + '</div>' : `<p class="note" style="margin:16px">${L('لا نتائج','No results')}</p>`)
       + (total > limit ? `<div style="margin:12px 14px"><button type="button" class="btn s2" data-oi-more style="min-height:52px;width:100%">${L('عرض المزيد','Show more')} · ${num(limit)} / ${num(total)}</button></div>` : '')
       + (total ? `<p class="note" style="margin:8px 16px">${num(total)} ${L('كتابًا','books')}</p>` : '');
     const sc = el.querySelector('[data-oi-savedcount]'); if (sc) sc.textContent = num(savedSet.size) + ' ' + L('محفوظ','saved') + ' · ' + num(dlLeft()) + '/' + num(DL_MAX) + ' ' + L('تنزيل متبقٍّ اليوم','downloads left today'); };

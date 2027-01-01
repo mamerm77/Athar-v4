@@ -18,9 +18,9 @@ SCREENS.mhadith = el => {
   ${grid([['sunnahs', L('السنن', 'Sunnahs')], ['galerts', L('حديث اليوم', 'Daily hadith')], ['moods', L('أدعية حسب الحال', 'Du‘as by situation')], ['adhkar', L('الأذكار', 'Adhkar')], ['seerah', L('السيرة', 'Seerah')], ['library', L('المكتبة كاملة', 'Whole library')]])}
   <div data-hc></div>${head(L('كتب الحديث', 'Hadith books'))}<div data-hb class="note">${L('جارٍ التحميل…', 'Loading…')}</div>${other('mhadith')}</div>`;
   const B = el.querySelector('[data-hb]');
-  X.libIdx().then(I => { if (!B.isConnected) return; B.className = 'hb-g'; const at = X.S.hdAt, ab = at && I.hd[at.col], as = ab && ab.secs.find(x => x[0] === at.sid), hc = el.querySelector('[data-hc]');
+  X.libIdx().then(I => { if (!B.isConnected) return; B.className = 'bkg'; const at = X.S.hdAt, ab = at && I.hd[at.col], as = ab && ab.secs.find(x => x[0] === at.sid), hc = el.querySelector('[data-hc]');
     if (as && hc) hc.innerHTML = `<button type="button" class="card tap hb-c" data-goto="library" data-p='${JSON.stringify({ col: at.col, sid: at.sid, at: at.at })}'>${window.ATHAR_COVERS ? window.ATHAR_COVERS.book(ab.ar, '', 'hadith') : ''}<span class="grow"><small>${L('تابع القراءة', 'Continue reading')}</small><b>${esc(L(ab.ar, ab.en))}</b><small>${esc(L('الحديث ' + num(at.n), as[1] + ' · hadith ' + at.n))}</small></span></button>`;
-    B.innerHTML = X.HD_ORDER.map(k => { const c = I.hd[k]; return `<button type="button" class="card tap" style="text-align:start;margin:0" data-goto="library" data-p='{"col":"${k}"}'>${window.ATHAR_COVERS ? window.ATHAR_COVERS.book(c.ar, '', 'hadith') : ''}<b style="display:block">${esc(L(c.ar, c.en))}</b><span class="note">${num(c.n)} ${L('حديثًا', 'hadith')}</span></button>`; }).join(''); })
+    B.innerHTML = X.HD_ORDER.map(k => { const c = I.hd[k]; return X.BKT({ t: L(c.ar, c.en), sub: num(c.n) + ' ' + L('حديثًا', 'hadith'), tone: 'hadith', at: `data-goto="library" data-p='{"col":"${k}"}'` }); }).join(''); })
     .catch(() => { B.innerHTML = `<button type="button" class="chip" data-goto="library">${L('تعذّر التحميل. افتح المكتبة', 'Could not load. Open the library')}</button>`; }); };
 const old = SCREENS.hadith; SCREENS.hadith = (el, p = {}) => (p && (p.col || p.tab) ? old : SCREENS.mhadith)(el, p);
 const c = X.cur; if (c && /^(mtafsir|mhadith|hadith)$/.test(c.r)) X.render();

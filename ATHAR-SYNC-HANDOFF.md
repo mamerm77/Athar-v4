@@ -323,3 +323,11 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - **For Antigravity**: please review and merge with your usual sync (Moh asked for it to be sent to you). If you're mid-brief on `web/qiraat.js`, merge this first or tell Moh. No Vercel deploy: Moh approves deploys himself.
 
 .
+## 3.99.48 (v351, build 271): one reader for every mushaf of pages, book tiles, Explore
+- `covers.js`: `ATHAR_COVERS.tile()` is the one book tile (`.bk` in `.bkg`, four per row under 600 px); `data-bkx` opens the old details card under the row. `poster()` gives the lessons' cards (`.yh`/`.yc`) to stories, collections and games.
+- `printed` takes more copies: `gold`, `goldw`, `tajweed`, `shubah`, `warsh2`, `pdf:<id>` (`xMeta`, `xPrint`, `gqCopyFor`, `openGoldCopy`). Their page, page bookmarks and notes stay in `S.gq.copies`. `goldenr` redirects there; only the two text copies (`h1985`, `h2017`) still use the old reader (`old:1`). A PDF moves the shared reading place only after "This page is al-Fatihah" sets `pdfm.off`.
+- `mushaf-plus.js`: scrolling strip (also used by auto-scroll, so pages follow with no gap), translation or tafsir under pages, large text, notes, khatmah, page repeat, Golden look.
+- Golden's tab bar is gone; its tools are ordinary pages (`gHead` = `title`). Sidebar entries moved to the app's own groups.
+- `map.js` section `exp`; `khutbah` page; `r-explore`, `khutbah`/`explore` objects are original drawings. Ledger: stories and watch moved from learn to exp at the owner's request.
+- Speed: `pageVerses` indexed once; surah rows built once; the surah behind the Majeed index rests while it is open.
+- 3.99.47 (playlists) is a separate branch, not in this one.
