@@ -110,7 +110,9 @@ const reg = i => { BYK.set(i.k, i); return i; }, sr = x => ({ k: x[0], t: L(...x
 const API = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? 'https://athar-v4-main.vercel.app' : '';
 /* YouTube's older pictures are 4:3 with black bands: the bands are pushed outside the card */
 document.addEventListener('load', e => { const m = e.target; if (m.tagName === 'IMG' && 'ytp' in m.dataset && m.naturalHeight / m.naturalWidth > .7) m.classList.add('hq'); }, true);
-const own = k => (window.ATHAR_VART || {})[k];
+/* the 17 of 3.99.57 use pictures the app already has, so they are never black without a connection or in the Android app */
+const V57 = {"pl:PL2hoGhz2jBSoDujIR7wYVwDBr71E7zhPN": "quranstand", "pl:PL7PzPXcv-qizvZmIDcJm3NFjbRda6WK7P": "scale", "pl:PLUh1Rr7X1uT7vwPvzP_Y0cBPqgk8jNwKl": "palm", "yt:IWQ7iceVGes": "arches", "yt:5R0Hq4trzAI": "stand", "yt:3Kw-V1_-o38": "moon", "pl:PL1ABUur57Rl4RCYFuVA5upV2x_QHBoZgZ": "rose", "pl:PLmeZZmICk2QeU-zAiHTywjxoL5PidmDfB": "rug", "pl:PLAEA99D24CA2F9A8F": "medina", "pl:PLSSxr3Rf2_X2oKwiy4UhzIdj4ACzB6dee": "tents", "pl:PLs-QYOYqew74Y4aXNGMkHktpXXnZUf_8Q": "stars", "pl:PLQ02IYL5pmhHhA6ZoXuLLf49ozb4pHxpr": "valley", "yt:PyWPFZlNa-E": "kwell", "yt:1-nA03s8a44": "ark", "yt:F9Q6d54VX0Y": "crescent", "yt:v7ORZ_epqZk": "seed", "yt:70XfM1Pdqig": "kwhale"};
+const own = k => (window.ATHAR_VART || {})[k] || V57[k];
 const pic = k => own(k) ? `<img src="art/vid/${own(k)}.webp" alt="" loading="lazy" decoding="async">` : /^(yt|pl):/.test(k) ? [''].map(c => `<img ${c}src="${API}/api/yt?k=${encodeURIComponent(k)}&img=1&v=2" alt="" loading="lazy" decoding="async" data-ytp>`).join('') : '';
 document.addEventListener('error', e => { if (e.target.matches && e.target.matches('img[data-ytp]')) e.target.remove(); }, true);
 /* a big picture card; several stand in a shelf that slides sideways, and one can lead the page */

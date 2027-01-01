@@ -5,7 +5,7 @@ Claude, Antigravity and Muse all change this repository. The owner is Mohamed. R
 ## Joining work
 1. Start from the newest `main`: `git fetch origin && git switch -c <tool>/<topic> origin/main`. Names: `claude/...`, `antigravity/...`, `muse/...`.
 2. Before you push to `main`, fetch again. If `main` moved, merge it into your branch, keep both sides, and test again. Never force-push `main` and never copy an older whole file over a newer one.
-3. Take the version number last, right before the push: one higher than `main` has at that moment, in `web/app.js` (APP_VER, APP_CACHE, APP_BUILD), `web/sw.js` (three cache names) and `mobile/android/app/build.gradle`.
+3. Take the version number last, right before the push: `git fetch && node tools/join-check.mjs --fix` sets it, one higher than `main`, in `web/app.js`, `web/sw.js` and the Android `build.gradle`. Do not type it by hand.
 4. Run `node tools/join-check.mjs`, then the four gates: `no-loss-gate`, `architecture-gates`, `phase-a-gates`, `standard-scale-gates` (all `node tools/<name>.mjs`).
 5. Add a short section at the top of `ATHAR-SYNC-HANDOFF.md`: what changed, which files, what is not done.
 6. Publishing on the live site needs the owner's clear yes for that version. Publish only the newest `main`.
