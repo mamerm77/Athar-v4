@@ -1,7 +1,7 @@
 ﻿# ATHAR Sync Handoff
 
 ## 3.99.46 / v349 / 269: listening, step 6 (insights), and no nature sound under recitation
-- Branch `claude/316-insights`, on top of `claude/315-reciters`. Not merged, not deployed.
+- Branch `claude/316-insights`, on top of `claude/315-reciters`. Merged to `main` and released 2027-01-01.
 - New file `web/listen-log.js` (`window.ATHAR_HEARD`), page `#heard` (child of `#gmedia`). **Off until the person turns it on.**
 - Its own IndexedDB store `athar-heard` (`days`, `kv`). Never in `S`, `ATHAR_MAP.STORES` or the backup, and never sent. Keep it that way.
 - A player is counted when its audio element has `_heard()` returning `{s,v,n,rec,ctx}`: the main engine, the stream, Majeed, Tayiba, and the qira'at player (time and surah only). Practice clips (Hifz Studio, word by word) are not counted.
@@ -10,7 +10,7 @@
 - Urdu and Indonesian strings are drafts.
 
 ## 3.99.45 / v348 / 268: listening, step 5 (reciter pages)
-- Branch `claude/315-reciters`. Not merged, not deployed.
+- Branch `claude/315-reciters`. Merged to `main` with 3.99.46, released 2027-01-01.
 - New file `web/reciters.js` (`window.ATHAR_RECS`): `#gaudio` is the list of all 46 recitations (search, filters, favourites), `#greciter` the page of one (continue, shuffle, 114 surahs, downloads). `chunk-golden.js` only delegates. Both routes left the `FULL` set, so the app's own bar shows.
 - Playing a reciter here no longer changes the app's reciter; "Use in the whole app" does.
 - New saved key `S.recAt[reciter] = {s,v,ct,at}`, written in `mpSaveAt`, cleared with the listening history.
