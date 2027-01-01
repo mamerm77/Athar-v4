@@ -130,6 +130,7 @@ SCREENS.glist=(el,p={})=>{ if(!(D&&D.length)||!window.ATHAR_LISTS){ el.innerHTML
 SCREENS.gmedia=el=>gdWait(el,X=>{
   el.innerHTML=`<div class="scr lhm">${title(L('الاستماع','Listening'),'')}
    ${window.ATHAR_HOME?window.ATHAR_HOME.home():''}
+   ${window.ATHAR_RECS?window.ATHAR_RECS.shelf():''}
    ${window.ATHAR_LISTS?window.ATHAR_LISTS.section():''}
    <div class="eyebrow" style="margin:16px 4px 8px">${L('المزيد من الاستماع','More listening')}</div>
    <button type="button" class="btn s2 w" data-lt-sleep style="margin-bottom:8px">${L('مؤقت النوم','Sleep timer')}</button>
@@ -491,29 +492,8 @@ SCREENS.gqmap=el=>{ const q=S.loc?Math.round(qiblaDeg()):0; let z=16;
     list=l; draw(); if(gn){ gn.dataset.nearState='ok'; gn.textContent=L(`${num(l.length)} مسجدًا قريبًا · OpenStreetMap`,'{n} mosques nearby · OpenStreetMap').replace('{n}',l.length); }
     if(gml){ gml.dataset.nearState='ok'; gml.innerHTML=`<div class="note" style="padding:4px 0 8px">${L(`${num(l.length)} مسجدًا قريبًا · OpenStreetMap`,'{n} mosques nearby · OpenStreetMap').replace('{n}',l.length)}</div>`+l.slice(0,15).map(m=>`<div class="set-row" style="cursor:default"><span class="gicon sm">${ic('mosque',16)}</span><span class="grow"><b>${esc(m.name)}</b><span class="note">${num(m.km.toFixed(1))} ${L('كم','km')}</span></span><a class="gico" href="https://www.openstreetmap.org/directions?to=${m.lat},${m.lon}" target="_blank" rel="noopener" aria-label="${L('الاتجاهات','Directions')}">${ic('compass',16)}</a></div>`).join(''); } });
   el.onclick=e=>{ const b=e.target.closest('[data-gz]'); if(b){ z=Math.max(12,Math.min(18,z+(+b.dataset.gz))); draw(); } }; };
-SCREENS.gaudio=(el,p)=>{ const fav=S.gfav=S.gfav||[S.reciter];
-  const row=r=>`<button class="set-row" data-goto="greciter" data-p='{"r":"${r[0]}"}'>${recAvatar(r[0],40)}<span class="grow"><b>${esc(rtl()?r[2]:r[1])}</b></span><span class="flip">${ic('chev',16)}</span></button>`;
-  el.innerHTML=`${gqStyle}<div class="gq gapp" data-root><div class="gscr">${gHead(L('مكتبة الوسائط الخاصة بي','My media library'))}
-   <input class="field" data-gs placeholder="${L('ابحث في المكتبة الصوتية','Search the audio library')}">
-   <button type="button" class="btn s2 w" data-goto="stream" style="margin:8px 0;min-height:44px">${L('بث التلاوة','Recitation Stream')}</button>
-   <div class="gsec">${L('القرّاء المفضّلون لديّ','My favourite reciters')}</div><div class="gcard" style="padding:4px 12px">${RECITERS.filter(r=>fav.includes(r[0])).map(row).join('')||`<p class="note">${L('لا يوجد بعد.','None yet.')}</p>`}</div>
-   <div class="gsec">${L('كل التلاوات','All recitations')} · ${num(RECITERS.length)}</div><div class="gcard" style="padding:4px 12px" data-gl>${RECITERS.map(row).join('')}</div></div>${gTabBar('gaudio')}</div>`;
-  $('[data-gs]',el).oninput=e=>{ const q=e.target.value.trim().toLowerCase(); $('[data-gl]',el).innerHTML=RECITERS.filter(r=>!q||(r[1]+' '+r[2]).toLowerCase().includes(q)).map(row).join(''); }; };
-async function surahCached(rec,s){ const r=validReciter(rec); if((S.audioDl[r]||{})[s]) return true; try{ const c=await caches.open(AUD); return !!(await c.match(ayahURL(s,1,r))) && !!(await c.match(ayahURL(s,D[s-1][4].length,r))); }catch(e){ return false; } }
-async function surahDownload(rec,s,onp){ return audioDownload(s,(v,n)=>onp&&onp(v/n),rec); }
-SCREENS.greciter=(el,p)=>{ const r=RECITERS.find(x=>x[0]===p.r)||RECITERS[0], fav=S.gfav=S.gfav||[]; let dlAll=false;
-  el.innerHTML=`${gqStyle}<div class="gq gapp" data-root><div class="gscr"><div class="ghead"><button class="gico" data-gfav aria-pressed="${fav.includes(r[0])}">${fav.includes(r[0])?'★':'☆'}</button><span style="display:flex;align-items:center;gap:8px">${recAvatar(r[0],34)}<b style="margin:0">${esc(rtl()?r[2]:r[1])}</b></span><button class="gico" data-goto="gaudio"><span class="flip">${ic('back',16)}</span></button></div>
-   <div class="gchips" style="justify-content:center;margin:10px 0"><button class="gpill on" data-gplay="1">${ic('play',14)} ${L('تشغيل','Play')}</button><button class="gpill" data-gshuf>${L('عشوائي','Shuffle')}</button><button class="gpill" data-gdef>${S.reciter===r[0]?'✓ '+L('القارئ الافتراضي','Default reciter'):L('اجعله الافتراضي','Make default')}</button></div>
-   <div class="between gsec"><span>${L('قائمة السور','Surahs')}</span><button class="gpill sm" data-gdl>${ic('download',13)} ${L('تحميل الكل','Download all')}</button></div>
-   <div class="gcard" style="padding:2px 10px">${D.map((x,i)=>`<div class="set-row gsur" data-s="${i+1}"><button class="gico" data-gps="${i+1}" aria-label="${L('تشغيل','Play')}">${ic('play',14)}</button><span class="grow"><b>${num(i+1)}. ${esc(rtl()?x[0]:x[1])}</b></span><button class="gico" data-gds="${i+1}" aria-label="${L('تحميل','Download')}">${ic('download',14)}</button></div>`).join('')}</div></div>${gTabBar('gaudio')}</div>`;
-  const mark=async s=>{ const b=$(`[data-gds="${s}"]`,el); if(b&&await surahCached(r[0],s)){ b.innerHTML=ic('check',14); b.disabled=true; } };
-  if(window.caches) for(let s=1;s<=114;s++) mark(s);
-  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
-    if('gfav' in b.dataset){ const i=fav.indexOf(r[0]); i<0?fav.push(r[0]):fav.splice(i,1); save(); return render(); }
-    if('gdef' in b.dataset){ S.reciter=r[0]; save(); return render(); }
-    if(b.dataset.gps||b.dataset.gplay||'gshuf' in b.dataset){ const s=b.dataset.gps?+b.dataset.gps:'gshuf' in b.dataset?1+Math.floor(Math.random()*114):1; S.reciter=r[0]; save(); go('reader',{s,play:1}); return; }
-    if(b.dataset.gds){ const s=+b.dataset.gds; if(JOBS[validReciter(r[0])+s]){ JOBS[validReciter(r[0])+s].stop=true; return; } b.disabled=true; try{ await surahDownload(r[0],s,f=>{ b.textContent=num(Math.round(f*100))+'%'; }); b.innerHTML=ic('check',14); }catch(x){ b.disabled=false; b.innerHTML=ic('download',14); if(!(x&&(x.name==='AbortError'||x.message==='stopped'))){ toast(PLAT()==='web'?L('التحميل يعمل في تطبيق أثر المثبّت.','Downloads work in the installed ATHAR app.'):T('err')); } } return; }
-    if('gdl' in b.dataset){ if(dlAll){ dlAll=false; b.innerHTML=`${ic('download',13)} ${L('تحميل الكل','Download all')}`; return; } dlAll=true; b.textContent=L('إلغاء','Cancel');
-      for(let s=1;s<=114&&dlAll&&el.isConnected;s++){ const x=$(`[data-gds="${s}"]`,el); if(x&&!x.disabled) x.click(); while(x&&!x.disabled===false&&x.textContent.endsWith('%')&&dlAll) await new Promise(r=>setTimeout(r,300)); await new Promise(r=>setTimeout(r,50)); } } }; };
+/* the list of voices and the page of each live in reciters.js */
+SCREENS.gaudio=(el,p={})=>{ if(window.ATHAR_RECS&&D&&D.length) return window.ATHAR_RECS.library(el,p); el.innerHTML=`<div class="scr">${title(L('القرّاء','Reciters'),'')}<div class="card note">${T('loading')}</div></div>`; ensureQuran().then(()=>{ if(cur.r==='gaudio'&&window.ATHAR_RECS) render(); }).catch(()=>_dataFail(el,()=>render())); };
+SCREENS.greciter=(el,p={})=>{ if(window.ATHAR_RECS&&D&&D.length) return window.ATHAR_RECS.page(el,p); el.innerHTML=`<div class="scr">${title(L('القارئ','Reciter'),'')}<div class="card note">${T('loading')}</div></div>`; ensureQuran().then(()=>{ if(cur.r==='greciter'&&window.ATHAR_RECS) render(); }).catch(()=>_dataFail(el,()=>render())); };
 window.ATHAR_PDFGET=pdfGet;
 })();}
