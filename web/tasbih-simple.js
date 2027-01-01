@@ -847,7 +847,8 @@ const run = () => { queued = false;
   const scr = document.querySelector('#app>.scr,#app>.gapp'); if (!scr) return;
   if (on) { if (!scr.dataset.ts) transform(scr); } else door(scr);
 };
-new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
+/* the merged pages turn full screen before the first picture is drawn, so the page underneath is never seen */
+new MutationObserver(() => { if (one() && !plain) { const p = document.querySelector('#app>.scr'); if (p && !p.dataset.ts && p.classList.contains('dh')) return run(); } if (!queued) { queued = true; requestAnimationFrame(run); } })
   .observe(document.getElementById('app'), { childList: true, subtree: true });
 run();
 window.ATHAR_GLYPH = glyphFor;
