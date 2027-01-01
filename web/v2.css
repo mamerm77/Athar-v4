@@ -1411,3 +1411,5 @@ body.nomotion #pmenu,body.nomotion #pmenu *{transition:none!important}@media(pre
 .hub-b{font-size:1.5rem;margin:30px 4px 0;padding-top:16px;border-top:1px solid var(--line)}[data-big] .pt>span:last-child{line-height:1.3}
 
 .brand-em{display:block;width:8.25rem;height:8.25rem;margin:0 auto 1rem;filter:drop-shadow(0 8px 16px rgba(4,8,24,.28))}
+.scene.pho{background:var(--sky-hor)}.scene.pho .skyg{background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 40%,var(--sky-hor) 66%)}.scene.pho .phim{position:absolute;inset:44% 0 0;z-index:2;background-size:cover;background-position:50% 30%;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+#bgscene .scene.pho .phim{opacity:.24}

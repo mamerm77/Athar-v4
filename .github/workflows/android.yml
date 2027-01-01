@@ -116,3 +116,22 @@ jobs:
           disk-size: 8G
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: adb install -g ATHAR-*-test.apk && ONLYPDF=${{ contains(github.event.head_commit.message, '[pdf]') && '1' || '' }} node mobile/test/deep.js
+  # Puts the checked app on a public Release, so one fixed link always gives the newest: releases/latest/download/Athar-Tayyib.apk
+  # Only when the owner has said yes: the commit message holds [release].
+  release:
+    needs: [build, check]
+    if: contains(github.event.head_commit.message, '[release]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ATHAR-Android }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -oP 'versionName "\K[^"]+' mobile/android/app/build.gradle)
+          mv ATHAR-*-test.apk Athar-Tayyib.apk && sha256sum Athar-Tayyib.apk
+          printf '%s\n' 'نسخة تجريبية من تطبيق أثر طيّب لهواتف أندرويد. نزّل الملف Athar-Tayyib.apk وافتحه على هاتفك.' '' 'قبل تثبيت نسخة أحدث قد تحتاج إلى حذف هذه النسخة أولًا. احفظ نسخة احتياطية من الإعدادات قبل الحذف.' '' 'Test version of Athar Tayyib for Android phones. Download Athar-Tayyib.apk and open it on your phone. Before a newer version you may have to uninstall this one: save a backup from Settings first.' > notes.md
+          if gh release view "android-$V" >/dev/null 2>&1; then gh release upload "android-$V" Athar-Tayyib.apk --clobber; else gh release create "android-$V" Athar-Tayyib.apk --target "$GITHUB_SHA" --latest --title "أثر طيّب · Athar Tayyib $V (Android)" --notes-file notes.md; fi
