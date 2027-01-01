@@ -262,9 +262,6 @@ body:not(.fullr) #app .yc span{font-size:var(--fs-meta)!important}
 body:not(.fullr) #app h3{font-size:var(--fs-h2)!important;font-weight:600!important;line-height:1.5}
 body:not(.fullr) #app :is(.uae-m,.uae-btn,.pt-next,.pt-cur){font-size:var(--fs-body)!important}
 body:not(.fullr) #app :is(.uae-cov span,.qnv-st,figcaption,.ut-dow){font-size:var(--fs-meta)!important}
-body:not(.fullr) #app .shf-p>span:first-child{font-size:var(--fs-title)!important;font-weight:600}
-body:not(.fullr) #app .shf-p span{font-size:var(--fs-title)!important;font-weight:600}
-body:not(.fullr) #app .shf-p :is(.qnv-st,.shf-v){font-size:var(--fs-meta)!important;font-weight:400}
 body:not(.fullr) #app .mq-poster figcaption>div:last-child{font-size:var(--fs-meta)!important}
 
 /* Auto-scroll control beside الفهرس/Index + chrome auto-hide (2026-12-31) */
@@ -304,6 +301,7 @@ body.as-hide #qtsheet footer.qtplayer,body.as-hide #qtsheet .qtpill{transform:tr
 #app :is(.tkeys.sheetk,.shf){display:grid!important;
   grid-template-columns:repeat(3,minmax(0,120px))!important;
   gap:12px!important;justify-content:center}
+#app .shf.shf{grid-template-columns:repeat(4,minmax(0,120px))!important;gap:8px!important}
 @media(min-width:360px){#app :is(.tkeys.sheetk,.shf){
   grid-template-columns:repeat(4,minmax(0,120px))!important}}
 @media(min-width:700px){#app :is(.tkeys.sheetk,.shf){

@@ -1,5 +1,13 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.61 / v364 / 284: Mushaf preview fix, 4 per row (Arwa approved)
+
+- Mushaf tiles now show the real first-page/cover image filling the whole button (`object-fit: cover`), with a simple dark background, no big background card, and no eye icon anywhere.
+- Badge shows 📖 Open/مفتوح when downloaded/ready and 🔒 Closed/مغلق when not (not-downloaded desaturated at `saturate(.55)`), with name + existing status/size on a small bottom gradient strip.
+- Grid is 4 per row on phones (320/390), 6 on iPad, 8 on desktop, shared across the All-mushafs grid and the downloaded shelf on the Qur'an page. Tapping the tile (`data-m-open` / `data-qm`, recorded as replacements for `data-m-look` / `data-qm-look` in the no-loss ledger) opens the existing first-pages preview sheet unchanged; order New Madinah → Green Hafs → Warsh and all counts preserved.
+- Files: `web/covers.js`, `web/order.css`, `web/phase-e.css`, `web/quiet.css`, `web/quran-nav.js`, `web/stress-fixes.js`, `web/tasbih-center.js`, `docs/architecture/ledger-2026-12-31.json`, `web/app.js`, `web/sw.js`, `mobile/android/app/build.gradle`, this handoff. No `sanad-*` file; SANAD exactly unchanged.
+- Not done: real-device (Android/iPhone) proof is owed (headless Playwright only so far).
+
 ## 3.99.60 / v363 / 283: Qur'an page hub, both entries (Arwa approved)
 
 - Qur'an page is now a general hub of 12 collections only (full-bleed ATHAR artwork tiles, name on the artwork, columns 3/4/6/8): Standard Mushaf, Mushaf Editions, Text & Translation, Library, Listening, Download Mushafs, Khatmah, Repetition & Hifz, Noorani Qaida, Kids, Tafsir & I'rab, Qira'at. No surah list or text directly under Qur'an.
