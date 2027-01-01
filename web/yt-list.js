@@ -143,6 +143,26 @@ window.ATHAR_YT = [
 {"k":"yt:RyHsrGS5mFo","t":"سورة الهمزة مكررة للأطفال","by":"mohand","c":"kidsq"},
 {"k":"yt:xh71q5gHQtc","t":"القاعدة النورانية على جزء عم، صفحة 16","by":"عبد الله الجهني","c":"kidsq"}
 ];
+/* Starter 26 (owner approved 2027-01-01): official-channel playlists/singles and exact kids episode whitelists only; scholar spot-check pending (review_status), never certified. Kids eps play one by one after the grown-up gate; no open channel, search, comments or autoplay-next. */
+window.ATHAR_YT.push(
+{"k":"pl:PL2hoGhz2jBSoDujIR7wYVwDBr71E7zhPN","t":"اخترنا لك: 60 تلاوة مميزة","by":"مشاري راشد العفاسي","c":"recite","n":60,"review_status":"pending"},
+{"k":"pl:PL7PzPXcv-qizvZmIDcJm3NFjbRda6WK7P","t":"الوعد الحق","by":"عمر عبد الكافي","c":"talks","n":19,"review_status":"pending"},
+{"k":"pl:PLUh1Rr7X1uT7vwPvzP_Y0cBPqgk8jNwKl","t":"الباقيات الصالحات","by":"صالح المغامسي","c":"talks","rev":1,"n":165,"review_status":"pending"},
+{"k":"yt:IWQ7iceVGes","t":"صلاة المغرب من المسجد الحرام","by":"قناة القران الكريم · ماهر المعيقلي","c":"recite","review_status":"pending"},
+{"k":"yt:5R0Hq4trzAI","t":"سورة غافر كاملة","by":"إسلام صبحي","c":"recite","review_status":"pending"},
+{"k":"yt:3Kw-V1_-o38","t":"سورة القمر مترجمة","by":"إسلام صبحي","c":"recite","review_status":"pending"},
+{"k":"pl:PL1ABUur57Rl4RCYFuVA5upV2x_QHBoZgZ","t":"Unnamed: Women of the Qur’an (بالإنجليزية)","by":"Jannah Institute · Haifaa Younis","c":"talks","rev":1,"n":32,"review_status":"pending"},
+{"k":"pl:PLmeZZmICk2QeU-zAiHTywjxoL5PidmDfB","t":"Questions about Salah / Prayer (بالإنجليزية)","by":"assimalhakeem","c":"talks","n":33,"review_status":"pending"},
+{"k":"pl:PLAEA99D24CA2F9A8F","t":"Seerah of Prophet Muhammed ﷺ (بالإنجليزية)","by":"Yasir Qadhi","c":"seerah","n":104,"review_status":"pending"},
+{"k":"pl:PLSSxr3Rf2_X2oKwiy4UhzIdj4ACzB6dee","t":"السيرة النبوية","by":"أحمد عامر","c":"seerah","rev":1,"n":26,"review_status":"pending"},
+{"k":"pl:PLs-QYOYqew74Y4aXNGMkHktpXXnZUf_8Q","t":"Getting to Know the Companions (بالإنجليزية)","by":"Mufti Menk","c":"seerah","n":17,"review_status":"pending"},
+{"k":"pl:PLQ02IYL5pmhHhA6ZoXuLLf49ozb4pHxpr","t":"The Salahuddin Generation (بالإنجليزية)","by":"Yaqeen Institute","c":"seerah","n":13,"review_status":"pending"},
+{"k":"yt:PyWPFZlNa-E","t":"Luqmay: Prophet Yusuf, Part 1 (بالإنجليزية)","by":"Luqmay","c":"kids","eps":[["PyWPFZlNa-E","Prophet Yusuf (as) — Part 1"],["RCWWTUyi4eQ","Prophet Yusuf (as) — Part 2"],["pbpCyBL4N3E","Prophet Dhul Kifl (as)"],["q1iEYaO7PtE","Prophet Isa and Maryam"]],"review_status":"pending"},
+{"k":"yt:1-nA03s8a44","t":"Zaky Storytime: Prophet Adam (بالإنجليزية)","by":"One4Kids · Zaky","c":"kids","eps":[["1-nA03s8a44","The Story of Prophet Adam (as) with Zaky"],["LGCm2IPlIsU","The Story of Prophet Nuh (as) with Zaky"],["U7af2isLy0E","Storytime 2 — Prophet Ibrahim (as) with Zaky"],["c2I-MdrBkUY","The Story of Prophet Yunus (as) with Zaky"],["6EXrjclUOEQ","Zaky’s 25 Prophets Song (no music)"]],"review_status":"pending"},
+{"k":"yt:F9Q6d54VX0Y","t":"Omar & Hana: No Instruments (بالإنجليزية)","by":"Omar & Hana","c":"kids","eps":[["F9Q6d54VX0Y","[No Instruments] Let’s Go to the Masjid"],["eP6BeP-UP20","[No Instruments] Assalamu Alaikum with Zaky"],["Eq42Zky7f0U","[No Instruments] Alhamdulillah"],["sxm6EollTvk","[No Instruments] Dua Before Sleeping"],["nwag7J_8lGo","[No Instruments] The Virtues of Salah"],["csWevAy7Oqc","[No Instruments] The Quran Is Our Friend"]],"review_status":"pending"},
+{"k":"yt:v7ORZ_epqZk","t":"Dada and Me: Voice Only (بالإنجليزية)","by":"Zain Bhikha Kids","c":"kids","eps":[["v7ORZ_epqZk","The Wild (Voice Only)"],["5bCqAit0fYM","The Body Song (Voice Only)"],["_cappeT2Ef8","The Salaah Song (Voice Only)"],["1wLgsecW0O4","The Anger Song (Voice Only)"],["8nL1KVf45HU","The Cleanliness Song (Voice Only)"],["0e1_Cw5PjeE","The Caring and Consideration Song (Voice Only)"]],"review_status":"pending"},
+{"k":"yt:70XfM1Pdqig","t":"بيوت منورة: قصص الأنبياء للأطفال","by":"هالة سمير","c":"kids","eps":[["70XfM1Pdqig","بيوت منورة — قصة سيدنا يونس للأطفال"],["jvAIAiGpdb8","بيوت منورة — قصة سيدنا نوح للأطفال"],["QD7slvWQTDU","بيوت منورة — قصة سيدنا آدم للأطفال"],["6mpS97H5mGw","بيوت منورة — قصة سيدنا موسى للأطفال"],["FsmNm3s4DT4","بيوت منورة — قصة سيدنا إبراهيم للأطفال"],["gGFafs3lo1w","بيوت منورة — قصة سيدنا يوسف للأطفال"]],"review_status":"pending"});
+
 /* Scholars and speakers: 107 more items the owner approved the same day; s is the speaker */
 window.ATHAR_ULAMA = [
 ["bdr","عبد الرزاق البدر","Abdur-Razzaq Al-Badr"],

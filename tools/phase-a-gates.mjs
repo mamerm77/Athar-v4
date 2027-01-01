@@ -61,7 +61,7 @@ const videos = (yt.match(/\{"k":/g) || []).length;
 const scholarsSeg = yt.slice(yt.indexOf('Scholars and speakers'));
 const scholars = (scholarsSeg.match(/\{"k":/g) || []).length;
 const speakers = new Set([...scholarsSeg.matchAll(/"s":"([^"]*)"/g)].map(m => m[1])).size;
-check(videos === 249, 'videos = 249', String(videos));
+check(videos === 266, 'videos = 266', String(videos));
 check(scholars === 107, 'scholars items = 107', String(scholars));
 check(speakers === 30, 'speakers = 30', String(speakers));
 

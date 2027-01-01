@@ -37,7 +37,7 @@ const scrim=[8,18,14].map((v,i)=>v*0.85+255*0.15);
 const ratio=(lum([255,255,255])+0.05)/(lum(scrim)+0.05);
 ok(ratio>=4.5, 'label white on 38% scrim worst-case >=4.5 ('+ratio.toFixed(2)+')');
 const yt=fs.readFileSync(path.join(web,'yt-list.js'),'utf8');
-ok((yt.match(/\{"k":/g)||[]).length===249,'videos = 249');
+ok((yt.match(/\{"k":/g)||[]).length===266,'videos = 266');
 const seg=yt.slice(yt.indexOf('Scholars and speakers'));
 ok((seg.match(/\{"k":/g)||[]).length===107,'scholar items = 107');
 ok(new Set([...seg.matchAll(/"s":"([^"]*)"/g)].map(m=>m[1])).size===30,'speakers = 30');
