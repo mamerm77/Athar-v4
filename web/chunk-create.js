@@ -56,7 +56,7 @@ SCREENS.spread=(el,p)=>{
 SCREENS.greet=(el,p)=>{ const O0=[['fitr',L('عيد الفطر','Eid al-Fitr'),'عيد مبارك','تقبّل الله منّا ومنكم'],['adha',L('عيد الأضحى','Eid al-Adha'),'عيد أضحى مبارك','تقبّل الله منّا ومنكم'],['ramadan',L('رمضان','Ramadan'),'رمضان مبارك','أعاده الله علينا وعليكم بالخير'],['jumuah',L('الجمعة','Jumuʿah'),'جمعة مباركة','نسأل الله أن يتقبّل منا ومنكم']]; const O=SEASONS.map(z=>{ const o=O0.find(x=>x[0]===z[0]); return [z[0],L(z[1],z[2]),z[1],o?o[3]:'']; });
   const k=p.k||seasonNow()||'fitr', o=O.find(x=>x[0]===k), name=p.n||'', WL=gWishes(k), wi=(p.b||0)%Math.max(1,WL.length), wish=!ENT()?'':(WL[wi]||''), GA=p.m&&artOf(S.art), GIM=GA?Object.assign(new Image(),{src:GA.src}):null;
   el.innerHTML=`<div class="scr">${title(L('بطاقات التهنئة','Greeting cards'))}<div class="chips" style="flex-wrap:wrap">${O.map(x=>`<button class="chip ${x[0]===k?'on':''}" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>
-   <canvas data-cv width="1080" height="1080" style="width:100%;border-radius:16px;margin:8px 0"></canvas><input class="field" data-to placeholder="${L('إلى: اسمه (اختياري)','To: their name (optional)')}" value="${esc(p.to||'')}" maxlength="30" style="margin-bottom:8px"><input class="field" data-n placeholder="${L('من: اسمك (اختياري)','From: your name (optional)')}" value="${esc(name)}" maxlength="30">
+   <canvas data-cv width="1080" height="1080" role="img" aria-label="${L('معاينة بطاقة التهنئة','Greeting card preview')}" style="width:100%;border-radius:1rem;margin:.5rem 0;background:#0B2A22"></canvas><p class="note" data-greet-loading role="status" style="margin:0 0 .5rem">${L('جارٍ تجهيز المعاينة…','Preparing the preview…')}</p><input class="field" data-to placeholder="${L('إلى: اسمه (اختياري)','To: their name (optional)')}" value="${esc(p.to||'')}" maxlength="30" style="margin-bottom:8px"><input class="field" data-n placeholder="${L('من: اسمك (اختياري)','From: your name (optional)')}" value="${esc(name)}" maxlength="30">
    <div class="chips" style="margin-top:8px;flex-wrap:wrap">${S.lang!=='ar'&&WL.length>1?`<button class="chip" data-bl>${ic('sparkle',14)} ${L('دعاء آخر','Another wish')}</button>`:''}<button class="chip ${p.m?'on':''}" data-mp>${p.m?'✓ ':''}${L('صورة المسجد خلفها','Mosque picture behind')}</button></div>${wish?`<p class="note" style="margin-top:6px">${T('draft')}</p>`:''}
    <div class="grid2" style="margin-top:10px"><button class="btn" data-sh>${ic('image',16)} ${T('share')}</button><button class="btn s2" data-dl>${L('تنزيل','Download')}</button></div></div>`;
   const cv=$('[data-cv]',el), x=cv.getContext('2d'), draw=()=>{ if(GIM&&GIM.complete&&GIM.naturalWidth){ const sc=Math.max(1080/GIM.width,1080/GIM.height); x.drawImage(GIM,(1080-GIM.width*sc)/2,(1080-GIM.height*sc)/2,GIM.width*sc,GIM.height*sc); } else tplDraw(x,k,1080,1080); const sh=x.createLinearGradient(0,0,0,1080); sh.addColorStop(0,'rgba(5,8,20,.55)'); sh.addColorStop(.6,'rgba(5,8,20,.25)'); sh.addColorStop(1,'rgba(5,8,20,.5)'); x.fillStyle=sh; x.fillRect(0,0,1080,1080);
@@ -65,7 +65,7 @@ SCREENS.greet=(el,p)=>{ const O0=[['fitr',L('عيد الفطر','Eid al-Fitr'),'
     x.textAlign='center'; x.direction='rtl'; x.fillStyle='#e9cf86'; x.font='bold 120px Amiri, "Noto Naskh Arabic", serif'; x.shadowColor='rgba(0,0,0,.6)'; x.shadowBlur=16; let fz=120; while(fz>56){ x.font='bold '+fz+'px Amiri, "Noto Naskh Arabic", serif'; if(x.measureText(o[2]).width<900) break; fz-=8; } x.fillText(o[2],540,330); x.font='56px Amiri, "Noto Naskh Arabic", serif'; x.fillStyle='#f3e6c4'; if(o[3]) x.fillText(o[3],540,440);
     if(wish){ x.direction='ltr'; x.font='500 38px Manrope, sans-serif'; x.fillStyle='#fffaf0'; const ws=wish.split(/\s+/), WLs=[]; let ln=''; for(const w2 of ws){ const t2=ln?ln+' '+w2:w2; if(x.measureText(t2).width>840&&ln){ WLs.push(ln); ln=w2; } else ln=t2; } if(ln) WLs.push(ln); WLs.slice(0,5).forEach((l2,i2)=>x.fillText(l2,540,550+i2*54)); x.direction='rtl'; }
     const n=$('[data-n]',el).value.trim(), to=$('[data-to]',el).value.trim(); if(to){ x.font='46px Amiri, serif'; x.fillStyle='#f3e6c4'; x.fillText(to,540,190); } if(n){ x.font='40px Amiri, serif'; x.fillStyle='#e9cf86aa'; x.fillText(n,540,880); } x.font='26px sans-serif'; x.fillStyle='#e9cf8666'; x.fillText('ATHAR · أثر',540,980); };
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(draw); el.oninput=draw; if(GIM) GIM.onload=()=>draw();
+  draw(); (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ draw(); const ln=$('[data-greet-loading]',el); if(ln) ln.remove(); }); el.oninput=draw; if(GIM) GIM.onload=()=>draw();
   el.onclick=e=>{ const b=e.target.closest('button'); if(!b||!$('[data-n]',el)) return; const keep={k,n:$('[data-n]',el).value,to:$('[data-to]',el).value,b:p.b||0,m:!!p.m};
     if(b.dataset.k){ cur.p={...keep,k:b.dataset.k,b:0}; return render(); } if('bl' in b.dataset){ cur.p={...keep,b:(p.b||0)+1}; return render(); } if('mp' in b.dataset){ cur.p={...keep,m:!p.m}; return render(); }
     if('dl' in b.dataset){ const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download='athar-'+k+'.png'; a.click(); }
@@ -318,9 +318,10 @@ SCREENS.widgets=(el)=>{
 
         <div class="card">
           <b>${L('آية اليوم','Ayah of the day')}</b>
-          <p class="ar" style="font-size:20px;line-height:1.8;margin:6px 0">${ayahOfDay.ar}</p>
-          <button type="button" class="btn s2 sm" data-wg-ayah style="min-height:44px">${cfg.ayahReveal?L('إخفاء الترجمة','Hide translation'):L('إظهار الترجمة والمصدر','Reveal translation & source')}</button>
-          ${cfg.ayahReveal?`<p class="note" style="margin-top:6px" aria-live="polite">${esc(ayahOfDay.en)} — <b>${esc(ayahOfDay.src)}</b></p>`:''}
+          <p class="ar" style="font-size:1.25rem;line-height:1.8;margin:.375rem 0">${ayahOfDay.ar}</p>
+          <p class="note" style="margin:0 0 .375rem"><b>${esc(ayahOfDay.src)}</b></p>
+          <button type="button" class="btn s2 sm" data-wg-ayah style="min-height:2.75rem">${cfg.ayahReveal?L('إخفاء الترجمة','Hide translation'):L('إظهار الترجمة','Reveal translation')}</button>
+          ${cfg.ayahReveal?`<p class="note" style="margin-top:.375rem" aria-live="polite">${esc(ayahOfDay.en)}</p>`:''}
         </div>
 
         <div class="card">
