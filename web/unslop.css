@@ -1,0 +1,50 @@
+/* One calm system over the quiet look. Gold-brown does things, ink shows what is chosen, the lantern means "prayed".
+   Six sizes a page, two weights, four corners (1.375 card, 1 inner, .625 small, pill). Turning "Quiet look" off removes all of it. */
+body.quiet:not(.fullr){--fs-meta:.75rem;--fs-label:.75rem}
+:is(:lang(ar),:lang(ur)) body.quiet:not(.fullr){--fs-meta:.8125rem;--fs-label:.8125rem}
+/* 1 · one colour for the action, one for the choice */
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app .qt-b.p{background:var(--q-gold)!important;color:var(--accentInk)!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.chip.on:not(:has(>.ai-t)):not(.ai-w),.psnd-btn.on,.ut-toggle .on){background:var(--ink)!important;color:var(--q-bg)!important;border-color:transparent!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.chip.on:not(:has(>.ai-t)):not(.ai-w),.psnd-btn.on) :is(svg,b,span){color:inherit!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is([data-support],[data-journey-resume]){background:var(--cardSolid,var(--card))!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app [data-support] svg{color:var(--accent)!important}
+/* 2 · the round menu button is the same everywhere */
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr)>.sb-trigger:not(.sb-inline),body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app .sb-trigger:not(.fs-hero-acts *){background:var(--cardSolid,var(--card))!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 3 · settings tabs: the picture is a small clean medallion beside the word */
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet #app .set-tabs .chip:has(>.ai-t){display:inline-flex;align-items:center;gap:.5rem;padding:.25rem 1rem .25rem .25rem;padding-inline:.25rem 1rem;background:var(--cardSolid,var(--card))!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;outline:0;text-shadow:none!important;font-size:var(--fs-body)!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet #app .set-tabs .chip:has(>.ai-t) *{text-shadow:none!important;color:inherit!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet #app .set-tabs .chip.on:has(>.ai-t){background:var(--ink)!important;color:var(--q-bg)!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet #app .set-tabs .chip:has(>.ai-t)>.ai-t{position:relative!important;inset:auto!important;z-index:0;flex:none;width:2.25rem!important;height:2.25rem!important;border-radius:50%;overflow:hidden}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet #app .set-tabs .chip:has(>.ai-t)>.ai-t img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
+body.quiet.quiet #app .set-tabs .chip:has(>.ai-t)>.ai-t::after{display:none}
+/* 4, 5 · sizes from the scale, two weights */
+body.quiet.quiet:not(.fullr) #app :is(.tkeys.sheetk button>span,.tile.t3>span,.ut-dow,.fs-period,.swatches figcaption){font-size:var(--fs-label)!important}
+body.quiet.quiet:not(.fullr) #app .fs-period{font-size:var(--fs-h2)!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.btn,.chip,.seg button,.ut-toggle button,.qt-b,.pill,.dh-switch button,.li b,.set-row b,.rymeta button,.ut-day,.ut-grid button){font-weight:500!important}
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet:not(.fullr) #app :is(.qt-ti,.msh-title,.uae-t,.uae-sec-h *,.uae-cov span,.msh-bdg,.shf-go){font-weight:600!important}
+/* 6 · the mushaf's name uses the app's letters */
+body.quiet #app .msh-title{font-family:Manrope,'IBM Plex Sans Arabic',system-ui,sans-serif!important}
+:is(:lang(ar),:lang(ur)) body.quiet #app .msh-title{font-family:'IBM Plex Sans Arabic',Manrope,sans-serif!important}
+/* 9 · Prayers: the lanterns mark, the list below tells the time and the card below counts */
+body.quiet #app .dh-sub .qt-arc :is(small,.qt-h .qt-lk){display:none}
+/* 11 · four actions on one line */
+body.quiet #app .ryact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+body.quiet #app .ryact>button{padding-inline:.125rem;justify-content:center;white-space:nowrap;font-size:var(--fs-meta)}
+/* 8 · More: the way to every section sits close to the sections */
+body.quiet #app [data-hub] .ord-all{min-height:2.75rem;margin:0}
+body.quiet #app [data-hub]>.ord-all+.hub-s{margin-top:.25rem}
+/* 10 · Quran: one line to search or go, one quiet status line */
+.q-find{display:flex;gap:.5rem;align-items:center;margin-block-end:.625rem}.q-find>input{flex:1;min-width:0;margin:0!important}.q-find>.btn{flex:none;width:auto;min-height:2.75rem}
+body.quiet #app .msh-bdgs{display:flex;flex-wrap:wrap;gap:0 .625rem}
+body.quiet #app .msh-bdgs .msh-bdg{background:none!important;border:0!important;padding:0!important;color:var(--ink2)!important;font-size:var(--fs-meta)!important}
+/* 12 · a drawn chevron instead of a text triangle */
+.today-more>summary::after,.today-more[open]>summary::after{content:'';width:.5rem;height:.5rem;margin-top:.375rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.7}
+.today-more[open]>summary::after{transform:translateY(.25rem) rotate(225deg)}
+/* the mode's explanation is a line, not a card; the personal library is one row that slides */
+body.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet.quiet #app [data-qmodes]:has([data-qmode=mushaf].on) [data-qpanel]{backdrop-filter:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 .25rem!important;margin:0 0 .75rem!important}
+body.quiet #app [data-qmodes]:has([data-qmode=mushaf].on) [data-qpanel] .eyebrow{display:none}
+body.quiet.quiet.quiet #app [data-qlib] .grid4{display:flex!important;gap:.75rem!important;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding:0 1rem .25rem;scroll-snap-type:x proximity}
+body.quiet.quiet.quiet #app [data-qlib] .grid4::-webkit-scrollbar{display:none}
+body.quiet.quiet.quiet #app [data-qlib] .grid4>*{flex:0 0 6.5rem!important;width:6.5rem!important;height:6.5rem!important;aspect-ratio:auto!important;scroll-snap-align:start}
+/* "/ 33" reads the same way in every language */
+#app .ring .mut{direction:ltr;unicode-bidi:isolate}

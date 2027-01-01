@@ -1083,7 +1083,7 @@ const _q = SCREENS.quran;
 if (_q && !_q.__qiraat) {
   SCREENS.quran = (el, p) => { _q(el, p); const l = el.querySelector('[data-l]'); if (!l || el.querySelector('[data-qhub]')) return;
     /* 3.39.45: Qira'at has a fixed home as the fourth tab beside Surah, Juz and Bookmarks (was a card above the surah list) */
-    const seg = el.querySelector('.seg'); if (seg) { seg.insertAdjacentHTML('beforeend', `<button type="button" data-qhub data-goto="qiraat" aria-label="${L('القراءات العشر', 'The Ten Qiraʾat')}">${L('القراءات', 'Qiraʾat')}</button>`); return; }
+    const seg = el.querySelector('.seg:not([data-qmodes] *)'); if (seg) { seg.insertAdjacentHTML('beforeend', `<button type="button" data-qhub data-goto="qiraat" aria-label="${L('القراءات العشر', 'The Ten Qiraʾat')}">${L('القراءات', 'Qiraʾat')}</button>`); return; }
     const b = document.createElement('div'); b.setAttribute('data-qhub', ''); b.innerHTML = `<button type="button" class="card tap row" data-goto="qiraat" style="width:100%;text-align:start;margin:4px 0 10px">${ic('layers', 22)}<div class="grow"><div class="between" style="gap:8px"><b>${L('الجامع للقراءات العشر', 'The Ten Qiraʾat')}</b></div><div class="note">${L('بانتظار المراجعة العلمية · الروايات، المقارنة، التلاوات، المتون والكتب', 'Awaiting scholar review · riwayat, comparison, recitations, mutoon and books')}</div></div><span class="flip">${ic('chev', 18)}</span></button>`; l.parentNode.insertBefore(b, l); };
   SCREENS.quran.__qiraat = 1;
 }

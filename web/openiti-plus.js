@@ -89,7 +89,7 @@ const bookCard = b => { const saved = savedSet.has(b.id);
 SCREENS.openiti = (el, p = {}) => { let cat = p.cat || 'all', q = '', limit = 60;
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L('مكتبة التراث','Heritage Library'), L('كل الكتب متاحة · OpenITI · مجانًا','All books available · OpenITI · free'))}
   <p class="note" style="margin:0 16px 10px" data-oi-banner>${L('جارٍ تحميل فهرس كل الكتب…','Loading the all-books catalogue…')}</p>
-  <div style="margin:0 14px"><input type="search" data-oi-q placeholder="${L('ابحث بعنوان أو مؤلف…','Search title or author…')}" style="width:100%;min-height:52px" aria-label="${L('ابحث','Search')}">
+  <div style="margin:0 14px"><input type="search" data-oi-q placeholder="${L('ابحث بعنوان أو مؤلف','Search title or author')}" style="width:100%;min-height:52px" aria-label="${L('ابحث','Search')}">
   <div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0" data-oi-cats>${CATS.map(c=>`<button type="button" class="chip" data-oi-cat="${c[0]}" aria-pressed="${cat===c[0]}" style="min-height:44px">${L(c[1],c[2])}</button>`).join('')}</div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn s2 sm" data-oi-searchsaved style="min-height:48px">${L('ابحث داخل كتبي المحفوظة','Search inside my saved books')}</button><span class="note" data-oi-savedcount></span></div>
   <div data-oi-savedres style="margin-top:10px"></div></div>
@@ -146,7 +146,7 @@ SCREENS.openitiRead = (el, p = {}) => { const b = byId(p.id);
     return; }
   el.innerHTML = `<div class="scr" style="padding-bottom:110px">${title(L(b.ar,b.en), L(b.aAr,b.aEn) + ' · ' + L('ت','d.') + ' ' + num(b.death) + ' ' + L('هـ','AH'))}
   <p class="note" style="margin:0 16px">${rights(b)} · ${mb(b.size)}</p>
-  <div style="margin:12px 14px" class="row"><input type="search" data-oi-rq aria-label="${L('ابحث داخل هذا الكتاب','Search in this book')}" placeholder="${L('ابحث داخل هذا الكتاب…','Search in this book…')}" style="flex:1;min-height:52px">
+  <div style="margin:12px 14px" class="row"><input type="search" data-oi-rq aria-label="${L('ابحث داخل هذا الكتاب','Search in this book')}" placeholder="${L('ابحث داخل هذا الكتاب','Search in this book')}" style="flex:1;min-height:52px">
   <button type="button" class="btn s2 sm" data-oi-toc style="min-height:52px">${L('الفهرس','Contents')}</button></div>
   <div data-oi-rres style="margin:0 14px"></div><div data-oi-body style="margin:0 14px"><p class="note">${L('جارٍ تحميل الكتاب…','Loading book…')}</p></div></div>`;
   const loadBook = () => textOf(b).then(raw => { if (!el.isConnected) return;

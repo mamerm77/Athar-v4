@@ -1,5 +1,9 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.39 / v342 — one calm system (branch `claude/309-unslop`)
+- `web/unslop.css` loads last. Gold-brown = the action, ink = what is chosen, lantern = prayed. Six text sizes a page, weights 400-600, small Arabic never under 13px. Put new button, chip and size rules there or reuse its classes.
+- Fixed from 3.99.37: blocks added above a page's first `.seg` or first `input` made other files attach to the wrong place (Qira'at tab, Go to, Picture style). Select by a data attribute, not by "the first one".
+
 ## 3.99.38 / v341 — nothing from 31 December is missing (branch `claude/308-restore-31dec`)
 - All 53 commits of 31 December (Claude, Muse, Antigravity, ATHAR) were compared line by line and page by page with 3.99.33.
 - Back: Family & Elder Mode among the first tiles of More; the Friday Al-Kahf reminder; this hour's reading beside "Have you prayed?"; the method line, Share & Support and Athar on Today.

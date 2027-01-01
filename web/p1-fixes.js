@@ -79,7 +79,7 @@ const fixDom = () => {
       note.textContent = ar()
         ? '٥٧ = ١١ إصدارًا في التطبيق + ٤٦ نسخة مطبوعة. القراءات السبع في بطاقة واحدة؛ و١٧ مصحفًا إماراتيًا (Drive) أسفل القائمة في صفحة القرآن.'
         : '57 = 11 in-app editions + 46 printed copies. The seven qira’at share one card; 17 UAE Drive mushafs sit below the list on the Qur’an page.';
-      chip.closest('div')?.after(note);
+      (route === 'quran' && app.querySelector('.scr>[data-l]') || chip.closest('div'))?.after(note);
     }
   }
 };

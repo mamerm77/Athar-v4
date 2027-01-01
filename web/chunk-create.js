@@ -1504,7 +1504,7 @@ SCREENS.fonts=(el)=>{
       ${thCard()}
       <div data-fn-toolbar style="position:sticky;top:calc(env(safe-area-inset-top) + 48px);z-index:8;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)">
         <div class="row" style="gap:6px;margin-bottom:8px">
-          <input type="search" class="field grow" data-fn-search value="${esc(qText)}" placeholder="${L('ابحث عن خط…','Search fonts…')}" aria-label="${L('ابحث عن خط','Search fonts')}" style="min-height:44px">
+          <input type="search" class="field grow" data-fn-search value="${esc(qText)}" placeholder="${L('ابحث عن خط','Search fonts')}" aria-label="${L('ابحث عن خط','Search fonts')}" style="min-height:44px">
           <button type="button" class="chip" data-fn-compare-open style="min-height:44px;flex:none">${L('قارن','Compare')}</button>
         </div>
         <div data-fn-catbar style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
