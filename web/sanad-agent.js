@@ -10,6 +10,41 @@ const rtl = () => document.documentElement.dir === 'rtl', $ = (s, r) => (r || do
 const st = () => { const s = X.S; const a = s.sanad = s.sanad && typeof s.sanad === 'object' && !Array.isArray(s.sanad) ? s.sanad : {}; a.on = Object.assign({ state: false, voice: false, mic: false, tips: true, barge: true }, a.on); ['log', 'mem'].forEach(k => { if (!Array.isArray(a[k])) a[k] = []; }); if (!a.jr || typeof a.jr !== 'object') a.jr = {}; return a; };
 const save = () => X.save();
 const mode = () => ['faceless', 'voice-only', 'off'].includes(S().sanadMode) ? S().sanadMode : 'faceless';
+/* ───────── SANAD Pilot v1 (additive): secret scrubbing, memory expiry, structured screen state.
+   Local-first only: no cloud, no external apps, no passwords/payments/sending. Look and voice unchanged. ───────── */
+const SECRET_RE = /\b(password|passwd|passcode|pin code|otp|one[- ]time code|verification code|api[- ]?key|secret key|private key|card number|cvv|iban|bank account)\b|كلمة (?:السر|المرور)|رمز (?:التحقق|الدخول|سري)|رقم (?:البطاقة|الحساب البنكي)|مفتاح (?:سري|خاص)/i;
+const scrub = t => String(t || '')
+  .replace(/\b(?:\d[ -]?){13,19}\b/g, '•••')
+  .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '•••')
+  .replace(/((?:password|passwd|passcode|pin|otp|code|api[- ]?key|secret|كلمة السر|كلمة المرور|رمز)\s*(?:is|:|=)?\s*)\S+/gi, '$1•••')
+  .replace(/\b(?:sk|pk|ghp|github_pat|xox[baprs])[-_][A-Za-z0-9_-]{8,}\b/g, '•••');
+const hasSecret = t => SECRET_RE.test(String(t || '')) || scrub(t) !== String(t || '');
+const pruneMem = () => { const a = st(), now = Date.now(), keep = a.mem.filter(m => !m.exp || m.exp > now);
+  if (keep.length !== a.mem.length) { a.mem = keep; save(); } return a.mem; };
+/* exact-screen state from ATHAR's own structured state only — never screenshots, never pixels */
+const screenState = () => { const c = X.cur || {}, p = c.p || {}, a = curAyah(), n = nextP(), s = S();
+  const page = c.r === 'printed' ? (+p.page || s.page || 1) : (s.page || null);
+  let juz = null; try { juz = page && X.pageJuz ? X.pageJuz(page) : (a && X.juzOf ? X.juzOf(a.s, a.v) : null); } catch (e) {}
+  return { route: c.r || null, screen: scrName(c.r), surah: a ? a.s : null, ayah: a ? a.v : null,
+    ayahFrom: a ? a.from : null, page, juz,
+    player: X.MP && X.MP.active ? { playing: !!X.MP.playing, surah: +X.MP.s || null, ayah: +X.MP.v || null, reciter: X.recName(X.MP.rec || s.reciter) } : null,
+    nextPrayer: n ? { key: n.k, name: X.T(n.k), time: X.hm(n.t), inMinutes: minsTo(n.t) } : null,
+    tasbihToday: (s.tasDay || {})[X.dayKey()] || 0, pagesToday: pages().length, hifzDue: due(),
+    lang: s.lang, theme: s.theme || null }; };
+const PILOT_INTENTS = [
+  ['open-surah', 'open surah Al-Kahf', 'افتح سورة الكهف'], ['open-ayah', 'open 18:10', 'افتح 18:10'],
+  ['open-page', 'open page 255', 'افتح صفحة 255'], ['open-juz', 'open juz 30', 'افتح الجزء 30'],
+  ['next-prayer', 'next prayer', 'الصلاة القادمة'], ['prayer-countdown', 'how long until Maghrib', 'كم باقي للمغرب'],
+  ['prepare-prayer', 'prepare me for Maghrib', 'جهّزني للمغرب'], ['adhkar', 'morning adhkar', 'أذكار الصباح'],
+  ['tasbih', 'tasbih 33', 'تسبيح 33'], ['play-reciter', 'play Al-Fatihah', 'شغّل الفاتحة'],
+  ['pause', 'pause', 'أوقف'], ['wird', "today's wird", 'ورد اليوم'],
+  ['near-masjid', 'near masjid', 'أقرب مسجد'], ['font-size', 'bigger text', 'كبّر الخط'],
+  ['theme-settings', 'change theme', 'غيّر المظهر'], ['fajr-brief', 'Fajr brief', 'موجز الفجر'],
+  ['routine', 'Friday Kahf routine', 'روتين الكهف يوم الجمعة'], ['where-am-i', 'where am I', 'أين أنا'],
+  ['memory', 'remember that my goal is two pages a day', 'تذكّر أن هدفي صفحتان يوميًا'],
+  ['action-log-undo', 'what did you do / undo', 'ماذا فعلت / تراجع']];
+const PILOT_TOOLS = ['open', 'play', 'pause', 'tasbih', 'bookmark', 'note', 'remember', 'timer'];
+
 const wide = () => innerWidth >= 1180;
 const READ = new Set(['printed', 'goldenr', 'reader', 'majeed', 'tayiba', 'spread']);
 const P5 = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -56,7 +91,7 @@ const dayT = () => { const n = nextP(), w = wird(), k = due(), o = []; if (n) o.
   if (w && w.hasPlan) o.push(L(`أنجزت من ورد اليوم ${num(w.done)} من ${num(w.tot)}.`, `Today’s wird: ${w.done} of ${w.tot} done.`)); o.push(pages().length ? L(`قرأت اليوم ${pgT(pages().length)}.`, `You read ${pgT(pages().length)} today.`) : L('لم تُسجَّل قراءة اليوم بعد.', 'No reading recorded today yet.')); if (k) o.push(L(`ولديك ${num(k)} للمراجعة في الحفظ.`, `${k} hifz reviews are due.`)); return o.join(' '); };
 /* ───────── undo, audit ───────── */
 const snap = keys => Object.fromEntries(keys.map(k => [k, S()[k] === undefined ? null : JSON.stringify(S()[k])]));
-const log = (label, src, undo) => { const a = st(); a.log.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: Date.now(), l: String(label).slice(0, 140), w: src || '', u: undo || null }); a.log = a.log.slice(0, 60); save(); return a.log[0]; };
+const log = (label, src, undo) => { const a = st(); a.log.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: Date.now(), l: scrub(String(label)).slice(0, 140), w: src || '', u: undo || null }); a.log = a.log.slice(0, 60); save(); return a.log[0]; };
 const undoIt = id => { const a = st(), e = a.log.find(x => x.id === id); if (!e || !e.u || e.un) return false; const u = e.u, s = S();
   if (u.k === 'nav') X.go(u.r, u.p || {});
   else if (u.k === 'rem') { s.rems = (s.rems || []).filter(r => r.id !== u.id); save(); try { X.scheduleAlerts(); } catch (x) {} }
@@ -84,7 +119,7 @@ const TOOLS = {
   bookmark: { m: ['quran'], run: async a => { X.ubmAdd({ ed: 'reader', s: a.s, v: a.v }); return { undo: { k: 'bm', s: a.s, v: a.v } }; }, ok: async a => (S().bm || []).some(b => b[0] === a.s && b[1] === a.v) },
   note: { m: ['quran'], ask: 1, run: async a => { const k = a.s + ':' + a.v; return { undo: change(['notes'], () => { const N = S().notes = S().notes || {}, o = N[k] || {}; N[k] = { ...o, t: (o.t ? o.t + '\n' : '') + a.t }; }) }; }, ok: async a => ((S().notes || {})[a.s + ':' + a.v] || {}).t.includes(a.t) },
   compare: { m: ['tafsir'], run: async a => { const u = change(['cmp'], () => { const C = S().cmp = S().cmp || []; if (!C.some(x => x[0] === a.s && x[1] === a.v)) C.push([a.s, a.v]); S().cmp = C.slice(-6); }); X.go('compare', {}); return { undo: u }; }, ok: () => until(() => at('compare')) },
-  remember: { m: ['memory'], run: async a => { const id = Date.now().toString(36); st().mem.unshift({ id, t: a.t, at: Date.now() }); st().mem = st().mem.slice(0, 60); save(); return { undo: { k: 'mem', id } }; }, ok: async a => st().mem.some(m => m.t === a.t) },
+  remember: { m: ['memory'], run: async a => { const id = Date.now().toString(36); pruneMem(); st().mem.unshift({ id, t: scrub(a.t), at: Date.now(), exp: Date.now() + (a.days || 30) * 864e5 }); st().mem = st().mem.slice(0, 60); save(); return { undo: { k: 'mem', id } }; }, ok: async a => st().mem.some(m => m.t === scrub(a.t)) },
   timer: { m: ['tasks'], run: async a => { timer(a.n); return {}; }, ok: async () => !!tm.end },
   recite: { m: ['hifz'], run: async a => { reciteTo(a); return {}; }, ok: () => until(() => at('hifzstudio')) },
   sheet: { m: ['quran'], run: async a => { X.ayahSheet(a.s, a.v); return {}; }, ok: () => until(() => $('.sheet,dialog[open]')) }
@@ -193,6 +228,63 @@ async function knowQ(q, n) {
   if (x && ay && (ab || mean)) return ayahExplain(x);
   if (who) return web(q);
   return null; }
+
+/* ───────── SANAD Pilot v1 intents (additive, deterministic, ATHAR-only allowlist tools) ───────── */
+const gatePlan = (say, route, p, label) => ({ say, steps: [stepOpen(route, p || {}, label)], plan: 1, gate: 1 });
+const pilot = (q, n) => {
+  /* approval gates first: SANAD never deletes, downloads, shares or changes settings by itself */
+  if (/\b(delete|remove|erase|clear)\b|احذف|حذف|امسح|مسح/.test(n) && /\b(note|notes|bookmark|bookmarks|memory|download|data|account|reminder)\b|ملاحظ|علام|ذاكر|تنزيل|بيانات|حساب|تذكير/.test(n))
+    return gatePlan(L('لن أحذف شيئًا بنفسي. أفتح لك الصفحة لتختار وتحذف بنفسك بعد التأكيد.', 'I will not delete anything myself. I will open the page so you can choose and delete it yourself, after you confirm.'),
+      /ذاكر|memory/.test(n) ? 'sanad' : /تنزيل|download/.test(n) ? 'downloads' : /علام|bookmark/.test(n) ? 'quran' : 'notes',
+      /علام|bookmark/.test(n) ? { tab: 'bookmarks' } : {}, L('فتح صفحة الحذف اليدوي', 'Open the page to delete manually'));
+  if (/\b(download|save offline)\b|نزّل|نزل|تنزيل|حمّل|حمل/.test(n) && !/downloads manager|مدير التنزيلات/.test(n))
+    return gatePlan(L('التنزيل يحتاج تأكيدك أولًا، ولا أنزّل شيئًا في الخلفية. أفتح مدير التنزيلات لتختار بنفسك.', 'Downloading needs your confirmation first, and I download nothing in the background. I will open the Downloads manager so you can choose yourself.'),
+      'downloads', {}, L('فتح مدير التنزيلات', 'Open Downloads manager'));
+  if (/\b(share|send)\b|شارك|مشاركة|أرسل|ارسل/.test(n) && /\b(ayah|verse|surah|card|this|it)\b|ايه|آية|سورة|بطاقة|هذا|هذه/.test(n)) {
+    const x = surahIn(q) || (st().on.state && curAyah());
+    if (x) return { say: L('لن أشارك أو أرسل شيئًا بنفسي. هذه خيارات الآية، والمشاركة تتم فقط إذا اخترتها أنت.', 'I will not share or send anything myself. These are the ayah’s options; sharing happens only if you choose it.'),
+      steps: [{ tool: 'sheet', a: { s: x.s, v: x.v }, label: L('خيارات ', 'Options for ') + refT(x.s, x.v) }], plan: 1, gate: 1 };
+    return { say: L('افتح آية أولًا، ثم أفتح خياراتها. لن أشارك شيئًا بنفسي.', 'Open an ayah first, then I will open its options. I will not share anything myself.') }; }
+  if (/\b(change|switch|set)\b.*\b(theme|appearance|dark mode|light mode|night mode)\b|غيّر (المظهر|السمة|الثيم)|غير (المظهر|السمة|الثيم)|الوضع (الليلي|النهاري)/.test(n))
+    return gatePlan(L('تغيير المظهر إعداد يحتاج تأكيدك. أفتح إعدادات المظهر لتختار بنفسك؛ لن يتغير شيء قبل ذلك.', 'Changing the theme is a setting that needs your confirmation. I will open Appearance settings so you can choose yourself; nothing changes before that.'),
+      'settings', { sec: 'look' }, L('فتح إعدادات المظهر', 'Open Appearance settings'));
+  /* prepare me for <prayer>: narrated multi-step plan, approval before it runs */
+  if (/\bprepare\b|جهزني|جهّزني|استعد|تحضير/.test(n)) {
+    const p = prayerIn(n) || (nextP() || {}).k;
+    if (p) { const t = dayP(p, 0), left = t && t > new Date() ? durT(minsTo(t)) : '';
+      const eve = ['maghrib', 'isha'].includes(p);
+      const steps = [stepOpen('salah', {}, L('مواقيت الصلاة', 'Prayer times')),
+        stepOpen('adhkar', { c: 0, tod: eve ? 'e' : 'm' }, eve ? L('أذكار المساء', 'Evening adhkar') : L('أذكار الصباح', 'Morning adhkar')),
+        stepOpen('mosques', {}, L('المساجد القريبة', 'Nearby mosques'))];
+      return { say: L(`خطة الاستعداد لـ${X.T(p)}${t ? ' الساعة ' + X.hm(t) : ''}${left ? '، بقي ' + left : ''}: ١ مواقيت الصلاة، ٢ ${eve ? 'أذكار المساء' : 'أذكار الصباح'}، ٣ المساجد القريبة. راجعها ثم ابدأ، وقُل «توقف» في أي وقت.`,
+          `Plan to prepare for ${X.T(p)}${t ? ' at ' + X.hm(t) : ''}${left ? ', in ' + left : ''}: 1 prayer times, 2 ${eve ? 'evening' : 'morning'} adhkar, 3 nearby mosques. Check it, then start; say “stop” any time.`),
+        steps, plan: 1 }; } }
+  /* routines built only from allowlist tools, approval before they run */
+  if (/routine|روتين/.test(n) || /^(after fajr|friday kahf|night mulk)$|بعد الفجر$|كهف الجمعة|ملك الليل/.test(n)) {
+    const kahf = /kahf|الكهف/.test(n), mulk = /mulk|الملك/.test(n);
+    if (kahf) return { say: L('روتين الكهف يوم الجمعة: ١ فتح سورة الكهف، ٢ أذكار الصباح. راجعه ثم ابدأ.', 'Friday Kahf routine: 1 open Surah Al-Kahf, 2 morning adhkar. Check it, then start.'),
+      steps: [stepOpen('reader', { s: 18, v: 1 }, L('فتح سورة الكهف', 'Open Surah Al-Kahf')), stepOpen('adhkar', { c: 0, tod: 'm' }, L('أذكار الصباح', 'Morning adhkar'))], plan: 1 };
+    if (mulk) return { say: L('روتين الملك ليلًا: ١ فتح سورة الملك، ٢ أذكار المساء. راجعه ثم ابدأ.', 'Night Mulk routine: 1 open Surah Al-Mulk, 2 evening adhkar. Check it, then start.'),
+      steps: [stepOpen('reader', { s: 67, v: 1 }, L('فتح سورة الملك', 'Open Surah Al-Mulk')), stepOpen('adhkar', { c: 0, tod: 'e' }, L('أذكار المساء', 'Evening adhkar'))], plan: 1 };
+    if (/fajr|الفجر|morning|الصباح/.test(n)) return { say: L('روتين بعد الفجر: ١ أذكار الصباح، ٢ ورد اليوم، ٣ مسبحة ٣٣. راجعه ثم ابدأ.', 'After-Fajr routine: 1 morning adhkar, 2 today’s wird, 3 tasbih 33. Check it, then start.'),
+      steps: [stepOpen('adhkar', { c: 0, tod: 'm' }, L('أذكار الصباح', 'Morning adhkar')), stepOpen('khatmah', {}, L('ورد اليوم', 'Today’s wird')),
+        { tool: 'tasbih', a: { n: 33 }, label: L('مسبحة بهدف ٣٣', 'Tasbih with a target of 33') }], plan: 1 };
+    return { say: L('روتيناتي الجاهزة: روتين بعد الفجر، روتين الكهف يوم الجمعة، روتين الملك ليلًا. قُل اسم واحد منها.', 'My ready routines: after-Fajr routine, Friday Kahf routine, night Mulk routine. Say one of them.') }; }
+  if (/fajr brief|موجز الفجر|ملخص الفجر/.test(n)) return { say: dayT(), card: 'brief' };
+  if (/\b(near|nearest|nearby)\b.*\b(masjid|mosque)\b|\bmasjid near\b|اقرب مسجد|أقرب مسجد|مسجد قريب|المساجد القريبة|مساجد قريبة/.test(n))
+    return { steps: [stepOpen('mosques', {}, L('فتح المساجد القريبة', 'Open nearby mosques'))], quick: 1 };
+  if (/^(where am i|what screen|which screen|اين انا|أين أنا|ما الشاشة|وش الشاشة)$/.test(n) || /where am i|اين انا/.test(n)) {
+    if (!st().on.state) return needState();
+    const e = screenState();
+    return { say: L(`أنت في ${e.screen}${e.surah ? '، عند ' + refT(e.surah, e.ayah) : ''}${e.page ? '، صفحة ' + num(e.page) : ''}${e.nextPrayer ? '. الصلاة القادمة ' + e.nextPrayer.name + ' الساعة ' + e.nextPrayer.time : ''}. هذا من حالة أثر نفسها، لا من صورة شاشتك.`,
+      `You are on ${e.screen}${e.surah ? ', at ' + refT(e.surah, e.ayah) : ''}${e.page ? ', page ' + e.page : ''}${e.nextPrayer ? '. Next prayer is ' + e.nextPrayer.name + ' at ' + e.nextPrayer.time : ''}. This comes from ATHAR’s own state, not a screenshot.`), card: 'see' }; }
+  if (/pilot commands|اوامر الطيار|أوامر الطيار|اوامر سند الجديده/.test(n))
+    return { say: L('أوامر سند السريعة: ' + PILOT_INTENTS.map(x => x[2]).join('، ') + '.', 'SANAD quick commands: ' + PILOT_INTENTS.map(x => x[1]).join(', ') + '.') };
+  if (/what did you do|action log|ماذا فعلت|سجل افعالك|سجل أفعالك|سجل سند/.test(n)) { tab = 'log';
+    return { say: L('هذا سجل ما فعلته داخل أثر، ويمكنك التراجع عن أي خطوة منه.', 'This is the log of what I did inside ATHAR; you can undo any step from it.'), tab: 'log' }; }
+  return null;
+};
+
 async function understand(q) {
   q = q.replace(/\b(?:ayah|ayat|ayet|aya)[ -]*(?:al|ul|el)[ -]*k[uo]rs[iy]\b/gi, 'ayatul kursi');
   const n = nz(q), a = S(), ar = S().lang === 'ar'; let m;
@@ -203,10 +295,16 @@ async function understand(q) {
   const base = X.sanadParse(q); if (base.kind === 'refuse') return { say: base.msg, src: L('حدود سند', 'SANAD’s limits') };
   if (/^(stop|quiet|enough|اسكت|توقف|قف|كفي|بس)$/.test(n)) { hush(); return { steps: [{ tool: 'pause', a: {}, label: L('إيقاف الصوت', 'Stop the audio') }], quick: 1 }; }
   if (/^(undo|تراجع|رجع)( that| عن ذلك)?$/.test(n)) { const e = st().log.find(x => x.u && !x.un); if (!e) return { say: L('لا يوجد ما أتراجع عنه.', 'There is nothing to undo.') }; return undoIt(e.id) ? { say: L('تراجعت عن: ', 'Undone: ') + e.l } : { say: '' }; }
+  { const pr = pilot(q, n); if (pr) return pr; }
   if (/morning brief|daily brief|my brief|brief me|my day|ملخص (الصباح|اليوم|يومي)|موجز/.test(n)) return { say: dayT(), card: 'brief' };
   if (/what (do|can) you see|ماذا تري|وش تشوف|ايش تشوف/.test(n)) return st().on.state ? { say: L('هذا كل ما أراه، وهو من أثر نفسه لا من شاشتك.', 'This is everything I can see. It comes from ATHAR itself, not from your screen.'), card: 'see' } : { say: L('لا أرى شيئًا الآن. رؤية حالة أثر متوقفة.', 'I can’t see anything now. Seeing ATHAR’s state is off.') };
-  if (/what (do|did) you remember|your memory|ماذا تتذكر|ذاكرتك/.test(n)) { tab = 'control'; return { say: L('هذه ذاكرتي عنك. يمكنك حذف أي سطر.', 'This is what I remember. You can delete any line.'), tab: 'control' }; }
-  if ((m = q.match(/^\s*(?:please\s+)?(?:remember that|remember:?|تذكر أن|تذكّر أن|تذكر ان|تذكّر:?|تذكر:?)\s+(.{3,160})$/i))) return { steps: [{ tool: 'remember', a: { t: m[1].trim() }, label: L('أتذكر: ', 'Remember: ') + m[1].trim() }], quick: 1 };
+  if (/what (do|did) you remember|your memory|ماذا تتذكر|ذاكرتك/.test(n)) { pruneMem(); tab = 'control'; return { say: L('هذه ذاكرتي عنك. يمكنك حذف أي سطر.', 'This is what I remember. You can delete any line.'), tab: 'control' }; }
+  if ((m = q.match(/^\s*(?:please\s+)?(?:remember that|remember:?|تذكر أن|تذكّر أن|تذكر ان|تذكّر:?|تذكر:?)\s+(.{3,160})$/i))) { let t = m[1].trim();
+    if (hasSecret(t)) return { say: L('لن أحفظ كلمات السر أو الرموز أو أرقام البطاقات أبدًا، لا في ذاكرتي ولا في أي مكان. احفظها في مدير كلمات سر.', 'I never store passwords, codes or card numbers — not in my memory, not anywhere. Keep those in a password manager.') };
+    let days = 30; const dm = t.match(/\bfor (?:a week|7 days)\b|لمدة اسبوع|لاسبوع/i) ? 7 : t.match(/\bfor (?:a month|30 days)\b|لمدة شهر|لشهر/i) ? 30 : t.match(/\bfor (\d{1,3}) days?\b|لمدة (\d{1,3}) (?:يوم|ايام|أيام)/i);
+    if (typeof dm === 'number') days = dm; else if (dm) days = Math.max(1, Math.min(365, +(dm[1] || dm[2] || 30)));
+    t = t.replace(/\s*\bfor (?:a week|a month|\d{1,3} days?)\b|\s*لمدة (?:اسبوع|شهر|\d{1,3} (?:يوم|ايام|أيام))|\s*ل(?:اسبوع|شهر)/i, '').trim();
+    return { steps: [{ tool: 'remember', a: { t, days }, label: L('أتذكر: ', 'Remember: ') + t + L(` (ينتهي بعد ${num(days)} يومًا، على هذا الجهاز فقط)`, ` (expires in ${days} days, on this device only)`) }], quick: 1 }; }
   if ((m = n.match(/^(?:ايات عن موضوع|topic) (.+)$/))) { const pk = await pack(m[1]); if (pk) return pk; }
   { const f = await findWord(q, n); if (f) return f; }
   { const k = await knowQ(q, n); if (k) return k; }
@@ -303,7 +401,7 @@ const freeHadith = async q => { const ks = keys(q); if (!ks.length || ks.length 
       const full = (await Promise.all(top.map(o => fetch(`${HE}one/?id=${encodeURIComponent(o.x.id)}&language=${lg}`, { signal: T(8000) }).then(z => z.ok ? z.json() : null).catch(() => null)))).filter(h => h && h.hadeeth && h.grade); if (full.length) return { from: 'HadeethEnc.com', list: full.map(h => ({ t: h.hadeeth, g: [h.grade, h.attribution].filter(Boolean).join(' · '), e: h.explanation || '', u: `https://hadeethenc.com/${lg}/browse/hadith/${encodeURIComponent(h.id)}` })) }; } } catch (e) {}
   return null; };
 const dorarL = q => { const k = keys(q); return k.length && /[\u0600-\u06ff]/.test(q) ? [{ t: L('ابحث في الدرر السنية', 'Search Dorar.net'), url: 'https://dorar.net/hadith/search?q=' + encodeURIComponent(k.join(' ')) }] : []; };
-const web = async q => { if (navigator.onLine === false) return { say: L('لم أجد هذا في أثر، والبحث في المواقع الموثوقة يحتاج إلى اتصال.', 'I didn’t find this in ATHAR, and searching the trusted sites needs a connection.'), btn: [inAthar(q)] };
+const web = async q => { q = scrub(q); if (navigator.onLine === false) return { say: L('لم أجد هذا في أثر، والبحث في المواقع الموثوقة يحتاج إلى اتصال.', 'I didn’t find this in ATHAR, and searching the trusted sites needs a connection.'), btn: [inAthar(q)] };
   if (!st().on.web) return { say: L('لم أجد هذا في أثر. هل أبحث في موسوعة الأحاديث النبوية؟ تُرسل كلمات البحث فقط.', 'I didn’t find this in ATHAR. Shall I search the hadith encyclopedia HadeethEnc.com? Only the search words are sent.'), src: 'HadeethEnc.com', btn: [{ t: L('نعم، ابحث', 'Yes, search'), f: 'web' }, inAthar(q)] };
   if (!open) bubble(L('لم أجده في أثر. أبحث في المواقع الموثوقة…', 'Not in ATHAR. Searching trusted sites…'));
   const h = await freeHadith(q); if (h) return { say: L(`لم أجده في أثر، ووجدت ${h.list.length === 1 ? 'حديثًا' : h.list.length === 2 ? 'حديثين' : num(h.list.length) + ' أحاديث'} في ${h.from === 'HadeethEnc.com' ? 'موسوعة الأحاديث النبوية' : h.from}.`, `I didn’t find it in ATHAR, but found ${h.list.length} ${h.list.length === 1 ? 'hadith' : 'hadiths'} at ${h.from}.`), had: h.list, src: h.from, btn: dorarL(q).length ? dorarL(q) : undefined };
@@ -384,7 +482,7 @@ async function runPlan0(m, id) { id = id || ++runId; if (tail && m.steps.some(s 
 const hintT = s => { if (tone() !== 'full' || !TALK.is || TALK.is.k !== 'ayah') return ''; return { qtafsir: L(' يمكنك أن تقول: والتي بعدها، أو: شغّلها.', ' You can say: the next one, or: play it.'), irab: L(' يمكنك أن تقول: فسّرها.', ' You can say: explain it.'), reader: L(' يمكنك أن تقول: فسّرها، أو: شغّلها.', ' You can say: explain it, or: play it.'), wbw: L(' يمكنك أن تقول: والتي بعدها.', ' You can say: the next one.') }[s.tool === 'open' ? s.a.r : ''] || ''; };
 const doneT = s => tone() === 'brief' && !['timer', 'tasbih'].includes(s.tool) ? L('تم.', 'Done.') : ({ open: s.label.replace(/^فتح /, 'فتحت ').replace(/^Open /, 'Opened ') + '.', remind: L('حُفظ التذكير.', 'Reminder saved.'), bookmark: L('أُضيفت العلامة.', 'Bookmark added.'), note: L('أُضيفت الملاحظة.', 'Note added.'), remember: L('سأتذكر هذا على هذا الجهاز.', 'I’ll remember that on this device.'), pause: L('توقف الصوت.', 'Audio stopped.'), timer: L('بدأ المؤقت.', 'The timer has started.'), sheet: s.label + '.', compare: s.label.replace(/^Add /, 'Added ').replace(/^إضافة/, 'أُضيفت') + '.', tasbih: L('المسبحة جاهزة. ', 'Your tasbih is ready. ') + s.label + '.', play: s.label.replace(/^Play /, 'Playing ') + '.', repeat: s.label.replace(/^Repeat /, 'Repeating ') + '.' })[s.tool] || s.label + '.';
 let stNow = 'idle', stAt = 0; setInterval(() => { if (!busy || !['think', 'act'].includes(stNow) || Date.now() - stAt < 60000) return; runId++; fail('watchdog', stNow); const t = L('تأخر الجواب كثيرًا فأوقفته. اسألني مرة أخرى.', 'That took too long, so I stopped. Please ask again.'); chat.push({ t }); if (open) paint(); else bubble(t); X.atharAnnounce(t); }, 2000);
-const setS = x => { if (x !== stNow) { stNow = x; stAt = Date.now(); } busy = x !== 'idle'; orb && orb.set(x); const f = $('#snd-fab'); if (f) f.dataset.st = x; if (orb) { const r = f && f.getBoundingClientRect(); if (x === 'act' && r && !open) orb.lean(rtl() ? .8 : -.8, .6); else orb.lean(0, 0); } const s = $('#snd-st'); if (s) s.textContent = { idle: '', listen: L('أستمع. المس لإنهاء المحادثة', 'Listening. Tap to end the conversation'), think: L('أفكّر', 'Thinking'), speak: conv ? L('أتحدث. المس لتقاطعني', 'Speaking. Tap to cut in') : L('أتحدث. اضغط للإيقاف', 'Speaking. Tap to stop'), act: L('أنفّذ', 'Working') }[x]; const b = $('#snd-stop'); if (b) b.hidden = x === 'idle' && !conv; };
+const setS = x => { if (x !== stNow) { stNow = x; stAt = Date.now(); } busy = x !== 'idle'; orb && orb.set(x); const f = $('#snd-fab'); if (f) { f.dataset.st = x; f.dataset.pilotState = { idle: 'idle', listen: 'listening', think: 'thinking', speak: 'speaking', act: 'tool' }[x] || x; } if (orb) { const r = f && f.getBoundingClientRect(); if (x === 'act' && r && !open) orb.lean(rtl() ? .8 : -.8, .6); else orb.lean(0, 0); } const s = $('#snd-st'); if (s) s.textContent = { idle: '', listen: L('أستمع. المس لإنهاء المحادثة', 'Listening. Tap to end the conversation'), think: L('أفكّر', 'Thinking'), speak: conv ? L('أتحدث. المس لتقاطعني', 'Speaking. Tap to cut in') : L('أتحدث. اضغط للإيقاف', 'Speaking. Tap to stop'), act: L('أنفّذ', 'Working') }[x]; const b = $('#snd-stop'); if (b) b.hidden = x === 'idle' && !conv; };
 
 /* ───────── voice: replies only. The Qur'an is never read by the machine voice ───────── */
 let utt = null, ackT = 0, ackP = null;
@@ -551,7 +649,7 @@ const viewCtl = () => { const a = st(); return `<h3>${L('الأذونات', 'Per
   ${voiceH()}
   ${`<h3>${L('سرعة الصوت', 'Voice speed')}</h3><div class="seg">${[[.8, L('أبطأ', 'Slower')], [1, L('عادي', 'Normal')], [1.2, L('أسرع', 'Faster')]].map(([v, t]) => `<button data-a="rate" data-v="${v}" class="${(+a.rate || 1) === v ? 'on' : ''}" aria-pressed="${(+a.rate || 1) === v}">${t}</button>`).join('')}</div>`}
   <h3>${L('ماذا يرى سند الآن', 'What SANAD sees now')}</h3>${a.on.state ? seeH() : `<p class="snd-e">${L('لا شيء.', 'Nothing.')}</p>`}
-  <h3>${L('ما يتذكره سند', 'What SANAD remembers')}</h3>${a.mem.length ? `<ul class="snd-log">${a.mem.map(m => `<li><span><b dir="auto">${esc(m.t)}</b></span><button class="snd-lk" data-a="forget" data-id="${m.id}">${L('احذف', 'Delete')}</button></li>`).join('')}</ul>` : `<p class="snd-e">${L('لا شيء بعد. قل: تذكّر أن هدفي صفحتان يوميًا.', 'Nothing yet. Say: remember that my goal is two pages a day.')}</p>`}${topicT() ? `<div class="snd-row"><span>${L('موضوع حديثنا الآن', 'What we are talking about')}</span><b dir="auto">${esc(topicT())}</b></div><p class="snd-e">${L('ليفهم سؤالك التالي. يُنسى بعد خمس دقائق ولا يُحفظ.', 'So that your next question makes sense. Forgotten after five minutes, never saved.')}</p><button class="chip" data-a="topic">${L('انسَ الموضوع', 'Forget the topic')}</button> ` : ''}<button class="btn s2 sm" data-a="wipe">${L('احذف كل بيانات سند', 'Delete all SANAD data')}</button>
+  <h3>${L('ما يتذكره سند', 'What SANAD remembers')}</h3>${a.mem.length ? `<ul class="snd-log">${pruneMem().map(m => `<li><span><b dir="auto">${esc(m.t)}</b>${m.exp ? `<small>${L('ينتهي', 'Expires')} ${esc(new Date(m.exp).toLocaleDateString(X.LOC()))}</small>` : ''}</span><button class="snd-lk" data-a="forget" data-id="${m.id}">${L('احذف', 'Delete')}</button></li>`).join('')}</ul>` : `<p class="snd-e">${L('لا شيء بعد. قل: تذكّر أن هدفي صفحتان يوميًا.', 'Nothing yet. Say: remember that my goal is two pages a day.')}</p>`}${topicT() ? `<div class="snd-row"><span>${L('موضوع حديثنا الآن', 'What we are talking about')}</span><b dir="auto">${esc(topicT())}</b></div><p class="snd-e">${L('ليفهم سؤالك التالي. يُنسى بعد خمس دقائق ولا يُحفظ.', 'So that your next question makes sense. Forgotten after five minutes, never saved.')}</p><button class="chip" data-a="topic">${L('انسَ الموضوع', 'Forget the topic')}</button> ` : ''}<button class="btn s2 sm" data-a="wipe">${L('احذف كل بيانات سند', 'Delete all SANAD data')}</button>
   <h3>${L('فحص الميكروفون', 'Microphone check')}</h3><p class="snd-e">${L('إن لم يسمعك سند، انسخ هذا السجل وأرسله. فيه أوقات الأحداث فقط، لا كلامك.', 'If SANAD doesn’t hear you, copy this log and send it. It holds event times only, never your words.')}</p><button class="chip" data-a="mlog">${L('انسخ السجل', 'Copy the log')} · ${esc(X.APP_VER)}</button>
   <h3>${L('الظهور', 'Appearance')}</h3><div class="snd-bt"><button class="chip" data-a="side">${L('انقله إلى الجهة الأخرى', 'Move to the other side')}</button><button class="chip" data-a="hide">${L('أخفِ سند', 'Hide SANAD')}</button></div><p class="snd-e">${L('تجده دائمًا في القائمة ⋮ وفي الإعدادات.', 'You can always find it in the ⋮ menu and in Settings.')}</p>`; };
 const TABS = () => [['talk', L('حديث', 'Talk')], ['day', L('يومي', 'My day')], ['log', L('السجل', 'Activity')], ['control', L('التحكم', 'Control')]];
@@ -637,7 +735,7 @@ build(); place(); labels(); document.addEventListener('pointerup', e => { if (!u
 addEventListener('resize', () => { if (open) { panel.classList.toggle('snd-dock', wide()); fit(); paint(); } });
 new MutationObserver(() => { theme(); if (open) labels(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'lang', 'dir'] }); new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
 const idle = window.requestIdleCallback || (f => setTimeout(f, 600)); if (mode() === 'faceless') idle(() => { const s = document.createElement('script'); s.src = 'sanad-orb.js'; s.onload = () => { mkOrb(); tick(); }; document.head.appendChild(s); });
-window.ATHAR_SANAD = { mind: MIND, newWords, follow, overVoice, cutIn, talk: () => TALK, ask, lend, open: show, close: shut, stop: stopAll, see, tools: Object.keys(TOOLS), understand, chat: () => chat, mic: () => ML, orb: () => orb, bubble, state: () => ({ open, busy, tab }) };
+window.ATHAR_SANAD = { pilot: { intents: PILOT_INTENTS, tools: PILOT_TOOLS, version: 1 }, screen: screenState, scrub, mind: MIND, newWords, follow, overVoice, cutIn, talk: () => TALK, ask, lend, open: show, close: shut, stop: stopAll, see, tools: Object.keys(TOOLS), understand, chat: () => chat, mic: () => ML, orb: () => orb, bubble, state: () => ({ open, busy, tab }) };
 };
 let n = 0; const boot = () => { if (window.__AX && window.__AX.SCREENS && document.querySelector('#app .scr, #app .hero')) { try { start(); } catch (e) { console.error('SANAD', e); } } else if (n++ < 200) setTimeout(boot, 150); }; boot();
 })();
