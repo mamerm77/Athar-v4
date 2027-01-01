@@ -384,6 +384,7 @@ function open(ctx,at){
     if(st.loop==='range'&&st.range){ const R=st.range; if(!n||n[0]!==R.s||n[1]>R.to||n[1]<R.from) n=[R.s,R.from]; }
     else if(st.loop==='page'){ const vs=regions(versePage(s,v,st.M),st.G,st.M); const last=vs[vs.length-1]; if(last&&last.s===s&&last.v===v) n=[vs[0].s,vs[0].v]; }
     if(!n){ A.playing=false; paint(); return; } playAt(n[0],n[1],false); }
+  A.el._heard=()=>A.cur?{s:A.cur[0],v:A.cur[1],n:((window.QURAN_DATA||[])[A.cur[0]-1]||[0,0,0,0,[]])[4].length,rec:store.reciter}:{};
   A.el.addEventListener('ended',afterEnd);
   A.el.addEventListener('pause',()=>{ if(A.el.ended) return; if(A.playing&&A.el.paused){ A.playing=false; paint(); } });
   A.el.addEventListener('error',()=>{ if(!A.el.getAttribute('src')) return; A.playing=false; paint(); toast(T('audioErr')); });

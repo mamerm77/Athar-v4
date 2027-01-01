@@ -85,7 +85,7 @@ function riwAyahs(C, r) { const W = riwWords(C, r), A = new Map(); W.forEach(w =
 const KIND = c => c === 'f' ? L('فرش (اختلاف في الكلمة)', 'Farsh (word variant)') : L('همز أو تسهيل أو إبدال', 'Hamzah, easing or substitution');
 
 /* ── audio: one shared element ── */
-const AU = new Audio(); AU.preload = 'none'; let AUq = [], AUi = 0, AUlabel = '';
+const AU = new Audio(); AU.preload = 'none'; AU._heard = () => ({ s: (AUq[AUi] || {}).s || 0 }); let AUq = [], AUi = 0, AUlabel = '';
 /* an item is { u, t } for a whole file, { u, t, st, en } for one ayah inside a surah file (ms),
    or { u, t, tm, r, s } for a whole surah that follows along with mp3quran ayah timings */
 const FOL = { mode: 'none', ca: null };

@@ -1,7 +1,24 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.46 / v349 / 269: listening, step 6 (insights), and no nature sound under recitation
+- Branch `claude/316-insights`, on top of `claude/315-reciters`. Merged to `main` and released 2027-01-01.
+- New file `web/listen-log.js` (`window.ATHAR_HEARD`), page `#heard` (child of `#gmedia`). **Off until the person turns it on.**
+- Its own IndexedDB store `athar-heard` (`days`, `kv`). Never in `S`, `ATHAR_MAP.STORES` or the backup, and never sent. Keep it that way.
+- A player is counted when its audio element has `_heard()` returning `{s,v,n,rec,ctx}`: the main engine, the stream, Majeed, Tayiba, and the qira'at player (time and surah only). Practice clips (Hifz Studio, word by word) are not counted.
+- Only heard seconds count. An ayah counts after four fifths of it; a surah when all its ayahs were heard within 7 days.
+- `app.js`: `ambQuiet()` silences nature sounds as soon as any voice plays (`__audioClaim`) and brings them back about 4 seconds after it ends.
+- Urdu and Indonesian strings are drafts.
+
+## 3.99.45 / v348 / 268: listening, step 5 (reciter pages)
+- Branch `claude/315-reciters`. Merged to `main` with 3.99.46, released 2027-01-01.
+- New file `web/reciters.js` (`window.ATHAR_RECS`): `#gaudio` is the list of all 46 recitations (search, filters, favourites), `#greciter` the page of one (continue, shuffle, 114 surahs, downloads). `chunk-golden.js` only delegates. Both routes left the `FULL` set, so the app's own bar shows.
+- Playing a reciter here no longer changes the app's reciter; "Use in the whole app" does.
+- New saved key `S.recAt[reciter] = {s,v,ct,at}`, written in `mpSaveAt`, cleared with the listening history.
+- Downloads use `audioDownload` through one queue that goes on when the page is left.
+- Style and riwaya are shown only where the recitation's own name says so. Urdu and Indonesian strings are drafts.
+
 ## 3.99.44 / v347 / 267: listening, steps 3 and 4 (Listening home, full-screen player)
-- Branch `claude/314-listening`, on top of steps 1 and 2. Not merged, not deployed.
+- Branch `claude/314-listening`, on top of steps 1 and 2. Merged to `main` (`b61138e8`) and live since 2027-01-01.
 - New file `web/listening.js` (`window.ATHAR_HOME`). `#gmedia` is now the Listening home: continue, four sessions (Sleep, Study, Work, Reflection; each starts a playlist the user can change, `S.lcards`), reciters, random reciter, history, playlists. Every old link of the page is kept under "More listening".
 - `#gplayer` is the full-screen player on the same engine (`MP`). With nothing playing it opens the home. Hold next/previous = surah. Swipe up on the small player opens it; swipe down closes it only when paused.
 - The session purpose (`MP.ctx`) is only what the user picked; never guessed, never sent. Favourites are an ordinary playlist with id `fav`.

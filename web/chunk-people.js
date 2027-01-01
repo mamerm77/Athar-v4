@@ -246,6 +246,7 @@ SCREENS.stream=(el)=>{ const R=(typeof RECITERS!=='undefined'?RECITERS:[]);
   let s=Math.max(1,Math.min(114,+(S.streamS||1))), v=1, rec=S.reciter||(R[0]&&R[0][0])||'', loop=!!S.streamLoop, sleepMin=0;
   let playing=false, errMsg='', au=window.__streamAu||(window.__streamAu=new Audio());
   const ZZ=window.ATHAR_SLEEP.make({el:()=>au,fade:()=>S.slpFade==null?30:S.slpFade,stop:()=>{ au.pause(); playing=false; sleepMin=0; if(cur.r==='stream') draw(); }});
+  au._heard=()=>({s,v,rec,n:aCount(s)});
   const aCount=sn=>((D&&D[sn-1]&&D[sn-1][4])?D[sn-1][4].length:7);
   const draw=()=>{ const su=(D&&D[s-1])||['Surah '+s,'Surah '+s], tot=aCount(s);
     el.innerHTML=`<div class="scr" style="padding-bottom:110px">${title(L('بث التلاوة','Recitation Stream'),L('قائمة آيات وسور متواصلة من نفس القرّاء والمصادر','Continuous ayah-by-ayah queue using existing reciters'))}
