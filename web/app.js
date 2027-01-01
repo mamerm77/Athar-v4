@@ -28,7 +28,7 @@ const TASB_I=()=>H.findIndex(c=>c.k==='tasabih');
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.54', APP_CACHE=window.ATHAR_CACHE='v357', APP_BUILD='277', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.55', APP_CACHE=window.ATHAR_CACHE='v358', APP_BUILD='278', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -4575,7 +4575,7 @@ if(!localStorage.getItem(KEY)) setPreset('fiveskies');
 if(!S.v204){ S.v204=true; S.frame='minimal'; save(); }
 if(!S.v278){ S.v278=true; if(!S.presetPicked){ const _pc=S.pageColor; setPreset('fiveskies'); if(_pc) S.pageColor=_pc; } save(); } /* migration never overwrites an explicit page colour */
 if(!S.v203){ S.v203=true; if(S.nav==='drawer'||S.preset==='golden'){ const _pc=S.pageColor; setPreset('noor_emerald'); if(_pc) S.pageColor=_pc; } save(); }
-queueMicrotask(()=>{ if(!syncHash()) render(); }); /* after the whole module (incl. live sky and packs) is defined */
+queueMicrotask(()=>{ try{ const eh=window.__atharEarlyHash; if(eh&&eh!==location.hash) location.hash=eh; }catch(_){} if(!syncHash()) render(); }); /* after the whole module (incl. live sky and packs) is defined */
 if(!S.locSet&&navigator.geolocation){ try{ navigator.geolocation.getCurrentPosition(p=>{ const c=nearCity(p.coords.latitude,p.coords.longitude); S.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),city:c}; S.locSet=true; save(); try{ wxFetch&&wxFetch(true); }catch(e){} if(cur.r==='today') render(); },()=>{},{timeout:8000}); }catch(e){} }
 const _isDeepHash=()=>{ const h=(window.ATHAR_MAP?ATHAR_MAP.hash():location.hash||'').trim(); return !!h&&!/^#\/?(today)?$/i.test(h); };
 const _initialDeep=_isDeepHash();
