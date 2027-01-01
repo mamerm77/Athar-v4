@@ -334,3 +334,11 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - More: eight sections (`BIG` in `tools-hub.js`), each opened by `go('more',{s})`; "Stories and lessons" opens the `explore` page. Every page sits in exactly one place; unknown new pages join the last heading of their map.js section. `gaps` now opens More; its links moved to Hajj and Halal, its "not claimed yet" note to Setup check.
 - `today-listen.js`: "Listen today" on Today, chosen by date only.
 - 111 videos still have no picture; scene list and code-to-video map were given to the owner (v001 to v111).
+
+## 3.99.49 (v352, build 272): adhkar reviewed, virtue lines, Tasabih, still page
+- `web/hisn-extra.js` is made by `node tools/build-hisn-extra.mjs` (never by hand). It adds 7 dhikr to chapters 0 and 26, always at the end of the list, so `chapter:item` numbers of counts and recordings never change; `it[2]` = {src, tod, after}. 2:285-286 is for the evening only, copied from quran-data.js.
+- `F` = virtue, source, grading note, English, by `chapter:item`; shown by `adFadl()` in 11px under the dhikr. A disputed hadith says so. Numbers of the six books were checked against their text. Draft, awaiting a scholar.
+- Tasabih: chapter `k:'tasabih'`, always after the khatmah du'a (index 133). Third tab beside morning and evening. No hadith joins the twenty; each line says whether the hundred is from its hadith.
+- Counting on the adhkar page repaints only the touched card (`adPaint`), no render; when a dhikr is complete the next unsaid one comes to the top, and nothing moves if none is after it. Full screen still renders.
+- Tap sound: adhkar has its own choice `athar-adhkar-sound-v1`, silent by default; new `soft` sound; the misbaha keeps its own choice.
+- quiet.js after-prayer flow keeps to Hisn's own eight items.

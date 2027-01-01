@@ -11,9 +11,13 @@ const L = X.L;
 const KEY = 'athar-tasbih-sound-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
 const st = Object.assign({ sound: 'bead' }, load());
-const saveSt = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+/* the adhkar pages have a choice of their own, and it is silence until a person picks a sound (3.99.49) */
+const KEYA = 'athar-adhkar-sound-v1'; let adhSnd = 'off'; try { adhSnd = localStorage.getItem(KEYA) || 'off'; } catch (e) {}
+const inAdh = () => { const c = X.cur || {}; return ['adhkar', 'azkarset', 'azkarcol'].includes(c.r) || (c.r === 'dhikr' && c.p && c.p.t === 'adh'); };
+const snd = () => inAdh() ? adhSnd : st.sound;
+const setSnd = k => { try { if (inAdh()) { adhSnd = k; localStorage.setItem(KEYA, k); } else { st.sound = k; localStorage.setItem(KEY, JSON.stringify(st)); } } catch (e) {} };
 const SOUNDS = [
-  ['bead', 'خرزة', 'Bead'], ['tick', 'تيك', 'Tick'], ['wood', 'خشب', 'Wood'],
+  ['soft', 'لمسة خفيفة', 'Soft touch'], ['bead', 'خرزة', 'Bead'], ['tick', 'تيك', 'Tick'], ['wood', 'خشب', 'Wood'],
   ['drop', 'قطرة', 'Drop'], ['chime', 'جرس', 'Chime'], ['off', 'صامت', 'Off']];
 const quiet = () => !!(X.S && X.S.masjid);
 /* every Quick Tool (TKALL order) — Today bottom shows all of them, not 11 */
@@ -51,18 +55,19 @@ function noise(dur, freq, q, gain, when) { const ac = ctx(); if (!ac) return;
   const g = ac.createGain(); g.gain.setValueAtTime(gain, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(f).connect(g).connect(ac.destination); src.start(t); src.stop(t + dur + 0.02); }
-function play(kind, when) { if (st.sound === 'off' || quiet()) return; played++;
+function play(kind, when) { if (snd() === 'off' || quiet()) return; played++;
   const v = 1 + (Math.random() - 0.5) * 0.08; /* beads never sound identical twice */
-  if (kind === 'bead') { noise(0.05, 2600 * v, 6, 0.5, when); tone('sine', 1150 * v, 620 * v, 0.07, 0.22, when); }
+  if (kind === 'soft') noise(0.03, 1400 * v, 1.2, 0.07, when);
+  else if (kind === 'bead') { noise(0.05, 2600 * v, 6, 0.5, when); tone('sine', 1150 * v, 620 * v, 0.07, 0.22, when); }
   else if (kind === 'tick') { noise(0.03, 4200 * v, 9, 0.42, when); tone('square', 2100 * v, 1500 * v, 0.03, 0.07, when); }
   else if (kind === 'wood') { tone('sine', 340 * v, 170 * v, 0.09, 0.55, when); noise(0.04, 900 * v, 4, 0.25, when); }
   else if (kind === 'drop') { tone('sine', 880 * v, 240 * v, 0.16, 0.4, when); }
   else if (kind === 'chime') { tone('sine', 1568 * v, 1568 * v, 0.5, 0.18, when); tone('sine', 2349 * v, 2349 * v, 0.34, 0.08, when); } }
-const click = () => play(st.sound);
+const click = () => play(snd());
 const transition = () => { /* shape / selector change: a short bead-roll */
-  if (st.sound === 'off' || quiet()) return;
-  [0, 0.055, 0.11, 0.165].forEach((w, i) => play(st.sound, w)); };
-window.__tasbihSound = { play: click, transition, get played() { return played; }, get sound() { return st.sound; } };
+  if (snd() === 'off' || quiet()) return;
+  [0, 0.055, 0.11, 0.165].forEach((w, i) => play(snd(), w)); };
+window.__tasbihSound = { play: click, transition, get played() { return played; }, get adhkar() { return inAdh(); }, get sound() { return snd(); } };
 
 /* ── layout CSS: selector above, counter centred, no scroll to reach it ── */
 const css = document.createElement('style'); css.id = 'tc-css'; css.textContent = `
@@ -134,17 +139,17 @@ document.head.appendChild(css);
 
 /* one button that names the chosen tap sound; touching it opens the list, choosing closes it again */
 const soundBar = () => { const d = document.createElement('div'); d.className = 'tc-sound'; let open = false;
-  const draw = focus => { const cur = SOUNDS.find(x => x[0] === st.sound) || SOUNDS[0];
+  const draw = focus => { const cur = SOUNDS.find(x => x[0] === snd()) || SOUNDS[0];
     d.innerHTML = `<button type="button" class="tc-pick" data-tcopen aria-haspopup="listbox" aria-expanded="${open}">${X.ic("speaker", 18)} <span>${L('صوت الضغطة', 'Tap sound')}: <b>${L(cur[1], cur[2])}</b></span><i class="tc-chev" aria-hidden="true"></i></button>` +
-      (open ? `<div class="tc-list" role="listbox" aria-label="${L('صوت الضغطة', 'Tap sound')}">${SOUNDS.map(([k, ar, en]) => `<button type="button" role="option" aria-selected="${st.sound === k}" class="${st.sound === k ? 'on' : ''}" data-tcs="${k}">${L(ar, en)}</button>`).join('')}</div>` : '');
+      (open ? `<div class="tc-list" role="listbox" aria-label="${L('صوت الضغطة', 'Tap sound')}">${SOUNDS.map(([k, ar, en]) => `<button type="button" role="option" aria-selected="${snd() === k}" class="${snd() === k ? 'on' : ''}" data-tcs="${k}">${L(ar, en)}</button>`).join('')}</div>` : '');
     if (open) { const l = d.querySelector('.tc-list'); l.scrollIntoView && l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     if (focus) { const x = d.querySelector(open ? '[data-tcs].on' : '[data-tcopen]'); x && x.focus({ preventScroll: true }); } };
   draw();
   d.onkeydown = e => { if (e.key === 'Escape' && open) { e.stopPropagation(); open = false; draw(1); } };
   d.onclick = e => { if (e.target.closest('[data-tcopen]')) { open = !open; return draw(1); }
     const b = e.target.closest('[data-tcs]'); if (!b) return;
-    st.sound = b.dataset.tcs; saveSt(); open = false; draw(1);
-    if (st.sound !== 'off') { const was = quiet(); if (!was) click(); } };
+    setSnd(b.dataset.tcs); open = false; draw(1);
+    if (snd() !== 'off') { const was = quiet(); if (!was) click(); } };
   /* its place is at the foot of the page, after the buttons that play the dhikr */
   const settle = () => { if (!d.isConnected) return; shapes(d); const scr = d.closest('#app > .scr') || d.closest('.scr'), b = scr && scr.querySelector('[data-dlbar]'), x = d.closest('.tc-foot') || d;
     if (b) { if (b.nextElementSibling !== x) b.after(x); } else if (scr && scr.lastElementChild !== x) scr.appendChild(x); };

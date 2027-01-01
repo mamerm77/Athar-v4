@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v351';
-const RUNTIME_CACHE = 'athar-v4-runtime-v351';
-const WARM_CACHE = 'athar-v4-warm-v351';
+const CACHE_NAME = 'athar-v4-shell-v352';
+const RUNTIME_CACHE = 'athar-v4-runtime-v352';
+const WARM_CACHE = 'athar-v4-warm-v352';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -401,6 +401,7 @@ const WARM_ASSETS = [
   './mushaf-meta.js',
   './quran-data.js',
   './hisn-data.js',
+  './hisn-extra.js',
   './kids-stories.js',
   './qul/roots.json',
   './art/dusk01.webp',
@@ -505,7 +506,7 @@ function isImmutableAsset(pathname) {
     /\/chunk-.*\.js$/.test(pathname) ||
     /\/tafsir-.*\.js$/.test(pathname) ||
     /\/quran-data\.js$/.test(pathname) ||
-    /\/hisn-data\.js$/.test(pathname)
+    /\/hisn-(data|extra)\.js$/.test(pathname)
   );
 }
 

@@ -217,7 +217,8 @@ function model(scr) {
       m.n = Math.max(0, m.goal - left); m.entry = e;
       const mn = e.querySelector('.menote'); m.note = mn ? mn.textContent.trim() : '';
       const src = e.querySelector('[data-adsrc]');
-      m.src = src ? src.textContent.trim() : ''; }
+      const fd = e.querySelector('[data-adfadl]');
+      m.src = (fd ? fd.textContent.trim() + '\n' : '') + (src ? src.textContent.trim() : ''); }
     m.today = (s.adDay || {})[k] || 0; m.dots = entries.length; m.step = idx;
   } else if (r === 'adhkar' || (r === 'dhikr' && t === 'adh')) {
     m.kind = 'adh-list'; m.title = L('الأذكار', 'Adhkar');
@@ -514,8 +515,8 @@ function buildSide(root, scr) {
   /* tap sound: every user-chosen click sound, previewed on choice */
   { const x = sec(L('صوت الضغطة', 'Tap sound'), 'look');
     const cur = window.__tasbihSound ? window.__tasbihSound.sound : 'bead';
-    const SND = { bead: 'gbeads', tick: 'timetable', wood: 'grove', drop: 'flow', chime: 'galerts', off: 'pause' };
-    [['bead','خرزة','Bead'],['tick','تيك','Tick'],['wood','خشب','Wood'],
+    const SND = { soft: 'grove', bead: 'gbeads', tick: 'timetable', wood: 'grove', drop: 'flow', chime: 'galerts', off: 'pause' };
+    [['soft','لمسة خفيفة','Soft touch'],['bead','خرزة','Bead'],['tick','تيك','Tick'],['wood','خشب','Wood'],
      ['drop','قطرة','Drop'],['chime','جرس','Chime'],['off','صامت','Off']]
     .forEach(([k, ar, en]) => T(x, 'snd:' + SND[k], L(ar, en), () => {
         const open = scr.querySelector('[data-tcopen]'); if (open) open.click();

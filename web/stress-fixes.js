@@ -250,7 +250,7 @@ html[data-sf-text] #app .chips{flex-wrap:wrap;overflow-x:visible}`;
      the opened list fully into view (it sits below the fold). */
   document.addEventListener('click', e => {
     const opt = e.target.closest && e.target.closest('[data-tcs]');
-    if (opt) { try { localStorage.setItem('athar-tasbih-sound-v1', JSON.stringify({ sound: opt.dataset.tcs })); } catch (err) {} return; }
+    if (opt) { if (window.__tasbihSound && window.__tasbihSound.adhkar) return; try { localStorage.setItem('athar-tasbih-sound-v1', JSON.stringify({ sound: opt.dataset.tcs })); } catch (err) {} return; }
     if (e.target.closest && e.target.closest('[data-tcopen]')) {
       setTimeout(() => {
         const list = document.querySelector('.tc-list');

@@ -338,6 +338,10 @@ body.navhide .navpeek{display:block}
 .adreq b{font-size:1.25rem;color:var(--accent)}
 .adreq small{font-size:0.875rem;color:var(--ink2)}
 /* centred, large repeat counter at the bottom of each dhikr */
+#app .card .adfadl{margin:6px 0 0!important;font-size:.6875rem!important;line-height:1.55!important;color:var(--ink2,var(--muted));text-align:center;text-wrap:balance}
+.adfadl b{font-weight:700;color:var(--accent)}
+#app .card .adfadl :is(b,span){font-size:inherit!important}
+.adfadl span{opacity:.85}
 .adfoot{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .adfoot .adcnt{width:104px;height:104px}
 .adfoot .adcnt circle{stroke-width:7}
@@ -345,7 +349,7 @@ body.navhide .navpeek{display:block}
 .adfoot .adcnt.done b{font-size:2.75rem}
 .adfoot .adreq{text-align:center;font-size:1rem}
 .adfoot .adreq b{font-size:1.375rem}
-.adfoot .adact{position:absolute;bottom:0;inset-inline-end:0}
+.adfoot .adact{position:static;justify-content:center;margin-top:2px} /* below the words, never over them */
 .adfoot .adcnt{width:auto;height:auto;min-width:80px}
 .adfoot .adcnt b{font-size:3.5rem;line-height:1.1}
 .menote{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,transparent);border-inline-start:3px solid var(--accent)}

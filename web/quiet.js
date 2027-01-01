@@ -54,7 +54,7 @@ const boot = () => {
   const adhkarFlow = p => {
     const open = () => {
       const ch = X.H && X.H[26]; if (!ch || !ch.i || !ch.i.length) { X.go('adhkar', { c: 26 }); return; }
-      const stages = ch.i.map((it, i) => ({ text: it[0], target: i === 0 ? 3 : (+it[1] || 1), meaning: MEANINGS[i] || '' }));
+      const stages = ch.i.filter(it => !it[2]).map((it, i) => ({ text: it[0], target: i === 0 ? 3 : (+it[1] || 1), meaning: MEANINGS[i] || '' }));
       let idx = 0, counts = stages.map(() => 0), credited = false;
       const opener = document.activeElement;
       const el = document.createElement('div'); el.className = 'qt-flow'; el.setAttribute('role', 'dialog');
