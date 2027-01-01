@@ -1,7 +1,7 @@
 ﻿# ATHAR Sync Handoff
 
 ## 3.99.50 / v353 / 273: playlists finished, small listening items, video pictures
-- Branch `claude/321-pictures-playlists`. Not merged yet. The playlists part was started as 3.99.47 on `claude/317-playlists-full`; no 3.99.47 was released.
+- Branch `claude/321-pictures-playlists`. Includes Antigravity's 3.99.50 (Explore shelves, `debf85c8`). The playlists part was started as 3.99.47 on `claude/317-playlists-full`; no 3.99.47 was released.
 - 110 pictures made for lessons and series (`web/art/vid/v001…v111.webp`, 800x800, 6 MB, loaded only when seen), mapped in `ATHAR_VART`. v018 is missing, v034 is to be made again (five pillars). In v094 (seerah) the small human figures were removed.
 - **The app's name is now أثر طيّب (Athar Tayyib in English).** Unchanged on purpose: app id `app.athar.mobile`, storage keys, the `app:'ATHAR'` marker in legacy packs, `ATHAR v61` (the old app), the أثر tasbih tab, desktop `productName` (its data folder follows it).
 - `web/adhkar-icons.js`: a 3D object for each of the 134 chapters and for every dhikr (by what it says). Stand-ins wait for new objects: the owner has a Gemini prompt (z01 to z24).
@@ -345,7 +345,7 @@ The following OpenITI-derived datasets are licensed **CC BY-NC-SA 4.0** (non-com
 - Golden's tab bar is gone; its tools are ordinary pages (`gHead` = `title`). Sidebar entries moved to the app's own groups.
 - `map.js` section `exp`; `khutbah` page; `r-explore`, `khutbah`/`explore` objects are original drawings. Ledger: stories and watch moved from learn to exp at the owner's request.
 - Speed: `pageVerses` indexed once; surah rows built once; the surah behind the Majeed index rests while it is open.
-- 3.99.47 (playlists) was a separate branch; it is released as 3.99.50.
+- 3.99.47 (playlists) was a separate branch; it is released as 3.99.51.
 - More: eight sections (`BIG` in `tools-hub.js`), each opened by `go('more',{s})`; "Stories and lessons" opens the `explore` page. Every page sits in exactly one place; unknown new pages join the last heading of their map.js section. `gaps` now opens More; its links moved to Hajj and Halal, its "not claimed yet" note to Setup check.
 - `today-listen.js`: "Listen today" on Today, chosen by date only.
 - 111 videos still have no picture; scene list and code-to-video map were given to the owner (v001 to v111).
