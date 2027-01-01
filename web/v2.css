@@ -1414,3 +1414,8 @@ body.nomotion #pmenu,body.nomotion #pmenu *{transition:none!important}@media(pre
 .scene.pho{background:var(--sky-hor)}.scene.pho .skyg{background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 40%,var(--sky-hor) 66%)}.scene.pho .phim{position:absolute;inset:44% 0 0;z-index:2;background-size:cover;background-position:50% 30%;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
 #bgscene .scene.pho .phim{opacity:.24}
 .az-i.az-i{width:var(--az);height:var(--az);border-radius:1rem}.az-i.az-i .ai-o{transform:scale(1.1)}.az-d.az-d{display:block;margin:0 auto .375rem}.az-w{position:relative;flex:none;display:block}.az-w b{position:absolute;inset-block-end:-.375rem;inset-inline-start:-.5rem;min-width:1.125rem;height:1.125rem;padding:0 .25rem;border-radius:99px;background:var(--accent);color:#1a1a2e;font-size:.6875rem!important;line-height:1.125rem;text-align:center;font-weight:700}
+/* 3.99.55: buttons in a wrapping row go to the next line instead of being squeezed to one letter a line */
+#app .row[style*="flex-wrap:wrap"]>.btn,.sheet .row[style*="flex-wrap:wrap"]>.btn{flex-basis:auto!important}
+/* downloaded Qur'an and book rows: words on the first line, the two buttons under them */
+#app .uae-row{flex-wrap:wrap;row-gap:10px}#app .uae-row .uae-info{flex:1 1 0;min-width:calc(100% - 76px)}#app .uae-row .uae-acts{flex:1 1 100%;display:flex;gap:8px}#app .uae-row .uae-acts>*{flex:1 1 0;justify-content:center;text-align:center}#app .uae-row .uae-t:lang(en){text-transform:capitalize}
+@media(min-width:700px){#app .uae-row .uae-info{min-width:0;flex:1 1 40%}#app .uae-row .uae-acts{flex:0 0 auto}}
