@@ -108,12 +108,12 @@ body.calm #app .yc small,#app .yc small,.yc small,body.calm #app .ls-r.v small,.
 .yc{contain-intrinsic-size:172px 172px}
 .yh>em.ser,.yc em.ser,#app .yc-p>em.ser{display:grid;place-items:center;width:30px;height:26px;padding:0}
 
-/* starter 26 cinematic cards: real picture fills the card, gradual dark deep-emerald to charcoal to black, title one proportional line where possible (wraps to 2 lines inside reserved area for long names so card height never changes), person/channel much smaller, no description */
+/* starter 26 cinematic cards: real picture fills the card, gradual dark deep-emerald to charcoal to black, title proportional (up to 3 lines inside reserved area for long names so card height never changes), person/channel much smaller (up to 2 lines), no description */
 .yc,.yh{background:linear-gradient(180deg,#06392b 0%,#17201d 55%,#000 100%)}
-.yc::after,.yh::after,.ls-r.v>button:first-child::after{inset-block-start:44%;background:linear-gradient(180deg,rgba(6,57,43,0) 0%,rgba(23,32,29,.55) 45%,rgba(0,0,0,.94) 100%)!important}
+.yc::after,.yh::after,.ls-r.v>button:first-child::after{inset-block-start:34%;background:linear-gradient(180deg,rgba(6,57,43,0) 0%,rgba(23,32,29,.55) 45%,rgba(0,0,0,.94) 100%)!important}
 .yc-p img,.yh img{object-fit:cover;width:100%;height:100%}
-#app .yc b,.eps .yc b,.yc b,#app .ls-r.v b,.ls-r.v b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word;text-overflow:clip;max-width:100%;font-size:clamp(.75rem,6.6cqw,.9375rem);line-height:1.28}
-#app .yc b:has(+small),.yc b:has(+small){bottom:24px}
-#app .yh b,.yh b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word;text-overflow:clip;max-width:100%;font-size:clamp(1rem,5.6cqw,1.5625rem);line-height:1.28}
-#app .yc small,.yc small,body.calm #app .ls-r.v small,.ls-r.v small{font-size:clamp(.6875rem,4.8cqw,.75rem)!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#app .yh small,.yh small{font-size:clamp(.75rem,2.8cqw,.875rem)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .yc b,.eps .yc b,.yc b,#app .ls-r.v b,.ls-r.v b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;white-space:normal;overflow:hidden;overflow-wrap:break-word;text-overflow:clip;max-width:100%;font-size:clamp(.6875rem,5.6cqw,.9375rem);line-height:1.22}
+#app .yc b:has(+small),.yc b:has(+small){bottom:34px}
+#app .yh b,.yh b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;white-space:normal;overflow:hidden;overflow-wrap:break-word;text-overflow:clip;max-width:100%;font-size:clamp(.9375rem,5.2cqw,1.5rem);line-height:1.24}
+#app .yc small,.yc small,body.calm #app .ls-r.v small,.ls-r.v small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word;text-overflow:clip;font-size:clamp(.625rem,4.4cqw,.75rem)!important;line-height:1.25!important;bottom:6px;max-width:100%}
+#app .yh small,.yh small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word;text-overflow:clip;font-size:clamp(.6875rem,2.8cqw,.875rem)!important;line-height:1.25!important}

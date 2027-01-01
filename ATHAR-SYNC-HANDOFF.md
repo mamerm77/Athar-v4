@@ -4,8 +4,9 @@
 
 - Reviewed `web/lang-xl.js` Urdu and Indonesian drafts and fixed 8 clear errors (wrong words `Reader` in `ur` and `Due now` in `id`, archaic `Built-in` in `ur`, Urdu gender grammar in TTS note, leftover English `Downloads`/`Files` in `ur` and `Timer` in `id`, and duplicate object-literal keys `Search settings`/`Search tools` in `ur` and `id`). Draft/native-review-owed status kept.
 - Added Urdu (`ur`, RTL) and Indonesian (`id`, LTR) translations for all 25 page guidance entries and UI chrome in `web/guidance.js`, and wired `txt()` and `dock.dir` so `ur`/`id` are selected directly when active. Native `ur`/`id` review is still owed.
-- Updated cinematic video card titles in `web/lessons.css` (`.yc b`, `.yh b`, `.ls-r.v b`) from single-line ellipsis truncation to 2-line clamp inside the reserved lower gradient zone, keeping card height identical (`aspect-ratio: 1` / `1.06`), person name much smaller, no description, and full `aria-label`/`title` preserved.
-- Files: `web/lang-xl.js`, `web/guidance.js`, `web/lessons.css`, `web/app.js`, `web/sw.js`, `mobile/android/app/build.gradle`, `ATHAR-SYNC-HANDOFF.md`.
+- Updated cinematic video card titles and person names in `web/lessons.css` (`.yc b`, `.yh b`, `.ls-r.v b` up to 3-line clamp; `.yc small`, `.yh small`, `.ls-r.v small` up to 2-line clamp with `bottom: 34px` title clearance and higher `34%` gradient start) so the longest real EN/AR titles and person names fit inside the reserved height without overlap or dots, keeping card height identical (`aspect-ratio: 1` / `1.06`) and cinematic card preserved.
+- Fixed Windows `fileURLToPath` path handling in `tools/architecture-gates.mjs` (gate repair only, no logic change) so all 5 gates run and pass on Windows.
+- Files: `web/lang-xl.js`, `web/guidance.js`, `web/lessons.css`, `tools/architecture-gates.mjs`, `web/app.js`, `web/sw.js`, `mobile/android/app/build.gradle`, `ATHAR-SYNC-HANDOFF.md`.
 - Not done: native-speaker review of Urdu and Indonesian strings (`web/lang-xl.js`, `web/guidance.js`) is still owed; real-device visual/overflow proof (iPhone/Android) and headless Playwright screenshot proof (Playwright not installed in this environment) are still owed.
 
 ## 3.99.59 / v362 / 282: P2 bundle 1 (rebased on 3.99.58)
