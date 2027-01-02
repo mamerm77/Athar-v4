@@ -50,7 +50,7 @@ const inApp=(list0.match(/\{ id: '/g)||[]).length;
 const same=(qnav.match(/const SAME = new Set\(\[([^\]]+)\]\)/)?.[1].match(/'/g)||[]).length/2;
 const golden=fs.readFileSync(path.join(web,'golden-data.js'),'utf8');
 const printed=(golden.slice(golden.indexOf('WAY2QURAN_MUSHAFS = ['),golden.indexOf('], w2qCounts')).match(/\{ id: "w2q-/g)||[]).length;
-ok(inApp+printed-same===57,'mushafs = 57 ('+inApp+'+'+printed+'-'+same+')');
+ok(inApp+printed-same===58,'mushafs = 58 ('+inApp+'+'+printed+'-'+same+')');
 
 console.log(fail?('STANDARD-SCALE GATES FAIL '+fail):'STANDARD-SCALE GATES ALL PASS');
 process.exit(fail?1:0);

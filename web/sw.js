@@ -13,9 +13,9 @@
 // - Activate deletes ONLY old athar-v4-{shell,runtime,warm}-vNNN caches.
 //   Download/user caches (athar-qul-*, athar-audio-*, athar-mushaf-*,
 //   athar-covers-*, athar-*-download*, anything else) are never wiped.
-const CACHE_NAME = 'athar-v4-shell-v374';
-const RUNTIME_CACHE = 'athar-v4-runtime-v374';
-const WARM_CACHE = 'athar-v4-warm-v374';
+const CACHE_NAME = 'athar-v4-shell-v375';
+const RUNTIME_CACHE = 'athar-v4-runtime-v375';
+const WARM_CACHE = 'athar-v4-warm-v375';
 const MAX_RUNTIME_ENTRIES = 200;
 const PRESERVED_PREFIXES = ['athar-hisn-audio', 'athar-qul-', 'athar-audio-', 'athar-mushaf-', 'athar-irab-', 'athar-openiti-', 'athar-heritage-', 'athar-covers-'];
 
@@ -76,6 +76,7 @@ const CORE_ASSETS = [
   './tajweed-paint.js',
   './near-mosques.js',
   './float-marks.js',
+  './tajweed-step.js',
   './view-guard.js',
   './explore.js',
   './ui-type.css',
@@ -215,6 +216,7 @@ const WARM_ASSETS = [
   './covers/green-1.webp',
   './covers/majeed-1.webp',
   './covers/new-1.webp',
+  './covers/tj-1.webp',
   './covers/reader-1.webp',
   './covers/shubah-1.webp',
   './covers/tajweed-1.webp',
@@ -413,6 +415,7 @@ const WARM_ASSETS = [
   './art/env/m19.webp',
   './art/env/m19-l.webp',
   './packs/hafs-printed/geom.json?v=2',
+  './packs/hafs-tajweed/geom.json',
   './mushaf-meta.js',
   './quran-data.js',
   './hisn-data.js',
@@ -513,6 +516,7 @@ function isImmutableAsset(pathname) {
     pathname.includes('/mushaf-warsh/') ||
     pathname.includes('/packs/hafs-printed/') ||
     pathname.includes('/packs/hafs-lines/') ||
+    pathname.includes('/packs/hafs-tajweed/') ||
     pathname.includes('/packs/warsh-printed/') ||
     pathname.includes('/icons/') ||
     pathname.includes('/icons3d/') ||

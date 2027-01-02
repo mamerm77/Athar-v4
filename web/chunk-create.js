@@ -2,12 +2,12 @@
    The code is unchanged; it reads the app's shared names (S, L, render, ...) through window.__AX. */
 with(window.__AX){(function(){"use strict";
 SCREENS.spread=(el,p)=>{
-  const copyId=printedCopyId(p), mMeta=printedMeta(copyId), HP=copyId==='new', W=copyId==='warsh';
+  const copyId=printedCopyId(p), mMeta=printedMeta(copyId), HP=copyId==='new', TJ=copyId==='tj', W=copyId==='warsh', K0=HP?'new':TJ?'tj':W?'warsh':'green';
   const single=n=>go('printed',{page:n,copy:copyId},false);
   let pg=Math.max(1,Math.min(604,p.page||1));
   if(!spreadFits()||(!HP&&!printedCopyState(copyId).ready)){ setTimeout(()=>{ if(cur.r==='spread') single(pg); },0); return; }
   const pc=pageCol(), dark=(pc.bg==='#060606'||pc.bg==='#1D2433');
-  const filter=dark?'invert(1) sepia(.25) brightness(.95)':S.pageColor==='sepia'?'sepia(.6) contrast(1.05)':'none';
+  const filter=dark&&TJ?'invert(1) hue-rotate(180deg) brightness(1.1)':dark?'invert(1) sepia(.25) brightness(.95)':S.pageColor==='sepia'?'sepia(.6) contrast(1.05)':'none';
   el.innerHTML=`<div class="scr fs spread" data-root style="background:${pc.bg};color:${dark?'#f4f1e6':'#14231d'}">
     <div class="spread-bar">
       <button type="button" class="ib" data-back aria-label="${T('back')}"><span class="flip">${ic('back',20)}</span></button>
@@ -21,10 +21,10 @@ SCREENS.spread=(el,p)=>{
   const L_=$('[data-l]',el), R_=$('[data-r]',el), layer=$('[data-hl]',el), st=$('[data-stage]',el);
   L_.style.filter=R_.style.filter=filter;
   const right=()=>pg%2?pg:pg-1;
-  const url=n=>HP?hafsPackURL(n):W?wURL(n).then(u=>cropURL('w'+n,u)):mpURL(n);
+  const url=n=>TJ?clrTj(n,1):HP?hafsPackURL(n):W?wURL(n).then(u=>cropURL('w'+n,u)):mpURL(n);
   const recitePage=()=>MP.active&&window.MUSHAF_META?mqPage(W?'warsh':'new',MP.s,MP.v):0;
   const draw=()=>{ layer.querySelectorAll('[data-amp-hl]').forEach(n=>n.remove()); if(!MP.active||cur.r!=='spread') return;
-    mqTrack({kind:HP?'new':W?'warsh':'green',get img(){ return recitePage()===right()?R_:L_; },layer,page:()=>recitePage(),off:()=>{ const q=recitePage(); return q!==right()&&q!==right()+1; },live:()=>cur.r==='spread'&&document.contains(layer)}); };
+    mqTrack({kind:K0,get img(){ return recitePage()===right()?R_:L_; },layer,page:()=>recitePage(),off:()=>{ const q=recitePage(); return q!==right()&&q!==right()+1; },live:()=>cur.r==='spread'&&document.contains(layer)}); };
   const show=(n,turned)=>{ if(turned&&!MQ.auto) MQ.man=Date.now(); pg=Math.max(1,Math.min(604,n)); const r=right(), l=r+1;
     cur.p={page:r,copy:copyId}; try{ history.replaceState({r:'spread',p:cur.p,n:hist.length},'',formatHash('spread',cur.p)); }catch(e){}
     if(W) S.pageW=pg; else S.page=pg; save();
@@ -43,11 +43,11 @@ SCREENS.spread=(el,p)=>{
   /* swiping right brings the next pages, as in a right-to-left book */
   /* holding an ayah opens the same actions as on the single page: tafsir, bookmark, share, listen */
   let x0=null,y0=0,hold=0;
-  const ayahAt=(x,y)=>{ const im=[R_,L_].find(i=>{ const q=i.getBoundingClientRect(); return x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom; }); if(!im) return; const n=im===R_?right():right()+1, kind=HP?'new':W?'warsh':'green';
-    Promise.all([meta(),HP&&!window.__mpGeom?mpGeom().catch(()=>{}):0]).then(()=>{ if(cur.r!=='spread') return; const h=mqHit(kind,n,im,x,y); if(!h) return; posSet(h.s,h.v,mMeta.riw,n); ayahSheet(h.s,h.v,{press:{kind,img:im,page:()=>n},fromPrinted:true,pg:n,copyId}); }); };
+  const ayahAt=(x,y)=>{ const im=[R_,L_].find(i=>{ const q=i.getBoundingClientRect(); return x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom; }); if(!im) return; const n=im===R_?right():right()+1, kind=K0;
+    Promise.all([meta(),HP||TJ?geomLoad(kind).catch(()=>{}):0]).then(()=>{ if(cur.r!=='spread') return; const h=mqHit(kind,n,im,x,y); if(!h) return; posSet(h.s,h.v,mMeta.riw,n); ayahSheet(h.s,h.v,{press:{kind,img:im,page:()=>n},fromPrinted:true,pg:n,copyId}); }); };
   st.onpointerdown=e=>{ x0=e.clientX; y0=e.clientY; clearTimeout(hold); hold=setTimeout(()=>{ if(x0==null) return; x0=null; hapt(10); ayahAt(e.clientX,e.clientY); },450); };
   st.onpointermove=e=>{ if(x0!=null&&(Math.abs(e.clientX-x0)>14||Math.abs(e.clientY-y0)>14)) clearTimeout(hold); };
-  st.onpointerup=e=>{ clearTimeout(hold); if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>50) step(dx>0?1:-1); };
+  st.onpointerup=e=>{ clearTimeout(hold); if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>50) step(dx>0?1:-1); else if(Math.abs(dx)<12&&Math.abs(e.clientY-y0)<12) __qbToggle(); };
   st.onpointercancel=()=>{ clearTimeout(hold); x0=null; }; st.oncontextmenu=e=>{ e.preventDefault(); clearTimeout(hold); x0=null; ayahAt(e.clientX,e.clientY); };
   document.onkeydown=e=>{ if(cur.r!=='spread') return; if(e.key==='ArrowLeft') step(1); else if(e.key==='ArrowRight') step(-1); };
   window.onresize=()=>{ if(cur.r!=='spread') return; if(!spreadFits()) single(right()); else { MQ.sig=''; draw(); } };

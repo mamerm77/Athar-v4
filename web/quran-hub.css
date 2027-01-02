@@ -53,3 +53,39 @@ body{--sky-ink:var(--ink)}
 .shf-b.shf-b{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:.1875rem;max-width:calc(100% - .5rem);white-space:nowrap;border-radius:1rem;padding:.125rem .4375rem .125rem .25rem}
 .shf-o .shf-b i{display:none}
 .shf-b .shf-3d{width:1.125rem;height:1.125rem}
+
+/* the extra step in every mushaf: the same page in coloured tajweed. It comes with the controls and leaves with them, so the page stays clean. */
+.tj-step{position:fixed;z-index:12;inset-inline-start:12px;top:calc(env(safe-area-inset-top) + 78px);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:3px 14px 3px 6px;border:1px solid #d9b65a;border-radius:999px;color:#4a3206;font:700 13px system-ui;background:linear-gradient(160deg,#fffdf3,#f6e7ba 62%,#e2c271);box-shadow:inset 0 1.5px 0 #fff,inset 0 -3px 5px #a8740f40,0 2px 0 #a8740f,0 8px 16px #0004}
+.tj-step[hidden],.chrome-off>.tj-step{display:none}.tj-step:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #a8740f59,0 0 0 #a8740f}:is(.tj-step,.tj-in) img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #0005)}
+[dir=rtl] .tj-step{padding:3px 6px 3px 14px}
+.tj-set{margin-bottom:14px}.tj-set .eyebrow{margin-bottom:8px}.tj-set .seg{margin-bottom:6px}.tj-set .seg button{min-height:44px}.tj-set .note{margin:0}
+
+/* full-screen Quran: header, footer and every floating control lie over the page and leave together */
+body.qclean :is(.as-pill:not(.as-in-bar),#ord-pn,.qmini,.qtpill,#snd-fab,#adhan-pop,.asbtn,[data-folio],.navpeek,#qdock){opacity:0!important;visibility:hidden;pointer-events:none!important}
+body.qclean .as-pill:not(.as-in-bar){transform:translate(-50%,160%)!important}
+body.qov #app [data-root] .mp-page,body.qov #app [data-root].chrome-off .mp-page{top:env(safe-area-inset-top)!important;bottom:env(safe-area-inset-bottom)!important}
+#app [data-root].chrome-off:not(.mp-clear):not(.mp-words-max) .mp-page img{object-fit:fill!important;width:100%!important;height:100%!important}
+body.qov .spread .spread-bar{position:absolute;inset:0 0 auto;z-index:13;padding:calc(env(safe-area-inset-top) + 4px) 10px 4px;background:rgba(15,35,28,.88);color:#fff!important;transition:transform .28s ease,opacity .28s ease}.spread.chrome-off .spread-bar{transform:translateY(-110%);opacity:0;pointer-events:none}
+body.qov .spread .spread-pages{position:absolute;inset:0}
+.qpscr{padding:0!important;min-height:100dvh}.qpscr .qpage{position:fixed;inset:0;z-index:1;border-radius:0;box-shadow:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;justify-content:space-around}
+.qpscr .qp-top{position:fixed;inset:0 0 auto;z-index:3;padding:calc(env(safe-area-inset-top) + 8px) 14px 4px;background:color-mix(in srgb,var(--cardSolid,#fff) 92%,transparent)}.qpscr .qp-top h1{font-size:1.125rem!important;color:var(--ink)!important}
+.qpscr .qp-top,#ord-pn{transition:transform .28s ease,opacity .28s ease}#app.chrome-off .qpscr .qp-top{transform:translateY(-110%);opacity:0;pointer-events:none}.qpscr>.note{display:none}
+body:has(.qpscr) .as-pill{bottom:calc(84px + env(safe-area-inset-bottom))}.qpscr .qp-top h1{line-height:1.35!important}
+body:has(.qpscr) #nav{display:none}
+
+/* the recitation bar: one row with everything in it, the lowest thing on the screen; the row slides sideways, play and stop stay in place */
+#athar-mp#athar-mp#athar-mp{inset:auto 0 0!important;max-width:none;margin:0;padding:0 0 env(safe-area-inset-bottom)!important;border-radius:18px 18px 0 0;border-width:1px 0 0;gap:0!important;display:block;z-index:19!important}
+#athar-mp#athar-mp .amp-one{display:flex;align-items:center;gap:6px;height:58px;padding:6px 0 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}#athar-mp .amp-one::-webkit-scrollbar{display:none}
+#athar-mp#athar-mp :is(.amp-row,.amp-ctrl){display:contents!important}
+#athar-mp#athar-mp .amp-one .amp-btn{flex:none!important;height:44px;min-width:44px;margin:0}#athar-mp#athar-mp .amp-one select.amp-btn{width:auto;padding:0 10px}
+#athar-mp#athar-mp .amp-row .amp-info{order:0;flex:none!important;flex-direction:row;gap:4px;min-height:44px;max-width:none}#athar-mp#athar-mp .amp-refb{flex:none;width:auto}#athar-mp#athar-mp .amp-nameb{flex:none;width:auto;max-width:150px}#athar-mp#athar-mp .amp-rcb[data-amp-rcc]{display:none}
+#athar-mp#athar-mp .amp-one [data-amp-toggle]{position:sticky;inset-inline-start:8px;z-index:2;margin-inline-start:8px;box-shadow:0 0 0 2px var(--cardSolid,var(--bg))}
+#athar-mp#athar-mp .amp-one [data-amp-stop]{position:sticky;inset-inline-end:8px;z-index:2;order:9;margin-inline-end:8px;background:var(--cardSolid,var(--bg));box-shadow:0 0 0 2px var(--cardSolid,var(--bg))}#athar-mp#athar-mp .amp-one [data-amp-more]{order:8}
+#athar-mp#athar-mp .amp-seek{position:absolute;inset:-12px 0 auto;height:24px;padding:0!important;display:block!important;z-index:3}#athar-mp#athar-mp .amp-seek input{position:absolute;inset:0;width:100%;height:24px;margin:0}#athar-mp#athar-mp .amp-seek span{position:absolute;bottom:22px;padding:0 6px;border-radius:8px;font-size:.75rem;line-height:1.5;background:var(--cardSolid,var(--bg));opacity:0;transition:opacity .2s}#athar-mp#athar-mp .amp-seek span:first-child{left:8px}#athar-mp#athar-mp .amp-seek span:last-child{right:8px}#athar-mp#athar-mp .amp-seek:is(:hover,:focus-within,:active) span{opacity:1}
+#athar-mp#athar-mp .amp-err{position:absolute;inset:auto 8px calc(100% + 16px);background:var(--cardSolid,var(--bg));border:1px solid var(--line)}
+body.has-mp #app .mp-bot.mp-dock6,body.has-mp .ordbar,body.has-mp .qfs-bot{bottom:calc(74px + env(safe-area-inset-bottom))!important}body.has-mp #nav{bottom:calc(66px + env(safe-area-inset-bottom))!important}body.has-mp:has(.mp-dock6) .as-pill:not(.as-in-bar){bottom:calc(154px + env(safe-area-inset-bottom))!important}
+#athar-mp#athar-mp .amp-one{gap:1px}#athar-mp#athar-mp .amp-one .amp-btn{flex:1 0 29px!important;min-width:29px;max-width:60px;padding:0;border-color:transparent;background:none}#athar-mp#athar-mp .amp-one .amp-btn.on{background:var(--accent);color:var(--accentInk)}#athar-mp#athar-mp .amp-one [data-amp-toggle]{flex:0 0 44px!important;background:var(--accent);color:var(--accentInk)}
+#athar-mp#athar-mp .amp-one select.amp-btn{flex:1 0 36px!important;padding:0;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}#athar-mp#athar-mp .amp-one [data-amp-timer]{font-size:.75rem;white-space:nowrap}#athar-mp#athar-mp .amp-one [data-amp-follow]{flex:1 0 64px!important}
+#athar-mp#athar-mp .amp-nameb{flex:0 0 40px;max-width:40px;padding:0;background:none;overflow:visible}#athar-mp#athar-mp .amp-nameb .amp-sub{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#athar-mp#athar-mp .amp-nameb:not(:has(.rav)){flex:none;max-width:130px;width:auto}#athar-mp#athar-mp .amp-nameb:not(:has(.rav)) .amp-sub{position:static;width:auto;height:auto;clip-path:none}
+#athar-mp#athar-mp .amp-refb{max-width:68px;padding:0 2px}#athar-mp#athar-mp .amp-ref{white-space:normal;font-size:.8125rem;line-height:1.35}#athar-mp .amp-ref i{display:block;font-style:normal;font-size:.75rem;color:var(--ink2)}
+body.has-mp:not(:has(.mp-dock6)) .as-pill:not(.as-in-bar){bottom:calc(138px + env(safe-area-inset-bottom))!important}

@@ -299,7 +299,7 @@ function open(ctx,at){
     let lastY=0, hidden=false; const setH=h=>{ hidden=h; root.classList.toggle('qhide',h); if(h) root.classList.remove('qopen'); };
     root.addEventListener('scroll',()=>{ const y=root.scrollTop; if(Math.abs(y-lastY)<8) return; if(y>lastY&&y>80&&Date.now()>(window.__qmjShowUntil||0)) setH(true); else if(y<lastY) setH(false); lastY=y; },{passive:true});
     root.addEventListener('click',e=>{ if(e.target.closest('[data-qmore]')){ root.classList.toggle('qopen'); return; } if(e.target.closest('[data-qfull]')){ const d=document; if(d.fullscreenElement) d.exitFullscreen&&d.exitFullscreen(); else (d.documentElement.requestFullscreen?d.documentElement.requestFullscreen().catch(()=>{}):0); setH(true); return; }
-      if(e.target.closest('button,a,input,select,.qmenu,.qhd,.qbar,[data-i],.qa,.qv,.qbas,.qmini,.qfollow')) return; if(window.__qmjPlaying&&!hidden) return; setH(!hidden); });
+      if(e.target.closest('button,a,input,select,.qmenu,.qhd,.qbar,[data-i],.qa,.qv,.qbas,.qmini,.qfollow')) return; hidden=root.classList.contains('qhide'); if(window.__qmjPlaying&&!hidden) return; setH(!hidden); });
   })();
   const applyTheme=()=>{ const th=THEMES[store.theme]; for(const k in th) if(k!=='meta') root.style.setProperty('--q-'+k,th[k]); root.dataset.theme=store.theme; if(meta) meta.setAttribute('content',th.meta); };
   applyTheme(); /* theme set before the first paint of the reader: no flash */
