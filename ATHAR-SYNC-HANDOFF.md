@@ -1,12 +1,14 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.69 (Claude, 2027-01-02): growth plan quiz's Close link moved clear of the floating menu button (welcome-plan.css only).
+
 ## 3.99.68 (Claude, 2027-01-02)
 - Muslim tools (`gapp`) and the golden tools page (`gtools`): every tool is an artwork tile (`gArt` in `chunk-golden.js`, `.qh-tile`), 3 per row on phones, name on the picture. All destinations kept; the `gtools` qibla row became a tile; Rabbana duas and Ramadan added to `gapp`.
 - Names of Allah (`names`): new first tab, a round 99-bead misbaha with the name in the middle; each tap moves one bead. Place kept in `S.nmBeads`. "Name of the day" and the full list are unchanged.
 - `--sky-ink` (set on body): use it for text that sits on the sky inside `.gq` pages.
 - Joined Antigravity 3.99.64 and 3.99.66. From 3.99.65 the version is kept but its removal is undone: owner ruling 2027-01-02, all 11 story episodes are back, and 17 new story cards were added (4 chosen-episode sets, 1 single, 12 playlists). Do not remove stories again.
 
-## Claude branch claude/welcome-growth-plan: growth plan (خطة نموّك), preview only, 3.99.67/v370, draft PR, not merged, not deployed
+## Claude branch claude/welcome-growth-plan: growth plan (خطة نموّك), 3.99.67/v370, merged (#17) and live
 
 - New `web/welcome-plan.js` + `web/welcome-plan.css` (listed in `index.html` and `CORE_ASSETS` in `sw.js`). Pages `wplan` (map.js section prog, More > My progress > Today's goal) and `wquiz` (DETAIL of wplan). Today gets one card after the State Map (`[data-wq-card]`), drawn on the State Map's `.scr`, listeners on the card only.
 - Flow: 8 one-screen questions (prayer, Qur'an, meaning, hifz, adhkar, du'a, character, learning; each skippable) + daily minutes + quiet time -> garden of 8 plants (seed/sprout/young plant/tree, words only, no scores) -> up to 3 focus areas (prayer first when it needs care) -> four-week path that adds one or two steps a week -> Today steps with lanterns -> weekly check (too much / about right / more / pause) -> re-check after week 4 shows then -> now.
