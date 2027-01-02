@@ -35,3 +35,8 @@ body.nomotion .guide-dock{animation:none}
 .ts-door.guide-quiet-door .ts-pic{display:none}
 .ts-door.guide-quiet-door i{display:none}
 .ts-door.guide-quiet-door b{font-size:14px;font-weight:500}
+/* fully see-through (owner ruling 2027-01-02): nine tenths clear; only a light softening keeps the page's own words from mixing with the tip's */
+.guide-dock.guide-dock,.coach-dock.coach-dock{background:rgba(4,21,15,.1)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;transition:opacity .25s;overflow:visible}.guide-dock.guide-out,.coach-dock.guide-out{opacity:0;pointer-events:none}
+:is(.guide-dock.guide-dock,.coach-dock.coach-dock) :is(h2,p,.eyebrow,.guide-eyebrow){color:#fff!important;font-weight:700;text-shadow:0 0 2px #04150f,0 0 3px #04150f,0 0 4px #04150f,0 0 6px #04150f,0 1px 10px #04150f,0 0 16px #04150f}:is(.guide-dock.guide-dock,.coach-dock.coach-dock) :is(.eyebrow,.guide-eyebrow){color:#ffe3a0!important}
+:is(.guide-dock.guide-dock,.coach-dock.coach-dock) :is(.guide-dots,.coach-dots){filter:drop-shadow(0 0 2px #04150f) drop-shadow(0 0 3px #04150f)}
+:is(.guide-dock.guide-dock,.coach-dock.coach-dock) .btn.s2{background:#04150f8c!important;color:#fff!important;border:1px solid #ffe3a0!important}

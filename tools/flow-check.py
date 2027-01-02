@@ -39,6 +39,12 @@ async def main():
         for _ in range(5):
             await pg.mouse.click(195, 420); await W(90); await pg.mouse.click(195, 420); await W(1400); seen.append(await ev("()=>{const i=document.querySelector('#app img[data-img]');return [__AX.cur.p.copy,__AX.cur.p.page,i&&i.naturalWidth>300,__AX.S.last.copy]}"))
         ok([x[0] for x in seen] == ['new'] * 3 + ['tj', 'new'] and all(x[1] == 50 and x[2] and x[3] == 'new' for x in seen), 'double tap reaches the coloured tajweed page and returns', seen)
+        # auto-scroll goes on, joined page to page, when the mushaf is changed on the way
+        await load('#printed/new/50'); await ev("()=>{const s=JSON.parse(localStorage.getItem('athar.v2'));document.querySelector('[data-as-btn]').click()}"); await W(3000); await ev("()=>document.querySelector('[data-tj-step]').click()"); await W(2500)
+        g = await ev("()=>{const v=__PR.VS.el;if(!v)return null;const s=[...v.querySelectorAll('section')];return [__AX.cur.p.copy,!!window.__asOn,Math.max(...s.slice(1).map((x,i)=>x.offsetTop-s[i].offsetTop-s[i].offsetHeight))]}"); ok(g and g[0] == 'tj' and g[1] and g[2] <= 1, 'auto-scroll stays joined when the mushaf changes', g); await ev("()=>document.querySelector('[data-as-btn]').click()")
+        # every Quran reader: three seconds untouched and nothing is left over the page; a tap brings the controls back
+        for h in ('#printed/new/50', '#majeed', '#tayiba', '#qpages', '#qpage', '#reader/3/1'):
+            await load(h); await W(6000); ok(await ev("()=>document.body.classList.contains('qclean')&&!['.as-pill:not(.as-in-bar)','.mp-top','.tj-step','#snd-fab'].some(q=>{const e=document.querySelector(q);return e&&e.getBoundingClientRect().height&&getComputedStyle(e).visibility!='hidden'&&+getComputedStyle(e).opacity>.05})"), 'the page alone after 3 seconds ' + h)
         await W(6000); m = await ev("()=>{const a=ATHAR_HUB.groups().flatMap(x=>x[2]);return ATHAR_MAP.SECTIONS.flatMap(x=>x[2]).filter(x=>!a.includes(x)&&x!='salah'&&x!='more')}"); ok(not m, '  every tool on the map is in More and its search', m)
         # backup: small stores leave and return; nothing else is written
         r = await ev("""()=>{localStorage.setItem('athar-azkar-plus-v1',JSON.stringify({awrad:[{t:'x'}],salawat:{life:7}}));localStorage.setItem('athar-miclog','[]');const p=ATHAR_MAP.pack();const keep=localStorage.getItem('athar-azkar-plus-v1');localStorage.removeItem('athar-azkar-plus-v1');

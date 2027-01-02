@@ -38,3 +38,5 @@ The living 3D scene (`.hero.living`) is the main page. Never hide, replace or pu
 
 ## Owner ruling: 3D first, speed last (2027-01-02)
 Every new page, card or badge uses the app's own 3D artwork look (`.qh-tile`, `art/scene`, `art/obj`): no emoji and no flat buttons. Nothing is removed, hidden or rewritten for speed until the owner says that all additions are finished. The tested speed changes wait on the branch `claude/later-speed`; do not merge them before that.
+
+- **Quran pages are full screen** (owner ruling 2027-01-02): header, footer and every floating control lie over the page and leave together after 3 seconds (`body.qclean`). Guidance is see-through, leaves after 3 seconds and is shown once after installing.

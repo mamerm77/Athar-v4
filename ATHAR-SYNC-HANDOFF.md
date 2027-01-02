@@ -4,6 +4,12 @@
 - New copy `tj` in `PRINTED_MUSHAFS`: 604 pages in `web/packs/hafs-tajweed/` (about 52 MB, built into Android, opened page by page on the web), drawn from the Complex's own colour fonts (QPC V4, 1441H) by `tools/mushaf-lines/gen-tajweed.py`. **Generated files: never edit them by hand.** The fonts are for free use only, so the app must stay free.
 - Every page holds the same ayahs as New Madinah, so `tj` shares its place and bookmarks (`riw:'N'`). Its own line and mark places are in `geom.json`; use `geomOf(kind)` / `geomLoad(kind)`, not `__mpGeom`, in any code that handles both.
 - One step more in every page mushaf: double tap goes words, frame, 100%, close view, then the same page in `tj`, and the next double tap is back on the reader's own page (`S.tjFrom`, `p.step`). Owner ruling: the coloured page is a visit. It is never saved as the last mushaf, never reopened in place of the reader's own, and the old round before it is unchanged. Also a 3D button under the top bar and a row in the View sheet. `web/tajweed-step.js` gives Majeed, Tayiba and the riwayat mushaf the same button.
+- Owner ruling: in every Quran reader the header, footer and every floating control lie OVER the page and leave together after 3 seconds, leaving the page full screen. One controller: `qbTarget`/`qbSet` in `app.js`, `body.qclean` while they are away. A new floating control on a Quran page must follow `qclean`.
+- Fixed: a tap on the page-font mushaf (`qpage`) also pressed the prayer log (both used `data-qp`).
+- Reciters: gold medallions for the initials; a person can add his own picture for a reciter (kept on the device, `athar-covers-reciters` cache). Shipped photos need a free licence with credit (`RECPH`).
+- Recitation bar (`#athar-mp`): one row (`.amp-one`) with every control, the lowest thing on the screen; docks and the navigation sit above it.
+- Auto-scroll: changing the mushaf keeps the joined strip and the exact place (`VS.frac`); pages join with no empty space.
+- Guidance (docks, first tour, small tips): see-through, gone after 3 seconds, shown once after installing and never again by itself (`changedIn` no longer brings a guide back). Settings > page guidance still opens each one in full.
 - The older `tajweed` copy is a scan of another publisher's print. It is kept and now named "scanned print".
 
 ## 3.99.71 (Claude, 2027-01-02): the living scene is the main page again

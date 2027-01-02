@@ -47,7 +47,7 @@ SCREENS.spread=(el,p)=>{
     Promise.all([meta(),HP||TJ?geomLoad(kind).catch(()=>{}):0]).then(()=>{ if(cur.r!=='spread') return; const h=mqHit(kind,n,im,x,y); if(!h) return; posSet(h.s,h.v,mMeta.riw,n); ayahSheet(h.s,h.v,{press:{kind,img:im,page:()=>n},fromPrinted:true,pg:n,copyId}); }); };
   st.onpointerdown=e=>{ x0=e.clientX; y0=e.clientY; clearTimeout(hold); hold=setTimeout(()=>{ if(x0==null) return; x0=null; hapt(10); ayahAt(e.clientX,e.clientY); },450); };
   st.onpointermove=e=>{ if(x0!=null&&(Math.abs(e.clientX-x0)>14||Math.abs(e.clientY-y0)>14)) clearTimeout(hold); };
-  st.onpointerup=e=>{ clearTimeout(hold); if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>50) step(dx>0?1:-1); };
+  st.onpointerup=e=>{ clearTimeout(hold); if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>50) step(dx>0?1:-1); else if(Math.abs(dx)<12&&Math.abs(e.clientY-y0)<12) __qbToggle(); };
   st.onpointercancel=()=>{ clearTimeout(hold); x0=null; }; st.oncontextmenu=e=>{ e.preventDefault(); clearTimeout(hold); x0=null; ayahAt(e.clientX,e.clientY); };
   document.onkeydown=e=>{ if(cur.r!=='spread') return; if(e.key==='ArrowLeft') step(1); else if(e.key==='ArrowRight') step(-1); };
   window.onresize=()=>{ if(cur.r!=='spread') return; if(!spreadFits()) single(right()); else { MQ.sig=''; draw(); } };

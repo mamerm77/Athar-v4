@@ -25,10 +25,10 @@
       badgeSeen: S_('شوهد', 'Seen', 'دیکھا گیا', 'Sudah dilihat'),
       helpTitle: S_('إرشادات الصفحات', 'Page guidance', 'صفحات کی رہنمائی', 'Panduan halaman'),
       helpNote: S_(
-        'كل إرشاد يظهر مرة واحدة، ويعود فقط إذا تغيّرت صفحته. يُحفظ على هذا الجهاز فقط.',
-        'Each guide shows once and returns only if its page changed. Remembered on this device only.',
-        'ہر رہنمائی ایک بار دکھائی جاتی ہے، اور صرف اسی وقت واپس آتی ہے جب صفحہ بدلے۔ یہ صرف اسی آلے پر محفوظ رہتی ہے۔',
-        'Setiap panduan tampil sekali dan muncul lagi hanya jika halamannya berubah. Disimpan di perangkat ini saja.'
+        'كل إرشاد يظهر مرة واحدة بعد تثبيت التطبيق ويختفي خلال ثلاث ثوانٍ. لقراءته كاملًا افتحه من هنا.',
+        'Each guide shows once after you install the app and leaves in three seconds. Open it here to read it in full.',
+        'ہر رہنمائی ایپ انسٹال کرنے کے بعد ایک بار دکھائی جاتی ہے اور تین سیکنڈ میں چلی جاتی ہے۔ مکمل پڑھنے کے لیے اسے یہاں سے کھولیں۔',
+        'Setiap panduan tampil sekali setelah aplikasi dipasang dan hilang dalam tiga detik. Buka di sini untuk membacanya lengkap.'
       ),
       resetAll: S_('تصفير كل الإرشادات', 'Reset all guidance', 'تمام رہنمائیاں ری سیٹ کریں', 'Atur ulang semua panduan')
     };
@@ -180,7 +180,8 @@
     function shouldShow(id) {
       var g = guideState(); if (!g || !GUIDE[id]) return false;
       var seen = g.seen[id];
-      return !seen || cmpVer(GUIDE[id].changedIn, seen.ver) > 0;
+      if (id === 'today' && state() && state().coachSeen) return false; /* the first tour already taught it */
+      return !seen; /* owner ruling 2027-01-02: once after the app is installed, never again by itself */
     }
     function markSeen(id, how) {
       var g = guideState(); if (!g || !GUIDE[id]) return;
@@ -226,9 +227,12 @@
     }
 
     /* ---- docked overlay ---- */
-    var dock = null, curId = null, curStep = 0, forced = false, lastFocus = null;
+    var dock = null, curId = null, curStep = 0, forced = false, lastFocus = null, leave = 0;
+    /* it goes by itself after three seconds; a finger held on it keeps it, and each step has its own three seconds. Opened from Settings it stays until closed */
+    function countdown() { clearTimeout(leave); if (dock && !forced) leave = setTimeout(function () { if (!dock) return; dock.classList.add('guide-out'); setTimeout(function () { close('auto'); }, 260); }, 3000); }
     function close(how) {
       if (!dock) return;
+      clearTimeout(leave);
       var id = curId;
       dock.remove(); dock = null; curId = null;
       if (id && how) markSeen(id, how);
@@ -273,9 +277,11 @@
         dock.addEventListener('click', function (e) {
           if (e.target.closest('[data-guide-skip]')) close('skip');
           else if (e.target.closest('[data-guide-done]')) close('got-it');
-          else if (e.target.closest('[data-guide-next]')) { curStep++; draw(); }
+          else if (e.target.closest('[data-guide-next]')) { curStep++; draw(); countdown(); }
         });
-        draw();
+        dock.addEventListener('pointerdown', function () { clearTimeout(leave); });
+        ['pointerup', 'pointercancel'].forEach(function (n) { dock.addEventListener(n, countdown); });
+        draw(); countdown(); if (!forced) markSeen(id, 'shown');
         try { var arc = document.querySelector('#app [data-qt-arc]'); if ((id === 'today' || id === 'prayers') && arc) arc.scrollIntoView({ block: 'center' }); } catch (e) {} /* P2: do not cover lanterns taught */
         return true;
       } catch (e) { dock = null; curId = null; return false; }
