@@ -28,7 +28,7 @@ const TASB_I=()=>H.findIndex(c=>c.k==='tasabih');
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.59', APP_CACHE=window.ATHAR_CACHE='v362', APP_BUILD='282', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.68', APP_CACHE=window.ATHAR_CACHE='v371', APP_BUILD='291', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -2040,7 +2040,7 @@ function quickSetup(){ let step=0,msg=''; const lang0=S.lang; const w=sheet(T('q
     return S.lang==='ar'
       ? `أنوي لوجه الله أن أقرأ ${amtLabel()} من القرآن كل يوم${g.length?'، وأن أحرص على: '+g.join('، '):''} — على مهل، بلا سلاسل أخسرها.`
       : `I intend, for Allah, to read ${amtLabel()} of the Qur’an each day${g.length?', and to keep to: '+g.join(', '):''} — gently, with no streaks to lose.`; };
-  const finish=()=>{ S.setupDone=true; S.qsDone=true; save(); w.close(); hist.length=0; cur={r:'today',p:{}}; render(); };
+  const finish=()=>{ S.setupDone=true; S.qsDone=true; save(); w.close(); hist.length=0; cur={r:'today',p:{}}; render(); /* growth plan: the last step of setup leads into its questions (welcome-plan.js) */ if(window.ATHAR_WPLAN&&!S.wq&&SCREENS.wquiz) go('wquiz'); };
   const head=()=>{ const litN=Math.round(step/(NSTEPS-1)*5);
     return `<div class="qs-head"><div class="qs-arc" aria-hidden="true">${[0,1,2,3,4].map(i=>`<span class="qs-lant ${i<litN?'on':''}" style="--i:${i}">${LANT}</span>`).join('')}</div>
     <div class="qs-dots" role="img" aria-label="${esc(L('الخطوة','Step')+' '+(step+1)+' / '+NSTEPS)}">${Array.from({length:NSTEPS},(_,i)=>`<span class="${i<=step?'on':''}"></span>`).join('')}</div>

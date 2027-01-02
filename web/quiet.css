@@ -136,10 +136,7 @@ body:not(.fullr) #app .grid2>.btn.ai-w[data-goto=adhkar],body:not(.fullr) #app .
 #app .ai-w.ai-w.ai-w>.ai-o.ai-o{width:44px!important;height:44px!important;margin:-4px 0;opacity:1}
 body:not(.fullr) #app .ai-w.ai-w.ai-w.ai-w:is(.btn,.pt-s,.dlb){font-size:1rem!important;font-weight:600;min-height:56px;color:#fff!important}
 #app .set-tabs .chip.on,#app .set-tabs .chip.on *{color:#fff!important;text-shadow:0 1px 3px #000b}
-/* covers: the eye alone opens the preview */
-#app .shf-i [data-m-look]>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#app .shf-i [data-m-look]{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:none!important;box-shadow:none;border:0;top:4px;inset-inline-end:4px;inset-inline-start:auto}
-#app .shf-i [data-m-look]>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#0a1228cc;color:#fff;margin:0}
+/* mushaf tiles: no eye; tapping the first page opens the preview */
 /* a button in a row of choices keeps its width */
 #app .chips>.btn{flex:none;white-space:nowrap}
 /* story cards painted by the quiet look need its words */

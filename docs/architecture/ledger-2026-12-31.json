@@ -2581,6 +2581,8 @@
   "data-qnx": "data-bk-nx",
   "data-qpv": "data-bk-pv",
   "data-qtoc": "data-bk-ls",
-  "data-qtocb": "data-bk-toc"
+  "data-qtocb": "data-bk-toc",
+  "data-m-look": "data-m-open",
+  "data-qm-look": "data-qm"
  }
 }

@@ -1,0 +1,365 @@
+/* ATHAR Today State Map (مخطط الحال) — fixed spatial plan, EN+AR RTL, standard scale (rem only) */
+.tsm-active > .hero.living,
+.tsm-active > [data-qt-arc],
+.tsm-active > .tmore {
+  display: none !important;
+}
+
+.tsm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0 12px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header: date start edge, near-masjid + mode toggle + lang/settings end edge */
+.tsm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 2px;
+}
+.tsm-date {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tsm-day {
+  font-size: var(--fs-body-lg, 1rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.tsm-hijri {
+  font-size: var(--fs-meta, 0.75rem);
+  color: var(--ink2, var(--mut));
+  line-height: 1.3;
+}
+.tsm-hacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.tsm-hbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--cardSolid, var(--card));
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-meta, 0.75rem);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  line-height: 1.2;
+}
+.tsm-hbtn[data-duty="near-masjid"] {
+  border-color: var(--accent);
+}
+.tsm-hbtn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* Fixed spatial plan container */
+.tsm-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  background: var(--cardSolid, var(--card));
+  border: 1px solid var(--line);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Perimeter + Centre 3-column fixed spatial grid
+   Row 1: Fajr (top-start)     | Morning Adhkar | Dhuhr (top-end)
+   Row 2: Centre (spans 2 cols start..mid)      | Asr (mid-end)
+   Row 3: Isha (bottom-start)  | Evening Adhkar | Maghrib (bottom-end)
+   Logical CSS grid auto-mirrors once in RTL; button contents never mirror. */
+.tsm-ring {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Fixed positions — never move by time or completion */
+.tsm-pos-fajr { grid-column: 1; grid-row: 1; }
+.tsm-pos-morn { grid-column: 2; grid-row: 1; }
+.tsm-pos-dhuhr { grid-column: 3; grid-row: 1; }
+.tsm-pos-centre { grid-column: 1 / 3; grid-row: 2; }
+.tsm-pos-asr { grid-column: 3; grid-row: 2; }
+.tsm-pos-isha { grid-column: 1; grid-row: 3; }
+.tsm-pos-eve { grid-column: 2; grid-row: 3; }
+.tsm-pos-maghrib { grid-column: 3; grid-row: 3; }
+
+/* Base duty node */
+.tsm-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+/* Fard prayer nodes: larger, double border, >=64px */
+.tsm-prayer {
+  min-height: 70px;
+  padding: 8px 6px;
+  border-width: 3px;
+  border-style: double;
+  border-radius: 18px;
+}
+
+.tsm-ico {
+  font-size: var(--fs-body, 0.875rem);
+  line-height: 1;
+  flex: none;
+}
+.tsm-lbl {
+  font-size: var(--fs-meta, 0.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+.tsm-time {
+  font-size: var(--fs-meta, 0.75rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink2, var(--mut));
+  line-height: 1.2;
+}
+.tsm-mark {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 5px;
+  font-size: var(--fs-meta, 0.75rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* State grammar: shape + fill + label, never colour alone */
+.tsm-node[data-duty-state="done"] {
+  background: var(--accent);
+  color: var(--ctaInk, #111);
+  border-color: var(--accent);
+}
+.tsm-node[data-duty-state="done"] .tsm-time {
+  color: var(--ctaInk, #111);
+  opacity: 0.9;
+}
+
+.tsm-node[data-duty-state="now"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent);
+  transform: scale(1.04);
+  z-index: 2;
+  background: color-mix(in srgb, var(--accent) 14%, var(--cardSolid, var(--card)));
+}
+
+.tsm-node[data-duty-state="next"] {
+  border-color: var(--ink2, var(--ink));
+  background: transparent;
+}
+
+.tsm-node[data-duty-state="later"] {
+  border-color: var(--line);
+  opacity: 0.78;
+}
+
+.tsm-node[data-duty-state="partial"] {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 28%, transparent) 50%, transparent 50%);
+}
+
+.tsm-node[data-duty-state="past"] {
+  border-color: var(--line);
+  border-style: dashed;
+  opacity: 0.88;
+}
+
+.tsm-node[data-duty-state="rest"] {
+  border-color: var(--line);
+  opacity: 0.82;
+}
+
+/* Centre: Now / Rest */
+.tsm-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--cardSolid, var(--card)));
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+}
+.tsm-centre[data-now-duty="rest"] {
+  border-color: var(--line);
+  background: transparent;
+}
+.tsm-c-ey {
+  font-size: var(--fs-meta, 0.75rem);
+  color: var(--gold-text, var(--accent));
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tsm-c-title {
+  font-size: var(--fs-h2, 1.125rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.tsm-c-cd {
+  font-size: var(--fs-h1, 1.375rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.tsm-c-sub {
+  font-size: var(--fs-meta, 0.75rem);
+  color: var(--ink2, var(--mut));
+  line-height: 1.25;
+}
+
+/* Fixed satellite shelves below the 5-prayer ring */
+.tsm-sats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 700px) {
+  .tsm-sats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .tsm-sats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tsm-sat {
+  min-height: 56px;
+}
+.tsm-sat-emph {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Optional Text-List Mode */
+.tsm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tsm-lrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--cardSolid, var(--card));
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+}
+.tsm-lrow[data-duty-state="done"] {
+  background: var(--accent);
+  color: var(--ctaInk, #111);
+  border-color: var(--accent);
+}
+.tsm-lrow[data-duty-state="now"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.tsm-lrow[data-duty-state="partial"] {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 50%, var(--cardSolid, var(--card)) 50%);
+}
+.tsm-lrow[data-duty-state="past"] {
+  border-style: dashed;
+}
+.tsm-lrow-l {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.tsm-lrow-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: var(--fs-meta, 0.75rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion: instant magnification, no pulsing/bouncing */
+@media (prefers-reduced-motion: reduce) {
+  .tsm-node,
+  .tsm-centre,
+  .tsm-lrow {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+body.nomotion .tsm-node,
+body.nomotion .tsm-centre,
+body.nomotion .tsm-lrow {
+  transition: none !important;
+  animation: none !important;
+}

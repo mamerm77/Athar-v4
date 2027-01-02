@@ -78,8 +78,8 @@ body:not(.fullr) .sheet :is(input[type="checkbox"],input[type="radio"]):focus-vi
 /* Video cards: title one proportional line (auto-fit in phase-b.js),
    person name much smaller (caption exception to the 13px floor). */
 #app .yc b,.yc b,#app .yh b,.yh b{
-  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  -webkit-line-clamp:1;max-height:none;
+  overflow:hidden;
+  max-height:none;
 }
 body.calm #app .yc small,#app .yc small,.yc small,
 body.calm #app .yh small,#app .yh small,.yh small{

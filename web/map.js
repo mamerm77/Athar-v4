@@ -14,18 +14,18 @@ const SECTIONS = [
   ['dhikr', 'dhikr', w('adhkar tasbih athar azkarplus moods names ruqyah rabbana heartdua calm salawat awradplus dualist prayfor nightly flow walk car planner azkarcol gbeads')],
   ['ram', 'more', w('ramadan zakat fasting hajj qada gsadaqa excusedMode fitr ramadanplus halal hconv pause letter')],
   ['learn', 'more', w('learn kids qaida seerah family gkids courses paths dawah askq lessons newmuslim creation')],
-  ['prog', 'more', w('stats goals journal reflect badges habit tinygoal levels history quests grove boards gstats gdash gbadges race reports')],
+  ['prog', 'more', w('stats goals journal reflect badges habit tinygoal levels history quests grove boards gstats gdash gbadges race reports wplan')],
   ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy')],
   ['set', 'more', w('settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc pstyle')]];
 /* 2 · detail pages: opened from another page, never listed in More. page: its parent */
-const DETAIL = { gaps: 'more', salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio', glist: 'gmedia', heard: 'gmedia',
+const DETAIL = { wquiz: 'wplan', wplans: 'wplan', wpd: 'wplans', gaps: 'more', salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio', glist: 'gmedia', heard: 'gmedia',
   azkarset: 'azkarplus', find: 'search', gbook: 'glib', gcat: 'glib', openitiRead: 'openiti', heritageRead: 'heritage', qbinfo: 'qlib', qbook: 'qlib', qconv: 'qiraat', qdiff: 'qiraat', qimam: 'qiraat', qmatn: 'qmutoon', qpages: 'qmushafs', qread: 'qiraat', qtimed: 'qlisten',
   rych: 'riyad', rydm: 'riyad', ryg: 'riyad', rymod: 'riyad', ryn: 'riyad', rypg: 'riyad', ryr: 'riyad', ryt: 'riyad', ryu: 'riyad', notfound: 'today' };
 /* 3 · one page under two names. The second name keeps working; new links should use the first */
 const SAME = { gw2q: 'mushafs', hadith: 'library', lessons: 'watch', qbinfo: 'qlib' };
 /* 4 · what the address keeps, in order. A number is a number again when the link is opened. Refresh, share and bookmark land on the same place */
-const URLP = { more: ['s'], dhikr: ['t'], salah: ['t'], adhkar: ['c', 'tod'], azkarset: ['c', 'tod'], azkarcol: ['k'], settings: ['sec'], heart: ['f'], courses: ['c'], greciter: ['r'], timetable: ['m'], kidw: ['st'], quran: ['tab'], openitiRead: ['id'], heritageRead: ['id'], qbook: ['id'], glist: ['id'] };
-const OK = { s: /^\w{2,8}$/, t: /^[a-z]{2,8}$/, c: /^[a-z0-9_-]{1,24}$/i, tod: /^[me]$/, k: /^[a-z0-9_-]{1,24}$/i, sec: /^[a-z]{2,12}$/, f: /^[a-z]{2,14}$/, r: /^[\w.-]{1,60}$/, m: /^-?\d{1,2}$/, st: /^[a-z]{2,14}$/, tab: /^[a-z]{2,14}$/, id: /^[\w.-]{1,120}$/ };
+const URLP = { more: ['s'], dhikr: ['t'], salah: ['t'], adhkar: ['c', 'tod'], azkarset: ['c', 'tod'], azkarcol: ['k'], settings: ['sec'], heart: ['f'], courses: ['c'], greciter: ['r'], timetable: ['m'], kidw: ['st'], quran: ['tab', 'in'], openitiRead: ['id'], heritageRead: ['id'], qbook: ['id'], glist: ['id'] };
+const OK = { s: /^\w{2,8}$/, t: /^[a-z]{2,8}$/, c: /^[a-z0-9_-]{1,24}$/i, tod: /^[me]$/, k: /^[a-z0-9_-]{1,24}$/i, sec: /^[a-z]{2,12}$/, f: /^[a-z]{2,14}$/, r: /^[\w.-]{1,60}$/, m: /^-?\d{1,2}$/, st: /^[a-z]{2,14}$/, tab: /^[a-z]{2,14}$/, in: /^(standard|text|majeed|golden|tayiba|printed|qiraat|tafsir|irab|downloaded|mushaf-library|listening|hifz|khatmah|kids|search|bookmarks|download|ayah|quran-library)$/, id: /^[\w.-]{1,120}$/ };
 /* 5 · where data lives. yours: made by the person, goes into the backup. device: a convenience, may be lost. session: this visit only */
 const STORES = {
   'athar.v2': ['yours', 'app.js', 'the main record: prayers, dhikr, reading, settings'],

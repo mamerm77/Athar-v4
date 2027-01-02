@@ -52,8 +52,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 .bkok,.bktg{position:absolute;z-index:1;top:6px;inset-inline-start:6px;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;background:#1f7a55;color:#fff;font-size:.75rem;line-height:1}.bktg{inset-inline:auto 6px;padding:0 6px;background:rgba(8,12,24,.72)}
 .yc-p svg{position:absolute;inset:0;width:100%;height:100%}.yc-p .pob{object-fit:contain!important;inset:6% 0 26%!important;height:68%!important}.bkx{grid-column:1/-1;min-width:0}.bkx[hidden]{display:none}.bkx>.card{margin:0!important}@media(prefers-reduced-motion:reduce){#app .bk.bk.bk.bk{transition:none}}`; document.head.append(st); }
 /* the riwayat share one typeface and page layout, so each has its own colour and says who it is */
-const RIW = { 'q-all': ['#1f3f7a'] };
-const own = (id, tag) => { const r = RIW[id]; return `<span class="cv${r ? ' cvr' : ''}" aria-hidden="true"${r ? ` style="--rv:${r[0]}"` : ''}>${r ? `<span class="cvr-h"><b>${esc(tag)}</b><i>${esc(L('سبع روايات', 'seven riwayat'))}</i></span>` : ''}<img src="covers/${id}-1.webp" alt="" loading="lazy" decoding="async"></span>`; };
+/* the app's own mushafs: their real first page fills the tile; the name strip carries the label */
+const own = id => `<span class="cv" aria-hidden="true"><img src="covers/${id}-1.webp" alt="" loading="lazy" decoding="async"></span>`;
 /* small pictures of the printed copies' own covers, credited to way2quran.com, so the real cover is there at once */
 const NOFILE = new Set(['w2q-madina-mushaf', 'w2q-tajweed-quran', 'w2q-holy-quran-shu-bah-an-asim', 'w2q-holy-quran-warsh-an-nafi-azraq-path', 'w2q-holy-quran-hafs-an-asim']);
 const file = id => !NOFILE.has(id) && /^w2q-/.test(id) ? `covers/${id}.webp` : '';
