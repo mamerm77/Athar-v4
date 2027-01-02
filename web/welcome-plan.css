@@ -157,3 +157,64 @@
   .wq-seg{stroke-dasharray:var(--len) var(--c)}
 }
 html.nomotion .wq-root *,html.nomotion .wq-today *,html.nomotion .wq-today{animation:none!important;transition:none!important}
+
+/* ATHAR art: scene paintings with 3D objects that float gently */
+.wq-art{position:relative;border-radius:22px;background-size:cover;background-position:center;overflow:hidden;margin:0 0 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.wq-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg,#1A2150) 45%,transparent))}
+.wq-float{position:absolute;z-index:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:wqFloat 5.5s ease-in-out infinite,wqIn2 .7s cubic-bezier(.2,.9,.3,1.2) both}
+.wq-float.f1{animation-delay:-2s,.15s}.wq-float.f2{animation-delay:-3.6s,.3s}
+@keyframes wqFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes wqIn2{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.wq-art-hero{height:220px}
+.wq-art-hero .f0{width:140px;left:50%;bottom:22px;margin-left:-70px}
+.wq-art-hero .f1{width:74px;inset-inline-start:22px;bottom:18px}
+.wq-art-hero .f2{width:58px;inset-inline-end:26px;top:22px}
+.wq-art-enc{height:200px}
+.wq-art-enc .f0{width:120px;left:50%;bottom:18px;margin-left:-60px}
+.wq-art-enc .f1{width:90px;inset-inline-end:18px;bottom:10px}
+.wq-art-q{height:150px;margin-bottom:12px}
+.wq-art-q .f0{width:116px;left:50%;top:50%;margin:-58px 0 0 -58px}
+.wq-art-banner{height:150px;margin-top:-4px}
+.wq-art-banner .f0{width:104px;left:50%;bottom:12px;margin-left:-52px}
+.wq-art-banner .f1{width:64px;inset-inline-start:22px;bottom:14px}
+.wq-art-banner .f2{width:52px;inset-inline-end:24px;top:16px}
+.wq-art-card{height:110px;margin:-4px -4px 10px}
+.wq-art-card .f0{width:84px;left:50%;bottom:8px;margin-left:-42px}
+.wq-art-card .f1{width:54px;inset-inline-end:18px;bottom:10px}
+.wq-qhead{justify-content:space-between}
+.wq-sky{background-size:cover;background-position:center}
+.wq-obj{flex:none;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.wq-aobj{opacity:.95}
+
+/* four-week path stations */
+.wq-stobj{opacity:.55;transition:opacity .3s}
+.wq-stobj.on{opacity:1}
+
+/* cycle diagram */
+.wq-cycle{width:100%;max-width:420px;height:auto;display:block;margin:6px auto}
+.wq-cyring{fill:none;stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:2;stroke-dasharray:2 6}
+.wq-cyringlit{fill:none;stroke:var(--wq-gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:wqRoad 1.8s .2s cubic-bezier(.4,0,.2,1) forwards;--to:0}
+.wq-cydot{fill:var(--wq-gold);filter:drop-shadow(0 0 6px var(--wq-gold))}
+.wq-cyc{fill:var(--cardSolid,#2A3370);stroke:var(--line);stroke-width:1.5}
+.wq-cyn{animation:wqPop .5s both;animation-delay:var(--d)}
+.wq-cyn.now .wq-cyc{stroke:var(--wq-gold);stroke-width:2.5}
+.wq-cyt{fill:var(--ink);font-size:15px;font-weight:800}
+
+/* one area and what helps it */
+.wq-spoke{width:100%;height:auto;display:block;margin:4px 0 2px}
+.wq-hub{fill:color-mix(in srgb,var(--wq-gold) 14%,var(--cardSolid,#2A3370));stroke:var(--wq-gold);stroke-width:1.5}
+.wq-spl{fill:none;stroke:var(--wq-gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:wqRoad .9s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d);--to:0}
+.wq-spn{cursor:pointer;outline:none;animation:wqPop .5s both;animation-delay:var(--d)}
+.wq-spn:hover .wq-cyc,.wq-spn:focus-visible .wq-cyc{stroke:var(--wq-gold);stroke-width:2.5}
+
+/* growth across rounds */
+.wq-hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(var(--n),minmax(0,1fr));gap:4px 6px;align-items:center;margin-top:10px}
+.wq-hh{font-size:.75rem;color:var(--ink2);text-align:center;font-weight:700}
+.wq-hn{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;min-width:0}
+.wq-hn .wq-obj{width:26px;height:26px}
+.wq-hc{display:grid;place-items:center;border-radius:12px;min-height:44px;color:var(--ink2)}
+.wq-hc.up{background:color-mix(in srgb,var(--wq-gold) 12%,transparent)}
+.wq-hc .wq-mini{width:30px;height:40px}
+
+@media (prefers-reduced-motion:reduce){.wq-cyringlit,.wq-spl{stroke-dashoffset:0}}
+html.nomotion .wq-cyringlit,html.nomotion .wq-spl{stroke-dashoffset:0}

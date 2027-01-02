@@ -7,6 +7,8 @@
 - Every step opens an existing screen (tracker, salah alerts, qadasalah, adhkar c:26/c:0 m/e/c:1, nafl, qaida, reader, khatmah, qtafsir, wbw, topics, hifzstudio, review, tasbih, rabbana, moods, dualist, heart, reflect, journal, names, seerah, library, pause). No new religious text, no Qur'an text touched, SANAD unchanged.
 - Data: `S.wq` inside the main saved object (goes into the backup; no new localStorage key). Reminder: one `S.rems` entry id `wqplan`, prayer-relative, then `scheduleAlerts()`.
 - Gates: join-check, no-loss, architecture, phase-a, standard-scale all pass. Version not bumped (join-check --fix at join time).
+- Art (2nd commit): ATHAR's own art only. Scene paintings (`art/scene/garden-*`, `niche-dawn`, `paper-amber`, ...) with floating 3D objects (`art/obj/*`) on the quiz screens, plan banner and Today invite; each area and step uses its 3D object; week path stations sprout -> palm -> grove -> fruit. Diagrams: the weekly loop wheel (6 stops, animated dot), a hub-and-spoke per area (tap a spoke to open the tool), and "growth across rounds" (plants per round, no numbers). All motion stops under reduced motion or Settings motion off.
+- First run: `quickSetup` finish() in `app.js` now opens `wquiz` when there is no plan yet (Skip and "Yes, I prayed" keep their paths; Today shows the plan invite card). `join-check` asks for the next version number because app.js changed: take it with `--fix` at join time.
 - Not done: not seen in a real browser here (scripted DOM run in both languages only); real-device check; first-run hook from quickSetup's last step; Living Tree leaf; Urdu/Indonesian strings.
 
 ## 3.99.66 / v369 / 289: Today State Map مخطط الحال (Arwa approved join + deploy)
