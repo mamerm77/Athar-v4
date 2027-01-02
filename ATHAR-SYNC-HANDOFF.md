@@ -1,5 +1,14 @@
 ﻿# ATHAR Sync Handoff
 
+## Claude branch claude/welcome-growth-plan: growth plan (خطة نموّك), preview only, NOT joined, NOT pushed
+
+- New `web/welcome-plan.js` + `web/welcome-plan.css` (listed in `index.html` and `CORE_ASSETS` in `sw.js`). Pages `wplan` (map.js section prog, More > My progress > Today's goal) and `wquiz` (DETAIL of wplan). Today gets one card after the State Map (`[data-wq-card]`), drawn on the State Map's `.scr`, listeners on the card only.
+- Flow: 8 one-screen questions (prayer, Qur'an, meaning, hifz, adhkar, du'a, character, learning; each skippable) + daily minutes + quiet time -> garden of 8 plants (seed/sprout/young plant/tree, words only, no scores) -> up to 3 focus areas (prayer first when it needs care) -> four-week path that adds one or two steps a week -> Today steps with lanterns -> weekly check (too much / about right / more / pause) -> re-check after week 4 shows then -> now.
+- Every step opens an existing screen (tracker, salah alerts, qadasalah, adhkar c:26/c:0 m/e/c:1, nafl, qaida, reader, khatmah, qtafsir, wbw, topics, hifzstudio, review, tasbih, rabbana, moods, dualist, heart, reflect, journal, names, seerah, library, pause). No new religious text, no Qur'an text touched, SANAD unchanged.
+- Data: `S.wq` inside the main saved object (goes into the backup; no new localStorage key). Reminder: one `S.rems` entry id `wqplan`, prayer-relative, then `scheduleAlerts()`.
+- Gates: join-check, no-loss, architecture, phase-a, standard-scale all pass. Version not bumped (join-check --fix at join time).
+- Not done: not seen in a real browser here (scripted DOM run in both languages only); real-device check; first-run hook from quickSetup's last step; Living Tree leaf; Urdu/Indonesian strings.
+
 ## 3.99.66 / v369 / 289: Today State Map مخطط الحال (Arwa approved join + deploy)
 
 - Replaced Today top presentation with fixed spatial **State Map** (`web/today-state-map.js` + `web/today-state-map.css`, linked in `web/index.html` and precached in `web/sw.js` `CORE_ASSETS`). Reuses existing Today data/state/logging/routes (`S.trk` / `ATHAR_QUIET.mark`, `pstate`, `S.adDay`, `S.tasDay`, `S.kh`, `S.pos`, `S.nafl`/`S.rwt`).

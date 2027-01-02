@@ -39,6 +39,8 @@ const CORE_ASSETS = [
   './quran-hub.css',
   './today-state-map.js',
   './today-state-map.css',
+  './welcome-plan.js',
+  './welcome-plan.css',
   './guidance.css',
   './tools-hub.js',
   './page-menu.js',
