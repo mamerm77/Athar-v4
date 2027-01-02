@@ -1,7 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.71 (Claude, 2027-01-02): the living scene is the main page again
+- 3.99.66 hid `.hero.living`, `[data-qt-arc]` and `.tmore` on Today. Owner ruling: they come back, unchanged.
+- The Today map is its own page, `daymap` (parent: Today), in the 3D artwork tile look; an artwork door right under the scene opens it. All 19 duties, states, routes and the list view are kept.
+- The growth plan card now sits after the arc, not above the scene. New flow check: Today must open on the scene.
+
 ## 3.99.70 (Claude, 2027-01-02): faster start, screen readers, Today map artwork
-- Speed: `body:has(...)` and `html:has(...)` made every DOM change (the clock too) recompute the whole page. They are now `body:where([data-has~=name] *)`; the names are set by the small marker at the end of `web/boot.js`. **Do not write a new `body:has()` or `html:has()`**: add a name to that list. `phase-b.js` reads all sizes first and writes after; `env-sky.js` measures at most every 400 ms; `contrastFix` reads the colours once. Lab phone (4x slower CPU): main thread blocked 8.7 s before, about 3.4 s after.
+- Speed: `body:has(...)` and `html:has(...)` made every DOM change (the clock too) recompute the whole page. They are now `body:where([data-has~=name] *)`; the names are set by the small marker at the end of `web/boot.js`. **Do not write a new `body:has()` or `html:has()`**: add a name to that list. `phase-b.js` reads all sizes first and writes after; `env-sky.js` measures at most every 400 ms; `contrastFix` reads the colours once. Lab phone (4x slower CPU): main thread blocked 8.7 s before, about 3.4 s after, **with the scene hidden**. With the living scene showing, the lab gain is within noise: painting the scene dominates.
 - Screen readers: radio and tab chips carry one state only; planner steppers no longer get a garbled label; progress bars, prayer lanterns and the statistics strip are named; the map card is no longer a button inside a button; the guide card has its own colours.
 - `today-state-map.js`: emoji replaced with `art/obj` pictures. Ids, duties, states and routes unchanged.
 
