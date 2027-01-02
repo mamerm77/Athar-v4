@@ -14,11 +14,11 @@ const SECTIONS = [
   ['dhikr', 'dhikr', w('adhkar tasbih athar azkarplus moods names ruqyah rabbana heartdua calm salawat awradplus dualist prayfor nightly flow walk car planner azkarcol gbeads')],
   ['ram', 'more', w('ramadan zakat fasting hajj qada gsadaqa excusedMode fitr ramadanplus halal hconv pause letter')],
   ['learn', 'more', w('learn kids qaida seerah family gkids courses paths dawah askq lessons newmuslim creation')],
-  ['prog', 'more', w('stats goals journal reflect badges habit tinygoal levels history quests grove boards gstats gdash gbadges race reports')],
+  ['prog', 'more', w('stats goals journal reflect badges habit tinygoal levels history quests grove boards gstats gdash gbadges race reports wplan')],
   ['share', 'riyad', w('studio greet riyad gallery gift reels dayinsp widgets fonts profile legacy')],
   ['set', 'more', w('settings downloads account sanad tguide setupcheck privacy feedback langpacks packs envsim qsrc pstyle')]];
 /* 2 · detail pages: opened from another page, never listed in More. page: its parent */
-const DETAIL = { gaps: 'more', salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio', glist: 'gmedia', heard: 'gmedia',
+const DETAIL = { wquiz: 'wplan', wplans: 'wplan', wpd: 'wplans', gaps: 'more', salah: 'today', dhikr: 'today', more: 'today', spread: 'printed', gw2qOld: 'mushafs', goldenr: 'golden', goldenOld: 'golden', majeedIndex: 'majeed', qtafsir: 'mtafsir', sinfo: 'quran', root: 'roots', qlex: 'wordbank', greciter: 'gaudio', glist: 'gmedia', heard: 'gmedia',
   azkarset: 'azkarplus', find: 'search', gbook: 'glib', gcat: 'glib', openitiRead: 'openiti', heritageRead: 'heritage', qbinfo: 'qlib', qbook: 'qlib', qconv: 'qiraat', qdiff: 'qiraat', qimam: 'qiraat', qmatn: 'qmutoon', qpages: 'qmushafs', qread: 'qiraat', qtimed: 'qlisten',
   rych: 'riyad', rydm: 'riyad', ryg: 'riyad', rymod: 'riyad', ryn: 'riyad', rypg: 'riyad', ryr: 'riyad', ryt: 'riyad', ryu: 'riyad', notfound: 'today' };
 /* 3 · one page under two names. The second name keeps working; new links should use the first */
