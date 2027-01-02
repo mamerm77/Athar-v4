@@ -1,5 +1,8 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.73 (Claude, 2027-01-02)
+- Today > Listen today: two cards per row, the rest below (no sideways strip). It also shows on a first start, before the Qur'an data has loaded (`data-ayah-wait`).
+
 ## 3.99.72 (Claude, 2027-01-02): the King Fahd coloured tajweed mushaf is part of the app
 - New copy `tj` in `PRINTED_MUSHAFS`: 604 pages in `web/packs/hafs-tajweed/` (about 52 MB, built into Android, opened page by page on the web), drawn from the Complex's own colour fonts (QPC V4, 1441H) by `tools/mushaf-lines/gen-tajweed.py`. **Generated files: never edit them by hand.** The fonts are for free use only, so the app must stay free.
 - Every page holds the same ayahs as New Madinah, so `tj` shares its place and bookmarks (`riw:'N'`). Its own line and mark places are in `geom.json`; use `geomOf(kind)` / `geomLoad(kind)`, not `__mpGeom`, in any code that handles both.
