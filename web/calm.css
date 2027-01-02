@@ -90,9 +90,9 @@ body.calm.scenebg #app .scr:not(.fs-today)>p:not([class]),
 body.calm.scenebg[data-calm-route=fajrmap] #app .scr>:is(label.eyebrow,.chips){background:var(--c-card);border-radius:16px;padding:12px 16px;box-sizing:border-box}
 body.calm.scenebg[data-calm-route=fajrmap] #app .scr>label.eyebrow{display:block;text-shadow:none}
 /* away from Today, resting SANAD leans on the edge so it never sits on a name or a button; it stands up when listening, busy or focused */
-body:where([data-has~=scr] *):not(#z.z):not(:where([data-has~=fstoday] *)):not(#z.z) #snd-fab:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(56%)}
-body:where([data-has~=scr] *):not(#z.z):not(:where([data-has~=fstoday] *)):not(#z.z) #snd-fab.alt:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(-56%)}
-html[dir=rtl] body:where([data-has~=scr] *):not(#z.z):not(:where([data-has~=fstoday] *)):not(#z.z) #snd-fab:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(-56%)}
-html[dir=rtl] body:where([data-has~=scr] *):not(#z.z):not(:where([data-has~=fstoday] *)):not(#z.z) #snd-fab.alt:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(56%)}
+body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(56%)}
+body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab.alt:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(-56%)}
+html[dir=rtl] body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(-56%)}
+html[dir=rtl] body:has(#app .scr):not(:has(#app .fs-today)) #snd-fab.alt:not(.read,.rec,.tuck,:focus-visible):is(:not([data-st]),[data-st=idle]){transform:translateX(56%)}
 [data-adhkar-tts-card] summary::-webkit-details-marker{display:none}
 .tts-chev{display:inline-flex;transform:rotate(90deg)}[data-adhkar-tts-card][open] .tts-chev{transform:rotate(-90deg)}

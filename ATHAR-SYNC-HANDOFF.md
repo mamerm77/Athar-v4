@@ -3,6 +3,8 @@
 ## 3.99.71 (Claude, 2027-01-02): the living scene is the main page again
 - 3.99.66 hid `.hero.living`, `[data-qt-arc]` and `.tmore` on Today. Owner ruling: they come back, unchanged.
 - The Today map is its own page, `daymap` (parent: Today), in the 3D artwork tile look; an artwork door right under the scene opens it. All 19 duties, states, routes and the list view are kept.
+- **Speed changes of 3.99.70 are taken out** (owner: speed comes after all additions). The notes on `data-has` and `boot.js` in the next section do not apply until `claude/later-speed` is joined.
+- 3D look for newer parts: map list rows, mushaf badges (pictures instead of emoji; the size stays on the card's last line), the centre of the 99 Names misbaha. Compared 238 pages with 3.99.65 and 3.99.68: no artwork or scene missing.
 - The growth plan card now sits after the arc, not above the scene. New flow check: Today must open on the scene.
 
 ## 3.99.70 (Claude, 2027-01-02): faster start, screen readers, Today map artwork

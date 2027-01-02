@@ -35,3 +35,6 @@ Do not remove or hide any story video or episode. The owner asked for the 11 epi
 
 ## Owner ruling: the Today page (2027-01-02)
 The living 3D scene (`.hero.living`) is the main page. Never hide, replace or push down the scene, the prayer bar, the arc or the quick row. A new Today idea gets its own page or a card below the scene, in the artwork tile look (`.qh-tile`), and is shown to the owner on a test link before it is published. `tools/flow-check.py` checks this.
+
+## Owner ruling: 3D first, speed last (2027-01-02)
+Every new page, card or badge uses the app's own 3D artwork look (`.qh-tile`, `art/scene`, `art/obj`): no emoji and no flat buttons. Nothing is removed, hidden or rewritten for speed until the owner says that all additions are finished. The tested speed changes wait on the branch `claude/later-speed`; do not merge them before that.

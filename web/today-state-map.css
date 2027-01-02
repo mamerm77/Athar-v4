@@ -391,3 +391,9 @@ body.nomotion .tsm-lrow {
 .tsm-hacts .tsm-hbtn.tsm-hbtn { min-height: 3rem; border: 0; color: #f6efdc; text-shadow: 0 .0625rem .1875rem rgba(0, 0, 0, .55); background: linear-gradient(rgba(6, 22, 20, .38), rgba(6, 22, 20, .62)), url(art/scene/sea-night.webp) center / cover; box-shadow: 0 .25rem .75rem rgba(4, 8, 24, .24), inset 0 0 0 .0625rem rgba(216, 190, 126, .5); }
 .tsm-hacts .tsm-hbtn img { width: 2rem; height: 2rem; }
 .tsm-page .tsm-day, .tsm-page .tsm-hijri { font-size: 1rem; }
+.tsm-list .tsm-lrow.tsm-lrow { min-height: 4rem; border: 0; border-radius: 1.125rem; color: #fff6df; opacity: 1; background: linear-gradient(rgba(4, 18, 20, .5), rgba(4, 18, 20, .72)), var(--sc) 50% 60% / cover #0b2a22; box-shadow: 0 .5rem 1.125rem rgba(4, 8, 24, .2), inset 0 0 0 .0625rem rgba(216, 190, 126, .35); }
+.tsm-list .tsm-lrow :is(b, span) { color: inherit; }
+.tsm-list .tsm-lrow-r span { color: #f0e2ba; font-size: .9375rem; }
+.tsm-list .tsm-lrow[data-duty-state="now"] { box-shadow: 0 .5rem 1.125rem rgba(4, 8, 24, .2), inset 0 0 0 .25rem #f0c966; }
+.tsm-list .tsm-lrow[data-duty-state="done"] { box-shadow: 0 .5rem 1.125rem rgba(4, 8, 24, .2), inset 0 0 0 .25rem #2fa877; }
+.tsm-list .tsm-ico { width: 2.75rem; height: 2.75rem; filter: drop-shadow(0 .25rem .375rem rgba(5, 8, 20, .45)); }

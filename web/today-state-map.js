@@ -172,11 +172,11 @@
 
     const renderList = m => {
       const rows = [
-        ...m.prayers.map(p => `<button type="button" class="tsm-lrow" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(p.label + ' · ' + p.time + ' · ' + stateLabel(p.state))}">
+        ...m.prayers.map(p => `<button type="button" class="tsm-lrow" style="--sc:url(art/scene/${scene(p.id, p.icon)}.webp)" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(p.label + ' · ' + p.time + ' · ' + stateLabel(p.state))}">
           <span class="tsm-lrow-l"><img class="tsm-ico" src="art/obj/${p.icon}.webp" alt="" width="34" height="34" decoding="async"><b>${esc(p.label)}</b></span>
           <span class="tsm-lrow-r"><span dir="ltr">${esc(p.time)}</span><span>${esc(stateLabel(p.state))}</span><span aria-hidden="true">${stateGlyph(p.state)}</span></span>
         </button>`),
-        ...m.satellites.map(d => `<button type="button" class="tsm-lrow" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(d.label + ' · ' + stateLabel(d.state))}">
+        ...m.satellites.map(d => `<button type="button" class="tsm-lrow" style="--sc:url(art/scene/${scene(d.id, d.icon)}.webp)" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(d.label + ' · ' + stateLabel(d.state))}">
           <span class="tsm-lrow-l"><img class="tsm-ico" src="art/obj/${d.icon}.webp" alt="" width="34" height="34" decoding="async"><b>${esc(d.label)}</b></span>
           <span class="tsm-lrow-r"><span>${esc(stateLabel(d.state))}</span><span aria-hidden="true">${stateGlyph(d.state)}</span></span>
         </button>`)

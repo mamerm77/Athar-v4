@@ -55,7 +55,7 @@ body.ord-pn #app .scr{padding-bottom:230px!important}
 @media (prefers-reduced-motion:reduce){#ord-pn,#qmjsheet .ordbar{transition:none}}
 /* SANAD keeps clear of the strip and of the golden mushaf's menu button */
 body.ord-pn #snd-fab,body.ord-pn #snd-bub{margin-bottom:22px}
-body:where([data-has~=gq] *):not(#z.z) #snd-fab.read{margin-top:64px}
+body:has(#app .gq) #snd-fab.read{margin-top:64px}
 .gq[data-root] [data-rt],.gq[data-root] [data-bt]>div:first-child{padding-inline-end:52px!important}
 /* audit fixes: 44 px touch areas, nothing half hidden, narrow screens */
 body.ord-dockup #app [data-folio]{visibility:hidden}

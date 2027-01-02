@@ -1,6 +1,6 @@
 /* riwayat: the page on the whole screen, and the player that is always in reach */
 #qdock{position:fixed;z-index:58;inset-inline:12px;margin-inline:auto;max-width:520px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border-radius:30px;background:var(--cardSolid,var(--card,#fff));color:var(--ink,#1d2430);border:1px solid var(--line,#0002);box-shadow:0 12px 30px rgba(0,0,0,.28)}
-body:where([data-has~=qfs] *):not(.z) #qdock{bottom:calc(74px + env(safe-area-inset-bottom))}body.qbare #qdock{bottom:calc(12px + env(safe-area-inset-bottom));opacity:.96}
+body:has(.qfs) #qdock{bottom:calc(74px + env(safe-area-inset-bottom))}body.qbare #qdock{bottom:calc(12px + env(safe-area-inset-bottom));opacity:.96}
 #qdock .qd-b{flex:none;width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line,#0002);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}#qdock .qd-b[hidden]{display:none}
 #qdock .qd-m{background:var(--accent,#b8892b);color:var(--accentInk,#fff);border-color:transparent}#qdock .qd-s i{width:15px;height:15px;border-radius:3px;background:currentColor}
 #qdock .qd-t{flex:1;min-width:0;display:grid;gap:2px}#qdock b,#qdock small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#qdock b{font-size:1rem}#qdock small{font-size:0.8125rem;opacity:.78}

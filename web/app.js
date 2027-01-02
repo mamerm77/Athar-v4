@@ -460,7 +460,7 @@ function contrastFix(){ try{ const R=document.documentElement, cs=getComputedSty
   const cr=(a,b)=>{ const p=lum(a),q=lum(b); return (Math.max(p,q)+.05)/(Math.min(p,q)+.05); };
   const hex=c=>'#'+c.map(z=>Math.round(Math.max(0,Math.min(255,z))).toString(16).padStart(2,'0')).join('');
   const mix=(a,b,t)=>a.map((z,i)=>z+(b[i]-z)*t);
-  /* read all the colours once, before any is changed */ const V={}; for(const n of ['--bg','--cta','--ctaInk','--cardSolid','--ink','--ink2','--mut']) V[n]=cs.getPropertyValue(n).trim(); const v=n=>V[n];
+  const v=n=>cs.getPropertyValue(n).trim();
   const baseBg=rgb(v('--bg'))||[0,0,0];
   const cta=v('--cta'); if(cta&&!/gradient/.test(cta)){ const C=rgb(cta,baseBg), I=rgb(v('--ctaInk')||'#fff',baseBg); if(C&&I&&cr(I,C)<4.5){ const W=[255,255,255],K=[22,18,30]; let best=cr(W,C)>=cr(K,C)?W:K; let c2=C; for(let t=0;cr(best,c2)<4.5&&t<1;t+=.05) c2=mix(C,best===W?[0,0,0]:[255,255,255],t); R.style.setProperty('--ctaInk',hex(best)); if(c2!==C) R.style.setProperty('--cta',hex(c2)); } }
   const bg=v('--cardSolid')||v('--bg'); if(bg&&!/gradient/.test(bg)){ const B=rgb(bg,baseBg); const I=rgb(v('--ink')||'#000',B); if(B&&I){ for(const n of ['--ink2','--mut']){ const s=v(n); if(!s) continue; const S0=rgb(s,B); if(!S0) continue; let c=S0; let t=0; while(cr(c,B)<4.5&&t<1){ t+=.1; c=mix(S0,I,t); } if(t) R.style.setProperty(n,hex(c)); } } }

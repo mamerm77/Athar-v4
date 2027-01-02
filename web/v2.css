@@ -189,7 +189,7 @@ html[dir=rtl] .mp-scrub input[type=range]{direction:rtl}
 .mp-page .pg{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .mp-page img{width:100%;height:100%;object-fit:contain}
 .hero .in{padding-left:max(20px,env(safe-area-inset-left))}
-body:where([data-has~=back] *):not(#z.z) .hero .in>.between{padding-inline-start:52px}
+body:has(#app>[data-back]) .hero .in>.between{padding-inline-start:52px}
 html[lang=ur] body{font-family:'Noto Naskh Arabic',var(--body),sans-serif}
 html[lang=ur] .title h1,html[lang=ur] .disp{font-family:'Noto Naskh Arabic',serif;font-weight:700}
 .urdu{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif!important;line-height:2.2!important;text-align:right}
@@ -197,7 +197,7 @@ html[lang=ur] .title h1,html[lang=ur] .disp{font-family:'Noto Naskh Arabic',seri
 .mp-top,.mp-bot,.mp-scrub{transition:transform .22s ease,opacity .22s ease}
 .fill .mp-page img{object-fit:fill}
 .fill .mp-page{inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-body:where([data-has~=back] *):not(#z.z) .scr>div:first-child:not(.hero):not(.card){padding-inline-start:52px}
+body:has(#app>[data-back]) .scr>div:first-child:not(.hero):not(.card){padding-inline-start:52px}
 .ital .title h1,.ital .disp,.ital .count{font-style:italic}
 .orb{animation:breathe 12s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.92)}33%{transform:scale(1.05)}50%{transform:scale(1.05)}}
@@ -407,7 +407,7 @@ body.scenebg .dlsticky{background:transparent}
 /* ── Fonts (Settings → Appearance → Fonts) ── */
 @font-face{font-family:'Uthmanic Hafs';src:url(qiraat/fonts/UthmanicHafs-v-3.0.ttf);font-display:block}
 .kfq{font-family:'Uthmanic Hafs','Amiri Quran',serif;font-size:1.06em}
-body:where([data-has~=qmjsheet] *):not(#z) .sheet,body:where([data-has~=qtsheet] *):not(#z) .sheet{z-index:120}
+body:has(#qmjsheet) .sheet,body:has(#qtsheet) .sheet{z-index:120}
 @media (pointer:coarse){#qtsheet .qtv,#qtsheet [data-k]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 .ay-tabs{overflow-x:auto;scrollbar-width:none}.ay-tabs button{flex:0 0 auto;padding-inline:14px;white-space:nowrap}
 @font-face{font-family:'KFGQPC Hafs';src:url(fonts/kfgqpc-hafs-v22.woff2) format('woff2');font-display:swap}
@@ -620,7 +620,7 @@ body.qov .mp-top,body.qov .mp-bot{backdrop-filter:blur(10px)}
 @keyframes flashBg{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:none}}
 /* v2.80 */
 .asbtn{position:fixed;inset-inline-end:16px;bottom:calc(env(safe-area-inset-bottom) + 104px);z-index:11;width:44px;height:44px;border-radius:50%;background:var(--card,#223);color:var(--ink);border:1px solid var(--line);font-size:1.25rem;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-body:where([data-has~=sheet] *):not(#z.z) .asbtn,body:where([data-has~=dlg] *):not(z.z) .asbtn{display:none!important}
+body:has(#layer .sheet) .asbtn,body:has(dialog[open]) .asbtn{display:none!important}
 .asbtn.on{background:var(--accent);color:#1b1408}
 .cmpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .stbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:140px;align-items:end}
@@ -996,11 +996,11 @@ body.sakinah .scene .cloud,body.sakinah .scene .bird,body.sakinah .scene .stars 
 body.mp-mini #athar-mp{bottom:calc(96px + env(safe-area-inset-bottom));padding:6px 8px;gap:0;z-index:4}body.mp-mini #athar-mp .amp-ctrl{display:none}body.mp-mini #athar-mp .amp-seek{padding:0 6px}body.mp-mini.navhide #athar-mp{bottom:calc(16px + env(safe-area-inset-bottom))}body.kidsmode.mp-mini #athar-mp{bottom:calc(16px + env(safe-area-inset-bottom))}
 ::highlight(mpword){background-color:rgba(218,175,68,.55)}
 body.has-mp.mp-in-printed .mp-scrub{display:none}body.has-mp.mp-mini.mp-in-printed #athar-mp{bottom:calc(88px + env(safe-area-inset-bottom));z-index:18}
-body:where([data-has~=choff] *):not(#z.z.z) #athar-mp{transform:translateY(calc(100% + 120px));opacity:0;pointer-events:none}
+body:has(#app [data-root].chrome-off) #athar-mp{transform:translateY(calc(100% + 120px));opacity:0;pointer-events:none}
 #athar-mp .amp-rcb{flex:1 1 130px}
 @media (max-width:365px){#athar-mp .amp-row{flex-wrap:wrap}#athar-mp .amp-row .amp-info{order:-1;flex:1 0 100%}#athar-mp .amp-row .amp-btn.pri{flex:1}}
 @media (max-width:365px){#athar-mp .amp-ctrl [data-amp-timer]{display:none}}
-body:where([data-has~=gqmp] *):not(.z.z) #athar-mp{display:none}
+body:has(.gq [data-mp]) #athar-mp{display:none}
 
 /* ───────── 3.0.0: living environment. One palette, worked out from the sun, colours every surface of the Skies style ───────── */
 .scene.env{background:var(--sky-hor)}
@@ -1223,7 +1223,7 @@ body.envt:not(.envday) .card .between .tag{color:#fff3d6}
 .spread-pg{flex:1;min-width:0;min-height:0;display:flex;justify-content:flex-start}
 .spread-pg:first-child{justify-content:flex-end}
 .spread-pg img{height:100%;width:auto;max-width:100%;min-height:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-body:where([data-has~=mp] *):not(#z.z) .spread{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+body:has(#athar-mp:not([hidden])) .spread{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 .spread-bar .chip,.spread-bar .ib{color:#fff}
 
 /* 3.7.0 Qur’an knowledge reviews: a wrong pick */
