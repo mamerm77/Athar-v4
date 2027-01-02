@@ -361,3 +361,32 @@ html.nomotion .wq-build li{opacity:1;animation:none}html.nomotion .wq-chk path{s
 .wq-art-banner.two .f1{inset-inline-start:auto;inset-inline-end:26px}
 @media (prefers-reduced-motion:reduce){.wq-tlbar i{width:var(--w)}.wq-pc,.wq-pc *{animation:none!important}}
 html.nomotion .wq-tlbar i{width:var(--w);animation:none}html.nomotion .wq-pc,html.nomotion .wq-pc *,html.nomotion .wq-waters *{animation:none!important}
+
+/* garden / flower switch and the flower view */
+.wq-seg2{display:inline-flex;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.wq-seg2 button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer;min-height:32px}
+.wq-seg2 button.on{background:var(--wq-gold);color:var(--accentInk,#1A1A2E)}
+.wq-flower{width:100%;max-width:360px;height:auto;display:block;margin:6px auto 0;overflow:visible}
+.wq-fring{fill:none;stroke:color-mix(in srgb,var(--wq-gold) 22%,transparent);stroke-width:1;stroke-dasharray:2 5}
+.wq-fring.d{stroke-dasharray:1 8;animation:wqSpin 60s linear infinite;transform-origin:center}
+.wq-pet{cursor:pointer;outline:none;animation:wqBloom .9s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:var(--d);transform-origin:0 0}
+@keyframes wqBloom{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.wq-petal{fill:url(#wqPg);stroke:rgba(255,255,255,.25);stroke-width:1;opacity:.92;transition:opacity .2s,filter .2s}
+.wq-petal.unk{fill:none;stroke:var(--ink2);stroke-dasharray:3 4;opacity:.7}
+.wq-pet.focus .wq-petal{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--wq-gold) 70%,transparent))}
+.wq-pet.sel .wq-petal,.wq-pet:focus-visible .wq-petal{stroke:var(--wq-gold);stroke-width:2.5;opacity:1}
+.wq-fcore{animation:wqBreath 4s ease-in-out infinite}
+.wq-fc{fill:var(--cardSolid,#2A3370);stroke:var(--wq-gold);stroke-width:1.5}
+.wq-fstar{fill:var(--wq-gold)}
+/* topic chips in the plan library */
+.wq-cats{overflow-x:auto;flex-wrap:nowrap;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}
+.wq-cats::-webkit-scrollbar{display:none}
+/* harvest when a plan's four weeks are over */
+.wq-harvest{text-align:center;border-color:var(--wq-gold);background:linear-gradient(180deg,color-mix(in srgb,var(--wq-gold) 12%,var(--card)),var(--card))}
+.wq-hsvg{width:170px;height:120px;display:block;margin:0 auto 6px;overflow:visible}
+.wq-fall{fill:var(--wq-gold);animation:wqFall 2.8s cubic-bezier(.5,0,.8,.6) infinite;animation-delay:var(--d)}
+@keyframes wqFall{0%,20%{transform:translateY(0);opacity:1}70%{transform:translateY(58px);opacity:1}100%{transform:translateY(58px);opacity:0}}
+.wq-harvest .wq-yn .btn{min-height:44px;padding:0 10px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.wq-pet,.wq-fall,.wq-fring.d,.wq-fcore{animation:none!important}}
+html.nomotion .wq-pet,html.nomotion .wq-fall,html.nomotion .wq-fring.d,html.nomotion .wq-fcore{animation:none!important}
+.wq-pline{stroke:color-mix(in srgb,var(--wq-gold) 35%,transparent);stroke-width:1;stroke-dasharray:1 4}

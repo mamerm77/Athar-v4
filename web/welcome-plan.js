@@ -24,7 +24,7 @@
       /* steps */ tracker: 'i:prayers-3d', prayrem: 'e:reminders', qada: 'i:recent-clock-3d', postp: 'e:adhkar', nafl: 'e:qiyam', qaida: 'i:trace-writing-3d', read: 'i:mushaf-3d', khatmah: 'i:khatmah-3d',
       wbw: 'i:translation-3d', topics: 'i:search-3d', review: 'e:memorise', morning: 'i:adhkar-morning', evening: 'i:adhkar-evening', sleep: 'e:daytimes', tasbih: 'i:tasbih-3d', rabbana: 'i:hisn', moods: 'i:dua-hisn-3d',
       dualist: 'i:favourite-star-3d', heart: 'e:ruqyah', reflect: 'i:dhikr-history', journal: 'i:widgets-3d', names: 'i:circles', seerah: 'i:seerah-3d', library: 'i:library-3d', pause: 'i:recent-clock-3d',
-      kahf: 'i:continue-quran', fatmean: 'i:ayah-tafsir', fatwbw: 'i:translation-3d', amma: 'i:q-hifz', mulkn: 'i:q-continue',
+      kahf: 'i:continue-quran', ramadanp: 'i:ramadan-3d', fasting: 'e:ramadan', sunnahs: 'e:sunnah', walk: 'i:pin-3d', family: 'i:family-elder-3d', stories: 'i:kids-3d', calmnow: 'i:night-theme', fatmean: 'i:ayah-tafsir', fatwbw: 'i:translation-3d', amma: 'i:q-hifz', mulkn: 'i:q-continue',
       /* the loop */ quiz: 'e:hadith', plan: 'i:calendar-hijri-3d', today: 'e:times', check: 'i:dhikr-history', grow: 'i:hifz-3d', lamp: 'i:guide-sanad-3d'
     };
     const objURL = k => I3(ICON[k] || ICON.lamp);
@@ -118,21 +118,35 @@
       fatmean: { o: 'meaning', r: 'qtafsir', p: { s: 1, v: 1 }, a: 'meaning', m: 4, f: 'daily', t: ['معنى الفاتحة آية آية', 'Al-Fatihah, one ayah’s meaning at a time'] },
       fatwbw: { o: 'wbw', r: 'wbw', p: { s: 1, v: 1 }, a: 'meaning', m: 3, f: 'daily', t: ['الفاتحة كلمةً كلمة', 'Al-Fatihah, word by word'] },
       amma: { o: 'hifz', r: 'hifzstudio', a: 'hifz', m: 7, f: 'daily', t: ['سورة قصيرة من جزء عمّ', 'A short surah from Juz’ ‘Amma'] },
-      mulkn: { o: 'read', r: 'reader', p: { s: 67, v: 1 }, a: 'quran', m: 6, f: 'daily', t: ['سورة الملك قبل النوم', 'Surah Al-Mulk before sleep'] }
+      mulkn: { o: 'read', r: 'reader', p: { s: 67, v: 1 }, a: 'quran', m: 6, f: 'daily', t: ['سورة الملك قبل النوم', 'Surah Al-Mulk before sleep'] },
+      ramadanp: { r: 'ramadan', a: 'quran', m: 3, f: 'weekly', t: ['صفحة رمضان في أثر', 'ATHAR’s Ramadan page'] },
+      fasting: { r: 'fasting', a: 'character', m: 1, f: 'weekly', t: ['متتبّع الصيام', 'The fasting tracker'] },
+      sunnahs: { r: 'sunnahs', a: 'character', m: 3, f: 'weekly', t: ['سنّة من سنن اليوم', 'One sunnah of the day'] },
+      walk: { r: 'walk', a: 'adhkar', m: 5, f: 'daily', t: ['ذكر وأنت تمشي', 'Dhikr while you walk'] },
+      family: { r: 'family', a: 'learning', m: 5, f: 'weekly', t: ['وقت العائلة', 'Family time'] },
+      stories: { r: 'stories', a: 'learning', m: 5, f: 'weekly', t: ['قصة من قصص أثر', 'A story from ATHAR'] },
+      calmnow: { r: 'calm', a: 'character', m: 3, f: 'daily', t: ['دقائق سكينة', 'A few calm minutes'] }
     });
     /* ready plans: each one is only a four-week arrangement of ATHAR's existing screens */
     const PLANS = [
-      { id: 'fajr', sc: 'w13', ic: ['morning', 'prayer'], a: ['prayer', 'adhkar'], n: ['نور الفجر', 'Light of Fajr'], d: ['يوم يبدأ بالفجر وأذكار الصباح وآيات قليلة.', 'A day that begins with Fajr, the morning adhkar and a few ayat.'], w: [['tracker', 'morning'], ['tracker', 'morning', 'postp'], ['tracker', 'morning', 'postp', 'read'], ['tracker', 'morning', 'postp', 'read', 'tasbih']] },
-      { id: 'back', sc: 'w10', ic: ['tracker', 'prayrem'], a: ['prayer'], n: ['العودة إلى الصلاة', 'Back to prayer'], d: ['خطوة صغيرة كل أسبوع حتى تثبت الصلوات الخمس.', 'One small step a week until the five prayers feel steady.'], w: [['prayrem', 'tracker'], ['tracker', 'postp'], ['tracker', 'postp', 'qada'], ['tracker', 'postp', 'nafl']] },
-      { id: 'quran30', sc: 'w17', ic: ['read', 'khatmah'], a: ['quran', 'meaning'], n: ['ثلاثون يومًا مع القرآن', '30 days with the Qur’an'], d: ['ورد يومي بقدر وقتك، ثم معناه، ثم خطة ختمة.', 'A daily portion that fits your time, then its meaning, then a khatmah plan.'], w: [['read'], ['read', 'meaning'], ['read', 'meaning', 'khatmah'], ['read', 'meaning', 'topics']] },
-      { id: 'understand', sc: 'w19', ic: ['meaning', 'wbw'], a: ['meaning', 'prayer'], n: ['افهم صلاتك', 'Understand your prayer'], d: ['الفاتحة كلمةً كلمة ثم معناها، لتحضر في صلاتك.', 'Al-Fatihah word by word and then its meaning, so your prayer feels present.'], w: [['fatwbw'], ['fatwbw', 'fatmean'], ['fatmean', 'postp'], ['fatmean', 'postp', 'names']] },
-      { id: 'amma', sc: 'w23', ic: ['hifz', 'review'], a: ['hifz', 'quran'], n: ['حفظ جزء عمّ', 'Juz’ ‘Amma by heart'], d: ['سورة قصيرة في استوديو الحفظ، ومراجعة لطيفة.', 'A short surah in the hifz studio, with gentle review.'], w: [['amma'], ['amma', 'review'], ['amma', 'review', 'wbw'], ['amma', 'review', 'wbw']] },
-      { id: 'calm', sc: 'w31', ic: ['evening', 'moods'], a: ['adhkar', 'dua', 'character'], n: ['قلب مطمئن', 'A calm heart'], d: ['أذكار المساء والنوم ودعاء يناسب حالك ووقفة أسبوعية.', 'Evening and sleep adhkar, a du‘a for how you feel and a weekly heart check-in.'], w: [['evening'], ['evening', 'sleep'], ['evening', 'sleep', 'moods'], ['evening', 'sleep', 'moods', 'heart']] },
-      { id: 'night', sc: 'w29', ic: ['sleep', 'read'], a: ['quran', 'adhkar'], n: ['ليلة هادئة', 'A quiet night'], d: ['سورة الملك وأذكار النوم قبل أن تنام.', 'Surah Al-Mulk and the sleep adhkar before you sleep.'], w: [['sleep'], ['sleep', 'mulkn'], ['sleep', 'mulkn', 'tasbih'], ['sleep', 'mulkn', 'tasbih', 'reflect']] },
-      { id: 'dua', sc: 'w25', ic: ['rabbana', 'dualist'], a: ['dua'], n: ['عادة الدعاء', 'A du‘a habit'], d: ['أدعية من القرآن، ودعاء لحالك، وقائمة دعائك.', 'Du‘as from the Qur’an, one for how you feel, and your own du‘a list.'], w: [['rabbana'], ['rabbana', 'moods'], ['rabbana', 'moods', 'dualist'], ['rabbana', 'moods', 'dualist']] },
-      { id: 'friday', sc: 'w33', ic: ['kahf', 'postp'], a: ['quran', 'dua'], n: ['نور الجمعة', 'Friday light'], d: ['الكهف كل جمعة، وأذكار بعد الصلاة، وقائمة دعائك.', 'Al-Kahf each Friday, adhkar after prayer and your du‘a list.'], w: [['kahf'], ['kahf', 'postp'], ['kahf', 'postp', 'dualist'], ['kahf', 'postp', 'dualist']] },
-      { id: 'learn', sc: 'w21', ic: ['learning', 'seerah'], a: ['learning', 'character'], n: ['تعرّف على دينك', 'Know your faith'], d: ['اسم من الأسماء الحسنى، ومحطة من السيرة، وباب من الحديث.', 'One of the 99 Names, a stop on the seerah route and a hadith chapter.'], w: [['names'], ['names', 'seerah'], ['names', 'seerah', 'library'], ['names', 'seerah', 'library', 'journal']] }
+      { id: 'fajr', c: 'prayer', sc: 'w13', ic: ['morning', 'prayer'], a: ['prayer', 'adhkar'], n: ['نور الفجر', 'Light of Fajr'], d: ['يوم يبدأ بالفجر وأذكار الصباح وآيات قليلة.', 'A day that begins with Fajr, the morning adhkar and a few ayat.'], w: [['tracker', 'morning'], ['tracker', 'morning', 'postp'], ['tracker', 'morning', 'postp', 'read'], ['tracker', 'morning', 'postp', 'read', 'tasbih']] },
+      { id: 'back', c: 'prayer', sc: 'w10', ic: ['tracker', 'prayrem'], a: ['prayer'], n: ['العودة إلى الصلاة', 'Back to prayer'], d: ['خطوة صغيرة كل أسبوع حتى تثبت الصلوات الخمس.', 'One small step a week until the five prayers feel steady.'], w: [['prayrem', 'tracker'], ['tracker', 'postp'], ['tracker', 'postp', 'qada'], ['tracker', 'postp', 'nafl']] },
+      { id: 'quran30', c: 'quran', sc: 'w17', ic: ['read', 'khatmah'], a: ['quran', 'meaning'], n: ['ثلاثون يومًا مع القرآن', '30 days with the Qur’an'], d: ['ورد يومي بقدر وقتك، ثم معناه، ثم خطة ختمة.', 'A daily portion that fits your time, then its meaning, then a khatmah plan.'], w: [['read'], ['read', 'meaning'], ['read', 'meaning', 'khatmah'], ['read', 'meaning', 'topics']] },
+      { id: 'understand', c: 'quran', sc: 'w19', ic: ['meaning', 'wbw'], a: ['meaning', 'prayer'], n: ['افهم صلاتك', 'Understand your prayer'], d: ['الفاتحة كلمةً كلمة ثم معناها، لتحضر في صلاتك.', 'Al-Fatihah word by word and then its meaning, so your prayer feels present.'], w: [['fatwbw'], ['fatwbw', 'fatmean'], ['fatmean', 'postp'], ['fatmean', 'postp', 'names']] },
+      { id: 'amma', c: 'quran', sc: 'w23', ic: ['hifz', 'review'], a: ['hifz', 'quran'], n: ['حفظ جزء عمّ', 'Juz’ ‘Amma by heart'], d: ['سورة قصيرة في استوديو الحفظ، ومراجعة لطيفة.', 'A short surah in the hifz studio, with gentle review.'], w: [['amma'], ['amma', 'review'], ['amma', 'review', 'wbw'], ['amma', 'review', 'wbw']] },
+      { id: 'calm', c: 'heart', sc: 'w31', ic: ['evening', 'moods'], a: ['adhkar', 'dua', 'character'], n: ['قلب مطمئن', 'A calm heart'], d: ['أذكار المساء والنوم ودعاء يناسب حالك ووقفة أسبوعية.', 'Evening and sleep adhkar, a du‘a for how you feel and a weekly heart check-in.'], w: [['evening'], ['evening', 'sleep'], ['evening', 'sleep', 'moods'], ['evening', 'sleep', 'moods', 'heart']] },
+      { id: 'night', c: 'heart', sc: 'w29', ic: ['sleep', 'read'], a: ['quran', 'adhkar'], n: ['ليلة هادئة', 'A quiet night'], d: ['سورة الملك وأذكار النوم قبل أن تنام.', 'Surah Al-Mulk and the sleep adhkar before you sleep.'], w: [['sleep'], ['sleep', 'mulkn'], ['sleep', 'mulkn', 'tasbih'], ['sleep', 'mulkn', 'tasbih', 'reflect']] },
+      { id: 'dua', c: 'heart', sc: 'w25', ic: ['rabbana', 'dualist'], a: ['dua'], n: ['عادة الدعاء', 'A du‘a habit'], d: ['أدعية من القرآن، ودعاء لحالك، وقائمة دعائك.', 'Du‘as from the Qur’an, one for how you feel, and your own du‘a list.'], w: [['rabbana'], ['rabbana', 'moods'], ['rabbana', 'moods', 'dualist'], ['rabbana', 'moods', 'dualist']] },
+      { id: 'friday', c: 'season', sc: 'w33', ic: ['kahf', 'postp'], a: ['quran', 'dua'], n: ['نور الجمعة', 'Friday light'], d: ['الكهف كل جمعة، وأذكار بعد الصلاة، وقائمة دعائك.', 'Al-Kahf each Friday, adhkar after prayer and your du‘a list.'], w: [['kahf'], ['kahf', 'postp'], ['kahf', 'postp', 'dualist'], ['kahf', 'postp', 'dualist']] },
+      { id: 'learn', c: 'learn', sc: 'w21', ic: ['learning', 'seerah'], a: ['learning', 'character'], n: ['تعرّف على دينك', 'Know your faith'], d: ['اسم من الأسماء الحسنى، ومحطة من السيرة، وباب من الحديث.', 'One of the 99 Names, a stop on the seerah route and a hadith chapter.'], w: [['names'], ['names', 'seerah'], ['names', 'seerah', 'library'], ['names', 'seerah', 'library', 'journal']] },
+      { id: 'ramadan', c: 'season', sc: 'w34', ic: ['ramadanp', 'read'], a: ['quran', 'dua', 'prayer'], n: ['استعداد لرمضان', 'Ready for Ramadan'], d: ['صفحة رمضان في أثر، وورد يومي، وأدعية من القرآن، ومتتبّع الصيام.', 'ATHAR’s Ramadan page, a daily portion, du‘as from the Qur’an and the fasting tracker.'], w: [['ramadanp', 'read'], ['ramadanp', 'read', 'rabbana'], ['read', 'rabbana', 'fasting'], ['read', 'rabbana', 'fasting', 'qada']] },
+      { id: 'sunnah', c: 'prayer', sc: 'w26', ic: ['nafl', 'sunnahs'], a: ['prayer', 'character'], n: ['سنن اليوم', 'Sunnahs of the day'], d: ['سنّة راتبة، وسنّة من سنن اليوم، وأذكار بعد الصلاة.', 'A sunnah prayer, one sunnah of the day and the adhkar after prayer.'], w: [['nafl'], ['nafl', 'sunnahs'], ['nafl', 'sunnahs', 'postp'], ['nafl', 'sunnahs', 'postp', 'tasbih']] },
+      { id: 'walk', c: 'heart', sc: 'w30', ic: ['walk', 'tasbih'], a: ['adhkar'], n: ['ذكر في الطريق', 'Dhikr on the move'], d: ['ذكر وأنت تمشي، ثم التسبيح وأذكار الصباح والمساء.', 'Dhikr while you walk, then tasbih and the morning and evening adhkar.'], w: [['walk'], ['walk', 'tasbih'], ['walk', 'tasbih', 'morning'], ['walk', 'tasbih', 'morning', 'evening']] },
+      { id: 'home', c: 'learn', sc: 'w32', ic: ['family', 'stories'], a: ['learning', 'character'], n: ['إيمان في البيت', 'Faith at home'], d: ['وقت العائلة، وقصة من قصص أثر، واسم من الأسماء الحسنى.', 'Family time, a story from ATHAR and one of the 99 Names.'], w: [['family'], ['family', 'stories'], ['family', 'stories', 'names'], ['family', 'stories', 'names', 'rabbana']] },
+      { id: 'steady', c: 'heart', sc: 'w06', ic: ['calmnow', 'moods'], a: ['character', 'dua'], n: ['سكينة في الأوقات الصعبة', 'Calm in hard moments'], d: ['دقائق سكينة، ودعاء يناسب حالك، ووقفة القلب.', 'A few calm minutes, a du‘a for how you feel and the heart check-in.'], w: [['calmnow'], ['calmnow', 'moods'], ['calmnow', 'moods', 'heart'], ['calmnow', 'moods', 'heart', 'evening']] },
+      { id: 'names', c: 'learn', sc: 'w24', ic: ['names', 'rabbana'], a: ['learning', 'dua'], n: ['رحلة الأسماء الحسنى', 'Journey through the 99 Names'], d: ['اسم كل يوم، ثم دعاء من القرآن، ثم تأمّل وسطر في دفترك.', 'One Name a day, then a du‘a from the Qur’an, then a look back and a line in your journal.'], w: [['names'], ['names', 'rabbana'], ['names', 'rabbana', 'reflect'], ['names', 'rabbana', 'reflect', 'journal']] }
     ];
+    const CATS = [['all', 'الكل', 'All'], ['prayer', 'الصلاة', 'Prayer'], ['quran', 'القرآن', 'Qur’an'], ['heart', 'القلب والذكر', 'Heart and dhikr'], ['learn', 'العلم والبيت', 'Learning and home'], ['season', 'المواسم', 'Seasons']];
     const PLAN = Object.fromEntries(PLANS.map(x => [x.id, x]));
     /* for each area and stage: what helps next, first step first */
     const GROW = {
@@ -171,7 +185,8 @@
       if (F.f === 'weekly') { for (let i = 0; i < 7; i++) { const d = addDays(W.ws || k, i); if (((W.done || {})[d] || {})[id]) return true; } return false; }
       return !!(((W.done || {})[k] || {})[id]); };
     const planWeek = (W, id) => Math.max(1, Math.min(4, Math.floor(daysSince((W.pstart || {})[id] || dk()) / 7) + 1));
-    const planSteps = W => (W.plans || []).filter(id => PLAN[id]).flatMap(id => (PLAN[id].w[planWeek(W, id) - 1] || []).map(s => [s, id]));
+    const harvested = (W, id) => !!(W && (W.plans || []).includes(id) && daysSince((W.pstart || {})[id] || dk()) >= 28);
+    const planSteps = W => (W.plans || []).filter(id => PLAN[id] && !harvested(W, id)).flatMap(id => (PLAN[id].w[planWeek(W, id) - 1] || []).map(s => [s, id]));
     const stepPlan = (W, sid) => { const x = planSteps(W).find(([s]) => s === sid); return x && !(weeks(W)[weekIdx(W) - 1] || []).includes(sid) ? x[1] : ''; };
     /* plans that water the plants you chose to grow first */
     const recommend = W => PLANS.map((x, i) => ({ id: x.id, i, sc: x.a.reduce((t, a) => { const f = (W.focus || []).indexOf(a); return t + (f >= 0 ? 6 - f * 2 : 0) + ((W.hopes || []).includes(a) ? 2 : 0) + (W.lv[a] != null && W.lv[a] <= 1 ? 1 : 0); }, 0) })).sort((a, b) => b.sc - a.sc || a.i - b.i).map(x => x.id);
@@ -220,6 +235,14 @@
           <text y="33" text-anchor="middle" class="wq-as">${esc(lv == null ? STATE(lv) : L(STAGE[lv][0], STAGE[lv][1]))}</text></g>`; }).join('');
       return `<svg class="wq-garden" viewBox="0 0 ${cols * cw} ${2 * ch + 4}" role="group" aria-label="${esc(L('حديقتك: ثمانية مجالات', 'Your garden: eight areas'))}">${cells}</svg>`;
     };
+    /* the same eight answers as a flower: each petal is an area and grows with its stage. Words only, no numbers. */
+    const flower = W => { const rtl = RTL(), n = AREAS.length;
+      const petals = AREAS.map((a, i) => { const lv = W.lv[a.id], r = lv == null ? 30 : 38 + lv * 17, ang = (rtl ? -1 : 1) * i * 360 / n, fi = (W.focus || []).indexOf(a.id), lx = Math.sin(ang * Math.PI / 180) * 122, ly = -Math.cos(ang * Math.PI / 180) * 122;
+        return `<g class="wq-pet ${fi >= 0 ? 'focus' : ''}" data-wq-area="${a.id}" role="button" tabindex="0" aria-label="${esc(L(a.n[0], a.n[1]) + ': ' + STATE(lv))}" style="--d:${120 + i * 90}ms">
+          <line x1="0" y1="${-r - 4}" x2="0" y2="-104" transform="rotate(${ang})" class="wq-pline"/><path d="M0 0 C ${-r * .3} ${-r * .28}, ${-r * .26} ${-r * .88}, 0 ${-r} C ${r * .26} ${-r * .88}, ${r * .3} ${-r * .28}, 0 0z" transform="rotate(${ang})" class="wq-petal ${lv == null ? 'unk' : 'l' + lv}"/>
+          <image href="${objURL(a.o3)}" x="${(lx - 15).toFixed(1)}" y="${(ly - 15).toFixed(1)}" width="30" height="30"/></g>`; }).join('');
+      return `<svg class="wq-flower" viewBox="-150 -150 300 300" role="group" aria-label="${esc(L('حديقتك زهرةً', 'Your garden as a flower'))}"><defs><radialGradient id="wqPg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(95)"><stop offset="0" stop-color="#F6D98A"/><stop offset=".55" stop-color="#5CC28F"/><stop offset="1" stop-color="#2E8F68"/></radialGradient></defs>
+        <circle r="122" class="wq-fring"/><circle r="104" class="wq-fring d"/>${petals}<g class="wq-fcore"><circle r="18" class="wq-fc"/><path d="M0 -12 L3.5 -3.5 12 0 3.5 3.5 0 12 -3.5 3.5 -12 0 -3.5 -3.5z" class="wq-fstar"/></g></svg>`; };
     const path = W => {
       const rtl = RTL(), P = [[40, 160], [130, 118], [220, 94], [305, 38]].map(([x, y]) => [rtl ? 345 - x : x, y]), cwk = weekIdx(W), ws = weeks(W);
       const d = `M${P[0]} C${rtl ? 345 - 80 : 80} 160,${rtl ? 345 - 92 : 92} 122,${P[1]} C${rtl ? 345 - 170 : 170} 113,${rtl ? 345 - 180 : 180} 98,${P[2]} C${rtl ? 345 - 266 : 266} 88,${rtl ? 345 - 272 : 272} 52,${P[3]}`;
@@ -363,7 +386,7 @@
       return `<button type="button" class="wq-pc ${on ? 'on' : ''}" data-wq-plan="${id}" style="--d:${i * 90}ms" aria-label="${esc(L(x.n[0], x.n[1]))}">
         <span class="wq-pcbg" style="background-image:url('${scene(x.sc)}')"></span><span class="wq-pcveil"></span>
         <span class="wq-pcic">${x.ic.map((k, j) => `<img src="${objURL(k)}" alt="" class="j${j}" decoding="async">`).join('')}</span>
-        ${rec ? `<span class="wq-pill wq-rec">${esc(L('مقترحة لك', 'Suggested for you'))}</span>` : ''}${on ? `<span class="wq-pill wq-act">${esc(L('في خطتك · الأسبوع ', 'In your plan · week ') + planWeek(W, id))}</span>` : ''}
+        ${rec ? `<span class="wq-pill wq-rec">${esc(L('مقترحة لك', 'Suggested for you'))}</span>` : ''}${on ? `<span class="wq-pill wq-act">${esc(harvested(W, id) ? L('اكتملت · وقت الحصاد', 'Complete · harvest time') : L('في خطتك · الأسبوع ', 'In your plan · week ') + planWeek(W, id))}</span>` : ''}
         <span class="wq-pct"><b>${esc(L(x.n[0], x.n[1]))}</b><span>${esc(L('حتى ', 'Up to ') + planMin(x, W) + L(' دقيقة يوميًا', ' min a day'))}</span>
         <span class="wq-pcar">${x.a.map(a => `<svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(W.lv[a] == null ? 1 : W.lv[a])}</svg>`).join('')}</span></span></button>`; };
     const planRail = W => { const r = recommend(W).slice(0, 4);
@@ -384,7 +407,7 @@
       el.innerHTML = `<div class="scr wq-root wq-plan ${p.re ? 'wq-re' : ''}">${X.title(L('خطة نموّك', 'Your growth plan'), esc(sub))}${art(sky(), [(W.focus || [])[1] || 'lamp', (W.focus || [])[0] || 'quran', (W.focus || [])[2] || 'tasbih'], 'wq-art-banner')}
         ${p.re ? `<div class="card wq-note">${lantern(true, 22)}<span>${esc(L('هذه حديقتك الآن. المس أي مجال لترى ما تغيّر منذ البداية.', 'This is your garden now. Tap any area to see what has changed since you began.'))}</span></div>` : ''}
         ${weekDue(W) ? checkCard(W) : ''}
-        <section class="card wq-gcard"><div class="between"><b>${esc(L('حديقتك', 'Your garden'))}</b><span class="note">${esc(L('المس مجالًا', 'Tap an area'))}</span></div>${garden(W, sel)}
+        <section class="card wq-gcard"><div class="between"><b>${esc(L('حديقتك', 'Your garden'))}</b><div class="wq-seg2" role="group"><button type="button" class="${el._wqView === 'flower' ? '' : 'on'}" data-wq-view="garden" aria-pressed="${el._wqView !== 'flower'}">${esc(L('حديقة', 'Garden'))}</button><button type="button" class="${el._wqView === 'flower' ? 'on' : ''}" data-wq-view="flower" aria-pressed="${el._wqView === 'flower'}">${esc(L('زهرة', 'Flower'))}</button></div></div><p class="note">${esc(L('المس مجالًا لترى ما يساعده', 'Tap an area to see what helps it'))}</p>${el._wqView === 'flower' ? flower(W) : garden(W, sel)}
           <div class="wq-legend"><span><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(0)}</svg>${esc(L('للنمو الآن', 'Grow next'))}</span><span><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(2)}</svg>${esc(L('في نموّ', 'Growing'))}</span><span><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(3)}</svg>${esc(L('ثابت', 'Steady'))}</span></div>
           <div class="wq-focus">${esc(L('تركيزك الآن: ', 'Your focus now: '))}${focusLine}</div></section>
         <div data-wq-slot>${detail(W, sel)}</div>
@@ -407,7 +430,7 @@
       root.addEventListener('click', e => {
         const ar = e.target.closest('[data-wq-area]'); if (ar) return pickArea(ar.dataset.wqArea);
         const wk = e.target.closest('[data-wq-week]'); if (wk) { el._wqWk = +wk.dataset.wqWeek; return redraw(); }
-        const pl = e.target.closest('[data-wq-plan]'); if (pl) return go('wpd', { id: pl.dataset.wqPlan }); const g2 = e.target.closest('[data-wq-go2]'); if (g2) return go(g2.dataset.wqGo2);
+        const vw = e.target.closest('[data-wq-view]'); if (vw) { el._wqView = vw.dataset.wqView; return redraw(); } const pl = e.target.closest('[data-wq-plan]'); if (pl) return go('wpd', { id: pl.dataset.wqPlan }); const g2 = e.target.closest('[data-wq-go2]'); if (g2) return go(g2.dataset.wqGo2);
         const t = e.target.closest('[data-wq-open],[data-wq-focus],[data-wq-redo],[data-wq-feel],[data-wq-pause],[data-wq-setmin],[data-wq-setwhen],[data-wq-today],[data-wq-recheck],[data-wq-clear]'); if (!t) return;
         if (t.dataset.wqOpen) { const F = FEATS[t.dataset.wqOpen]; return go(F.r, F.pf ? F.pf(W) : (F.p || {})); }
         if (t.dataset.wqFocus) { const f = (W.focus || []).slice(0, 2); f.push(t.dataset.wqFocus); W.focus = f; save(); el._wqSel = t.dataset.wqFocus; return redraw(); }
@@ -427,9 +450,10 @@
     /* ───────── 6b · the plan library and one plan's page ───────── */
     X.SCREENS.wplans = el => { const W = S().wq || { lv: {}, focus: [], hopes: [], plans: [], min: 10 }, r = recommend(W);
       el.innerHTML = `<div class="scr wq-root">${X.title(L('الخطط الجاهزة', 'Ready plans'), esc(L('كل خطة ترتيب لأدوات أثر على أربعة أسابيع', 'Each plan arranges ATHAR’s own tools over four weeks')))}
-        <div class="wq-pgrid">${r.map((id, i) => planCard(id, W, i, !!S().wq && i < 2)).join('')}</div>
+        <div class="chips wq-chips wq-cats" role="group" aria-label="${esc(L('المواضيع', 'Topics'))}">${CATS.map(([c, a, e]) => `<button type="button" class="chip ${(el._wqCat || 'all') === c ? 'on' : ''}" data-wq-cat="${c}" aria-pressed="${(el._wqCat || 'all') === c}">${esc(L(a, e))}</button>`).join('')}</div>
+        <div class="wq-pgrid">${r.filter(id => (el._wqCat || 'all') === 'all' || PLAN[id].c === el._wqCat).map((id, i) => planCard(id, W, i, !!S().wq && i < 2 && (el._wqCat || 'all') === 'all')).join('')}</div>
         <p class="note wq-priv">${esc(L('الخطط لا تضيف نصوصًا دينية جديدة؛ كل خطوة تفتح شاشة موجودة في أثر.', 'Plans add no new religious text; every step opens a screen ATHAR already has.'))}</p></div>`;
-      el.querySelector('.wq-root').addEventListener('click', e => { const b = e.target.closest('[data-wq-plan]'); if (b) go('wpd', { id: b.dataset.wqPlan }); }); };
+      el.querySelector('.wq-root').addEventListener('click', e => { const c = e.target.closest('[data-wq-cat]'); if (c) { el._wqCat = c.dataset.wqCat; return X.SCREENS.wplans(el); } const b = e.target.closest('[data-wq-plan]'); if (b) go('wpd', { id: b.dataset.wqPlan }); }); };
     X.SCREENS.wpd = (el, p = {}) => { const x = PLAN[p.id] || PLANS[0], W = S().wq, on = !!(W && (W.plans || []).includes(x.id)), Wv = W || { lv: {}, min: 10, when: 'fajr', week: 1, ws: dk() };
       const tl = x.w.map((ids, i) => { const add = ids.filter(id => !(i && x.w[i - 1].includes(id))), m = ids.reduce((t, id) => t + (FEATS[id].f === 'daily' ? mins(FEATS[id], Wv) : 0), 0), now = on && planWeek(W, x.id) === i + 1;
         return `<li class="${now ? 'now' : ''}" style="--d:${200 + i * 220}ms"><span class="wq-tln">${lantern(on && planWeek(W, x.id) >= i + 1, 24)}</span><div class="grow"><b>${esc(L('الأسبوع ', 'Week ') + (i + 1) + ' · ' + L(WK[i][0], WK[i][1]))}</b>
@@ -438,12 +462,15 @@
           ${add.length ? `<p class="note">${esc(L('يُضاف: ', 'Adds: ') + add.map(id => tx(FEATS[id], Wv)).join(L('، ', ', ')))}</p>` : ''}</div></li>`; }).join('');
       el.innerHTML = `<div class="scr wq-root">${X.title(L(x.n[0], x.n[1]), esc(L('أربعة أسابيع', 'Four weeks')))}${art(x.sc, x.ic, 'wq-art-banner two')}
         <p class="wq-p">${esc(L(x.d[0], x.d[1]))}</p>
+        ${harvested(W, x.id) ? `<section class="card wq-harvest"><svg viewBox="-60 -70 120 80" class="wq-hsvg" aria-hidden="true"><ellipse cx="0" cy="4" rx="46" ry="6" class="wq-ground"/><g class="wq-grow"><g class="wq-sway">${plantSVG(3)}</g></g>${[[-22, -48], [18, -56], [4, -38], [-10, -60], [24, -40]].map(([fx, fy], i) => `<circle cx="${fx}" cy="${fy}" r="3.2" class="wq-fall" style="--d:${600 + i * 260}ms"/>`).join('')}</svg>
+          <b>${esc(L('اكتملت الأسابيع الأربعة', 'All four weeks are complete'))}</b><p class="note">${esc(L('خطواتها لم تعد تظهر في «اليوم». يمكنك أن تبدأها من جديد أو تختار خطة أخرى.', 'Its steps no longer show on Today. You can start it again or choose another plan.'))}</p>
+          <div class="wq-yn"><button type="button" class="btn" data-wq-again>${esc(L('ابدأها من جديد', 'Start it again'))}</button><button type="button" class="btn s2" data-wq-go2="wplans">${esc(L('اختر خطة أخرى', 'Choose another plan'))}</button></div></section>` : ''}
         <section class="card"><b>${esc(L('يسقي هذه النباتات', 'It waters these plants'))}</b><div class="wq-waters">${x.a.map((a, i) => `<span style="--d:${i * 200}ms"><svg viewBox="-24 -60 48 66" class="wq-wplant"><path class="wq-drop" d="M0 -58 q 5 7 0 10 q -5 -3 0 -10z"/><ellipse cx="0" cy="1" rx="16" ry="3.5" class="wq-ground"/><g class="wq-grow"><g class="wq-sway">${plantSVG(Wv.lv[a] == null ? 1 : Wv.lv[a])}</g></g></svg><b>${esc(L(AREA[a].n[0], AREA[a].n[1]))}</b></span>`).join('')}</div></section>
         <section class="card"><b>${esc(L('الأسابيع الأربعة', 'The four weeks'))}</b><ol class="wq-tl">${tl}</ol></section>
         ${W ? `<button class="btn w ${on ? 's2' : ''}" data-wq-toggle>${esc(on ? L('أزل من خطتي', 'Remove from my plan') : L('أضف إلى خطتي', 'Add to my plan'))}</button><p class="note" style="text-align:center;margin-top:8px">${esc((W.plans || []).length >= 2 && !on ? L('معك خطتان؛ إضافة هذه تزيل أقدمهما.', 'You have two plans; adding this one removes the older.') : L('تظهر خطواتها في «اليوم» مع خطتك.', 'Its steps join your plan on Today.'))}</p>` : `<button class="btn w" data-wq-start2>${esc(L('ابدأ بالأسئلة أولًا', 'Start with the questions first'))}</button>`}
         <p class="note wq-priv">${esc(L('كل خطوة تفتح شاشة موجودة في أثر، ولا نصوص دينية جديدة.', 'Every step opens a screen ATHAR already has; no new religious text.'))}</p></div>`;
       const root = el.querySelector('.wq-root'); bindArt(root);
-      root.addEventListener('click', e => { if (e.target.closest('[data-wq-toggle]')) { togglePlan(W, x.id); return X.SCREENS.wpd(el, p); } if (e.target.closest('[data-wq-start2]')) return go('wquiz'); }); };
+      root.addEventListener('click', e => { if (e.target.closest('[data-wq-toggle]')) { togglePlan(W, x.id); return X.SCREENS.wpd(el, p); } if (e.target.closest('[data-wq-again]')) { (W.pstart = W.pstart || {})[x.id] = dk(); save(); return X.SCREENS.wpd(el, p); } const g2 = e.target.closest('[data-wq-go2]'); if (g2) return go(g2.dataset.wqGo2); if (e.target.closest('[data-wq-start2]')) return go('wquiz'); }); };
 
     /* ───────── 7 · Today: the plan's steps for this day, lanterns that light, the weekly check ───────── */
     const todayCard = () => {
