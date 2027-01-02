@@ -24,6 +24,7 @@
       /* steps */ tracker: 'i:prayers-3d', prayrem: 'e:reminders', qada: 'i:recent-clock-3d', postp: 'e:adhkar', nafl: 'e:qiyam', qaida: 'i:trace-writing-3d', read: 'i:mushaf-3d', khatmah: 'i:khatmah-3d',
       wbw: 'i:translation-3d', topics: 'i:search-3d', review: 'e:memorise', morning: 'i:adhkar-morning', evening: 'i:adhkar-evening', sleep: 'e:daytimes', tasbih: 'i:tasbih-3d', rabbana: 'i:hisn', moods: 'i:dua-hisn-3d',
       dualist: 'i:favourite-star-3d', heart: 'e:ruqyah', reflect: 'i:dhikr-history', journal: 'i:widgets-3d', names: 'i:circles', seerah: 'i:seerah-3d', library: 'i:library-3d', pause: 'i:recent-clock-3d',
+      kahf: 'i:continue-quran', fatmean: 'i:ayah-tafsir', fatwbw: 'i:translation-3d', amma: 'i:q-hifz', mulkn: 'i:q-continue',
       /* the loop */ quiz: 'e:hadith', plan: 'i:calendar-hijri-3d', today: 'e:times', check: 'i:dhikr-history', grow: 'i:hifz-3d', lamp: 'i:guide-sanad-3d'
     };
     const objURL = k => I3(ICON[k] || ICON.lamp);
@@ -112,6 +113,27 @@
       seerah: { r: 'seerah', a: 'learning', m: 5, f: 'weekly', t: ['محطة من محطات السيرة', 'One stop on the seerah route'] },
       library: { r: 'library', a: 'learning', m: 5, f: 'weekly', t: ['باب من مكتبة الحديث', 'A chapter from the hadith library'] }
     };
+    Object.assign(FEATS, {
+      kahf: { o: 'read', r: 'reader', p: { s: 18, v: 1 }, a: 'quran', m: 15, f: 'weekly', t: ['سورة الكهف يوم الجمعة', 'Surah Al-Kahf on Friday'] },
+      fatmean: { o: 'meaning', r: 'qtafsir', p: { s: 1, v: 1 }, a: 'meaning', m: 4, f: 'daily', t: ['معنى الفاتحة آية آية', 'Al-Fatihah, one ayah’s meaning at a time'] },
+      fatwbw: { o: 'wbw', r: 'wbw', p: { s: 1, v: 1 }, a: 'meaning', m: 3, f: 'daily', t: ['الفاتحة كلمةً كلمة', 'Al-Fatihah, word by word'] },
+      amma: { o: 'hifz', r: 'hifzstudio', a: 'hifz', m: 7, f: 'daily', t: ['سورة قصيرة من جزء عمّ', 'A short surah from Juz’ ‘Amma'] },
+      mulkn: { o: 'read', r: 'reader', p: { s: 67, v: 1 }, a: 'quran', m: 6, f: 'daily', t: ['سورة الملك قبل النوم', 'Surah Al-Mulk before sleep'] }
+    });
+    /* ready plans: each one is only a four-week arrangement of ATHAR's existing screens */
+    const PLANS = [
+      { id: 'fajr', sc: 'w13', ic: ['morning', 'prayer'], a: ['prayer', 'adhkar'], n: ['نور الفجر', 'Light of Fajr'], d: ['يوم يبدأ بالفجر وأذكار الصباح وآيات قليلة.', 'A day that begins with Fajr, the morning adhkar and a few ayat.'], w: [['tracker', 'morning'], ['tracker', 'morning', 'postp'], ['tracker', 'morning', 'postp', 'read'], ['tracker', 'morning', 'postp', 'read', 'tasbih']] },
+      { id: 'back', sc: 'w10', ic: ['tracker', 'prayrem'], a: ['prayer'], n: ['العودة إلى الصلاة', 'Back to prayer'], d: ['خطوة صغيرة كل أسبوع حتى تثبت الصلوات الخمس.', 'One small step a week until the five prayers feel steady.'], w: [['prayrem', 'tracker'], ['tracker', 'postp'], ['tracker', 'postp', 'qada'], ['tracker', 'postp', 'nafl']] },
+      { id: 'quran30', sc: 'w17', ic: ['read', 'khatmah'], a: ['quran', 'meaning'], n: ['ثلاثون يومًا مع القرآن', '30 days with the Qur’an'], d: ['ورد يومي بقدر وقتك، ثم معناه، ثم خطة ختمة.', 'A daily portion that fits your time, then its meaning, then a khatmah plan.'], w: [['read'], ['read', 'meaning'], ['read', 'meaning', 'khatmah'], ['read', 'meaning', 'topics']] },
+      { id: 'understand', sc: 'w19', ic: ['meaning', 'wbw'], a: ['meaning', 'prayer'], n: ['افهم صلاتك', 'Understand your prayer'], d: ['الفاتحة كلمةً كلمة ثم معناها، لتحضر في صلاتك.', 'Al-Fatihah word by word and then its meaning, so your prayer feels present.'], w: [['fatwbw'], ['fatwbw', 'fatmean'], ['fatmean', 'postp'], ['fatmean', 'postp', 'names']] },
+      { id: 'amma', sc: 'w23', ic: ['hifz', 'review'], a: ['hifz', 'quran'], n: ['حفظ جزء عمّ', 'Juz’ ‘Amma by heart'], d: ['سورة قصيرة في استوديو الحفظ، ومراجعة لطيفة.', 'A short surah in the hifz studio, with gentle review.'], w: [['amma'], ['amma', 'review'], ['amma', 'review', 'wbw'], ['amma', 'review', 'wbw']] },
+      { id: 'calm', sc: 'w31', ic: ['evening', 'moods'], a: ['adhkar', 'dua', 'character'], n: ['قلب مطمئن', 'A calm heart'], d: ['أذكار المساء والنوم ودعاء يناسب حالك ووقفة أسبوعية.', 'Evening and sleep adhkar, a du‘a for how you feel and a weekly heart check-in.'], w: [['evening'], ['evening', 'sleep'], ['evening', 'sleep', 'moods'], ['evening', 'sleep', 'moods', 'heart']] },
+      { id: 'night', sc: 'w29', ic: ['sleep', 'read'], a: ['quran', 'adhkar'], n: ['ليلة هادئة', 'A quiet night'], d: ['سورة الملك وأذكار النوم قبل أن تنام.', 'Surah Al-Mulk and the sleep adhkar before you sleep.'], w: [['sleep'], ['sleep', 'mulkn'], ['sleep', 'mulkn', 'tasbih'], ['sleep', 'mulkn', 'tasbih', 'reflect']] },
+      { id: 'dua', sc: 'w25', ic: ['rabbana', 'dualist'], a: ['dua'], n: ['عادة الدعاء', 'A du‘a habit'], d: ['أدعية من القرآن، ودعاء لحالك، وقائمة دعائك.', 'Du‘as from the Qur’an, one for how you feel, and your own du‘a list.'], w: [['rabbana'], ['rabbana', 'moods'], ['rabbana', 'moods', 'dualist'], ['rabbana', 'moods', 'dualist']] },
+      { id: 'friday', sc: 'w33', ic: ['kahf', 'postp'], a: ['quran', 'dua'], n: ['نور الجمعة', 'Friday light'], d: ['الكهف كل جمعة، وأذكار بعد الصلاة، وقائمة دعائك.', 'Al-Kahf each Friday, adhkar after prayer and your du‘a list.'], w: [['kahf'], ['kahf', 'postp'], ['kahf', 'postp', 'dualist'], ['kahf', 'postp', 'dualist']] },
+      { id: 'learn', sc: 'w21', ic: ['learning', 'seerah'], a: ['learning', 'character'], n: ['تعرّف على دينك', 'Know your faith'], d: ['اسم من الأسماء الحسنى، ومحطة من السيرة، وباب من الحديث.', 'One of the 99 Names, a stop on the seerah route and a hadith chapter.'], w: [['names'], ['names', 'seerah'], ['names', 'seerah', 'library'], ['names', 'seerah', 'library', 'journal']] }
+    ];
+    const PLAN = Object.fromEntries(PLANS.map(x => [x.id, x]));
     /* for each area and stage: what helps next, first step first */
     const GROW = {
       prayer: [['tracker', 'prayrem', 'qada'], ['tracker', 'prayrem', 'postp'], ['postp', 'nafl'], ['nafl']],
@@ -148,11 +170,17 @@
       if (F.f === 'once') return !!(W.once || {})[id];
       if (F.f === 'weekly') { for (let i = 0; i < 7; i++) { const d = addDays(W.ws || k, i); if (((W.done || {})[d] || {})[id]) return true; } return false; }
       return !!(((W.done || {})[k] || {})[id]); };
-    const todaySteps = W => { const all = weeks(W)[weekIdx(W) - 1] || []; return all.filter(id => { const F = FEATS[id]; return !(F.f === 'once' && (W.once || {})[id] && !(((W.done || {})[dk()] || {})[id])); }); };
+    const planWeek = (W, id) => Math.max(1, Math.min(4, Math.floor(daysSince((W.pstart || {})[id] || dk()) / 7) + 1));
+    const planSteps = W => (W.plans || []).filter(id => PLAN[id]).flatMap(id => (PLAN[id].w[planWeek(W, id) - 1] || []).map(s => [s, id]));
+    const stepPlan = (W, sid) => { const x = planSteps(W).find(([s]) => s === sid); return x && !(weeks(W)[weekIdx(W) - 1] || []).includes(sid) ? x[1] : ''; };
+    /* plans that water the plants you chose to grow first */
+    const recommend = W => PLANS.map((x, i) => ({ id: x.id, i, sc: x.a.reduce((t, a) => { const f = (W.focus || []).indexOf(a); return t + (f >= 0 ? 6 - f * 2 : 0) + ((W.hopes || []).includes(a) ? 2 : 0) + (W.lv[a] != null && W.lv[a] <= 1 ? 1 : 0); }, 0) })).sort((a, b) => b.sc - a.sc || a.i - b.i).map(x => x.id);
+    const togglePlan = (W, id) => { const P = W.plans = W.plans || []; const i = P.indexOf(id); if (i >= 0) P.splice(i, 1); else { if (P.length >= 2) P.shift(); P.push(id); (W.pstart = W.pstart || {})[id] = dk(); } save(); };
+    const todaySteps = W => { const all = [...new Set([...(weeks(W)[weekIdx(W) - 1] || []), ...planSteps(W).map(x => x[0])])].filter(id => !(FEATS[id].p && FEATS[id].p.s === 18 && new Date().getDay() !== 5)); return all.filter(id => { const F = FEATS[id]; return !(F.f === 'once' && (W.once || {})[id] && !(((W.done || {})[dk()] || {})[id])); }); };
     const dailyMin = ids => ids.reduce((a, id) => a + (FEATS[id].f === 'daily' ? mins(FEATS[id], W0()) : 0), 0);
     const W0 = () => S().wq;
     const compose = (ans, prev) => {
-      const W = { v: 1, lv: { ...ans.lv }, hopes: [...(ans.hopes || [])], min: ans.min || 10, when: ans.when || 'fajr', focus: pickFocus(ans.lv, ans.hopes || []), skip: [], week: 1, ws: dk(), start: dk(), done: {}, once: (prev && prev.once) || {}, checks: [], rem: ans.rem != null ? !!ans.rem : prev ? !!prev.rem : true, cycle: prev ? (prev.cycle || 1) + 1 : 1,
+      const W = { v: 1, lv: { ...ans.lv }, hopes: [...(ans.hopes || [])], min: ans.min || 10, when: ans.when || 'fajr', focus: pickFocus(ans.lv, ans.hopes || []), skip: [], plans: [...((prev && prev.plans) || [])], pstart: { ...((prev && prev.pstart) || {}) }, week: 1, ws: dk(), start: dk(), done: {}, once: (prev && prev.once) || {}, checks: [], rem: ans.rem != null ? !!ans.rem : prev ? !!prev.rem : true, cycle: prev ? (prev.cycle || 1) + 1 : 1,
         hist: [...((prev && prev.hist) || []), { at: dk(), lv: { ...ans.lv } }] };
       return W;
     };
@@ -165,7 +193,7 @@
       if (feel === 'right' || feel === 'more') W.week = (W.week || 1) + 1;
       if (feel === 'more') W.min = band[Math.min(band.length - 1, bi + 1)];
       W.ws = dk(); save(); };
-    window.ATHAR_WPLAN = { AREAS, FEATS, GROW, evaluate, pickFocus, weeks, todaySteps, compose, isDone, answerCheck };
+    window.ATHAR_WPLAN = { AREAS, FEATS, GROW, PLANS, evaluate, pickFocus, weeks, todaySteps, compose, isDone, answerCheck, recommend, togglePlan };
 
     /* ───────── 4 · pictures: a plant per area, the four-week path, the minutes ring ───────── */
     const LANT = '<path d="M9.2 2.6a2.8 2.8 0 1 1 5.6 0"/><path d="M8 5.4h8l1.1 2.2H6.9zM7.6 7.6h8.8l.9 10.2H6.7zM6.2 17.8h11.6l-.7 2.4H6.9z"/><path class="wq-fl" d="M12 10.2c1.5 1.7 2.2 2.9 2.2 4.1a2.2 2.2 0 1 1-4.4 0c0-1.2.7-2.4 2.2-4.1z"/>';
@@ -330,6 +358,20 @@
       return `<section class="card wq-hist"><b>${esc(L('نموّك عبر الجولات', 'Your growth across rounds'))}</b><p class="note">${esc(L('كل عمود جولة أسئلة، وكل نبتة مرحلة. لا أرقام.', 'Each column is one round of questions and each plant a stage. No numbers.'))}</p>
         <div class="wq-hgrid" style="--n:${h.length}"><span></span>${h.map((x, i) => `<span class="wq-hh">${esc(i === h.length - 1 ? L('الآن', 'Now') : L('الجولة ', 'Round ') + (i + 1))}</span>`).join('')}
         ${AREAS.map(a => `<span class="wq-hn">${obj(a.o3, 26)}${esc(L(a.n[0], a.n[1]))}</span>${h.map((x, i) => { const lv = x.lv[a.id], pv = i ? h[i - 1].lv[a.id] : null, up = i && lv != null && pv != null && lv > pv; return `<span class="wq-hc ${up ? 'up' : ''}">${lv == null ? '·' : `<svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/><g class="wq-grow" style="--d:${i * 160}ms">${plantSVG(lv)}</g></svg>`}</span>`; }).join('')}`).join('')}</div></section>`; };
+    const planMin = (x, W) => x.w[3].reduce((t, id) => t + (FEATS[id].f === 'daily' ? mins(FEATS[id], W) : 0), 0);
+    const planCard = (id, W, i = 0, rec = false) => { const x = PLAN[id], on = (W.plans || []).includes(id);
+      return `<button type="button" class="wq-pc ${on ? 'on' : ''}" data-wq-plan="${id}" style="--d:${i * 90}ms" aria-label="${esc(L(x.n[0], x.n[1]))}">
+        <span class="wq-pcbg" style="background-image:url('${scene(x.sc)}')"></span><span class="wq-pcveil"></span>
+        <span class="wq-pcic">${x.ic.map((k, j) => `<img src="${objURL(k)}" alt="" class="j${j}" decoding="async">`).join('')}</span>
+        ${rec ? `<span class="wq-pill wq-rec">${esc(L('مقترحة لك', 'Suggested for you'))}</span>` : ''}${on ? `<span class="wq-pill wq-act">${esc(L('في خطتك · الأسبوع ', 'In your plan · week ') + planWeek(W, id))}</span>` : ''}
+        <span class="wq-pct"><b>${esc(L(x.n[0], x.n[1]))}</b><span>${esc(L('حتى ', 'Up to ') + planMin(x, W) + L(' دقيقة يوميًا', ' min a day'))}</span>
+        <span class="wq-pcar">${x.a.map(a => `<svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(W.lv[a] == null ? 1 : W.lv[a])}</svg>`).join('')}</span></span></button>`; };
+    const planRail = W => { const r = recommend(W).slice(0, 4);
+      return `<section class="wq-plans"><div class="between"><b>${esc(L('خطط جاهزة لك', 'Ready plans for you'))}</b><button type="button" class="wq-link" data-wq-go2="wplans">${esc(L('كل الخطط (' + PLANS.length + ')', 'All plans (' + PLANS.length + ')'))}</button></div>
+        <p class="note">${esc(L('أضف خطة أو خطتين إلى خطتك، وتظهر خطواتها في «اليوم».', 'Add one or two to your plan and their steps join Today.'))}</p><div class="wq-rail">${r.map((id, i) => planCard(id, W, i, i < 2)).join('')}</div></section>`; };
+    const weekStrip = W => { const days = Array.from({ length: 7 }, (_, i) => addDays(dk(), i - 6));
+      return `<div class="wq-strip" aria-label="${esc(L('فوانيس هذا الأسبوع', 'This week’s lanterns'))}">${days.map((d, i) => { const lit = Object.keys((W.done || {})[d] || {}).length > 0, dd = new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8), 12);
+        return `<span class="${lit ? 'lit' : ''} ${i === 6 ? 'now' : ''}" style="--d:${i * 70}ms">${lantern(lit, 22)}<small>${esc(dd.toLocaleDateString(S().lang === 'ar' ? 'ar' : 'en', { weekday: 'narrow' }))}</small></span>`; }).join('')}</div>`; };
     const checkCard = W => `<div class="card wq-check"><b>${esc(L('كيف كان أسبوعك؟', 'How did this week feel?'))}</b><p class="note">${esc(L('تتغيّر الخطة بحسب جوابك. لا جواب خاطئ.', 'The plan changes with your answer. There is no wrong answer.'))}</p>
       <div class="wq-checks">${[['less', 'كان كثيرًا', 'Too much'], ['right', 'مناسبًا', 'About right'], ['more', 'أستطيع أكثر', 'I can do more']].map(([k, a, e]) => `<button type="button" class="chip" data-wq-feel="${k}">${esc(L(a, e))}</button>`).join('')}<button type="button" class="chip" data-wq-pause>${esc(L('أسبوع صعب، أوقف مؤقتًا', 'A hard week, pause'))}</button></div></div>`;
     X.SCREENS.wplan = (el, p = {}) => {
@@ -346,7 +388,8 @@
           <div class="wq-legend"><span><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(0)}</svg>${esc(L('للنمو الآن', 'Grow next'))}</span><span><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(2)}</svg>${esc(L('في نموّ', 'Growing'))}</span><span><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(3)}</svg>${esc(L('ثابت', 'Steady'))}</span></div>
           <div class="wq-focus">${esc(L('تركيزك الآن: ', 'Your focus now: '))}${focusLine}</div></section>
         <div data-wq-slot>${detail(W, sel)}</div>
-        <section class="card"><b>${esc(L('يومك في الخطة', 'Your day in the plan'))}</b>${ring(W, ws[cwk - 1] || [])}</section>
+        ${planRail(W)}
+        <section class="card"><b>${esc(L('يومك في الخطة', 'Your day in the plan'))}</b>${ring(W, todaySteps(W))}${weekStrip(W)}</section>
         <section class="card"><div class="between"><b>${esc(L('طريقك في أربعة أسابيع', 'Your four-week path'))}</b><span class="note">${esc(L('المس أسبوعًا', 'Tap a week'))}</span></div>${path(W)}
           <div class="eyebrow" style="margin:6px 0">${esc(L('الأسبوع ', 'Week ') + wsel + ' · ' + L(WK[wsel - 1][0], WK[wsel - 1][1]))}</div>${ids.map(id => featRow(id, W, '')).join('') || `<p class="note">${esc(L('لا خطوات بعد', 'No steps yet'))}</p>`}</section>
         <section class="card"><b>${esc(L('الوقت والتذكير', 'Time and reminder'))}</b>
@@ -364,6 +407,7 @@
       root.addEventListener('click', e => {
         const ar = e.target.closest('[data-wq-area]'); if (ar) return pickArea(ar.dataset.wqArea);
         const wk = e.target.closest('[data-wq-week]'); if (wk) { el._wqWk = +wk.dataset.wqWeek; return redraw(); }
+        const pl = e.target.closest('[data-wq-plan]'); if (pl) return go('wpd', { id: pl.dataset.wqPlan }); const g2 = e.target.closest('[data-wq-go2]'); if (g2) return go(g2.dataset.wqGo2);
         const t = e.target.closest('[data-wq-open],[data-wq-focus],[data-wq-redo],[data-wq-feel],[data-wq-pause],[data-wq-setmin],[data-wq-setwhen],[data-wq-today],[data-wq-recheck],[data-wq-clear]'); if (!t) return;
         if (t.dataset.wqOpen) { const F = FEATS[t.dataset.wqOpen]; return go(F.r, F.pf ? F.pf(W) : (F.p || {})); }
         if (t.dataset.wqFocus) { const f = (W.focus || []).slice(0, 2); f.push(t.dataset.wqFocus); W.focus = f; save(); el._wqSel = t.dataset.wqFocus; return redraw(); }
@@ -380,6 +424,27 @@
       const rem = root.querySelector('[data-wq-rem]'); rem.onchange = () => { W.rem = rem.checked; setReminder(W); };
     };
 
+    /* ───────── 6b · the plan library and one plan's page ───────── */
+    X.SCREENS.wplans = el => { const W = S().wq || { lv: {}, focus: [], hopes: [], plans: [], min: 10 }, r = recommend(W);
+      el.innerHTML = `<div class="scr wq-root">${X.title(L('الخطط الجاهزة', 'Ready plans'), esc(L('كل خطة ترتيب لأدوات أثر على أربعة أسابيع', 'Each plan arranges ATHAR’s own tools over four weeks')))}
+        <div class="wq-pgrid">${r.map((id, i) => planCard(id, W, i, !!S().wq && i < 2)).join('')}</div>
+        <p class="note wq-priv">${esc(L('الخطط لا تضيف نصوصًا دينية جديدة؛ كل خطوة تفتح شاشة موجودة في أثر.', 'Plans add no new religious text; every step opens a screen ATHAR already has.'))}</p></div>`;
+      el.querySelector('.wq-root').addEventListener('click', e => { const b = e.target.closest('[data-wq-plan]'); if (b) go('wpd', { id: b.dataset.wqPlan }); }); };
+    X.SCREENS.wpd = (el, p = {}) => { const x = PLAN[p.id] || PLANS[0], W = S().wq, on = !!(W && (W.plans || []).includes(x.id)), Wv = W || { lv: {}, min: 10, when: 'fajr', week: 1, ws: dk() };
+      const tl = x.w.map((ids, i) => { const add = ids.filter(id => !(i && x.w[i - 1].includes(id))), m = ids.reduce((t, id) => t + (FEATS[id].f === 'daily' ? mins(FEATS[id], Wv) : 0), 0), now = on && planWeek(W, x.id) === i + 1;
+        return `<li class="${now ? 'now' : ''}" style="--d:${200 + i * 220}ms"><span class="wq-tln">${lantern(on && planWeek(W, x.id) >= i + 1, 24)}</span><div class="grow"><b>${esc(L('الأسبوع ', 'Week ') + (i + 1) + ' · ' + L(WK[i][0], WK[i][1]))}</b>
+          <div class="wq-tlbar"><i style="--w:${Math.min(100, Math.round(m / 30 * 100))}%"></i><span>${m} ${esc(L('دقيقة', 'min'))}</span></div>
+          <div class="wq-tlic">${ids.map(id => `<span class="${add.includes(id) ? 'new' : ''}" title="${esc(tx(FEATS[id], Wv))}">${obj(id, 34)}</span>`).join('')}</div>
+          ${add.length ? `<p class="note">${esc(L('يُضاف: ', 'Adds: ') + add.map(id => tx(FEATS[id], Wv)).join(L('، ', ', ')))}</p>` : ''}</div></li>`; }).join('');
+      el.innerHTML = `<div class="scr wq-root">${X.title(L(x.n[0], x.n[1]), esc(L('أربعة أسابيع', 'Four weeks')))}${art(x.sc, x.ic, 'wq-art-banner two')}
+        <p class="wq-p">${esc(L(x.d[0], x.d[1]))}</p>
+        <section class="card"><b>${esc(L('يسقي هذه النباتات', 'It waters these plants'))}</b><div class="wq-waters">${x.a.map((a, i) => `<span style="--d:${i * 200}ms"><svg viewBox="-24 -60 48 66" class="wq-wplant"><path class="wq-drop" d="M0 -58 q 5 7 0 10 q -5 -3 0 -10z"/><ellipse cx="0" cy="1" rx="16" ry="3.5" class="wq-ground"/><g class="wq-grow"><g class="wq-sway">${plantSVG(Wv.lv[a] == null ? 1 : Wv.lv[a])}</g></g></svg><b>${esc(L(AREA[a].n[0], AREA[a].n[1]))}</b></span>`).join('')}</div></section>
+        <section class="card"><b>${esc(L('الأسابيع الأربعة', 'The four weeks'))}</b><ol class="wq-tl">${tl}</ol></section>
+        ${W ? `<button class="btn w ${on ? 's2' : ''}" data-wq-toggle>${esc(on ? L('أزل من خطتي', 'Remove from my plan') : L('أضف إلى خطتي', 'Add to my plan'))}</button><p class="note" style="text-align:center;margin-top:8px">${esc((W.plans || []).length >= 2 && !on ? L('معك خطتان؛ إضافة هذه تزيل أقدمهما.', 'You have two plans; adding this one removes the older.') : L('تظهر خطواتها في «اليوم» مع خطتك.', 'Its steps join your plan on Today.'))}</p>` : `<button class="btn w" data-wq-start2>${esc(L('ابدأ بالأسئلة أولًا', 'Start with the questions first'))}</button>`}
+        <p class="note wq-priv">${esc(L('كل خطوة تفتح شاشة موجودة في أثر، ولا نصوص دينية جديدة.', 'Every step opens a screen ATHAR already has; no new religious text.'))}</p></div>`;
+      const root = el.querySelector('.wq-root'); bindArt(root);
+      root.addEventListener('click', e => { if (e.target.closest('[data-wq-toggle]')) { togglePlan(W, x.id); return X.SCREENS.wpd(el, p); } if (e.target.closest('[data-wq-start2]')) return go('wquiz'); }); };
+
     /* ───────── 7 · Today: the plan's steps for this day, lanterns that light, the weekly check ───────── */
     const todayCard = () => {
       const W = S().wq;
@@ -389,7 +454,7 @@
         <div class="wq-wdots" aria-hidden="true">${[1, 2, 3, 4].map(i => `<span class="${i < cwk ? 'on' : i === cwk ? 'now' : ''}"></span>`).join('')}</div><button type="button" class="wq-link" data-wq-go="wplan">${esc(L('خطتي', 'My plan'))}</button></div>
         ${weekDue(W) ? checkCard(W) : ''}
         <ul class="wq-steps">${ids.map((id, i) => { const F = FEATS[id], d = isDone(W, id); return `<li class="${d ? 'done' : ''}" style="--d:${i * 90}ms"><button type="button" class="wq-lbtn" data-wq-tick="${id}" aria-pressed="${d}" aria-label="${esc((d ? L('تمّ: ', 'Done: ') : L('علّمها تمّت: ', 'Mark done: ')) + tx(F, W))}">${lantern(d, 26)}</button>
-          <button type="button" class="wq-srow" data-wq-open="${id}">${obj(id, 44)}<span class="grow"><b>${esc(tx(F, W))}</b><span class="note">${esc(L(AREA[F.a].n[0], AREA[F.a].n[1]) + (F.f === 'daily' ? ' · ' + mins(F, W) + ' ' + L('دقيقة', 'min') : F.f === 'weekly' ? ' · ' + L('هذا الأسبوع', 'this week') : ' · ' + L('مرة واحدة', 'once')))}</span></span></button></li>`; }).join('')}</ul>
+          <button type="button" class="wq-srow" data-wq-open="${id}">${obj(id, 44)}<span class="grow"><b>${esc(tx(F, W))}</b><span class="note">${esc((stepPlan(W, id) ? L(PLAN[stepPlan(W, id)].n[0], PLAN[stepPlan(W, id)].n[1]) : L(AREA[F.a].n[0], AREA[F.a].n[1])) + (F.f === 'daily' ? ' · ' + mins(F, W) + ' ' + L('دقيقة', 'min') : F.f === 'weekly' ? ' · ' + L('هذا الأسبوع', 'this week') : ' · ' + L('مرة واحدة', 'once')))}</span></span></button></li>`; }).join('')}</ul>
         <p class="note wq-end ${all ? 'on' : ''}">${esc(all ? L('تمّت خطوات اليوم. أضاءت فوانيسك.', 'Today’s steps are done. Your lanterns are lit.') : L('المس الفانوس حين تُتمّ الخطوة.', 'Tap the lantern when you finish a step.'))}</p></section>`;
     };
     const bindCard = (card, sc) => {

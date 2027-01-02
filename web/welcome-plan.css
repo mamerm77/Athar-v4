@@ -311,3 +311,53 @@ html.nomotion .wq-art *{animation:none!important;transition:none!important}html.
 .wq-first .wq-art{margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){.wq-build li{opacity:1}.wq-chk path{stroke-dashoffset:0}}
 html.nomotion .wq-build li{opacity:1;animation:none}html.nomotion .wq-chk path{stroke-dashoffset:0;animation:none}
+
+/* ready plans: painted cards in a rail and a grid */
+.wq-plans{margin:4px 0 14px}
+.wq-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 6px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+.wq-rail::-webkit-scrollbar{display:none}
+.wq-rail .wq-pc{flex:0 0 72%;max-width:300px;scroll-snap-align:start}
+.wq-pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wq-pgrid .wq-pc{height:224px}
+.wq-pc{position:relative;display:block;height:210px;border:0;padding:0;border-radius:22px;overflow:hidden;isolation:isolate;text-align:start;color:#fff;font:inherit;cursor:pointer;background:#1b1f45;box-shadow:0 16px 30px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1);animation:wqUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transition:transform .2s cubic-bezier(.2,.9,.3,1.3)}
+.wq-pc:active{transform:scale(.97)}
+.wq-pc.on{box-shadow:0 0 0 2px var(--wq-gold),0 16px 30px -20px rgba(0,0,0,.8)}
+.wq-pcbg{position:absolute;inset:-4%;background-size:cover;background-position:center 35%;animation:wqKen 26s ease-in-out infinite alternate}
+.wq-pcveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,30,0) 20%,rgba(8,10,30,.55) 55%,rgba(8,10,30,.92) 100%)}
+.wq-pcic{position:absolute;top:12px;inset-inline-end:10px;display:flex}
+.wq-pcic img{width:54px;height:54px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));animation:wqFloat 6s ease-in-out infinite}
+.wq-pcic img.j1{width:44px;height:44px;margin-inline-start:-10px;margin-top:18px;animation-delay:-2.5s}
+.wq-pct{position:absolute;inset-inline:12px;bottom:10px;display:grid;gap:2px}
+.wq-pct b{font-size:1.05rem;line-height:1.3}
+.wq-pct>span{font-size:.78rem;color:rgba(255,255,255,.78)}
+.wq-pcar{display:flex;gap:2px;margin-top:2px}
+.wq-pcar .wq-mini{width:22px;height:30px}
+.wq-pc .wq-pill{position:absolute;top:12px;inset-inline-start:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;background:rgba(239,200,115,.28)}
+.wq-pc .wq-act{top:auto;bottom:auto;top:40px;background:rgba(92,194,143,.32)}
+/* this week's lanterns */
+.wq-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.wq-strip span{display:grid;justify-items:center;gap:2px;animation:wqUp .4s both;animation-delay:var(--d)}
+.wq-strip small{font-size:.72rem;color:var(--ink2)}
+.wq-strip span.now small{color:var(--wq-gold);font-weight:800}
+/* one plan's page: the plants it waters and its four weeks */
+.wq-waters{display:flex;justify-content:space-around;gap:8px;margin-top:8px}
+.wq-waters span{display:grid;justify-items:center;gap:4px;animation:wqUp .45s both;animation-delay:var(--d)}
+.wq-wplant{width:64px;height:88px;overflow:visible}
+.wq-drop{fill:#8FC8F0;opacity:0;animation:wqDrop 2.6s ease-in infinite;animation-delay:var(--d)}
+@keyframes wqDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}60%{transform:translateY(34px);opacity:.9}70%,100%{transform:translateY(38px);opacity:0}}
+.wq-tl{list-style:none;padding:0;margin:10px 0 0;position:relative}
+.wq-tl::before{content:"";position:absolute;inset-inline-start:17px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--wq-gold),color-mix(in srgb,var(--wq-gold) 20%,transparent))}
+.wq-tl li{display:flex;gap:12px;padding:8px 0;animation:wqUp .45s both;animation-delay:var(--d)}
+.wq-tln{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cardSolid,#2A3370);border:1px solid var(--line);flex:none;position:relative;z-index:1}
+.wq-tl li.now .wq-tln{border-color:var(--wq-gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--wq-gold) 20%,transparent)}
+.wq-tl b{display:block;margin-top:6px}
+.wq-tlbar{display:flex;align-items:center;gap:8px;margin:6px 0}
+.wq-tlbar i{display:block;height:6px;border-radius:99px;width:0;background:linear-gradient(90deg,var(--wq-gold),color-mix(in srgb,var(--wq-gold) 60%,#fff));animation:wqBar .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) + .2s)}
+@keyframes wqBar{to{width:var(--w)}}
+.wq-tlbar span{font-size:.78rem;color:var(--ink2);white-space:nowrap}
+.wq-tlic{display:flex;flex-wrap:wrap;gap:6px}
+.wq-tlic span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.wq-tlic span.new{background:color-mix(in srgb,var(--wq-gold) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wq-gold) 50%,transparent)}
+.wq-art-banner.two .f1{inset-inline-start:auto;inset-inline-end:26px}
+@media (prefers-reduced-motion:reduce){.wq-tlbar i{width:var(--w)}.wq-pc,.wq-pc *{animation:none!important}}
+html.nomotion .wq-tlbar i{width:var(--w);animation:none}html.nomotion .wq-pc,html.nomotion .wq-pc *,html.nomotion .wq-waters *{animation:none!important}
