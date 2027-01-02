@@ -1,5 +1,15 @@
 ﻿# ATHAR Sync Handoff
 
+## Antigravity branch `antigravity/design-kit-starter3`: Design Kit Starter 3 (branch-only, Arwa approved 2027-01-02)
+
+- Audited from pinned `--depth 1` temp clones (no unaudited `npx skills` installer executed) and copied verbatim to `.agents/skills/`:
+  - `.agents/skills/gemini-frontend-design/SKILL.md` — source `google-gemini/demolab` (`19edd061dae1c4d792928177b7b8a16f0de8e7b6`), Apache-2.0; markdown only, no scripts/hooks/keys/network/telemetry (`generate_image` subordinated to ATHAR original artwork / Arwa covers).
+  - `.agents/skills/a11y-debugging/SKILL.md` + `references/a11y-snippets.md` — source `ChromeDevTools/chrome-devtools-mcp` (`c8b74b6ef217e6471ead2cb8eeb490b365ad89ae`), BSD-3-Clause; markdown + in-page `evaluate_script` DOM snippets only, no scripts/hooks/keys/exfiltration/telemetry.
+- Added `DESIGN.md` at repo root in `google-labs-code/design.md` alpha format using real `web/tokens.css` tokens (`--gold: #E8C268`, `--ivory: #FBF5E8`, `--emerald: #0F6B53`, `--emerald-deep: #0B2A22`, `--r-card: 22px`, `--r-tile: 18px`, `--r-field: 16px`, `--tap: 44px`, separate Arabic/Latin/Dhikr families) plus ATHAR dark surfaces and standing rules. `npx -p @google/design.md designmd lint DESIGN.md` passed: `errors: 0, warnings: 8 (orphaned-tokens on palette-only colors), infos: 1`.
+- Local Chrome DevTools MCP configured in `C:\Users\mamer\.gemini\config\mcp_config.json` with `npx -y chrome-devtools-mcp@latest --no-usage-statistics --no-performance-crux --isolated` (isolated non-personal profile only; never Arwa's personal Chrome).
+- Files: `.agents/skills/gemini-frontend-design/SKILL.md`, `.agents/skills/a11y-debugging/SKILL.md`, `.agents/skills/a11y-debugging/references/a11y-snippets.md`, `DESIGN.md`, `ATHAR-SYNC-HANDOFF.md` (+ join-check version files). No app-code, Qur'an/Hisn/hadith, `package.json`, or SANAD changes.
+- Not done: Claude review/join, Arwa deploy direction, real-device proof n/a (docs/skills only). Ember held (not told).
+
 ## 3.99.71 (Claude, 2027-01-02): the living scene is the main page again
 - 3.99.66 hid `.hero.living`, `[data-qt-arc]` and `.tmore` on Today. Owner ruling: they come back, unchanged.
 - The Today map is its own page, `daymap` (parent: Today), in the 3D artwork tile look; an artwork door right under the scene opens it. All 19 duties, states, routes and the list view are kept.
