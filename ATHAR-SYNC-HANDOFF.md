@@ -1,10 +1,17 @@
 ﻿# ATHAR Sync Handoff
 
-## 3.99.66 (Claude, 2027-01-02)
+## 3.99.67 (Claude, 2027-01-02)
 - Muslim tools (`gapp`) and the golden tools page (`gtools`): every tool is an artwork tile (`gArt` in `chunk-golden.js`, `.qh-tile`), 3 per row on phones, name on the picture. All destinations kept; the `gtools` qibla row became a tile; Rabbana duas and Ramadan added to `gapp`.
 - Names of Allah (`names`): new first tab, a round 99-bead misbaha with the name in the middle; each tap moves one bead. Place kept in `S.nmBeads`. "Name of the day" and the full list are unchanged.
 - `--sky-ink` (set on body): use it for text that sits on the sky inside `.gq` pages.
 - Reviewed and joined Antigravity 3.99.64 (mushaf badges) and 3.99.65 (11 children's episodes with drawn prophets removed).
+
+## 3.99.66 / v369 / 289: Today State Map مخطط الحال (Arwa approved join + deploy)
+
+- Replaced Today top presentation with fixed spatial **State Map** (`web/today-state-map.js` + `web/today-state-map.css`, linked in `web/index.html` and precached in `web/sw.js` `CORE_ASSETS`). Reuses existing Today data/state/logging/routes (`S.trk` / `ATHAR_QUIET.mark`, `pstate`, `S.adDay`, `S.tasDay`, `S.kh`, `S.pos`, `S.nafl`/`S.rwt`).
+- Fixed spatial plan (`data-today-map="state-map"`): 5 fard prayer nodes (`fajr`, `dhuhr`, `asr`, `maghrib`, `isha`; double border, >=64px, Western numerals) around perimeter + `data-today-centre` (`data-now-duty`, `data-next-prayer`, live countdown; Friday surfaces Al-Kahf `reader` s:18, night surfaces Al-Mulk `reader` s:67, else Rest) + fixed satellites (`morning-adhkar`, `evening-adhkar`, `post-prayer-adhkar`, `sleep-adhkar`, `wird`, `khatmah`, `hifz`, `ayah`, `tasbih`, `sunnah`, `qada`, `kahf`, `mulk`) + header `near-masjid`, date/Hijri, language, settings, and persisted Map/List toggle (`data-today-mode-toggle` / `data-today-list`, `S.todayViewMode`). No streak/coins/%/shame on Today.
+- Below plan preserved: existing Today sections (calendar, weather/iqamah, ayah card, first-days, share/support) + all 28 Quick Tools fully expanded at bottom. Counts intact: 57 mushafs / 8,792 Heritage / 265 videos / 107 scholars / 30 speakers / 28 Quick Tools. No `sanad-*` file; SANAD unchanged; no Qur'an/Hisn/hadith data change; no simulated-time feature added (none existed).
+- Joined to `main` and deployed to live (Arwa approved). Ember held (not told). Not done: real-device (iPhone/Android) visual/touch proof owed.
 
 ## 3.99.65 / v368 / 288: Kids zero prophet figures ruling (Arwa approved join + deploy)
 
