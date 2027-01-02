@@ -1,5 +1,7 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.68 Claude: growth plan quiz's Close link moved clear of the floating menu button (welcome-plan.css only). Draft PR, not merged, not deployed.
+
 ## Claude branch claude/welcome-growth-plan: growth plan (خطة نموّك), preview only, 3.99.67/v370, draft PR, not merged, not deployed
 
 - New `web/welcome-plan.js` + `web/welcome-plan.css` (listed in `index.html` and `CORE_ASSETS` in `sw.js`). Pages `wplan` (map.js section prog, More > My progress > Today's goal) and `wquiz` (DETAIL of wplan). Today gets one card after the State Map (`[data-wq-card]`), drawn on the State Map's `.scr`, listeners on the card only.

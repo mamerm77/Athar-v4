@@ -7,6 +7,8 @@
 /* quiz */
 .wq-quiz{min-height:calc(100dvh - 40px);display:flex;flex-direction:column;padding-bottom:40px}
 .wq-top{display:flex;align-items:center;gap:10px;margin:4px 0 18px}
+/* the app's floating menu button (.sb-trigger: fixed, inset-inline-end 10px, 48px wide) sits over this bar's end, so keep Close clear of it */
+.wq-quiz .wq-top{padding-inline-end:52px}
 .wq-bar{flex:1;height:4px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
 .wq-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wq-gold),color-mix(in srgb,var(--wq-gold) 70%,#fff));transition:width .5s cubic-bezier(.2,.8,.2,1)}
 [dir=rtl] .wq-bar i{margin-inline-start:0}
