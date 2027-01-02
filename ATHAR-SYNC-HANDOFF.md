@@ -1,5 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.65 / v368 / 288: Kids zero prophet figures ruling (Arwa approved join + deploy)
+
+- Applied Arwa's zero-figures ruling to Starter 26 kids whitelist in `web/yt-list.js`: removed/held 11 prophet-story episodes — 3 Luqmay with drawn incomplete-face/back-view figure evidence (`PyWPFZlNa-E`, `RCWWTUyi4eQ`, `pbpCyBL4N3E`) + 8 unverifiable prophet-story episodes held out of live whitelist until full spot-watch proves zero figures (Zaky `1-nA03s8a44`, `U7af2isLy0E`; entire بيوت منورة / Hala Samir card `70XfM1Pdqig`, `jvAIAiGpdb8`, `QD7slvWQTDU`, `6mpS97H5mGw`, `FsmNm3s4DT4`, `gGFafs3lo1w`).
+- Kept pending (`review_status: "pending"`, thumbnail-clean only, NOT claimed verified): Luqmay `q1iEYaO7PtE` (Prophet Isa and Maryam), Zaky `LGCm2IPlIsU` (Nuh), `c2I-MdrBkUY` (Yunus), `6EXrjclUOEQ` (25 Prophets Song); Omar & Hana and Dada and Me unchanged (non-prophet).
+- Counts: videos/cards `266 -> 265` (deleted بيوت منورة card only; updated in `tools/phase-a-gates.mjs` and `tools/standard-scale-gates.mjs`); Starter 26 kids whitelist `5 cards / 27 eps -> 4 cards / 16 eps` (1+3+6+6). Other counts intact: 57 mushafs / 8,792 Heritage / 107 scholars / 30 speakers / 28 Quick Tools. No `sanad-*` file; SANAD unchanged; no Qur'an/Hisn/hadith data change.
+- Joined to `main` and deployed to live (Arwa approved). Ember held (not told). Not done: full-episode spot-watch on the 4 remaining thumbnail-clean prophet episodes and real-device proof owed.
+
 ## 3.99.64 / v367 / 287: Mushaf badges three states, Label A (Arwa approved)
 
 - Mushaf tile badge now says what a tap does, EN+AR, on the all-mushafs grid (#mushafs/#gw2q) and the downloaded shelf: 📖 مفتوح/Open when downloaded or built-in ready (fresh: reader, majeed), 🌐 أونلاين/Online for the 7 editions that open and read online without downloading (new, tajweed, q-all, shubah, tayiba, golden, warsh2; New Madinah Online until downloaded, then Open), ⬇ تنزيل/Download + size for Green Hafs, Warsh and the 46 printed PDFs that cannot be read until downloaded. Icon-only under 360px, full text in aria-label; Download state keeps desaturation, Online is lighter so it does not look disabled.
