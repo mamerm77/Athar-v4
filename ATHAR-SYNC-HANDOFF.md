@@ -4,7 +4,7 @@
 
 - Mushaf tile badge now says what a tap does, EN+AR, on the all-mushafs grid (#mushafs/#gw2q) and the downloaded shelf: 📖 مفتوح/Open when downloaded or built-in ready (fresh: reader, majeed), 🌐 أونلاين/Online for the 7 editions that open and read online without downloading (new, tajweed, q-all, shubah, tayiba, golden, warsh2; New Madinah Online until downloaded, then Open), ⬇ تنزيل/Download + size for Green Hafs, Warsh and the 46 printed PDFs that cannot be read until downloaded. Icon-only under 360px, full text in aria-label; Download state keeps desaturation, Online is lighter so it does not look disabled.
 - Preview sheet, order New Madinah → Green → Warsh, search/chips/RTL, 4-per-row and all counts unchanged. Files: `web/quran-nav.js`, `web/order.css`, this handoff (+ join-check version files). No `sanad-*` file; SANAD exactly unchanged; no Qur'an/Hisn/hadith data change.
-- Branch-only: Claude reviews/joins; live unchanged until joined and deployed by Arwa's direction. Not done: real-device badge feel (iPhone/Android) owed, headless verification only.
+- Joined to `main` and deployed to live (Arwa approved join + deploy). Not done: real-device badge feel (iPhone/Android) owed, headless verification only.
 
 ## 3.99.63 / v366 / 286: Muse's language and video-name branch joined, final review of 3.99.60 to 3.99.62
 
