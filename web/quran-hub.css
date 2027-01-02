@@ -17,3 +17,32 @@
 .qh-in-head span{font-size:.875rem;color:var(--ink2,var(--ink));opacity:.85}
 .qh-chips{display:flex;flex-wrap:wrap;gap:.4375rem;overflow:visible;max-width:100%}
 .qh-chip{min-height:2.75rem}
+.qh-tile.gart .qh-name{line-height:1.3;padding:1.25rem .25rem .4375rem}
+.qh-tile.gart .qh-name small{display:block;font-size:.8125rem!important;font-weight:500;line-height:1.35;color:#ead9ac!important;opacity:1}
+.gart .qh-obj{top:3%;height:62%}
+.gapp .qh-grid{margin:.25rem 0 .875rem}
+/* text that sits straight on the page sky takes the page's own ink, not the cream card's */
+body{--sky-ink:var(--ink)}
+.gapp .gsec.gsec.gsec,.gq .title .ib,.gq .title .sb-trigger{color:var(--sky-ink)!important}
+/* the 99 names misbaha */
+.nmb{display:flex;flex-direction:column;align-items:center;margin:.25rem 0 1rem}
+.nmb-st{all:unset;box-sizing:border-box;position:relative;display:block;width:min(100%,27rem);aspect-ratio:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.nmb-st:focus-visible{outline:.1875rem solid var(--accent);outline-offset:-.25rem}
+.nmb-r{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nmb-th{fill:none;stroke:#b08a45;stroke-width:1.4;opacity:.7}
+.nmb-r g{transform-origin:190px 190px;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+.nmb-r g circle{fill:url(#nmbA)}
+.nmb-r g .on{fill:url(#nmbB)}
+.nmb-r g .cur{fill:url(#nmbB);stroke:#ffe9ae;stroke-width:3}
+.nmb-mk{fill:#e6c572;transform:rotate(180deg);transform-origin:190px 7.5px}
+.nmb-c{position:absolute;inset:13.5%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:1.5rem;text-align:center;background:radial-gradient(circle at 50% 35%,#14503d,#08281f 78%);box-shadow:inset 0 0 0 .0625rem #d8be7e66,0 .75rem 1.75rem #04081455}
+.nmb-c small{font-size:.9375rem!important;color:#e5cf97!important;font-variant-numeric:tabular-nums}
+.nmb-c b{font-family:Amiri,serif;font-weight:700;line-height:1.5;color:#fff6df;text-align:center}
+.nmb-c i{font-style:normal;font-size:1rem;line-height:1.5;color:#f0e8d2;max-width:13rem}
+.nmb-h{margin:.5rem 0 .75rem;text-align:center;font-size:1rem}
+.nmb-k.chips{-webkit-mask:none!important;mask:none!important;justify-content:center;flex-wrap:wrap;overflow:visible;max-width:100%}
+.nmb-k .chip{min-height:2.75rem}.nmb-k .chip:disabled{opacity:.45}
+.nmb [data-nbcard]{width:100%}
+@media(prefers-reduced-motion:reduce){.nmb-r g{transition:none}}
+.gq .gscr>.gph,.gq .gscr>.note{color:var(--sky-ink)!important}
+.gq .ts-door{background:#fdf8ec}

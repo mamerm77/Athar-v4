@@ -29,3 +29,6 @@ This avoids two tools changing one file at the same time. Anyone may fix a fault
 - Put listeners on the part you drew, never on `#app`: it stays when the page changes, so they pile up.
 - Count one tap in one place only: `ONE.credit` for the misbaha, `adDay` for the adhkar.
 - Every visible string goes through `L(ar, en)`. Check at 360 px wide in Arabic and English, with closed panels opened too.
+
+## Owner ruling: children's stories (2027-01-02)
+Do not remove or hide any story video or episode. The owner asked for the 11 episodes cut in 3.99.65 to come back, and for many more stories. If one looks doubtful, tell the owner and leave it in.
