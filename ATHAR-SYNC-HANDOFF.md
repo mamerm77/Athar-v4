@@ -1,5 +1,12 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.66 / v369 / 289: Today State Map مخطط الحال (Arwa approved join + deploy)
+
+- Replaced Today top presentation with fixed spatial **State Map** (`web/today-state-map.js` + `web/today-state-map.css`, linked in `web/index.html` and precached in `web/sw.js` `CORE_ASSETS`). Reuses existing Today data/state/logging/routes (`S.trk` / `ATHAR_QUIET.mark`, `pstate`, `S.adDay`, `S.tasDay`, `S.kh`, `S.pos`, `S.nafl`/`S.rwt`).
+- Fixed spatial plan (`data-today-map="state-map"`): 5 fard prayer nodes (`fajr`, `dhuhr`, `asr`, `maghrib`, `isha`; double border, >=64px, Western numerals) around perimeter + `data-today-centre` (`data-now-duty`, `data-next-prayer`, live countdown; Friday surfaces Al-Kahf `reader` s:18, night surfaces Al-Mulk `reader` s:67, else Rest) + fixed satellites (`morning-adhkar`, `evening-adhkar`, `post-prayer-adhkar`, `sleep-adhkar`, `wird`, `khatmah`, `hifz`, `ayah`, `tasbih`, `sunnah`, `qada`, `kahf`, `mulk`) + header `near-masjid`, date/Hijri, language, settings, and persisted Map/List toggle (`data-today-mode-toggle` / `data-today-list`, `S.todayViewMode`). No streak/coins/%/shame on Today.
+- Below plan preserved: existing Today sections (calendar, weather/iqamah, ayah card, first-days, share/support) + all 28 Quick Tools fully expanded at bottom. Counts intact: 57 mushafs / 8,792 Heritage / 265 videos / 107 scholars / 30 speakers / 28 Quick Tools. No `sanad-*` file; SANAD unchanged; no Qur'an/Hisn/hadith data change; no simulated-time feature added (none existed).
+- Joined to `main` and deployed to live (Arwa approved). Ember held (not told). Not done: real-device (iPhone/Android) visual/touch proof owed.
+
 ## 3.99.65 / v368 / 288: Kids zero prophet figures ruling (Arwa approved join + deploy)
 
 - Applied Arwa's zero-figures ruling to Starter 26 kids whitelist in `web/yt-list.js`: removed/held 11 prophet-story episodes — 3 Luqmay with drawn incomplete-face/back-view figure evidence (`PyWPFZlNa-E`, `RCWWTUyi4eQ`, `pbpCyBL4N3E`) + 8 unverifiable prophet-story episodes held out of live whitelist until full spot-watch proves zero figures (Zaky `1-nA03s8a44`, `U7af2isLy0E`; entire بيوت منورة / Hala Samir card `70XfM1Pdqig`, `jvAIAiGpdb8`, `QD7slvWQTDU`, `6mpS97H5mGw`, `FsmNm3s4DT4`, `gGFafs3lo1w`).
