@@ -25,8 +25,14 @@
 .wq-opt b{display:block;font-weight:600;line-height:1.4}
 .wq-opt .note{display:block}
 .wq-opt.on{border-color:var(--wq-gold);background:color-mix(in srgb,var(--wq-gold) 12%,var(--card))}
-.wq-tick{opacity:0;color:var(--wq-gold);font-weight:800;transition:opacity .2s}
-.wq-opt.on .wq-tick{opacity:1}
+.wq-tick{width:22px;height:22px;flex:none;color:var(--ink2)}
+.wq-tick svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wq-tick .dot{fill:var(--wq-gold);stroke:none;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .25s cubic-bezier(.2,.9,.3,1.5)}
+.wq-tick path{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s ease}
+.wq-opt.on .wq-tick{color:var(--wq-gold)}
+.wq-opt.on .wq-tick .dot{transform:scale(1)}
+.wq-opt.multi.on .wq-tick rect{fill:var(--wq-gold)}
+.wq-opt.multi.on .wq-tick path{stroke:var(--accentInk,#1A1A2E);stroke-width:2.2;stroke-dashoffset:0}
 .wq-skip{align-self:center;margin-top:14px}
 .wq-pts{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
 .wq-pts li{display:flex;align-items:center;gap:8px;color:var(--ink)}
@@ -158,37 +164,82 @@
 }
 html.nomotion .wq-root *,html.nomotion .wq-today *,html.nomotion .wq-today{animation:none!important;transition:none!important}
 
-/* ATHAR art: scene paintings with 3D objects that float gently */
-.wq-art{position:relative;border-radius:22px;background-size:cover;background-position:center;overflow:hidden;margin:0 0 14px;box-shadow:inset 0 0 0 1px var(--line)}
-.wq-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg,#1A2150) 45%,transparent))}
-.wq-float{position:absolute;z-index:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:wqFloat 5.5s ease-in-out infinite,wqIn2 .7s cubic-bezier(.2,.9,.3,1.2) both}
-.wq-float.f1{animation-delay:-2s,.15s}.wq-float.f2{animation-delay:-3.6s,.3s}
-@keyframes wqFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes wqIn2{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
-.wq-art-hero{height:220px}
-.wq-art-hero .f0{width:140px;left:50%;bottom:22px;margin-left:-70px}
-.wq-art-hero .f1{width:74px;inset-inline-start:22px;bottom:18px}
-.wq-art-hero .f2{width:58px;inset-inline-end:26px;top:22px}
-.wq-art-enc{height:200px}
-.wq-art-enc .f0{width:120px;left:50%;bottom:18px;margin-left:-60px}
-.wq-art-enc .f1{width:90px;inset-inline-end:18px;bottom:10px}
-.wq-art-q{height:150px;margin-bottom:12px}
-.wq-art-q .f0{width:116px;left:50%;top:50%;margin:-58px 0 0 -58px}
-.wq-art-banner{height:150px;margin-top:-4px}
-.wq-art-banner .f0{width:104px;left:50%;bottom:12px;margin-left:-52px}
-.wq-art-banner .f1{width:64px;inset-inline-start:22px;bottom:14px}
-.wq-art-banner .f2{width:52px;inset-inline-end:24px;top:16px}
-.wq-art-card{height:110px;margin:-4px -4px 10px}
-.wq-art-card .f0{width:84px;left:50%;bottom:8px;margin-left:-42px}
-.wq-art-card .f1{width:54px;inset-inline-end:18px;bottom:10px}
+/* ATHAR art: a dusk painting that drifts, rising light, and lifelike 3D icons floating in front */
+.wq-art{--px:0;--py:0;position:relative;border-radius:24px;overflow:hidden;margin:0 0 14px;isolation:isolate;box-shadow:0 18px 40px -22px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);background:#1b1f45}
+.wq-bg{position:absolute;inset:-6%;background-size:cover;background-position:center 38%;transform:translate3d(calc(var(--px)*-14px),calc(var(--py)*-10px),0) scale(1.06);animation:wqKen 22s ease-in-out infinite alternate;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+@keyframes wqKen{from{scale:1}to{scale:1.1;translate:-2% -1.5%}}
+.wq-veil{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,transparent 35%,rgba(10,12,35,.35) 100%),linear-gradient(180deg,rgba(10,12,35,.05) 30%,rgba(14,18,48,.82) 100%)}
+.wq-veil::after{content:"";position:absolute;inset:-40% -20%;background:conic-gradient(from 200deg at 50% 0%,transparent 0 40%,rgba(255,226,160,.16) 46%,transparent 52% 100%);animation:wqRays 14s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes wqRays{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.wq-motes{position:absolute;inset:0;pointer-events:none}
+.wq-motes i{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6d8 0,rgba(255,214,130,.8) 45%,transparent 70%);opacity:0;animation:wqMote var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes wqMote{0%{transform:translateY(0);opacity:0}15%{opacity:.9}80%{opacity:.5}100%{transform:translateY(-240px) translateX(14px);opacity:0}}
+.wq-float{position:absolute;z-index:2;display:grid;place-items:center;transform:translate3d(calc(var(--px)*12px),calc(var(--py)*9px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:wqIn2 .8s cubic-bezier(.2,.9,.3,1.2) both}
+.wq-float img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(255,214,130,.22));animation:wqFloat 6s ease-in-out infinite}
+.wq-float.f1{animation-delay:.15s}.wq-float.f1 img{animation-delay:-2.2s}
+.wq-float.f2{animation-delay:.3s}.wq-float.f2 img{animation-delay:-4s}
+.wq-halo2{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(255,220,150,.38) 0,rgba(255,200,110,.12) 40%,transparent 66%);animation:wqBreath 4.5s ease-in-out infinite}
+.wq-halo2::before{content:"";position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,226,160,.55) 80%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%,#000 67%,transparent 69%);mask:radial-gradient(circle,transparent 62%,#000 64%,#000 67%,transparent 69%);animation:wqSpin 9s linear infinite}
+.wq-shadow{position:absolute;bottom:-8%;left:20%;right:20%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:wqShadow 6s ease-in-out infinite}
+.wq-float.f1 .wq-shadow{animation-delay:-2.2s}.wq-float.f2 .wq-shadow{animation-delay:-4s}
+@keyframes wqFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes wqShadow{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.78);opacity:.45}}
+@keyframes wqBreath{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes wqSpin{to{transform:rotate(360deg)}}
+@keyframes wqIn2{from{opacity:0;scale:.55;filter:blur(6px)}to{opacity:1;scale:1;filter:none}}
+.wq-art-hero{height:240px}
+.wq-art-hero .f0{width:124px;left:50%;top:44px;margin-left:-62px}
+.wq-art-hero .f1{width:82px;inset-inline-start:22px;bottom:26px}
+.wq-art-hero .f2{width:82px;inset-inline-end:22px;bottom:26px}
+.wq-art-enc{height:220px}
+.wq-art-enc .f0{width:130px;left:50%;top:40px;margin-left:-65px}
+.wq-art-q{height:172px;margin-bottom:14px}
+.wq-art-q .f0{width:118px;left:50%;top:26px;margin-left:-59px}
+.wq-art-banner{height:168px;margin-top:-4px}
+.wq-art-banner .f0{width:100px;left:50%;top:26px;margin-left:-50px}
+.wq-art-banner .f1{width:66px;inset-inline-start:26px;bottom:24px}
+.wq-art-banner .f2{width:66px;inset-inline-end:26px;bottom:24px}
+.wq-art-card{height:124px;margin:-4px -4px 10px;border-radius:20px}
+.wq-art-card .f0{width:78px;left:50%;top:18px;margin-left:-39px}
+.wq-art-card .f1{width:54px;inset-inline-end:22px;bottom:16px}
 .wq-qhead{justify-content:space-between}
-.wq-sky{background-size:cover;background-position:center}
-.wq-obj{flex:none;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
-.wq-aobj{opacity:.95}
+.wq-sky{width:44px;height:44px;flex:none;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.wq-opt.on .wq-sun{animation:wqBreath 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.wq-obj{flex:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.wq-aobj{opacity:.98}
+.wq-feat .wq-obj,.wq-srow .wq-obj{transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.wq-feat:hover .wq-obj,.wq-srow:hover .wq-obj,.wq-srow:active .wq-obj{transform:translateY(-3px) scale(1.06)}
+
+/* options: staggered entry and a gold sweep on the chosen one */
+.wq-opts .wq-opt{animation:wqUp .42s cubic-bezier(.2,.8,.2,1) both}
+.wq-opts .wq-opt:nth-child(2){animation-delay:.06s}.wq-opts .wq-opt:nth-child(3){animation-delay:.12s}.wq-opts .wq-opt:nth-child(4){animation-delay:.18s}.wq-opts .wq-opt:nth-child(5){animation-delay:.24s}
+.wq-opt{position:relative;overflow:hidden}
+.wq-opt.on::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,226,160,.28) 50%,transparent 70%);transform:translateX(-100%);animation:wqSweep .8s ease-out forwards}
+[dir=rtl] .wq-opt.on::after{transform:translateX(100%);animation-name:wqSweepR}
+@keyframes wqSweep{to{transform:translateX(100%)}}@keyframes wqSweepR{to{transform:translateX(-100%)}}
+.wq-bar i{position:relative;overflow:hidden}
+.wq-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:wqShim 2.2s ease-in-out infinite}
+@keyframes wqShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* garden life */
+.wq-sway{transform-box:fill-box;transform-origin:50% 100%;animation:wqSway var(--sw,4s) ease-in-out infinite}
+@keyframes wqSway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.wq-grow.pop{animation:wqPopG .6s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes wqPopG{0%{transform:scale(1)}40%{transform:scale(1.18,.9)}70%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+.wq-plant .wq-cell{transition:stroke .2s,fill .2s,transform .2s}
+
+/* lantern tick: a small burst of light */
+.wq-lbtn{position:relative}
+.wq-lbtn.burst .wq-lant{animation:wqLit .6s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes wqLit{0%{transform:scale(.7)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.wq-spark{position:absolute;inset:0;pointer-events:none}
+.wq-spark i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--wq-gold);box-shadow:0 0 8px var(--wq-gold);animation:wqSpark .7s ease-out forwards}
+.wq-spark i:nth-child(1){--a:0deg}.wq-spark i:nth-child(2){--a:45deg}.wq-spark i:nth-child(3){--a:90deg}.wq-spark i:nth-child(4){--a:135deg}.wq-spark i:nth-child(5){--a:180deg}.wq-spark i:nth-child(6){--a:225deg}.wq-spark i:nth-child(7){--a:270deg}.wq-spark i:nth-child(8){--a:315deg}
+@keyframes wqSpark{from{transform:rotate(var(--a)) translateX(0);opacity:1}to{transform:rotate(var(--a)) translateX(24px);opacity:0}}
 
 /* four-week path stations */
-.wq-stobj{opacity:.55;transition:opacity .3s}
-.wq-stobj.on{opacity:1}
+.wq-stplant{opacity:.5}
+.wq-stplant.on{opacity:1}
 
 /* cycle diagram */
 .wq-cycle{width:100%;max-width:420px;height:auto;display:block;margin:6px auto}
@@ -216,5 +267,47 @@ html.nomotion .wq-root *,html.nomotion .wq-today *,html.nomotion .wq-today{anima
 .wq-hc.up{background:color-mix(in srgb,var(--wq-gold) 12%,transparent)}
 .wq-hc .wq-mini{width:30px;height:40px}
 
-@media (prefers-reduced-motion:reduce){.wq-cyringlit,.wq-spl{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.wq-cyringlit,.wq-spl{stroke-dashoffset:0}.wq-art *{animation:none!important;transition:none!important}.wq-motes{display:none}}
 html.nomotion .wq-cyringlit,html.nomotion .wq-spl{stroke-dashoffset:0}
+html.nomotion .wq-art *{animation:none!important;transition:none!important}html.nomotion .wq-motes{display:none}
+.wq-cycle .wq-an,.wq-spoke .wq-an,.wq-path .wq-an,.wq-path .wq-as{paint-order:stroke;stroke:var(--cardSolid,#2A3370);stroke-width:4px;stroke-linejoin:round}
+
+/* quiz: a pinned action at the bottom, pick-several rows, yes or not-now cards, the plan being put together */
+.wq-quiz .wq-q{flex:1}
+.wq-cta{position:sticky;bottom:0;z-index:3;margin:14px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:center;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg,#1A2150) 92%,transparent) 30%)}
+.wq-cta.ghost{background:none;padding-top:4px}
+.wq-cta .btn{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--wq-gold) 70%,transparent)}
+.wq-cta .btn[disabled]{opacity:.45;box-shadow:none;cursor:default}
+.wq-cta .btn.wait{opacity:.55;pointer-events:none}
+.wq-cta .btn:not([disabled]):not(.wait){animation:wqReady .5s ease both}
+@keyframes wqReady{from{transform:translateY(6px)}to{transform:none}}
+.wq-opt .wq-obj{width:40px;height:40px}
+.wq-h.gold{color:var(--wq-gold)}
+.wq-enc{text-align:center}
+.wq-orb{--px:0;--py:0;position:relative;width:188px;height:188px;margin:8px auto 18px;border-radius:50%;overflow:hidden;isolation:isolate;box-shadow:0 0 0 2px color-mix(in srgb,var(--wq-gold) 70%,transparent),0 0 0 10px color-mix(in srgb,var(--wq-gold) 10%,transparent),0 0 60px -6px color-mix(in srgb,var(--wq-gold) 55%,transparent);animation:wqIn2 .9s cubic-bezier(.2,.9,.3,1.2) both}
+.wq-orb .wq-bg{inset:-10%}
+.wq-bellbox{width:108px;height:108px;margin:16px auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--wq-gold) 24%,transparent),transparent 70%)}
+.wq-bellbox .wq-thumb{width:64px;height:64px;animation:wqRing 2.6s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes wqRing{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(12deg)}80%{transform:rotate(-10deg)}85%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+.wq-thumb{width:40px;height:40px;fill:none;stroke:var(--wq-gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wq-thumb.no{transform:rotate(180deg);stroke:var(--ink2)}
+.wq-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.wq-ync{display:grid;justify-items:center;gap:8px;min-height:112px;padding:16px 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
+.wq-ync:active{transform:scale(.97)}
+.wq-ync.on{border-color:var(--wq-gold);background:color-mix(in srgb,var(--wq-gold) 12%,var(--card))}
+.wq-ync[disabled]{opacity:.45;cursor:default}
+.wq-ync b{font-weight:700}
+.wq-ync:hover .wq-thumb.up{animation:wqNod .6s ease}
+@keyframes wqNod{50%{transform:translateY(-4px) rotate(-8deg)}}
+.wq-build{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.wq-build li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);opacity:0;animation:wqUp .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.wq-build b{display:block;font-weight:700;line-height:1.35}
+.wq-build .note{display:block}
+.wq-chk{width:26px;height:26px;flex:none}
+.wq-chk circle{fill:none;stroke:color-mix(in srgb,var(--wq-gold) 35%,transparent);stroke-width:1.6}
+.wq-chk path{fill:none;stroke:var(--wq-gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:wqDraw .4s ease forwards;animation-delay:calc(var(--d) + .25s)}
+@keyframes wqDraw{to{stroke-dashoffset:0}}
+.wq-first{text-align:center;padding:12px 12px 16px}
+.wq-first .wq-art{margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.wq-build li{opacity:1}.wq-chk path{stroke-dashoffset:0}}
+html.nomotion .wq-build li{opacity:1;animation:none}html.nomotion .wq-chk path{stroke-dashoffset:0;animation:none}

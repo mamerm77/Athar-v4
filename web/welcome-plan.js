@@ -17,32 +17,47 @@
     const daysSince = k => (k ? dayN(dk()) - dayN(k) : 0);
     const addDays = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dk(new Date(y, m - 1, d + n, 12)); };
     const save = () => { try { X.save(); } catch (e) {} };
-    /* ATHAR's own 3D objects (art/obj) and scene paintings (art/scene): the same art the app already uses */
-    const OBJ = { qtafsir: 'mtafsir', salah: 'reminders' };
-    const obj = (n, sz = 40, cls = '') => `<img class="wq-obj ${cls}" src="art/obj/${OBJ[n] || n}.webp" alt="" width="${sz}" height="${sz}" loading="lazy" decoding="async">`;
-    const objURL = n => `art/obj/${OBJ[n] || n}.webp`;
-    const sky = () => { const h = new Date().getHours(); return h >= 4 && h < 7 ? 'dawn' : h >= 7 && h < 17 ? 'green' : h >= 17 && h < 19 ? 'amber' : 'night'; };
-    const scene = n => `art/scene/${n}.webp`;
-    const art = (sc, objs, cls = '') => `<div class="wq-art ${cls}" style="background-image:url('${scene(sc)}')" aria-hidden="true">${objs.map((o, i) => `<img class="wq-float f${i}" src="${objURL(o)}" alt="" decoding="async">`).join('')}</div>`;
+    /* ATHAR's own lifelike gold-and-green 3D icons (icons3d/*-3d, art/env/i-*) and its dusk mosque paintings (art/w*). */
+    const I3 = k => ({ e: 'art/env/i-', i: 'icons3d/icon-' })[k[0]] + k.slice(2) + '.webp';
+    const ICON = {
+      /* areas */ prayer: 'e:prayer', quran: 'i:quran-3d', meaning: 'i:tafsir-3d', hifz: 'i:listen-3d', adhkar: 'i:tasbih-3d', dua: 'i:dua-hisn-3d', character: 'e:ruqyah', learning: 'i:library-3d',
+      /* steps */ tracker: 'i:prayers-3d', prayrem: 'e:reminders', qada: 'i:recent-clock-3d', postp: 'e:adhkar', nafl: 'e:qiyam', qaida: 'i:trace-writing-3d', read: 'i:mushaf-3d', khatmah: 'i:khatmah-3d',
+      wbw: 'i:translation-3d', topics: 'i:search-3d', review: 'e:memorise', morning: 'i:adhkar-morning', evening: 'i:adhkar-evening', sleep: 'e:daytimes', tasbih: 'i:tasbih-3d', rabbana: 'i:hisn', moods: 'i:dua-hisn-3d',
+      dualist: 'i:favourite-star-3d', heart: 'e:ruqyah', reflect: 'i:dhikr-history', journal: 'i:widgets-3d', names: 'i:circles', seerah: 'i:seerah-3d', library: 'i:library-3d', pause: 'i:recent-clock-3d',
+      /* the loop */ quiz: 'e:hadith', plan: 'i:calendar-hijri-3d', today: 'e:times', check: 'i:dhikr-history', grow: 'i:hifz-3d', lamp: 'i:guide-sanad-3d'
+    };
+    const objURL = k => I3(ICON[k] || ICON.lamp);
+    const obj = (k, sz = 40, cls = '') => `<img class="wq-obj ${cls}" src="${objURL(k)}" alt="" width="${sz}" height="${sz}" loading="lazy" decoding="async">`;
+    const SKY = { dawn: 'w02', green: 'w16', amber: 'w39', night: 'w04' };
+    const sky = () => { const h = new Date().getHours(); return SKY[h >= 4 && h < 7 ? 'dawn' : h >= 7 && h < 16 ? 'green' : h >= 16 && h < 19 ? 'amber' : 'night']; };
+    const scene = n => `art/${n}.webp`;
+    /* a painting that drifts slowly, light motes that rise, and the 3D icons that float in front of it */
+    const motes = n => Array.from({ length: n }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--s:${3 + (i * 7) % 5}px;--t:${7 + (i * 13) % 7}s;--dl:-${(i * 1.7).toFixed(1)}s"></i>`).join('');
+    const art = (sc, keys, cls = '') => `<div class="wq-art ${cls}" data-wq-art aria-hidden="true"><div class="wq-bg" style="background-image:url('${scene(sc)}')"></div><div class="wq-veil"></div><div class="wq-motes">${motes(14)}</div>${keys.map((k, i) => `<div class="wq-float f${i}"><span class="wq-halo2"></span><img src="${objURL(k)}" alt="" decoding="async"><span class="wq-shadow"></span></div>`).join('')}</div>`;
+    /* a gentle tilt that follows the finger or the phone; the painting and the icons move in opposite directions */
+    const bindArt = root => { if (RM()) return; root.querySelectorAll('[data-wq-art]').forEach(a => { if (a._wq) return; a._wq = 1;
+      const set = (x, y) => { a.style.setProperty('--px', x.toFixed(3)); a.style.setProperty('--py', y.toFixed(3)); };
+      a.addEventListener('pointermove', e => { const r = a.getBoundingClientRect(); set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
+      a.addEventListener('pointerleave', () => set(0, 0)); }); };
     const go = (r, p = {}) => X.go(r, p);
 
     /* ───────── 1 · the eight areas and the question for each ───────── */
     const AREAS = [
-      { id: 'prayer', o3: 'prayers', sc: 'niche-dawn', r: 'tracker', n: ['الصلاة', 'Prayer'], q: ['كيف حال صلواتك الخمس هذه الأيام؟', 'How are your five prayers these days?'],
+      { id: 'prayer', o3: 'prayer', sc: 'w01', r: 'tracker', n: ['الصلاة', 'Prayer'], q: ['كيف حال صلواتك الخمس هذه الأيام؟', 'How are your five prayers these days?'],
         o: [['أعود إليها من جديد', 'I’m coming back to them'], ['أصلي بعضها', 'I pray some of them'], ['أغلبها، وأحيانًا أتأخر', 'Most of them, sometimes late'], ['الخمس، وغالبًا في وقتها', 'All five, mostly on time']] },
-      { id: 'quran', o3: 'quran', sc: 'garden-green', r: 'quran', n: ['القرآن', 'Qur’an'], q: ['كم مرة تقرأ القرآن؟', 'How often do you read the Qur’an?'],
+      { id: 'quran', o3: 'quran', sc: 'w02', r: 'quran', n: ['القرآن', 'Qur’an'], q: ['كم مرة تقرأ القرآن؟', 'How often do you read the Qur’an?'],
         o: [['ما زلت أتعلّم قراءته', 'I’m still learning to read it'], ['في رمضان أو يوم الجمعة غالبًا', 'Mostly in Ramadan or on Fridays'], ['عدة مرات في الأسبوع', 'A few times a week'], ['كل يوم', 'Every day']] },
-      { id: 'meaning', o3: 'mtafsir', sc: 'paper-amber', r: 'qtafsir', n: ['المعاني', 'Meaning'], q: ['حين تقرأ أو تصلي، كم تفهم من المعنى؟', 'When you read or pray, how much of the meaning do you follow?'],
+      { id: 'meaning', o3: 'meaning', sc: 'w05', r: 'qtafsir', n: ['المعاني', 'Meaning'], q: ['حين تقرأ أو تصلي، كم تفهم من المعنى؟', 'When you read or pray, how much of the meaning do you follow?'],
         o: [['قليلًا حتى الآن', 'Very little so far'], ['معاني بعض السور القصيرة', 'Some short surahs'], ['كثيرًا مما أقرأ', 'Much of what I read'], ['أغلبه', 'Most of it']] },
-      { id: 'hifz', o3: 'recite', sc: 'lattice-teal', r: 'hifzstudio', n: ['الحفظ', 'Hifz'], q: ['ماذا تحفظ من القرآن؟', 'How much of the Qur’an do you know by heart?'],
+      { id: 'hifz', o3: 'hifz', sc: 'w03', r: 'hifzstudio', n: ['الحفظ', 'Hifz'], q: ['ماذا تحفظ من القرآن؟', 'How much of the Qur’an do you know by heart?'],
         o: [['الفاتحة وبعض السور القصيرة', 'Al-Fatihah and a few short surahs'], ['جزء عمّ أو بعضه', 'Juz’ ‘Amma or part of it'], ['أكثر من جزء، ويحتاج مراجعة', 'More than one juz’, it needs review'], ['أحفظ وأراجع بانتظام', 'I memorise and review regularly']] },
-      { id: 'adhkar', o3: 'adhkar', sc: 'oasis-dawn', r: 'adhkar', n: ['الأذكار', 'Adhkar'], q: ['أذكار الصباح والمساء في يومك؟', 'Morning and evening adhkar in your day?'],
+      { id: 'adhkar', o3: 'adhkar', sc: 'w16', r: 'adhkar', n: ['الأذكار', 'Adhkar'], q: ['أذكار الصباح والمساء في يومك؟', 'Morning and evening adhkar in your day?'],
         o: [['ليست في يومي بعد', 'Not part of my day yet'], ['من حين لآخر', 'Now and then'], ['أغلب الأيام', 'Most days'], ['صباحًا ومساءً كل يوم', 'Morning and evening, every day']] },
-      { id: 'dua', o3: 'heartdua', sc: 'night-night', r: 'dualist', n: ['الدعاء', 'Du‘a'], q: ['كم مرة تدعو بكلماتك؟', 'How often do you make du‘a in your own words?'],
+      { id: 'dua', o3: 'dua', sc: 'w04', r: 'dualist', n: ['الدعاء', 'Du‘a'], q: ['كم مرة تدعو بكلماتك؟', 'How often do you make du‘a in your own words?'],
         o: [['نادرًا', 'Rarely'], ['حين أحتاج شيئًا', 'When I need something'], ['كثيرًا، بعد الصلوات', 'Often, after prayers'], ['كل يوم، ومع أدعية القرآن', 'Every day, with du‘as from the Qur’an']] },
-      { id: 'character', o3: 'reflect', sc: 'sea-teal', r: 'heart', n: ['الأخلاق', 'Character'], q: ['كم مرة تقف مع نفسك لتراجع يومك وأخلاقك؟', 'How often do you pause to look back on your day and your character?'],
+      { id: 'character', o3: 'character', sc: 'w14', r: 'heart', n: ['الأخلاق', 'Character'], q: ['كم مرة تقف مع نفسك لتراجع يومك وأخلاقك؟', 'How often do you pause to look back on your day and your character?'],
         o: [['نادرًا', 'Rarely'], ['أحيانًا', 'Sometimes'], ['أغلب الأسابيع', 'Most weeks'], ['بانتظام', 'Regularly']] },
-      { id: 'learning', o3: 'learn', sc: 'mount-amber', r: 'seerah', n: ['العلم', 'Learning'], q: ['كيف تتعلّم عن دينك؟', 'How do you keep learning about your faith?'],
+      { id: 'learning', o3: 'learning', sc: 'w08', r: 'seerah', n: ['العلم', 'Learning'], q: ['كيف تتعلّم عن دينك؟', 'How do you keep learning about your faith?'],
         o: [['أودّ أن أبدأ', 'I’d like to start'], ['من حين لآخر، مقطع أو منشور', 'Now and then, a clip or a post'], ['درس أو كتاب أحيانًا', 'A lesson or a book sometimes'], ['درس أو كتاب بانتظام', 'A regular lesson or book']] }
     ];
     const AREA = Object.fromEntries(AREAS.map(a => [a.id, a]));
@@ -54,6 +69,8 @@
       ['maghrib', 'بعد المغرب', 'After Maghrib', { ref: 'maghrib', min: 15 }, 'mount-amber'],
       ['night', 'قبل النوم', 'Before sleep', { ref: 'isha', min: 60 }, 'night-night']
     ];
+    const skySwatch = id => { const d = { fajr: ['#1d2660', '#e7a27c', 62, '#fff3d6'], morning: ['#3f7fd0', '#cfe6f6', 28, '#ffe9a8'], midday: ['#2f6fc4', '#a9d3f2', 12, '#fff6c8'], maghrib: ['#3b2f6e', '#f2a15a', 70, '#ffd08a'], night: ['#0c1233', '#27306b', 22, '#f6e7b5'] }[id] || ['#222', '#444', 50, '#fff'];
+      return `<svg class="wq-sky" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="sk-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d[0]}"/><stop offset="1" stop-color="${d[1]}"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#sk-${id})"/>${id === 'night' ? `<circle cx="27" cy="${d[2] / 100 * 40}" r="5" fill="${d[3]}"/><circle cx="29.5" cy="${d[2] / 100 * 40 - 1.5}" r="4.4" fill="${d[0]}"/><circle cx="10" cy="9" r=".8" fill="#fff"/><circle cx="16" cy="15" r=".6" fill="#fff"/>` : `<circle cx="20" cy="${d[2] / 100 * 40}" r="5.5" fill="${d[3]}" class="wq-sun"/>`}<path d="M0 34 Q 10 30 20 33 T 40 32 V40 H0z" fill="rgba(8,12,30,.45)"/></svg>`; };
     const WK = [['البداية', 'Begin'], ['الثبات', 'Steady'], ['التعمّق', 'Deepen'], ['الاستمرار', 'Keep going']];
     /* a gentle word for each stage. Nothing here is a score: it only says where to grow next. */
     const STAGE = [['بذرة', 'Seed'], ['نبتة', 'Sprout'], ['غرسة', 'Young plant'], ['شجرة', 'Tree']];
@@ -76,7 +93,7 @@
       read: { r: 'reader', a: 'quran', m: W => Math.max(5, Math.min(W.min, 15)), f: 'daily', pf: W => ({ ...readAt(W), v: readAt(W).v }),
         t: W => { if (readsMulk(W)) { const [a, b] = mulkPart(W); return [`سورة الملك: الآيات ${a} إلى ${b}`, `Al-Mulk: ayat ${a} to ${b}`]; } const x = AMT[W.min] || AMT[10]; return [`وِردك اليوم: ${x[0]}`, `Today’s portion: ${x[1]}`]; } },
       khatmah: { r: 'khatmah', a: 'quran', m: 2, f: 'once', t: ['خطة ختمة على مهلك', 'A khatmah plan at your pace'] },
-      meaning: { r: 'qtafsir', a: 'meaning', m: 3, f: 'daily', pf: W => readAt(W), t: ['معنى ما قرأت اليوم (الميسّر)', 'The meaning of what you read today (Al-Mukhtasar)'] },
+      meaning: { r: 'qtafsir', a: 'meaning', m: 3, f: 'daily', pf: W => readAt(W), t: W => { if (readsMulk(W)) { const [a, b] = mulkPart(W); return [`معنى سورة الملك ${a} إلى ${b} (الميسّر)`, `The meaning of Al-Mulk ${a} to ${b} (Al-Mukhtasar)`]; } return ['معنى آياتك التالية (الميسّر)', 'The meaning of your next ayat (Al-Mukhtasar)']; } },
       wbw: { r: 'wbw', a: 'meaning', m: 3, f: 'daily', pf: W => readAt(W), t: ['آية واحدة كلمةً كلمة', 'One ayah, word by word'] },
       topics: { r: 'topics', a: 'meaning', m: 5, f: 'weekly', t: ['موضوع من موضوعات القرآن', 'One Qur’an topic'] },
       hifz: { o: 'recite', r: 'hifzstudio', a: 'hifz', m: 5, f: 'daily', t: ['احفظ آية في استوديو الحفظ', 'Memorise one ayah in the hifz studio'] },
@@ -108,13 +125,14 @@
     };
     const tx = (f, W) => { const t = typeof f.t === 'function' ? f.t(W) : f.t; return L(t[0], t[1]); };
     const mins = (f, W) => typeof f.m === 'function' ? f.m(W) : f.m;
-    const grow = (a, lv, W) => (GROW[a] ? GROW[a][Math.max(0, Math.min(3, lv == null ? 1 : lv))] : []).map(id => id === '@first' ? (['fajr', 'morning'].includes(W && W.when) ? 'morning' : 'evening') : id);
+    const grow = (a, lv, W) => (GROW[a] ? GROW[a][Math.max(0, Math.min(3, lv == null ? 1 : lv))] : []).map(id => id === '@first' ? (['fajr', 'morning'].includes(W && W.when) ? 'morning' : 'evening') : id).filter(id => !(W && (W.skip || []).includes(id)));
 
     /* ───────── 3 · the composer: one function made of the others ───────── */
     const evaluate = lv => AREAS.map((a, i) => ({ id: a.id, i, lv: lv[a.id] })).sort((x, y) => (x.lv == null ? 9 : x.lv) - (y.lv == null ? 9 : y.lv) || x.i - y.i);
     /* prayer comes first whenever it needs care; then the areas with the most room to grow, in the order of AREAS */
-    const pickFocus = lv => { const e = evaluate(lv).filter(x => x.lv != null); if (!e.length) return ['prayer', 'quran', 'adhkar'];
-      let low = e.filter(x => x.lv <= 2); if (lv.prayer != null && lv.prayer <= 1) low = [e.find(x => x.id === 'prayer'), ...low.filter(x => x.id !== 'prayer')];
+    /* what you hope for counts as one stage more room to grow, so it moves forward among areas that need care */
+    const pickFocus = (lv, hopes = []) => { const e = evaluate(lv).filter(x => x.lv != null); if (!e.length) return (hopes.length ? [...hopes, 'prayer', 'quran'] : ['prayer', 'quran', 'adhkar']).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
+      let low = e.filter(x => x.lv <= 2).sort((x, y) => (x.lv - (hopes.includes(x.id) ? 1 : 0)) - (y.lv - (hopes.includes(y.id) ? 1 : 0)) || x.i - y.i); if (lv.prayer != null && lv.prayer <= 1) low = [e.find(x => x.id === 'prayer'), ...low.filter(x => x.id !== 'prayer')];
       return (low.length ? low.slice(0, 3) : e.slice(0, 2)).map(x => x.id); };
     const weeks = W => {
       const f = (W.focus || []).map(a => grow(a, W.lv[a], W));
@@ -134,7 +152,7 @@
     const dailyMin = ids => ids.reduce((a, id) => a + (FEATS[id].f === 'daily' ? mins(FEATS[id], W0()) : 0), 0);
     const W0 = () => S().wq;
     const compose = (ans, prev) => {
-      const W = { v: 1, lv: { ...ans.lv }, min: ans.min || 10, when: ans.when || 'fajr', focus: pickFocus(ans.lv), week: 1, ws: dk(), start: dk(), done: {}, once: (prev && prev.once) || {}, checks: [], rem: prev ? !!prev.rem : true, cycle: prev ? (prev.cycle || 1) + 1 : 1,
+      const W = { v: 1, lv: { ...ans.lv }, hopes: [...(ans.hopes || [])], min: ans.min || 10, when: ans.when || 'fajr', focus: pickFocus(ans.lv, ans.hopes || []), skip: [], week: 1, ws: dk(), start: dk(), done: {}, once: (prev && prev.once) || {}, checks: [], rem: ans.rem != null ? !!ans.rem : prev ? !!prev.rem : true, cycle: prev ? (prev.cycle || 1) + 1 : 1,
         hist: [...((prev && prev.hist) || []), { at: dk(), lv: { ...ans.lv } }] };
       return W;
     };
@@ -168,18 +186,18 @@
           ${fi >= 0 ? '<circle cx="0" cy="-30" r="31" class="wq-halo"/>' : ''}
           <image href="${objURL(a.o3)}" x="${rtl ? 8 : -cw / 2 + 7}" y="-74" width="28" height="28" class="wq-aobj"/>
           <ellipse cx="0" cy="1" rx="26" ry="5" class="wq-ground"/>
-          <g class="wq-grow">${plantSVG(lv)}</g>
+          <g class="wq-grow"><g class="wq-sway" style="--sw:${(i % 3) * .7 + 3.4}s">${plantSVG(lv)}</g></g>
           ${fi >= 0 ? `<g transform="translate(${rtl ? -30 : 30} -68)"><circle r="9" class="wq-badge"/><text y="3.6" text-anchor="middle" class="wq-badget">${fi + 1}</text></g>` : ''}
           <text y="20" text-anchor="middle" class="wq-an">${esc(L(a.n[0], a.n[1]))}</text>
           <text y="33" text-anchor="middle" class="wq-as">${esc(lv == null ? STATE(lv) : L(STAGE[lv][0], STAGE[lv][1]))}</text></g>`; }).join('');
       return `<svg class="wq-garden" viewBox="0 0 ${cols * cw} ${2 * ch + 4}" role="group" aria-label="${esc(L('حديقتك: ثمانية مجالات', 'Your garden: eight areas'))}">${cells}</svg>`;
     };
     const path = W => {
-      const rtl = RTL(), P = [[40, 160], [130, 118], [220, 94], [305, 38]].map(([x, y]) => [rtl ? 345 - x : x, y]), cwk = weekIdx(W), ws = weeks(W), STO = ['tinygoal', 'windpalm', 'grove', 'fruit'];
+      const rtl = RTL(), P = [[40, 160], [130, 118], [220, 94], [305, 38]].map(([x, y]) => [rtl ? 345 - x : x, y]), cwk = weekIdx(W), ws = weeks(W);
       const d = `M${P[0]} C${rtl ? 345 - 80 : 80} 160,${rtl ? 345 - 92 : 92} 122,${P[1]} C${rtl ? 345 - 170 : 170} 113,${rtl ? 345 - 180 : 180} 98,${P[2]} C${rtl ? 345 - 266 : 266} 88,${rtl ? 345 - 272 : 272} 52,${P[3]}`;
       const st = P.map(([x, y], i) => { const on = i + 1 <= cwk, now = i + 1 === cwk, add = ws[i].filter(id => !(i && ws[i - 1].includes(id))).length;
         return `<g class="wq-st ${on ? 'on' : ''} ${now ? 'now' : ''}" data-wq-week="${i + 1}" role="button" tabindex="0" transform="translate(${x} ${y})" style="--d:${300 + i * 260}ms" aria-label="${esc(L('الأسبوع', 'Week') + ' ' + (i + 1) + ': ' + L(WK[i][0], WK[i][1]))}">
-          ${now ? '<circle r="21" class="wq-glow"/>' : ''}<circle r="19" class="wq-stc"/><image href="${objURL(STO[i])}" x="-17" y="-19" width="34" height="34" class="wq-stobj ${on ? 'on' : ''}"/>
+          ${now ? '<circle r="21" class="wq-glow"/>' : ''}<circle r="21" class="wq-stc"/><g class="wq-stplant ${on ? 'on' : ''}" transform="translate(0 13) scale(.52)"><g class="wq-grow">${plantSVG(i)}</g></g>
           <text y="32" text-anchor="middle" class="wq-an">${esc(L('الأسبوع', 'Week') + ' ' + (i + 1))}</text><text y="45" text-anchor="middle" class="wq-as">${esc(L(WK[i][0], WK[i][1]))}${add ? ' · +' + add : ''}</text></g>`; }).join('');
       return `<svg class="wq-path" viewBox="-24 -6 393 222" role="group" aria-label="${esc(L('طريقك في أربعة أسابيع', 'Your four-week path'))}"><path d="${d}" class="wq-road"/><path d="${d}" class="wq-roadlit" pathLength="100" style="--to:${100 - Math.round((cwk - 1) / 3 * 100)}"/>${st}</svg>`;
     };
@@ -194,75 +212,112 @@
     };
     const flow = W => {
       /* the loop after the questions, drawn as a wheel: each stop is one of ATHAR's 3D objects */
-      const it = [['quests', 'الأسئلة', 'Questions'], ['grove', 'حديقتك', 'Your garden'], ['planner', 'خطتك', 'Your plan'], ['today', 'اليوم', 'Today'], ['reflect', 'وقفة الأسبوع', 'Weekly check'], ['levels', 'بعد ٤ أسابيع', 'After 4 weeks']];
+      const it = [['quiz', 'الأسئلة', 'Questions'], ['lamp', 'حديقتك', 'Your garden'], ['plan', 'خطتك', 'Your plan'], ['today', 'اليوم', 'Today'], ['check', 'وقفة الأسبوع', 'Weekly check'], ['grow', 'بعد ٤ أسابيع', 'After 4 weeks']];
       const R = 104, rtl = RTL(), pts = it.map((_, i) => { const a = (-90 + (rtl ? -1 : 1) * i * 60) * Math.PI / 180; return [R * Math.cos(a), R * Math.sin(a)]; });
       const ring = `M0 ${-R} A${R} ${R} 0 1 ${rtl ? 0 : 1} 0 ${R} A${R} ${R} 0 1 ${rtl ? 0 : 1} 0 ${-R}`;
       const cur = W ? (weekDue(W) ? 4 : 3) : 0;
-      const nodes = pts.map(([x, y], i) => `<g class="wq-cyn ${i === cur ? 'now' : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d:${200 + i * 140}ms"><circle r="27" class="wq-cyc"/><image href="${objURL(it[i][0])}" x="-22" y="-22" width="44" height="44"/><text y="${y < -40 ? -34 : 44}" text-anchor="middle" class="wq-an">${esc(L(it[i][1], it[i][2]))}</text></g>`).join('');
-      return `<svg class="wq-cycle" viewBox="-170 -150 340 305" role="img" aria-label="${esc(L('ما بعد الأسئلة: ', 'After the questions: ') + it.map(x => L(x[1], x[2])).join(' ← '))}">
+      const nodes = pts.map(([x, y], i) => `<g class="wq-cyn ${i === cur ? 'now' : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d:${200 + i * 140}ms"><circle r="27" class="wq-cyc"/><image href="${objURL(it[i][0])}" x="-23" y="-23" width="46" height="46"/><text y="${y < -40 ? -34 : 44}" text-anchor="middle" class="wq-an">${esc(L(it[i][1], it[i][2]))}</text></g>`).join('');
+      return `<svg class="wq-cycle" viewBox="-190 -152 380 310" role="img" aria-label="${esc(L('ما بعد الأسئلة: ', 'After the questions: ') + it.map(x => L(x[1], x[2])).join(' ← '))}">
         <path id="wqRing" d="${ring}" class="wq-cyring"/><path d="${ring}" class="wq-cyringlit" pathLength="100"/>
         ${RM() ? '' : `<circle r="5" class="wq-cydot"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#wqRing"/></animateMotion></circle>`}
         <text y="-6" text-anchor="middle" class="wq-cyt">${esc(L('كل أسبوع', 'Every week'))}</text><text y="12" text-anchor="middle" class="wq-as">${esc(L('تنمو الخطة معك', 'the plan grows with you'))}</text>${nodes}</svg>`; };
 
-    /* ───────── 5 · the quiz: one question a screen, thin gold bar, skip anything ───────── */
+    /* ───────── 5 · the quiz: one question a screen, thin gold bar, skip anything ─────────
+       intro, 4 areas, a kind word, 4 areas, what you hope for (pick several), minutes, quiet time, reminder (yes or not now),
+       then the plan is put together in front of you from your answers, and you choose your first step. */
     let Q = null;
-    const seq = () => ['intro', ...AREAS.slice(0, 4).map(a => 'a:' + a.id), 'enc', ...AREAS.slice(4).map(a => 'a:' + a.id), 'min', 'when'];
-    const opt = (attr, val, on, t, sub, lead = '') => `<button type="button" class="wq-opt ${on ? 'on' : ''}" ${attr}="${val}" aria-pressed="${!!on}">${lead}<span class="grow"><b>${esc(t)}</b>${sub ? `<span class="note">${esc(sub)}</span>` : ''}</span><span class="wq-tick" aria-hidden="true">✓</span></button>`;
+    const HOPES = [['adhkar', 'سكينة وطمأنينة في القلب', 'Calm and peace of heart'], ['prayer', 'صلاة أثبت', 'Steadier prayer'], ['quran', 'قربًا من القرآن', 'Closeness to the Qur’an'], ['meaning', 'فهم ما أقرأ', 'Understanding what I read'],
+      ['hifz', 'حفظ المزيد', 'Memorising more'], ['dua', 'دعاء من القلب', 'Du‘a from the heart'], ['character', 'خُلقًا أحسن', 'Better character'], ['learning', 'علمًا بديني', 'Knowing my faith better']];
+    const seq = () => ['intro', ...AREAS.slice(0, 4).map(a => 'a:' + a.id), 'enc', ...AREAS.slice(4).map(a => 'a:' + a.id), 'hopes', 'min', 'when', 'rem', 'build', 'first'];
+    const opt = (attr, val, on, t, sub, lead = '', multi = false) => `<button type="button" class="wq-opt ${multi ? 'multi' : ''} ${on ? 'on' : ''}" ${attr}="${val}" aria-pressed="${!!on}">${lead}<span class="grow"><b>${esc(t)}</b>${sub ? `<span class="note">${esc(sub)}</span>` : ''}</span><span class="wq-tick" aria-hidden="true">${multi ? '<svg viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="5"/><path d="M5.5 10.5l3 3 6-7"/></svg>' : '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5"/><circle cx="10" cy="10" r="4.5" class="dot"/></svg>'}</span></button>`;
+    const THUMB = up => `<svg viewBox="0 0 48 48" class="wq-thumb ${up ? 'up' : 'no'}" aria-hidden="true"><path d="M14 22h-6v18h6zM14 22l8-14c3 0 5 2 4.4 5L25 20h11a4 4 0 0 1 4 4.6l-2.3 12A4 4 0 0 1 33.8 40H14"/></svg>`;
+    const BELL = '<svg viewBox="0 0 48 48" class="wq-thumb bell" aria-hidden="true"><path d="M24 6a12 12 0 0 0-12 12v8l-4 6h32l-4-6v-8A12 12 0 0 0 24 6zM19 36a5 5 0 0 0 10 0"/></svg>';
+    const cta = (attr, label, disabled = false, extra = '') => `<div class="wq-cta">${extra}<button class="btn w" ${attr} ${disabled ? 'disabled aria-disabled="true"' : ''}>${esc(label)}</button></div>`;
+    const buildList = W => { const ws = weeks(W)[0] || [], when = WHEN.find(x => x[0] === W.when) || WHEN[0];
+      const rows = [
+        ['lamp', L('حديقتك: ثمانية مجالات', 'Your garden: eight areas'), AREAS.filter(a => W.lv[a.id] != null).length + L(' أجبت عنها', ' answered')],
+        [W.focus[0] || 'quran', L('مجالات تركيزك', 'Your focus areas'), W.focus.map(a => L(AREA[a].n[0], AREA[a].n[1])).join(L('، ', ', '))],
+        ...ws.map(id => [id, tx(FEATS[id], W), FEATS[id].f === 'daily' ? mins(FEATS[id], W) + ' ' + L('دقيقة يوميًا', 'min a day') : FEATS[id].f === 'weekly' ? L('مرة في الأسبوع', 'Once a week') : L('مرة واحدة', 'Once')]),
+        ...(W.rem ? [['prayrem', L('تذكير لطيف', 'A gentle reminder'), L(when[1], when[2])]] : [])];
+      return `<ul class="wq-build">${rows.map((r, i) => `<li style="--d:${300 + i * 420}ms">${obj(r[0], 44)}<span class="grow"><b>${esc(r[1])}</b><span class="note">${esc(r[2])}</span></span><svg class="wq-chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9" pathLength="1"/></svg></li>`).join('')}</ul>`; };
     X.SCREENS.wquiz = (el, p = {}) => {
-      if (!Q || Q.re !== !!p.re) { const prev = S().wq; Q = { i: 0, re: !!p.re, dir: 1, ans: { lv: prev && p.re ? { ...prev.lv } : {}, min: prev ? prev.min : 10, when: prev ? prev.when : 'fajr' } }; }
+      if (!Q || Q.re !== !!p.re) { const prev = S().wq; Q = { i: 0, re: !!p.re, dir: 1, ans: { lv: prev && p.re ? { ...prev.lv } : {}, hopes: prev && p.re ? [...(prev.hopes || [])] : [], min: prev ? prev.min : 10, when: prev ? prev.when : 'fajr', rem: prev ? !!prev.rem : true } }; }
       const steps = seq(), k = steps[Q.i], n = steps.length - 1;
       const bar = `<div class="wq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Q.i}"><i style="width:${Math.round(Q.i / n * 100)}%"></i></div>`;
-      let body = '';
+      let body = '', foot = '';
       if (k === 'intro') {
-        body = `${art('garden-' + sky(), ['grove', 'tinygoal', 'lantern'], 'wq-art-hero')}<h1 class="wq-h">${esc(Q.re ? L('لنرَ كيف نمت حديقتك', 'Let’s see how your garden has grown') : L('خطة نموّك', 'Your growth plan'))}</h1>
-          <p class="wq-p">${esc(Q.re ? L('الأسئلة الثمانية نفسها، لترى الفرق بين البداية والآن.', 'The same eight questions, so you can see the change since you began.') : L('ثمانية أسئلة قصيرة عن يومك، ثم خطة لطيفة تُبنى من أدوات أثر نفسها. دقيقتان تقريبًا.', 'Eight short questions about your day, then a gentle plan built from ATHAR’s own tools. About two minutes.'))}</p>
-          <ul class="wq-pts"><li>${lantern(true, 18)}${esc(L('لا درجات ولا مقارنة بأحد', 'No scores, no comparing with anyone'))}</li><li>${lantern(true, 18)}${esc(L('تبقى إجاباتك على هذا الجهاز فقط', 'Your answers stay on this device only'))}</li><li>${lantern(true, 18)}${esc(L('يمكنك تخطّي أي سؤال', 'You can skip any question'))}</li></ul>
-          <button class="btn w" data-wq-next>${esc(L('ابدأ', 'Begin'))}</button>`;
+        body = `${art('w39', ['lamp', 'quran', 'tasbih'], 'wq-art-hero')}<h1 class="wq-h">${esc(Q.re ? L('لنرَ كيف نمت حديقتك', 'Let’s see how your garden has grown') : L('خطة نموّك', 'Your growth plan'))}</h1>
+          <p class="wq-p">${esc(Q.re ? L('الأسئلة نفسها، لترى الفرق بين البداية والآن.', 'The same questions, so you can see the change since you began.') : L('أسئلة قصيرة عن يومك، ثم خطة لطيفة تُبنى من أدوات أثر نفسها. دقيقتان تقريبًا.', 'A few short questions about your day, then a gentle plan built from ATHAR’s own tools. About two minutes.'))}</p>
+          <ul class="wq-pts"><li>${lantern(true, 18)}${esc(L('لا درجات ولا مقارنة بأحد', 'No scores, no comparing with anyone'))}</li><li>${lantern(true, 18)}${esc(L('تبقى إجاباتك على هذا الجهاز فقط', 'Your answers stay on this device only'))}</li><li>${lantern(true, 18)}${esc(L('بلا حساب ولا بريد إلكتروني', 'No account and no email'))}</li></ul>`;
+        foot = cta('data-wq-next', L('ابدأ', 'Begin'));
       } else if (k === 'enc') {
-        body = `<div class="wq-enc">${art('oasis-dawn', ['tinygoal', 'windpalm'], 'wq-art-enc')}
-          <h1 class="wq-h">${esc(L('لا تحتاج أن تكون كاملًا لتبدأ', 'You don’t need to be perfect to begin'))}</h1>
-          <p class="wq-p">${esc(L('إجاباتك تساعد أثر على اختيار خطواتك الأولى الصغيرة، ولا يراها أحد سواك. يوم يفوت لا يكسر شيئًا.', 'Your answers only help ATHAR choose your first small steps, and nobody sees them but you. A missed day breaks nothing.'))}</p>
-          <button class="btn w" data-wq-next>${esc(L('أكمل', 'Continue'))}</button></div>`;
+        body = `<div class="wq-enc"><div class="wq-orb" data-wq-art aria-hidden="true"><div class="wq-bg" style="background-image:url('${scene('w40')}')"></div><div class="wq-veil"></div><div class="wq-motes">${motes(10)}</div></div>
+          <h1 class="wq-h gold">${esc(L('لا تحتاج أن تكون كاملًا لتبدأ', 'You don’t need to be perfect to begin'))}</h1>
+          <p class="wq-p">${esc(L('إجاباتك تساعد أثر على اختيار خطواتك الأولى الصغيرة، ولا يراها أحد سواك. يوم يفوت لا يكسر شيئًا.', 'Your answers only help ATHAR choose your first small steps, and nobody sees them but you. A missed day breaks nothing.'))}</p></div>`;
+        foot = cta('data-wq-next', L('أكمل', 'Continue'));
       } else if (k.startsWith('a:')) {
         const a = AREA[k.slice(2)], v = Q.ans.lv[a.id];
         body = `${art(a.sc, [a.o3], 'wq-art-q')}<div class="wq-qhead"><span class="eyebrow">${esc(L(a.n[0], a.n[1]))}</span><span class="note">${esc(L('المجال ', 'Area ') + (AREAS.indexOf(a) + 1) + L(' من ٨', ' of 8'))}</span></div><h1 class="wq-h">${esc(L(a.q[0], a.q[1]))}</h1>
           <div class="wq-opts">${a.o.map((o, i) => opt('data-wq-lv', i, v === i, L(o[0], o[1]), '', `<svg class="wq-mini" viewBox="-20 -52 40 56" aria-hidden="true"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(i)}</svg>`)).join('')}</div>`;
+        foot = `<div class="wq-cta ghost"><button type="button" class="wq-link" data-wq-skip>${esc(L('تخطَّ هذا السؤال', 'Skip this one'))}</button></div>`;
+      } else if (k === 'hopes') {
+        const H = Q.ans.hopes;
+        body = `<div class="wq-qhead"><span class="eyebrow">${esc(L('ما تتمناه', 'What you hope for'))}</span><span class="note">${esc(L('اختر كل ما يناسبك', 'Pick all that fit'))}</span></div><h1 class="wq-h">${esc(L('ماذا تتمنى أن تمنحك هذه الخطة؟', 'What do you hope this plan brings you?'))}</h1>
+          <div class="wq-opts">${HOPES.map(([id, a, e]) => opt('data-wq-hope', id, H.includes(id), L(a, e), '', obj(id, 40), true)).join('')}</div>`;
+        foot = cta('data-wq-next', H.length ? L('متابعة', 'Continue') : L('اختر واحدًا على الأقل', 'Pick at least one'), !H.length, `<button type="button" class="wq-link" data-wq-next>${esc(L('تخطَّ', 'Skip'))}</button>`);
       } else if (k === 'min') {
-        body = `${art('plain-dawn', ['planner'], 'wq-art-q')}<div class="wq-qhead"><span class="eyebrow">${esc(L('وقتك', 'Your time'))}</span></div><h1 class="wq-h">${esc(L('كم دقيقة يمكنك أن تعطي كل يوم؟', 'How many minutes can you give each day?'))}</h1>
+        body = `${art('w22', ['qada'], 'wq-art-q')}<div class="wq-qhead"><span class="eyebrow">${esc(L('وقتك', 'Your time'))}</span></div><h1 class="wq-h">${esc(L('كم دقيقة يمكنك أن تعطي كل يوم؟', 'How many minutes can you give each day?'))}</h1>
           <div class="wq-opts">${MINS.map(([m, a, e]) => opt('data-wq-min', m, Q.ans.min === m, L(a, e), m === 5 ? L('بداية صغيرة تكفي', 'A small start is enough') : '', `<svg class="wq-mini" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="15" class="wq-ringbg"/><circle r="15" class="wq-clock" transform="rotate(-90)" style="stroke-dasharray:${(m / 30 * 94.2).toFixed(1)} 94.2"/></svg>`)).join('')}</div>`;
       } else if (k === 'when') {
-        body = `${art('night-night', ['reminders'], 'wq-art-q')}<div class="wq-qhead"><span class="eyebrow">${esc(L('وقتك الهادئ', 'Your quiet time'))}</span></div><h1 class="wq-h">${esc(L('متى يكون يومك أهدأ؟', 'When is your day quietest?'))}</h1>
-          <div class="wq-opts">${WHEN.map(([id, a, e, , sky]) => opt('data-wq-when', id, Q.ans.when === id, L(a, e), '', `<span class="wq-sky" style="background-image:url('${scene(sky)}')" aria-hidden="true"></span>`)).join('')}</div>
-          <p class="note" style="margin-top:10px">${esc(L('نذكّرك بلطف في هذا الوقت، ويتحرّك التذكير مع مواقيت مدينتك.', 'We remind you gently at this time, and the reminder moves with your city’s prayer times.'))}</p>
-          <button class="btn w" data-wq-done style="margin-top:14px">${esc(Q.re ? L('أرني التغيّر', 'Show me the change') : L('ابنِ خطتي', 'Build my plan'))}</button>`;
+        body = `${art('w28', ['prayrem'], 'wq-art-q')}<div class="wq-qhead"><span class="eyebrow">${esc(L('وقتك الهادئ', 'Your quiet time'))}</span></div><h1 class="wq-h">${esc(L('متى يكون يومك أهدأ؟', 'When is your day quietest?'))}</h1>
+          <div class="wq-opts">${WHEN.map(([id, a, e]) => opt('data-wq-when', id, Q.ans.when === id, L(a, e), '', skySwatch(id))).join('')}</div>`;
+      } else if (k === 'rem') {
+        const w = WHEN.find(x => x[0] === Q.ans.when) || WHEN[0];
+        body = `<div class="wq-enc"><div class="wq-bellbox">${BELL}</div><h1 class="wq-h">${esc(L('هل تريد تذكيرًا لطيفًا ' + w[1] + '؟', 'Would you like a gentle reminder ' + w[2].replace(/^./, c => c.toLowerCase()) + '?'))}</h1>
+          <p class="wq-p">${esc(L('تنبيه واحد في اليوم، يتحرّك مع مواقيت مدينتك. يمكنك إيقافه متى شئت.', 'One alert a day that moves with your city’s prayer times. You can turn it off any time.'))}</p></div>
+          <div class="wq-yn"><button type="button" class="wq-ync ${Q.ans.rem ? 'on' : ''}" data-wq-rem="1">${THUMB(true)}<b>${esc(L('نعم', 'Yes'))}</b></button><button type="button" class="wq-ync ${Q.ans.rem === false ? 'on' : ''}" data-wq-rem="0">${THUMB(false)}<b>${esc(L('ليس الآن', 'Not now'))}</b></button></div>`;
+      } else if (k === 'build') {
+        Q.W = Q.W || compose(Q.ans, S().wq);
+        body = `<h1 class="wq-h">${esc(L('نبني خطتك من إجاباتك', 'Putting your plan together from your answers'))}</h1><p class="wq-p">${esc(L('هذا ما اخترناه لك، خطوة خطوة:', 'Here is what was chosen for you, step by step:'))}</p>${buildList(Q.W)}`;
+        foot = cta('data-wq-next', L('اختر خطوتك الأولى', 'Choose your first step'));
+      } else if (k === 'first') {
+        Q.W = Q.W || compose(Q.ans, S().wq);
+        const W = Q.W, id = (weeks(W)[0] || [])[0], F = id && FEATS[id], A = F && AREA[F.a], alt = W.focus.length && grow(W.focus[0], W.lv[W.focus[0]], W).filter(x => x !== id).length;
+        body = F ? `<div class="wq-qhead"><span class="eyebrow">${esc(L('خطوتك الأولى', 'Your first step'))}</span><span class="note">${esc(L(A.n[0], A.n[1]))}</span></div><h1 class="wq-h">${esc(L('هل تبدأ بهذه؟', 'Start with this one?'))}</h1>
+          <div class="wq-first card">${art(A.sc, [id], 'wq-art-q')}<b class="wq-dh">${esc(tx(F, W))}</b><p class="note">${esc(F.f === 'daily' ? mins(F, W) + ' ' + L('دقيقة يوميًا', 'min a day') : F.f === 'weekly' ? L('مرة في الأسبوع', 'Once a week') : L('مرة واحدة', 'Once'))} · ${esc(L('تفتح شاشة أثر الموجودة', 'Opens ATHAR’s own screen'))}</p></div>
+          <div class="wq-yn"><button type="button" class="wq-ync on" data-wq-keep>${THUMB(true)}<b>${esc(L('نعم، أبدأ بها', 'Yes, start here'))}</b></button><button type="button" class="wq-ync" data-wq-swap ${alt ? '' : 'disabled'}>${THUMB(false)}<b>${esc(alt ? L('أرني غيرها', 'Show another') : L('لا بديل آخر', 'No other option'))}</b></button></div>` : '';
       }
-      const canSkip = k.startsWith('a:');
       el.innerHTML = `<div class="scr wq-root wq-quiz"><div class="wq-top"><button type="button" class="ib" data-wq-back aria-label="${esc(L('رجوع', 'Back'))}"><span class="flip">‹</span></button>${bar}<button type="button" class="wq-link" data-wq-x>${esc(L('إغلاق', 'Close'))}</button></div>
-        <div class="wq-q ${Q.dir < 0 ? 'back' : ''}" key="${Q.i}">${body}</div>${canSkip ? `<button type="button" class="wq-link wq-skip" data-wq-skip>${esc(L('تخطَّ هذا السؤال', 'Skip this one'))}</button>` : ''}</div>`;
-      const root = el.querySelector('.wq-root');
-      const next = d => { Q.dir = d; Q.i = Math.max(0, Math.min(steps.length - 1, Q.i + d)); X.SCREENS.wquiz(el, p); el.scrollTop = 0; try { document.getElementById('app').scrollTop = 0; } catch (e) {} };
+        <div class="wq-q ${Q.dir < 0 ? 'back' : ''}" data-step="${k}">${body}</div>${foot}</div>`;
+      const root = el.querySelector('.wq-root'); bindArt(root);
+      const next = d => { Q.dir = d; if (d < 0 && steps[Q.i] === 'build') Q.W = null; Q.i = Math.max(0, Math.min(steps.length - 1, Q.i + d)); X.SCREENS.wquiz(el, p); el.scrollTop = 0; try { document.getElementById('app').scrollTop = 0; } catch (e) {} };
+      const auto = () => setTimeout(() => next(1), RM() ? 0 : 320);
+      if (k === 'build' && !RM()) { const b = root.querySelector('.wq-cta .btn'); if (b) { b.classList.add('wait'); setTimeout(() => b.classList.remove('wait'), 300 + root.querySelectorAll('.wq-build li').length * 420); } }
       root.addEventListener('click', e => {
-        const t = e.target.closest('[data-wq-next],[data-wq-back],[data-wq-x],[data-wq-skip],[data-wq-lv],[data-wq-min],[data-wq-when],[data-wq-done]'); if (!t) return;
+        const t = e.target.closest('[data-wq-next],[data-wq-back],[data-wq-x],[data-wq-skip],[data-wq-lv],[data-wq-min],[data-wq-when],[data-wq-hope],[data-wq-rem],[data-wq-keep],[data-wq-swap]'); if (!t || t.disabled) return;
         try { X.hapt && X.hapt(8); } catch (_) {}
         if (t.hasAttribute('data-wq-x')) { Q = null; return S().wq ? go('wplan') : X.back ? X.back() : go('today'); }
         if (t.hasAttribute('data-wq-back')) { if (Q.i === 0) { Q = null; return X.back ? X.back() : go('today'); } return next(-1); }
         if (t.hasAttribute('data-wq-next')) return next(1);
         if (t.hasAttribute('data-wq-skip')) { delete Q.ans.lv[k.slice(2)]; return next(1); }
-        if (t.dataset.wqLv != null) { Q.ans.lv[k.slice(2)] = +t.dataset.wqLv; t.classList.add('on'); return setTimeout(() => next(1), RM() ? 0 : 260); }
-        if (t.dataset.wqMin) { Q.ans.min = +t.dataset.wqMin; t.classList.add('on'); return setTimeout(() => next(1), RM() ? 0 : 260); }
-        if (t.dataset.wqWhen) { Q.ans.when = t.dataset.wqWhen; root.querySelectorAll('[data-wq-when]').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); }); return; }
-        if (t.hasAttribute('data-wq-done')) { const prev = S().wq; S().wq = compose(Q.ans, prev); setReminder(S().wq); const re = Q.re; Q = null; return go('wplan', re ? { re: 1 } : {}); }
+        if (t.dataset.wqLv != null) { Q.ans.lv[k.slice(2)] = +t.dataset.wqLv; t.classList.add('on'); return auto(); }
+        if (t.dataset.wqHope) { const H = Q.ans.hopes, i = H.indexOf(t.dataset.wqHope); if (i >= 0) H.splice(i, 1); else H.push(t.dataset.wqHope); return X.SCREENS.wquiz(el, p); }
+        if (t.dataset.wqMin) { Q.ans.min = +t.dataset.wqMin; t.classList.add('on'); return auto(); }
+        if (t.dataset.wqWhen) { Q.ans.when = t.dataset.wqWhen; t.classList.add('on'); return auto(); }
+        if (t.dataset.wqRem != null) { Q.ans.rem = t.dataset.wqRem === '1'; Q.W = null; root.querySelectorAll('[data-wq-rem]').forEach(b => b.classList.toggle('on', b === t)); return auto(); }
+        if (t.hasAttribute('data-wq-swap')) { const W = Q.W, id = (weeks(W)[0] || [])[0]; if (id) W.skip = [...(W.skip || []), id]; return X.SCREENS.wquiz(el, p); }
+        if (t.hasAttribute('data-wq-keep')) { S().wq = Q.W || compose(Q.ans, S().wq); setReminder(S().wq); const re = Q.re; Q = null; return go('wplan', re ? { re: 1 } : {}); }
       });
     };
 
     /* ───────── 6 · the plan: garden, what to grow next, the week path, the minutes ring ───────── */
-    const featRow = (id, W, inPlan) => { const F = FEATS[id]; return `<div class="wq-feat">${obj(F.o || F.r, 44)}<span class="grow"><b>${esc(tx(F, W))}</b><span class="note">${esc(F.f === 'daily' ? mins(F, W) + ' ' + L('دقائق يوميًا', 'min a day') : F.f === 'weekly' ? L('مرة في الأسبوع', 'Once a week') : L('مرة واحدة', 'Once'))}${inPlan ? ' · ' + esc(inPlan) : ''}</span></span><button type="button" class="btn s2 wq-open" data-wq-open="${id}">${esc(L('افتح', 'Open'))}</button></div>`; };
+    const featRow = (id, W, inPlan) => { const F = FEATS[id]; return `<div class="wq-feat">${obj(id, 48)}<span class="grow"><b>${esc(tx(F, W))}</b><span class="note">${esc(F.f === 'daily' ? mins(F, W) + ' ' + L('دقائق يوميًا', 'min a day') : F.f === 'weekly' ? L('مرة في الأسبوع', 'Once a week') : L('مرة واحدة', 'Once'))}${inPlan ? ' · ' + esc(inPlan) : ''}</span></span><button type="button" class="btn s2 wq-open" data-wq-open="${id}">${esc(L('افتح', 'Open'))}</button></div>`; };
     const spokes = (W, a) => { const A = AREA[a], ids = grow(a, W.lv[a], W).slice(0, 3), n = ids.length, rtl = RTL(), sx = rtl ? -1 : 1;
       const pos = ids.map((_, i) => [sx * 110, n === 1 ? 0 : (i - (n - 1) / 2) * 60]);
       return `<svg class="wq-spoke" viewBox="-170 -96 340 192" role="group" aria-label="${esc(L(A.n[0], A.n[1]) + ': ' + ids.map(id => tx(FEATS[id], W)).join(L('، ', ', ')))}">
         ${pos.map(([x, y], i) => `<path d="M${-sx * 52} 0 C 0 0, 0 ${y}, ${x - sx * 26} ${y}" class="wq-spl" pathLength="100" style="--d:${120 + i * 160}ms"/>`).join('')}
-        <g transform="translate(${-sx * 92} 0)"><circle r="40" class="wq-hub"/><image href="${objURL(A.o3)}" x="-32" y="-34" width="64" height="64"/><text y="58" text-anchor="middle" class="wq-an">${esc(L(A.n[0], A.n[1]))}</text></g>
-        ${pos.map(([x, y], i) => `<g class="wq-spn" transform="translate(${x} ${y})" style="--d:${300 + i * 160}ms" data-wq-open="${ids[i]}" role="button" tabindex="0" aria-label="${esc(tx(FEATS[ids[i]], W))}"><circle r="25" class="wq-cyc"/><image href="${objURL(FEATS[ids[i]].o || FEATS[ids[i]].r)}" x="-20" y="-20" width="40" height="40"/></g>`).join('')}</svg>`; };
+        <g transform="translate(${-sx * 92} 0)"><circle r="40" class="wq-hub"/><image href="${objURL(A.o3)}" x="-34" y="-36" width="68" height="68"/><text y="58" text-anchor="middle" class="wq-an">${esc(L(A.n[0], A.n[1]))}</text></g>
+        ${pos.map(([x, y], i) => `<g class="wq-spn" transform="translate(${x} ${y})" style="--d:${300 + i * 160}ms" data-wq-open="${ids[i]}" role="button" tabindex="0" aria-label="${esc(tx(FEATS[ids[i]], W))}"><circle r="25" class="wq-cyc"/><image href="${objURL(ids[i])}" x="-22" y="-22" width="44" height="44"/></g>`).join('')}</svg>`; };
     const detail = (W, a) => { const A = AREA[a]; if (!A) return ''; const lv = W.lv[a], ws = weeks(W), wkOf = id => { const i = ws.findIndex(x => x.includes(id)); return i >= 0 ? L('في خطتك، الأسبوع ', 'In your plan, week ') + (i + 1) : ''; };
       const h = W.hist || [], was = h.length > 1 ? h[h.length - 2].lv[a] : undefined, fi = (W.focus || []).indexOf(a);
       const chg = was !== undefined && was != null && lv != null ? `<div class="wq-then"><svg viewBox="-20 -52 40 56" class="wq-mini"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/>${plantSVG(was)}</svg><span class="wq-arrow flip">→</span><svg viewBox="-20 -52 40 56" class="wq-mini now"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/><g class="wq-grow">${plantSVG(lv)}</g></svg><span class="note">${esc(L('قبل ', 'Then: ') + L(STAGE[was][0], STAGE[was][1]) + L(' · الآن ', ' · Now: ') + L(STAGE[lv][0], STAGE[lv][1]))}</span></div>` : '';
@@ -279,12 +334,12 @@
       <div class="wq-checks">${[['less', 'كان كثيرًا', 'Too much'], ['right', 'مناسبًا', 'About right'], ['more', 'أستطيع أكثر', 'I can do more']].map(([k, a, e]) => `<button type="button" class="chip" data-wq-feel="${k}">${esc(L(a, e))}</button>`).join('')}<button type="button" class="chip" data-wq-pause>${esc(L('أسبوع صعب، أوقف مؤقتًا', 'A hard week, pause'))}</button></div></div>`;
     X.SCREENS.wplan = (el, p = {}) => {
       const W = S().wq;
-      if (!W) { el.innerHTML = `<div class="scr wq-root">${X.title(L('خطة نموّك', 'Your growth plan'))}<div class="card wq-invite">${art('garden-' + sky(), ['grove', 'tinygoal', 'lantern'], 'wq-art-hero')}${flow(null)}<p class="wq-p">${esc(L('أجب عن ثمانية أسئلة قصيرة، وتُبنى خطتك من أدوات أثر.', 'Answer eight short questions and your plan is built from ATHAR’s tools.'))}</p><button class="btn w" data-wq-start>${esc(L('ابدأ الأسئلة', 'Start the questions'))}</button></div></div>`;
+      if (!W) { el.innerHTML = `<div class="scr wq-root">${X.title(L('خطة نموّك', 'Your growth plan'))}<div class="card wq-invite">${art(sky(), ['lamp', 'quran', 'tasbih'], 'wq-art-hero')}${flow(null)}<p class="wq-p">${esc(L('أجب عن ثمانية أسئلة قصيرة، وتُبنى خطتك من أدوات أثر.', 'Answer eight short questions and your plan is built from ATHAR’s tools.'))}</p><button class="btn w" data-wq-start>${esc(L('ابدأ الأسئلة', 'Start the questions'))}</button></div></div>`;
         el.querySelector('[data-wq-start]').onclick = () => go('wquiz'); return; }
       const sel = el._wqSel || (W.focus || [])[0], ws = weeks(W), cwk = weekIdx(W), wsel = el._wqWk || cwk, ids = ws[wsel - 1] || [];
       const sub = L('الأسبوع ', 'Week ') + cwk + L(' من ٤ · ', ' of 4 · ') + L(WK[cwk - 1][0], WK[cwk - 1][1]) + (W.cycle > 1 ? ' · ' + L('الدورة ', 'Round ') + W.cycle : '');
       const focusLine = (W.focus || []).map((a, i) => `<span class="wq-pill">${i + 1} · ${esc(L(AREA[a].n[0], AREA[a].n[1]))}</span>`).join('');
-      el.innerHTML = `<div class="scr wq-root wq-plan ${p.re ? 'wq-re' : ''}">${X.title(L('خطة نموّك', 'Your growth plan'), esc(sub))}${art('garden-' + sky(), ['grove', (W.focus || [])[0] ? AREA[W.focus[0]].o3 : 'tinygoal', 'lantern'], 'wq-art-banner')}
+      el.innerHTML = `<div class="scr wq-root wq-plan ${p.re ? 'wq-re' : ''}">${X.title(L('خطة نموّك', 'Your growth plan'), esc(sub))}${art(sky(), [(W.focus || [])[1] || 'lamp', (W.focus || [])[0] || 'quran', (W.focus || [])[2] || 'tasbih'], 'wq-art-banner')}
         ${p.re ? `<div class="card wq-note">${lantern(true, 22)}<span>${esc(L('هذه حديقتك الآن. المس أي مجال لترى ما تغيّر منذ البداية.', 'This is your garden now. Tap any area to see what has changed since you began.'))}</span></div>` : ''}
         ${weekDue(W) ? checkCard(W) : ''}
         <section class="card wq-gcard"><div class="between"><b>${esc(L('حديقتك', 'Your garden'))}</b><span class="note">${esc(L('المس مجالًا', 'Tap an area'))}</span></div>${garden(W, sel)}
@@ -302,8 +357,9 @@
         <button class="btn w" data-wq-today>${esc(L('ابدأ خطوات اليوم', 'Start today’s steps'))}</button>
         <div class="wq-foot"><button type="button" class="wq-link" data-wq-recheck>${esc(L('أعد تقييم مجالاتي', 'Check my areas again'))}</button><button type="button" class="wq-link" data-wq-clear>${esc(L('احذف خطتي', 'Clear my plan'))}</button></div>
         <p class="note wq-priv">${esc(L('خطتك وإجاباتك على هذا الجهاز فقط، وتدخل في نسختك الاحتياطية. لا يراها أحد ولا تُرسل إلى أي مكان.', 'Your plan and answers stay on this device and go into your backup. Nobody sees them and nothing is sent anywhere.'))}</p></div>`;
-      const root = el.querySelector('.wq-root'), redraw = () => X.SCREENS.wplan(el, {});
-      const pickArea = a => { el._wqSel = a; const slot = root.querySelector('[data-wq-slot]'); slot.innerHTML = detail(W, a); root.querySelectorAll('[data-wq-area]').forEach(g => g.classList.toggle('sel', g.dataset.wqArea === a)); slot.querySelector('.wq-detail').classList.add('in'); if (!RM()) slot.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+      const root = el.querySelector('.wq-root'), redraw = () => X.SCREENS.wplan(el, {}); bindArt(root);
+      const rn = root.querySelector('.wq-ringn'); if (rn && !RM()) { const to = +rn.textContent || 0, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 900); rn.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && rn.isConnected) requestAnimationFrame(step); }; rn.textContent = '0'; requestAnimationFrame(step); }
+      const pickArea = a => { el._wqSel = a; const g = root.querySelector(`[data-wq-area="${a}"] .wq-grow`); if (g && !RM()) { g.classList.remove('pop'); void g.getBoundingClientRect(); g.classList.add('pop'); } const slot = root.querySelector('[data-wq-slot]'); slot.innerHTML = detail(W, a); root.querySelectorAll('[data-wq-area]').forEach(g => g.classList.toggle('sel', g.dataset.wqArea === a)); slot.querySelector('.wq-detail').classList.add('in'); if (!RM()) slot.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
       root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-wq-area],[data-wq-week],g[data-wq-open]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
       root.addEventListener('click', e => {
         const ar = e.target.closest('[data-wq-area]'); if (ar) return pickArea(ar.dataset.wqArea);
@@ -327,13 +383,13 @@
     /* ───────── 7 · Today: the plan's steps for this day, lanterns that light, the weekly check ───────── */
     const todayCard = () => {
       const W = S().wq;
-      if (!W) return `<section class="card wq-today wq-invitec" data-wq-card>${art('garden-' + sky(), ['grove', 'tinygoal'], 'wq-art-card')}<div class="wq-seeds" aria-hidden="true">${AREAS.map((a, i) => `<svg viewBox="-20 -52 40 56" class="wq-mini" style="--d:${i * 70}ms"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/><g class="wq-grow">${plantSVG(0)}</g></svg>`).join('')}</div><div class="between"><div class="grow"><b>${esc(L('ابنِ خطة نموّك', 'Build your growth plan'))}</b><div class="note">${esc(L('ثمانية أسئلة قصيرة، وخطة من أدوات أثر', 'Eight short questions, a plan from ATHAR’s tools'))}</div></div><button type="button" class="btn" data-wq-go="wquiz">${esc(L('ابدأ', 'Begin'))}</button></div></section>`;
+      if (!W) return `<section class="card wq-today wq-invitec" data-wq-card>${art(sky(), ['quran', 'lamp'], 'wq-art-card')}<div class="wq-seeds" aria-hidden="true">${AREAS.map((a, i) => `<svg viewBox="-20 -52 40 56" class="wq-mini" style="--d:${i * 70}ms"><ellipse cx="0" cy="1" rx="14" ry="3" class="wq-ground"/><g class="wq-grow">${plantSVG(0)}</g></svg>`).join('')}</div><div class="between"><div class="grow"><b>${esc(L('ابنِ خطة نموّك', 'Build your growth plan'))}</b><div class="note">${esc(L('ثمانية أسئلة قصيرة، وخطة من أدوات أثر', 'Eight short questions, a plan from ATHAR’s tools'))}</div></div><button type="button" class="btn" data-wq-go="wquiz">${esc(L('ابدأ', 'Begin'))}</button></div></section>`;
       const ids = todaySteps(W), done = ids.filter(id => isDone(W, id)), all = ids.length && done.length === ids.length, cwk = weekIdx(W);
       return `<section class="card wq-today" data-wq-card><div class="between"><div class="grow"><b>${esc(L('خطتك اليوم', 'Your plan today'))}</b><div class="note">${esc(L('الأسبوع ', 'Week ') + cwk + ' · ' + L(WK[cwk - 1][0], WK[cwk - 1][1]))}</div></div>
         <div class="wq-wdots" aria-hidden="true">${[1, 2, 3, 4].map(i => `<span class="${i < cwk ? 'on' : i === cwk ? 'now' : ''}"></span>`).join('')}</div><button type="button" class="wq-link" data-wq-go="wplan">${esc(L('خطتي', 'My plan'))}</button></div>
         ${weekDue(W) ? checkCard(W) : ''}
         <ul class="wq-steps">${ids.map((id, i) => { const F = FEATS[id], d = isDone(W, id); return `<li class="${d ? 'done' : ''}" style="--d:${i * 90}ms"><button type="button" class="wq-lbtn" data-wq-tick="${id}" aria-pressed="${d}" aria-label="${esc((d ? L('تمّ: ', 'Done: ') : L('علّمها تمّت: ', 'Mark done: ')) + tx(F, W))}">${lantern(d, 26)}</button>
-          <button type="button" class="wq-srow" data-wq-open="${id}">${obj(F.o || F.r, 40)}<span class="grow"><b>${esc(tx(F, W))}</b><span class="note">${esc(L(AREA[F.a].n[0], AREA[F.a].n[1]) + (F.f === 'daily' ? ' · ' + mins(F, W) + ' ' + L('دقيقة', 'min') : F.f === 'weekly' ? ' · ' + L('هذا الأسبوع', 'this week') : ' · ' + L('مرة واحدة', 'once')))}</span></span></button></li>`; }).join('')}</ul>
+          <button type="button" class="wq-srow" data-wq-open="${id}">${obj(id, 44)}<span class="grow"><b>${esc(tx(F, W))}</b><span class="note">${esc(L(AREA[F.a].n[0], AREA[F.a].n[1]) + (F.f === 'daily' ? ' · ' + mins(F, W) + ' ' + L('دقيقة', 'min') : F.f === 'weekly' ? ' · ' + L('هذا الأسبوع', 'this week') : ' · ' + L('مرة واحدة', 'once')))}</span></span></button></li>`; }).join('')}</ul>
         <p class="note wq-end ${all ? 'on' : ''}">${esc(all ? L('تمّت خطوات اليوم. أضاءت فوانيسك.', 'Today’s steps are done. Your lanterns are lit.') : L('المس الفانوس حين تُتمّ الخطوة.', 'Tap the lantern when you finish a step.'))}</p></section>`;
     };
     const bindCard = (card, sc) => {
@@ -343,7 +399,7 @@
         if (t.dataset.wqGo) return go(t.dataset.wqGo);
         if (t.dataset.wqOpen) { const F = FEATS[t.dataset.wqOpen]; return go(F.r, F.pf ? F.pf(W) : (F.p || {})); }
         if (t.dataset.wqTick) { const id = t.dataset.wqTick, k = dk(), D = W.done = W.done || {}; D[k] = D[k] || {}; if (D[k][id]) { delete D[k][id]; if (FEATS[id].f === 'once') delete (W.once || {})[id]; } else { D[k][id] = 1; if (FEATS[id].f === 'once') (W.once = W.once || {})[id] = k; }
-          Object.keys(D).forEach(d => { if (daysSince(d) > 60) delete D[d]; }); save(); try { X.hapt && X.hapt(12); } catch (_) {} return mountCard(sc); }
+          Object.keys(D).forEach(d => { if (daysSince(d) > 60) delete D[d]; }); save(); try { X.hapt && X.hapt(12); } catch (_) {} const lit = !!D[k][id]; mountCard(sc); if (lit && !RM()) { const b = sc.querySelector(`[data-wq-tick="${id}"]`); if (b) { b.classList.add('burst'); b.insertAdjacentHTML('beforeend', '<span class="wq-spark" aria-hidden="true">' + '<i></i>'.repeat(8) + '</span>'); } } return; }
         if (t.dataset.wqFeel) { answerCheck(W, t.dataset.wqFeel); if (W.week > 4) { W.week = 4; return go('wquiz', { re: 1 }); } return mountCard(sc); }
         if (t.hasAttribute('data-wq-pause')) { W.ws = dk(); save(); return go('pause'); }
       });
@@ -351,7 +407,7 @@
     const mountCard = sc => {
       const old = sc.querySelector('[data-wq-card]'), wrap = document.createElement('div'); wrap.innerHTML = todayCard(); const card = wrap.firstElementChild;
       if (old) old.replaceWith(card); else { const map = sc.querySelector('.tsm-wrap'); if (map) map.after(card); else { const t = sc.querySelector('.title'); t ? t.after(card) : sc.prepend(card); } }
-      bindCard(card, sc);
+      bindCard(card, sc); bindArt(card);
     };
     const wrapToday = () => {
       const orig = X.SCREENS.today;
