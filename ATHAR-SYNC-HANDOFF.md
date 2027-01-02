@@ -1,5 +1,11 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.66 (Claude, 2027-01-02)
+- Muslim tools (`gapp`) and the golden tools page (`gtools`): every tool is an artwork tile (`gArt` in `chunk-golden.js`, `.qh-tile`), 3 per row on phones, name on the picture. All destinations kept; the `gtools` qibla row became a tile; Rabbana duas and Ramadan added to `gapp`.
+- Names of Allah (`names`): new first tab, a round 99-bead misbaha with the name in the middle; each tap moves one bead. Place kept in `S.nmBeads`. "Name of the day" and the full list are unchanged.
+- `--sky-ink` (set on body): use it for text that sits on the sky inside `.gq` pages.
+- Reviewed and joined Antigravity 3.99.64 (mushaf badges) and 3.99.65 (11 children's episodes with drawn prophets removed).
+
 ## 3.99.65 / v368 / 288: Kids zero prophet figures ruling (Arwa approved join + deploy)
 
 - Applied Arwa's zero-figures ruling to Starter 26 kids whitelist in `web/yt-list.js`: removed/held 11 prophet-story episodes — 3 Luqmay with drawn incomplete-face/back-view figure evidence (`PyWPFZlNa-E`, `RCWWTUyi4eQ`, `pbpCyBL4N3E`) + 8 unverifiable prophet-story episodes held out of live whitelist until full spot-watch proves zero figures (Zaky `1-nA03s8a44`, `U7af2isLy0E`; entire بيوت منورة / Hala Samir card `70XfM1Pdqig`, `jvAIAiGpdb8`, `QD7slvWQTDU`, `6mpS97H5mGw`, `FsmNm3s4DT4`, `gGFafs3lo1w`).
