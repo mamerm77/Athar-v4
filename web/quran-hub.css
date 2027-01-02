@@ -46,3 +46,5 @@ body{--sky-ink:var(--ink)}
 @media(prefers-reduced-motion:reduce){.nmb-r g{transition:none}}
 .gq .gscr>.gph,.gq .gscr>.note{color:var(--sky-ink)!important}
 .gq .ts-door{background:#fdf8ec}
+.gmap-h{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:2.75rem;cursor:pointer}
+.gmap-h:focus-visible{outline:.1875rem solid var(--accent);outline-offset:.125rem}

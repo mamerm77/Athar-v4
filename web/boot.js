@@ -85,3 +85,31 @@
     if (s >= 20) { set(90, 'Taking long — check your connection, Athar Tayyib will open when ready · يستغرق وقتاً، تحقق من الاتصال'); clearInterval(iv); }
   }, 1000);
 })();
+
+/* Which big parts are on the page, as one attribute on <html>: data-has="scr yc …".
+   The style sheets used body:has(…) for this, and then every small change (a ticking clock too) made the browser work the whole page out again. */
+(function () {
+  var Q = {
+    vdk: '#app .vdk',
+    yc: '#app .yc',
+    scr: '#app .scr',
+    fstoday: '#app .fs-today',
+    back: '#app>[data-back]',
+    dlg: 'dialog[open]',
+    gqmp: '.gq [data-mp]',
+    qtsheet: '#qtsheet',
+    qmjsheet: '#qmjsheet',
+    sheet: '#layer .sheet',
+    mp: '#athar-mp:not([hidden])',
+    choff: '#app [data-root].chrome-off',
+    reels: '.ryreels',
+    gapp: '.gq.gapp',
+    qfs: '.qfs',
+    gq: '#app .gq',
+    aspill: '.as-pill:not(.as-in-bar)',
+    snd: '#snd-panel:not([hidden])'
+  }, K = Object.keys(Q), H = document.documentElement, was = '';
+  function mark() { var v = K.filter(function (k) { return document.querySelector(Q[k]); }).join(' '); if (v !== was) { was = v; H.setAttribute('data-has', v); } }
+  new MutationObserver(mark).observe(H, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'id'] });
+  mark();
+})();

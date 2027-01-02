@@ -460,7 +460,7 @@ function contrastFix(){ try{ const R=document.documentElement, cs=getComputedSty
   const cr=(a,b)=>{ const p=lum(a),q=lum(b); return (Math.max(p,q)+.05)/(Math.min(p,q)+.05); };
   const hex=c=>'#'+c.map(z=>Math.round(Math.max(0,Math.min(255,z))).toString(16).padStart(2,'0')).join('');
   const mix=(a,b,t)=>a.map((z,i)=>z+(b[i]-z)*t);
-  const v=n=>cs.getPropertyValue(n).trim();
+  /* read all the colours once, before any is changed */ const V={}; for(const n of ['--bg','--cta','--ctaInk','--cardSolid','--ink','--ink2','--mut']) V[n]=cs.getPropertyValue(n).trim(); const v=n=>V[n];
   const baseBg=rgb(v('--bg'))||[0,0,0];
   const cta=v('--cta'); if(cta&&!/gradient/.test(cta)){ const C=rgb(cta,baseBg), I=rgb(v('--ctaInk')||'#fff',baseBg); if(C&&I&&cr(I,C)<4.5){ const W=[255,255,255],K=[22,18,30]; let best=cr(W,C)>=cr(K,C)?W:K; let c2=C; for(let t=0;cr(best,c2)<4.5&&t<1;t+=.05) c2=mix(C,best===W?[0,0,0]:[255,255,255],t); R.style.setProperty('--ctaInk',hex(best)); if(c2!==C) R.style.setProperty('--cta',hex(c2)); } }
   const bg=v('--cardSolid')||v('--bg'); if(bg&&!/gradient/.test(bg)){ const B=rgb(bg,baseBg); const I=rgb(v('--ink')||'#000',B); if(B&&I){ for(const n of ['--ink2','--mut']){ const s=v(n); if(!s) continue; const S0=rgb(s,B); if(!S0) continue; let c=S0; let t=0; while(cr(c,B)<4.5&&t<1){ t+=.1; c=mix(S0,I,t); } if(t) R.style.setProperty(n,hex(c)); } } }
@@ -8250,14 +8250,14 @@ Object.assign(window.__athar2,{mpTest:(a,b)=>ensureQuran().then(()=>mpStartFrom(
   const named=e=>e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title;
   const text=e=>(e&&e.textContent||'').replace(/\s+/g,' ').trim();
   function fix(){
-    document.querySelectorAll('#app button,#layer button,.sheet button').forEach(b=>{ if(named(b)||/[\p{L}\p{N}]/u.test(b.textContent||'')||b.querySelector('img[alt]:not([alt=""])')) return;
+    document.querySelectorAll('#app button,#layer button,.sheet button').forEach(b=>{ if(named(b)||/[\p{L}\p{N}]/u.test(b.textContent||'')||b.querySelector('number-flow')||b.querySelector('img[alt]:not([alt=""])')) return;
       const keys=Object.keys(b.dataset), hit=BTN.find(x=>keys.includes(x[0])); const near=text(b.closest('.card,.set-row,.li,.between')).slice(0,50);
       b.setAttribute('aria-label',(hit?L(hit[1],hit[2]):L('زر','Button'))+(near?': '+near:'')); });
     document.querySelectorAll('#app input:not([type=hidden]),#app select,#app textarea,.sheet input:not([type=hidden]),.sheet select,.sheet textarea').forEach(f=>{ if(named(f)||(f.labels&&f.labels.length&&text(f.labels[0]))) return;
       let prev=f.previousElementSibling; while(prev&&!text(prev)) prev=prev.previousElementSibling;
       const card=f.closest('.card,.set-row,.li'); const n=f.placeholder||text(prev)||text(card&&card.querySelector('.eyebrow,b,h2,h3'))||text(card)||text(document.querySelector('#app h1'))||L('حقل','Field');
       f.setAttribute('aria-label',n.slice(0,60)); });
-    document.querySelectorAll('[role=tablist]>button:not([role])').forEach(b=>b.setAttribute('role','tab'));
+    document.querySelectorAll('[role=tablist]>button:not([role]):not([data-goto])').forEach(b=>b.setAttribute('role','tab'));
   }
   let t=0; const run=()=>{ if(!t) t=setTimeout(()=>{ t=0; try{ fix(); }catch(e){} },120); };
   new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); run();

@@ -93,23 +93,23 @@
         label: pName(p),
         time: westTime(tm[p]),
         state: prayerState(p),
-        icon: { fajr: '🌅', dhuhr: '☀️', asr: '🌤️', maghrib: '🌇', isha: '🌙' }[p]
+        icon: { fajr: 'fajrmap', dhuhr: 'daytimes', asr: 'prayers', maghrib: 'mosques', isha: 'nafl' }[p]
       }));
 
       const satellites = [
-        { id: 'morning-adhkar', pos: 'morn', label: L('أذكار الصباح', 'Morning adhkar'), icon: '☀️', state: isMorning ? (adDone ? 'partial' : 'now') : (h < 12 ? 'next' : 'later'), route: 'adhkar', params: { c: 0, tod: 'm' } },
-        { id: 'evening-adhkar', pos: 'eve', label: L('أذكار المساء', 'Evening adhkar'), icon: '🌇', state: isEvening ? (adDone ? 'partial' : 'now') : (h < 18 ? 'later' : 'later'), route: 'adhkar', params: { c: 0, tod: 'e' } },
-        { id: 'post-prayer-adhkar', label: L('بعد الصلاة', 'After prayer'), icon: '🤲', state: adDone ? 'partial' : 'later', route: 'adhkar', params: { c: 26 } },
-        { id: 'sleep-adhkar', label: L('أذكار النوم', 'Sleep adhkar'), icon: '🌙', state: isSleep ? 'now' : 'later', route: 'adhkar', params: { c: 1 } },
-        { id: 'wird', label: L('الورد', 'Wird'), icon: '📖', state: hasPos ? 'partial' : 'later', route: 'printed', params: {} },
-        { id: 'khatmah', label: L('الختمة', 'Khatmah'), icon: '🗓️', state: hasKhatmah ? 'partial' : 'later', route: 'khatmah', params: {} },
-        { id: 'hifz', label: L('الحفظ', 'Hifz'), icon: '🧠', state: 'later', route: 'hifzstudio', params: {} },
-        { id: 'ayah', label: L('آية اليوم', 'Ayah'), icon: '✨', state: 'later', route: 'reader', params: { s: 1, v: 1 } },
-        { id: 'tasbih', label: L('التسبيح', 'Tasbih'), icon: '📿', state: tasDone ? 'partial' : 'later', route: 'tasbih', params: {} },
-        { id: 'sunnah', label: L('السنن', 'Sunnah'), icon: '🕯️', state: sunnahCount ? 'partial' : 'later', route: 'nafl', params: {} },
-        { id: 'qada', label: L('القضاء', 'Qada'), icon: '↩️', state: 'later', route: 'qadasalah', params: {} },
-        { id: 'kahf', label: L('الكهف', 'Al-Kahf'), icon: '📜', state: isFri ? 'now' : 'later', emph: isFri, route: 'reader', params: { s: 18, v: 1 } },
-        { id: 'mulk', label: L('الملك', 'Al-Mulk'), icon: '🌌', state: isNight ? 'now' : 'later', emph: isNight, route: 'reader', params: { s: 67, v: 1 } }
+        { id: 'morning-adhkar', pos: 'morn', label: L('أذكار الصباح', 'Morning adhkar'), icon: 'lantern', state: isMorning ? (adDone ? 'partial' : 'now') : (h < 12 ? 'next' : 'later'), route: 'adhkar', params: { c: 0, tod: 'm' } },
+        { id: 'evening-adhkar', pos: 'eve', label: L('أذكار المساء', 'Evening adhkar'), icon: 'adhkar', state: isEvening ? (adDone ? 'partial' : 'now') : (h < 18 ? 'later' : 'later'), route: 'adhkar', params: { c: 0, tod: 'e' } },
+        { id: 'post-prayer-adhkar', label: L('بعد الصلاة', 'After prayer'), icon: 'rugbeads', state: adDone ? 'partial' : 'later', route: 'adhkar', params: { c: 26 } },
+        { id: 'sleep-adhkar', label: L('أذكار النوم', 'Sleep adhkar'), icon: 'pillow', state: isSleep ? 'now' : 'later', route: 'adhkar', params: { c: 1 } },
+        { id: 'wird', label: L('الورد', 'Wird'), icon: 'printed', state: hasPos ? 'partial' : 'later', route: 'printed', params: {} },
+        { id: 'khatmah', label: L('الختمة', 'Khatmah'), icon: 'khatmah', state: hasKhatmah ? 'partial' : 'later', route: 'khatmah', params: {} },
+        { id: 'hifz', label: L('الحفظ', 'Hifz'), icon: 'hifzstudio', state: 'later', route: 'hifzstudio', params: {} },
+        { id: 'ayah', label: L('آية اليوم', 'Ayah'), icon: 'inspire', state: 'later', route: 'reader', params: { s: 1, v: 1 } },
+        { id: 'tasbih', label: L('التسبيح', 'Tasbih'), icon: 'tasbih', state: tasDone ? 'partial' : 'later', route: 'tasbih', params: {} },
+        { id: 'sunnah', label: L('السنن', 'Sunnah'), icon: 'sunnahs', state: sunnahCount ? 'partial' : 'later', route: 'nafl', params: {} },
+        { id: 'qada', label: L('القضاء', 'Qada'), icon: 'qadasalah', state: 'later', route: 'qadasalah', params: {} },
+        { id: 'kahf', label: L('الكهف', 'Al-Kahf'), icon: 'qpage', state: isFri ? 'now' : 'later', emph: isFri, route: 'reader', params: { s: 18, v: 1 } },
+        { id: 'mulk', label: L('الملك', 'Al-Mulk'), icon: 'majeed', state: isNight ? 'now' : 'later', emph: isNight, route: 'reader', params: { s: 67, v: 1 } }
       ];
 
       /* Determine Centre: "now / rest" */
@@ -152,7 +152,7 @@
       const aria = `${p.label} · ${p.time} · ${stateLabel(p.state)}`;
       return `<button type="button" class="tsm-node tsm-prayer ${posCls}" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(aria)}">
         <span class="tsm-mark" aria-hidden="true">${stateGlyph(p.state)}</span>
-        <span class="tsm-ico" aria-hidden="true">${p.icon}</span>
+        <img class="tsm-ico" src="art/obj/${p.icon}.webp" alt="" width="34" height="34" decoding="async">
         <span class="tsm-lbl">${esc(p.label)}</span>
         <span class="tsm-time" dir="ltr">${esc(p.time)}</span>
       </button>`;
@@ -162,7 +162,7 @@
       const aria = `${d.label} · ${stateLabel(d.state)}`;
       return `<button type="button" class="tsm-node tsm-sat ${extraCls || ''} ${d.emph ? 'tsm-sat-emph' : ''}" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(aria)}">
         <span class="tsm-mark" aria-hidden="true">${stateGlyph(d.state)}</span>
-        <span class="tsm-ico" aria-hidden="true">${d.icon}</span>
+        <img class="tsm-ico" src="art/obj/${d.icon}.webp" alt="" width="34" height="34" decoding="async">
         <span class="tsm-lbl">${esc(d.label)}</span>
       </button>`;
     };
@@ -170,11 +170,11 @@
     const renderList = m => {
       const rows = [
         ...m.prayers.map(p => `<button type="button" class="tsm-lrow" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(p.label + ' · ' + p.time + ' · ' + stateLabel(p.state))}">
-          <span class="tsm-lrow-l"><span aria-hidden="true">${p.icon}</span><b>${esc(p.label)}</b></span>
+          <span class="tsm-lrow-l"><img class="tsm-ico" src="art/obj/${p.icon}.webp" alt="" width="34" height="34" decoding="async"><b>${esc(p.label)}</b></span>
           <span class="tsm-lrow-r"><span dir="ltr">${esc(p.time)}</span><span>${esc(stateLabel(p.state))}</span><span aria-hidden="true">${stateGlyph(p.state)}</span></span>
         </button>`),
         ...m.satellites.map(d => `<button type="button" class="tsm-lrow" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(d.label + ' · ' + stateLabel(d.state))}">
-          <span class="tsm-lrow-l"><span aria-hidden="true">${d.icon}</span><b>${esc(d.label)}</b></span>
+          <span class="tsm-lrow-l"><img class="tsm-ico" src="art/obj/${d.icon}.webp" alt="" width="34" height="34" decoding="async"><b>${esc(d.label)}</b></span>
           <span class="tsm-lrow-r"><span>${esc(stateLabel(d.state))}</span><span aria-hidden="true">${stateGlyph(d.state)}</span></span>
         </button>`)
       ];
@@ -235,11 +235,11 @@
               <span>${L('المساجد', 'Masjid')}</span>
             </button>
             <button type="button" class="tsm-hbtn" data-today-mode-toggle aria-pressed="${mode === 'list'}" aria-label="${esc(mode === 'list' ? L('عرض المخطط', 'Switch to map view') : L('عرض القائمة', 'Switch to list view'))}">
-              <span aria-hidden="true">${mode === 'list' ? '🗺️' : '☰'}</span>
+              ${mode === 'list' ? '<img src="art/obj/explore.webp" alt="" width="24" height="24" decoding="async">' : '<span aria-hidden="true">☰</span>'}
               <span>${mode === 'list' ? L('المخطط', 'Map') : L('القائمة', 'List')}</span>
             </button>
-            <button type="button" class="tsm-hbtn" data-lgbtn aria-haspopup="dialog" aria-label="${esc(L('تغيير اللغة', 'Change language'))}">🌐</button>
-            <button type="button" class="tsm-hbtn" data-goto="settings" aria-label="${esc(T('settings'))}">⚙️</button>
+            <button type="button" class="tsm-hbtn" data-lgbtn aria-haspopup="dialog" aria-label="${esc(L('تغيير اللغة', 'Change language'))}"><img src="icons3d/icon-language.webp" alt="" width="26" height="26" decoding="async"></button>
+            <button type="button" class="tsm-hbtn" data-goto="settings" aria-label="${esc(T('settings'))}"><img src="art/obj/settings.webp" alt="" width="26" height="26" decoding="async"></button>
           </div>
         </header>
         ${mode === 'list' ? renderList(m) : mapHTML}`;

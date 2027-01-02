@@ -183,7 +183,7 @@ const boot = () => {
       const cells = F.map(p => {
         const h = howOf(k, p), on = logged(k, p);
         const cls = ex ? 'rest' : on ? 'on h-' + (h || 'x') : h === 'qada' ? 'qada' : '';
-        return `<span class="ap-wl ${cls}" title="${esc(name(p))}" aria-label="${esc(name(p) + (ex ? ' · ' + L('راحة', 'rest') : on ? ' · ' + L('صُلّيت', 'prayed') : ''))}">${lantern}</span>`;
+        return `<span class="ap-wl ${cls}" role="img" title="${esc(name(p))}" aria-label="${esc(name(p) + (ex ? ' · ' + L('راحة', 'rest') : on ? ' · ' + L('صُلّيت', 'prayed') : ''))}">${lantern}</span>`;
       }).join('');
       rows.push(`<div class="ap-wrow"><span class="ap-wday">${esc(d.toLocaleDateString(X.LOC ? X.LOC() : undefined, { weekday: 'short' }))}</span><span class="ap-wcells">${cells}</span>${ex ? `<span class="ap-wrest">${esc(L('راحة', 'Rest'))}</span>` : ''}</div>`);
     }

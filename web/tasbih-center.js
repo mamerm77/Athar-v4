@@ -212,7 +212,7 @@ function enhance(root) {
       b.setAttribute('aria-label', L(ar, en));
       b.innerHTML = `<img src="icons3d/${icon}.webp" alt="" width="66" height="66" loading="lazy" decoding="async"><span>${L(ar, en)}</span>`;
       grid.appendChild(b); });
-    grid.querySelectorAll('img').forEach(im => { im.loading = 'lazy'; im.decoding = 'async'; });
+    grid.querySelectorAll('img').forEach(im => { if (im.loading !== 'lazy') im.loading = 'lazy'; if (im.decoding !== 'async') im.decoding = 'async'; });
     const h = sec.querySelector('[data-tqx-h]');
     const n = grid.querySelectorAll('[data-goto]').length;
     if (h && !h.dataset.tcN) { h.dataset.tcN = '1';

@@ -43,6 +43,8 @@
     if (!root.querySelectorAll) return;
     root.querySelectorAll('.yc b,.yh b').forEach(function (el) {
       if (excluded(el)) return;
+      var k = el.textContent + '|' + el.clientWidth + '|' + (document.fonts ? document.fonts.status : '');
+      if (el._pbk === k) return; el._pbk = k;
       el.style.fontSize = '';
       var size = parseFloat(getComputedStyle(el).fontSize) || 16;
       var guard = 0;
@@ -56,29 +58,39 @@
     if (!root.querySelectorAll || document.body.classList.contains('fullr')) return;
     root.querySelectorAll('#app :is(span,small,b,strong,label,button,a,div,p,li,h1,h2,h3)').forEach(function (el) {
       if (el.children.length || excluded(el)) return;
-      if (/[؀-ۿ]/.test(el.textContent || '')) el.setAttribute('data-ar-text', '');
+      if (!el.hasAttribute('data-ar-text') && /[؀-ۿ]/.test(el.textContent || '')) el.setAttribute('data-ar-text', '');
     });
   }
   function floorPass(root) {
     if (!root.querySelectorAll || document.body.classList.contains('fullr')) return;
+    /* read every size first, write after: a write between two reads makes the browser lay the whole page out again */
+    var small = [];
     root.querySelectorAll('#app :is(span,small,label,p,li,button,a,div)').forEach(function (el) {
       if (el.children.length || !(el.textContent || '').trim() || excluded(el)) return;
       if (el.closest('.yc small,.yh small')) return; /* video name caption */
       var fs = parseFloat(getComputedStyle(el).fontSize);
-      if (fs && fs < 13) el.style.fontSize = '0.8125rem';
+      if (fs && fs < 13) small.push(el);
     });
+    small.forEach(function (el) { el.style.fontSize = '0.8125rem'; });
   }
   var queued = false;
   function pass() {
     queued = false;
     try { glyphPass(document); arabicMark(document); floorPass(document); fitTitles(document); } catch (e) {}
   }
-  function queue() { if (!queued) { queued = true; requestAnimationFrame(pass); } }
+  /* new content is checked in the next frame; the ticking clock and counters wait their turn, at most one check every 1.2 s */
+  var last = 0, later = 0;
+  function queue() { if (!queued) { queued = true; last = Date.now(); requestAnimationFrame(pass); } }
+  function changed(list) {
+    var big = list.some(function (m) { return [].some.call(m.addedNodes, function (n) { return n.nodeType === 1 && n.firstElementChild; }); });
+    if (big || Date.now() - last > 1200) return queue();
+    if (!later) later = setTimeout(function () { later = 0; queue(); }, 1200);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queue);
   else queue();
   window.addEventListener('hashchange', function () { [350,900,1800].forEach(function(ms){setTimeout(queue,ms);}); });
   [600,1500,3000].forEach(function(ms){setTimeout(queue,ms);});
   window.addEventListener('resize', queue);
-  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(changed).observe(document.documentElement, { childList: true, subtree: true });
   window.__atharPhaseB = { pass: pass };
 })();

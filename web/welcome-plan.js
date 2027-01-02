@@ -294,7 +294,7 @@
     X.SCREENS.wquiz = (el, p = {}) => {
       if (!Q || Q.re !== !!p.re) { const prev = S().wq; Q = { i: 0, re: !!p.re, dir: 1, ans: { lv: prev && p.re ? { ...prev.lv } : {}, hopes: prev && p.re ? [...(prev.hopes || [])] : [], min: prev ? prev.min : 10, when: prev ? prev.when : 'fajr', rem: prev ? !!prev.rem : true } }; }
       const steps = seq(), k = steps[Q.i], n = steps.length - 1;
-      const bar = `<div class="wq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Q.i}"><i style="width:${Math.round(Q.i / n * 100)}%"></i></div>`;
+      const bar = `<div class="wq-bar" role="progressbar" aria-label="${L('تقدّمك في الأسئلة', 'Your place in the questions')}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Q.i}"><i style="width:${Math.round(Q.i / n * 100)}%"></i></div>`;
       let body = '', foot = '';
       if (k === 'intro') {
         body = `${art('w39', ['lamp', 'quran', 'tasbih'], 'wq-art-hero')}<h1 class="wq-h">${esc(Q.re ? L('لنرَ كيف نمت حديقتك', 'Let’s see how your garden has grown') : L('خطة نموّك', 'Your growth plan'))}</h1>

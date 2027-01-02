@@ -146,8 +146,9 @@
 }
 
 .tsm-ico {
-  font-size: var(--fs-body, 0.875rem);
-  line-height: 1;
+  width: 2.125rem;
+  height: 2.125rem;
+  object-fit: contain;
   flex: none;
 }
 .tsm-lbl {

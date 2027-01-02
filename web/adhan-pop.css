@@ -87,4 +87,4 @@ body.kidsmode #adhan-pop,body.ap-sheet-open #adhan-pop{display:none}
   .ap-week .ap-wday{flex-basis:48px}.ap-week .ap-wl{width:32px}}
 
 /* 3.99.53: sits above the reader's own bar, and that bar steps back while the prayer sheet is open */
-body:has(.as-pill:not(.as-in-bar)) #adhan-pop{bottom:calc(env(safe-area-inset-bottom) + 168px)}body.ap-sheet-open .as-pill{visibility:hidden}
+body:where([data-has~=aspill] *):not(.z.z) #adhan-pop{bottom:calc(env(safe-area-inset-bottom) + 168px)}body.ap-sheet-open .as-pill{visibility:hidden}
