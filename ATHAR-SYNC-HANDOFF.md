@@ -4,7 +4,7 @@
 - Muslim tools (`gapp`) and the golden tools page (`gtools`): every tool is an artwork tile (`gArt` in `chunk-golden.js`, `.qh-tile`), 3 per row on phones, name on the picture. All destinations kept; the `gtools` qibla row became a tile; Rabbana duas and Ramadan added to `gapp`.
 - Names of Allah (`names`): new first tab, a round 99-bead misbaha with the name in the middle; each tap moves one bead. Place kept in `S.nmBeads`. "Name of the day" and the full list are unchanged.
 - `--sky-ink` (set on body): use it for text that sits on the sky inside `.gq` pages.
-- Reviewed and joined Antigravity 3.99.64 (mushaf badges) and 3.99.65 (11 children's episodes with drawn prophets removed).
+- Joined Antigravity 3.99.64 and 3.99.66. From 3.99.65 the version is kept but its removal is undone: owner ruling 2027-01-02, all 11 story episodes are back, and 17 new story cards were added (4 chosen-episode sets, 1 single, 12 playlists). Do not remove stories again.
 
 ## 3.99.66 / v369 / 289: Today State Map مخطط الحال (Arwa approved join + deploy)
 
