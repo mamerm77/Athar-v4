@@ -32,3 +32,6 @@ This avoids two tools changing one file at the same time. Anyone may fix a fault
 
 ## Owner ruling: children's stories (2027-01-02)
 Do not remove or hide any story video or episode. The owner asked for the 11 episodes cut in 3.99.65 to come back, and for many more stories. If one looks doubtful, tell the owner and leave it in.
+
+## Owner ruling: the Today page (2027-01-02)
+The living 3D scene (`.hero.living`) is the main page. Never hide, replace or push down the scene, the prayer bar, the arc or the quick row. A new Today idea gets its own page or a card below the scene, in the artwork tile look (`.qh-tile`), and is shown to the owner on a test link before it is published. `tools/flow-check.py` checks this.

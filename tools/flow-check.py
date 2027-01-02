@@ -21,6 +21,9 @@ async def main():
         await pg.goto('about:blank'); await pg.goto(U + '#explore', wait_until='domcontentloaded'); early = []
         for _ in range(20): early.append(await ev("()=>window.__AX&&__AX.cur?__AX.cur.r:''")); await W(100)
         ok('notfound' not in early, 'a page still starting is never called missing', early); await load()
+        # the living scene is the main page: nothing may hide it, the prayer arc or the quick row
+        await W(5000); h = await ev("()=>{const q=s=>{const e=document.querySelector('#app .scr>'+s);return e?e.offsetHeight:0};const c=[...document.querySelectorAll('#app .hero canvas')].some(c=>c.offsetHeight>300);const f=[...document.querySelector('#app .scr').children].find(e=>e.offsetHeight);return [q('.hero.living'),q('[data-qt-arc]'),q('.tmore'),c,f&&f.classList.contains('hero')]}")
+        ok(h[0] > 500 and h[1] > 0 and h[2] > 0 and h[3] and h[4], 'Today opens on the living scene, arc and quick row showing', h)
         # journeys, by touch on what is on the screen
         async def tap(sel, m): 
             e = await pg.query_selector(sel); ok(bool(e), m); 

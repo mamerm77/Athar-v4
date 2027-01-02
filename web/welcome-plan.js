@@ -498,7 +498,7 @@
     };
     const mountCard = sc => {
       const old = sc.querySelector('[data-wq-card]'), wrap = document.createElement('div'); wrap.innerHTML = todayCard(); const card = wrap.firstElementChild;
-      if (old) old.replaceWith(card); else { const map = sc.querySelector('.tsm-wrap'); if (map) map.after(card); else { const t = sc.querySelector('.title'); t ? t.after(card) : sc.prepend(card); } }
+      if (old) old.replaceWith(card); else { const map = sc.querySelector(':scope > [data-qt-arc]') || sc.querySelector(':scope > .hero'); if (map) map.after(card); else { const t = sc.querySelector('.title'); t ? t.after(card) : sc.prepend(card); } }
       bindCard(card, sc); bindArt(card);
     };
     const wrapToday = () => {
@@ -507,7 +507,7 @@
       if (X.cur && X.cur.r === 'today') { const sc = document.querySelector('#app > .scr'); if (sc) mountCard(sc); }
     };
     /* sit on top of the Today State Map, which waits for quiet.js */
-    const waitMap = n => (((window.ATHAR_QUIET && document.querySelector('.tsm-wrap')) || n > 40) ? wrapToday() : setTimeout(() => waitMap(n + 1), 90));
+    const waitMap = n => (((window.ATHAR_QUIET && document.querySelector('[data-tsm-door]')) || n > 40) ? wrapToday() : setTimeout(() => waitMap(n + 1), 90));
     waitMap(0);
 
     /* in More, under My progress */

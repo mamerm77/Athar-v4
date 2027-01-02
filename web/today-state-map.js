@@ -142,28 +142,31 @@
       } else if (X.fardMark) {
         X.fardMark(X.dayKey(), p);
       }
-      if (X.cur && X.cur.r === 'today') {
-        const sc = document.querySelector('#app > .scr');
-        if (sc) mount(sc, true);
+      if (X.cur && X.cur.r === 'daymap') {
+        const sc = document.querySelector('#app [data-tsm-in]');
+        if (sc && sc.firstChild) mount(sc, true);
       }
     };
 
+    /* every button is the artwork itself: a scene, a 3D object, the name written on it (the .qh-tile look of the whole app) */
+    const SCENE = { fajr: 'mount-dawn', 'morning-adhkar': 'garden-dawn', dhuhr: 'city-blue', asr: 'hall-amber', maghrib: 'sea-coral', isha: 'city-night', 'evening-adhkar': 'niche-plum' };
+    const scene = (id, icon) => { if (SCENE[id]) return SCENE[id]; const k = window.ATHAR_PT ? window.ATHAR_PT.look(icon) : ['garden', 'dawn']; return k[0] + '-' + k[1]; };
+    const pic = d => `<img class="qh-scene" src="art/scene/${scene(d.id, d.icon)}.webp" alt="" decoding="async"><img class="qh-obj" src="art/obj/${d.icon}.webp" alt="" decoding="async">`;
+    const mark = st => (stateGlyph(st) ? `<span class="tsm-mark" aria-hidden="true">${stateGlyph(st)}</span>` : '');
+
     const renderPrayerBtn = (p, posCls) => {
       const aria = `${p.label} · ${p.time} · ${stateLabel(p.state)}`;
-      return `<button type="button" class="tsm-node tsm-prayer ${posCls}" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(aria)}">
-        <span class="tsm-mark" aria-hidden="true">${stateGlyph(p.state)}</span>
-        <img class="tsm-ico" src="art/obj/${p.icon}.webp" alt="" width="34" height="34" decoding="async">
-        <span class="tsm-lbl">${esc(p.label)}</span>
-        <span class="tsm-time" dir="ltr">${esc(p.time)}</span>
+      return `<button type="button" class="qh-tile tsm-node tsm-prayer ${posCls}" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(aria)}">
+        ${pic(p)}${mark(p.state)}
+        <span class="qh-name">${esc(p.label)}<small dir="ltr">${esc(p.time)}</small></span>
       </button>`;
     };
 
     const renderSatBtn = (d, extraCls) => {
       const aria = `${d.label} · ${stateLabel(d.state)}`;
-      return `<button type="button" class="tsm-node tsm-sat ${extraCls || ''} ${d.emph ? 'tsm-sat-emph' : ''}" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(aria)}">
-        <span class="tsm-mark" aria-hidden="true">${stateGlyph(d.state)}</span>
-        <img class="tsm-ico" src="art/obj/${d.icon}.webp" alt="" width="34" height="34" decoding="async">
-        <span class="tsm-lbl">${esc(d.label)}</span>
+      return `<button type="button" class="qh-tile tsm-node tsm-sat ${extraCls || ''} ${d.emph ? 'tsm-sat-emph' : ''}" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(aria)}">
+        ${pic(d)}${mark(d.state)}
+        <span class="qh-name">${esc(d.label)}</span>
       </button>`;
     };
 
@@ -183,6 +186,23 @@
 
     let cdTimer = null;
 
+    /* The living scene is the main page (owner, 2027-01-02). The map has its own page; an artwork door right under the scene opens it. */
+    const place = screen => {
+      if (!screen || screen.querySelector(':scope > [data-tsm-door]')) return;
+      const m = buildModel(), d = [...m.prayers, ...m.satellites].find(x => x.id === m.nowDuty.id) || { id: 'rest', icon: 'calm' };
+      const door = document.createElement('button');
+      door.type = 'button'; door.className = 'qh-tile tsm-door'; door.setAttribute('data-tsm-door', ''); door.dataset.goto = 'daymap';
+      const sub = L('الآن: ', 'Now: ') + m.nowDuty.label;
+      door.setAttribute('aria-label', L('مخطط الحال', 'Today map') + ' · ' + sub);
+      door.innerHTML = `${pic(d)}<span class="qh-name">${esc(L('مخطط الحال', 'Today map'))}<small>${esc(sub)}</small></span>`;
+      const hero = screen.querySelector(':scope > .hero');
+      if (hero) hero.after(door); else screen.prepend(door);
+    };
+    X.SCREENS.daymap = el => {
+      el.innerHTML = `<div class="scr tsm-page">${X.title(L('مخطط الحال', 'Today map'))}<div data-tsm-in></div></div>`;
+      mount(el.querySelector('[data-tsm-in]'), true);
+    };
+
     const mount = (sc, force) => {
       if (!sc) return;
       const existing = sc.querySelector(':scope > [data-tsm-root]');
@@ -192,8 +212,8 @@
       const m = buildModel();
       const mode = S().todayViewMode === 'list' ? 'list' : 'map';
       const dayStr = m.now.toLocaleDateString(S().lang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'long', day: 'numeric', month: 'short' });
-      const hijriEl = sc.querySelector('[data-hijri]');
-      const hijriStr = hijriEl ? hijriEl.textContent : '';
+      const hijriEl = document.querySelector('#app [data-hijri]');
+      const hijriStr = X.hstr ? X.hstr(m.now) : hijriEl ? hijriEl.textContent : '';
 
       const byId = id => m.prayers.find(p => p.id === id) || m.satellites.find(s => s.id === id);
       const morn = byId('morning-adhkar');
@@ -201,10 +221,11 @@
       const shelfSats = m.satellites.filter(s => s.id !== 'morning-adhkar' && s.id !== 'evening-adhkar');
 
       const centreHTML = `<button type="button" class="tsm-centre tsm-pos-centre" data-today-centre data-now-duty="${esc(m.nowDuty.id)}" data-next-prayer="${esc(m.nextPrayerId)}" aria-label="${esc(m.nowDuty.label + (m.nextPrayerName ? ' · ' + L('القادمة: ', 'Next: ') + m.nextPrayerName : ''))}">
-        <span class="tsm-c-ey">${m.nowDuty.id === 'rest' ? L('الحال الآن', 'Now') : L('الآن', 'Now')}</span>
+        ${pic(byId(m.nowDuty.id) || { id: 'rest', icon: 'calm' })}
+        <span class="tsm-c-in"><span class="tsm-c-ey">${m.nowDuty.id === 'rest' ? L('الحال الآن', 'Now') : L('الآن', 'Now')}</span>
         <span class="tsm-c-title">${esc(m.nowDuty.label)}</span>
         <span class="tsm-c-cd" data-tsm-cd dir="ltr">${esc(westCd(m.nextTime))}</span>
-        <span class="tsm-c-sub">${m.nextPrayerName ? esc(L('التالي: ', 'Next: ') + m.nextPrayerName + ' · ' + westTime(m.nextTime)) : ''}</span>
+        <span class="tsm-c-sub">${m.nextPrayerName ? esc(L('التالي: ', 'Next: ') + m.nextPrayerName + ' · ' + westTime(m.nextTime)) : ''}</span></span>
       </button>`;
 
       const mapHTML = `<div class="tsm-plan" data-today-map="state-map" aria-label="${esc(L('مخطط الحال', 'Today State Map'))}">
@@ -244,7 +265,6 @@
         </header>
         ${mode === 'list' ? renderList(m) : mapHTML}`;
 
-      sc.classList.add('tsm-active');
       sc.insertBefore(root, sc.firstChild);
 
       /* Listeners on the part we drew (never on #app) */
@@ -286,7 +306,7 @@
         const r = orig(el, p);
         try {
           const sc = el.querySelector('.scr');
-          if (sc) mount(sc, false);
+          place(sc);
         } catch (e) {
           console.warn('today-state-map', e);
         }
@@ -294,7 +314,7 @@
       };
       if (X.cur && X.cur.r === 'today') {
         const sc = document.querySelector('#app > .scr');
-        if (sc) mount(sc, true);
+        place(sc);
       }
     };
 
