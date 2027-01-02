@@ -2040,7 +2040,7 @@ function quickSetup(){ let step=0,msg=''; const lang0=S.lang; const w=sheet(T('q
     return S.lang==='ar'
       ? `أنوي لوجه الله أن أقرأ ${amtLabel()} من القرآن كل يوم${g.length?'، وأن أحرص على: '+g.join('، '):''} — على مهل، بلا سلاسل أخسرها.`
       : `I intend, for Allah, to read ${amtLabel()} of the Qur’an each day${g.length?', and to keep to: '+g.join(', '):''} — gently, with no streaks to lose.`; };
-  const finish=()=>{ S.setupDone=true; S.qsDone=true; save(); w.close(); hist.length=0; cur={r:'today',p:{}}; render(); };
+  const finish=()=>{ S.setupDone=true; S.qsDone=true; save(); w.close(); hist.length=0; cur={r:'today',p:{}}; render(); /* growth plan: the last step of setup leads into its questions (welcome-plan.js) */ if(window.ATHAR_WPLAN&&!S.wq&&SCREENS.wquiz) go('wquiz'); };
   const head=()=>{ const litN=Math.round(step/(NSTEPS-1)*5);
     return `<div class="qs-head"><div class="qs-arc" aria-hidden="true">${[0,1,2,3,4].map(i=>`<span class="qs-lant ${i<litN?'on':''}" style="--i:${i}">${LANT}</span>`).join('')}</div>
     <div class="qs-dots" role="img" aria-label="${esc(L('الخطوة','Step')+' '+(step+1)+' / '+NSTEPS)}">${Array.from({length:NSTEPS},(_,i)=>`<span class="${i<=step?'on':''}"></span>`).join('')}</div>
