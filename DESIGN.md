@@ -18,37 +18,37 @@ colors:
   navySoft: "#24376F"
 typography:
   display:
-    fontFamily: "IBM Plex Sans Arabic, Manrope, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Arabic"
     fontSize: "40px"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0px"
   h1:
-    fontFamily: "IBM Plex Sans Arabic, Manrope, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Arabic"
     fontSize: "20px"
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: "0px"
   h2:
-    fontFamily: "IBM Plex Sans Arabic, Manrope, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Arabic"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: "0px"
   title:
-    fontFamily: "IBM Plex Sans Arabic, Manrope, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Arabic"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: 1.6
     letterSpacing: "0px"
   body:
-    fontFamily: "IBM Plex Sans Arabic, Manrope, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Arabic"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.8
     letterSpacing: "0px"
   label:
-    fontFamily: "IBM Plex Sans Arabic, Manrope, system-ui, sans-serif"
+    fontFamily: "IBM Plex Sans Arabic"
     fontSize: "11px"
     fontWeight: 500
     lineHeight: 1.5
