@@ -1,5 +1,11 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.72 (Claude, 2027-01-02): the King Fahd coloured tajweed mushaf is part of the app
+- New copy `tj` in `PRINTED_MUSHAFS`: 604 pages in `web/packs/hafs-tajweed/` (about 52 MB, built into Android, opened page by page on the web), drawn from the Complex's own colour fonts (QPC V4, 1441H) by `tools/mushaf-lines/gen-tajweed.py`. **Generated files: never edit them by hand.** The fonts are for free use only, so the app must stay free.
+- Every page holds the same ayahs as New Madinah, so `tj` shares its place and bookmarks (`riw:'N'`). Its own line and mark places are in `geom.json`; use `geomOf(kind)` / `geomLoad(kind)`, not `__mpGeom`, in any code that handles both.
+- One step more in every page mushaf: double tap goes words, frame, 100%, close view, then the same page in `tj` with its own four views, then back to the mushaf you came from (`S.tjFrom`). Also a 3D button under the top bar and a row in the View sheet. `web/tajweed-step.js` gives Majeed, Tayiba and the riwayat mushaf the same button.
+- The older `tajweed` copy is a scan of another publisher's print. It is kept and now named "scanned print".
+
 ## 3.99.71 (Claude, 2027-01-02): the living scene is the main page again
 - 3.99.66 hid `.hero.living`, `[data-qt-arc]` and `.tmore` on Today. Owner ruling: they come back, unchanged.
 - The Today map is its own page, `daymap` (parent: Today), in the 3D artwork tile look; an artwork door right under the scene opens it. All 19 duties, states, routes and the list view are kept.

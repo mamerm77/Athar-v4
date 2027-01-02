@@ -53,3 +53,9 @@ body{--sky-ink:var(--ink)}
 .shf-b.shf-b{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:.1875rem;max-width:calc(100% - .5rem);white-space:nowrap;border-radius:1rem;padding:.125rem .4375rem .125rem .25rem}
 .shf-o .shf-b i{display:none}
 .shf-b .shf-3d{width:1.125rem;height:1.125rem}
+
+/* the extra step in every mushaf: the same page in coloured tajweed. It comes with the controls and leaves with them, so the page stays clean. */
+.tj-step{position:fixed;z-index:12;inset-inline-start:12px;top:calc(env(safe-area-inset-top) + 78px);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:3px 14px 3px 6px;border:1px solid #d9b65a;border-radius:999px;color:#4a3206;font:700 13px system-ui;background:linear-gradient(160deg,#fffdf3,#f6e7ba 62%,#e2c271);box-shadow:inset 0 1.5px 0 #fff,inset 0 -3px 5px #a8740f40,0 2px 0 #a8740f,0 8px 16px #0004}
+.tj-step[hidden],.chrome-off>.tj-step{display:none}.tj-step:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #a8740f59,0 0 0 #a8740f}:is(.tj-step,.tj-in) img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #0005)}
+[dir=rtl] .tj-step{padding:3px 6px 3px 14px}
+.tj-set{margin-bottom:14px}.tj-set .eyebrow{margin-bottom:8px}.tj-set .seg{margin-bottom:6px}.tj-set .seg button{min-height:44px}.tj-set .note{margin:0}

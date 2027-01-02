@@ -59,7 +59,7 @@ const DOORS = [
     [['go:mushafs', 'المنزّلة على الجهاز وحجمها', 'Downloaded on device & sizes', 'mushafs'],
      ['go:downloads', 'التنزيلات والتخزين', 'Downloads & storage', 'downloads'], ['go:packs', 'حزم المحتوى', 'Content packs', 'packs']]],
   ['mushaf-library', 'مكتبة المصاحف', 'Mushaf Library', 'mushafs', 'hall-blue',
-    '57 مصحفاً — 4 في السطر، معاينة أول صفحتين', '57 mushafs — 4 per row, preview the first pages',
+    '58 مصحفاً — 4 في السطر، معاينة أول صفحتين', '58 mushafs — 4 per row, preview the first pages',
     [['act:editions', 'كل الإصدارات (57)', 'All editions (57)', 'mushafs'], ['go:qullib', 'مكتبة المصاحف', 'Mushaf library', 'qullib'],
      ['go:mushafs', 'كل المصاحف: منزّل / غير منزّل', 'All mushafs: downloaded or not', 'mushafs']]],
   ['listening', 'الاستماع', 'Listening', 'audio', 'sea-violet',

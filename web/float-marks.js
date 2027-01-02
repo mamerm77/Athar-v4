@@ -32,7 +32,7 @@ const juzArt = j => { const id = 'fj' + (++uid); return `<svg viewBox="0 0 64 64
 /* ── which mushaf pages are on screen ── */
 const q1 = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
 const vis = r => r.width > 20 && r.height > 20 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-const kindOf = c => c === 'new' ? 'new' : c === 'warsh' ? 'warsh' : 'green';
+const kindOf = c => c === 'new' || c === 'tj' ? c : c === 'warsh' ? 'warsh' : 'green';
 function surfaces() { const o = [], mj = document.getElementById('qmjsheet'), qt = document.getElementById('qtsheet'), app = document.getElementById('app'), c = X.cur || {}, p = c.p || {};
   if (mj) return [{ t: 'txt', id: 'mj', root: mj, z: 30, scr: mj, sel: '.qa[data-i],[data-i]', ed: 'majeed' }];
   if (qt) { const pageMode = !!q1('.qtstage', qt), m = q1('main', qt) || qt; return [{ t: 'txt', id: pageMode ? 'qt' : 'qtl', root: m, z: 4, scr: pageMode ? null : q1('[data-list]', qt), sel: pageMode ? '.qtv[data-k]' : '[data-list] [data-k]', ed: 'reader', juzPage: pageMode ? +(q1('[data-c="pageSel"]', qt) || {}).value : 0 }]; }
@@ -48,7 +48,7 @@ const keyOf = (u, e) => { if (u.ed === 'majeed') { const v = window.ATHAR_QMJ.ma
 
 /* ── the bookmarks of a page, from the lists ATHAR already has ── */
 let want = 0;
-function ready(u) { if (u.kind === 'x' || u.kind === 'pdf') return true; const G = window.MUSHAF_META && (u.kind !== 'green' || window.TAYIBA_GEOM) && (u.kind === 'warsh' || window.__mpGeom); if (!G && !want) { want = 1; Promise.all([X.meta(), u.kind === 'warsh' ? 0 : X.mpGeom()]).catch(() => {}).then(() => { setTimeout(() => { want = 0; }, 3000); wake(); }); } return !!G && (u.kind !== 'green' || !!X.MPCROP[u.pg] || X.CLRC.has(u.img.src)); }
+function ready(u) { if (u.kind === 'x' || u.kind === 'pdf') return true; const G = window.MUSHAF_META && (u.kind !== 'green' || window.TAYIBA_GEOM) && (u.kind === 'warsh' || X.geomOf(u.kind)); if (!G && !want) { want = 1; Promise.all([X.meta(), u.kind === 'warsh' ? 0 : X.geomLoad(u.kind)]).catch(() => {}).then(() => { setTimeout(() => { want = 0; }, 3000); wake(); }); } return !!G && (u.kind !== 'green' || !!X.MPCROP[u.pg] || X.CLRC.has(u.img.src)); }
 const list = u => { const s = S(); if (u.ed === 'golden') return (u.cp.bm || []).includes(u.pg) ? [{ k: 'p' + u.pg, pg: u.pg }] : [];
   if (u.ed === 'printed') { if (!window.MUSHAF_META) return []; const a = (s.bm || []).filter(b => X.mqPage(u.kind, b[0], b[1]) === u.pg).map(b => ({ k: b[0] + ':' + b[1], s: b[0], v: b[1] })); return a.length || !(s.ubm || []).some(b => b.ed === 'printed' && b.p === u.pg) ? a : [{ k: 'p' + u.pg, pg: u.pg }]; }
   if (u.ed === 'q') return Object.keys((s.qr || {}).bm || {}).filter(k => k.startsWith(u.r + ':') && (!u.s || k.split(':')[1] === String(u.s))).map(k => { const [, a, b] = k.split(':'); return { k: a + ':' + b, s: +a, v: +b, c: s.qr.bm[k].c }; });

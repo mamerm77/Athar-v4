@@ -98,7 +98,7 @@ const same = (qnav.match(/const SAME = new Set\(\[([^\]]+)\]\)/)?.[1].match(/'/g
 const golden = read('web/golden-data.js');
 const w2qSeg = golden.slice(golden.indexOf('WAY2QURAN_MUSHAFS = ['), golden.indexOf('], w2qCounts'));
 const printed = (w2qSeg.match(/\{ id: "w2q-/g) || []).length;
-check(inApp + printed - same === 57, 'mushafs = 57', `${inApp} in-app + ${printed} printed - ${same} same-print`);
+check(inApp + printed - same === 58, 'mushafs = 58', `${inApp} in-app + ${printed} printed - ${same} same-print`);
 
 /* ---- 3. chrome safe-zone statics (contract for the overlap matrix) ---- */
 const css = read('web/phase-a.css');
