@@ -1,5 +1,10 @@
 ﻿# ATHAR Sync Handoff
 
+## 3.99.70 (Claude, 2027-01-02): faster start, screen readers, Today map artwork
+- Speed: `body:has(...)` and `html:has(...)` made every DOM change (the clock too) recompute the whole page. They are now `body:where([data-has~=name] *)`; the names are set by the small marker at the end of `web/boot.js`. **Do not write a new `body:has()` or `html:has()`**: add a name to that list. `phase-b.js` reads all sizes first and writes after; `env-sky.js` measures at most every 400 ms; `contrastFix` reads the colours once. Lab phone (4x slower CPU): main thread blocked 8.7 s before, about 3.4 s after.
+- Screen readers: radio and tab chips carry one state only; planner steppers no longer get a garbled label; progress bars, prayer lanterns and the statistics strip are named; the map card is no longer a button inside a button; the guide card has its own colours.
+- `today-state-map.js`: emoji replaced with `art/obj` pictures. Ids, duties, states and routes unchanged.
+
 ## 3.99.69 (Claude, 2027-01-02): growth plan quiz's Close link moved clear of the floating menu button (welcome-plan.css only).
 
 ## 3.99.68 (Claude, 2027-01-02)
