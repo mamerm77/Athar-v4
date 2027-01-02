@@ -76,7 +76,7 @@ html[data-sf-text] #app .chips{flex-wrap:wrap;overflow-x:visible}`;
      and the Not-found page is showing. No route is removed or renamed;
      genuine Not-found (bad ayah/edition) is untouched — only these
      names re-dispatch, and only while Not-found is on screen. */
-  const LATE21 = ['askq','courses','dayinsp','fastcd','hajj','halal','heritageRead',
+  const LATE21 = ['daymap','askq','courses','dayinsp','fastcd','hajj','halal','heritageRead',
     'learnq','nightly','openitiRead','quests','rych','rydm','ryg','rymod','ryn',
     'rypg','ryr','ryt','ryu','watch'];
   let redispatchedFor = '';

@@ -93,23 +93,23 @@
         label: pName(p),
         time: westTime(tm[p]),
         state: prayerState(p),
-        icon: { fajr: '🌅', dhuhr: '☀️', asr: '🌤️', maghrib: '🌇', isha: '🌙' }[p]
+        icon: { fajr: 'fajrmap', dhuhr: 'daytimes', asr: 'prayers', maghrib: 'mosques', isha: 'nafl' }[p]
       }));
 
       const satellites = [
-        { id: 'morning-adhkar', pos: 'morn', label: L('أذكار الصباح', 'Morning adhkar'), icon: '☀️', state: isMorning ? (adDone ? 'partial' : 'now') : (h < 12 ? 'next' : 'later'), route: 'adhkar', params: { c: 0, tod: 'm' } },
-        { id: 'evening-adhkar', pos: 'eve', label: L('أذكار المساء', 'Evening adhkar'), icon: '🌇', state: isEvening ? (adDone ? 'partial' : 'now') : (h < 18 ? 'later' : 'later'), route: 'adhkar', params: { c: 0, tod: 'e' } },
-        { id: 'post-prayer-adhkar', label: L('بعد الصلاة', 'After prayer'), icon: '🤲', state: adDone ? 'partial' : 'later', route: 'adhkar', params: { c: 26 } },
-        { id: 'sleep-adhkar', label: L('أذكار النوم', 'Sleep adhkar'), icon: '🌙', state: isSleep ? 'now' : 'later', route: 'adhkar', params: { c: 1 } },
-        { id: 'wird', label: L('الورد', 'Wird'), icon: '📖', state: hasPos ? 'partial' : 'later', route: 'printed', params: {} },
-        { id: 'khatmah', label: L('الختمة', 'Khatmah'), icon: '🗓️', state: hasKhatmah ? 'partial' : 'later', route: 'khatmah', params: {} },
-        { id: 'hifz', label: L('الحفظ', 'Hifz'), icon: '🧠', state: 'later', route: 'hifzstudio', params: {} },
-        { id: 'ayah', label: L('آية اليوم', 'Ayah'), icon: '✨', state: 'later', route: 'reader', params: { s: 1, v: 1 } },
-        { id: 'tasbih', label: L('التسبيح', 'Tasbih'), icon: '📿', state: tasDone ? 'partial' : 'later', route: 'tasbih', params: {} },
-        { id: 'sunnah', label: L('السنن', 'Sunnah'), icon: '🕯️', state: sunnahCount ? 'partial' : 'later', route: 'nafl', params: {} },
-        { id: 'qada', label: L('القضاء', 'Qada'), icon: '↩️', state: 'later', route: 'qadasalah', params: {} },
-        { id: 'kahf', label: L('الكهف', 'Al-Kahf'), icon: '📜', state: isFri ? 'now' : 'later', emph: isFri, route: 'reader', params: { s: 18, v: 1 } },
-        { id: 'mulk', label: L('الملك', 'Al-Mulk'), icon: '🌌', state: isNight ? 'now' : 'later', emph: isNight, route: 'reader', params: { s: 67, v: 1 } }
+        { id: 'morning-adhkar', pos: 'morn', label: L('أذكار الصباح', 'Morning adhkar'), icon: 'lantern', state: isMorning ? (adDone ? 'partial' : 'now') : (h < 12 ? 'next' : 'later'), route: 'adhkar', params: { c: 0, tod: 'm' } },
+        { id: 'evening-adhkar', pos: 'eve', label: L('أذكار المساء', 'Evening adhkar'), icon: 'adhkar', state: isEvening ? (adDone ? 'partial' : 'now') : (h < 18 ? 'later' : 'later'), route: 'adhkar', params: { c: 0, tod: 'e' } },
+        { id: 'post-prayer-adhkar', label: L('بعد الصلاة', 'After prayer'), icon: 'rugbeads', state: adDone ? 'partial' : 'later', route: 'adhkar', params: { c: 26 } },
+        { id: 'sleep-adhkar', label: L('أذكار النوم', 'Sleep adhkar'), icon: 'pillow', state: isSleep ? 'now' : 'later', route: 'adhkar', params: { c: 1 } },
+        { id: 'wird', label: L('الورد', 'Wird'), icon: 'printed', state: hasPos ? 'partial' : 'later', route: 'printed', params: {} },
+        { id: 'khatmah', label: L('الختمة', 'Khatmah'), icon: 'khatmah', state: hasKhatmah ? 'partial' : 'later', route: 'khatmah', params: {} },
+        { id: 'hifz', label: L('الحفظ', 'Hifz'), icon: 'hifzstudio', state: 'later', route: 'hifzstudio', params: {} },
+        { id: 'ayah', label: L('آية اليوم', 'Ayah'), icon: 'inspire', state: 'later', route: 'reader', params: { s: 1, v: 1 } },
+        { id: 'tasbih', label: L('التسبيح', 'Tasbih'), icon: 'tasbih', state: tasDone ? 'partial' : 'later', route: 'tasbih', params: {} },
+        { id: 'sunnah', label: L('السنن', 'Sunnah'), icon: 'sunnahs', state: sunnahCount ? 'partial' : 'later', route: 'nafl', params: {} },
+        { id: 'qada', label: L('القضاء', 'Qada'), icon: 'qadasalah', state: 'later', route: 'qadasalah', params: {} },
+        { id: 'kahf', label: L('الكهف', 'Al-Kahf'), icon: 'qpage', state: isFri ? 'now' : 'later', emph: isFri, route: 'reader', params: { s: 18, v: 1 } },
+        { id: 'mulk', label: L('الملك', 'Al-Mulk'), icon: 'majeed', state: isNight ? 'now' : 'later', emph: isNight, route: 'reader', params: { s: 67, v: 1 } }
       ];
 
       /* Determine Centre: "now / rest" */
@@ -142,39 +142,42 @@
       } else if (X.fardMark) {
         X.fardMark(X.dayKey(), p);
       }
-      if (X.cur && X.cur.r === 'today') {
-        const sc = document.querySelector('#app > .scr');
-        if (sc) mount(sc, true);
+      if (X.cur && X.cur.r === 'daymap') {
+        const sc = document.querySelector('#app [data-tsm-in]');
+        if (sc && sc.firstChild) mount(sc, true);
       }
     };
 
+    /* every button is the artwork itself: a scene, a 3D object, the name written on it (the .qh-tile look of the whole app) */
+    const SCENE = { fajr: 'mount-dawn', 'morning-adhkar': 'garden-dawn', dhuhr: 'city-blue', asr: 'hall-amber', maghrib: 'sea-coral', isha: 'city-night', 'evening-adhkar': 'niche-plum' };
+    const scene = (id, icon) => { if (SCENE[id]) return SCENE[id]; const k = window.ATHAR_PT ? window.ATHAR_PT.look(icon) : ['garden', 'dawn']; return k[0] + '-' + k[1]; };
+    const pic = d => `<img class="qh-scene" src="art/scene/${scene(d.id, d.icon)}.webp" alt="" decoding="async"><img class="qh-obj" src="art/obj/${d.icon}.webp" alt="" decoding="async">`;
+    const mark = st => (stateGlyph(st) ? `<span class="tsm-mark" aria-hidden="true">${stateGlyph(st)}</span>` : '');
+
     const renderPrayerBtn = (p, posCls) => {
       const aria = `${p.label} · ${p.time} · ${stateLabel(p.state)}`;
-      return `<button type="button" class="tsm-node tsm-prayer ${posCls}" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(aria)}">
-        <span class="tsm-mark" aria-hidden="true">${stateGlyph(p.state)}</span>
-        <span class="tsm-ico" aria-hidden="true">${p.icon}</span>
-        <span class="tsm-lbl">${esc(p.label)}</span>
-        <span class="tsm-time" dir="ltr">${esc(p.time)}</span>
+      return `<button type="button" class="qh-tile tsm-node tsm-prayer ${posCls}" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(aria)}">
+        ${pic(p)}${mark(p.state)}
+        <span class="qh-name">${esc(p.label)}<small dir="ltr">${esc(p.time)}</small></span>
       </button>`;
     };
 
     const renderSatBtn = (d, extraCls) => {
       const aria = `${d.label} · ${stateLabel(d.state)}`;
-      return `<button type="button" class="tsm-node tsm-sat ${extraCls || ''} ${d.emph ? 'tsm-sat-emph' : ''}" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(aria)}">
-        <span class="tsm-mark" aria-hidden="true">${stateGlyph(d.state)}</span>
-        <span class="tsm-ico" aria-hidden="true">${d.icon}</span>
-        <span class="tsm-lbl">${esc(d.label)}</span>
+      return `<button type="button" class="qh-tile tsm-node tsm-sat ${extraCls || ''} ${d.emph ? 'tsm-sat-emph' : ''}" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(aria)}">
+        ${pic(d)}${mark(d.state)}
+        <span class="qh-name">${esc(d.label)}</span>
       </button>`;
     };
 
     const renderList = m => {
       const rows = [
-        ...m.prayers.map(p => `<button type="button" class="tsm-lrow" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(p.label + ' · ' + p.time + ' · ' + stateLabel(p.state))}">
-          <span class="tsm-lrow-l"><span aria-hidden="true">${p.icon}</span><b>${esc(p.label)}</b></span>
+        ...m.prayers.map(p => `<button type="button" class="tsm-lrow" style="--sc:url(art/scene/${scene(p.id, p.icon)}.webp)" data-duty="${p.id}" data-duty-state="${p.state}" aria-pressed="${p.state === 'done'}" aria-label="${esc(p.label + ' · ' + p.time + ' · ' + stateLabel(p.state))}">
+          <span class="tsm-lrow-l"><img class="tsm-ico" src="art/obj/${p.icon}.webp" alt="" width="34" height="34" decoding="async"><b>${esc(p.label)}</b></span>
           <span class="tsm-lrow-r"><span dir="ltr">${esc(p.time)}</span><span>${esc(stateLabel(p.state))}</span><span aria-hidden="true">${stateGlyph(p.state)}</span></span>
         </button>`),
-        ...m.satellites.map(d => `<button type="button" class="tsm-lrow" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(d.label + ' · ' + stateLabel(d.state))}">
-          <span class="tsm-lrow-l"><span aria-hidden="true">${d.icon}</span><b>${esc(d.label)}</b></span>
+        ...m.satellites.map(d => `<button type="button" class="tsm-lrow" style="--sc:url(art/scene/${scene(d.id, d.icon)}.webp)" data-duty="${d.id}" data-duty-state="${d.state}" data-goto="${d.route}" data-p='${esc(JSON.stringify(d.params || {}))}' aria-label="${esc(d.label + ' · ' + stateLabel(d.state))}">
+          <span class="tsm-lrow-l"><img class="tsm-ico" src="art/obj/${d.icon}.webp" alt="" width="34" height="34" decoding="async"><b>${esc(d.label)}</b></span>
           <span class="tsm-lrow-r"><span>${esc(stateLabel(d.state))}</span><span aria-hidden="true">${stateGlyph(d.state)}</span></span>
         </button>`)
       ];
@@ -182,6 +185,23 @@
     };
 
     let cdTimer = null;
+
+    /* The living scene is the main page (owner, 2027-01-02). The map has its own page; an artwork door right under the scene opens it. */
+    const place = screen => {
+      if (!screen || screen.querySelector(':scope > [data-tsm-door]')) return;
+      const m = buildModel(), d = [...m.prayers, ...m.satellites].find(x => x.id === m.nowDuty.id) || { id: 'rest', icon: 'calm' };
+      const door = document.createElement('button');
+      door.type = 'button'; door.className = 'qh-tile tsm-door'; door.setAttribute('data-tsm-door', ''); door.dataset.goto = 'daymap';
+      const sub = L('الآن: ', 'Now: ') + m.nowDuty.label;
+      door.setAttribute('aria-label', L('مخطط الحال', 'Today map') + ' · ' + sub);
+      door.innerHTML = `${pic(d)}<span class="qh-name">${esc(L('مخطط الحال', 'Today map'))}<small>${esc(sub)}</small></span>`;
+      const hero = screen.querySelector(':scope > .hero');
+      if (hero) hero.after(door); else screen.prepend(door);
+    };
+    X.SCREENS.daymap = el => {
+      el.innerHTML = `<div class="scr tsm-page">${X.title(L('مخطط الحال', 'Today map'))}<div data-tsm-in></div></div>`;
+      mount(el.querySelector('[data-tsm-in]'), true);
+    };
 
     const mount = (sc, force) => {
       if (!sc) return;
@@ -192,8 +212,8 @@
       const m = buildModel();
       const mode = S().todayViewMode === 'list' ? 'list' : 'map';
       const dayStr = m.now.toLocaleDateString(S().lang === 'ar' ? 'ar-SA' : 'en-US', { weekday: 'long', day: 'numeric', month: 'short' });
-      const hijriEl = sc.querySelector('[data-hijri]');
-      const hijriStr = hijriEl ? hijriEl.textContent : '';
+      const hijriEl = document.querySelector('#app [data-hijri]');
+      const hijriStr = X.hstr ? X.hstr(m.now) : hijriEl ? hijriEl.textContent : '';
 
       const byId = id => m.prayers.find(p => p.id === id) || m.satellites.find(s => s.id === id);
       const morn = byId('morning-adhkar');
@@ -201,10 +221,11 @@
       const shelfSats = m.satellites.filter(s => s.id !== 'morning-adhkar' && s.id !== 'evening-adhkar');
 
       const centreHTML = `<button type="button" class="tsm-centre tsm-pos-centre" data-today-centre data-now-duty="${esc(m.nowDuty.id)}" data-next-prayer="${esc(m.nextPrayerId)}" aria-label="${esc(m.nowDuty.label + (m.nextPrayerName ? ' · ' + L('القادمة: ', 'Next: ') + m.nextPrayerName : ''))}">
-        <span class="tsm-c-ey">${m.nowDuty.id === 'rest' ? L('الحال الآن', 'Now') : L('الآن', 'Now')}</span>
+        ${pic(byId(m.nowDuty.id) || { id: 'rest', icon: 'calm' })}
+        <span class="tsm-c-in"><span class="tsm-c-ey">${m.nowDuty.id === 'rest' ? L('الحال الآن', 'Now') : L('الآن', 'Now')}</span>
         <span class="tsm-c-title">${esc(m.nowDuty.label)}</span>
         <span class="tsm-c-cd" data-tsm-cd dir="ltr">${esc(westCd(m.nextTime))}</span>
-        <span class="tsm-c-sub">${m.nextPrayerName ? esc(L('التالي: ', 'Next: ') + m.nextPrayerName + ' · ' + westTime(m.nextTime)) : ''}</span>
+        <span class="tsm-c-sub">${m.nextPrayerName ? esc(L('التالي: ', 'Next: ') + m.nextPrayerName + ' · ' + westTime(m.nextTime)) : ''}</span></span>
       </button>`;
 
       const mapHTML = `<div class="tsm-plan" data-today-map="state-map" aria-label="${esc(L('مخطط الحال', 'Today State Map'))}">
@@ -235,16 +256,15 @@
               <span>${L('المساجد', 'Masjid')}</span>
             </button>
             <button type="button" class="tsm-hbtn" data-today-mode-toggle aria-pressed="${mode === 'list'}" aria-label="${esc(mode === 'list' ? L('عرض المخطط', 'Switch to map view') : L('عرض القائمة', 'Switch to list view'))}">
-              <span aria-hidden="true">${mode === 'list' ? '🗺️' : '☰'}</span>
+              ${mode === 'list' ? '<img src="art/obj/explore.webp" alt="" width="24" height="24" decoding="async">' : '<span aria-hidden="true">☰</span>'}
               <span>${mode === 'list' ? L('المخطط', 'Map') : L('القائمة', 'List')}</span>
             </button>
-            <button type="button" class="tsm-hbtn" data-lgbtn aria-haspopup="dialog" aria-label="${esc(L('تغيير اللغة', 'Change language'))}">🌐</button>
-            <button type="button" class="tsm-hbtn" data-goto="settings" aria-label="${esc(T('settings'))}">⚙️</button>
+            <button type="button" class="tsm-hbtn" data-lgbtn aria-haspopup="dialog" aria-label="${esc(L('تغيير اللغة', 'Change language'))}"><img src="icons3d/icon-language.webp" alt="" width="26" height="26" decoding="async"></button>
+            <button type="button" class="tsm-hbtn" data-goto="settings" aria-label="${esc(T('settings'))}"><img src="art/obj/settings.webp" alt="" width="26" height="26" decoding="async"></button>
           </div>
         </header>
         ${mode === 'list' ? renderList(m) : mapHTML}`;
 
-      sc.classList.add('tsm-active');
       sc.insertBefore(root, sc.firstChild);
 
       /* Listeners on the part we drew (never on #app) */
@@ -286,7 +306,7 @@
         const r = orig(el, p);
         try {
           const sc = el.querySelector('.scr');
-          if (sc) mount(sc, false);
+          place(sc);
         } catch (e) {
           console.warn('today-state-map', e);
         }
@@ -294,7 +314,7 @@
       };
       if (X.cur && X.cur.r === 'today') {
         const sc = document.querySelector('#app > .scr');
-        if (sc) mount(sc, true);
+        place(sc);
       }
     };
 

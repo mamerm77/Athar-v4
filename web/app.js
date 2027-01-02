@@ -28,7 +28,7 @@ const TASB_I=()=>H.findIndex(c=>c.k==='tasabih');
 const KEY='athar.v2';
 /* ayah-end ornament with its number: U+06DD alone draws as a broken dotted circle in most fonts */
 const AYEND=v=>' ﴿'+String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'﴾';
-const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.68', APP_CACHE=window.ATHAR_CACHE='v371', APP_BUILD='291', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
+const BACKUP_V=2, APP_VER=window.ATHAR_VER='3.99.71', APP_CACHE=window.ATHAR_CACHE='v374', APP_BUILD='294', IMPORT_MAX_BYTES=10*1024*1024, IMPORT_MAX_STR=100000, IMPORT_MAX_ARR=20000;
 const QIRAAT_DRAFTS_ENABLED=true; /* 3.32.0: shown at the owner's request (24 Dec 2026), labelled as drafts awaiting scholar review; false hides every entry */
 const _BAD_KEYS=new Set(['__proto__','constructor','prototype']);
 const _isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
@@ -8250,14 +8250,14 @@ Object.assign(window.__athar2,{mpTest:(a,b)=>ensureQuran().then(()=>mpStartFrom(
   const named=e=>e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title;
   const text=e=>(e&&e.textContent||'').replace(/\s+/g,' ').trim();
   function fix(){
-    document.querySelectorAll('#app button,#layer button,.sheet button').forEach(b=>{ if(named(b)||/[\p{L}\p{N}]/u.test(b.textContent||'')||b.querySelector('img[alt]:not([alt=""])')) return;
+    document.querySelectorAll('#app button,#layer button,.sheet button').forEach(b=>{ if(named(b)||/[\p{L}\p{N}]/u.test(b.textContent||'')||b.querySelector('number-flow')||b.querySelector('img[alt]:not([alt=""])')) return;
       const keys=Object.keys(b.dataset), hit=BTN.find(x=>keys.includes(x[0])); const near=text(b.closest('.card,.set-row,.li,.between')).slice(0,50);
       b.setAttribute('aria-label',(hit?L(hit[1],hit[2]):L('زر','Button'))+(near?': '+near:'')); });
     document.querySelectorAll('#app input:not([type=hidden]),#app select,#app textarea,.sheet input:not([type=hidden]),.sheet select,.sheet textarea').forEach(f=>{ if(named(f)||(f.labels&&f.labels.length&&text(f.labels[0]))) return;
       let prev=f.previousElementSibling; while(prev&&!text(prev)) prev=prev.previousElementSibling;
       const card=f.closest('.card,.set-row,.li'); const n=f.placeholder||text(prev)||text(card&&card.querySelector('.eyebrow,b,h2,h3'))||text(card)||text(document.querySelector('#app h1'))||L('حقل','Field');
       f.setAttribute('aria-label',n.slice(0,60)); });
-    document.querySelectorAll('[role=tablist]>button:not([role])').forEach(b=>b.setAttribute('role','tab'));
+    document.querySelectorAll('[role=tablist]>button:not([role]):not([data-goto])').forEach(b=>b.setAttribute('role','tab'));
   }
   let t=0; const run=()=>{ if(!t) t=setTimeout(()=>{ t=0; try{ fix(); }catch(e){} },120); };
   new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); run();
