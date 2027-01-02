@@ -1,6 +1,6 @@
 ﻿# ATHAR Sync Handoff
 
-## Claude branch claude/welcome-growth-plan: growth plan (خطة نموّك), preview only, NOT joined, NOT pushed
+## Claude branch claude/welcome-growth-plan: growth plan (خطة نموّك), preview only, 3.99.67/v370, draft PR, not merged, not deployed
 
 - New `web/welcome-plan.js` + `web/welcome-plan.css` (listed in `index.html` and `CORE_ASSETS` in `sw.js`). Pages `wplan` (map.js section prog, More > My progress > Today's goal) and `wquiz` (DETAIL of wplan). Today gets one card after the State Map (`[data-wq-card]`), drawn on the State Map's `.scr`, listeners on the card only.
 - Flow: 8 one-screen questions (prayer, Qur'an, meaning, hifz, adhkar, du'a, character, learning; each skippable) + daily minutes + quiet time -> garden of 8 plants (seed/sprout/young plant/tree, words only, no scores) -> up to 3 focus areas (prayer first when it needs care) -> four-week path that adds one or two steps a week -> Today steps with lanterns -> weekly check (too much / about right / more / pause) -> re-check after week 4 shows then -> now.
